@@ -1,0 +1,82 @@
+# Worker stream classification and incremental state.
+#
+# Left without a verdict:
+# - test_worker_stream.py::WakeupTimeTest: the three due-time tests are present.
+#   The clock test replaces Python's datetime and time functions. The Rust
+#   reader has no clock interface that the test can replace.
+
+["test_worker_stream.py::FixtureClassificationTest"]
+verdict = "mirrored"
+reason = "all captured sessions, including killed tasks, waiting phases, wakeup matching and settlement, and removal of non-structural events"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/fixture_classification.rs",
+    "rust/crates/workflow-controller/tests/fixtures/worker_stream",
+]
+
+["test_worker_stream.py::RowPrecedenceTest"]
+verdict = "mirrored"
+reason = "timeout, signal, exit status, overdue work and EOF precedence, including secondary reasons and owned work"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/row_precedence.rs",
+    "rust/parity/components/controller/cases/c12b-all-reason-pairs",
+]
+
+["test_worker_stream.py::PositionalKillTest"]
+verdict = "mirrored"
+reason = "the same captured task stops classify differently on either side of the supervisor ending offset"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/positional_kill.rs",
+    "rust/parity/components/controller/cases/c12b-task-kills-ending-point",
+]
+
+["test_worker_stream.py::OriginTest"]
+verdict = "mirrored"
+reason = "result origins leave wakeup correlation unchanged in the captured and synthetic streams, and the first turn matches nothing"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/origin.rs",
+    "rust/parity/components/controller/cases/c12b-wakeups-wrong-turn",
+]
+
+["test_worker_stream.py::BracketCorrelationTest"]
+verdict = "mirrored"
+reason = "bracket ordering and anomalies, due-order matching, and owned work across byte chunk boundaries"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/bracket_correlation.rs",
+    "rust/parity/components/controller/cases/c12b-bracket-incremental",
+    "rust/parity/components/controller/cases/c12b-wakeups-matching-order",
+]
+
+["test_worker_stream.py::WrongMatchTest"]
+verdict = "mirrored"
+reason = "a spurious match keeps work owned, affects later fires and stop counts, and can be settled by the supervisor"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/wrong_match.rs",
+    "rust/parity/components/controller/cases/c12b-wakeups-wrong-turn",
+]
+
+["test_worker_stream.py::SettlementTest"]
+verdict = "mirrored"
+reason = "stops inside and outside brackets, provisional matches, count checks, failed tools and supervisor settlements"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/settlement.rs",
+    "rust/parity/components/controller/cases/c12b-stop-inside-regular-bracket",
+    "rust/parity/components/controller/cases/c12b-stop-reported-count-types",
+]
+
+["test_worker_stream.py::StateTest"]
+verdict = "mirrored"
+reason = "task ownership, queued turns and result fields, quiescence, explicit mode, and incremental parsing through EOF and UTF-8 boundaries"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/state.rs",
+    "rust/parity/components/controller/cases/c12b-chunk-boundaries",
+    "rust/parity/components/controller/cases/c12b-quiescence-and-queue",
+]
+
+["test_worker_stream.py::UsageLimitFactTest"]
+verdict = "mirrored"
+reason = "captured rate-limit evidence, reset and window selection, malformed figures, precedence, and rejection before an earlier result"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/usage_limit_fact.rs",
+    "rust/parity/components/controller/cases/c12b-rate-limit-result-cutoff",
+    "rust/parity/components/controller/cases/c12b-rate-limit-window",
+]

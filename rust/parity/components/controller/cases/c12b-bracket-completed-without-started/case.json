@@ -1,0 +1,15 @@
+{
+  "id": "c12b-bracket-completed-without-started",
+  "kind": "function",
+  "note": "Completion correlates only with a currently open bracket of the same UUID.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"command_lifecycle\",\"command_uuid\":\"z\",\"state\":\"started\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"a\",\"state\":\"completed\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"z\",\"state\":\"completed\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"z\",\"state\":\"completed\"}\n"
+  ]
+}

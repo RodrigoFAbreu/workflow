@@ -1,0 +1,16 @@
+{
+  "id": "c12a-prices-invalid-utf8",
+  "kind": "function",
+  "note": "An invalid UTF-8 byte in a price file reports its exact byte position.",
+  "function": {
+    "python": "usage_wrappers.load",
+    "rust_op": "usage_record.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "broken.json"
+  ],
+  "cwd_tree": true
+}

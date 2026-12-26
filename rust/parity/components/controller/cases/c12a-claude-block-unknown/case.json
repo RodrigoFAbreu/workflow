@@ -1,0 +1,24 @@
+{
+  "id": "c12a-claude-block-unknown",
+  "kind": "function",
+  "note": "An absent block passes wall time through and rejects Boolean currency and version metadata.",
+  "function": {
+    "python": "usage_wrappers.from_claude_block",
+    "rust_op": "usage_record.from_claude_block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    null
+  ],
+  "kwargs": {
+    "reasoning": 3,
+    "wall_ms": true,
+    "model": "m",
+    "table": {
+      "version": true,
+      "currency": false
+    }
+  }
+}

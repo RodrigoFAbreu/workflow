@@ -1,0 +1,16 @@
+{
+  "id": "c12a-prices-custom",
+  "kind": "function",
+  "note": "A custom price file preserves duplicate-key position and accepts nonfinite JSON numbers.",
+  "function": {
+    "python": "usage_wrappers.load",
+    "rust_op": "usage_record.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "local.json/."
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,109 @@
+{
+  "id": "c12g-notify-format",
+  "kind": "function",
+  "note": "Python display and UTC conversion also apply to missing, boolean and irregular values.",
+  "function": {
+    "python": "usage_budget_wrappers.notifications",
+    "rust_op": "usage.notifications",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [],
+    [
+      {
+        "event": "usage_paused",
+        "window": "five_hour",
+        "occurrence": true,
+        "provider": null
+      },
+      {
+        "event": "usage_paused",
+        "window": "weekly",
+        "occurrence": false,
+        "provider": "claude"
+      },
+      {
+        "event": "usage_paused",
+        "window": "weekly",
+        "occurrence": {
+          "__float__": "1700000000.9999998"
+        },
+        "provider": "claude"
+      },
+      {
+        "event": "usage_paused",
+        "window": "__custom_window__",
+        "occurrence": "yesterday",
+        "provider": "other"
+      },
+      {
+        "event": "usage_paused",
+        "window": [
+          "a_b",
+          true
+        ],
+        "occurrence": null,
+        "provider": [
+          "a",
+          9
+        ]
+      },
+      {
+        "event": "usage_paused",
+        "window": null,
+        "occurrence": -1,
+        "provider": 23
+      },
+      {
+        "event": "usage_paused",
+        "window": null,
+        "occurrence": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "provider": "claude"
+      },
+      {
+        "event": "usage_paused",
+        "window": "five_hour",
+        "occurrence": 253402300800,
+        "provider": "codex"
+      },
+      {
+        "event": "usage_paused",
+        "window": "weekly",
+        "occurrence": {
+          "__float__": "inf"
+        },
+        "provider": "claude"
+      },
+      {
+        "event": "usage_paused",
+        "window": "five_hour",
+        "occurrence": {
+          "__float__": "nan"
+        },
+        "provider": "codex"
+      },
+      {
+        "event": "usage_paused",
+        "window": "run_cap",
+        "occurrence": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "provider": null
+      },
+      {
+        "event": "usage_paused",
+        "window": "repository_cap",
+        "occurrence": {
+          "__float__": "inf"
+        },
+        "provider": "codex"
+      },
+      {
+        "event": "usage_paused",
+        "occurrence": true
+      }
+    ],
+    true
+  ]
+}

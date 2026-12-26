@@ -1,0 +1,257 @@
+{
+  "credentials": {
+    "url": "http://127.0.0.1:@hub@",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 1
+  },
+  "servers": {
+    "hub": [
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ],
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+      ]
+    ]
+  },
+  "actions": [
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:@hub@/a//b///"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "p0"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:@hub@/a?b=c"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "p1"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:@hub@/a#d/"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "p2"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": " http://127.0.0.1:@hub@"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "p3"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "URL: http://127.0.0.1:@hub@/x"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "p4"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "HTTP://127.0.0.1:@hub@"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "p5"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:@hub@/a%20b;c{|}^"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "p6"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "http://127.0.0.1:@hub@/a\\b"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "p7"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ]
+  ]
+}

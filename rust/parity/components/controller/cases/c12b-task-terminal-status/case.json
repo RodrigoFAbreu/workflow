@@ -1,0 +1,18 @@
+{
+  "id": "c12b-task-terminal-status",
+  "kind": "function",
+  "note": "The first terminal task status fixes the offset and later kill statuses can refine its name.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"t1\"},{\"task_id\":\"t2\"},{\"task_id\":\"t3\"},{\"task_id\":\"t4\"},{\"task_id\":\"t5\"}]}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t1\",\"status\":\"failed\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t1\",\"status\":\"killed\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t1\",\"status\":\"stopped\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t1\",\"status\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t2\",\"status\":\"failed\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t3\",\"status\":\"killed\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t4\",\"status\":\"stopped\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t5\",\"status\":\"running\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"t5\",\"status\":[\"completed\"]}\n{\"type\":\"system\",\"subtype\":\"task_updated\",\"task_id\":\"t5\",\"patch\":{},\"status\":\"failed\"}\n{\"type\":\"system\",\"subtype\":\"task_updated\",\"task_id\":\"t5\",\"patch\":false,\"status\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"task_updated\",\"task_id\":\"t2\",\"patch\":{\"status\":\"stopped\"},\"status\":\"completed\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":true,\"status\":\"failed\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+  ],
+  "kwargs": {
+    "ending": 100
+  }
+}

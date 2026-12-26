@@ -1,0 +1,312 @@
+{
+  "id": "c12e-iso",
+  "kind": "function",
+  "note": "ISO timestamps round signed fractions to microseconds and preserve CPython range errors.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.event_constants",
+        "args": [],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "0.9999994"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "0.9999995"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "-5e-07"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "-5.00000001e-07"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "-1.0000005"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "-1.00000049"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "951782400.125"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          -62135596800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          -62135596801
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "253402300799.99997"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          9223372036854775807
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          9223372036854775808
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          -9223372036854775808
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          -9223372036854775809
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "1e+100"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          "1"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._iso",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          "10"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          9007199254740993
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

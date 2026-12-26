@@ -1,0 +1,106 @@
+{
+  "id": "c12b-rate-limit-exact-error",
+  "kind": "function",
+  "note": "Usage limiting requires a literal true error and a numeric 429 with structured rejection evidence.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"message\":\"rate limit 429\"}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":1,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":\"true\",\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":\"429\"}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429.0}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":true}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":430}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      }
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "c12d-codex-tail",
+  "kind": "function",
+  "note": "Only the last MiB is read, and a partial line at the beginning is skipped.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "pad": [
+            "home/sessions/.a/b/c/rollout-large.jsonl",
+            "{\"timestamp\":\"2024-06-01T10:00:00Z\",\"payload\":{\"rate_limits\":{\"primary\":{\"window_minutes\":300,\"used_percent\":99,\"resets_at\":900}}}}\n",
+            "{\"missing-prefix\":1}\r{\"timestamp\":\"2024-06-01T10:00:00Z\",\"payload\":{\"rate_limits\":{\"primary\":{\"window_minutes\":300,\"used_percent\":29,\"resets_at\":400}}}}\n{\"partial\":"
+          ]
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

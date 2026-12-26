@@ -1,0 +1,75 @@
+{
+  "id": "c12a-cost-booleans",
+  "kind": "function",
+  "note": "A Boolean count or price makes the cost unknown.",
+  "function": {
+    "python": "usage_wrappers.batch",
+    "rust_op": "usage.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "usage_record.cost_of",
+    [
+      {
+        "args": [
+          {
+            "input": 3,
+            "cache_read": 5,
+            "cache_write": true,
+            "output": 7,
+            "reasoning": 1000
+          },
+          "m",
+          {
+            "version": 4,
+            "currency": "EUR",
+            "models": {
+              "m": {
+                "input": {
+                  "__float__": "0.123456789012345"
+                },
+                "cache_read": {
+                  "__float__": "0.002"
+                },
+                "cache_write": 2,
+                "output": {
+                  "__float__": "0.5"
+                }
+              }
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "args": [
+          {
+            "input": 3,
+            "cache_read": 5,
+            "cache_write": 2,
+            "output": 7,
+            "reasoning": 1000
+          },
+          "m",
+          {
+            "models": {
+              "m": {
+                "input": {
+                  "__float__": "0.123456789012345"
+                },
+                "cache_read": {
+                  "__float__": "0.002"
+                },
+                "cache_write": 2,
+                "output": false
+              }
+            }
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

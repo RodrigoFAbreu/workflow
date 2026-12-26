@@ -1,0 +1,952 @@
+{
+  "id": "c12e-charges",
+  "kind": "function",
+  "note": "Run and repository charges preserve addition types, field order and the latest applicable reset.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._touch_run",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "run1",
+          {
+            "__float__": "25.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._touch_run",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "new",
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._touch_run",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "codex",
+          null,
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_run",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "run1",
+          3,
+          100
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_run",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "run1",
+          {
+            "__float__": "3.5"
+          },
+          {
+            "__float__": "100.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_run",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "float",
+          3,
+          100
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_run",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "new",
+          3,
+          100
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_run",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "",
+          3,
+          100
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          null,
+          {
+            "__float__": "4.5"
+          },
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          150,
+          4,
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          151,
+          {
+            "__float__": "4.5"
+          },
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          270,
+          4,
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          271,
+          {
+            "__float__": "4.5"
+          },
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          29,
+          4,
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          50,
+          {
+            "__float__": "4.5"
+          },
+          100
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          150,
+          4,
+          150
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          151,
+          {
+            "__float__": "4.5"
+          },
+          150
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          {
+            "__float__": "170.0"
+          },
+          4,
+          {
+            "__float__": "25.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          "project",
+          {
+            "__float__": "149.99"
+          },
+          {
+            "__float__": "4.5"
+          },
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "project",
+          24,
+          1,
+          25
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._charge_repository",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {
+                "claude": {
+                  "run1": {
+                    "charged": 2,
+                    "updated_at": 3
+                  },
+                  "float": {
+                    "updated_at": 3,
+                    "charged": {
+                      "__float__": "2.0"
+                    }
+                  }
+                }
+              },
+              "repository": {
+                "claude": {
+                  "project": {
+                    "charged": 10,
+                    "window_resets_at": {
+                      "__float__": "150.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "claude",
+          null,
+          160,
+          1,
+          25
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

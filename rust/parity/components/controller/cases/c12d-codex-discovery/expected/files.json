@@ -1,0 +1,119 @@
+{
+  "deleted": [],
+  "entries": {
+    "archive": {
+      "type": "dir"
+    },
+    "archive/sessions": {
+      "type": "dir"
+    },
+    "archive/sessions/2000": {
+      "type": "dir"
+    },
+    "archive/sessions/2000/01": {
+      "type": "dir"
+    },
+    "archive/sessions/2000/01/01": {
+      "type": "dir"
+    },
+    "archive/sessions/2000/01/01/rollout-synthetic.jsonl": {
+      "exec": false,
+      "sha256": "404883a30ff67e1c517fb1fe546809a85a47aff08da74dd127d386619cee879f",
+      "type": "file"
+    },
+    "home": {
+      "type": "dir"
+    },
+    "home/linked-dir": {
+      "type": "dir"
+    },
+    "home/linked-dir/b": {
+      "type": "dir"
+    },
+    "home/linked-dir/b/c": {
+      "type": "dir"
+    },
+    "home/linked-dir/b/c/rollout-dir-link.jsonl": {
+      "exec": false,
+      "sha256": "1301ab5da871556af6d0f69b1caca01f24d24be82b7f4f2962327822c08ea032",
+      "type": "file"
+    },
+    "home/linked-file": {
+      "exec": false,
+      "sha256": "276bdaad7c05017bf017bf0867b0ebad0cada7280fa89eb162c44847987e7fd2",
+      "type": "file"
+    },
+    "home/sessions": {
+      "type": "dir"
+    },
+    "home/sessions/.a": {
+      "type": "dir"
+    },
+    "home/sessions/.a/b": {
+      "type": "dir"
+    },
+    "home/sessions/.a/b/c": {
+      "type": "dir"
+    },
+    "home/sessions/.a/b/c/Rollout-uppercase.jsonl": {
+      "exec": false,
+      "sha256": "9105c3ffad9189c1d36d13f93cf3224bc64ef546d6e999fe89a364ccdb888ea8",
+      "type": "file"
+    },
+    "home/sessions/.a/b/c/rollout-broken.jsonl": {
+      "target": "no-such-file",
+      "type": "symlink"
+    },
+    "home/sessions/.a/b/c/rollout-file-link.jsonl": {
+      "target": "../../../../linked-file",
+      "type": "symlink"
+    },
+    "home/sessions/.a/b/c/rollout-folder.jsonl": {
+      "type": "dir"
+    },
+    "home/sessions/.a/b/c/rollout-folder.jsonl/skip": {
+      "exec": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file"
+    },
+    "home/sessions/.a/b/c/rollout-older.jsonl": {
+      "exec": false,
+      "sha256": "c4d67be6ad7afbd854ab7d5020051529b186accaa7bb1785a476dba0a4e91319",
+      "type": "file"
+    },
+    "home/sessions/.a/b/c/rollout-one.jsonl": {
+      "exec": false,
+      "sha256": "fd0d3e9a714ef03f3f750f644f5e09af6cfca2d61b16d0bdc49b66bc53d00519",
+      "type": "file"
+    },
+    "home/sessions/.a/b/c/rollout-three.jsonl": {
+      "exec": false,
+      "sha256": "6d3a92a2affad2af06e29f4ff73929ca6dd88dacb758c54404ab09d872d59735",
+      "type": "file"
+    },
+    "home/sessions/.a/b/c/rollout-two.jsonl": {
+      "exec": false,
+      "sha256": "7547bbba9aa55476cd00b65119171210523f79108e9bbd24abcc3a5689542cdb",
+      "type": "file"
+    },
+    "home/sessions/.a/b/c/rollout-wrong-suffix.jsonl.bak": {
+      "exec": false,
+      "sha256": "9105c3ffad9189c1d36d13f93cf3224bc64ef546d6e999fe89a364ccdb888ea8",
+      "type": "file"
+    },
+    "home/sessions/alias": {
+      "target": "../linked-dir",
+      "type": "symlink"
+    },
+    "home/sessions/no-read": {
+      "mode": "0o0",
+      "type": "dir",
+      "unreadable": true
+    },
+    "home/sessions/rollout-wrong-depth.jsonl": {
+      "exec": false,
+      "sha256": "9105c3ffad9189c1d36d13f93cf3224bc64ef546d6e999fe89a364ccdb888ea8",
+      "type": "file"
+    }
+  }
+}

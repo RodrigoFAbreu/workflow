@@ -1,0 +1,30 @@
+{
+  "id": "c12b-json-order-and-nonfinite",
+  "kind": "function",
+  "note": "Permissive JSON keeps nonfinite numbers and duplicate keys keep their first insertion position.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false,\"usage\":{\"z\":NaN,\"y\":Infinity,\"x\":-Infinity,\"z\":1e999},\"queued_turn_count\":NaN}"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":0,\"p\":\"\\ud83d\\ude00\",\"p\":NaN,\"q\":{\"z\":1,\"a\":2}}"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

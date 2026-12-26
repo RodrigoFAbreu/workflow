@@ -1,0 +1,1960 @@
+{
+  "id": "c12c-all-groupings",
+  "kind": "function",
+  "note": "Each grouping preserves dimension order and sorts stage rounds numerically by source.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "role"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "model"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "role,model"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "harness"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "role,harness"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "role,harness,model"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "action"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "stage"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "stage,round"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "work_item,action"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [
+            {
+              "role": null,
+              "model": null,
+              "harness": "claude",
+              "action": null,
+              "stage": "none",
+              "round": null,
+              "round_source": "workflow",
+              "work_item_id": null,
+              "review_mode": null,
+              "lowered": false,
+              "unavailable": true,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": true,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "reviewer",
+              "model": "model",
+              "harness": "claude",
+              "action": "plan.review.local",
+              "stage": "plan",
+              "round": 2,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "same-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 11,
+              "round_source": "workflow",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            {
+              "role": "worker",
+              "model": "codex",
+              "harness": "codex",
+              "action": "implementation.checkpoint",
+              "stage": "implementation",
+              "round": 3,
+              "round_source": "jobs",
+              "work_item_id": "w",
+              "review_mode": "cross-model",
+              "lowered": false,
+              "unavailable": false,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            }
+          ],
+          "review_mode"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "role"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "model"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "role,model"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "harness"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "role,harness"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "role,harness,model"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "action"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "stage"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "stage,round"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "work_item,action"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.groups",
+        "args": [
+          [],
+          "review_mode"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

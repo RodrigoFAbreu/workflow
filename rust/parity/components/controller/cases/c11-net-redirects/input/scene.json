@@ -1,0 +1,568 @@
+{
+  "credentials": {
+    "url": "http://127.0.0.1:@hub@",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 3
+  },
+  "servers": {
+    "hub": [
+      [
+        "HTTP/1.1 300 X\r\nLocation: http://127.0.0.1:@other@/api/v1/events\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 300 X\r\nLocation: /elsewhere\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 300 X\r\nLocation: http://[bad\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 301 X\r\nLocation: http://127.0.0.1:@other@/api/v1/events\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 301 X\r\nLocation: /elsewhere\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 301 X\r\nLocation: http://[bad\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 302 X\r\nLocation: http://127.0.0.1:@other@/api/v1/events\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 302 X\r\nLocation: /elsewhere\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 302 X\r\nLocation: http://[bad\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 303 X\r\nLocation: http://127.0.0.1:@other@/api/v1/events\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 303 X\r\nLocation: /elsewhere\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 303 X\r\nLocation: http://[bad\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 304 X\r\nLocation: http://127.0.0.1:@other@/api/v1/events\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 304 X\r\nLocation: /elsewhere\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 304 X\r\nLocation: http://[bad\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 307 X\r\nLocation: http://127.0.0.1:@other@/api/v1/events\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 307 X\r\nLocation: /elsewhere\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 307 X\r\nLocation: http://[bad\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 308 X\r\nLocation: http://127.0.0.1:@other@/api/v1/events\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 308 X\r\nLocation: /elsewhere\r\nContent-Length: 0\r\n\r\n"
+      ],
+      [
+        "HTTP/1.1 308 X\r\nLocation: http://[bad\r\nContent-Length: 0\r\n\r\n"
+      ]
+    ],
+    "other": [
+      "hub",
+      "hub",
+      "hub"
+    ]
+  },
+  "actions": [
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "300 other"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "300 same"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "300 bad"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "301 other"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "301 same"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "301 bad"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "302 other"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "302 same"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "302 bad"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "303 other"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "303 same"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "303 bad"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "304 other"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "304 same"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "304 bad"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "307 other"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "307 same"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "307 bad"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "308 other"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "308 same"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "308 bad"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ]
+  ]
+}

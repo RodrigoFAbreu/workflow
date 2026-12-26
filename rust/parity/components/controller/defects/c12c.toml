@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-TELEMETRY-EVENT-DOMAIN"
+kind = "divergence"
+description = "D-011: an event of more than 1000 levels in the event log of a job, which Python reads, is passed over, so a time that only it has is missing. The other events are read as in Python."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12c-event-domain-nesting"]
+
+[[defect]]
+id = "DIV-TELEMETRY-STREAM-NESTING"
+kind = "divergence"
+description = "Python counts a worker result with more than 1000 nested containers in an unused field. The existing Rust worker stream reader classifies the line as malformed under D-011, so session telemetry has no result."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12c-stream-domain-nesting"]

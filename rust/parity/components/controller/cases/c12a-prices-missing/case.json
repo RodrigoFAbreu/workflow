@@ -1,0 +1,15 @@
+{
+  "id": "c12a-prices-missing",
+  "kind": "function",
+  "note": "A missing price file names its normalized path in the file error.",
+  "function": {
+    "python": "usage_wrappers.load",
+    "rust_op": "usage_record.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "./missing//prices.json"
+  ]
+}

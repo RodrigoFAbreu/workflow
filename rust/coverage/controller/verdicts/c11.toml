@@ -1,0 +1,37 @@
+# Slice C11: `controller/notify.py`. The parity cases are
+# rust/parity/components/controller/cases/c11-*. `test_notifications_wiring.py` has no verdict: it
+# is about the callers, which are not part of this slice.
+
+["test_notify.py::ResolutionTest"]
+verdict = "mirrored"
+reason = "Every default, the layers field by field, each refusal text and the ignored names in order."
+evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-tables", "rust/parity/components/controller/cases/c11-mapping", "rust/parity/components/controller/cases/c11-resolve"]
+
+["test_notify.py::BodyTest"]
+verdict = "mirrored"
+reason = "The body with its limits and its JSON text, the context rule, the key and every identity."
+evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-body", "rust/parity/components/controller/cases/c11-context", "rust/parity/components/controller/cases/c11-key", "rust/parity/components/controller/cases/c11-identity"]
+
+["test_notify.py::SenderTest"]
+verdict = "mirrored"
+reason = "All scenarios. An event that is not one cannot be written in Rust; a panic of the sender and of the clock takes its place."
+evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-send", "rust/parity/components/controller/cases/c11-retry", "rust/parity/components/controller/cases/c11-breaker", "rust/parity/components/controller/cases/c11-queue", "rust/parity/components/controller/cases/c11-flush", "rust/parity/components/controller/cases/c11-net-hub", "rust/parity/components/controller/cases/c11-net-redirects", "rust/parity/components/controller/cases/c11-net-timeout"]
+
+["test_notify.py::InertAndRunLogTest"]
+verdict = "mirrored"
+reason = "The one line of an inert notifier, and the log of a run with its opening line."
+evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-inert", "rust/parity/components/controller/cases/c11-run-log"]
+
+["test_notify.py::CredentialsTest"]
+verdict = "mirrored"
+reason = "The order of the places, what was tried, the kill switch, the file mode, the user info of a URL, and a key that no debug text shows."
+evidence = ["rust/crates/workflow-controller/tests/notify.rs", "rust/parity/components/controller/cases/c11-credentials-order", "rust/parity/components/controller/cases/c11-credentials-files", "rust/parity/components/controller/cases/c11-redact"]
+
+["test_notify.py::IsolationGuardTest"]
+verdict = "exempt"
+reason = "It checks that the Python test package hides the user's own configuration. The Rust tests give every place as a parameter."
+
+["test_notify.py::InstalledNotifierTest"]
+verdict = "mirrored"
+reason = "Nothing happens without an installed notifier; with one, events, flushes and the summary go to it."
+evidence = ["rust/crates/workflow-controller/tests/notify.rs"]

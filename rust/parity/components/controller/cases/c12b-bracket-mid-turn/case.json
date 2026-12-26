@@ -1,0 +1,15 @@
+{
+  "id": "c12b-bracket-mid-turn",
+  "kind": "function",
+  "note": "Starting a command while a turn is open breaks the bracket before completion.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:00:00Z\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"started\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"completed\"}\n"
+  ]
+}

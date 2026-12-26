@@ -1,0 +1,201 @@
+{
+  "id": "c12c-event-log",
+  "kind": "function",
+  "note": "Event logs use Python splitlines and UTF-8 replacement, skip invalid lines, and preserve key order.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.read_events",
+        "args": [
+          "events.jsonl"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_events",
+        "args": [
+          "empty"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_events",
+        "args": [
+          "missing"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_events",
+        "args": [
+          "."
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_events",
+        "args": [
+          "empty/child"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_events",
+        "args": [
+          "a\u0000b"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_events",
+        "args": [
+          ""
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.first_event_time",
+        "args": [
+          [
+            {
+              "event": "x",
+              "at": null
+            },
+            {
+              "event": "x",
+              "at": "2026-02-13T04:05:02Z"
+            }
+          ],
+          "x"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.first_event_time",
+        "args": [
+          [
+            {
+              "event": "x",
+              "at": ""
+            },
+            {
+              "event": "x",
+              "at": "2026-02-13T04:05:02Z"
+            }
+          ],
+          "x"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.first_event_time",
+        "args": [
+          [
+            {
+              "event": "x",
+              "at": []
+            },
+            {
+              "event": "x",
+              "at": "2026-02-13T04:05:02Z"
+            }
+          ],
+          "x"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.first_event_time",
+        "args": [
+          [
+            {
+              "event": "x",
+              "at": "2026-02-13T04:05:01Z"
+            },
+            {
+              "event": "x",
+              "at": "2026-02-13T04:05:02Z"
+            }
+          ],
+          "x"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.first_event_time",
+        "args": [
+          [
+            {
+              "event": true,
+              "at": "2026-02-13T04:05:01Z"
+            },
+            {
+              "event": true,
+              "at": "2026-02-13T04:05:02Z"
+            }
+          ],
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.first_event_time",
+        "args": [
+          [
+            {
+              "event": null,
+              "at": "2026-02-13T04:05:01Z"
+            },
+            {
+              "event": null,
+              "at": "2026-02-13T04:05:02Z"
+            }
+          ],
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.first_event_time",
+        "args": [
+          [
+            {
+              "event": "x",
+              "at": "2026-02-13T04:05:01Z"
+            },
+            {
+              "event": "x",
+              "at": "2026-02-13T04:05:02Z"
+            }
+          ],
+          "y"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.first_event_time",
+        "args": [
+          [
+            42,
+            {
+              "event": "x",
+              "at": "2026-02-13T04:05:02Z"
+            }
+          ],
+          "x"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

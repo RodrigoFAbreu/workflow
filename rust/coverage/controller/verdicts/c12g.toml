@@ -1,0 +1,150 @@
+# Usage budget readers, shared record, and reservation lifecycle.
+#
+# Left without a verdict:
+# - test_usage.py::RenewalTickerTest: the renewal of a reservation at intervals is not covered here.
+#
+# The per-test inventory is in ../usage-budget-evidence.md.
+
+["test_usage.py::ClaudeReaderTest"]
+verdict = "mirrored"
+reason = "captured streams and structured rate-limit events, percent bounds, partial lines, observation time, and window expiry"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/readers.rs",
+    "rust/parity/components/controller/cases/c12d-claude-events",
+    "rust/parity/components/controller/cases/c12d-claude-sources",
+    "rust/parity/components/controller/cases/c12d-reading-builders",
+]
+
+["test_usage.py::CodexReaderTest"]
+verdict = "mirrored"
+reason = "bounded rollout discovery from explicit homes, window minutes, malformed and absent data, observation order, and jitter"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/readers.rs",
+    "rust/parity/components/controller/cases/c12d-codex-discovery",
+    "rust/parity/components/controller/cases/c12d-codex-field-types",
+]
+
+["test_usage.py::MergeTest"]
+verdict = "mirrored"
+reason = "window and observation precedence, missing values, concurrent writes, and unreadable record refusal"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/records.rs",
+    "rust/parity/components/controller/cases/c12d-load-version-newer",
+    "rust/parity/components/controller/cases/c12d-merge",
+]
+
+["test_usage.py::EvaluateTest"]
+verdict = "mirrored"
+reason = "both window thresholds, cap scopes and precedence, stale or absent readings, and provider selection"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/admission.rs",
+    "rust/parity/components/controller/cases/c12e-evaluate-caps",
+    "rust/parity/components/controller/cases/c12e-evaluate-windows",
+]
+
+["test_usage.py::LimitsTest"]
+verdict = "mirrored"
+reason = "defaults, provider-specific settings, the shared lease, and the invocation cap override"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/admission.rs",
+    "rust/parity/components/controller/cases/c12d-limits",
+]
+
+["test_usage.py::AdmissionTest"]
+verdict = "mirrored"
+reason = "atomic competition for shared headroom, hold and reservation fields, missing readings, and provider separation"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/admission.rs",
+    "rust/parity/components/controller/cases/c12f-holds",
+    "rust/parity/components/controller/cases/c12f-lifecycle",
+]
+
+["test_usage.py::RolloverLapseRenewTest"]
+verdict = "mirrored"
+reason = "window rollover, lapse and retained liability, expiry events, lease renewal and revival, abandonment, and job binding"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/admission.rs",
+    "rust/parity/components/controller/cases/c12e-evaluate-caps",
+    "rust/parity/components/controller/cases/c12e-windows",
+    "rust/parity/components/controller/cases/c12f-holds",
+    "rust/parity/components/controller/cases/c12f-lapse-revive-abandon",
+    "rust/parity/components/controller/cases/c12f-lifecycle",
+]
+
+["test_usage.py::CompleteTest"]
+verdict = "mirrored"
+reason = "measured and conservative charges, damaged and stale end figures, idempotency, release, and repository windows"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/completion.rs",
+    "rust/parity/components/controller/cases/c12e-charges",
+    "rust/parity/components/controller/cases/c12f-lifecycle",
+    "rust/parity/components/controller/cases/c12f-replay",
+    "rust/parity/components/controller/cases/c12f-reset",
+    "rust/parity/components/controller/cases/c12g-notify-lifecycle",
+]
+
+["test_usage.py::ReplayEquivalenceTest"]
+verdict = "mirrored"
+reason = "stream and replay measurements, legacy blocks, and current-window liability after rollover or lapse"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/replay.rs",
+    "rust/parity/components/controller/cases/c12f-replay",
+]
+
+["test_usage.py::MalformedRecordTest"]
+verdict = "mirrored"
+reason = "record refusal without rewriting, reading identity repair, and timestamp rules for shared and job readings"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/records.rs",
+    "rust/parity/components/controller/cases/c12d-load-missing-readings",
+    "rust/parity/components/controller/cases/c12d-load-missing-spend",
+    "rust/parity/components/controller/cases/c12d-load-null",
+    "rust/parity/components/controller/cases/c12d-validate-overlap-reservations-lapsed",
+    "rust/parity/components/controller/cases/c12d-validate-overlap-reservations-settled",
+    "rust/parity/components/controller/cases/c12d-validate-reading-percent",
+    "rust/parity/components/controller/cases/c12d-validate-reading-provider",
+    "rust/parity/components/controller/cases/c12d-validate-reading-reset",
+    "rust/parity/components/controller/cases/c12d-validate-reading-stamp",
+    "rust/parity/components/controller/cases/c12d-validate-reading-window",
+    "rust/parity/components/controller/cases/c12d-validate-reservations-baseline",
+    "rust/parity/components/controller/cases/c12d-validate-reservations-five-hour",
+    "rust/parity/components/controller/cases/c12f-lifecycle",
+    "rust/parity/components/controller/cases/c12f-replay",
+]
+
+["test_usage.py::ForecastTest"]
+verdict = "mirrored"
+reason = "defaults, per-job matching, the last twenty samples, ignored absent measurements, and history changing admission"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/records.rs",
+    "rust/parity/components/controller/cases/c12e-forecast",
+]
+
+["test_usage.py::OutstandingAndRetentionTest"]
+verdict = "mirrored"
+reason = "liability and spend, separate cap scopes, repository windows, and independent retention of ledger, settlements, and run activity"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/records.rs",
+    "rust/parity/components/controller/cases/c12e-charges",
+    "rust/parity/components/controller/cases/c12e-prune-age",
+    "rust/parity/components/controller/cases/c12e-prune-count",
+    "rust/parity/components/controller/cases/c12e-spend",
+    "rust/parity/components/controller/cases/c12f-lifecycle",
+]
+
+["test_usage.py::SweepTest"]
+verdict = "mirrored"
+reason = "terminal dispatch, replay and release across live and lapsed work, crash recovery, and duplicate-charge prevention"
+evidence = [
+    "rust/crates/workflow-controller/src/usage/tests/replay.rs",
+    "rust/parity/components/controller/cases/c12f-lifecycle",
+    "rust/parity/components/controller/cases/c12f-sweep",
+]
+
+["test_usage.py::SnapshotTest"]
+verdict = "mirrored"
+reason = "loading a missing record and maintaining a copy without writing files"
+evidence = [
+    "rust/parity/components/controller/cases/c12d-load-missing",
+    "rust/parity/components/controller/cases/c12f-sweep-read-only",
+]

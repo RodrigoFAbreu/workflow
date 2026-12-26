@@ -1,0 +1,30 @@
+{
+  "id": "c12a-codex-no-root",
+  "kind": "function",
+  "note": "Nonobject rollouts and absent root usage leave a subagent-only record with raw wall time.",
+  "function": {
+    "python": "usage_wrappers.from_codex_rollouts",
+    "rust_op": "usage_record.from_codex_rollouts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "ignored",
+      {
+        "usage": []
+      },
+      {
+        "subagent": true,
+        "usage": {
+          "total_tokens": 11
+        }
+      }
+    ]
+  ],
+  "kwargs": {
+    "model": null,
+    "wall_ms": -2
+  }
+}

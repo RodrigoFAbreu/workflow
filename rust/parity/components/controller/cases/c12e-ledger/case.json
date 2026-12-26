@@ -1,0 +1,119 @@
+{
+  "id": "c12e-ledger",
+  "kind": "function",
+  "note": "Ledger entries preserve field order, baseline, missing metadata and measured number types.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._ledger_entry",
+        "args": [
+          "job",
+          {
+            "provider": "claude",
+            "role": "worker",
+            "model": "m",
+            "repository": "project",
+            "run_id": "run1",
+            "created_at": 0,
+            "expires_at": 20000,
+            "five_hour": {
+              "amount": 5,
+              "start": 10,
+              "window_resets_at": 18001
+            },
+            "weekly": {
+              "amount": {
+                "__float__": "1.0"
+              },
+              "start": 10,
+              "window_resets_at": 500000
+            },
+            "baseline": {
+              "five_hour": {
+                "start": 10,
+                "window_resets_at": 18001
+              },
+              "weekly": {
+                "start": 10,
+                "window_resets_at": 500000
+              }
+            }
+          },
+          {
+            "__float__": "253.0"
+          }
+        ],
+        "kwargs": {
+          "end_resets": 300,
+          "five_hour": 2,
+          "weekly": null,
+          "after_five": {
+            "__float__": "2.5"
+          },
+          "after_weekly": 0,
+          "charged": 3,
+          "delta": "after_reset"
+        }
+      },
+      {
+        "op": "usage._ledger_entry",
+        "args": [
+          "old",
+          {
+            "provider": "claude",
+            "created_at": 3,
+            "five_hour": {
+              "amount": 8
+            },
+            "weekly": {
+              "amount": 9
+            }
+          },
+          70
+        ],
+        "kwargs": {
+          "end_resets": null,
+          "five_hour": null,
+          "weekly": null,
+          "after_five": null,
+          "after_weekly": null,
+          "charged": 8,
+          "delta": "unknown"
+        }
+      },
+      {
+        "op": "usage._append_ledger",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [
+              {
+                "id": "prior"
+              }
+            ],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          {
+            "id": "new",
+            "note": null
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

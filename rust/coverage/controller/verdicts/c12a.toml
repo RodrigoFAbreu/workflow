@@ -1,0 +1,36 @@
+# Usage records, price tables, and session telemetry.
+#
+# Left without a verdict:
+# - test_usage_record.py::PriceTableTest: the Rust test checks the Python review and probe
+#   defaults by name until their Rust modules supply them. Python package-data declaration
+#   and import-path checks are specific to the Python package. The Rust tests check the
+#   bundled table and load it from a copied executable.
+
+["test_usage_record.py::ClaudeConverterTest"]
+verdict = "mirrored"
+reason = "the record agrees with session telemetry across the captured streams, including missing reasoning, model inference, empty input, and repeatability"
+evidence = [
+    "rust/crates/workflow-controller/tests/usage_record.rs",
+    "rust/parity/components/controller/cases/c12a-claude-results",
+    "rust/parity/components/controller/cases/c12a-claude-results-empty",
+    "rust/parity/components/controller/cases/c12a-reasoning-missing",
+]
+
+["test_usage_record.py::CodexConverterTest"]
+verdict = "mirrored"
+reason = "the captured excerpt and grouped rollouts, skipped or missing usage, and the cache and model rules for derived cost"
+evidence = [
+    "rust/crates/workflow-controller/tests/usage_record.rs",
+    "rust/parity/components/controller/cases/c12a-codex-root-and-subagent",
+    "rust/parity/components/controller/cases/c12a-codex-no-root",
+    "rust/parity/components/controller/cases/c12a-codex-unavailable-input",
+]
+
+["test_worker_stream.py::SessionTelemetryTest"]
+verdict = "mirrored"
+reason = "the captured result events, sums and cumulative maxima, repeated figures, and missing or malformed usage"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream.rs",
+    "rust/parity/components/controller/cases/c12a-telemetry-reductions",
+    "rust/parity/components/controller/cases/c12a-telemetry-missing-results",
+]

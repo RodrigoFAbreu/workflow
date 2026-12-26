@@ -1,0 +1,35 @@
+#json
+{"results":[null,true,null,true,null,null,true],"sleeps":[],"requests":[],"now":{"__float__":"1000.0"},"logs":{"rt/notifications.jsonl":{"mode":"0o600","lines":["{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"HTTP 407\", \"event_type\": \"step_done\", \"http_status\": 407, \"idempotency_key\": \"wc-step_done-repo-407\", \"status\": \"rejected\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: RemoteDisconnected\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-dropped\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: ConnectionRefusedError\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-socks\", \"status\": \"failed\"}"],"bulk":{}}}}
+{
+ "hub": [
+  "connection",
+  [
+   "POST http://hub.invalid/api/v1/events HTTP/1.1",
+   {
+    "accept-encoding": "identity",
+    "authorization": "Bearer <KEY>",
+    "connection": "close",
+    "content-length": "189",
+    "content-type": "application/json",
+    "host": "hub.invalid",
+    "idempotency-key": "wc-step_done-repo-407"
+   },
+   "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"a title\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}}"
+  ],
+  "connection",
+  [
+   "POST http://hub.invalid/api/v1/events HTTP/1.1",
+   {
+    "accept-encoding": "identity",
+    "authorization": "Bearer <KEY>",
+    "connection": "close",
+    "content-length": "189",
+    "content-type": "application/json",
+    "host": "hub.invalid",
+    "idempotency-key": "wc-step_done-repo-dropped"
+   },
+   "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"a title\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}}"
+  ]
+ ]
+}
+keys in: []

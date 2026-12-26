@@ -1,0 +1,725 @@
+{
+  "id": "c12d-reading-builders",
+  "kind": "function",
+  "note": "Reading field order, float conversion, reset comparisons and mapping or iterable inputs.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          -253402300800,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          -253402300799,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "-253402300799.0"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          -1,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "-0.0"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          0,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "0.0"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          1,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "1.0"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          10000,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          10001,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          1000000,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "1000000.0"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "1000000.0000000001"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "253402300799.0"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          253402300799,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          253402300800,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          null,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          true,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          false,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          "2",
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          [],
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {},
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "-inf"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "inf"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          {
+            "__float__": "nan"
+          },
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          " \u0661_\u0662.\u0665 ",
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          "inf",
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          "claude",
+          "weekly",
+          "bad",
+          1,
+          {
+            "__float__": "3.0"
+          },
+          "sample"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.make_reading",
+        "args": [
+          [
+            "provider"
+          ],
+          {},
+          "2",
+          true,
+          {
+            "at": 1
+          },
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          null,
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          {
+            "percent": 60,
+            "resets_at": 300
+          },
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          {
+            "percent": 60,
+            "resets_at": 300
+          },
+          {
+            "__float__": "300.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          {
+            "percent": 60,
+            "resets_at": {
+              "__float__": "nan"
+            }
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          {
+            "resets_at": 4
+          },
+          3
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          {},
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          {
+            "percent": 5,
+            "resets_at": []
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          42,
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          [
+            1
+          ],
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          "one",
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          {
+            "percent": 5,
+            "resets_at": "b"
+          },
+          "a"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.window_percent",
+        "args": [
+          {
+            "percent": 5,
+            "resets_at": [
+              2
+            ]
+          },
+          [
+            3
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          {
+            "weekly": null,
+            "five_hour": false,
+            "other": 2
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          [
+            {
+              "window": "weekly",
+              "first": 0
+            },
+            {
+              "window": "five_hour"
+            },
+            {
+              "window": "weekly",
+              "last": 1
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          [
+            {
+              "window": 1
+            },
+            {
+              "window": {
+                "__float__": "1.0"
+              }
+            },
+            {
+              "window": true
+            },
+            {
+              "window": null
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          [
+            {
+              "window": []
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          [
+            {
+              "window": {}
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          [
+            {}
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          [
+            null
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          "x"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._by_window",
+        "args": [
+          42
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

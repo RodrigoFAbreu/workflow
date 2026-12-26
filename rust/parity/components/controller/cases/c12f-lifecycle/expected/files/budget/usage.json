@@ -1,0 +1,68 @@
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 0.0,
+      "delta": "measured",
+      "end_window_resets_at": 1000,
+      "finished_at": 110,
+      "five_hour": 0.0,
+      "five_hour_after_reset": null,
+      "id": "00000000000000000000000000000001",
+      "model": "default",
+      "provider": "claude",
+      "repository": "one/repo",
+      "reserved_five_hour": 8.0,
+      "reserved_weekly": 1.0,
+      "role": "implementer",
+      "run_id": "shared",
+      "start_window_resets_at": 1000,
+      "started_at": 100,
+      "weekly": 0.0,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {
+    "claude": {
+      "five_hour": {
+        "observed_at": 109,
+        "percent": 20,
+        "provider": "claude",
+        "resets_at": 1000,
+        "source": "fixture",
+        "window": "five_hour"
+      },
+      "weekly": {
+        "observed_at": 109,
+        "percent": 10,
+        "provider": "claude",
+        "resets_at": 605800,
+        "source": "fixture",
+        "window": "weekly"
+      }
+    }
+  },
+  "reservations": {},
+  "settled": {
+    "00000000000000000000000000000001": 110
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "one/repo": {
+          "charged": 0.0,
+          "window_resets_at": 1000
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "shared": {
+          "charged": 0.0,
+          "updated_at": 116
+        }
+      }
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,16 @@
+{
+  "id": "c12d-load-missing-spend",
+  "kind": "function",
+  "note": "A supported version must provide every section.",
+  "function": {
+    "python": "controller.usage.load_record",
+    "rust_op": "usage.load_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget"
+  ],
+  "cwd_tree": true
+}

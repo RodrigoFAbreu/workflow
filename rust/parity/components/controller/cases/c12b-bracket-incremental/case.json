@@ -1,0 +1,47 @@
+{
+  "id": "c12b-bracket-incremental",
+  "kind": "function",
+  "note": "Byte cuts before a bracket completes preserve the same final matching and settlement.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.read_stream_chunks",
+        "args": [
+          "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"w\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"w\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"started\"}\n{\"type\":\"system\",\"subtype\":\"init\"}\n{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:01:00Z\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false,\"origin\":\"é😀\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"completed\"}\n"
+        ],
+        "kwargs": {
+          "cuts": [
+            0,
+            127,
+            310
+          ],
+          "facts": {
+            "settled_wakeups": [
+              "w"
+            ]
+          }
+        }
+      },
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"w\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"w\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"started\"}\n{\"type\":\"system\",\"subtype\":\"init\"}\n{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:01:00Z\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false,\"origin\":\"é😀\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"completed\"}\n"
+        ],
+        "kwargs": {
+          "facts": {
+            "settled_wakeups": [
+              "w"
+            ]
+          }
+        }
+      }
+    ]
+  ]
+}

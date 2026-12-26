@@ -1,0 +1,452 @@
+{
+  "id": "c12d-limits",
+  "kind": "function",
+  "note": "Defaults, shared and provider settings, nullable values and invocation cap overrides.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.constants",
+        "args": [],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits",
+        "args": [],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {},
+          "claude"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {},
+          "codex"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": [
+              0
+            ],
+            "usage.pause_at_percent": {
+              "__float__": "15.0"
+            },
+            "usage.codex_pause_at_percent": 42,
+            "usage.weekly_pause_at_percent": null,
+            "usage.codex_weekly_pause_at_percent": {
+              "__float__": "83.1"
+            },
+            "usage.resume_grace_seconds": -7,
+            "usage.codex_resume_grace_seconds": 91,
+            "usage.max_wait_seconds": "wait",
+            "usage.reservation_seconds": null,
+            "usage.default_job_percent": {
+              "__float__": "-0.0"
+            },
+            "usage.codex_default_job_percent": 4,
+            "usage.default_job_weekly_percent": {
+              "__float__": "1.5"
+            },
+            "usage.codex_default_job_weekly_percent": true,
+            "usage.run_cap_percent": 11,
+            "usage.codex_run_cap_percent": {
+              "__float__": "17.0"
+            },
+            "usage.repository_cap_percent": [],
+            "usage.codex_repository_cap_percent": {
+              "cap": 1
+            }
+          },
+          "claude"
+        ],
+        "kwargs": {
+          "run_cap": {
+            "__float__": "0.0"
+          }
+        }
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {},
+            "usage.pause_at_percent": {
+              "__float__": "15.0"
+            },
+            "usage.codex_pause_at_percent": 42,
+            "usage.codex_weekly_pause_at_percent": {
+              "__float__": "83.1"
+            },
+            "usage.codex_max_wait_seconds": 10,
+            "usage.max_wait_seconds": 0,
+            "usage.codex_reservation_seconds": 19,
+            "usage.reservation_seconds": 300,
+            "usage.default_job_percent": 0,
+            "usage.codex_default_job_percent": {
+              "__float__": "5.5"
+            },
+            "usage.codex_default_job_weekly_percent": true,
+            "usage.codex_run_cap_percent": {
+              "__float__": "17.0"
+            },
+            "usage.codex_repository_cap_percent": 0
+          },
+          "codex"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": -253402300800,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": -253402300799,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "-253402300799.0"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": -1,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "-0.0"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": 0,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "0.0"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": 1,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "1.0"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": 10000,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": 10001,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": 1000000,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "1000000.0"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "1000000.0000000001"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "253402300799.0"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": 253402300799,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": 253402300800,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": null,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": true,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": false,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": "2",
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": [],
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {},
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "-inf"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "inf"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": {
+              "__float__": "nan"
+            },
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          {
+            "usage.enabled": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+            "usage.codex_pause_at_percent": 1
+          },
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.limits_from_values",
+        "args": [
+          [],
+          "claude"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

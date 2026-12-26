@@ -1,0 +1,248 @@
+{
+  "id": "c12c-row-errors-and-round-labels",
+  "kind": "function",
+  "note": "Round counters reject unhashable tuple keys and phases before row selection.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": [],
+              "work_item_id": "y"
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "no-match"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "x",
+              "work_item_id": {}
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "no-match"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "x",
+              "pre_state": {
+                "phase": {}
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "no-match"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            null,
+            {
+              "telemetry": {}
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "no-match"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            5
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "no-match"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            "record"
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "no-match"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": true,
+              "work_item_id": false,
+              "pre_state": {
+                "implementation_revision": 1
+              }
+            },
+            {
+              "target_repo": {
+                "__float__": "1.0"
+              },
+              "work_item_id": {
+                "__float__": "-0.0"
+              },
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "implementation.apply_review"
+              },
+              "pre_state": {
+                "implementation_revision": 2
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "no-match"
+        }
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          null,
+          "jobs"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          1,
+          "jobs"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          10000000000000000000000000000000000000000000000000000000000000000000000,
+          "workflow"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          -1,
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          true,
+          "jobs"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          {
+            "__float__": "0.0"
+          },
+          "jobs"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          {
+            "z": null,
+            "a": [
+              {
+                "__float__": "1.0"
+              }
+            ]
+          },
+          "other"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          [
+            false
+          ],
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          "",
+          [
+            "jobs"
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          {
+            "__float__": "-0.0"
+          },
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.round_label",
+        "args": [
+          {
+            "__float__": "-inf"
+          },
+          "jobs"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

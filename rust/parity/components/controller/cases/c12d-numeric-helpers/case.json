@@ -1,0 +1,2174 @@
+{
+  "id": "c12d-numeric-helpers",
+  "kind": "function",
+  "note": "Number and amount predicates, observation times, and exact rounding for Claude utilization.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._is_number",
+        "args": [
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_number",
+        "args": [
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._is_percent",
+        "args": [
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._number_or_none",
+        "args": [
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount",
+        "args": [
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._amount_or_none",
+        "args": [
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._string_or_none",
+        "args": [
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": -253402300800
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": -253402300799
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "-253402300799.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": -1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "-0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": 0
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "1.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": 10000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": 10001
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": 1000000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "1000000.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "1000000.0000000001"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "253402300799.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": 253402300799
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": 253402300800
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": null
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": false
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": "2"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": []
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "-inf"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "inf"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "nan"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {
+            "observed_at": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": -253402300800
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": -253402300799
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "-253402300799.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": -1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "-0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": 0
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "1.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": 10000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": 10001
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": 1000000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "1000000.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "1000000.0000000001"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "253402300799.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": 253402300799
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": 253402300800
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": null
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": false
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": "2"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": []
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "-inf"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "inf"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": {
+              "__float__": "nan"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {
+            "observed_at": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._observed",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.observed_stamp",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "-4.9e-09"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "-5e-09"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "-5.1e-09"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "1.25e-08"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "6.25e-08"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "3.90625e-05"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "0.0001171875"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "10000.000000004"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_percent",
+        "args": [
+          {
+            "__float__": "10000.000000006"
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

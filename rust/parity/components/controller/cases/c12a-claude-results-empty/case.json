@@ -1,0 +1,18 @@
+{
+  "id": "c12a-claude-results-empty",
+  "kind": "function",
+  "note": "Claude results lacking any objects yield an unknown record with the default table facts.",
+  "function": {
+    "python": "usage_wrappers.from_claude_results",
+    "rust_op": "usage_record.from_claude_results",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "ignored",
+      []
+    ]
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "c12e-epoch-local",
+  "kind": "function",
+  "note": "A naive timestamp in other time zones.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._epoch_of",
+        "args": [
+          "2024-03-10T02:30"
+        ],
+        "kwargs": {
+          "tz": "America/New_York"
+        }
+      },
+      {
+        "op": "usage._epoch_of",
+        "args": [
+          "2024-11-03T01:30"
+        ],
+        "kwargs": {
+          "tz": "America/New_York"
+        }
+      },
+      {
+        "op": "usage._epoch_of",
+        "args": [
+          "2024-11-03T01:30:00.333333"
+        ],
+        "kwargs": {
+          "tz": "America/New_York"
+        }
+      },
+      {
+        "op": "usage._epoch_of",
+        "args": [
+          "2024-01-01T00:00:00"
+        ],
+        "kwargs": {
+          "tz": "Asia/Kathmandu"
+        }
+      }
+    ]
+  ],
+  "defect": "DIV-USAGE-NAIVE-TIME"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "c12b-task-list-order",
+  "kind": "function",
+  "note": "Task discovery order and the latest sorted ownership list are independent.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "{\"type\":\"system\",\"subtype\":\"task_started\",\"task_id\":\"z\",\"task_type\":0,\"description\":\"first\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"é\"},{\"task_id\":\"a\"},{\"task_id\":\"z\"},{\"task_id\":\"\"},{\"task_id\":\"é\"}]}\n{\"type\":\"system\",\"subtype\":\"task_started\",\"task_id\":\"z\",\"task_type\":\"late\",\"description\":\"late\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[null,{},{\"task_id\":true},{\"task_id\":\"é\",\"description\":null},{\"task_id\":\"a\",\"task_type\":{}},{\"task_id\":\"é\",\"task_type\":[]}]}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"t\"}]}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":{}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}
