@@ -400,6 +400,7 @@ pub enum Signal {
     User1 = 10,
     Pipe = 13,
     Terminate = 15,
+    Child = 17,
     FileSize = 25,
 }
 
@@ -414,6 +415,15 @@ pub fn default_action(signal: Signal) -> io::Result<()> {
     // SAFETY: `action` has the C layout and outlives the call; the default action runs no code
     // of ours.
     checked(unsafe { sigaction(signal as c_int, &action, std::ptr::null_mut()) }).map(drop)
+}
+
+/// Let this process see how its programs end, whatever started it. Where SIGCHLD is ignored, the
+/// system forgets a program's exit code, and every wait for one fails with `ECHILD`. A started
+/// program would ignore it too, so it gets the default action back as well.
+///
+/// The first act of a `main`, before a program is started.
+pub fn keep_exit_codes() -> io::Result<()> {
+    default_action(Signal::Child)
 }
 
 extern "C" fn on_file_size(_signal: c_int) {}
