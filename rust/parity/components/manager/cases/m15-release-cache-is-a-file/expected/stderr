@@ -1,0 +1,4 @@
+$ --release-cache plain-file bootstrap target
+error: cannot use the release cache plain-file: [Errno 17] File exists: 'plain-file' (choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE)
+$ --release-cache plain-file doctor target
+error: could not resolve the target release: cannot use the release cache plain-file: [Errno 17] File exists: 'plain-file' (choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE)

@@ -75,10 +75,6 @@ verdict = "mirrored"
 reason = "every form of an entry and of the target's name, an empty and a missing PATH, and the other variables: the m5-child-env-* cases"
 evidence = ["rust/parity/components/manager/tools/gen_m5_cases.py", "rust/crates/workflow-platform/src/process/environment.rs"]
 
-["test_child_env.py::TestEveryChild"]
-verdict = "not-ported"
-reason = "the m6-run-path-* cases run Git with a planted one on the PATH; the release's script and the commands wait for their slices"
-
 ["test_update_plan.py::TestPlanningWritesNothing"]
 verdict = "mirrored"
 reason = "the m5-plan-only case, with a plan and a refused one, and every refusal of a plan in the m5-collision-*, m5-recorded-* and m5-release-* cases"

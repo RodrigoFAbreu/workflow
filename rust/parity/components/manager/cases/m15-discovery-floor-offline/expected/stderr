@@ -1,0 +1,11 @@
+$ --release-version 90.4.0 bootstrap target
+workflow-manager: using release 90.4.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: note: workflow 90.4.0 carries no complete `manager` block, so its downgrade guarantees and notes are not assessed; `doctor` reports an incomplete inspection
+$ --release-source absent update target
+workflow-manager: could not look for newer releases: cannot read absent: [Errno 2] No such file or directory: 'absent'; using no release known locally
+error: no usable release at or above the installed Workflow 90.4.0: could not look for newer releases (offline)
+next: connect to the network and run the command again, or point the Manager at a mirror with --release-source; a bare update never installs a release older than the installed Workflow 90.4.0
+$ --release-source absent update target --dry-run
+workflow-manager: could not look for newer releases: cannot read absent: [Errno 2] No such file or directory: 'absent'; using no release known locally
+error: no usable release at or above the installed Workflow 90.4.0: could not look for newer releases (offline)
+next: connect to the network and run the command again, or point the Manager at a mirror with --release-source; a bare update never installs a release older than the installed Workflow 90.4.0

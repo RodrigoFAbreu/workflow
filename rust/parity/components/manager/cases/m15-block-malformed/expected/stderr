@@ -1,0 +1,12 @@
+$ --release-version 90.3.0 update target
+error: manifest `manager` block: 'x' is not a version (digits separated by dots)
+next: Workflow 90.3.0's published release metadata (its manifest's `manager` block) is malformed, and a published release is never edited: use a newer Workflow release that corrects it, or a mirror that serves a corrected copy (--release-source), or install an earlier usable release: `workflow-manager --release-version VERSION update target`
+$ update target
+error: manifest `manager` block: 'x' is not a version (digits separated by dots)
+next: Workflow 90.3.0's published release metadata (its manifest's `manager` block) is malformed, and a published release is never edited: use a newer Workflow release that corrects it, or a mirror that serves a corrected copy (--release-source), or install an earlier usable release: `workflow-manager --release-version VERSION update target`
+$ --release-version 90.3.0 update target --dry-run
+error: manifest `manager` block: 'x' is not a version (digits separated by dots)
+next: Workflow 90.3.0's published release metadata (its manifest's `manager` block) is malformed, and a published release is never edited: use a newer Workflow release that corrects it, or a mirror that serves a corrected copy (--release-source), or install an earlier usable release: `workflow-manager --release-version VERSION update --dry-run target`
+$ --release-version 90.3.0 doctor target
+error: could not resolve the target release: manifest `manager` block: 'x' is not a version (digits separated by dots)
+next: Workflow 90.3.0's published release metadata (its manifest's `manager` block) is malformed, and a published release is never edited: use a newer Workflow release that corrects it, or a mirror that serves a corrected copy (--release-source), or install an earlier usable release: `workflow-manager --release-version VERSION doctor target`

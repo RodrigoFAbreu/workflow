@@ -1,0 +1,17 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ --release-version 90.4.0 bootstrap target
+bootstrapped workflow 90.4.0 (full) into target
+  7 managed files, 3 state files, 2 merged files
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)
+exit 0
+$ --release-version 90.2.0 update target
+updated target to workflow 90.2.0
+  removed .claude/commands/parity-old.md
+  added .claude/commands/parity-review.md
+  updated docs/ai-workflow/parity.schema.json
+  updated scripts/parity_state.py
+  appended .gitignore workflow entries
+  replaced managed CLAUDE.md section
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)
+exit 0

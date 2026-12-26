@@ -1,0 +1,9 @@
+$ update target --dry-run
+workflow-manager: could not fetch release 90.4.0: cannot fetch source/90.4.0/workflow-90.4.0.tar.gz: [Errno 5] Input/output error; trying an older one
+workflow-manager: using release 90.3.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ doctor target
+workflow-manager: could not fetch release 90.4.0: cannot fetch source/90.4.0/workflow-90.4.0.tar.gz: [Errno 5] Input/output error; trying an older one
+workflow-manager: using release 90.3.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ update target
+workflow-manager: could not fetch release 90.4.0: cannot fetch source/90.4.0/workflow-90.4.0.tar.gz: [Errno 5] Input/output error; trying an older one
+workflow-manager: using release 90.3.0, discovered from dir:/cwd/source: this Manager has no pin for it

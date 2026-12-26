@@ -1,0 +1,9 @@
+$ update target
+workflow-manager: using release 90.3.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: Workflow 90.4.0 needs workflow-manager 99.0.0 or newer; this is 1.23.3; to install it, upgrade the Manager first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager)
+$ --release-source later --release-cache none update target
+error: no usable release at or above the installed Workflow 90.3.0: Workflow 90.4.0 needs workflow-manager 99.0.0 or newer; this is 1.23.3
+next: upgrade the Manager to 99.0.0 or newer (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager); a bare update never installs a release older than the installed Workflow 90.3.0
+$ --release-source later --release-cache none update target --dry-run
+error: no usable release at or above the installed Workflow 90.3.0: Workflow 90.4.0 needs workflow-manager 99.0.0 or newer; this is 1.23.3
+next: upgrade the Manager to 99.0.0 or newer (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager); a bare update never installs a release older than the installed Workflow 90.3.0

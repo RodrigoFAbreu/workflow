@@ -35,10 +35,6 @@ verdict = "mirrored"
 reason = "an older release by name, then a bare update and verify, with synthetic releases: the m9b-sequence-pins-newest case"
 evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py"]
 
-["test_update_path.py::TestUpdatedRepositorySatisfiesTheFrozenSuite"]
-verdict = "not-ported"
-reason = "the tree an update leaves equals Python's (the m9b-update-* and m9b-sequence-* cases); the class runs a real release's own Python suite in that tree, which waits for cases with real releases"
-
 ["test_release_source.py::TestCache"]
 verdict = "mirrored"
 reason = "entries, hits, misses and broken entries: the m3-pinned-* and m3-discard-* cases; a stopped server: m4-mirror-stopped; the command that names an undeletable entry: m9b-bootstrap-cache-undeletable"
@@ -55,5 +51,6 @@ reason = "both sentences through the command and in hand-written records: the m9
 evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/tools/gen_m11_cases.py"]
 
 ["test_retention_policy.py::TestFollowUps"]
-verdict = "not-ported"
-reason = "the help, the invalid step, the record's time and the folder's fsync are covered; the last test also reads the page docs/retention.md, which has no Rust side yet"
+verdict = "function-covered"
+reason = "the help's refusals are in the recorded help, the step of an invalid file and the sentences of the adoption and the block in recorded output, the refused times in the timestamp and record cases, and the folder's fsync in Rust tests. The half of test_the_old_only_reads_claim_is_gone that reads docs/retention.md is not ported: that check goes on in Python's tests"
+evidence = ["rust/parity/components/manager/cases/m9a-help-adopt-retention-policy-200", "rust/parity/components/manager/cases/m11-block-invalid", "rust/parity/components/manager/cases/m11-adopt-invalid-file", "rust/parity/components/manager/cases/m11-timestamp-february-30", "rust/parity/components/manager/cases/m11-load-record-invalid", "rust/parity/components/manager/cases/m9b-adopt-both-right", "rust/parity/components/manager/cases/m11-block-adopted-both", "rust/crates/workflow-manager/src/retention_policy.rs"]

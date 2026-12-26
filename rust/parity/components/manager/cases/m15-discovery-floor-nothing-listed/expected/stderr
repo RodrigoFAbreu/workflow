@@ -1,0 +1,9 @@
+$ --release-version 90.4.0 bootstrap target
+workflow-manager: using release 90.4.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: note: workflow 90.4.0 carries no complete `manager` block, so its downgrade guarantees and notes are not assessed; `doctor` reports an incomplete inspection
+$ --release-source older update target
+error: no usable release at or above the installed Workflow 90.4.0: the release source offers no release at or above it
+next: the source was read and holds no release at or above it: point the Manager at a source that does with --release-source, or name a release with --release-version; a bare update never installs a release older than the installed Workflow 90.4.0
+$ --release-source older update target --dry-run
+error: no usable release at or above the installed Workflow 90.4.0: the release source offers no release at or above it
+next: the source was read and holds no release at or above it: point the Manager at a source that does with --release-source, or name a release with --release-version; a bare update never installs a release older than the installed Workflow 90.4.0

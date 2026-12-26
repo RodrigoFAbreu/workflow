@@ -1,0 +1,8 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ --release-dir release doctor target
+exit 2
+$ --release-dir release update target --dry-run
+exit 1
+$ --release-dir release update target
+exit 1

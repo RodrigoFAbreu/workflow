@@ -98,5 +98,44 @@ product changes them. The slice that ports the pins adds that to the shim.
 - `fixtures/web.py` gives the m4-* cases servers on ports of this machine, the same for both sides, and
   stops them with the case. GitHub is one of them: `https_proxy` and `SSL_CERT_FILE`, which every
   user has, lead `api.github.com` to a proxy of the case and name the test authority. The keys in
-  `fixtures/tls` belong to no real host; `fixtures/gen_tls.sh` wrote them.
+  `fixtures/tls` belong to no real host; `fixtures/gen_tls.sh` wrote them. `run_case.py --served` does
+  the same for a command case; both guards stay as they are.
 - `test_component.py` tests the first two, and that every command case goes through them.
+
+## Real releases
+
+`tools/compare_releases.py` is run by hand, not by CI. It takes a folder with one
+`<version>/` per published release (`SHA256SUMS`, manifest and archive), for example a copy of
+a release cache, and gives it to both Managers as `--release-source`, so nothing is downloaded.
+It goes through bootstrap, status, verify, doctor, update, downgrade, uninstall, `releases` and
+`package verify`, and compares outputs and whole trees after each step. Its docstring lists
+what it evens out.
+
+For each release that carries the retention script it also runs a preview, a confirmed and an
+unattended cleanup, with a stand-in `gh` and the archive store under a scratch `HOME`. Then it
+runs the frozen suites of the newest release in the repository the Rust Manager bootstrapped and
+in one it updated. These two kinds need Python 3.11 or later and a `--rust-target` outside the
+temporary folders, and the suites take well over an hour. A suite that falls short of its
+manifest is run in the Python Manager's repository too: the same result there is printed as a
+NOTE about the machine (a suite can need a newer Git than the one on PATH), a different one is a
+difference.
+
+```
+cargo build -p workflow-manager --bins        # in rust/
+python3 rust/parity/components/manager/tools/compare_releases.py --releases DIR [--jobs 3]
+```
+
+A full run takes a long while; `--only TEXT` (repeatable) runs the scenarios whose name starts
+with `TEXT`, and `--list` names them. A differing scenario's two repositories are kept under
+`--work`.
+
+It runs the parity program of the Rust Manager, not the shipped binary.
+
+Last compared:
+
+- all 69 published releases: 543 scenarios, 5312 steps, 0 different, 0 broken;
+- later, the newest three again: 25 scenarios, 261 steps, 0 different, 0 broken.
+
+In both runs the acceptance matrix, in `suites-bootstrapped-2.29.23` and in
+`suites-updated-2.29.22-2.29.23`, fell short of its manifest (453 run, 8 failing) in both
+Managers' repositories alike.

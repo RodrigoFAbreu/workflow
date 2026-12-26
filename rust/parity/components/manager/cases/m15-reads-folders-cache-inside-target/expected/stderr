@@ -1,0 +1,15 @@
+$ --release-cache target/new-cache status target
+error: the release cache /cwd/target/new-cache lies inside /cwd/target: the repository is never written by this command; choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE
+next: choose another cache: `workflow-manager --release-cache DIR status target`
+$ --release-cache target/new-cache verify target
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ --release-cache target/new-cache doctor target
+error: the release cache /cwd/target/new-cache lies inside /cwd/target: the repository is never written by this command; choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE
+next: choose another cache: `workflow-manager --release-cache DIR doctor target`
+$ --release-cache target/new-cache releases
+$ --release-cache target/new-cache update target --dry-run
+error: the release cache /cwd/target/new-cache lies inside /cwd/target: the repository is never written by this command; choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE
+next: choose another cache: `workflow-manager --release-cache DIR update --dry-run target`
+$ --release-cache target/new-cache update target --dry-run --force
+error: the release cache /cwd/target/new-cache lies inside /cwd/target: the repository is never written by this command; choose another with --release-cache or $WORKFLOW_MANAGER_RELEASE_CACHE
+next: choose another cache: `workflow-manager --release-cache DIR update --dry-run target`

@@ -1,0 +1,28 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ update target
+exit 1
+$ update target --dry-run
+exit 1
+$ doctor target
+exit 2
+$ --release-version 90.2.0 verify target
+target: 1 problem(s)
+  version: installed 123, release 90.2.0
+next: a release directory holding 123 is needed: run the command again with --release-dir DIR
+exit 1
+$ --release-version 90.2.0 status target
+workflow 123 (full profile) — 1 problem(s):
+  version: installed 123, release 90.2.0
+  source: package workflow-90.2.0.tar.gz from RodrigoFAbreu/workflow (sha256 918ac01cae644c15ae0f7c53d25bd3e54863b85fc4a1d2c624881571e4ca6abb) (discovered from dir:/cwd/source; no pin, verified by its SHA256SUMS)
+  work in flight: none
+next: a release directory holding 123 is needed: run the command again with --release-dir DIR; `workflow-manager doctor target` reports what an update would meet
+exit 1
+$ verify target
+exit 1
+$ status target
+workflow 123 (full profile)
+  source: package workflow-90.2.0.tar.gz from RodrigoFAbreu/workflow (sha256 918ac01cae644c15ae0f7c53d25bd3e54863b85fc4a1d2c624881571e4ca6abb) (discovered from dir:/cwd/source; no pin, verified by its SHA256SUMS)
+  installed at 2000-01-01T00:00:00Z, updated at 2000-01-01T00:00:00Z
+  work in flight: none
+exit 1

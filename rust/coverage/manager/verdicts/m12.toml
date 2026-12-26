@@ -46,8 +46,9 @@ reason = "a changed script, a release before 2.25.5, and the frozen script witho
 evidence = ["rust/parity/components/manager/cases/m12-cleanup-refused-script", "rust/parity/components/manager/cases/m12-cleanup-refused-old-release", "rust/crates/workflow-manager/tests/retention_engine.rs"]
 
 ["test_retention_cleanup.py::TestDocs"]
-verdict = "not-ported"
-reason = "the help is covered by the m9a-help-retention-cleanup-* cases; two tests read the pages docs/retention.md and docs/exit-codes.md, which have no Rust side yet"
+verdict = "exempt"
+reason = "every sentence it asks of the help is in the recorded help of retention-cleanup; the rest reads docs/retention.md and docs/exit-codes.md; the checks of the pages go on in Python's tests (D-033, condition 2)"
+evidence = ["rust/parity/components/manager/cases/m9a-help-retention-cleanup-200"]
 
 ["test_retention_run.py::TestSentence"]
 verdict = "mirrored"

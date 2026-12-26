@@ -1,5 +1,6 @@
 # retention.py up to fetch. Every class also prints the section or runs a command, so each stays open.
 
 ["test_retention_status.py::TestRealScript"]
-verdict = "not-ported"
-reason = "runs the commands with the real script: waits for cli.py"
+verdict = "function-covered"
+reason = "Run by hand: compare_releases.py runs status and doctor with each release's real script, first with no finished item and then with finished ones, on both sides. The two other tests compare Python's test fixture with the real report. compare_releases.py runs the parity program and not the shipped binary"
+evidence = ["rust/parity/components/manager/tools/compare_releases.py", "rust/parity/components/manager/README.md"]

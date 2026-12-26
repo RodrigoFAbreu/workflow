@@ -1,0 +1,24 @@
+Repository          target
+Installed release   90.1.0  (profile full, installed 2000-01-01T00:00:00Z, source package workflow-90.1.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.2.0  [discovered, not pinned]  (this Manager pins 2.3.1 ... 2.12.0)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] incomplete-inspection: the inspection could not be completed
+      work item 'odd' has governing_workflow_version '9.9', not one of 1, 2.1, 2.2
+        What to do: fix what is named and run `workflow-manager --release-cache cache doctor target` again
+      This report is not a clean bill of health.
+  [warning] gates-change: gates become automatic by default (90.2.0)
+      Synthetic: a new default gate.. With no GATE_POLICY.json the gates are satisfied by their evidence, for existing work items as well as new ones.
+      To keep human gates, commit docs/ai-workflow/GATE_POLICY.json with {"schema_version": 1, "human_approval": true} before the update; decide the policy first.
+
+Fixes that apply only to new work
+  90.2.0: Synthetic: only new items get titles.
+
+Recovery
+  1. Review the working tree by hand: this Manager offers no command for it while the Workflow data named above is incomplete.
+  2. No command that writes the repository is offered: the Workflow data problem named above needs your decision first (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand).

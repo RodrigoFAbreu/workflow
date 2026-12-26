@@ -1,0 +1,15 @@
+$ --release-dir release status target
+error: release is not a release: 'NoneType' object is not subscriptable
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release verify target
+error: release is not a release: 'NoneType' object is not subscriptable
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release doctor target
+error: could not resolve the target release: release is not a release: 'NoneType' object is not subscriptable
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release update target --dry-run
+error: release is not a release: 'NoneType' object is not subscriptable
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release update target
+error: release is not a release: 'NoneType' object is not subscriptable
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package

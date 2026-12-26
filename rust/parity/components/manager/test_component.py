@@ -159,6 +159,18 @@ class Offline(Fixture):
             self.assertEqual(done.returncode, 97, done.stderr)
             self.assertRegex(done.stderr, r"SETUP-FAILED: the network was used: socket\.getaddrinfo \S*github\.com")
 
+    def test_a_served_run_gets_a_proxy_here_and_keeps_both_guards(self):
+        served = [*RUN, "--served", "parity/synthetic", "90.1.0", "--"]
+        done = self.start(*served, "sh", "-c", 'echo "$https_proxy $WORKFLOW_MANAGER_RELEASE_SOURCE"',
+                          https_proxy="http://example.invalid")
+        self.assertRegex(done.stdout, r"\Ahttp://127\.0\.0\.1:\d+ \n\Z", done.stderr)
+        self.assertEqual(self.start(*served, "true", "--release-source", "https://github.com/{version}").returncode, 97)
+        script = "import network_guard, socket; network_guard.install(); socket.getaddrinfo('example.invalid', 1)"
+        for name in ("home", "tmp"):
+            (self.cwd / name).rmdir()
+        done = self.start(*served, sys.executable, "-c", script, PYTHONPATH=HERE / "adapters")
+        self.assertEqual(done.returncode, 97, done.stderr)
+
     def test_loopback(self):
         for host, local in (("127.0.0.1", True), ("::1", True), ("localhost", True), (None, True), (b"::1", True),
                             ("127.0.0.1.example.invalid", False), ("140.82.112.3", False), ("0.0.0.0", False)):

@@ -1,0 +1,11 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ --release-version 90.4.0 bootstrap target
+bootstrapped workflow 90.4.0 (full) into target
+  7 managed files, 3 state files, 2 merged files
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)
+exit 0
+$ --release-source absent update target
+exit 1
+$ --release-source absent update target --dry-run
+exit 1

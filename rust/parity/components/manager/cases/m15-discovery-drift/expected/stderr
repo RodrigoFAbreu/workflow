@@ -1,0 +1,8 @@
+$ bootstrap target
+$ verify target
+$ update target
+refusing to update: these release files were modified locally and would be overwritten:
+  modified: scripts/parity_state.py
+next: keep a copy of any file a `modified:` line above names, then run `workflow-manager update --force target` to replace those files with the release's; `workflow-manager update --dry-run target` previews it first
+$ update target --force
+$ verify target

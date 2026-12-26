@@ -1,0 +1,24 @@
+$ doctor target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ update target --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+refusing to update: these release files were modified locally and would be overwritten:
+  modified: .git/HEAD
+next: keep a copy of any file a `modified:` line above names, then run `workflow-manager update --force target` to replace those files with the release's; `workflow-manager update --dry-run target` previews it first
+$ update target --dry-run --force
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: using release 90.1.0, discovered from dir:/cwd/source: this Manager has no pin for it
+refusing to update: this release needs paths the repository is using for something else:
+  occupied: .git/HEAD (it leads into the repository's .git)
+next: nothing was changed, and --force cannot go past this. Where a line names a link you made, put a file or folder in its place. Where it names a path you do not know, do not trust this repository's `.workflow-manager/installation.json`
+$ update target --force
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+refusing to update: this release needs paths the repository is using for something else:
+  occupied: .git/HEAD (it leads into the repository's .git)
+next: nothing was changed, and --force cannot go past this. Where a line names a link you made, put a file or folder in its place. Where it names a path you do not know, do not trust this repository's `.workflow-manager/installation.json`
+$ uninstall target
+refusing to uninstall: the installation record names paths that the Manager must not remove:
+  occupied: .git/HEAD (it leads into the repository's .git)
+next: nothing was changed, and --force cannot go past this. Where a line names a link you made, put a file or folder in its place. Where it names a path you do not know, do not trust this repository's `.workflow-manager/installation.json`

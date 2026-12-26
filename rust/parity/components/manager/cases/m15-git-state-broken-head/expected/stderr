@@ -1,0 +1,14 @@
+$ verify target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ status target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ doctor target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ update target --dry-run
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ update target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+$ bootstrap target
+workflow-manager: using release 90.2.0, discovered from dir:/cwd/source: this Manager has no pin for it
+error: target is already managed (workflow 90.2.0 is installed)
+next: the Workflow data in target could not be inspected completely: make sure `env GIT_NO_LAZY_FETCH=1 git -C target --no-optional-locks rev-parse --git-dir` works here, or review the parts the report names by hand; this Manager prints no command that writes Workflow data, and an update is not a repair for it (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/common-problems.md#repair-workflow-data-by-hand); `workflow-manager doctor target` shows what an update would do

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Stands in front of Git in an m15-* case: notes each call, and fails the ones that hold a word: with a
+# status, by being killed, or by not ending.
+[ -n "$M15_LOG" ] && echo "$*" >> "$M15_LOG"
+for word in "$@"; do
+    if [ "$word" = "$M15_FAIL" ]; then
+        [ -n "$M15_SAY" ] && echo "$M15_SAY"
+        case ${M15_CODE:-1} in
+            killed) kill -9 $$ ;;
+            hangs) exec sleep 60 ;;
+        esac
+        exit "${M15_CODE:-1}"
+    fi
+done
+PATH=${PATH#*:} exec git "$@"

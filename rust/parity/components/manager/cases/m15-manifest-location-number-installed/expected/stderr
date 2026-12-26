@@ -1,0 +1,15 @@
+$ --release-dir release status target
+error: release holds release 99.0.0, not the requested 90.2.0
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release verify target
+error: release holds release 99.0.0, not the requested 90.2.0
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release doctor target
+error: could not resolve the target release: manifest.json at release is malformed: a location that is not text (7)
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release update target --dry-run
+error: manifest.json at release is malformed: a location that is not text (7)
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package
+$ --release-dir release update target
+error: manifest.json at release is malformed: a location that is not text (7)
+next: use an unmodified copy of the release directory, or leave --release-dir out so the Manager uses the published, checksummed package

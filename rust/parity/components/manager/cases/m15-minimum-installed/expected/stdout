@@ -1,0 +1,11 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ status target
+workflow 90.3.0 (full profile) — clean
+  source: package workflow-90.1.0.tar.gz from RodrigoFAbreu/workflow (sha256 e10c26cd444ee280f33bd88acc84c05972d3532b9438086cf00995d65f4702af) (discovered from dir:/cwd/source; no pin, verified by its SHA256SUMS)
+  work in flight: none
+next: `workflow-manager doctor target` reports what an update would meet
+exit 0
+$ verify target
+target: installation matches workflow 90.3.0
+exit 0

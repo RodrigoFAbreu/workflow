@@ -1,0 +1,7 @@
+$ --release-version 90.4.0 bootstrap target
+workflow-manager: using release 90.4.0, discovered from dir:/cwd/source: this Manager has no pin for it
+workflow-manager: note: workflow 90.4.0 carries no complete `manager` block, so its downgrade guarantees and notes are not assessed; `doctor` reports an incomplete inspection
+$ update target
+workflow-manager: could not fetch release 90.4.0: cannot fetch source/90.4.0/workflow-90.4.0.tar.gz: [Errno 5] Input/output error; trying an older one
+error: no usable release at or above the installed Workflow 90.4.0: the archive of 90.4.0 could not be fetched
+next: connect to a network that serves the release's archive, or point the Manager at a mirror that holds it with --release-source; a bare update never installs a release older than the installed Workflow 90.4.0

@@ -1,0 +1,44 @@
+not a managed repository (no .workflow-manager/installation.json)
+next: run `workflow-manager bootstrap nothing` to install the Workflow
+$ --release-version 90.4.0 bootstrap target
+bootstrapped workflow 90.4.0 (full) into target
+  7 managed files, 3 state files, 2 merged files
+next: run `workflow-manager verify target`, then review and commit what changed (`git -C target status`)
+exit 0
+$ --release-version 90.2.0 doctor target
+Repository          target
+Installed release   90.4.0  (profile full, installed <utc-now>, source package workflow-90.4.0.tar.gz (discovered from dir:/cwd/source; no pin))
+Latest available    90.3.0  [discovered, not pinned]  (this Manager pins 90.1.0 ... 90.2.0)  (90.4.0 is listed but its manifest could not be read)
+Target of this check 90.2.0  (--release-version, else latest)
+
+Work items (governing version is a protocol version, not a release)
+  none
+Config default for new work items: 2.2
+
+Findings -- inspection incomplete
+  [warning] downgrade: target 90.2.0 is older than the installed release 90.4.0
+      A downgrade is unsupported.
+      Crossing 90.3.0: Synthetic: nothing to lose.
+        Found in the current state: no signal
+      Only the current state, the retirement and activation trailer searches of HEAD's history, the amendment witnesses and plan-inputs directories were searched; the rest of Git history was not. This is not a statement that the downgrade is safe.
+      What to do: to check the update to the newest release instead, leave --release-version out: `workflow-manager doctor target`
+  [warning] dirty-tree: the working tree has uncommitted changes
+      Commit or set aside your edits first, so the update is the only diff.
+  [warning] incomplete-inspection: a release carries no compatibility data
+      Workflow 90.3.0 was published after this Manager and its `manager` block lacks gate_default_change; its downgrade guarantees and notes are not assessed.
+      What to do: read the release notes at https://github.com/RodrigoFAbreu/workflow/releases, then decide; `update` itself is not refused. A newer Manager may carry the data (https://github.com/RodrigoFAbreu/workflow-manager/blob/main/docs/update.md#update-the-manager)
+  [warning] incomplete-inspection: a release's compatibility data could not be read
+      Workflow 90.4.0's manifest could not be read: release 90.4.0's manifest asset has digest 92d841d7b40cd40433c217b2d854ddeb05ef35a54bf18b07f861b1b49fa614ab, SHA256SUMS lists a5c9b13ad85e617066d01895f8716e9dc0b488f89ee92b7bce593f0dcc4bdfb3. Its downgrade guarantees and notes cannot be assessed.
+      What to do: connect to the network, or point --release-source at a mirror that holds the release's manifest, then run the check again; `update` itself is not refused
+  [note] not-verified: the installed release could not be resolved
+      Local edits to release files are still detected from the install record. This Manager cannot compare the installation with the installed release's published package (offline, the release is not pinned, or its package failed verification), the comparison `workflow-manager verify` makes. `workflow-manager verify target` makes that comparison, or prints why it cannot.
+
+Fixes that apply only to new work
+  none
+
+Recovery
+  1. Before the update: make sure the tree is clean, or the edits are committed, and update on a branch.
+       git -C target status --short
+  2. No update command is offered: the target is older than the installed release, and a downgrade is unsupported.
+  3. No undo command: the tree has uncommitted changes, so an undo would discard them too.
+exit 1

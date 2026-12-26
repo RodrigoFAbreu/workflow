@@ -20,6 +20,11 @@ machine is usable for temporary files; --file-limit BYTES lets no file grow beyo
 the command with its stderr closed. An argument of COMMAND or --env that starts with `b:` holds
 `\\xNN` escapes of bytes.
 
+--inside PATH runs the command in that folder. --path ENTRY puts ENTRY in front of its PATH; {CWD} in
+it is the case's working directory. --served REPOSITORY VERSION[,VERSION...] gives the command no
+release source, so that it uses the default one, and answers it as GitHub does, from this machine
+(`m15_web.py`).
+
 A file of the case's own `input/` wins over the same file of a state, and --remove PATH deletes
 one: the target has drifted from its commit then. --committed puts that into the commit, and
 --no-git makes no repository.
@@ -41,6 +46,10 @@ by `exit N`; the case exits with the last status.
 
 --still checks the command itself: STILL says whether target/ with its .git, cache/ and home/ are as
 before, to the bytes, the modes, the links and the modification times of the files.
+
+--directories gives every folder of target/, .git included, an old modification time before each
+run of the Manager, and FOLDERS says whether one has another afterwards: a file that was made and
+removed again shows there.
 
 --scrub replaces what differs between two runs, in the output and in the files the command left:
 the working directory by /cwd, the random part of a temporary file's name by <random> and every
@@ -227,6 +236,17 @@ def exact(cwd):
     return found
 
 
+def folders(root):
+    """{path: modification time} of every folder of a tree."""
+    return {directory: os.lstat(directory).st_mtime_ns for directory, _, _ in os.walk(os.fsencode(root))}
+
+
+def aged(root):
+    for directory in folders(root):
+        os.utime(directory, ns=(10**18, 10**18))
+    return folders(root)
+
+
 def numbered(match):
     if match[2] not in RUNS:
         RUNS.append(match[2])
@@ -263,11 +283,11 @@ def limit_files(size):
     resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
 
 
-def read_until_closed(command, env, cwd, name):
+def read_until_closed(command, place, cwd, name):
     """The run with a reader of its stdout or stderr that stops when it is told."""
     other = "stderr" if name == "stdout" else "stdout"
     with tempfile.TemporaryFile() as whole:
-        process = subprocess.Popen(command, env=env, **{name: subprocess.PIPE, other: whole})
+        process = subprocess.Popen(command, **place, **{name: subprocess.PIPE, other: whole})
         stream, data = getattr(process, name), b""
         os.set_blocking(stream.fileno(), False)
         while process.poll() is None:
@@ -298,24 +318,26 @@ def list_folder(root):
 def invoke(args, command, env, cwd, still):
     """One run of the Manager, with its output passed on."""
     before = exact(cwd) if still else None
+    old = aged(cwd / "target") if args.directories else None
+    place = {"env": env, "cwd": args.inside}
     sys.stdout.flush()
     if args.full_stdout:
         with open("/dev/full", "wb") as stdout:
-            done = subprocess.run(command, env=env, stdout=stdout, stderr=subprocess.PIPE)
+            done = subprocess.run(command, **place, stdout=stdout, stderr=subprocess.PIPE)
     elif args.closed_stdout:
         reader, writer = os.pipe()
         os.close(reader)
         try:
-            done = subprocess.run(command, env=env, stdout=writer, stderr=subprocess.PIPE)
+            done = subprocess.run(command, **place, stdout=writer, stderr=subprocess.PIPE)
         finally:
             os.close(writer)
     elif args.closing_stdout:
-        done = read_until_closed(command, env, cwd, "stdout")
+        done = read_until_closed(command, place, cwd, "stdout")
     elif args.closing_stderr:
-        done = read_until_closed(command, env, cwd, "stderr")
+        done = read_until_closed(command, place, cwd, "stderr")
     elif args.interruptible:
         # Whatever started this program may ignore the signal.
-        process = subprocess.Popen(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        process = subprocess.Popen(command, **place, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))
         put(cwd / "pid.new", str(process.pid).encode(), 0o644)
         (cwd / "pid.new").rename(cwd / "pid")
@@ -324,17 +346,20 @@ def invoke(args, command, env, cwd, still):
         (cwd / "pid").unlink()
     elif args.full_stderr:
         with open("/dev/full", "wb") as stderr:
-            done = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=stderr)
+            done = subprocess.run(command, **place, stdout=subprocess.PIPE, stderr=stderr)
     elif args.without_stderr:
-        done = subprocess.run(command, env=env, stdout=subprocess.PIPE, preexec_fn=lambda: os.close(2))
+        done = subprocess.run(command, **place, stdout=subprocess.PIPE, preexec_fn=lambda: os.close(2))
     else:
         limit = 0 if args.no_room else args.file_limit
-        done = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        done = subprocess.run(command, **place, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                               preexec_fn=None if limit is None else lambda: limit_files(limit))
     for stream, data in ((sys.stdout, done.stdout), (sys.stderr, done.stderr)):
         stream.flush()
         stream.buffer.write(scrubbed(data, cwd) if args.scrub and data else data or b"")
         stream.flush()
+    if args.directories:
+        with open(cwd / "FOLDERS", "a", encoding="utf-8") as report_file:
+            report_file.write("unchanged\n" if folders(cwd / "target") == old else "changed\n")
     if still:
         now = exact(cwd)
         changed = sorted(os.fsdecode(os.path.relpath(p, os.fsencode(cwd))) for p in before.keys() | now.keys()
@@ -374,10 +399,20 @@ def run(args):
         command = [m9a_steps.decoded(argument) for argument in command]
         assignments = [m9a_steps.decoded(assignment) for assignment in assignments]
     env.update(assignment.split("=", 1) for assignment in assignments)
+    if args.path is not None:
+        env["PATH"] = args.path.replace("{CWD}", str(cwd)) + ":" + env["PATH"]
+
+    def start(words, still):
+        if not args.served:
+            return invoke(args, words, env, cwd, still)
+        import m15_web  # beside this file
+
+        with m15_web.github(*args.served, env) as served:
+            return invoke(args, words, served, cwd, still)
 
     watched = [cwd / "source", cwd / "release", cwd / "target/.git", *(cwd / "cache" / v for v in args.cache)]
     before = [digests(root) for root in watched]
-    status = invoke(args, command, env, cwd, args.still)
+    status = start(command, args.still)
     for text in args.then:
         kind, *words = json.loads(text)
         if kind in ("run", "still"):
@@ -387,7 +422,7 @@ def run(args):
             require_local(then, env)
             for stream in (sys.stdout, sys.stderr):
                 print("$", " ".join(words), file=stream, flush=True)
-            status = invoke(args, then, env, cwd, kind == "still")
+            status = start(then, kind == "still")
             print("exit", status, flush=True)
         else:
             import m9a_steps
@@ -432,11 +467,15 @@ def main(argv=None):
     parser.add_argument("--no-git", action="store_true")
     parser.add_argument("--step", action="append", default=[], metavar="JSON")
     parser.add_argument("--env", action="append", default=[], metavar="NAME=VALUE")
+    parser.add_argument("--inside", metavar="PATH")
+    parser.add_argument("--path", metavar="ENTRY")
+    parser.add_argument("--served", nargs=2, metavar=("REPOSITORY", "VERSIONS"))
     parser.add_argument("--discard", action="append", default=[], metavar="PATH")
     parser.add_argument("--full-stdout", action="store_true")
     parser.add_argument("--then", action="append", default=[], metavar="JSON")
     parser.add_argument("--program", type=int, default=0, metavar="N")
     parser.add_argument("--still", action="store_true")
+    parser.add_argument("--directories", action="store_true")
     parser.add_argument("--scrub", action="store_true")
     parser.add_argument("--closed-stdout", action="store_true")
     parser.add_argument("--closing-stdout", action="store_true")
