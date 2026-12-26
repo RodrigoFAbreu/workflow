@@ -1,0 +1,526 @@
+{
+  "setup": [
+    {
+      "write": "sticky/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "sticky/jobs/1.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"/other\",\"work_item_id\":\"demo\",\"created_at\":\"9\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "sticky/jobs/2.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"other\",\"created_at\":\"9\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "sticky/jobs/3.json",
+      "text": "{\"kind\":\"worker\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"9\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "sticky/jobs/4.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"9\",\"job_id\":[],\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "sticky/jobs/5.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":9,\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "sticky/jobs/6.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":null}"
+    },
+    {
+      "write": "failed/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"},\"status\":\"FAILED\"}"
+    },
+    {
+      "write": "no-evidence/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "no-evidence/jobs/1.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"3\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":null}"
+    },
+    {
+      "write": "older-id/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "older-id/jobs/1.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"1\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":null}"
+    },
+    {
+      "write": "other-code/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"other\"}}"
+    },
+    {
+      "write": "null-review/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":null,\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "different-stage/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "different-stage/jobs/1.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"2\",\"review\":{\"stage\":\"implementation\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "different-state/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"earlier\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "different-signal/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,true,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "numeric-signal/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",1,0,0]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "tie-stop/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "tie-stop/jobs/1.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":null,\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "tie-continue/jobs/0.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":null,\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "tie-continue/jobs/1.json",
+      "text": "{\"kind\":\"review\",\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"review\":{\"stage\":\"plan\",\"state_identity\":\"state\",\"signal_key\":[\"warn\",true,false,false]},\"reconciliation_evidence\":{\"code\":\"DistinctReviewerModelsRequired\"}}"
+    },
+    {
+      "write": "sticky/jobs/corrupt.json",
+      "text": "{"
+    },
+    {
+      "link": "sticky/jobs/linked.json",
+      "to": "0.json"
+    }
+  ],
+  "calls": [
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "unseen",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "sticky",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "failed",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "no-evidence",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "older-id",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "other-code",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "null-review",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "different-stage",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "different-state",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "different-signal",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "numeric-signal",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "tie-stop",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "tie-continue",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": null,
+          "runtime": "sticky",
+          "stage": "plan",
+          "state_identity": "state",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_review_stop",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "sticky",
+          "stage": "plan",
+          "signal_key": [
+            "warn",
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_stop_message",
+      "args": [
+        {
+          "mode": "auto",
+          "stage": "plan"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.sticky_stop_message",
+      "args": [
+        {
+          "mode": "single-provider",
+          "stage": "implementation"
+        }
+      ],
+      "record": false
+    }
+  ]
+}

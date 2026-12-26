@@ -1,0 +1,27 @@
+[[defect]]
+id = "DIV-CONTROLLER-RESUME-SURROGATES"
+kind = "divergence"
+description = "D-006: a Rust text holds no lone surrogate, so Rust cannot read a job file that has one. It cannot tell whose job it is or whether its worker runs. `resume` stops at the file and `resume --abandon` refuses it; both name the file, which the operator removes by hand once nothing of the job runs. Under a drifted installation such a file is no job that the drift decides. Python reads the record."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21l-surrogates"]
+
+[[defect]]
+id = "DIV-CONTROLLER-RESUME-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. `resume` stops at a deeper job file and `resume --abandon` refuses it; both name the file, which the operator removes by hand once nothing of the job runs. Python reads the record."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21l-nesting"]
+
+[[defect]]
+id = "DIV-CONTROLLER-RESUME-NOT-UTF-8"
+kind = "divergence"
+description = "D-007: records, messages and commands name the target and the runtime root as text. `resume` and `resume --abandon` refuse by name, before they read or write anything, a target or a runtime root whose path is not UTF-8, and a JOB_ID that is not. Python fails at the first query of Git for such a target, works with such a runtime root, and gives up such a job: the new record then has a `job_id` with a lone surrogate, which Rust could not read (D-006)."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21l-not-utf-8"]
+
+[[defect]]
+id = "DIV-CONTROLLER-RESUME-DROPPED-RELEASES"
+kind = "divergence"
+description = "D-031: the port has no table of the transitions of Workflow 2.5.1 and 2.6.0. An open record without the orchestration protocol whose worker is gone ends FAILED with the reason `workflow_release_changed`, also when that old release is still installed, where Python judges the job by the table, and when the table does not have the step, where Python fails with an AssertionError and the record stays open."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21l-old-table"]

@@ -1,0 +1,1625 @@
+== jobusage.settle: each way to end
+#json, a list
+   ["t-declined", "declined", "unknown"]
+   ["t-gate", "gate", "unknown"]
+   ["t-handoff", "handoff", "unknown"]
+   ["t-incomplete", "incomplete", "unknown"]
+   ["t-interrupted", "interrupted", "unknown"]
+   ["t-never", "never", "not_started"]
+   ["t-open", "open", "unknown"]
+   ["t-pending", "pending", "charged"]
+   ["t-refused", "refused", "not_started"]
+   600 jobs/declined/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "declined", "seq": 5, "token": "t-declined", "v": 1}
+   644 jobs/declined.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -10 +10,5 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -20,0 +25,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/gate/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "gate", "seq": 5, "token": "t-gate", "v": 1}
+   644 jobs/gate.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -10 +10,5 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -20,0 +25,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/handoff/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "handoff", "seq": 5, "token": "t-handoff", "v": 1}
+   644 jobs/handoff.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -10 +10,5 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -20,0 +25,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/incomplete/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:08Z", "event": "usage_accounted", "job_id": "incomplete", "seq": 5, "token": "t-incomplete", "v": 1}
+   644 jobs/incomplete.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -13 +13,5 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -23,0 +28,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/interrupted/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:09Z", "event": "usage_accounted", "job_id": "interrupted", "seq": 5, "token": "t-interrupted", "v": 1}
+   644 jobs/interrupted.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -10 +10,5 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -20,0 +25,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/never/events.jsonl
+      {"action": "not_started", "at": "2026-01-02T03:04:10Z", "event": "usage_accounted", "job_id": "never", "seq": 5, "token": "t-never", "v": 1}
+   644 jobs/never.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+   600 jobs/open/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:11Z", "event": "usage_accounted", "job_id": "open", "seq": 5, "token": "t-open", "v": 1}
+   644 jobs/open.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -10 +10,5 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -20,0 +25,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/pending/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:12Z", "event": "usage_accounted", "job_id": "pending", "seq": 5, "token": "t-pending", "v": 1}
+   644 jobs/pending.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 jobs/refused/events.jsonl
+      {"action": "not_started", "at": "2026-01-02T03:04:13Z", "event": "usage_accounted", "job_id": "refused", "seq": 5, "token": "t-refused", "v": 1}
+   644 jobs/refused.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -13 +13 @@
+      -    "accounting": "open",
+      +    "accounting": "done",
+   644 usage.json
+      @@ -3,22 +3,9 @@
+      -  "ledger": [],
+      -  "readings": {},
+      -  "reservations": {
+      -    "t-declined": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "declined",
+      +  "ledger": [
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-declined",
+      @@ -27 +13,0 @@
+      -      "renewed_at": 1759999000,
+      @@ -28,0 +15,2 @@
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      @@ -30 +17,0 @@
+      -      "rolled_over": 0,
+      @@ -32,4 +19,144 @@
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-gate",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-handoff",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-incomplete",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-interrupted",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-open",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-pending",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      +  "readings": {},
+      +  "reservations": {},
+      +  "settled": {
+      +    "t-declined": 1760000000.0,
+      +    "t-gate": 1760000000.0,
+      +    "t-handoff": 1760000000.0,
+      +    "t-incomplete": 1760000000.0,
+      +    "t-interrupted": 1760000000.0,
+      +    "t-open": 1760000000.0,
+      +    "t-pending": 1760000000.0
+      +  },
+      +  "spend": {
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 53.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      @@ -38,9 +165,5 @@
+      -    "t-gate": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 53.0,
+      +          "updated_at": 1760000000.0
+      @@ -48,244 +170,0 @@
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "gate",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-handoff": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "handoff",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-incomplete": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "incomplete",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-interrupted": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "interrupted",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-never": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "never",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-open": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "open",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-pending": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "pending",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-refused": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "refused",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      @@ -295,5 +173,0 @@
+      -  "settled": {},
+      -  "spend": {
+      -    "repository": {},
+      -    "run": {}
+      -  },
+   600 usage.lock
+== jobusage.settle: a second time
+#json, a list
+== jobusage.settle: jobs that have not ended
+#json, a list
+   600 usage.lock
+== jobusage.settle: reservations without a record
+#json, a list
+   ["m-0", "gone", "not_started"]
+   ["m-1", "a/b", "not_started"]
+   ["m-2", ".", "not_started"]
+   ["m-3", "..", "not_started"]
+   644 usage.json
+      @@ -3,136 +2,0 @@
+      -    "m-0": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1759999990,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "gone",
+      -      "lapsed_at": 1759999990,
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "reason": "lease_expired",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "m-1": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1759999990,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "a/b",
+      -      "lapsed_at": 1759999990,
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "reason": "lease_expired",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "m-2": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1759999990,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": ".",
+      -      "lapsed_at": 1759999990,
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "reason": "lease_expired",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "m-3": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1759999990,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "..",
+      -      "lapsed_at": 1759999990,
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "reason": "lease_expired",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+   600 usage.lock
+== jobusage.settle: a lease that ends now
+#json, a list
+   ["t1", "gone", "not_started"]
+   600 usage-events.jsonl
+      {"at": "2025-10-09T08:53:20+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "t1", "window": null}
+   644 usage.json
+      @@ -5,34 +5 @@
+      -  "reservations": {
+      -    "t1": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760000000,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "gone",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    }
+      -  },
+      +  "reservations": {},
+   600 usage.lock
+== jobusage.settle: a second time
+#json, a list
+== jobusage.settle: records that cannot be read
+#json, a list
+   600 usage.lock
+== jobusage.settle: blocks of every shape
+#json, a list
+   ["t-empty-block", "empty-block", "unknown"]
+   ["t-empty-pending", "empty-pending", "charged"]
+   ["t-empty-text", "empty-text", "unknown"]
+   ["t-list-block", "list-block", "unknown"]
+   ["t-no-block", "no-block", "unknown"]
+   ["t-no-token", "no-token", "charged"]
+   ["t-null-block", "null-block", "unknown"]
+   ["t-null-state", "null-state", "unknown"]
+   ["t-odd-state", "odd-state", "unknown"]
+   ["t-other-token", "other-token", "charged"]
+   ["t-zero", "zero", "unknown"]
+   600 jobs/empty-pending/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "empty-pending", "seq": 5, "token": "t-empty-pending", "v": 1}
+   644 jobs/empty-pending.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -10,2 +10,8 @@
+      -    "accounting": "pending",
+      -    "token": "t-empty-pending"
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      +    "token": "t-empty-pending",
+      +    "weekly": null,
+      +    "weekly_after_reset": null
+   600 jobs/null-state/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:06Z", "event": "usage_accounted", "job_id": "null-state", "seq": 5, "token": "t-null-state", "v": 1}
+   644 jobs/null-state.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -10 +10,3 @@
+      -    "accounting": null,
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -12,0 +15,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -25,0 +30,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   600 jobs/odd-state/events.jsonl
+      {"action": "unknown", "at": "2026-01-02T03:04:07Z", "event": "usage_accounted", "job_id": "odd-state", "seq": 5, "token": "t-odd-state", "v": 1}
+   644 jobs/odd-state.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -10,3 +10,3 @@
+      -    "accounting": [
+      -      "pending"
+      -    ],
+      +    "accounting": "done",
+      +    "charged": 8,
+      +    "delta": "unknown",
+      @@ -14,0 +15,2 @@
+      +    "five_hour": null,
+      +    "five_hour_after_reset": null,
+      @@ -27,0 +30,2 @@
+      +    "weekly": null,
+      +    "weekly_after_reset": null,
+   644 usage.json
+      @@ -3 +3,222 @@
+      -  "ledger": [],
+      +  "ledger": [
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-empty-block",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-empty-pending",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-empty-text",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-list-block",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-no-block",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 4.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 4.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-no-token",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-null-block",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-null-state",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-odd-state",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-other-token",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 8,
+      +      "delta": "unknown",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t-zero",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      @@ -37,5 +258,20 @@
+      -    },
+      -    "t-empty-block": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      +    }
+      +  },
+      +  "settled": {
+      +    "t-empty-block": 1760000000.0,
+      +    "t-empty-pending": 1760000000.0,
+      +    "t-empty-text": 1760000000.0,
+      +    "t-list-block": 1760000000.0,
+      +    "t-no-block": 1760000000.0,
+      +    "t-no-token": 1760000000.0,
+      +    "t-null-block": 1760000000.0,
+      +    "t-null-state": 1760000000.0,
+      +    "t-odd-state": 1760000000.0,
+      +    "t-other-token": 1760000000.0,
+      +    "t-zero": 1760000000.0
+      +  },
+      +  "spend": {
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 81.0,
+      @@ -43,4 +278,0 @@
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      @@ -48,20 +279,0 @@
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "empty-block",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      @@ -70,9 +282,5 @@
+      -    "t-empty-pending": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 81.0,
+      +          "updated_at": 1760000000.0
+      @@ -80,308 +287,0 @@
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "empty-pending",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-empty-text": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "empty-text",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-list-block": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "list-block",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-no-block": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "no-block",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-no-token": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "no-token",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-null-block": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "null-block",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-null-state": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "null-state",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-odd-state": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "odd-state",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-other-token": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "other-token",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      -      }
+      -    },
+      -    "t-zero": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "zero",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      @@ -391,5 +290,0 @@
+      -  "settled": {},
+      -  "spend": {
+      -    "repository": {},
+      -    "run": {}
+      -  },
+   600 usage.lock
+== jobusage.settle: a second time
+#json, a list
+== jobusage.settle: a job that cannot be read, a week later: the budget itself charges it
+#json, a list
+   ["t2", "job-2", "charged"]
+   600 jobs/job-2/events.jsonl
+      {"action": "charged", "at": "2026-01-02T03:04:05Z", "event": "usage_accounted", "job_id": "job-2", "seq": 5, "token": "t2", "v": 1}
+   644 jobs/job-2.json
+      @@ -2 +2 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+      @@ -9 +9,3 @@
+      -    "accounting": "pending",
+      +    "accounting": "done",
+      +    "charged": 5.0,
+      +    "delta": "measured",
+      @@ -11,0 +14,2 @@
+      +    "five_hour": 5.0,
+      +    "five_hour_after_reset": null,
+      @@ -24,0 +29,2 @@
+      +    "weekly": 1.0,
+      +    "weekly_after_reset": null,
+   600 usage-events.jsonl
+      {"at": "2025-10-09T08:53:20+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "t1", "window": null}
+      {"at": "2025-10-09T08:53:20+00:00", "event": "usage_reservation_abandoned", "forecast": null, "percent": null, "provider": "claude", "reason": "abandoned", "repository": "/r", "resume_at": null, "run_id": "run-1", "token": "t1", "window": null}
+   644 usage.json
+      @@ -3,22 +3,9 @@
+      -  "ledger": [],
+      -  "readings": {},
+      -  "reservations": {
+      -    "t1": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      -        }
+      -      },
+      -      "created_at": 1759222400,
+      -      "expires_at": 1759308800,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "text",
+      +  "ledger": [
+      +    {
+      +      "charged": 8,
+      +      "delta": "abandoned",
+      +      "end_window_resets_at": null,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": null,
+      +      "five_hour_after_reset": null,
+      +      "id": "t1",
+      @@ -27 +13,0 @@
+      -      "renewed_at": 1759308800,
+      @@ -28,0 +15,2 @@
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      @@ -30 +17,0 @@
+      -      "rolled_over": 0,
+      @@ -32,4 +19,39 @@
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759222400,
+      +      "weekly": null,
+      +      "weekly_after_reset": null
+      +    },
+      +    {
+      +      "charged": 5.0,
+      +      "delta": "measured",
+      +      "end_window_resets_at": 1760003600,
+      +      "finished_at": 1760000000.0,
+      +      "five_hour": 5.0,
+      +      "five_hour_after_reset": null,
+      +      "id": "t2",
+      +      "model": "m",
+      +      "provider": "claude",
+      +      "repository": "/r",
+      +      "reserved_five_hour": 8,
+      +      "reserved_weekly": 1,
+      +      "role": "implementer",
+      +      "run_id": "run-1",
+      +      "start_window_resets_at": 1760003600,
+      +      "started_at": 1759999000,
+      +      "weekly": 1.0,
+      +      "weekly_after_reset": null
+      +    }
+      +  ],
+      +  "readings": {},
+      +  "reservations": {},
+      +  "settled": {
+      +    "t1": 1760000000.0,
+      +    "t2": 1760000000.0
+      +  },
+      +  "spend": {
+      +    "repository": {
+      +      "claude": {
+      +        "/r": {
+      +          "charged": 13.0,
+      +          "window_resets_at": 1760003600
+      +        }
+      @@ -38,9 +60,5 @@
+      -    "t2": {
+      -      "baseline": {
+      -        "five_hour": {
+      -          "start": 10,
+      -          "window_resets_at": 1760003600
+      -        },
+      -        "weekly": {
+      -          "start": 2,
+      -          "window_resets_at": 1760500000
+      +    "run": {
+      +      "claude": {
+      +        "run-1": {
+      +          "charged": 13.0,
+      +          "updated_at": 1760000000.0
+      @@ -48,20 +65,0 @@
+      -      },
+      -      "created_at": 1759999000,
+      -      "expires_at": 1760006200,
+      -      "five_hour": {
+      -        "amount": 8,
+      -        "start": 10,
+      -        "window_resets_at": 1760003600
+      -      },
+      -      "job_id": "job-2",
+      -      "model": "m",
+      -      "provider": "claude",
+      -      "renewed_at": 1759999000,
+      -      "repository": "/r",
+      -      "role": "implementer",
+      -      "rolled_over": 0,
+      -      "run_id": "run-1",
+      -      "weekly": {
+      -        "amount": 1,
+      -        "start": 2,
+      -        "window_resets_at": 1760500000
+      @@ -71,5 +68,0 @@
+      -  "settled": {},
+      -  "spend": {
+      -    "repository": {},
+      -    "run": {}
+      -  },
+   600 usage.lock
+== jobusage.settle: nothing to settle
+#json, a list
+   600 usage.lock

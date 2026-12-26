@@ -1,0 +1,75 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"scan": [[], false]}]
+refused {"class": "LifecycleWorkerUnverifiableError", "code": "LIFECYCLE_WORKER_UNVERIFIABLE", "message": "job job1's Codex worker processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone", "evidence": {"job_id": "job1"}}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"scan": [[{"pid": 4194300, "start_ticks": 5, "source": "ownership_tag", "cmdline": ["x"]}], false]}]
+refused {"class": "LifecycleWorkerActiveError", "code": "LIFECYCLE_WORKER_ACTIVE", "message": "job job1's Codex worker process group could not be ended (pids 4194300); nothing was reconciled", "evidence": {"job_id": "job1", "owned_processes": [{"pid": 4194300, "start_ticks": 5, "source": "ownership_tag", "cmdline": ["x"]}]}}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok "tree"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"scan": [[], true]}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1"]
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs heads/trunk "
+ok "644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok ""

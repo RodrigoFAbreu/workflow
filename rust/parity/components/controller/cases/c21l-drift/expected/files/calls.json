@@ -1,0 +1,24 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "no job", "records": {}, "given": {"drift": "the installation has drifted"}},
+  {"note": "the scripts are the same", "records": {"a": {"base": "launched"}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "the scripts changed", "records": {"a": {"base": "launched"}, "b": {"base": "completed"}, "c": {"base": "planned"}, "d": {"base": "finished"}}, "given": {"drift": "the installation has drifted"}, "sh": "echo '#' >> repo/scripts/workflow_protocol.py"},
+  {"note": "one of two changed", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "b": {"base": "launched"}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "a script is gone", "records": {"a": {"base": "completed", "set": {"worker_outcome": "FAILURE"}}}, "given": {"drift": "the installation has drifted"}, "sh": "rm repo/scripts/workflow_protocol.py"},
+  {"note": "a script is new", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {}}}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "two scripts", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00", "scripts/gone.py": "11"}}}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "no installation record", "records": {"a": {"base": "launched"}}, "given": {"drift": "the installation has drifted"}, "sh": "rm repo/.workflow-manager/installation.json"},
+  {"note": "digests of another type", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": [1]}}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "no digests", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"absent": true}}}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "a review alone", "records": {"a": {"base": "review"}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "a review beside a changed job", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "b": {"base": "review"}, "c": {"base": "functional"}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "a changed job of another target", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}, "target_repo": "$root/other"}}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "a changed job beside a broken file", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}, "given": {"drift": "the installation has drifted"}, "files": {"rt/jobs/b.json": "{"}},
+  {"note": "a changed job beside a link", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}, "given": {"drift": "the installation has drifted"}, "sh": "ln -s a.json rt/jobs/b.json"},
+  {"note": "a changed job of a newer Controller", "records": {"a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}, "controller_generation": 6}}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "a status that is a list", "records": {"a": {"base": "launched", "set": {"status": [1]}}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "Codex jobs", "records": {"a": {"base": "worker", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "b": {"base": "worker_done", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "c": {"base": "carry", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}, "codex_carry": {"stage": "preparing", "role": "apply-plan-review"}}}, "d": {"base": "codex_review", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "e": {"base": "worker", "set": {"status": "PLANNED", "protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}, "given": {"drift": "the installation has drifted"}, "sh": "for j in a b c d; do mkdir -p rt/worker/$j/codex-home rt/worker/$j/tree; echo '{\"tokens\": \"new\"}' > rt/worker/$j/codex-home/auth.json; done", "look": "cat operator/auth.json"},
+  {"note": "a script is a link to its own text", "given": {"drift": "the installation has drifted"}, "records": {"a": {"base": "launched"}}, "sh": "cd repo/scripts; mv workflow_protocol.py ../../kept.py; ln -s ../../kept.py workflow_protocol.py"}
+ ]
+}

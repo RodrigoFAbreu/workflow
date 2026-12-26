@@ -1,0 +1,20 @@
+{
+ "id": "c13c-supervision-constants",
+ "kind": "function",
+ "note": "The intervals, limits and states of the supervision.",
+ "function": {
+  "python": "worker_wrappers.batch",
+  "rust_op": "worker.batch",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   [
+    "supervision_constants",
+    []
+   ]
+  ]
+ ]
+}

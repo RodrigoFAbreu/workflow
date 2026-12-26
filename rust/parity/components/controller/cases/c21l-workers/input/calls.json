@@ -1,0 +1,26 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the worker runs", "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w"}}}, "b": {"base": "planned"}, "c": {"base": "launched"}}},
+  {"note": "the worker of a completed job runs", "processes": {"w": {}}, "records": {"a": {"base": "completed", "set": {"worker_process": {"process": "w"}}}}},
+  {"note": "the worker is gone and its pid is another's", "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"start_ticks": 1}}}}}},
+  {"note": "only the group runs", "processes": {"w": {"sh": "sleep 300 >/dev/null & echo ready $!; exit 0"}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w"}}}}},
+  {"note": "another machine", "records": {"a": {"base": "launched", "set": {"worker_process": {"json": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}}}}}},
+  {"note": "a tool of the worker runs", "processes": {"w": {"tag": "$tag-of-a"}}, "records": {"a": {"base": "completed", "set": {"ownership_tag": "$tag-of-a", "worker_state": {"state": "ENDED", "since": "2026-01-02T03:00:05Z"}}}, "b": {"base": "completed", "set": {"ownership_tag": "$tag-of-b", "worker_state": {"state": "ENDED", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "a tool that the record names", "processes": {"w": {}}, "records": {"a": {"base": "completed", "set": {"worker_state": {"state": "ENDED", "since": "2026-01-02T03:00:05Z", "owned_processes": [{"process": "w"}]}}}}},
+  {"note": "the generator of the job runs", "processes": {"w": {"tag": "$tag-of-run"}}, "records": {"a": {"base": "completed", "set": {"regeneration": {"ownership_tag": "$tag-of-run"}, "worker_state": {"state": "ENDED", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "the generator of a completed job runs whose worker is recorded as running", "processes": {"w": {"tag": "$tag-of-run"}}, "records": {"a": {"base": "completed", "set": {"regeneration": {"ownership_tag": "$tag-of-run"}, "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "an older record without a state of its worker", "processes": {"w": {"tag": "$tag-of-a"}}, "records": {"a": {"base": "launched", "set": {"ownership_tag": "$tag-of-a"}}}},
+  {"note": "resume: a worker that ended and that nobody waited for", "given": {}, "processes": {"w": {"sh": "echo ready"}}, "look": "", "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w"}}}}},
+  {"note": "resume: another boot of this machine", "given": {}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"boot_id": "another"}}}}}},
+  {"note": "resume: a record without the boot", "given": {}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"boot_id": null}}}}}},
+  {"note": "resume: the same name of another machine", "given": {}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"boot_id": "another", "machine_id": "another"}}}}}},
+  {"note": "resume: another process namespace", "given": {}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"pid_namespace": "pid:[1]"}}}}}},
+  {"note": "abandon: a worker that ended and that nobody waited for", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {"sh": "echo ready"}}, "look": "", "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w"}}}}},
+  {"note": "abandon: another boot of this machine", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"boot_id": "another"}}}}}},
+  {"note": "abandon: a record without the boot", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"boot_id": null}}}}}},
+  {"note": "abandon: the same name of another machine", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"boot_id": "another", "machine_id": "another"}}}}}},
+  {"note": "abandon: another process namespace", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"pid_namespace": "pid:[1]"}}}}}},
+  {"note": "the Controller ended before it started its worker", "records": {"a": {"base": "launched", "set": {"ownership_tag": "$tag-a", "worker_state": {"state": "STARTING", "since": "2026-01-02T03:00:05Z"}}}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}}
+ ]
+}

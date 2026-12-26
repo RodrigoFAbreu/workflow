@@ -1,0 +1,15 @@
+== ["sh", ". ./lib.sh; place live plan"]
+ok ""
+== ["start", "<ROOT>/live", "apply-plan-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "REVISING_PLAN", "targe
+ok null
+== ["sh", ". ./lib.sh; worked live plan"]
+ok ""
+== ["sh", ". ./lib.sh; cd live/rt/worker/job1/tree; echo x > outside.txt"]
+ok ""
+== ["stops", ["reconcile", "<ROOT>/live", {}], {"look": ". ./lib.sh; brief live"}]
+ok "clock [\"COMPLETED\", \"worker_ran\", null, null, null, null] -> [\"FAILED\", \"worker_ran\", null, null, \"CodexCarryRefused\", null] HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+ok "clock [\"FAILED\", \"worker_ran\", null, null, \"CodexCarryRefused\", null] -> [\"FAILED\", \"worker_ran\", null, null, \"CodexCarryRefused\", null] HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+ok "the end [\"FAILED\", \"worker_ran\", null, null, \"CodexCarryRefused\", null] -> [\"FAILED\", \"worker_ran\", null, null, \"CodexCarryRefused\", null] HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""

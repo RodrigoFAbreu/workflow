@@ -1,0 +1,294 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > outside.txt)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && git add -A && git commit -q -m own)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && printf '#!/bin/sh\\n' > .git/hooks/pre-commit && chmod 755 .git/hooks/pre-commit)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && git add $docs/PLAN.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && rm $docs/PLAN.md && ln -s src.txt $docs/PLAN.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && rm $docs/PLAN.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo '-----BEGIN OPENSSH PRIVATE KEY-----' >> $docs/PLAN.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"d['work_items']['other']['count'] = 9\")"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo '{' > $state_file)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && state $state_file \"i['plan_revision'] = 7\")"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && state $state_file \"d['work_items']['other']['count'] = 9\")"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo else > $docs/PLAN.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo else > $item/plan-inputs/REVIEW_REQUEST.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo '{' > $state_file)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && rm $state_file)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git commit -q --allow-empty -m moved)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git checkout -q -b side)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; rm -rf s/rt/worker/job1/tree"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; rm -rf s/rt/worker/job1/tree/.git"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > outside.txt)"
+  ],
+  [
+   "complete",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo else > $docs/PLAN.md)"
+  ],
+  [
+   "complete",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ]
+ ]
+}

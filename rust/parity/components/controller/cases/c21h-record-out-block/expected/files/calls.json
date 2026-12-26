@@ -1,0 +1,417 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "complete",
+   "$root/s",
+   {
+    "clock": [
+     "",
+     "rm -rf keep; cp -a s keep"
+    ]
+   }
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"writes\"] = None'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"writes\"] = 5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"writes\"] = \"x\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"writes\"] = [1]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"writes\"] = {\"a\": 1}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"writes\"] = {\"a\": {\"sha256\": \"x\", \"mode\": 1}}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state\"] = None'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state\"] = 5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state\"] = \"x\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state\"] = [1]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state\"] = {\"a\": 1}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state\"] = {\"a\": {\"sha256\": \"x\", \"mode\": 1}}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state_after_sha256\"] = None'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state_after_sha256\"] = 5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state_after_sha256\"] = \"x\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state_after_sha256\"] = [1]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state_after_sha256\"] = {\"a\": 1}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"state_after_sha256\"] = {\"a\": {\"sha256\": \"x\", \"mode\": 1}}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"work_item_id\"] = None'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"work_item_id\"] = 5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"work_item_id\"] = \"x\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"work_item_id\"] = [1]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"work_item_id\"] = {\"a\": 1}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"work_item_id\"] = {\"a\": {\"sha256\": \"x\", \"mode\": 1}}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"clone\"] = None'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"clone\"] = 5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"clone\"] = \"x\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"clone\"] = [1]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"clone\"] = {\"a\": 1}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"; c[\"clone\"] = {\"a\": {\"sha256\": \"x\", \"mode\": 1}}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ]
+ ]
+}

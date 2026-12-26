@@ -1,0 +1,112 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"checked\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"finished\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"refused\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"x\"}]}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'; (cd s/m && echo > $item/REJECTED)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; echo '{\"class\": \"later\"}' > s/answer.json; edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ]
+ ]
+}

@@ -1,0 +1,85 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage None"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage 5"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = 1.5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage 1.5"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = True'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage True"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage 'x'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = \"\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage ''"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = []'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage []"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage [1]"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = {}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage {}"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"codex_carry\"][\"stage\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "ValueError: unknown carry stage {'a': 1}"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'del r[\"codex_carry\"][\"stage\"]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "KeyError: 'stage'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""

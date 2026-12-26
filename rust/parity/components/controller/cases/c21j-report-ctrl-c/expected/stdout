@@ -1,0 +1,130 @@
+== report: while the forge is asked
+raised
+   "KeyboardInterrupt: "
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== report: while the forge is asked again
+wait_interrupted
+   ["interrupted while waiting at pr_checks_pending (the wait would have ended at 2026-01-02T03:05:48Z); the next step continues from the binding's last state", "pr_checks_pending", "2026-01-02T03:05:48Z"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:05:48Z"]
+sleeps 10.0
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== report: while the step waits
+wait_interrupted
+   ["interrupted while waiting at pr_checks_pending (the wait would have ended at 2026-01-02T03:05:08Z); the next step continues from the binding's last state", "pr_checks_pending", "2026-01-02T03:05:08Z"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:05:08Z"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== report: at the state
+raised
+   "KeyboardInterrupt: "
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== report: while the Workflow has the report
+raised
+   "KeyboardInterrupt: "
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+file 644 jobs/job-1/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "2026-01-02T03:04:08Z",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "1111111111111111111111111111111111111111",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}]}]",
+       "raw_sha256": "63224cce4158a0ab528ce9ada218c7b671b090596e93d301c4d01eb336190eb4",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:job-1"
+   }
+   (no end of line)
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/job-1/pr-review-result.json", "--run-ref", "controller:job-1"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"2026-01-02T03:04:08Z\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"1111111111111111111111111111111111111111\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"[{\\\"number\\\": 12, \\\"state\\\": \\\"OPEN\\\", \\\"reviewDecision\\\": null, \\\"statusCheckRollup\\\": [{\\\"conclusion\\\": \\\"SUCCESS\\\", \\\"status\\\": \\\"COMPLETED\\\"}]}]\",\n    \"raw_sha256\": \"63224cce4158a0ab528ce9ada218c7b671b090596e93d301c4d01eb336190eb4\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:job-1\"\n}"}

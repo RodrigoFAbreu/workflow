@@ -1,0 +1,241 @@
+== a person decides
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+notified {"key": "wc-user_gate-repo-<DIGEST>", "body": "{\"category\": \"ACTION_REQUIRED\", \"severity\": \"HIGH\", \"title\": \"Your decision is needed: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"gate\", \"event_type\": \"user_gate\", \"work_item\": \"wi-1\"}, \"message\": \"a person approves the plan; satisfied by: plan_approval Next: workflow-controller --work-item wi-1 explain <ROOT>/repo\"}"}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "a person approves the plan; satisfied by: plan_approval", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol_gate: {"action_id": null, "code": null, "disposition": "human_gate", "reason_code": "awaiting_approval", "row": "15"}
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 15: awaiting_approval (human_gate)"], "kind": "slash_command", "reason": "PLANNING: awaiting_approval: a person approves the plan", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "PLANNING: awaiting_approval: a person approves the plan", "seq": 1, "v": 1, "what_is_required": "a person approves the plan; satisfied by: plan_approval"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "of this process", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 600 runs/run-1/notifications.jsonl
+   {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "user_gate", "http_status": 200, "idempotency_key": "wc-user_gate-repo-<DIGEST>", "status": "sent"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== the item is blocked
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "blocked_item: the item is blocked; remedy: unblock it", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "blocked", "reason_code": "blocked_item", "row": "3"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 3: blocked_item (blocked)"], "kind": "slash_command", "reason": "PLANNING: blocked_item: the item is blocked", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "PLANNING: blocked_item: the item is blocked", "seq": 1, "v": 1, "what_is_required": "blocked_item: the item is blocked; remedy: unblock it"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== the milestone is complete
+decision {"observed_phase": "PLANNING", "evidence": ["protocol row 45: complete (complete)"], "action": null, "automatic": false, "declined": false, "reason": "the milestone is complete"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== a newer Controller waits
+the record
+   '<JOB>' 'HANDOFF_PENDING' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: true
+   human_gate_pending: null
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   run_id: "run-1"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-implement wi-1", "declined": false, "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"], "kind": "slash_command", "reason": "ready", "task_addendum": null}
+   status: "HANDOFF_PENDING"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "handoff_pending", "job_id": "<JOB>", "reason": "ready", "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["<JOB>"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "<TIME>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<TIME>"
+file 600 runs/run-1/events.jsonl
+   {"at": "<TIME>", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "job_started", "job_id": "<JOB>", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "job_ended", "job_id": "<JOB>", "run_id": "run-1", "seq": 3, "status": "HANDOFF_PENDING", "v": 1}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+== a functional test that a person does
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "awaiting evidence; action: functional.evidence.external; satisfied by: functional_evidence", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "cbfc797e02f7e68597c1a81f14aca756a6bef548c8bc067e43d2af21e420791d", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": null, "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: awaiting evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: awaiting evidence", "seq": 1, "v": 1, "what_is_required": "awaiting evidence; action: functional.evidence.external; satisfied by: functional_evidence"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== a review that a person does
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol_gate: {"action_id": "plan.review.external", "code": null, "disposition": "external_gate", "reason_code": "awaiting_external_review", "row": "14"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "slash_command", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "seq": 1, "v": 1, "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+== what the budget says is not asked
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "a person approves the plan; satisfied by: plan_approval", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": null, "code": null, "disposition": "human_gate", "reason_code": "awaiting_approval", "row": "15"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 15: awaiting_approval (human_gate)"], "kind": "slash_command", "reason": "PLANNING: awaiting_approval: a person approves the plan", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "PLANNING: awaiting_approval: a person approves the plan", "seq": 1, "v": 1, "what_is_required": "a person approves the plan; satisfied by: plan_approval"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}

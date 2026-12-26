@@ -1,0 +1,306 @@
+== run: no flow is recognised
+record
+   schema_version: 1
+   job_id: "c21k-stops"
+   controller_generation: "gen-1"
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   controller_runtime: {"runtime_kind": "release", "version": "1.35.1", "source_kind": "snapshot", "source_commit": null, "tree_digest": null, "package_digest": null, "build_origin": null, "release_tag": null, "generation": "gen-1"}
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   pre_state: {"phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "governing_workflow_version": "2.2", "target_head": "1111111111111111111111111111111111111111", "state_revision": 4, "plan_revision": 3, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {}, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": null}
+   selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "evidence": ["protocol row 38e: awaiting_functional_evidence (checklist_unrecognised)"]}
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "checklist_unrecognised: the functional review checklist has no flow the Controller can recognise (no functional flow can be recognised in the 'Functional review checklist' section: none of the four shapes finds a flow. The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.): no tester was started and nothing was recorded. The section 'Functional review checklist' of docs/ACTIVE_MILESTONE.md must carry its flows as table rows whose first cell is a flow label, as bold labelled paragraphs (`**A. ...`, `**Flow K: ...`), as headings that start with a label or `Flow`, or as a numbered list, and every item of the shape it uses must be a flow, and a flow that another shape recognised, or a bold `**Flow` line no shape reads, must lie inside a flow of the shape used (or, for a table, hold its rows); or set `functional.automated` false to keep the stop for a person", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   handoff_pending: false
+   created_at: "2026-01-02T03:04:08Z"
+   updated_at: "2026-01-02T03:04:08Z"
+   run_id: "run-1"
+   protocol_gate: {"row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "reason_code": "awaiting_functional_evidence", "code": "checklist_unrecognised"}
+   functional: {"gate": "checklist_unrecognised", "head": "5efdf20eba4dd04d22b34186106afd895ac945ac"}
+   event_seq: 1
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "checklist_unrecognised: the functional review checklist has no flow the Controller can recognise (no functional flow can be recognised in the 'Functional review checklist' section: none of the four shapes finds a flow. The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.): no tester was started and nothing was recorded. The section 'Functional review checklist' of docs/ACTIVE_MILESTONE.md must carry its flows as table rows whose first cell is a flow label, as bold labelled paragraphs (`**A. ...`, `**Flow K: ...`), as headings that start with a label or `Flow`, or as a numbered list, and every item of the shape it uses must be a flow, and a flow that another shape recognised, or a bold `**Flow` line no shape reads, must lie inside a flow of the shape used (or, for a table, hold its rows); or set `functional.automated` false to keep the stop for a person"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-stops"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-stops", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-stops", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: the section is not there
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "checklist_unrecognised: the functional review checklist has no flow the Controller can recognise (no functional flow can be recognised in the 'Functional review checklist' section: the section is missing: write a heading named exactly 'Functional review checklist' (any heading level, any case). The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.): no tester was started and nothing was recorded. The section 'Functional review checklist' of docs/ACTIVE_MILESTONE.md must carry its flows as table rows whose first cell is a flow label, as bold labelled paragraphs (`**A. ...`, `**Flow K: ...`), as headings that start with a label or `Flow`, or as a numbered list, and every item of the shape it uses must be a flow, and a flow that another shape recognised, or a bold `**Flow` line no shape reads, must lie inside a flow of the shape used (or, for a table, hold its rows); or set `functional.automated` false to keep the stop for a person", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   functional: {"gate": "checklist_unrecognised", "head": "4b2640c0e415ecff431453c451fe8692b5cb6573"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, selected_action, handoff_pending, created_at, updated_at, run_id, protocol_gate, event_seq
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "checklist_unrecognised: the functional review checklist has no flow the Controller can recognise (no functional flow can be recognised in the 'Functional review checklist' section: the section is missing: write a heading named exactly 'Functional review checklist' (any heading level, any case). The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.): no tester was started and nothing was recorded. The section 'Functional review checklist' of docs/ACTIVE_MILESTONE.md must carry its flows as table rows whose first cell is a flow label, as bold labelled paragraphs (`**A. ...`, `**Flow K: ...`), as headings that start with a label or `Flow`, or as a numbered list, and every item of the shape it uses must be a flow, and a flow that another shape recognised, or a bold `**Flow` line no shape reads, must lie inside a flow of the shape used (or, for a table, hold its rows); or set `functional.automated` false to keep the stop for a person"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-stops"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-stops", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-stops", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: only a part is recognised
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "checklist_unrecognised: the functional review checklist is only partly recognised (the flows of the 'Functional review checklist' section are only partly recognised: the table shape recognised 1 of 2 items; not recognised: `1 b/`. A flow label is a letter with up to two digits (`A`, `F1`), or a number of one or two digits with dotted parts and one optional letter (`7`, `3a`, `6.1`), either with one hyphenated qualifier (`6b-split`). The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.): no tester was started and nothing was recorded. The section 'Functional review checklist' of docs/ACTIVE_MILESTONE.md must carry its flows as table rows whose first cell is a flow label, as bold labelled paragraphs (`**A. ...`, `**Flow K: ...`), as headings that start with a label or `Flow`, or as a numbered list, and every item of the shape it uses must be a flow, and a flow that another shape recognised, or a bold `**Flow` line no shape reads, must lie inside a flow of the shape used (or, for a table, hold its rows); or set `functional.automated` false to keep the stop for a person", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   functional: {"gate": "checklist_unrecognised", "head": "58fa51bd6224f2b55060c16970a06377a316960f"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, selected_action, handoff_pending, created_at, updated_at, run_id, protocol_gate, event_seq
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "checklist_unrecognised: the functional review checklist is only partly recognised (the flows of the 'Functional review checklist' section are only partly recognised: the table shape recognised 1 of 2 items; not recognised: `1 b/`. A flow label is a letter with up to two digits (`A`, `F1`), or a number of one or two digits with dotted parts and one optional letter (`7`, `3a`, `6.1`), either with one hyphenated qualifier (`6b-split`). The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.): no tester was started and nothing was recorded. The section 'Functional review checklist' of docs/ACTIVE_MILESTONE.md must carry its flows as table rows whose first cell is a flow label, as bold labelled paragraphs (`**A. ...`, `**Flow K: ...`), as headings that start with a label or `Flow`, or as a numbered list, and every item of the shape it uses must be a flow, and a flow that another shape recognised, or a bold `**Flow` line no shape reads, must lie inside a flow of the shape used (or, for a table, hold its rows); or set `functional.automated` false to keep the stop for a person"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-stops"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-stops", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-stops", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: the checklist is not tracked
+record
+   selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_tester_unavailable)"]}
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (docs/ACTIVE_MILESTONE.md is not tracked at c71c7ebdee50100ba16dbe01576d97bfd7451ea8): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   protocol_gate: {"row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "reason_code": "awaiting_functional_evidence", "code": "functional_tester_unavailable"}
+   functional: {"gate": "functional_tester_unavailable", "head": "c71c7ebdee50100ba16dbe01576d97bfd7451ea8"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, handoff_pending, created_at, updated_at, run_id, event_seq
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (docs/ACTIVE_MILESTONE.md is not tracked at c71c7ebdee50100ba16dbe01576d97bfd7451ea8): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-stops"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-stops", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-stops", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: no commit
+raised
+   "TypeError: expected str, bytes or os.PathLike object, not NoneType"
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: unchanged
+record
+   selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_unchanged)"]}
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   protocol_gate: {"row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "reason_code": "awaiting_functional_evidence", "code": "functional_unchanged"}
+   functional: {"gate": "functional_unchanged", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, handoff_pending, created_at, updated_at, run_id, event_seq
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-stops"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-stops", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-stops", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: unchanged, without a run
+record
+   status: "GATE_BLOCKED"
+   created_at: "2026-01-02T03:04:05Z"
+   updated_at: "2026-01-02T03:04:05Z"
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, selected_action, human_gate_pending, handoff_pending, protocol_gate, functional, event_seq
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated"}
+== run: unchanged, and the reason has no text
+record
+   selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: ", "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_unchanged)"]}
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: ). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   created_at: "2026-01-02T03:04:08Z"
+   updated_at: "2026-01-02T03:04:08Z"
+   run_id: "run-1"
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, handoff_pending, protocol_gate, functional, event_seq
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: ", "seq": 1, "v": 1, "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: ). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-stops"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-stops", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-stops", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: unchanged comes before the bound
+record
+   selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_unchanged)"]}
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, handoff_pending, created_at, updated_at, run_id, protocol_gate, functional, event_seq
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-stops"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-stops", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-stops", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: the bound
+record
+   selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_rounds_exhausted)"]}
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_rounds_exhausted: the tester has failed 3 times for this work item (the bound is 3): no further tester run is started. To go on, test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   protocol_gate: {"row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "reason_code": "awaiting_functional_evidence", "code": "functional_rounds_exhausted"}
+   functional: {"gate": "functional_rounds_exhausted", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, handoff_pending, created_at, updated_at, run_id, event_seq
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/c21k-stops.json
+   the record above
+file 600 jobs/c21k-stops/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-stops", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_rounds_exhausted: the tester has failed 3 times for this work item (the bound is 3): no further tester run is started. To go on, test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-stops"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-stops", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-stops", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}

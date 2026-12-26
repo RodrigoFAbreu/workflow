@@ -1,0 +1,661 @@
+{
+ "bases": {
+  "planned": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "PLANNED"
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.pending",
+   "note": "no runtime root",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.pending",
+   "note": "no job",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "mkdir": "runtime/jobs"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.pending",
+   "note": "jobs is a file",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/jobs",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "call": "jobscan.pending",
+   "note": "entries that are never opened",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "mkdir": "runtime/jobs/folder.json"
+    },
+    {
+     "mkdir": "runtime/target"
+    },
+    {
+     "json": "runtime/other.json",
+     "value": {
+      "base": "planned",
+      "set": {}
+     }
+    },
+    {
+     "link": "runtime/jobs/link.json",
+     "to": "../other.json"
+    },
+    {
+     "link": "runtime/jobs/dangling.json",
+     "to": "nowhere"
+    },
+    {
+     "link": "runtime/jobs/loop.json",
+     "to": "loop.json"
+    },
+    {
+     "fifo": "runtime/jobs/pipe.json"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.pending",
+   "note": "texts that are no JSON object",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/jobs/a-empty.json",
+     "text": ""
+    },
+    {
+     "write": "runtime/jobs/b-cut.json",
+     "text": "{\"job_id\": \"b\", \"target_repo\": "
+    },
+    {
+     "write": "runtime/jobs/c-list.json",
+     "text": "[]"
+    },
+    {
+     "write": "runtime/jobs/d-number.json",
+     "text": "5"
+    },
+    {
+     "write": "runtime/jobs/e-null.json",
+     "text": "null"
+    },
+    {
+     "write": "runtime/jobs/f-bytes.json",
+     "hex": "7b22ff227d"
+    },
+    {
+     "write": "runtime/jobs/g-bom.json",
+     "hex": "efbbbf7b7d"
+    },
+    {
+     "write": "runtime/jobs/h-nul.json",
+     "hex": "00"
+    },
+    {
+     "write": "runtime/jobs/i-text.json",
+     "text": "\"x\""
+    },
+    {
+     "write": "runtime/jobs/j-nan.json",
+     "text": "NaN"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.pending",
+   "note": "nobody may read it",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/jobs/a.json",
+     "text": "{}",
+     "mode": "000"
+    },
+    {
+     "json": "runtime/jobs/b.json",
+     "value": {
+      "base": "planned",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.pending",
+   "note": "names",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/.hidden.json",
+     "value": {
+      "base": "planned",
+      "set": {}
+     }
+    },
+    {
+     "json": "runtime/jobs/a.b.json",
+     "value": {
+      "base": "planned",
+      "set": {}
+     }
+    },
+    {
+     "json": "runtime/jobs/two words.json",
+     "value": {
+      "base": "planned",
+      "set": {}
+     }
+    },
+    {
+     "json": "runtime/jobs/Z.json",
+     "value": {
+      "base": "planned",
+      "set": {}
+     }
+    },
+    {
+     "json": "runtime/jobs/\u00e9.json",
+     "value": {
+      "base": "planned",
+      "set": {}
+     }
+    },
+    {
+     "write": "runtime/jobs/.json",
+     "text": ""
+    },
+    {
+     "write": "runtime/jobs/upper.JSON",
+     "text": ""
+    },
+    {
+     "write": "runtime/jobs/no-suffix",
+     "text": ""
+    },
+    {
+     "write": "runtime/jobs/deeper/x.json",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "call": "jobscan.pending",
+   "note": "records of other targets",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "write": "runtime/jobs/a.json",
+     "text": "{}"
+    },
+    {
+     "json": "runtime/jobs/t0.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t1.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t2.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t3.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t4.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t5.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t6.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t7.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t8.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t9.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t10.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t11.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t12.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": {
+        "a": 1
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t13.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": "$root/repo/"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/t14.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "target_repo": "$root/other"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.pending",
+   "note": "every status that is an end",
+   "args": {
+    "generation": 5,
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/FINISHED.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "status": "FINISHED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/FAILED.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "status": "FAILED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/INTERRUPTED.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "status": "INTERRUPTED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/INCOMPLETE.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "status": "INCOMPLETE"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/GATE_BLOCKED.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "status": "GATE_BLOCKED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/DECLINED.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "status": "DECLINED"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/HANDOFF_PENDING.json",
+     "value": {
+      "base": "planned",
+      "set": {
+       "status": "HANDOFF_PENDING"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

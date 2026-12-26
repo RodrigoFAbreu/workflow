@@ -1,0 +1,144 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a checkpoint",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "notifier": true
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   }
+  },
+  {
+   "note": "with a reservation",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "codex",
+       "role": "milestone-implement",
+       "model": "gpt-6.1-sol",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the Workflow sees no progress",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex"
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git status --short; ls -A ../rt/worker/* 2>/dev/null; true",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "no_progress",
+       "to": {
+        "phase": "PLANNING",
+        "state_identity": "sha256:aa"
+       }
+      }
+     }
+    ]
+   },
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   }
+  }
+ ]
+}

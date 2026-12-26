@@ -1,0 +1,36 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py '{\"codex_review\": {\"stage\": \"preparing\"}}'"]
+ok ""
+== ["sh", "mkdir -m 700 -p rt/worker/job1/codex-home rt/worker/job1/tree; echo '{\"a\": 1}' > rt/worker/job1/codex-home/auth.json; echo old > rt/worker/job1/last-message.md; chmod 600 rt/worker/job1/codex-home/auth.json"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "find rt/worker | LC_ALL=C sort; cat op/auth.json"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/codex-home"
+ok "rt/worker/job1/last-message.md"
+ok "{}"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left last-message.md"
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py '{\"codex_review\": {\"stage\": \"preparing\"}}'"]
+ok ""
+== ["sh", "mkdir -m 700 -p rt/worker/job1; echo x > rt/worker/job1/tree"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "find rt/worker | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok ""
+== ["sh", "python3 show.py"]
+ok "record event_seq 1"
+ok "record observed_phase_after \"AWAITING_LOCAL_PLAN_REVIEW\""
+ok "record reconciled_at \"2026-01-02T03:04:07Z\""
+ok "record reconciliation_evidence {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}"
+ok "record status \"INTERRUPTED\""
+ok "record updated_at \"2026-01-02T03:04:07Z\""
+ok "event {\"at\": \"2026-01-02T03:04:08Z\", \"event\": \"reconciled\", \"job_id\": \"job1\", \"observed_phase_after\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"seq\": 1, \"transition_verified\": false, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 0 state AWAITING_LOCAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""

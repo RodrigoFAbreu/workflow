@@ -1,0 +1,8 @@
+{"common": {"job": "c21k-breach"},
+ "runs": [
+{"note": "a new file", "given": {"watch": true}, "claude": "echo x > $here/../repo/new\nresults 'entry flow-1 passed; entry flow-2 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "look": "ls rt/functional/@JOB@"},
+{"note": "many files, by Codex", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "codex": "for n in 1 2 3 4 5 6 7; do echo x > $here/../repo/new$n; done\nresults 'entry flow-1 passed; entry flow-2 passed'\necho said > \"$say\"\n"},
+{"note": "the clone was changed", "claude": "echo x >> $here/../rt/functional/@JOB@/clone/README.md\nresults 'entry flow-1 passed; entry flow-2 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "the clone has more files", "claude": "for n in 1 2 3 4 5 6 7; do echo x > $here/../rt/functional/@JOB@/clone/new$n; done\nresults 'entry flow-1 passed; entry flow-2 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "a breach comes before a limit", "claude": "echo x > $here/../repo/new; window five_hour rejected 1900000000; result \"You have hit your limit\" \"\" true; exit 1\n"}
+]}

@@ -1,0 +1,40 @@
+{
+  "id": "c13b-kill-drained-group",
+  "kind": "function",
+  "note": "Whatever is no worker group gets no signal.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "kill_drained_group",
+        [
+          [
+            null,
+            true,
+            false,
+            -1,
+            0,
+            1,
+            "own",
+            "4242x",
+            {
+              "__float__": "4242.0"
+            },
+            [
+              4242
+            ],
+            -424242,
+            2147483647,
+            424242
+          ]
+        ]
+      ]
+    ]
+  ]
+}

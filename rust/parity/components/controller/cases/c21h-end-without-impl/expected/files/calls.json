@@ -1,0 +1,173 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\""
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {
+    "commands": true
+   }
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\"; edit s 'c[\"stage\"] = \"preparing\"'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\"; (cd s/m && git merge -q --ff-only $tip)"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'landed', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\"; (cd s/m && git merge -q --ff-only $tip)"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'refused', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk', 'cause': 'fetch_failed'}\""
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\"; rm -rf s/rt/worker/job1/tree"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"landing\"] = 5'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"][\"landing\"] = {}'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = None'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\""
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {
+    "faults": [
+     {
+      "when": "update-ref -d",
+      "exit": 128
+     }
+    ]
+   }
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ]
+ ]
+}

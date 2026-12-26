@@ -1,0 +1,28 @@
+{
+ "id": "c24b1-checkpoint-surface",
+ "kind": "cli",
+ "note": "A checkpoint of Codex whose commits change what a later worker would run: nothing of it lands.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "job_step_wrappers.run"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

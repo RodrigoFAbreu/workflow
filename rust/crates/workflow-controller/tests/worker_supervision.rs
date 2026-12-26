@@ -1,6 +1,6 @@
 //! Real workers under supervision: turns, background tasks, wakeups, command brackets, and the
 //! processes that a worker leaves behind. A test with a `test_` name mirrors the Python test of
-//! that name.
+//! that name. The parity cases `c13c-*` compare the same rules second by second.
 
 #[macro_use]
 mod namespace;
@@ -322,7 +322,7 @@ fn test_an_irregular_bracket_matches_nothing_and_the_wakeup_becomes_overdue() {
         // A second bracket inside the first.
         "turn wakeup w1 1; sleep 1; bracket c1 started; bracket c2 started; turn; bracket c2 completed; bracket c1 completed; eof",
         // Around the turn of a task, before the wakeup is due.
-        "both() { wakeup w1 6; begun b1; }; turn both; sleep 0.3; ended b1; bracket c1 started; \
+        "both() { wakeup w1 10; begun b1; }; turn both; sleep 0.3; ended b1; bracket c1 started; \
          continuation; bracket c1 completed; eof",
     ];
     for script in cases {

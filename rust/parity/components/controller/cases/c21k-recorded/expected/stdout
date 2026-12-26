@@ -1,0 +1,774 @@
+== run: by Claude
+record
+   controller_generation: "gen-1"
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_settings: {"functional.automated": true}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "2026-01-02T03:04:08Z"
+   event_seq: 5
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": null, "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-recorded", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "c21k-recorded"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/rt/lifecycle.lock"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   ownership_tag: "c21k-recorded"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "1111111111111111111111111111111111111111", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "d5ba5671b21273ab26eb6f634ad56c4065782a41eca0ce635ec85f5f817be12c", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0"}
+   run_id: "run-1"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:19Z"
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 15.0, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 15.0, "delta": "measured"}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 6000}
+   work_item_id: "wi-1"
+   worker_process: ["a group of its own", "boot_id", "hostname", "machine_id", "pgid", "pid", "pid_namespace", "start_ticks"]
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["step_done", null]
+seen "- launched=- process=- outcome=- accounting=- reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=0 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=1 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=2 sandboxes=1"
+seen "FINISHED launched=true process=there outcome=recorded accounting=pending reserved=reservations events=3 given=2 sandboxes=1"
+seen "FINISHED launched=true process=there outcome=recorded accounting=done reserved=- events=4 given=2 sandboxes=1"
+seen "FINISHED launched=true process=there outcome=recorded accounting=done reserved=- events=5 given=2 sandboxes=1"
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "recorded"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:21Z", "event": "usage_accounted", "job_id": "c21k-recorded", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:17Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-recorded/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "2026-01-02T03:04:18Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-recorded"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:22Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:23Z", "event": "job_ended", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 15.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 15.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 15.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 15.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+== run: by Codex
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "codex", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/op/codex", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-recorded", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   status: "FINISHED"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "codex", "job_seconds": 6, "model": "gpt-6.1-sol", "models": null, "problems": [{"kind": "no_stream", "path": null}], "results": 0, "role": "functional-tester", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "workflow_version": "2.12.0"}
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1792300000, "five_hour_end": 10.0, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": 20.0, "weekly_end_resets_at": 1792800000, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": null, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 8, "delta": "unknown"}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": 777, "turns": null, "version": 1, "wall_ms": 6000}
+   worker_route: {"config_source": "defaults", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "functional-tester", "single_agent": true, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, work_item_id, worker_process
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}, "codex"]
+valid true
+notices ["step_done", null]
+seen "- launched=- process=- outcome=- accounting=- reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=0 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=1 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=2 sandboxes=1"
+seen "FINISHED launched=true process=there outcome=recorded accounting=pending reserved=reservations events=3 given=2 sandboxes=1"
+seen "FINISHED launched=true process=there outcome=recorded accounting=done reserved=- events=4 given=2 sandboxes=1"
+seen "FINISHED launched=true process=there outcome=recorded accounting=done reserved=- events=5 given=2 sandboxes=1"
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "event": "finished", "functional": {"detail": "", "gate": null, "outcome": "recorded"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:21Z", "event": "usage_accounted", "job_id": "c21k-recorded", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:17Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-recorded/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "2026-01-02T03:04:18Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 reviews/codex-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-recorded"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:22Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:23Z", "event": "job_ended", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": 1792300000, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"codex": {"five_hour": {"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/functional/c21k-recorded/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, "weekly": {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/functional/c21k-recorded/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1792300000}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+You are an independent functional tester. Run each flow of the checklist below against the repository clone, judge it, and report the result of every flow.
+
+Clone (read-only): <ROOT>/rt/functional/c21k-recorded/tree
+Tested head: f71b16a1caf1edcac18777d3cffa532575c8b877
+Checklist blob: 853582376f07c8160394b46062eca32433b35860
+Output folder (writable): <ROOT>/rt/functional/c21k-recorded/scratch/out
+Time limit: 60 seconds for the whole run.
+
+## Sandbox limits
+
+- no network access and no connection to a host socket
+- no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run
+- no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs
+- a `PATH` of the sandbox's `bin/` and the system directories, with no other tool
+- the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted
+- reads are limited to the clone, the system and install directories and the sandbox's own files: nothing of the operator's home, environment or credentials is readable
+- the product clone is read-only: no flow may write inside it, except the writable locations listed
+- a writable location in the clone is a link to a folder in the scratch area: a tool that deletes and recreates the linked folder (`shutil.rmtree('build')`, `rm -rf build`) or a write through the link that is refused is a sandbox limit (`environment`), not a product `defect`
+- writes go to the scratch area only, which holds the output folder and `TMPDIR`; `HOME` is not writable and not a readable location, so a flow that needs a writable home sets `HOME` inside `TMPDIR`
+
+== run: by Codex, which says what it used
+record
+   status: "FINISHED"
+   usage_record: {"cache_read": 200, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": 50, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "derived", "cache_write": "unknown", "input": "unknown", "output": "derived", "reasoning": "derived"}, "reasoning": 10, "subagent_total_tokens": 777, "turns": null, "version": 1, "wall_ms": 6000}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, functional, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, telemetry, transition_verified, updated_at, usage, work_item_id, worker_process, worker_route
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}, "codex"]
+valid true
+notices ["step_done", null]
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "event": "finished", "functional": {"detail": "", "gate": null, "outcome": "recorded"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:21Z", "event": "usage_accounted", "job_id": "c21k-recorded", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:17Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-recorded/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "2026-01-02T03:04:18Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 reviews/codex-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-recorded"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:22Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:23Z", "event": "job_ended", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": 1792300000, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"codex": {"five_hour": {"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/functional/c21k-recorded/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, "weekly": {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/functional/c21k-recorded/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1792300000}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+== run: by Codex, which says nothing of what it used
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "codex", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/op/codex", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-recorded", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "said", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   status: "FINISHED"
+   usage: {"accounting": "done", "end_observed_at": null, "end_window_resets_at": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": null, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 8, "delta": "unknown"}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 6000}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, telemetry, transition_verified, updated_at, work_item_id, worker_process, worker_route
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}, "codex"]
+valid true
+notices ["step_done", null]
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "event": "finished", "functional": {"detail": "", "gate": null, "outcome": "recorded"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:21Z", "event": "usage_accounted", "job_id": "c21k-recorded", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:17Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-recorded/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "2026-01-02T03:04:18Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 reviews/codex-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-recorded"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:22Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:23Z", "event": "job_ended", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+== run: an answer has no basis
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "WorkflowProtocolFailedError: protocol record-external-result gave an answer outside the protocol: $.result.basis: expected object, got null", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "gate": "recording_refused", "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "recording_refused", "recorded": [], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-recorded", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "recording_refused: the Workflow refused a flow's result (WorkflowProtocolFailedError: protocol record-external-result gave an answer outside the protocol: $.result.basis: expected object, got null); results accepted before it stand (none). Run again, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "work_item_id": "wi-1"}
+   observed_phase_after: null
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "recording_refused", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   status: "GATE_BLOCKED"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:18Z"
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 15.0, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 15.0, "delta": "measured"}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 5000}
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, job_id, kind, lifecycle_lock, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, work_item_id, worker_process
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:19Z", "event": "gate_blocked", "functional": {"detail": "WorkflowProtocolFailedError: protocol record-external-result gave an answer outside the protocol: $.result.basis: expected object, got null", "gate": "recording_refused", "outcome": "recording_refused"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:20Z", "event": "usage_accounted", "job_id": "c21k-recorded", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:17Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-recorded"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:21Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:22Z", "event": "job_ended", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 15.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 15.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 15.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 15.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+== run: without a reservation, a run and settings
+record
+   controller_runtime: {"runtime_kind": "release", "version": "1.35.1", "source_kind": "snapshot", "source_commit": null, "tree_digest": null, "package_digest": null, "build_origin": null, "release_tag": null, "generation": "gen-1"}
+   pre_state: {"phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "governing_workflow_version": "2.2", "target_head": "1111111111111111111111111111111111111111", "state_revision": 4, "plan_revision": 3, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {}, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": null}
+   selected_action: {"kind": "functional_test", "command": "functional.test", "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"]}
+   status: "FINISHED"
+   human_gate_pending: null
+   worker_route: {"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}, "config_source": "defaults"}
+   protocol: {"decision": {"row": "38e", "disposition": "external_gate", "action": {"id": "functional.evidence.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "alternatives": [], "satisfied_by": "functional_evidence", "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "head": "1111111111111111111111111111111111111111", "checkpoints": {}}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "the gate awaits functional evidence"}, "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_local": 1, "plan_external": 1}}, "policy": {"source": "policy.json", "digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic"}}, "envelope_digest": "d5ba5671b21273ab26eb6f634ad56c4065782a41eca0ce635ec85f5f817be12c", "action_id": "functional.evidence.external", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "decided_ns": 1767323045123456789, "reconcile": null}
+   functional: {"row": "38e", "action_id": "functional.evidence.external", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "harness": "claude", "launched": true, "timeout_seconds": 60, "operator_home": "<ROOT>/operator", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "all_recorded": true, "launched_at": "2026-01-02T03:04:08Z", "detail": null, "credentials": "unchanged", "sandbox": "<ROOT>/rt/functional/c21k-recorded", "kept": false, "fake_calls": {}, "writable": [".workflow-manager", "build"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "tester_message": "All flows ran.", "host_rerun": {"enabled": false}}
+   created_at: "2026-01-02T03:04:05Z"
+   updated_at: "2026-01-02T03:04:14Z"
+   event_seq: 4
+   worker_process: ["a group of its own", "pid", "pgid", "start_ticks", "boot_id", "pid_namespace", "hostname", "machine_id"]
+   transition_verified: true
+   observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   telemetry: {"version": 1, "results": 1, "cost_usd": 0.5, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+   usage_record: {"harness": "claude-code", "provider": "anthropic", "model": "claude-sonnet-5-5", "input": 3, "cache_read": 5, "cache_write": 6, "output": 4, "reasoning": 7, "quality": {"input": "reported", "cache_read": "reported", "cache_write": "reported", "output": "reported", "reasoning": "reported"}, "wall_ms": 6000, "turns": null, "cost": 0.5, "cost_source": "reported", "price_table_version": 2, "currency": "USD", "subagent_total_tokens": null, "version": 1}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, handoff_pending, lifecycle_lock, ownership_tag
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["step_done", null]
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:09Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:15Z", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "recorded"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:12Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-recorded/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "2026-01-02T03:04:13Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 reviews/claude-auth.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:12Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:13Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+== run: without a budget
+record
+   status: "FINISHED"
+   functional: {"row": "38e", "action_id": "functional.evidence.external", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "harness": "claude", "launched": true, "timeout_seconds": 60, "operator_home": "<ROOT>/operator", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "all_recorded": true, "launched_at": "2026-01-02T03:04:13Z", "detail": null, "credentials": "unchanged", "sandbox": "<ROOT>/rt/functional/c21k-recorded", "kept": false, "fake_calls": {}, "writable": [".workflow-manager", "build"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "tester_message": "All flows ran.", "host_rerun": {"enabled": false}}
+   created_at: "2026-01-02T03:04:08Z"
+   updated_at: "2026-01-02T03:04:19Z"
+   run_id: "run-1"
+   controller_settings: {"functional.automated": true}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, human_gate_pending, handoff_pending, lifecycle_lock, worker_route, protocol, event_seq, ownership_tag, worker_process, transition_verified, observed_phase_after, telemetry, usage_record
+valid true
+notices ["step_done", null]
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "recorded"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:17Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-recorded/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "2026-01-02T03:04:18Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-recorded"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:21Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:22Z", "event": "job_ended", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+== run: the answer names no state
+record
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   event_seq: 5
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": null, "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-recorded", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "1111111111111111111111111111111111111111", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "d5ba5671b21273ab26eb6f634ad56c4065782a41eca0ce635ec85f5f817be12c", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0"}
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "FINISHED"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 15.0, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 15.0, "delta": "measured"}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 6000}
+   worker_process: ["a group of its own", "boot_id", "hostname", "machine_id", "pgid", "pid", "pid_namespace", "start_ticks"]
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   as in the last one: controller_generation, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, run_id, schema_version, target_repo, target_workflow_version, transition_verified, updated_at, work_item_id
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["step_done", null]
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "recorded"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:21Z", "event": "usage_accounted", "job_id": "c21k-recorded", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:17Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-recorded/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "2026-01-02T03:04:18Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-recorded"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:22Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:23Z", "event": "job_ended", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 15.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 15.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 15.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 15.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+== run: Claude says nothing of what it used
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": null, "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-recorded", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "done", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   status: "FINISHED"
+   telemetry: {"cost_usd": null, "results": 1, "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "version": 1}
+   usage: {"accounting": "done", "end_observed_at": null, "end_window_resets_at": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": null, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 8, "delta": "unknown"}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "claude-code", "input": null, "model": "claude-sonnet-5-5", "output": null, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 6000}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, work_item_id, worker_process, worker_route
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["step_done", null]
+file 644 jobs/c21k-recorded.json
+   the record above
+file 600 jobs/c21k-recorded/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-recorded", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-recorded", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-recorded", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:20Z", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "recorded"}, "job_id": "c21k-recorded", "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:21Z", "event": "usage_accounted", "job_id": "c21k-recorded", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 644 jobs/c21k-recorded/functional-evidence-flow-1.json
+   {
+     "flow_id": "flow-1",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
+     "ran_at": "2026-01-02T03:04:17Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-1"
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-recorded/functional-evidence-flow-2.json
+   {
+     "flow_id": "flow-2",
+     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
+     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
+     "ran_at": "2026-01-02T03:04:18Z",
+     "reporter": "workflow-controller 1.35.1",
+     "run_ref": "controller:c21k-recorded",
+     "status": "passed",
+     "summary": {
+       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
+       "text": "passed of flow-2"
+     }
+   }
+   (no end of line)
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-recorded"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:22Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:23Z", "event": "job_ended", "job_id": "c21k-recorded", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-recorded/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-recorded"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-recorded\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}

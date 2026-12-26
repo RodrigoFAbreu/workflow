@@ -1,0 +1,38 @@
+== the installed release is the recorded one
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"contract_error": {"code": "UNSUPPORTED_WORKFLOW_VERSION", "message": "the job was launched under Workflow '2.6.0' without the orchestration protocol; this Controller does not judge such a job"}, "installed": "2.6.0", "recorded": "2.6.0"}, "message": "the job was launched under Workflow '2.6.0', for which this Controller holds no Workflow contract; it is not verified"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+== a step that the table does not have
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+== a step that the table does not have, given up
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}

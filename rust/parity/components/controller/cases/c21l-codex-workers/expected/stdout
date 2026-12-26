@@ -1,0 +1,178 @@
+== launched
+1 records
+   'a' 'FINISHED' CodexCloneKept {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   event_seq: 5
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/a/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+   {"at": "2026-01-02T03:04:08Z", "clone": "<ROOT>/rt/worker/a/tree", "event": "codex_clone_named", "job_id": "a", "seq": 5, "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== completed before its landing
+1 records
+   'a' 'FAILED' CodexLandingRefused {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "landing_interrupted", "clone": "<ROOT>/rt/worker/a/tree", "code": "CodexLandingRefused", "landing": {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "message": "the landing was interrupted before the branch moved"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexLandingRefused", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== before the merge
+1 records
+   'a' 'FAILED' CodexLandingRefused {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "landing_interrupted", "clone": "<ROOT>/rt/worker/a/tree", "code": "CodexLandingRefused", "landing": {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}, "message": "the landing was interrupted before the branch moved"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexLandingRefused", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== after the merge
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+gone worker/a/tree
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": null, "clone_kept": false, "commits": ["72800574c2d0a7d9e65f236b2bca1baa950e9469"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 6, "status": "FINISHED", "v": 1}
+file folder worker/a
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+work
+init
+refs/heads/main
+{"tokens": "new"}
+== half a merge
+1 records
+   'a' 'FAILED' CodexLandingRefused {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "merge_left_tree_dirty", "clone_kept": true, "commits": [], "dirty": [" M src.txt"], "message": "the merge was interrupted between its tree update and its ref update; nothing was repaired", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "merge_left_tree_dirty", "clone": "<ROOT>/rt/worker/a/tree", "code": "CodexLandingRefused", "landing": {"base": "<HEAD>", "branch": "main", "cause": "merge_left_tree_dirty", "clone_kept": true, "commits": [], "dirty": [" M src.txt"], "message": "the merge was interrupted between its tree update and its ref update; nothing was repaired", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}, "message": "the merge was interrupted between its tree update and its ref update; nothing was repaired"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexLandingRefused", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+init
+ M src.txt
+refs/heads/main
+tree
+{"tokens": "new"}
+== the branch is elsewhere
+1 records
+   'a' 'FAILED' CodexLandingRefused {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unverified", "clone_kept": true, "commits": [], "dirty": [], "message": "the managed branch is at c702a0d04a16979b38ad68e52cb066a5a92a6bb4, neither the base nor the intent's tip", "moved": true, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "landing_unverified", "clone": "<ROOT>/rt/worker/a/tree", "code": "CodexLandingRefused", "landing": {"base": "<HEAD>", "branch": "main", "cause": "landing_unverified", "clone_kept": true, "commits": [], "dirty": [], "message": "the managed branch is at c702a0d04a16979b38ad68e52cb066a5a92a6bb4, neither the base nor the intent's tip", "moved": true, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}, "message": "the managed branch is at c702a0d04a16979b38ad68e52cb066a5a92a6bb4, neither the base nor the intent's tip"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexLandingRefused", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+other
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== landed
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 6, "status": "FINISHED", "v": 1}
+file folder worker/a
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+work
+init
+refs/controller/landing/a
+refs/heads/main
+{"tokens": "new"}
+== the worker failed
+1 records
+   'a' 'FAILED' CodexLandingRefused {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "landing_interrupted", "clone": "<ROOT>/rt/worker/a/tree", "code": "CodexLandingRefused", "landing": {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}, "message": "the landing was interrupted before the branch moved"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexLandingRefused", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== the clone is gone
+1 records
+   'a' 'FAILED' CodexLandingRefused {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone": null, "clone_kept": false, "clone_removed": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved; the clone is not on disk (an earlier recovery or the operator removed it)", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "landing_interrupted", "clone": null, "code": "CodexLandingRefused", "landing": {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone": null, "clone_kept": false, "clone_removed": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved; the clone is not on disk (an earlier recovery or the operator removed it)", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}, "message": "the landing was interrupted before the branch moved; the clone is not on disk (an earlier recovery or the operator removed it)"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexLandingRefused", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+file folder worker/a
+init
+refs/heads/main
+{"tokens": "new"}

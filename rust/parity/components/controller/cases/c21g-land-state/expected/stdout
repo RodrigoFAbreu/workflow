@@ -1,0 +1,194 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init && cp -r ../../t ../../u && cd ../../u/m && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"
+ok ""
+== ["sh", "cp -r u s1"]
+ok ""
+== ["sh", "git -C s1/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json
+ok ""
+== ["land", "<ROOT>/s1/m", "<ROOT>/s1/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s1/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "849dd5681a5668a4b783c671564952eaa344b9ab", "commits": ["849dd5681a5668a4b783c671564952eaa344b9ab"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s1/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "849dd5681a5668a4b783c671564952eaa344b9ab"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 849dd5681a5668a4b783c671564952eaa344b9ab"
+ok "8bbdb492716e6aee1a829cee9452078df0c583b2"
+ok ""
+== ["sh", "cp -r u s2"]
+ok ""
+== ["sh", "git -C s2/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKF
+ok ""
+== ["land", "<ROOT>/s2/m", "<ROOT>/s2/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s2/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "state_touched", "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "ced0cb9df4d8a5a48175ece997be35773befcd78", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.item-1.implementation_revision']"}}
+== ["sh", "cd s2/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "0142f7eb46256b00b7ebec25eec50209910e19cc"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r u s3"]
+ok ""
+== ["sh", "git -C s3/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s3/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json
+ok ""
+== ["land", "<ROOT>/s3/m", "<ROOT>/s3/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s3/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "state_touched", "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "849dd5681a5668a4b783c671564952eaa344b9ab", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.item-1.checkpoints']"}}
+== ["sh", "cd s3/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "0142f7eb46256b00b7ebec25eec50209910e19cc"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r u s4"]
+ok ""
+== ["sh", "git -C s4/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s4/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKF
+ok ""
+== ["land", "<ROOT>/s4/m", "<ROOT>/s4/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s4/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "ced0cb9df4d8a5a48175ece997be35773befcd78", "commits": ["ced0cb9df4d8a5a48175ece997be35773befcd78"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s4/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "ced0cb9df4d8a5a48175ece997be35773befcd78"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk ced0cb9df4d8a5a48175ece997be35773befcd78"
+ok "207952f7211580b816c9b10c7dd8a9b61f7b6efc"
+ok ""
+== ["sh", "cp -r u s5"]
+ok ""
+== ["sh", "git -C s5/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s5/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKF
+ok ""
+== ["land", "<ROOT>/s5/m", "<ROOT>/s5/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s5/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "state_touched", "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "ced0cb9df4d8a5a48175ece997be35773befcd78", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.item-1.implementation_revision']"}}
+== ["sh", "cd s5/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "0142f7eb46256b00b7ebec25eec50209910e19cc"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r u s6"]
+ok ""
+== ["sh", "git -C s6/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s6/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKF
+ok ""
+== ["land", "<ROOT>/s6/m", "<ROOT>/s6/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s6/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "state_touched", "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "ced0cb9df4d8a5a48175ece997be35773befcd78", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.item-1.implementation_revision']"}}
+== ["sh", "cd s6/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "0142f7eb46256b00b7ebec25eec50209910e19cc"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r u s7"]
+ok ""
+== ["sh", "git -C s7/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s7/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"implementation_revision\": \"x\"}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKF
+ok ""
+== ["land", "<ROOT>/s7/m", "<ROOT>/s7/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s7/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clo
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "state_touched", "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "ced0cb9df4d8a5a48175ece997be35773befcd78", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.item-1.implementation_revision']"}}
+== ["sh", "cd s7/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "0142f7eb46256b00b7ebec25eec50209910e19cc"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r u s8"]
+ok ""
+== ["sh", "git -C s8/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s8/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json
+ok ""
+== ["land", "<ROOT>/s8/m", "<ROOT>/s8/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": null, "target_repo": "<ROOT>/s8/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clone":
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "state_touched", "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "849dd5681a5668a4b783c671564952eaa344b9ab", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.item-1']"}}
+== ["sh", "cd s8/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "0142f7eb46256b00b7ebec25eec50209910e19cc"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r u s9"]
+ok ""
+== ["sh", "git -C s9/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s9/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.json
+ok ""
+== ["land", "<ROOT>/s9/m", "<ROOT>/s9/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "other", "target_repo": "<ROOT>/s9/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clon
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "state_touched", "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "849dd5681a5668a4b783c671564952eaa344b9ab", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the checkpoint profile may write: ['work_items.other', 'work_items.item-1']"}}
+== ["sh", "cd s9/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "0142f7eb46256b00b7ebec25eec50209910e19cc"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r u s10"]
+ok ""
+== ["sh", "git -C s10/m rev-parse HEAD"]
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s10/rt/worker/job1/tree && mkdir -p docs/ai-workflow && printf '%s\\n' '{\"schema_version\": 1, \"work_items\": {\"item-1\": {\"phase\": \"A\", \"state_revision\": 1, \"checkpoints\": [1]}, \"null\": {\"phase\": \"B\"}, \"None\": {\"phase\": \"N\"}}}' > docs/ai-workflow/WORKFLOW_STATE.jso
+ok ""
+== ["land", "<ROOT>/s10/m", "<ROOT>/s10/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "", "target_repo": "<ROOT>/s10/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clone"
+ok {"goes_on": false, "landing": {"outcome": "refused", "cause": "landing_error", "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": null, "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the landing failed unexpectedly: ValueError: a landing surface needs the work item id"}}
+== ["sh", "cd s10/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"
+ok "0142f7eb46256b00b7ebec25eec50209910e19cc"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["sh", "cp -r u s11"]
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e"]
+ok null
+== ["sh", "cd s11/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["land", "<ROOT>/s11/m", "<ROOT>/s11/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": null, "target_repo": "<ROOT>/s11/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone": {"clon
+ok {"goes_on": true, "landing": {"outcome": "landed", "cause": null, "base": "69bcecdd254dfc7e375d08e182bb0ac53bb4ad8e", "tip": "95d6750006c451090bf07474d45e8dc36b027447", "commits": ["95d6750006c451090bf07474d45e8dc36b027447"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}}
+== ["sh", "cd s11/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -pat
+ok "95d6750006c451090bf07474d45e8dc36b027447"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 95d6750006c451090bf07474d45e8dc36b027447"
+ok "38283bbbd281f21a4d6d443fd28ea992d352da86"
+ok ""

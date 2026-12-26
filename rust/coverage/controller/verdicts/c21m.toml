@@ -1,0 +1,439 @@
+# One step of a job in `controller/job.py`: `execute_step`, what it chooses (`plan_step`), and the launch of its worker.
+#
+# Case names below have the prefix c21m- where none is given. R: is a test of tests/job_step.rs.
+#
+# Not proven yet, by reason:
+#
+# The class drives the command line (`run`, `step`, `explain`, `resume`) too, which is a later slice:
+#   test_cli.py::ApplyingReviewFeedbackCliTest,::ChildReapingCliTest,::ExplainCommandTest,::FollowHintTest,
+#    ::FollowSourceCheckoutTest,::InspectCommandTest,::JobActivitySurfacesTest,::LifecycleLockReportTest,
+#    ::LockErrorCliTest,::PartialApplyPlanReviewCliTest,::PermissionModePassThroughTest,
+#    ::ReleaseChangedDuringRunTest,::ResumeCommandTest,::ResumeWithUnreadableManifestTest,::ResumeWorkerHoldExitTest,
+#    ::RoutingOptionsPassThroughTest,::RunRecordExitPathTest,::SettingsWiringTest,::StepCommandTest,
+#    ::UnreadableJobFileCliTest
+#   test_handoff.py::EqualGenerationRunLoopContinuesTest,::RunLoopExitCodeTest
+#   test_job_codex_worker_limit.py::RunAndStepTest
+#   test_notifications_wiring.py::BranchWiringTest
+#   test_protocol_decision.py::JobWiringTest,::WarnAdvisoryTest
+#   test_protocol_outcome.py::CliResumeDriftTest
+#   test_review_independence.py::MixedLaneJobTest
+#   test_review_job.py::CliTest,::ExternalCapTest
+#   test_step_cost.py::DecidedRowSavingTest,::DecidedRowTest,::InspectCacheTest
+#   test_telemetry.py::GroupingTest,::InspectLastJobTest,::PresentationTest,::RoundsTest
+#   test_telemetry_harness.py::HarnessGroupingTest
+#   test_trunk_preflight.py::MilestoneBindingTest,::ObservationTest,::RunWaitTest
+#
+# The class runs a lifecycle of many steps with the real scripts of a Workflow:
+#   test_functional_lifecycle.py::CycleClosesTest,::IsolationTest,::NoRunTest,::PersonStopsTest
+#   test_integration_disposable_repo.py::Protocol22ImplementationReviewGatesTest
+#   test_protocol_lifecycle.py::LegacyModeLifecycleTest,::NativeCandidateLifecycleTest,
+#    ::PrDefectLoopLifecycleReopenTest,::PrDefectLoopLifecycleReportTest,::PrDefectLoopLifecycleStopTest,
+#    ::ProtocolModeLifecycleTest,::ReleaseMovedBetweenStepsTest,::SatisfyGateLifecycleApprovalTest,
+#    ::SatisfyGateLifecycleRefusalTest
+#   test_review_round_lifecycle.py::FunctionalFixLoopTest,::ImplementationLoopTest,::PlanLoopTest,
+#    ::WorkflowGivenRoundTest
+#   test_review_same_provider.py::AdoptedPolicyLoopTest
+#   test_trunk_orchestration_e2e.py::InterruptedLifecycleTest,::NoPolicyLifecycleTest,::PolicyLifecycleTest,
+#    ::ReleaseHistoryTest,::SquashLifecycleTest,::TrunkDriftTest
+#   test_workflow_release_migration.py::BoundPlanReviewMigrationTest,::ImplementingMigrationTest,
+#    ::JobStraddlingUpdateTest,::NewScopedItemMigrationTest,::TrunkUpdatedMigrationTest
+#
+# Live tests, which start the real codex or claude:
+#   test_codex_apply_live.py::LiveImplementationApplyTests,::LivePlanApplyTests
+#   test_codex_implement_live.py::LiveImplementTest
+#   test_codex_review_live.py::LiveImplementationReviewTests,::LivePlanReviewTests
+#   test_codex_selfreview_live.py::LiveSelfReviewTest
+#   test_codex_tester_live.py::LiveTesterRunTest
+#   test_codex_worker_clone_live.py::LiveCloneLandingTest
+#   test_codex_worker_job_live.py::LiveJobRecordTest
+#   test_codex_worker_ownership_live.py::ChildLiveController
+#   test_codex_worker_usage_live.py::LiveUsageTest
+#
+# Some of the tests ask `evidence` alone, the others the choice that is not ported (D-031):
+#   test_evidence.py::ApplyingReviewFeedbackAutomaticPathTest,::BundleDirResolutionTest,::ContentDriftedRealTest,
+#    ::ExternalImplementationReviewGoldenTest,::GenerationRecordViewTest,::ImplementationBundleRecoveryGateTest,
+#    ::ImplementationGeneratorStageTest,::PublicationStatusNonReadyPhaseRealTest,
+#    ::PublicationStatusReadyPhaseRealTest,::UncommittedImplementationStateGateTest,::WorkflowQueryFeedbackPathTest,
+#    ::WorkflowQueryGoldenTest
+#
+# The class is about an installed Controller, or a part that has its own verdicts file, and only runs a step for it:
+#   test_claude_build.py::LaunchTests,::VerifyClaudeCommandTests
+#   test_codex_worker.py::LauncherTest
+#   test_codex_worker_landing.py::CheckpointWrittenFieldsTest
+#   test_functional_sandbox.py::ArgvAndSettingsTest,::RunTest
+#   test_packaged_runtime.py::CheckoutAbsentTest,::CheckoutModifiedTest,::CheckoutRenamedTest,
+#    ::EditableSourceRetainedTest,::ReproducedDefectTest,::TamperedInstallTest,::VenvInsideCheckoutTest
+#   test_review.py::FakeLaunchTest
+#   test_review_claude.py::FakeLaunchTest
+#   test_route_select_job.py::ReviewRoleProbeTest
+#   test_shared_snapshot.py::CopyTest,::CountersTest,::FallbackTest,::FreshBuildTest,::InputsTest,::LatePartTest,
+#    ::ReviewRowTest
+#
+# The class is about `resume` and `abandon`; c21l.toml has its cases:
+#   test_job_codex_worker_resume.py::ProtocolKilledLandingTest,::VerdictRowsTest
+#   test_resume.py::AbandonBeyondPreMilestoneRecordsTest,::BootKeyedLivenessResumeTest,
+#    ::BootstrapEndToEndInterruptionTest,::CrossProcessEventSeqTest,::DrainDetachedReattachTest,
+#    ::EndToEndInterruptionTest,::NoKillAdviceAcrossBootsTest,::NonTerminalCoverageTest,
+#    ::ObservationPathsNeverReadTest,::OrphanWorkerTest,::ParentGuardChildStepTest,
+#    ::PreMilestoneUnreconcilableRecordTest,::ReattachAfterControllerLossTest,::ReplayDeterminismTest,
+#    ::SettleWindowLossTest,::SupervisorLockScopeTest,::SupervisorProbeTest
+#   test_review_job.py::ReplayTest
+#   test_usage_gate.py::ReplayTest
+#
+# At least one test of the class has no case of its own for all that it checks. The cases that hold the part of the step:
+#   test_codex_apply_regeneration.py::ImplRegenerationTest,
+#   test_codex_apply_regeneration.py::PlanRegenerationRecordTest,
+#   test_codex_apply_regeneration.py::PlanRegenerationTest, test_codex_apply_safety.py::ImplBoundaryTest,
+#   test_codex_apply_safety.py::ImplRefusalsTest, test_codex_apply_safety.py::PlanBoundaryTest,
+#   test_codex_apply_safety.py::PlanOperatorTest, test_codex_apply_safety.py::PlanRefusalsTest,
+#   test_codex_apply_safety.py::PlanRoleNoMarkerTest, test_codex_selfreview_job.py::CleanSelfReviewTest,
+#   test_codex_selfreview_job.py::RecoveredRoleTest, test_codex_selfreview_job.py::SelfReviewFromImplementingJobTest,
+#   test_codex_selfreview_safety.py::GeneratorGuardPlantTest, test_codex_selfreview_safety.py::LandingPlantTest,
+#   test_codex_selfreview_safety.py::OutMemberPlantTest, test_job_codex_apply.py::ImplGuardedRunTest,
+#   test_job_codex_apply.py::ImplRoleTest, test_job_codex_apply.py::PlanEndingsTest,
+#   test_job_codex_apply.py::PlanGuardedRunTest, test_job_codex_apply.py::PlanRoleTest,
+#   test_job_codex_apply.py::SelfReviewFromImplementingTest, test_job_codex_apply.py::SelfReviewRoleTest,
+#   test_job_codex_apply.py::SelfReviewSitesTest
+#     | step-apply-plan, step-apply-impl, step-apply-self for the step; c21h-* for the carry
+#   test_codex_implement_job.py::CleanCheckpointTest, test_codex_implement_safety.py::CheckpointStateTest,
+#   test_codex_implement_safety.py::GuardBreachTest, test_job_codex_worker.py::CleanRunTest,
+#   test_job_codex_worker.py::OutcomeTest, test_job_codex_worker.py::RefusalTest,
+#   test_job_codex_worker.py::UnexpectedPathsTest, test_job_codex_worker_interrupt.py::ChildController,
+#   test_job_codex_worker_landing.py::CloneNamedLiveTest, test_job_codex_worker_landing.py::DirectoryTest,
+#   test_job_codex_worker_landing.py::ImplementerNotStartedTest, test_job_codex_worker_landing.py::LandedTest,
+#   test_job_codex_worker_landing.py::OtherRouteNotCheckedTest, test_job_codex_worker_landing.py::OtherRouteTest,
+#   test_job_codex_worker_landing.py::ProtocolLandingTest, test_job_codex_worker_landing.py::RefusedTest,
+#   test_job_codex_worker_limit.py::LimitedJobTest, test_job_codex_worker_resume.py::RecordTest,
+#   test_job_codex_worker_usage.py::AccountingTest, test_job_codex_worker_usage.py::AdmissionTest
+#     | step-codex, step-codex-ends, step-codex-not-started, step-codex-clone, step-codex-lost; c21g-* for the landing
+#   test_codex_review_safety.py::ImplementationSafetyTests, test_codex_review_safety.py::PlanSafetyTests,
+#   test_job_codex_review.py::ImplementationJobTests, test_job_codex_review.py::PlanJobTests
+#     | step-review-plan, step-review-impl for the step; c21i-* for the job
+#   test_functional_codex_route.py::CodexRouteTest, test_functional_select.py::SelectionTest,
+#   test_protocol_job.py::OutcomesEvidenceTest, test_protocol_job.py::OutcomesFailureTest,
+#   test_protocol_job.py::ThePreLaunchStopsTest, test_protocol_job.py::TheRowThirtySevenNoteTest
+#     | step-functional; c21k-* for the job
+#   test_job.py::BaseVersionPlannedRecordTest, test_job.py::BootstrapRowSevenTest, test_job.py::CtrlCTest,
+#   test_job.py::DefaultPermissionModeTest, test_job.py::DrainDetachJobTest, test_job.py::InProcessConcurrencyTest,
+#   test_job.py::JobEventLogPathTest, test_job.py::JobEventLogVerifiedPathTest, test_job.py::LaunchPathTest,
+#   test_job.py::NoActionClassTest, test_job.py::NoLaunchRecordTest, test_job.py::PendingJobReconciliationRefusalTest,
+#   test_job.py::ProseOverStateTest, test_job.py::ReleaseRecheckBeforeDecisionTest,
+#   test_job.py::SpawnFlushFailureTest, test_job.py::StreamingJobTest, test_job.py::TelemetryCompletionTest,
+#   test_job.py::UnboundedDefaultTimeoutTest, test_job.py::WorkerEventBestEffortTest,
+#   test_job.py::WorkerNotStartedTest, test_job.py::WorkerRouteTest, test_job.py::WorkerStatePersistenceTest
+#     | step-claude, step-claude-ends, step-not-started, step-refused, step-detach, step-ctrl-c, step-flush, step-stop; c21b-*
+#   test_notifications_wiring.py::FinishedJobWiringTest, test_notifications_wiring.py::NoSideEffectTest,
+#   test_notifications_wiring.py::UsageOccurrenceTest
+#     | step-claude, step-branch; c21d-*
+#   test_pr_report.py::VendoredAgreementTest
+#     | none: it compares Python with the scripts of the Workflow
+#   test_protocol_decision.py::ActionTableTest, test_protocol_job.py::BlockedDispositionProductionPathTest,
+#   test_protocol_job.py::ExecutedBytesBindingTest, test_protocol_job.py::IdentityRecheckTest,
+#   test_protocol_job.py::LoopGuardTest, test_protocol_job.py::NativeExecutableJobTest,
+#   test_protocol_job.py::ReviewWaitLiveUpgradeTest, test_protocol_job.py::ReviewWaitProductionPathTest
+#     | plan-stop, plan-preflight, step-stop, step-stops, step-not-started
+#   test_protocol_job.py::ControllerCodedGateOverARow14DecisionTest, test_review_job.py::FakeCodexEndToEndTest,
+#   test_review_job.py::HappyPathTest, test_review_job.py::LinkedAgentsCopyTest,
+#   test_review_job.py::LinkedAgentsJobTest, test_review_job.py::NotificationTest,
+#   test_review_job.py::RecordShapeTest, test_review_job.py::RetainedReadingsTest,
+#   test_review_job.py::RoundPromptWiringTest, test_review_job.py::UnconfiguredAndRefusalTest,
+#   test_review_job.py::VerdictEvidenceTest, test_review_job.py::VerdictFormatIngestTest,
+#   test_review_mode.py::JobChoiceTest, test_review_same_provider.py::DistinctRefusalTest,
+#   test_review_same_provider.py::RunTest, test_review_same_provider.py::UsageTest
+#     | step-external, plan-review; c21j-* for the job
+#   test_protocol_outcome.py::CheckpointCompletionTest, test_protocol_outcome.py::ClassToResultTest,
+#   test_protocol_outcome.py::InvalidAndFailingTest, test_protocol_outcome.py::ReleaseIdentityTest,
+#   test_protocol_outcome.py::UsageLimitTest
+#     | step-claude-ends; c21g-*, c21l-*
+#   test_trunk_preflight.py::NoPolicyGoldenMergeRowsTest, test_trunk_preflight.py::PolicyStepTest
+#     | step-branch, step-closed-out, plan-preflight
+#   test_usage_gate.py::RenewalTest, test_usage_record_job.py::ClaudeReviewRecordTest,
+#   test_usage_record_job.py::CodexReviewRecordTest, test_usage_record_job.py::FailureBoundaryTest,
+#   test_usage_record_job.py::ResumeJsonTest, test_usage_record_job.py::ScanKeepsRolloutFiguresTest,
+#   test_usage_record_job.py::WorkerRecordTest
+#     | step-budget, step-external, step-settles; c21c-*
+#
+# Test method | Case
+#
+# test_job_codex_worker.py::UsageGateTest
+# test_a_supplied_usage_gate_is_called_once_with_the_codex_provider_and_the_job_carries_a_usage_block | step-codex
+# test_a_chain_selecting_the_codex_entry_under_a_gate_carries_its_token_and_runs | step-codex-clone
+#
+# test_job_codex_worker.py::ProtocolDecisionTest
+# test_a_stale_answer_before_the_spawn_ends_the_terminal_record_with_no_process | step-codex-not-started
+# test_a_clean_run_on_the_unlanded_clone_is_finished_with_progress_none_not_failed | step-codex
+#
+# test_job_codex_worker_interrupt.py::BeforeTheSpawnTest
+# test_an_interrupt_in_the_tree_preparer_leaves_the_block_and_resume_ends_it_interrupted | R:a_worker_of_codex, step-codex-lost
+# test_an_interrupt_before_the_blocks_persist_leaves_no_block_and_resume_ends_it_interrupted | R:a_worker_of_codex, step-codex-lost
+#
+# test_job_codex_worker_landing.py::ImplementerRouteTest
+# test_the_policy_reaches_the_preparer_the_launcher_and_the_lander | step-codex, step-codex-ends; c21g-land-refused
+# test_a_range_that_touches_the_surface_is_refused_and_the_clone_kept | step-codex-ends
+# test_a_clean_clone_is_removed_exactly_as_before | step-codex
+# test_a_nothing_landing_with_a_clean_clone_is_removed | step-codex-ends
+#
+# test_job_codex_worker_landing.py::ImplementerUnfinishedWorkTest
+# test_an_untracked_file_after_a_landed_commit_keeps_the_clone_and_lands_the_commit | step-codex-clone
+# test_a_tracked_change_and_a_staged_change_each_keep_the_clone | step-codex-clone
+# test_a_nothing_landing_with_a_dirty_clone_keeps_it_and_reconcile_judges_the_unchanged_checkpoint | step-codex-ends
+# test_a_partial_commit_keeps_the_clone_with_the_rest | step-codex-clone
+# test_the_record_carries_counts_never_contents | step-codex-clone
+#
+# test_codex_implement_safety.py::NetChangeTest
+# test_a_path_one_commit_adds_and_a_later_one_removes_lands | step-codex-clone
+# test_a_new_executable_file_outside_the_surface_lands | step-codex-clone
+#
+# test_protocol_job.py::RecordBlockTest
+# test_a_protocol_job_records_its_decision_identity_release_and_digests | step-claude
+#
+# test_protocol_job.py::CurrencyCheckTest
+# test_a_plan_start_launch_passes_both_currency_checks | step-claude
+# test_an_item_decision_is_checked_with_its_state_identity_twice | step-claude
+# test_a_work_item_created_between_decision_and_launch_re_decides | c21e-current-bootstrap
+# test_a_stale_identity_before_the_planned_write_re_decides_and_writes_no_record | c21e-current-stale
+# test_three_stale_answers_are_the_decision_unstable_gate_naming_the_last_two_identities | c21e-current-stale
+# test_three_stale_plan_start_answers_name_the_last_two_work_item_id_lists | c21e-current-bootstrap
+# test_a_state_change_between_decision_and_launch_is_a_terminal_failed_record_with_no_worker | step-not-started
+# test_the_same_identity_with_a_different_action_at_the_pre_spawn_check_is_a_terminal_failed_record | step-not-started
+# test_a_stale_abort_after_the_planned_write_is_resumed_without_error | step-lost
+#
+# test_usage_gate.py::GateAndLiveAccountingTest
+# test_a_job_under_the_threshold_records_its_usage_block_and_a_measured_ledger_entry | step-budget
+# test_an_interrupted_limited_job_is_charged_as_a_job_that_ran | step-claude-ends; c21c-settle, c21c-account
+# test_a_stream_with_no_rate_limit_event_is_an_unknown_delta_charged_at_the_forecast | step-budget
+# test_a_hold_returns_a_usage_hold_and_records_nothing | step-budget
+# test_a_cap_dominates_a_simultaneous_window_hold | step-budget; c21c-blocks
+# test_a_launch_failure_after_admission_releases_not_started | step-budget
+# test_a_record_that_is_never_published_releases_its_reservation | step-budget
+# test_without_a_gate_nothing_is_reserved_or_recorded | step-claude
+#
+# test_review_job.py::UsageTest
+# test_the_job_is_admitted_as_a_codex_job_and_a_hold_records_nothing | step-external
+# test_a_measured_delta_is_charged_when_the_job_completes | c21j-review-codex
+# test_a_limit_is_completed_as_ok_by_the_measured_delta_never_released | c21j-review-outcomes
+# test_no_reading_is_an_unknown_delta_charged_at_the_forecast | step-external; c21j-review-codex
+# test_a_boundary_refusal_before_the_exec_spawn_is_failed_and_released | step-external; c21j-review-not-started
+# test_a_fault_before_the_spawn_is_a_released_failed_record_and_propagates | c21j-review-not-started
+# test_a_fault_after_the_spawn_keeps_the_charge | c21j-review-after-start
+# test_ctrl_c_before_the_exec_spawned_releases_the_reservation_uncharged | c21j-review-ctrl-c
+# test_ctrl_c_ends_the_record_incomplete_completes_the_reservation_and_propagates | c21j-review-ctrl-c; step-external without a reading
+#
+# test_review_job.py::OutcomeMappingTest
+# test_a_second_header_mismatch_is_failed_with_the_diff | c21j-review-outcomes
+# test_a_status_changed_by_the_header_retry_is_failed_with_the_gate_open | c21j-review-outcomes
+# test_limit_timeout_empty_and_a_changed_repository_are_incomplete | c21j-review-outcomes
+# test_a_failure_without_limit_text_is_failed_never_incomplete | c21j-review-outcomes
+# test_the_workflows_refusal_is_failed_with_its_code_and_leaves_the_gate_open | c21j-review-refused-verdict
+# test_a_not_applicable_answer_is_failed_too | c21j-review-refused-verdict
+# test_a_state_that_moved_during_the_review_discards_the_verdict | c21j-review-ingest
+# test_a_gate_that_is_stale_before_the_spawn_is_a_released_failed_record | step-external; c21j-review-not-started
+#
+# test_review_same_provider.py::DefaultPolicyRefusalTest
+# test_an_explicit_single_provider_is_refused_before_launch_and_auto_stays_at_the_gate | plan-review
+#
+# test_pr_report.py::DispatchTest
+# test_a_step_at_row_38f_reports_instead_of_stopping | step-report, plan-report
+# test_a_step_without_a_binding_keeps_the_old_stop | step-report, plan-report
+# test_a_step_under_a_human_gate_reports_nothing | step-stop
+
+["test_job_codex_worker.py::UsageGateTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-codex",
+    "rust/parity/components/controller/cases/c21m-step-codex-clone",
+]
+
+["test_job_codex_worker.py::ProtocolDecisionTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-codex-not-started",
+    "rust/parity/components/controller/cases/c21m-step-codex",
+]
+
+["test_job_codex_worker_interrupt.py::BeforeTheSpawnTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/crates/workflow-controller/tests/job_step.rs",
+    "rust/parity/components/controller/cases/c21m-step-codex-lost",
+]
+
+["test_job_codex_worker_landing.py::ImplementerRouteTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-codex",
+    "rust/parity/components/controller/cases/c21m-step-codex-ends",
+    "rust/parity/components/controller/cases/c21g-land-refused",
+]
+
+["test_job_codex_worker_landing.py::ImplementerUnfinishedWorkTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-codex-clone",
+    "rust/parity/components/controller/cases/c21m-step-codex-ends",
+]
+
+["test_codex_implement_safety.py::NetChangeTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-codex-clone",
+]
+
+["test_protocol_job.py::RecordBlockTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude",
+]
+
+["test_protocol_job.py::CurrencyCheckTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c21e-current-bootstrap",
+    "rust/parity/components/controller/cases/c21e-current-stale",
+    "rust/parity/components/controller/cases/c21m-step-not-started",
+    "rust/parity/components/controller/cases/c21m-step-lost",
+]
+
+["test_usage_gate.py::GateAndLiveAccountingTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-budget",
+    "rust/parity/components/controller/cases/c21m-step-claude-ends",
+    "rust/parity/components/controller/cases/c21c-settle",
+    "rust/parity/components/controller/cases/c21c-account",
+    "rust/parity/components/controller/cases/c21c-blocks",
+    "rust/parity/components/controller/cases/c21m-step-claude",
+]
+
+["test_review_job.py::UsageTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-external",
+    "rust/parity/components/controller/cases/c21j-review-outcomes",
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21j-review-not-started",
+    "rust/parity/components/controller/cases/c21j-review-after-start",
+    "rust/parity/components/controller/cases/c21j-review-ctrl-c",
+]
+
+["test_review_job.py::OutcomeMappingTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-outcomes",
+    "rust/parity/components/controller/cases/c21j-review-refused-verdict",
+    "rust/parity/components/controller/cases/c21j-review-ingest",
+    "rust/parity/components/controller/cases/c21m-step-external",
+    "rust/parity/components/controller/cases/c21j-review-not-started",
+]
+
+["test_review_same_provider.py::DefaultPolicyRefusalTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-plan-review",
+]
+
+["test_pr_report.py::DispatchTest"]
+verdict = "mirrored"
+reason = "every test has a case that runs the same step on both sides, or a Rust test"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-report",
+    "rust/parity/components/controller/cases/c21m-plan-report",
+    "rust/parity/components/controller/cases/c21m-step-stop",
+]
+
+["test_job_validation.py::TransitionVerificationTest"]
+verdict = "dropped"
+reason = "9 tests: how the end of a worker of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031)"
+
+["test_job.py::DispatchRuleDeclineTest"]
+verdict = "dropped"
+reason = "3 tests: the choices for Workflow 2.5.1 and 2.6.0 that the Controller declines, which are not ported (D-031)"
+
+["test_job.py::ApplyingReviewFeedbackExecuteTest"]
+verdict = "dropped"
+reason = "10 tests: the text and the limit of a repeated apply for Workflow 2.5.1 and 2.6.0, which are not ported (D-031)"
+
+["test_job.py::UsageLimitLegacyTest"]
+verdict = "dropped"
+reason = "12 tests: the end of a limited worker of Workflow 2.5.1 or 2.6.0, which is not ported (D-031); the same rules for a protocol are in test_protocol_outcome.py::UsageLimitTest"
+
+["test_evidence.py::DecideWithdrawnBundleTest"]
+verdict = "dropped"
+reason = "3 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::AwaitingLocalPlanReviewTest"]
+verdict = "dropped"
+reason = "4 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::AwaitingManualExternalPlanReviewTest"]
+verdict = "dropped"
+reason = "10 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::AwaitingExternalPlanReviewV1Test"]
+verdict = "dropped"
+reason = "5 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::AwaitingExternalImplementationReviewTest"]
+verdict = "dropped"
+reason = "4 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::AwaitingManualExternalImplementationReviewTest"]
+verdict = "dropped"
+reason = "13 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::ManualExternalPlanLedgerIncoherentTest"]
+verdict = "dropped"
+reason = "5 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::ManualExternalImplementationLedgerIncoherentTest"]
+verdict = "dropped"
+reason = "4 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::AwaitingFunctionalReviewTest"]
+verdict = "dropped"
+reason = "5 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::StalePlanBundleGateTest"]
+verdict = "dropped"
+reason = "15 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::AwaitingExternalImplementationReviewTwoStageTest"]
+verdict = "dropped"
+reason = "14 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::AwaitingLocalImplementationReviewTest"]
+verdict = "dropped"
+reason = "10 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::ApplyingReviewFeedbackCorrectedGateTest"]
+verdict = "dropped"
+reason = "4 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::ImplementationRejectedMarkerGateTest"]
+verdict = "dropped"
+reason = "6 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::ContentDriftedSeamTest"]
+verdict = "dropped"
+reason = "1 test: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::PublicationStatusCellsTest"]
+verdict = "dropped"
+reason = "3 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::RejectedMarkerQueryContractTest"]
+verdict = "dropped"
+reason = "2 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"

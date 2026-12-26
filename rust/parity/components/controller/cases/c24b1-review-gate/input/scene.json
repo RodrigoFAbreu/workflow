@@ -1,0 +1,249 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "plan: a chain",
+   "asks": "checkpoint",
+   "given": {
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "claude": {
+      "token": "0123456789abcdef"
+     },
+     "codex": {
+      "token": "fedcba9876543210"
+     }
+    },
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-plan": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "codex",
+         "model": "gpt-6.1-sol",
+         "effort": "high"
+        },
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "target": "plan",
+   "look": "cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; true",
+   "codex": "cat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {}
+  },
+  {
+   "note": "plan: held",
+   "asks": "checkpoint",
+   "given": {
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "claude": {
+      "token": "0123456789abcdef"
+     },
+     "codex": {
+      "hold": {
+       "provider": "codex",
+       "percent": 99.0,
+       "forecast": 8,
+       "resume_at": null,
+       "reason": "cap",
+       "waitable": false,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     }
+    },
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-plan": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    }
+   },
+   "target": "plan",
+   "look": "cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; true",
+   "codex": "cat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {}
+  },
+  {
+   "note": "plan: the route of Claude, held",
+   "asks": "checkpoint",
+   "given": {
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "claude": {
+      "hold": {
+       "provider": "claude",
+       "percent": 99.0,
+       "forecast": 8,
+       "resume_at": null,
+       "reason": "cap",
+       "waitable": false,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     },
+     "codex": {
+      "token": "fedcba9876543210"
+     }
+    },
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "target": "plan",
+   "look": "cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; true",
+   "codex": "cat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {}
+  },
+  {
+   "note": "implementation: a chain",
+   "asks": "checkpoint",
+   "given": {
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "claude": {
+      "token": "0123456789abcdef"
+     },
+     "codex": {
+      "token": "fedcba9876543210"
+     }
+    },
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "codex",
+         "model": "gpt-6.1-sol",
+         "effort": "high"
+        },
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "target": "implementation",
+   "look": "cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; true",
+   "codex": "cat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {}
+  },
+  {
+   "note": "implementation: held",
+   "asks": "checkpoint",
+   "given": {
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "claude": {
+      "token": "0123456789abcdef"
+     },
+     "codex": {
+      "hold": {
+       "provider": "codex",
+       "percent": 99.0,
+       "forecast": 8,
+       "resume_at": null,
+       "reason": "cap",
+       "waitable": false,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     }
+    },
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    }
+   },
+   "target": "implementation",
+   "look": "cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; true",
+   "codex": "cat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {}
+  },
+  {
+   "note": "implementation: the route of Claude, held",
+   "asks": "checkpoint",
+   "given": {
+    "admit": "$root/p/bin/codex",
+    "gate": {
+     "claude": {
+      "hold": {
+       "provider": "claude",
+       "percent": 99.0,
+       "forecast": 8,
+       "resume_at": null,
+       "reason": "cap",
+       "waitable": false,
+       "resets_at": 1767329000,
+       "outstanding": false
+      }
+     },
+     "codex": {
+      "token": "fedcba9876543210"
+     }
+    },
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "target": "implementation",
+   "look": "cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; true",
+   "codex": "cat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {}
+  }
+ ]
+}

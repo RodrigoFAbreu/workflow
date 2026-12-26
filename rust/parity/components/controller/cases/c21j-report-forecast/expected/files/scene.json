@@ -1,0 +1,12 @@
+{"common": {"call": "forecast"},
+ "runs": [
+{"note": "at row 38f"},
+{"note": "at row 38g, with a last report", "given": {"answer": {"row": "38g"}, "item": {"technical_approval": {"reviewed_content_commit": "5555555555555555555555555555555555555555", "approved_review_content_id": "x"}}}, "files": {"rt/jobs/r0.json": {"job_id": "a", "kind": "pr_report", "target_repo": "$root/repo", "work_item_id": "wi-1", "created_at": "2026-01-01T00:00:00Z", "pr_report": {"outcome": "reported", "raw_sha256": "sha"}}}},
+{"note": "a person accepts", "given": {"answer": {"policy": {"mode": "human"}}}},
+{"note": "no commit", "given": {"item": {"reviewed_implementation_head": null}}},
+{"note": "no binding", "files": {"rt/repositories/$key/milestones/wi-1.json": null}},
+{"note": "no pull request", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": {}, "repository": {"forge_repository": "owner/name"}}}},
+{"note": "a number of another type", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": {"number": [1]}, "repository": {"forge_repository": "owner/name"}}}},
+{"note": "the binding is malformed", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": null, "binding_generation": 1, "pr": {"number": 12}, "repository": {"forge_repository": "owner/name"}}}},
+{"note": "the target is no repository", "given": {"root": "$root/etc2"}, "sh": "mkdir etc2"}
+]}

@@ -1,0 +1,916 @@
+== run: a new file
+record
+   controller_generation: "gen-1"
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_settings: {"functional.automated": true}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "2026-01-02T03:04:08Z"
+   event_seq: 5
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "status; file:new", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "gate": "isolation_breach", "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "kept": true, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "isolation_breach", "recorded": [], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-breach", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "isolation_breach: the tester run c21k-breach reached beyond its sandbox (status; file:new): nothing was recorded. The sandbox is kept at <ROOT>/rt/functional/c21k-breach for inspection and is removed when the next functional run starts. A person must look at what changed before anything is tested again", "work_item_id": "wi-1"}
+   job_id: "c21k-breach"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/rt/lifecycle.lock"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   ownership_tag: "c21k-breach"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "1111111111111111111111111111111111111111", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "d5ba5671b21273ab26eb6f634ad56c4065782a41eca0ce635ec85f5f817be12c", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0"}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "isolation_breach", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   run_id: "run-1"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:17Z"
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 15.0, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 15.0, "delta": "measured"}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 4000}
+   work_item_id: "wi-1"
+   worker_process: ["a group of its own", "boot_id", "hostname", "machine_id", "pgid", "pid", "pid_namespace", "start_ticks"]
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["user_gate", null]
+seen "- launched=- process=- outcome=- accounting=- reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=1"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=0 sandboxes=1"
+seen "GATE_BLOCKED launched=true process=there outcome=isolation_breach accounting=pending reserved=reservations events=3 given=0 sandboxes=1"
+seen "GATE_BLOCKED launched=true process=there outcome=isolation_breach accounting=done reserved=- events=4 given=0 sandboxes=1"
+seen "GATE_BLOCKED launched=true process=there outcome=isolation_breach accounting=done reserved=- events=5 given=0 sandboxes=1"
+file 644 functional/c21k-breach/ITEM
+   wi-1
+   (no end of line)
+file 644 functional/c21k-breach/TMPDIR
+   /var/tmp/wcf-<RANDOM>
+   (no end of line)
+file 755 functional/c21k-breach/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 functional/c21k-breach/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 functional/c21k-breach/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 functional/c21k-breach/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 40000 functional/c21k-breach/check.git
+file 644 functional/c21k-breach/clone/.gitignore
+   .workflow-manager/
+   build/
+   *.pyc
+file 120000 functional/c21k-breach/clone/.workflow-manager
+file 644 functional/c21k-breach/clone/README.md
+   hello
+file 120000 functional/c21k-breach/clone/build
+file 644 functional/c21k-breach/clone/docs/ACTIVE_MILESTONE.md
+   # M
+
+   ## Functional review checklist
+
+   1. Run it.
+
+      ```host-rerun
+      cat README.md
+      ```
+
+   2. Read it.
+
+   ## Notes
+file 644 functional/c21k-breach/clone/docs/ai-workflow/WORKFLOW_STATE.json
+   {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}
+   (no end of line)
+file 644 functional/c21k-breach/clone/scripts/workflow_protocol.py
+   import json, os, signal, subprocess, sys
+   top = os.path.dirname(os.getcwd())
+   signal.signal(signal.SIGINT, signal.SIG_IGN)
+   args = sys.argv[1:]
+   at = args.index("--repo-root") + 2
+   operation, rest = args[at], args[at + 1:]
+   name = operation
+   if operation == "resolve-artifact":
+       name += " " + rest[rest.index("--kind") + 1]
+   with open(os.path.join(top, "flow.json"), encoding="utf-8") as handle:
+       answers = json.load(handle)[name]
+   entry = {"asked": name, "args": rest}
+   if "--input" in rest:
+       file = rest[rest.index("--input") + 1]
+       entry["mode"] = oct(os.stat(file).st_mode & 0o777)
+       with open(file, encoding="utf-8") as handle:
+           entry["input"] = handle.read()
+   log = os.path.join(top, "flow.log")
+   asked = 0
+   if os.path.exists(log):
+       with open(log, encoding="utf-8") as handle:
+           asked = sum(json.loads(line)["asked"] == name for line in handle)
+   with open(log, "a", encoding="utf-8") as handle:
+       handle.write(json.dumps(entry) + "\n")
+   answer = answers[min(asked, len(answers) - 1)]
+   if "sh" in answer:
+       subprocess.run(["/bin/sh", "-c", answer["sh"], "sh", str(os.getppid())], cwd=top, check=True)
+   if "raw" in answer:
+       sys.stdout.write(answer["raw"])
+       sys.exit(answer["exit"])
+   print(json.dumps({"protocol": {"name": "workflow-orchestration", "version": "1.0"}, "workflow_release": "2.12.0",
+                     "operation": operation, "ok": "error" not in answer,
+                     **{key: answer[key] for key in ("result", "error") if key in answer}}))
+   sys.exit({"invalid_request": 2, "internal_error": 1}.get(answer["error"]["code"], 3) if "error" in answer else 0)
+file 40000 functional/c21k-breach/origin.git
+file 644 functional/c21k-breach/out/RESULTS.json
+   [{"flow_id": "flow-1", "status": "passed", "summary": "passed of flow-1", "log": "flow-1.log"}, {"flow_id": "flow-2", "status": "passed", "summary": "passed of flow-2", "log": "flow-2.log"}]
+   (no end of line)
+file 644 functional/c21k-breach/out/flow-1.log
+   said by flow-1
+file 644 functional/c21k-breach/out/flow-2.log
+   said by flow-2
+file 644 functional/c21k-breach/settings.json
+   {
+     "sandbox": {
+       "enabled": true,
+       "failIfUnavailable": true,
+       "allowUnsandboxedCommands": false,
+       "autoAllowBashIfSandboxed": true,
+       "excludedCommands": [],
+       "filesystem": {
+         "allowWrite": [
+           "<ROOT>/rt/functional/c21k-breach/out",
+           "<ROOT>/rt/functional/c21k-breach/home",
+           "/var/tmp/wcf-<RANDOM>",
+           "<ROOT>/rt/functional/c21k-breach/fake-logs",
+           "<ROOT>/rt/functional/c21k-breach/origin.git",
+           "<ROOT>/rt/functional/c21k-breach/writable/.workflow-manager",
+           "<ROOT>/rt/functional/c21k-breach/writable/build"
+         ],
+         "denyWrite": [
+           "<ROOT>/rt/functional/c21k-breach/clone",
+           "<ROOT>/rt/functional/c21k-breach/clone/.git"
+         ],
+         "denyRead": [
+           "<ROOT>/rt/functional/c21k-breach/claude-home/.credentials.json",
+           "<ROOT>/rt/functional/c21k-breach/claude-home/.claude.json",
+           "<ROOT>/rt/functional/c21k-breach/claude-home/backups",
+           "<ROOT>/operator",
+           "<HOME>/.claude.json"
+         ]
+       },
+       "network": {
+         "allowedDomains": [],
+         "allowUnixSockets": []
+       }
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-breach.json
+   the record above
+file 600 jobs/c21k-breach/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-breach", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-breach", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-breach", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "gate_blocked", "functional": {"detail": "status; file:new", "gate": "isolation_breach", "outcome": "isolation_breach"}, "job_id": "c21k-breach", "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "c21k-breach", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-breach"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-breach", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "c21k-breach", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 15.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 15.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 15.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 15.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+ITEM
+TMPDIR
+bin
+check.git
+clone
+fake-logs
+home
+origin.git
+out
+settings.json
+tmp
+writable
+== run: many files, by Codex
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "status; file:new1; file:new2; file:new3; file:new4", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "gate": "isolation_breach", "harness": "codex", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "kept": true, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/op/codex", "outcome": "isolation_breach", "recorded": [], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-breach", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "said", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "isolation_breach: the tester run c21k-breach reached beyond its sandbox (status; file:new1; file:new2; file:new3; file:new4): nothing was recorded. The sandbox is kept at <ROOT>/rt/functional/c21k-breach for inspection and is removed when the next functional run starts. A person must look at what changed before anything is tested again", "work_item_id": "wi-1"}
+   status: "GATE_BLOCKED"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "codex", "job_seconds": 4, "model": "gpt-6.1-sol", "models": null, "problems": [{"kind": "no_stream", "path": null}], "results": 0, "role": "functional-tester", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "workflow_version": "2.12.0"}
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1792300000, "five_hour_end": 10.0, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": 20.0, "weekly_end_resets_at": 1792800000, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": null, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 8, "delta": "unknown"}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": 777, "turns": null, "version": 1, "wall_ms": 4000}
+   worker_route: {"config_source": "defaults", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "functional-tester", "single_agent": true, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, protocol_gate, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, work_item_id, worker_process
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}, "codex"]
+valid true
+notices ["user_gate", null]
+file 644 functional/c21k-breach/ITEM
+   wi-1
+   (no end of line)
+file 755 functional/c21k-breach/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/scratch/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 functional/c21k-breach/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/scratch/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 functional/c21k-breach/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/scratch/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 functional/c21k-breach/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/scratch/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 40000 functional/c21k-breach/check.git
+file 600 functional/c21k-breach/codex-home/config.toml
+   # Written by the Controller for one tester job; never edited.
+   # Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.
+   model_provider = "openai"
+   project_root_markers = [".git"]
+   default_permissions = "tester"
+   [permissions.tester.filesystem]
+   ":minimal" = "read"
+   "/bin" = "read"
+   "<ROOT>/opt/controller" = "read"
+   "<ROOT>/p/bin" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex" = "read"
+   "<ROOT>/p/lib/node_modules/@openai/codex/bin" = "read"
+   "<ROOT>/py" = "read"
+   "<ROOT>/py/bin" = "read"
+   "<ROOT>/rt/functional/c21k-breach/bin" = "read"
+   "<ROOT>/rt/functional/c21k-breach/scratch" = "write"
+   "<ROOT>/rt/functional/c21k-breach/tree" = "read"
+   "<ROOT>/sys/usr" = "read"
+   [permissions.tester.network]
+   enabled = false
+file 644 functional/c21k-breach/codex-home/sessions/2026/10/17/rollout-1.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 644 functional/c21k-breach/codex-home/sessions/2026/10/17/rollout-2.jsonl
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
+   {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+file 40000 functional/c21k-breach/scratch/origin.git
+file 644 functional/c21k-breach/scratch/out/RESULTS.json
+   [{"flow_id": "flow-1", "status": "passed", "summary": "passed of flow-1", "log": "flow-1.log"}, {"flow_id": "flow-2", "status": "passed", "summary": "passed of flow-2", "log": "flow-2.log"}]
+   (no end of line)
+file 644 functional/c21k-breach/scratch/out/flow-1.log
+   said by flow-1
+file 644 functional/c21k-breach/scratch/out/flow-2.log
+   said by flow-2
+file 644 functional/c21k-breach/tree/.gitignore
+   .workflow-manager/
+   build/
+   *.pyc
+file 120000 functional/c21k-breach/tree/.workflow-manager
+file 644 functional/c21k-breach/tree/README.md
+   hello
+file 120000 functional/c21k-breach/tree/build
+file 644 functional/c21k-breach/tree/docs/ACTIVE_MILESTONE.md
+   # M
+
+   ## Functional review checklist
+
+   1. Run it.
+
+      ```host-rerun
+      cat README.md
+      ```
+
+   2. Read it.
+
+   ## Notes
+file 644 functional/c21k-breach/tree/docs/ai-workflow/WORKFLOW_STATE.json
+   {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}
+   (no end of line)
+file 644 functional/c21k-breach/tree/scripts/workflow_protocol.py
+   import json, os, signal, subprocess, sys
+   top = os.path.dirname(os.getcwd())
+   signal.signal(signal.SIGINT, signal.SIG_IGN)
+   args = sys.argv[1:]
+   at = args.index("--repo-root") + 2
+   operation, rest = args[at], args[at + 1:]
+   name = operation
+   if operation == "resolve-artifact":
+       name += " " + rest[rest.index("--kind") + 1]
+   with open(os.path.join(top, "flow.json"), encoding="utf-8") as handle:
+       answers = json.load(handle)[name]
+   entry = {"asked": name, "args": rest}
+   if "--input" in rest:
+       file = rest[rest.index("--input") + 1]
+       entry["mode"] = oct(os.stat(file).st_mode & 0o777)
+       with open(file, encoding="utf-8") as handle:
+           entry["input"] = handle.read()
+   log = os.path.join(top, "flow.log")
+   asked = 0
+   if os.path.exists(log):
+       with open(log, encoding="utf-8") as handle:
+           asked = sum(json.loads(line)["asked"] == name for line in handle)
+   with open(log, "a", encoding="utf-8") as handle:
+       handle.write(json.dumps(entry) + "\n")
+   answer = answers[min(asked, len(answers) - 1)]
+   if "sh" in answer:
+       subprocess.run(["/bin/sh", "-c", answer["sh"], "sh", str(os.getppid())], cwd=top, check=True)
+   if "raw" in answer:
+       sys.stdout.write(answer["raw"])
+       sys.exit(answer["exit"])
+   print(json.dumps({"protocol": {"name": "workflow-orchestration", "version": "1.0"}, "workflow_release": "2.12.0",
+                     "operation": operation, "ok": "error" not in answer,
+                     **{key: answer[key] for key in ("result", "error") if key in answer}}))
+   sys.exit({"invalid_request": 2, "internal_error": 1}.get(answer["error"]["code"], 3) if "error" in answer else 0)
+file 644 functional/c21k-breach/verdict.md
+   said
+file 644 jobs/c21k-breach.json
+   the record above
+file 600 jobs/c21k-breach/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-breach", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-breach", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-breach", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "gate_blocked", "functional": {"detail": "status; file:new1; file:new2; file:new3; file:new4", "gate": "isolation_breach", "outcome": "isolation_breach"}, "job_id": "c21k-breach", "seq": 4, "v": 1}
+   {"action": "unknown", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "c21k-breach", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-breach"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-breach", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "c21k-breach", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 8, "delta": "unknown", "end_window_resets_at": 1792300000, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"codex": {"five_hour": {"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/functional/c21k-breach/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, "weekly": {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/functional/c21k-breach/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1792300000}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: the clone was changed
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "differs: README.md", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "gate": "tested_bytes_unbound", "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "kept": true, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "tested_bytes_unbound", "recorded": [], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-breach", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "tested_bytes_unbound: the tested clone no longer matches the candidate at f71b16a1caf1edcac18777d3cffa532575c8b877 (differs: README.md): nothing was recorded, because the evidence would not be about the candidate. The sandbox is kept at <ROOT>/rt/functional/c21k-breach for inspection and is removed when the next functional run starts. Run again, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "work_item_id": "wi-1"}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "tested_bytes_unbound", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   status: "GATE_BLOCKED"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 15.0, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 15.0, "delta": "measured"}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 4000}
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, work_item_id, worker_process
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["review_wait", "user_gate"]
+file 644 functional/c21k-breach/ITEM
+   wi-1
+   (no end of line)
+file 644 functional/c21k-breach/TMPDIR
+   /var/tmp/wcf-<RANDOM>
+   (no end of line)
+file 755 functional/c21k-breach/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 functional/c21k-breach/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 functional/c21k-breach/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 functional/c21k-breach/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 40000 functional/c21k-breach/check.git
+file 644 functional/c21k-breach/clone/.gitignore
+   .workflow-manager/
+   build/
+   *.pyc
+file 120000 functional/c21k-breach/clone/.workflow-manager
+file 644 functional/c21k-breach/clone/README.md
+   hello
+   x
+file 120000 functional/c21k-breach/clone/build
+file 644 functional/c21k-breach/clone/docs/ACTIVE_MILESTONE.md
+   # M
+
+   ## Functional review checklist
+
+   1. Run it.
+
+      ```host-rerun
+      cat README.md
+      ```
+
+   2. Read it.
+
+   ## Notes
+file 644 functional/c21k-breach/clone/docs/ai-workflow/WORKFLOW_STATE.json
+   {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}
+   (no end of line)
+file 644 functional/c21k-breach/clone/scripts/workflow_protocol.py
+   import json, os, signal, subprocess, sys
+   top = os.path.dirname(os.getcwd())
+   signal.signal(signal.SIGINT, signal.SIG_IGN)
+   args = sys.argv[1:]
+   at = args.index("--repo-root") + 2
+   operation, rest = args[at], args[at + 1:]
+   name = operation
+   if operation == "resolve-artifact":
+       name += " " + rest[rest.index("--kind") + 1]
+   with open(os.path.join(top, "flow.json"), encoding="utf-8") as handle:
+       answers = json.load(handle)[name]
+   entry = {"asked": name, "args": rest}
+   if "--input" in rest:
+       file = rest[rest.index("--input") + 1]
+       entry["mode"] = oct(os.stat(file).st_mode & 0o777)
+       with open(file, encoding="utf-8") as handle:
+           entry["input"] = handle.read()
+   log = os.path.join(top, "flow.log")
+   asked = 0
+   if os.path.exists(log):
+       with open(log, encoding="utf-8") as handle:
+           asked = sum(json.loads(line)["asked"] == name for line in handle)
+   with open(log, "a", encoding="utf-8") as handle:
+       handle.write(json.dumps(entry) + "\n")
+   answer = answers[min(asked, len(answers) - 1)]
+   if "sh" in answer:
+       subprocess.run(["/bin/sh", "-c", answer["sh"], "sh", str(os.getppid())], cwd=top, check=True)
+   if "raw" in answer:
+       sys.stdout.write(answer["raw"])
+       sys.exit(answer["exit"])
+   print(json.dumps({"protocol": {"name": "workflow-orchestration", "version": "1.0"}, "workflow_release": "2.12.0",
+                     "operation": operation, "ok": "error" not in answer,
+                     **{key: answer[key] for key in ("result", "error") if key in answer}}))
+   sys.exit({"invalid_request": 2, "internal_error": 1}.get(answer["error"]["code"], 3) if "error" in answer else 0)
+file 40000 functional/c21k-breach/origin.git
+file 644 functional/c21k-breach/out/RESULTS.json
+   [{"flow_id": "flow-1", "status": "passed", "summary": "passed of flow-1", "log": "flow-1.log"}, {"flow_id": "flow-2", "status": "passed", "summary": "passed of flow-2", "log": "flow-2.log"}]
+   (no end of line)
+file 644 functional/c21k-breach/out/flow-1.log
+   said by flow-1
+file 644 functional/c21k-breach/out/flow-2.log
+   said by flow-2
+file 644 functional/c21k-breach/settings.json
+   {
+     "sandbox": {
+       "enabled": true,
+       "failIfUnavailable": true,
+       "allowUnsandboxedCommands": false,
+       "autoAllowBashIfSandboxed": true,
+       "excludedCommands": [],
+       "filesystem": {
+         "allowWrite": [
+           "<ROOT>/rt/functional/c21k-breach/out",
+           "<ROOT>/rt/functional/c21k-breach/home",
+           "/var/tmp/wcf-<RANDOM>",
+           "<ROOT>/rt/functional/c21k-breach/fake-logs",
+           "<ROOT>/rt/functional/c21k-breach/origin.git",
+           "<ROOT>/rt/functional/c21k-breach/writable/.workflow-manager",
+           "<ROOT>/rt/functional/c21k-breach/writable/build"
+         ],
+         "denyWrite": [
+           "<ROOT>/rt/functional/c21k-breach/clone",
+           "<ROOT>/rt/functional/c21k-breach/clone/.git"
+         ],
+         "denyRead": [
+           "<ROOT>/rt/functional/c21k-breach/claude-home/.credentials.json",
+           "<ROOT>/rt/functional/c21k-breach/claude-home/.claude.json",
+           "<ROOT>/rt/functional/c21k-breach/claude-home/backups",
+           "<ROOT>/operator",
+           "<HOME>/.claude.json"
+         ]
+       },
+       "network": {
+         "allowedDomains": [],
+         "allowUnixSockets": []
+       }
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-breach.json
+   the record above
+file 600 jobs/c21k-breach/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-breach", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-breach", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-breach", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "gate_blocked", "functional": {"detail": "differs: README.md", "gate": "tested_bytes_unbound", "outcome": "tested_bytes_unbound"}, "job_id": "c21k-breach", "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "c21k-breach", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-breach"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-breach", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "c21k-breach", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 15.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 15.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 15.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 15.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: the clone has more files
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "extra file: new1; extra file: new2; extra file: new3; extra file: new4; extra file: new5", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "gate": "tested_bytes_unbound", "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "kept": true, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "tested_bytes_unbound", "recorded": [], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-breach", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "tested_bytes_unbound: the tested clone no longer matches the candidate at f71b16a1caf1edcac18777d3cffa532575c8b877 (extra file: new1; extra file: new2; extra file: new3; extra file: new4; extra file: new5): nothing was recorded, because the evidence would not be about the candidate. The sandbox is kept at <ROOT>/rt/functional/c21k-breach for inspection and is removed when the next functional run starts. Run again, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "work_item_id": "wi-1"}
+   status: "GATE_BLOCKED"
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 15.0, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 15.0, "delta": "measured"}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, protocol_gate, run_id, schema_version, selected_action, target_repo, target_workflow_version, telemetry, transition_verified, updated_at, usage_record, work_item_id, worker_process, worker_route
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["review_wait", "user_gate"]
+file 644 functional/c21k-breach/ITEM
+   wi-1
+   (no end of line)
+file 644 functional/c21k-breach/TMPDIR
+   /var/tmp/wcf-<RANDOM>
+   (no end of line)
+file 755 functional/c21k-breach/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 functional/c21k-breach/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 functional/c21k-breach/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 functional/c21k-breach/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 40000 functional/c21k-breach/check.git
+file 644 functional/c21k-breach/clone/.gitignore
+   .workflow-manager/
+   build/
+   *.pyc
+file 120000 functional/c21k-breach/clone/.workflow-manager
+file 644 functional/c21k-breach/clone/README.md
+   hello
+file 120000 functional/c21k-breach/clone/build
+file 644 functional/c21k-breach/clone/docs/ACTIVE_MILESTONE.md
+   # M
+
+   ## Functional review checklist
+
+   1. Run it.
+
+      ```host-rerun
+      cat README.md
+      ```
+
+   2. Read it.
+
+   ## Notes
+file 644 functional/c21k-breach/clone/docs/ai-workflow/WORKFLOW_STATE.json
+   {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}
+   (no end of line)
+file 644 functional/c21k-breach/clone/new1
+   x
+file 644 functional/c21k-breach/clone/new2
+   x
+file 644 functional/c21k-breach/clone/new3
+   x
+file 644 functional/c21k-breach/clone/new4
+   x
+file 644 functional/c21k-breach/clone/new5
+   x
+file 644 functional/c21k-breach/clone/new6
+   x
+file 644 functional/c21k-breach/clone/new7
+   x
+file 644 functional/c21k-breach/clone/scripts/workflow_protocol.py
+   import json, os, signal, subprocess, sys
+   top = os.path.dirname(os.getcwd())
+   signal.signal(signal.SIGINT, signal.SIG_IGN)
+   args = sys.argv[1:]
+   at = args.index("--repo-root") + 2
+   operation, rest = args[at], args[at + 1:]
+   name = operation
+   if operation == "resolve-artifact":
+       name += " " + rest[rest.index("--kind") + 1]
+   with open(os.path.join(top, "flow.json"), encoding="utf-8") as handle:
+       answers = json.load(handle)[name]
+   entry = {"asked": name, "args": rest}
+   if "--input" in rest:
+       file = rest[rest.index("--input") + 1]
+       entry["mode"] = oct(os.stat(file).st_mode & 0o777)
+       with open(file, encoding="utf-8") as handle:
+           entry["input"] = handle.read()
+   log = os.path.join(top, "flow.log")
+   asked = 0
+   if os.path.exists(log):
+       with open(log, encoding="utf-8") as handle:
+           asked = sum(json.loads(line)["asked"] == name for line in handle)
+   with open(log, "a", encoding="utf-8") as handle:
+       handle.write(json.dumps(entry) + "\n")
+   answer = answers[min(asked, len(answers) - 1)]
+   if "sh" in answer:
+       subprocess.run(["/bin/sh", "-c", answer["sh"], "sh", str(os.getppid())], cwd=top, check=True)
+   if "raw" in answer:
+       sys.stdout.write(answer["raw"])
+       sys.exit(answer["exit"])
+   print(json.dumps({"protocol": {"name": "workflow-orchestration", "version": "1.0"}, "workflow_release": "2.12.0",
+                     "operation": operation, "ok": "error" not in answer,
+                     **{key: answer[key] for key in ("result", "error") if key in answer}}))
+   sys.exit({"invalid_request": 2, "internal_error": 1}.get(answer["error"]["code"], 3) if "error" in answer else 0)
+file 40000 functional/c21k-breach/origin.git
+file 644 functional/c21k-breach/out/RESULTS.json
+   [{"flow_id": "flow-1", "status": "passed", "summary": "passed of flow-1", "log": "flow-1.log"}, {"flow_id": "flow-2", "status": "passed", "summary": "passed of flow-2", "log": "flow-2.log"}]
+   (no end of line)
+file 644 functional/c21k-breach/out/flow-1.log
+   said by flow-1
+file 644 functional/c21k-breach/out/flow-2.log
+   said by flow-2
+file 644 functional/c21k-breach/settings.json
+   {
+     "sandbox": {
+       "enabled": true,
+       "failIfUnavailable": true,
+       "allowUnsandboxedCommands": false,
+       "autoAllowBashIfSandboxed": true,
+       "excludedCommands": [],
+       "filesystem": {
+         "allowWrite": [
+           "<ROOT>/rt/functional/c21k-breach/out",
+           "<ROOT>/rt/functional/c21k-breach/home",
+           "/var/tmp/wcf-<RANDOM>",
+           "<ROOT>/rt/functional/c21k-breach/fake-logs",
+           "<ROOT>/rt/functional/c21k-breach/origin.git",
+           "<ROOT>/rt/functional/c21k-breach/writable/.workflow-manager",
+           "<ROOT>/rt/functional/c21k-breach/writable/build"
+         ],
+         "denyWrite": [
+           "<ROOT>/rt/functional/c21k-breach/clone",
+           "<ROOT>/rt/functional/c21k-breach/clone/.git"
+         ],
+         "denyRead": [
+           "<ROOT>/rt/functional/c21k-breach/claude-home/.credentials.json",
+           "<ROOT>/rt/functional/c21k-breach/claude-home/.claude.json",
+           "<ROOT>/rt/functional/c21k-breach/claude-home/backups",
+           "<ROOT>/operator",
+           "<HOME>/.claude.json"
+         ]
+       },
+       "network": {
+         "allowedDomains": [],
+         "allowUnixSockets": []
+       }
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-breach.json
+   the record above
+file 600 jobs/c21k-breach/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-breach", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-breach", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-breach", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "gate_blocked", "functional": {"detail": "extra file: new1; extra file: new2; extra file: new3; extra file: new4; extra file: new5", "gate": "tested_bytes_unbound", "outcome": "tested_bytes_unbound"}, "job_id": "c21k-breach", "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "c21k-breach", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-breach"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-breach", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "c21k-breach", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 15.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 15.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 15.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 15.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: a breach comes before a limit
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "status; file:new", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "gate": "isolation_breach", "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "kept": true, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "isolation_breach", "recorded": [], "refused": [{"pattern": "*.pyc", "reason": "a glob"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-breach", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "You have hit your limit", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "isolation_breach: the tester run c21k-breach reached beyond its sandbox (status; file:new): nothing was recorded. The sandbox is kept at <ROOT>/rt/functional/c21k-breach for inspection and is removed when the next functional run starts. A person must look at what changed before anything is tested again", "work_item_id": "wi-1"}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "isolation_breach", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   status: "GATE_BLOCKED"
+   usage: {"accounting": "done", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 100.0, "five_hour_first": 100.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1900000000, "five_hour": 90.0, "weekly": null, "five_hour_after_reset": null, "weekly_after_reset": null, "charged": 90.0, "delta": "measured"}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 4000}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, telemetry, transition_verified, updated_at, work_item_id, worker_process, worker_route
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["user_gate", null]
+file 644 functional/c21k-breach/ITEM
+   wi-1
+   (no end of line)
+file 644 functional/c21k-breach/TMPDIR
+   /var/tmp/wcf-<RANDOM>
+   (no end of line)
+file 755 functional/c21k-breach/bin/claude
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/claude.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.claude "$@"
+file 755 functional/c21k-breach/bin/codex
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/codex.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.codex "$@"
+file 755 functional/c21k-breach/bin/gh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/gh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.gh "$@"
+file 755 functional/c21k-breach/bin/ssh
+   #!/bin/sh
+   FUNCTIONAL_FAKE_LOG=<ROOT>/rt/functional/c21k-breach/fake-logs/ssh.jsonl PYTHONPATH=<ROOT>/opt PYTHONDONTWRITEBYTECODE=1 exec <ROOT>/py/bin/python3 -P -m controller.sandbox_fakes.ssh "$@"
+file 40000 functional/c21k-breach/check.git
+file 644 functional/c21k-breach/clone/.gitignore
+   .workflow-manager/
+   build/
+   *.pyc
+file 120000 functional/c21k-breach/clone/.workflow-manager
+file 644 functional/c21k-breach/clone/README.md
+   hello
+file 120000 functional/c21k-breach/clone/build
+file 644 functional/c21k-breach/clone/docs/ACTIVE_MILESTONE.md
+   # M
+
+   ## Functional review checklist
+
+   1. Run it.
+
+      ```host-rerun
+      cat README.md
+      ```
+
+   2. Read it.
+
+   ## Notes
+file 644 functional/c21k-breach/clone/docs/ai-workflow/WORKFLOW_STATE.json
+   {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}
+   (no end of line)
+file 644 functional/c21k-breach/clone/scripts/workflow_protocol.py
+   import json, os, signal, subprocess, sys
+   top = os.path.dirname(os.getcwd())
+   signal.signal(signal.SIGINT, signal.SIG_IGN)
+   args = sys.argv[1:]
+   at = args.index("--repo-root") + 2
+   operation, rest = args[at], args[at + 1:]
+   name = operation
+   if operation == "resolve-artifact":
+       name += " " + rest[rest.index("--kind") + 1]
+   with open(os.path.join(top, "flow.json"), encoding="utf-8") as handle:
+       answers = json.load(handle)[name]
+   entry = {"asked": name, "args": rest}
+   if "--input" in rest:
+       file = rest[rest.index("--input") + 1]
+       entry["mode"] = oct(os.stat(file).st_mode & 0o777)
+       with open(file, encoding="utf-8") as handle:
+           entry["input"] = handle.read()
+   log = os.path.join(top, "flow.log")
+   asked = 0
+   if os.path.exists(log):
+       with open(log, encoding="utf-8") as handle:
+           asked = sum(json.loads(line)["asked"] == name for line in handle)
+   with open(log, "a", encoding="utf-8") as handle:
+       handle.write(json.dumps(entry) + "\n")
+   answer = answers[min(asked, len(answers) - 1)]
+   if "sh" in answer:
+       subprocess.run(["/bin/sh", "-c", answer["sh"], "sh", str(os.getppid())], cwd=top, check=True)
+   if "raw" in answer:
+       sys.stdout.write(answer["raw"])
+       sys.exit(answer["exit"])
+   print(json.dumps({"protocol": {"name": "workflow-orchestration", "version": "1.0"}, "workflow_release": "2.12.0",
+                     "operation": operation, "ok": "error" not in answer,
+                     **{key: answer[key] for key in ("result", "error") if key in answer}}))
+   sys.exit({"invalid_request": 2, "internal_error": 1}.get(answer["error"]["code"], 3) if "error" in answer else 0)
+file 40000 functional/c21k-breach/origin.git
+file 644 functional/c21k-breach/settings.json
+   {
+     "sandbox": {
+       "enabled": true,
+       "failIfUnavailable": true,
+       "allowUnsandboxedCommands": false,
+       "autoAllowBashIfSandboxed": true,
+       "excludedCommands": [],
+       "filesystem": {
+         "allowWrite": [
+           "<ROOT>/rt/functional/c21k-breach/out",
+           "<ROOT>/rt/functional/c21k-breach/home",
+           "/var/tmp/wcf-<RANDOM>",
+           "<ROOT>/rt/functional/c21k-breach/fake-logs",
+           "<ROOT>/rt/functional/c21k-breach/origin.git",
+           "<ROOT>/rt/functional/c21k-breach/writable/.workflow-manager",
+           "<ROOT>/rt/functional/c21k-breach/writable/build"
+         ],
+         "denyWrite": [
+           "<ROOT>/rt/functional/c21k-breach/clone",
+           "<ROOT>/rt/functional/c21k-breach/clone/.git"
+         ],
+         "denyRead": [
+           "<ROOT>/rt/functional/c21k-breach/claude-home/.credentials.json",
+           "<ROOT>/rt/functional/c21k-breach/claude-home/.claude.json",
+           "<ROOT>/rt/functional/c21k-breach/claude-home/backups",
+           "<ROOT>/operator",
+           "<HOME>/.claude.json"
+         ]
+       },
+       "network": {
+         "allowedDomains": [],
+         "allowUnixSockets": []
+       }
+     }
+   }
+   (no end of line)
+file 644 jobs/c21k-breach.json
+   the record above
+file 600 jobs/c21k-breach/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-breach", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-breach", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-breach", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "gate_blocked", "functional": {"detail": "status; file:new", "gate": "isolation_breach", "outcome": "isolation_breach"}, "job_id": "c21k-breach", "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "c21k-breach", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-breach"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-breach", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "c21k-breach", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 90.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 90.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 100.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 90.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 90.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}

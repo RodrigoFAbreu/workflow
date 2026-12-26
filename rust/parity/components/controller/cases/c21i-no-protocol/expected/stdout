@@ -1,0 +1,29 @@
+== ["notifier", {"runtime_root": "<ROOT>/rt"}]
+ok null
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "state_ident
+ok answer "FAILED"
+ok notified [{"key": "wc-lane_blocked-target-job1", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: /review-plan failed (wi-1)\", \"context\": \"target/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"target\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-1\"}, \"message\": \"/review-plan failed (WorkerNotStarted).\"}"}]
+== ["sh", "python3 show.py"]
+ok "record event_seq 1"
+ok "record reconciliation_evidence {\"code\": \"WorkerNotStarted\", \"error\": \"CodexReviewNeedsProtocolDecision\", \"evidence\": {\"harness\": \"codex\", \"role\": \"review-plan\"}, \"message\": \"a routed review-plan review needs the Workflow's protocol decision, which this decision does not carry; nothing was started\"}"
+ok "record status \"FAILED\""
+ok "record transition_verified false"
+ok "record updated_at \"2026-01-02T03:04:10Z\""
+ok "event {\"at\": \"2026-01-02T03:04:11Z\", \"error\": \"CodexReviewNeedsProtocolDecision\", \"event\": \"worker_not_started\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "run {\"current_job_id\": null, \"job_ids\": [\"job1\"], \"state\": \"running\"}"
+ok "run event {\"at\": \"2026-01-02T03:04:07Z\", \"event\": \"run_started\", \"run_id\": \"run1\", \"seq\": 1, \"v\": 1}"
+ok "run event {\"at\": \"2026-01-02T03:04:09Z\", \"event\": \"job_started\", \"job_id\": \"job1\", \"run_id\": \"run1\", \"seq\": 2, \"v\": 1}"
+ok "run event {\"at\": \"2026-01-02T03:04:13Z\", \"event\": \"job_ended\", \"job_id\": \"job1\", \"run_id\": \"run1\", \"seq\": 3, \"status\": \"FAILED\", \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 0 state AWAITING_LOCAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py '{\"worker_route.role\": \"review-implementation\"}'"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "state_ident
+ok answer "FAILED"
+ok notified []
+== ["sh", "python3 show.py brief"]
+ok "[\"FAILED\", \"WorkerNotStarted\", null, null, null, [\"worker_not_started\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"

@@ -1,0 +1,27 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "launched, nothing moved", "records": {"a": {"base": "old_launched"}}},
+  {"note": "successful, nothing moved", "records": {"a": {"base": "old_completed"}}},
+  {"note": "failed, nothing moved", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "FAILURE"}}}},
+  {"note": "ambiguous, nothing moved", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "AMBIGUOUS"}}}},
+  {"note": "at the usage limit, nothing moved", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}},
+  {"note": "launched, moved", "records": {"a": {"base": "old_launched"}}, "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}}},
+  {"note": "successful, moved", "records": {"a": {"base": "old_completed"}}, "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}}},
+  {"note": "failed, moved", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "FAILURE"}}}, "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}}},
+  {"note": "ambiguous, moved", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "AMBIGUOUS"}}}, "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}}},
+  {"note": "at the usage limit, moved", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "governing_workflow_version": "2.2", "checkpoints": {"CP1": {"status": "PENDING"}}}}}}},
+  {"note": "planned", "records": {"a": {"base": "old_planned"}}},
+  {"note": "the limit, with a commit", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "sh": "cd repo && git commit -q --allow-empty -m more"},
+  {"note": "the limit, with a change", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "sh": "echo two >> repo/src.txt"},
+  {"note": "the limit, with a new work item", "records": {"a": {"base": "old_completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}, "pre_state.pre_work_item_keys": ["wi-0"]}}}},
+  {"note": "no installation record", "records": {"a": {"base": "old_launched"}}, "sh": "rm repo/.workflow-manager/installation.json"},
+  {"note": "a broken installation record", "records": {"a": {"base": "old_launched"}}, "files": {"repo/.workflow-manager/installation.json": "{"}},
+  {"note": "a release of no text", "records": {"a": {"base": "old_launched", "set": {"target_workflow_version": null}}}},
+  {"note": "protocol is null", "records": {"a": {"base": "old_launched", "set": {"protocol": null}}}},
+  {"note": "protocol is a list", "records": {"a": {"base": "old_launched", "set": {"protocol": []}}}},
+  {"note": "two old and a new one", "records": {"a": {"base": "old_launched"}, "b": {"base": "launched"}, "c": {"base": "old_completed"}}},
+  {"note": "a drifted installation", "records": {"a": {"base": "old_launched"}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "a drifted installation and a planned job", "records": {"a": {"base": "old_planned"}}, "given": {"drift": "the installation has drifted"}}
+ ]
+}

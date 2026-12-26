@@ -1,0 +1,554 @@
+{
+  "id": "c13-verdict-malformed",
+  "kind": "function",
+  "note": "What is no usable id or start, shown as Python shows it, and what is usable after all.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {},
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": null,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": null,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": true,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": false,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 1,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 0,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": -5,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": -1180591620717411303424,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "4194400",
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": {
+              "__float__": "5.0"
+            },
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": "1'0\"\né​",
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": true,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": {
+              "__float__": "1e+22"
+            },
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": [
+              1,
+              null,
+              {
+                "a": {
+                  "__float__": "0.5"
+                }
+              }
+            ],
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": -1,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 1180591620717411303424,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 0,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 2,
+            "pgid": 2,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ]
+    ]
+  ]
+}

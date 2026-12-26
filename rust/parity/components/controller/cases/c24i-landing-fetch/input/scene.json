@@ -1,0 +1,101 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "while the clone answers",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "ctrl_c": true,
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin), src.txt $(tr '\\n' ' ' < src.txt 2>&1)\"\ngit status --porcelain=v1 --untracked-files=all\necho \"locks: $(find .git -name '*.lock' | LC_ALL=C sort | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ ! -e \"$one\" ] || echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"; done\ntrue\n"
+     ]
+    ]
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "late": "cd repo; git config core.filesRefLockTimeout 90000; git init -q --bare ../work/twin; sh $root/work/stop pipe; git config url.$root/work/twin.insteadOf \"$root/rt/worker/$job/tree\"; timeout 60 sh $root/work/stop at-fetch > /dev/null 2>&1 < /dev/null &",
+   "then": [
+    [
+     "sh",
+     "touch work/go; find repo/.git -name '*.lock' -delete"
+    ],
+    [
+     "resume"
+    ]
+   ],
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin), src.txt $(tr '\\n' ' ' < src.txt 2>&1)\"\ngit status --porcelain=v1 --untracked-files=all\necho \"locks: $(find .git -name '*.lock' | LC_ALL=C sort | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ ! -e \"$one\" ] || echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"; done\ntrue\n",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "work/stop": "here=${0%/*} git=$PPID; side=$(cat \"$here/side\" 2>/dev/null); cd \"$here/../repo/.git\"\nref=refs/controller/landing/$job\n# soon WORD...: waits until the command succeeds.\nsoon() { n=0; until \"$@\" || [ -e \"$here/go\" ] || [ $n -ge 3000 ]; do n=$((n + 1)); sleep 0.01; done; }\ngone() { [ ! -e \"$1\" ]; }\n# The Controller has started the command, but may not wait for it yet.\nctrl_c() { sleep 0.3; kill -INT \"$@\"; }\n# later POINT: a process of its own, without the pipes of Git, which else waits for their end.\nlater() { timeout 60 sh \"$0\" \"$1\" > /dev/null 2>&1 < /dev/null & }\n# A pipe in place of a configuration: the next Git that reads it waits until the other end is closed.\npipe() { mv config kept; mkfifo config; }\n# started WORD: waits until the Controller has started the Git command.\nstarted() { soon runs \"$1\"; sleep 0.3; }\nruns() { side=$(cat \"$here/side\" 2>/dev/null) && pgrep -P \"$side\" -f \"$1\"; }\n# at_pipe WORD: a guard of the machine may open a new file too, so only the command itself counts.\nat_pipe() { started \"$1\"; exec 9> config; sleep 0.3; mv kept config; }\ncase $1 in\npipe) cd \"$here/twin\"; pipe; exit ;;\nat-fetch) cd \"$here/twin\"; at_pipe \"fetch --no-tags\"; ctrl_c $side; soon false; exit ;;\nat-fetch-both) cd \"$here/twin\"; at_pipe \"fetch --no-tags\"; ctrl_c $side $(pgrep -P $side -x git); soon false; exit ;;\nat-branch) soon gone index.lock; soon [ -e HEAD.lock ]; ctrl_c $side; exit ;;\nat-look) at_pipe symbolic-ref; ctrl_c $side; soon false; exit ;;\nat-delete) started \"update-ref -d\"; ctrl_c $side; exit ;;\nmerge) ctrl_c $side; soon false; exit 1 ;;\nmerge-both) ctrl_c $side $git; soon false; exit 1 ;;\nbranch) : > refs/heads/main.lock; later at-branch ;;\nlook) pipe; later at-look ;;\ndelete) mkdir -p \"${ref%/*}\"; : > $ref.lock; later at-delete ;;\nmerge-delete) mkdir -p \"${ref%/*}\"; : > $ref.lock; later at-delete; ctrl_c $side; soon false; exit 1 ;;\nesac\ncat\n"
+   }
+  },
+  {
+   "note": "while the clone answers, and Git gets it too",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "ctrl_c": true,
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin), src.txt $(tr '\\n' ' ' < src.txt 2>&1)\"\ngit status --porcelain=v1 --untracked-files=all\necho \"locks: $(find .git -name '*.lock' | LC_ALL=C sort | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ ! -e \"$one\" ] || echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"; done\ntrue\n"
+     ]
+    ]
+   },
+   "sh": "cd repo && git add -A && git commit -q -m commands",
+   "late": "cd repo; git config core.filesRefLockTimeout 90000; git init -q --bare ../work/twin; sh $root/work/stop pipe; git config url.$root/work/twin.insteadOf \"$root/rt/worker/$job/tree\"; timeout 60 sh $root/work/stop at-fetch-both > /dev/null 2>&1 < /dev/null &",
+   "then": [
+    [
+     "sh",
+     "touch work/go; find repo/.git -name '*.lock' -delete"
+    ],
+    [
+     "resume"
+    ]
+   ],
+   "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin), src.txt $(tr '\\n' ' ' < src.txt 2>&1)\"\ngit status --porcelain=v1 --untracked-files=all\necho \"locks: $(find .git -name '*.lock' | LC_ALL=C sort | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ ! -e \"$one\" ] || echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"; done\ntrue\n",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "work/stop": "here=${0%/*} git=$PPID; side=$(cat \"$here/side\" 2>/dev/null); cd \"$here/../repo/.git\"\nref=refs/controller/landing/$job\n# soon WORD...: waits until the command succeeds.\nsoon() { n=0; until \"$@\" || [ -e \"$here/go\" ] || [ $n -ge 3000 ]; do n=$((n + 1)); sleep 0.01; done; }\ngone() { [ ! -e \"$1\" ]; }\n# The Controller has started the command, but may not wait for it yet.\nctrl_c() { sleep 0.3; kill -INT \"$@\"; }\n# later POINT: a process of its own, without the pipes of Git, which else waits for their end.\nlater() { timeout 60 sh \"$0\" \"$1\" > /dev/null 2>&1 < /dev/null & }\n# A pipe in place of a configuration: the next Git that reads it waits until the other end is closed.\npipe() { mv config kept; mkfifo config; }\n# started WORD: waits until the Controller has started the Git command.\nstarted() { soon runs \"$1\"; sleep 0.3; }\nruns() { side=$(cat \"$here/side\" 2>/dev/null) && pgrep -P \"$side\" -f \"$1\"; }\n# at_pipe WORD: a guard of the machine may open a new file too, so only the command itself counts.\nat_pipe() { started \"$1\"; exec 9> config; sleep 0.3; mv kept config; }\ncase $1 in\npipe) cd \"$here/twin\"; pipe; exit ;;\nat-fetch) cd \"$here/twin\"; at_pipe \"fetch --no-tags\"; ctrl_c $side; soon false; exit ;;\nat-fetch-both) cd \"$here/twin\"; at_pipe \"fetch --no-tags\"; ctrl_c $side $(pgrep -P $side -x git); soon false; exit ;;\nat-branch) soon gone index.lock; soon [ -e HEAD.lock ]; ctrl_c $side; exit ;;\nat-look) at_pipe symbolic-ref; ctrl_c $side; soon false; exit ;;\nat-delete) started \"update-ref -d\"; ctrl_c $side; exit ;;\nmerge) ctrl_c $side; soon false; exit 1 ;;\nmerge-both) ctrl_c $side $git; soon false; exit 1 ;;\nbranch) : > refs/heads/main.lock; later at-branch ;;\nlook) pipe; later at-look ;;\ndelete) mkdir -p \"${ref%/*}\"; : > $ref.lock; later at-delete ;;\nmerge-delete) mkdir -p \"${ref%/*}\"; : > $ref.lock; later at-delete; ctrl_c $side; soon false; exit 1 ;;\nesac\ncat\n"
+   }
+  }
+ ]
+}

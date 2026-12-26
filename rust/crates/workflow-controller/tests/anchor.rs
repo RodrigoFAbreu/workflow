@@ -1,5 +1,5 @@
 //! The anchor as a real process. Mirrors the tests of `tests/test_worker.py::AnchorTest` that need
-//! no launch.
+//! no launch; the parity cases `c13-anchor-*` compare its checks with Python's.
 
 mod namespace;
 mod processes;

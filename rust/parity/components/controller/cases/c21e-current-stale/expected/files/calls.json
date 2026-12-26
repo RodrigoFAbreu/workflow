@@ -1,0 +1,186 @@
+{
+  "setup": [
+    {
+      "install": "repo",
+      "scripts": {
+        "scripts/workflow_protocol.py": "import json, sys\nfrom pathlib import Path\n\nroot = Path.cwd()\nscene = root.parent\nsteps = scene / \"responses.json\"\nresponses = json.loads(steps.read_text())\noperation = sys.argv[sys.argv.index(\"--repo-root\") + 2]\nwith (scene / \"ops.log\").open(\"a\") as log:\n    log.write(json.dumps(sys.argv[1:]) + \"\\n\")\nif not responses:\n    raise SystemExit(\"too many Workflow calls\")\nreply = responses.pop(0)\nsteps.write_text(json.dumps(responses))\nif reply[\"out\"][\"operation\"] != operation:\n    raise SystemExit(\"unexpected operation\")\nif \"state\" in reply:\n    path = root / \"docs/ai-workflow/WORKFLOW_STATE.json\"\n    if reply[\"state\"] is None:\n        path.unlink()\n    else:\n        path.write_text(json.dumps(reply[\"state\"]))\nprint(json.dumps(reply[\"out\"]))\nraise SystemExit(0 if reply[\"out\"][\"ok\"] else 3)\n"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "call": "job_gates.decide_protocol_current",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "work_item_id": "demo"
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+          "text": "{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":1,\"governing_workflow_version\":\"2.2\",\"plan_revision\":1}}}"
+        },
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"policy advice\"}]}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-1\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":false,\"error\":{\"code\":\"stale_decision\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}},\"state\":{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":2,\"governing_workflow_version\":\"2.2\",\"plan_revision\":2}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-2\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-2\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}}]"
+        }
+      ],
+      "read_only": true
+    },
+    {
+      "call": "job_gates.decide_protocol_current",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "work_item_id": "demo"
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+          "text": "{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":1,\"governing_workflow_version\":\"2.2\",\"plan_revision\":1}}}"
+        },
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"policy advice\"}]}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-1\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":false,\"error\":{\"code\":\"stale_decision\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}},\"state\":{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":2,\"governing_workflow_version\":\"2.2\",\"plan_revision\":2}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"complete\",\"action\":null,\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"state\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}}]"
+        }
+      ],
+      "read_only": true
+    },
+    {
+      "call": "job_gates.decide_protocol_current",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "work_item_id": "demo"
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+          "text": "{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":1,\"governing_workflow_version\":\"2.2\",\"plan_revision\":1}}}"
+        },
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"policy advice\"}]}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-1\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.apply_review\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/apply-plan-review demo\",\"worker\":{\"role\":\"applier\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"state\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}},\"state\":{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":2,\"governing_workflow_version\":\"2.2\",\"plan_revision\":2}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-2\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-2\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}}]"
+        }
+      ],
+      "read_only": true
+    },
+    {
+      "call": "job_gates.decide_protocol_current",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "work_item_id": "demo"
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+          "text": "{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":1,\"governing_workflow_version\":\"2.2\",\"plan_revision\":1}}}"
+        },
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"policy advice\"}]}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-1\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":false,\"error\":{\"code\":\"stale_decision\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}},\"state\":{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":2,\"governing_workflow_version\":\"2.2\",\"plan_revision\":2}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-2\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":false,\"error\":{\"code\":\"stale_decision\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}},\"state\":{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":3,\"governing_workflow_version\":\"2.2\",\"plan_revision\":3}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-3\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":false,\"error\":{\"code\":\"stale_decision\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}},\"state\":{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":4,\"governing_workflow_version\":\"2.2\",\"plan_revision\":4}}}}]"
+        }
+      ],
+      "read_only": true
+    },
+    {
+      "call": "job_gates.decide_protocol_current",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "work_item_id": "demo"
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+          "text": "{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":1,\"governing_workflow_version\":\"2.2\",\"plan_revision\":1}}}"
+        },
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"policy advice\"}]}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-1\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":false,\"error\":{\"code\":\"stale_decision\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}},\"state\":null}]"
+        }
+      ],
+      "read_only": true
+    },
+    {
+      "call": "job_gates.decide_protocol_current",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "work_item_id": "demo"
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+          "text": "{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":1,\"governing_workflow_version\":\"2.2\",\"plan_revision\":1}}}"
+        },
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"policy advice\"}]}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-1\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":false,\"error\":{\"code\":\"stale_decision\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}},\"state\":{\"schema_version\":1,\"active_work_item_id\":\"other\",\"work_items\":{\"other\":{\"work_item_id\":\"other\",\"phase\":\"PLANNING\",\"state_revision\":2,\"governing_workflow_version\":\"2.2\",\"plan_revision\":2}}}}]"
+        }
+      ],
+      "read_only": true
+    },
+    {
+      "call": "job_gates.decide_protocol_current",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          }
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+          "text": "{\"schema_version\":1,\"active_work_item_id\":\"demo\",\"work_items\":{\"demo\":{\"work_item_id\":\"demo\",\"phase\":\"PLANNING\",\"state_revision\":1,\"governing_workflow_version\":\"2.2\",\"plan_revision\":1}}}"
+        },
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"policy advice\"}]}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"demo\"},\"invocation\":\"/milestone-plan demo\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"demo\",\"state_identity\":\"identity-1\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":false,\"error\":{\"code\":\"stale_decision\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}},\"state\":{\"schema_version\":1,\"active_work_item_id\":\"other\",\"work_items\":{\"other\":{\"work_item_id\":\"other\",\"phase\":\"PLANNING\",\"state_revision\":2,\"governing_workflow_version\":\"2.2\",\"plan_revision\":2}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"other\"},\"invocation\":\"/milestone-plan other\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"other\",\"state_identity\":\"state\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}},{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"next-action\",\"ok\":true,\"result\":{\"row\":\"7\",\"disposition\":\"automatic\",\"action\":{\"id\":\"plan.author\",\"arguments\":{\"work_item_id\":\"other\"},\"invocation\":\"/milestone-plan other\",\"worker\":{\"role\":\"planner\",\"fresh_session\":false,\"independent_of\":[],\"user_only\":false},\"allowed_results\":[\"progress\",\"no_progress\"]},\"alternatives\":[],\"reason\":{\"code\":\"some_reason\",\"remedy\":null,\"text\":\"the reason\"},\"satisfied_by\":null,\"snapshot\":{},\"basis\":{\"work_item_id\":\"other\",\"state_identity\":\"state\",\"state_revision\":1,\"phase\":\"PLANNING\",\"head\":null,\"checkpoints\":{}}}}}]"
+        }
+      ],
+      "read_only": true
+    }
+  ]
+}

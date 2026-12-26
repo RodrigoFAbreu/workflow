@@ -469,9 +469,13 @@ fn free_or_unknown(proc: &dyn Proc) -> &'static str {
     }
 }
 
-fn probe_git_dir(target_root: &Path) -> Result<(&'static str, Vec<i64>), Raised> {
+/// The probe of `target_root`'s lifecycle lock, with the holders that `proc` shows.
+pub(crate) fn probe_git_dir(
+    target_root: &Path,
+    proc: &dyn Proc,
+) -> Result<(&'static str, Vec<i64>), Raised> {
     match resolve_git_dir(target_root) {
-        Ok(path) => probe_open_path(&path, true, &SystemProc),
+        Ok(path) => probe_open_path(&path, true, proc),
         Err(Raised::Refusal(_)) => Ok((UNKNOWN, Vec::new())),
         Err(e) => Err(e),
     }
@@ -482,23 +486,30 @@ fn probe_git_dir(target_root: &Path) -> Result<(&'static str, Vec<i64>), Raised>
 ///
 /// The error is Python's too: `/proc` text or a git directory that is not UTF-8.
 pub fn probe_lifecycle_lock(target_root: &Path) -> Result<&'static str, Raised> {
-    Ok(probe_git_dir(target_root)?.0)
+    Ok(probe_git_dir(target_root, &SystemProc)?.0)
 }
 
 /// The pids `/proc/locks` names as takers of `target_root`'s lifecycle lock; empty when none is
 /// shown or the probe could not read them.
 pub fn lifecycle_lock_holders(target_root: &Path) -> Result<Vec<i64>, Raised> {
-    Ok(probe_git_dir(target_root)?.1)
+    Ok(probe_git_dir(target_root, &SystemProc)?.1)
 }
 
 /// The same probe for the `flock` on a regular file. A missing file is free, when read from the
 /// init pid namespace, and is not created.
 pub fn probe_file_lock(path: &Path) -> Result<(&'static str, Vec<i64>), Raised> {
+    probe_file_lock_in(path, &SystemProc)
+}
+
+pub(crate) fn probe_file_lock_in(
+    path: &Path,
+    proc: &dyn Proc,
+) -> Result<(&'static str, Vec<i64>), Raised> {
     let path = py_normalize(path);
     if std::fs::symlink_metadata(&path).is_err() {
-        return Ok((free_or_unknown(&SystemProc), Vec::new()));
+        return Ok((free_or_unknown(proc), Vec::new()));
     }
-    probe_open_path(&path, false, &SystemProc)
+    probe_open_path(&path, false, proc)
 }
 
 #[cfg(test)]

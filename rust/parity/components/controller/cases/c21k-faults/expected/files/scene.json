@@ -1,0 +1,8 @@
+{"common": {"job": "c21k-faults"},
+ "runs": [
+{"note": "the logs of the flows that were not run cannot be written", "given": {"watch": true}, "claude": "results 'entry flow-1 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "sh": "mkdir -p rt/jobs/@JOB@; echo file > rt/jobs/@JOB@/functional-not-run"},
+{"note": "a result cannot be written", "claude": "results 'entry flow-1 passed; entry flow-2 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "sh": "mkdir -p rt/jobs/@JOB@/functional-evidence-flow-2.json/full"},
+{"note": "the results lead out of the runtime root", "claude": "results 'entry flow-1 passed; entry flow-2 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "sh": "mkdir -p rt/jobs out; ln -s ../../out rt/jobs/@JOB@", "look": "ls out"},
+{"note": "the budget cannot be read at the end", "given": {"watch": true}, "claude": "results 'entry flow-1 passed; entry flow-2 passed'\necho '{' > $here/../rt/usage.json\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"},
+{"note": "the last record cannot be written", "claude": "results 'entry flow-1 passed; entry flow-2 passed'\nrm $here/../rt/jobs/@JOB@.json; mkdir -p $here/../rt/jobs/@JOB@.json/full\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n"}
+]}

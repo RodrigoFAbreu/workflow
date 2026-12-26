@@ -1,0 +1,1813 @@
+{
+ "bases": {
+  "old": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   }
+  },
+  "launched": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "RUNNING"
+   }
+  },
+  "completed": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "COMPLETED",
+   "worker_outcome": "SUCCESS",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "ENDED"
+   },
+   "ending_offset": 10
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.holds",
+   "note": "by the tag",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "old",
+      "set": {
+       "ownership_tag": "job-1"
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000--port\u00001\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "by one of two tags",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": "run"
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194800/stat",
+       "own",
+       "4194800 (x) S 1 4194800 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 600 0 0\n"
+      ],
+      [
+       "4194800/cmdline",
+       "text",
+       "generate\u0000it\u0000"
+      ],
+      [
+       "4194800/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1:run\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "by the group of a worker whose own number is reused",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 999 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "other\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 300 0 0\n"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "make\u0000all\u0000"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "by the record",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": 4194700,
+          "start_ticks": 500,
+          "source": "tag",
+          "cmdline": "sleep 9"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194700/stat",
+       "own",
+       "4194700 (x) S 1 4194700 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+      ],
+      [
+       "4194700/cmdline",
+       "text",
+       "sleep\u00009\u0000"
+      ],
+      [
+       "4194700/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the record names a number in use again",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": 4194700,
+          "start_ticks": 1,
+          "source": "tag",
+          "cmdline": "sleep 9"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194700/stat",
+       "own",
+       "4194700 (x) S 1 4194700 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+      ],
+      [
+       "4194700/cmdline",
+       "text",
+       "sleep\u00009\u0000"
+      ],
+      [
+       "4194700/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "recorded entries of any type",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": null
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": true
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": false
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": 0
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": 1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": -1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": {
+         "__float__": "1.0"
+        }
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": ""
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": "text"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": []
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         "x"
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": {}
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": {
+         "a": 1
+        }
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         null,
+         5,
+         "x",
+         [
+          4194700
+         ],
+         {}
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": "4194700"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": {
+           "__float__": "4194700.0"
+          },
+          "start_ticks": 500
+         }
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": 4194700
+         }
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": 4194700,
+          "start_ticks": null,
+          "source": "tag",
+          "cmdline": "sleep 9"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": 4194700,
+          "start_ticks": "500",
+          "source": "tag",
+          "cmdline": "sleep 9"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": 4194700,
+          "start_ticks": 500,
+          "cmdline": 7,
+          "source": []
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194700/stat",
+       "own",
+       "4194700 (x) S 1 4194700 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 500 0 0\n"
+      ],
+      [
+       "4194700/cmdline",
+       "text",
+       "sleep\u00009\u0000"
+      ],
+      [
+       "4194700/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "a daemon",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_state": {
+        "state": "DRAINING",
+        "owned_processes": [
+         {
+          "pid": 4194600,
+          "start_ticks": 400,
+          "source": "tag",
+          "cmdline": "sleep 9"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "/usr/bin/gpg-agent\u0000--daemon\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "no command line",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       ""
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "a zombie",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) Z 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       ""
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "several",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000--port\u00001\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ],
+      [
+       "4194601/stat",
+       "own",
+       "4194601 (x) S 1 4194601 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 401 0 0\n"
+      ],
+      [
+       "4194601/cmdline",
+       "text",
+       "b\u0000"
+      ],
+      [
+       "4194601/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ],
+      [
+       "4194599/stat",
+       "own",
+       "4194599 (x) S 1 4194599 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 399 0 0\n"
+      ],
+      [
+       "4194599/cmdline",
+       "text",
+       "a\u0000"
+      ],
+      [
+       "4194599/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the anchor is no work",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "worker_anchor"
+      ]
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_anchor": [
+        4194500
+       ]
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "worker_anchor": {
+        "pid": "4194500"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the tag has another type",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": null
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": true
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": false
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": 0
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": 1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": -1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": ""
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": "text"
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": []
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": {}
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "ownership_tag": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "ownership_tag"
+      ]
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000--port\u00001\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the run of a generator",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": "run-tag"
+       }
+      }
+     },
+     {
+      "base": "completed",
+      "set": {
+       "regeneration": {
+        "ownership_tag": "run-tag"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194800/stat",
+       "own",
+       "4194800 (x) S 1 4194800 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 600 0 0\n"
+      ],
+      [
+       "4194800/cmdline",
+       "text",
+       "generate\u0000it\u0000"
+      ],
+      [
+       "4194800/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=run-tag\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the run of a generator beside other work",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": "run-tag"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194800/stat",
+       "own",
+       "4194800 (x) S 1 4194800 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 600 0 0\n"
+      ],
+      [
+       "4194800/cmdline",
+       "text",
+       "generate\u0000it\u0000"
+      ],
+      [
+       "4194800/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=run-tag\u0000"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000--port\u00001\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "a process of both",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": "job-1"
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000--port\u00001\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "the block of the generator has another type",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": null
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": true
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": false
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": 0
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": 1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": -1
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "__float__": "1.0"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": ""
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": "text"
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": []
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": [
+        "x"
+       ]
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {}
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "a": 1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": null
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": true
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": false
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": 0
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": 1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": -1
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": {
+         "__float__": "1.0"
+        }
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": ""
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": "text"
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": []
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": [
+         "x"
+        ]
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": {}
+       }
+      }
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": {
+         "a": 1
+        }
+       }
+      }
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194800/stat",
+       "own",
+       "4194800 (x) S 1 4194800 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 600 0 0\n"
+      ],
+      [
+       "4194800/cmdline",
+       "text",
+       "generate\u0000it\u0000"
+      ],
+      [
+       "4194800/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=run-tag\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "a stat that cannot be read",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     },
+     {
+      "base": "completed",
+      "set": {}
+     },
+     {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     },
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": "run-tag"
+       }
+      }
+     },
+     {
+      "base": "old",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194900/stat",
+       "text",
+       "odd"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "a stat that cannot be read beside other work",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194900/stat",
+       "text",
+       "odd"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000--port\u00001\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "an environment that cannot be read",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "server\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ],
+      [
+       "4194600/environ",
+       "mode",
+       "000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "/proc cannot be listed",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     },
+     {
+      "base": "completed",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     },
+     {
+      "base": "launched",
+      "set": {}
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       ".",
+       "mode",
+       "300"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  },
+  {
+   "call": "jobscan.holds",
+   "note": "/proc cannot be listed, a generator too",
+   "args": {
+    "records": [
+     {
+      "base": "launched",
+      "set": {
+       "regeneration": {
+        "ownership_tag": "run-tag"
+       }
+      },
+      "drop": [
+       "worker_process"
+      ]
+     }
+    ],
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       ".",
+       "mode",
+       "300"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   }
+  }
+ ]
+}

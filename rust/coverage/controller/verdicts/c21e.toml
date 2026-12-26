@@ -1,0 +1,150 @@
+# The job gates, routing and review choices, with no worker or reviewer started.
+# Case names below use the c21e- prefix.
+#
+# Of the classes named here, these have their verdict in another file of this folder: ClaudeRecoveryTest (c21l.toml);
+# CurrencyCheckTest (c21m.toml).
+#
+# Test method | Case
+#
+# test_protocol_job.py::ReviewCapGateTest
+# test_the_boundary_for_each_stage_and_action | legacy-caps
+# test_the_text_names_the_three_options_in_order_and_that_the_cap_is_per_command | legacy-caps
+# test_other_actions_a_missing_item_and_a_raised_cap_are_not_stopped | legacy-caps
+# test_split_counts_stop_an_apply_at_either_cap_and_name_the_one_that_fired | split-caps
+# test_split_counts_stop_a_local_review_at_the_local_cap_only | split-caps
+# test_one_null_count_is_the_fallback_with_the_single_number_named | legacy-caps
+# test_the_external_review_cap_gate_needs_split_counts_and_an_external_review | split-caps
+# test_a_legacy_decision_is_not_capped | legacy-caps
+# test_an_absent_round_counts_from_the_records_and_says_so | counted-rounds
+# test_a_plan_round_from_the_records_says_the_workflows_count_may_be_higher | counted-rounds
+# test_a_gate_blocked_record_is_not_counted_and_nothing_is_written | counted-rounds
+# test_the_loop_guard_takes_precedence_and_the_cap_is_threaded | current
+#
+# test_protocol_job.py::LoopGuardTest
+# test_two_no_progress_jobs_trip_the_guard_naming_both | loop-guard
+# test_the_guard_carries_the_preflight_advisories | loop-guard
+# test_a_progressing_pair_does_not_trip_it | loop-guard
+# test_progress_or_a_gate_between_resets_the_count | loop-guard
+# test_a_failed_job_between_two_no_progress_jobs_is_skipped | loop-guard
+# test_an_interrupted_no_progress_job_between_is_skipped | loop-guard
+# test_the_count_is_per_pair_and_the_state_identity_is_not_part_of_the_key | loop-guard
+# test_same_second_jobs_are_ordered_by_their_decision_time_not_their_random_suffix | loop-guard
+# test_a_streak_ends_once_the_work_item_moved_since_the_last_counted_job | loop-guard
+# test_a_no_progress_job_after_an_out_of_band_move_starts_a_new_count | loop-guard
+# test_plan_start_is_keyed_on_no_work_item | bootstrap-loop
+# test_another_targets_jobs_are_not_counted | loop-guard
+# test_a_step_gates_on_a_repeated_pair_and_records_the_gate_without_a_worker | current for the gate
+#
+# test_review_job.py::GateSelectionTest
+# test_rows_14_and_28_are_couriered | review-stage
+# test_the_other_rows_with_the_same_action_ids_stay_gates | review-stage
+# test_unset_harness_no_snapshot_other_dispositions_and_other_actions_stay_gates | review-stage
+#
+# test_review_same_provider.py::ReportTest
+# test_the_report_follows_the_routed_workers_family | review-choices
+# test_each_choice_is_reported_with_the_mode_and_its_source | review-choices
+# test_the_sticky_stop_is_reported_and_nothing_is_written | review-choices
+# test_a_decision_that_is_not_an_external_review_gate_has_no_report | review-choices
+#
+# test_review_mode.py::WorkerFamiliesTest
+# test_the_job_follows_the_routing | review-choices
+# The other tests of the families and choices are covered by the C14 cases and tests/review_mode.rs.
+#
+# test_review_independence.py::UnchangedLanesTest
+# test_one_worker_family_yields_what_choose_yields | review-choices and c14-review-choose
+#
+# test_review_independence.py::MixedLaneTextTest
+# test_the_lane_is_mixed | review-choices and tests/review_mode.rs
+# test_only_the_reason_differs_from_choose | review-choices and c14-review-choose
+# test_manual_is_the_ordinary_gate_and_never_calls_the_text | review-choices
+# test_each_stage_reports_its_own_pair | review-choices
+# test_an_unset_reviewer_names_the_local_role_only | review-choices
+# test_an_unregistered_reviewer_is_named_as_such | review-choices
+#
+# Classes with tests of the job runner, usage, the command line or other later work have no verdict in this file.
+# The following cases cover their assertions about the functions in this slice.
+#
+# test_protocol_decision.py::WarnAdvisoryTest
+# test_a_step_and_explain_both_decide_through_the_shared_entry_point | current for the step
+# test_every_standing_decision_constructor_carries_the_advisories | current, bootstrap-loop
+# test_protocol_decision.py::JobWiringTest
+# test_a_protocol_worker_is_routed_by_its_route_key | worker-route
+# test_an_unhealthy_verify_is_a_gate_naming_each_failing_check_and_launches_nothing | current
+# test_a_warn_check_does_not_stop_a_step_and_is_recorded_in_the_job | current for the decision
+# test_explain_applies_the_loop_guard_step_applies | loop-guard, current
+# test_explain_applies_the_review_round_cap_with_the_settings_cap | legacy-caps, current
+# test_protocol_job.py::CurrencyCheckTest | current, current-stale, current-bootstrap for the pre-record check
+# test_review_job.py::ExternalCapTest | split-caps, review-choices for the cap and the report
+# test_review_job.py::CliTest | review-choices for the signal and the choice
+# test_review_job.py::VerdictEvidenceTest | review-evidence for the returned, refused and interrupted evidence
+# test_review_claude.py::FakeLaunchTest
+# test_the_reported_cost_and_tokens_survive_an_init_refusal | review-evidence for the copy from the result
+# test_the_reported_cost_and_tokens_survive_a_missing_init_refusal | review-evidence for the copy from the result
+# test_review_independence.py::MixedLaneJobTest | review-choices for the refusal, manual mode and report
+# test_review_mode.py::JobChoiceTest | review-choices, review-verify for the choices and signal reads
+# test_review_same_provider.py::ClaudeRecoveryTest | review-choices for the choice before a review
+# test_review_same_provider.py::AdoptedPolicyLoopTest | review-verify, review-choices for the policy signal
+# test_review_same_provider.py::DistinctRefusalTest
+# test_a_changed_state_identity_or_signal_key_releases_the_stop | sticky-review
+# test_a_later_review_job_supersedes_the_refusal | sticky-review
+# Its step and mode tests | review-choices, sticky-review
+# test_route_select_job.py::ReviewRoleProbeTest
+# test_codex_is_launchable_for_a_review_role_and_not_for_a_worker_role | launchers
+# test_an_entry_undeclared_or_unregistered_for_the_role_is_skipped_by_the_probe | launchers for the probe error
+# test_route_select_job.py::ChainStepTest | launchers for launcher admission
+# test_worker_launch.py::SeamTest | launchers for the adapter role
+# test_usage_record_job.py::ScanKeepsRolloutFiguresTest
+# test_the_end_of_job_scan_stores_the_figures_where_obtained_does_not_copy_them | review-evidence for the obtained block
+# test_usage_record_job.py::ClaudeReviewRecordTest | review-choices, review-evidence for the choice and copy
+# test_protocol_lifecycle.py::SatisfyGateLifecycleRefusalTest | worker-report, loop-guard for the refusal text
+# test_review_round_lifecycle.py::WorkflowGivenRoundTest | legacy-caps, split-caps for the supplied round
+# test_review_round_lifecycle.py::PlanLoopTest, ::ImplementationLoopTest, ::FunctionalFixLoopTest | counted-rounds
+# test_job_codex_apply.py, test_job_codex_worker_limit.py, test_routing.py and the lifecycle and review scenarios
+# also use routes or gates through a later command or job runner. See worker-route, current and review-choices.
+#
+# The read rules also have cases for file order, malformed entries and the value types in sort keys.
+# D-006 and D-011 have separate expected results for Rust.
+
+["test_protocol_job.py::ReviewCapGateTest"]
+verdict = "mirrored"
+reason = "the cap boundaries, both count sources, scope, advisory text and precedence of the loop guard"
+evidence = [
+    "rust/parity/components/controller/cases/c21e-legacy-caps",
+    "rust/parity/components/controller/cases/c21e-split-caps",
+    "rust/parity/components/controller/cases/c21e-counted-rounds",
+    "rust/parity/components/controller/cases/c21e-current",
+]
+
+["test_review_job.py::GateSelectionTest"]
+verdict = "mirrored"
+reason = "the exact stage and disposition required to select an external review"
+evidence = ["rust/parity/components/controller/cases/c21e-review-stage"]
+
+["test_review_same_provider.py::ReportTest"]
+verdict = "mirrored"
+reason = "every report choice, route-dependent independence, and the read-only stop at a previous refusal"
+evidence = ["rust/parity/components/controller/cases/c21e-review-choices"]
+
+["test_review_mode.py::WorkerFamiliesTest"]
+verdict = "function-covered"
+reason = "the families from actual routes and a test registry, and their effect on the job's choice"
+evidence = [
+    "rust/crates/workflow-controller/tests/review_mode.rs",
+    "rust/parity/components/controller/cases/c21e-review-choices",
+]
+
+["test_review_independence.py::UnchangedLanesTest"]
+verdict = "function-covered"
+reason = "single-family routing uses the ordinary review choices for both stages"
+evidence = [
+    "rust/crates/workflow-controller/tests/review_mode.rs",
+    "rust/parity/components/controller/cases/c21e-review-choices",
+]
+
+["test_review_independence.py::MixedLaneTextTest"]
+verdict = "mirrored"
+reason = "the mixed worker families, the pair reported for each stage, and the manual gate"
+evidence = [
+    "rust/crates/workflow-controller/tests/review_mode.rs",
+    "rust/parity/components/controller/cases/c21e-review-choices",
+]

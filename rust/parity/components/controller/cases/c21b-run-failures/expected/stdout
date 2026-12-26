@@ -1,0 +1,53 @@
+== jobrecord.run: no folder
+#str run-1
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/runs/run-1.json: [Errno 17] File exists: '<ROOT>/runtime/runs'
+== jobrecord.run: the record, from the middle on
+#str run-1
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/runs/run-1.json: [Errno 21] Is a directory: '<ROOT>/runtime/runs/.run-1.json.0123456789abcdef.tmp' -> '<ROOT>/runtime/runs/run-1.json'
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:09Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+      {"at": "2026-01-02T03:04:14Z", "event": "run_ended", "exit_code": 30, "run_id": "run-1", "seq": 4, "v": 1}
+   folder runs/run-1.json
+== jobrecord.run: the log, from the middle on
+#str run-1
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/runs/run-1/events.jsonl: [Errno 21] Is a directory: '<ROOT>/runtime/runs/run-1/events.jsonl'
+   folder runs/run-1/events.jsonl
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:12Z",
+        "exit_code": 30,
+        "job_ids": [
+          "job-1"
+        ],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:13Z"
+      }

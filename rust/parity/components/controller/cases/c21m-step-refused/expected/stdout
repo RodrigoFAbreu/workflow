@@ -1,0 +1,36 @@
+== another job waits for resume
+refused PendingJobReconciliationError: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c21m-old (LAUNCHED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`
+   pending_jobs: [{"job_id": "c21m-old", "status": "LAUNCHED", "clearing_command": "workflow-controller resume <ROOT>/repo"}]
+== the lifecycle lock is held
+refused LifecycleWorkerActiveError: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   lock_path: "<ROOT>/repo/.git"
+   recorded_workers: []
+== the state cannot be read
+refused MalformedWorkflowStateError: <ROOT>/repo/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+   state_path: "<ROOT>/repo/docs/ai-workflow/WORKFLOW_STATE.json"
+   error: "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+== the answer cannot be read
+refused WorkflowProtocolFailedError: protocol next-action exited 1 and stdout is not exactly one JSON document (Expecting value: line 1 column 1 (char 0)); stderr: (empty)
+   reason: "protocol_no_document"
+   release: null
+   operation: "next-action"
+   cwd: "<ROOT>/repo"
+   argv: ["<PYTHON>", "-B", "-E", "-s", "<ROOT>/tmp/<PRIVATE NAME>/scripts/workflow_protocol.py", "--protocol-major", "1", "--repo-root", "<ROOT>/repo", "next-action", "--work-item", "wi-1"]
+   returncode: 1
+   stdout_tail: "no"
+   stderr_tail: ""
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== another release
+refused WorkflowReleaseChangedError: <ROOT>/repo now runs Workflow 2.12.0, not Workflow 2.11.0, which this step was admitted under. Only the decision was refused: nothing was decided or launched, and no job record was written. Next: re-run: a fresh inspect admits the installed release, or refuses it.
+   admitted: "2.11.0"
+   installed: "2.12.0"
+   preflight_action: "none"
+   preflight_gate: null
+   preflight_events: []
+== a work item that is not there
+refused AmbiguousWorkItemError: requested work item 'wi-9' is not present in the target repository's Workflow state
+   requested: "wi-9"
+   candidates: ["wi-1"]
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}

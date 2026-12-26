@@ -15,19 +15,23 @@ use std::os::fd::AsRawFd;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitCode, Stdio};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use workflow_controller::anchor;
+use workflow_controller::job::{end_group, JobError, JobProcesses, Site};
+use workflow_controller::runtime::Raised;
 use workflow_controller::value::Value;
 use workflow_controller::worker::{
     capture_worker_process, catches_sigusr1, end_anchor, end_drained_group, end_recorded_process,
-    group_members, kill_drained_group, kill_process_group, reaper, spawn_anchor, write_task,
-    ChildSubreaper, LaunchChildren, Ownership, PrivateSupervisorLock, Timing, WorkerProcess,
-    KILL_SETTLE, OWNERSHIP_VAR,
+    group_members, kill_drained_group, kill_process_group, reaper, reattach, spawn_anchor,
+    write_task, Caller, ChildSubreaper, LaunchChildren, OwnedProcess, Ownership,
+    PrivateSupervisorLock, Reattach, Timing, WorkerProcess, KILL_SETTLE, OWNERSHIP_VAR,
 };
+use workflow_core::clock::SystemClock;
 use workflow_core::errors::WorkflowError;
+use workflow_core::pyfmt::conv::PyInt;
 use workflow_core::sys_access::{self, child_subreaper, group_of, session_of, Signal};
-use workflow_platform::process::start_launcher_if_asked;
+use workflow_platform::process::{start_launcher_if_asked, Interrupts};
 
 use namespace::*;
 
@@ -43,6 +47,8 @@ const TESTS: &[(&str, fn())] = tests![
     a_group_is_ended_after_its_leader,
     everything_owned_is_ended_and_reaped,
     only_the_recorded_process_is_ended,
+    no_number_of_another_namespace_gets_a_signal,
+    a_sweep_with_the_numbers_of_another_namespace_reaps_nobody,
     the_anchor_holds_the_pipe_and_the_lock_and_releases_only_stdin,
     a_failing_anchor_writes_to_neither_descriptor,
     the_task_is_written_whole_or_to_nobody,
@@ -317,6 +323,124 @@ fn only_the_recorded_process_is_ended() {
     assert!(end_recorded_process(proc(), &identity(ticks), settle).unwrap());
     assert_eq!(state(process.pid), Some('Z'));
     sleeper.wait().unwrap();
+}
+
+// ---- the `/proc` of an outer namespace ----
+
+/// A number that `/proc` shows for an owned process is that of an unrelated one here. No signal goes
+/// there, and who wanted to send it learns that.
+fn no_number_of_another_namespace_gets_a_signal() {
+    let Some(number) = given_number() else {
+        use_up_numbers();
+        let mut command = in_session("exec sleep 60");
+        let mut owned = command.env(OWNERSHIP_VAR, TAG).spawn().unwrap();
+        inside("no_number_of_another_namespace_gets_a_signal", &owned);
+        assert!(is_untouched(&mut owned));
+        return;
+    };
+    let mut unrelated = bystander(number);
+    let mut worker = in_session("exec sleep 60").spawn().unwrap();
+    let process = capture_worker_process(proc(), id(&worker));
+    let mut owned = Ownership::new(TAG, &process, None, BTreeSet::new(), false);
+    owned.scan(reaper());
+    // It is shown as what it is there: a process that is left.
+    assert_eq!(owned.outside_group(), [number]);
+    let all_sent = owned.end_outside_group(proc()).unwrap();
+    assert!(is_untouched(&mut unrelated), "of a scan");
+    assert!(!all_sent);
+
+    // As the record of a Controller of the outer namespace has it.
+    let stat = fs::read_to_string(format!("/proc/{number}/stat")).unwrap();
+    let ticks = stat.split_whitespace().nth(21).unwrap().parse().unwrap();
+    let identity = |pid: i64| {
+        let items = [("pid", pid), ("start_ticks", ticks)];
+        Value::Dict(items.map(|(k, n)| (k.to_owned(), Value::int(n))).into())
+    };
+    let recorded = identity(number.into());
+    let has_ended = end_recorded_process(proc(), &recorded, Duration::ZERO).unwrap();
+    assert!(is_untouched(&mut unrelated), "of a record");
+    assert!(!has_ended);
+
+    follow_without_reaching_the_anchor(&recorded, &identity(i32::MAX.into()), &mut unrelated);
+
+    let left = OwnedProcess {
+        pid: PyInt::from_i64(number.into()),
+        start_ticks: Value::int(ticks),
+        source: Value::Str("tag".to_owned()),
+        cmdline: Value::Str(String::new()),
+    };
+    let processes = JobProcesses {
+        scan: &|_| Ok((vec![left.clone()], true)),
+        guidance: &|_| Ok(String::new()),
+    };
+    let record = Value::Dict(vec![("job_id".to_owned(), Value::Str("job".to_owned()))]);
+    let (clock, never) = (SystemClock, Interrupts::never());
+    let site = Site::new(Path::new("/"), Path::new("/"), &clock, &never);
+    let Err(JobError::Refused(refused)) = end_group(&record, &processes, &site) else {
+        panic!("not refused");
+    };
+    assert!(is_untouched(&mut unrelated), "of a job of Codex");
+    let message = refused.to_string();
+    assert!(message.contains("could not be ended"), "{message}");
+    assert!(message.contains("no signal was sent"), "{message}");
+
+    // The worker itself is our child.
+    kill_process_group(id(&worker)).unwrap();
+    assert!(!worker.wait().unwrap().success());
+}
+
+struct Nobody;
+
+impl Caller for Nobody {
+    type Error = Raised;
+}
+
+/// The request to the recorded anchor, and its end.
+fn follow_without_reaching_the_anchor(anchor: &Value, gone: &Value, unrelated: &mut Child) {
+    let dir = Dir::new();
+    let streams = ["out", "err"].map(|name| dir.0.join(name));
+    streams.iter().for_each(|path| fs::write(path, "").unwrap());
+    let offset = Value::int(0);
+    let timing = Timing {
+        anchor_ready_seconds: 0.0,
+        ..Timing::default()
+    };
+    for (what, worker, ending_offset) in [
+        ("the request", anchor, &offset),
+        ("the end", gone, &Value::None),
+    ] {
+        let record = Reattach {
+            ending_offset,
+            timing: timing.clone(),
+            ..Reattach::new(&streams[0], &streams[1], worker, anchor)
+        };
+        let error = reattach(&record, &mut Nobody).unwrap_err();
+        assert!(is_untouched(unrelated), "{what}");
+        assert_eq!(error.class_name(), "LifecycleWorkerUnverifiableError");
+    }
+}
+
+/// A sweep takes a number of the outer namespace for no child of ours.
+fn a_sweep_with_the_numbers_of_another_namespace_reaps_nobody() {
+    let Some(number) = given_number() else {
+        // Only the runner's first process has a child there, and this test is the only one: 2.
+        assert_eq!(std::process::id(), 2);
+        let mut any = sh("exec sleep 60").spawn().unwrap();
+        inside(
+            "a_sweep_with_the_numbers_of_another_namespace_reaps_nobody",
+            &any,
+        );
+        assert!(is_untouched(&mut any));
+        return;
+    };
+    assert!(number > 2);
+    let mut ours = sh("exit 7").spawn().unwrap();
+    assert_eq!(id(&ours), 2);
+    std::thread::sleep(Duration::from_millis(200));
+    let mut launch = LaunchChildren::new(reaper());
+    launch.baseline = Some(BTreeSet::new());
+    launch.collect(true);
+    assert_eq!(ours.wait().unwrap().code(), Some(7));
 }
 
 // ---- the anchor ----

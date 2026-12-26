@@ -1,0 +1,125 @@
+{
+ "op": "jobcodex.run",
+ "calls": [
+  [
+   "sh",
+   "mkdir -p a/worker/job1 && cd a/worker/job1 && mkdir -p tree/x codex-home/sessions/1 scratch/ro && echo t > tree/x/f && echo c > codex-home/config.toml && echo s > codex-home/sessions/1/r && echo l > last.md && chmod 555 scratch/ro && ln -s /nowhere link && mkfifo pipe && : > \"$(printf 'b\\377')\""
+  ],
+  [
+   "sh",
+   "cp -a a b && cp -a a c && cp -a a d && cp -a a e && cp -a a f && cp -a a g"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/a",
+   "job1",
+   true
+  ],
+  [
+   "sh",
+   "find a | LC_ALL=C sort | cat -v"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/a",
+   "job1",
+   false
+  ],
+  [
+   "sh",
+   "find a | LC_ALL=C sort | cat -v"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/b",
+   "job1",
+   false
+  ],
+  [
+   "sh",
+   "find b | LC_ALL=C sort | cat -v"
+  ],
+  [
+   "sh",
+   "cd c/worker/job1 && rm -r codex-home/sessions"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/c",
+   "job1",
+   true
+  ],
+  [
+   "sh",
+   "find c | LC_ALL=C sort | cat -v"
+  ],
+  [
+   "sh",
+   "cd d/worker/job1 && rm -r codex-home/sessions && echo f > codex-home/sessions"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/d",
+   "job1",
+   false
+  ],
+  [
+   "sh",
+   "find d | LC_ALL=C sort | cat -v"
+  ],
+  [
+   "sh",
+   "cd e/worker/job1 && rm -r tree && ln -s ../../../t tree && mkdir -p ../../../t && echo keep > ../../../t/f"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/e",
+   "job1",
+   false
+  ],
+  [
+   "sh",
+   "find e | LC_ALL=C sort | cat -v"
+  ],
+  [
+   "sh",
+   "mv f/worker w && ln -s ../w f/worker"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/f",
+   "job1",
+   false
+  ],
+  [
+   "settle_worker_dir",
+   "$root/f",
+   "job1",
+   true
+  ],
+  [
+   "sh",
+   "find w | LC_ALL=C sort | cat -v"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/none",
+   "job1",
+   false
+  ],
+  [
+   "sh",
+   "rm -rf g/worker/job1 && echo f > g/worker/job1"
+  ],
+  [
+   "settle_worker_dir",
+   "$root/g",
+   "job1",
+   false
+  ],
+  [
+   "sh",
+   "find g | LC_ALL=C sort | cat -v"
+  ]
+ ]
+}

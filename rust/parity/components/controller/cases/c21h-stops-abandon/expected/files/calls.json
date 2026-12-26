@@ -1,0 +1,30 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place live impl"
+  ],
+  [
+   "start",
+   "$root/live",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked live impl"
+  ],
+  [
+   "sh",
+   "cd live/m; git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1; cd ../..; tip=$(git -C live/m rev-parse refs/controller/landing/job1); edit live \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\""
+  ],
+  [
+   "stops",
+   [
+    "end_without",
+    "$root/live",
+    {}
+   ],
+   {}
+  ]
+ ]
+}

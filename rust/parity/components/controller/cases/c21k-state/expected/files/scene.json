@@ -1,0 +1,7 @@
+{"common": {"job": "c21k-state"},
+ "runs": [
+{"note": "it changed", "given": {"watch": true}, "flow": {"next-action": [{}, {"error": {"code": "stale_decision", "message": "moved on", "retryable": false, "native": null}}]}},
+{"note": "it cannot be read", "flow": {"next-action": [{}, {"error": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}]}},
+{"note": "the answer is no answer", "flow": {"next-action": [{}, {"raw": "words", "exit": 0}]}},
+{"note": "the script changed", "flow": {"next-action": [{"sh": "echo '# more' >> repo/scripts/workflow_protocol.py; git -C repo add -A; git -C repo -c user.name=t -c user.email=t@invalid -c maintenance.auto=false -c gc.auto=0 commit -q -m more"}]}}
+]}

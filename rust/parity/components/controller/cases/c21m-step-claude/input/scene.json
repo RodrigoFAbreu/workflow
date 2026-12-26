@@ -1,0 +1,63 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "nothing else is given",
+   "asks": "checkpoint",
+   "given": {}
+  },
+  {
+   "note": "a run, settings and notices",
+   "asks": "checkpoint",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "controller_settings": {
+     "path": "/s.toml",
+     "values": {
+      "review.mode": [
+       "auto",
+       "default"
+      ]
+     }
+    },
+    "config_source": "settings",
+    "notifier": true,
+    "work_item_id": "wi-1"
+   }
+  },
+  {
+   "note": "the first milestone",
+   "asks": "start",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {}
+    }
+   }
+  },
+  {
+   "note": "another model, mode and program",
+   "asks": "review-plan",
+   "given": {
+    "claude_bin": "$root/work/c laude",
+    "permission_mode": "bypassPermissions",
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-plan": {
+       "model": "opus",
+       "effort": "medium"
+      }
+     }
+    }
+   },
+   "late": "cp work/claude 'work/c laude'"
+  }
+ ]
+}

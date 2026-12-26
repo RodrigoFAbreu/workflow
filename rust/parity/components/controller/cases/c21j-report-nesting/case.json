@@ -1,0 +1,29 @@
+{
+  "id": "c21j-report-nesting",
+  "kind": "cli",
+  "note": "D-011: an answer of the forge that is nested deeper than 1000 levels stops the report in Rust.",
+  "cwd_tree": true,
+  "defect": "DIV-CONTROLLER-PR-REPORT-NESTING",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_external_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "job_external_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/job_external_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s self"
+  ],
+  [
+   "start",
+   "$root/s",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked s self"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"del i['base_commit']\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = None\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = ''\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = 0\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = 5\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = [1]\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = 'HEAD'\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = '-x'\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = 'f' * 40\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = i['base_commit'][:12]\""
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); state s/m/$state_file \"i['base_commit'] = 5\"; echo x > s/m/scripts/foreign.py"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; commit \"record\n\n$record_line\"); echo '{}' > s/m/$docs/registry/wi-1-registry.json"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ]
+ ]
+}

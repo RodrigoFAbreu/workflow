@@ -1,0 +1,70 @@
+{
+  "id": "c13-result-fields",
+  "kind": "function",
+  "note": "The ten fields in their order, whatever their types, and null for what is absent.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "extract_fields",
+        [
+          null
+        ]
+      ],
+      [
+        "extract_fields",
+        [
+          {}
+        ]
+      ],
+      [
+        "extract_fields",
+        [
+          {
+            "type": "result",
+            "duration_ms": 12,
+            "session_id": "s",
+            "is_error": false,
+            "subtype": "success",
+            "terminal_reason": null,
+            "stop_reason": "end_turn",
+            "result": "done",
+            "num_turns": 3,
+            "permission_denials": [
+              {
+                "tool": "x"
+              }
+            ],
+            "total_cost_usd": {
+              "__float__": "0.25"
+            },
+            "other": 1
+          }
+        ]
+      ],
+      [
+        "extract_fields",
+        [
+          {
+            "is_error": "yes",
+            "session_id": 7,
+            "num_turns": {
+              "__float__": "1.5"
+            },
+            "result": {
+              "a": [
+                true
+              ]
+            }
+          }
+        ]
+      ]
+    ]
+  ]
+}

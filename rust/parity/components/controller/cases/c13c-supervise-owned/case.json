@@ -1,0 +1,1324 @@
+{
+ "id": "c13c-supervise-owned",
+ "kind": "function",
+ "note": "What runs beside the worker changes while it waits: a process appears, leaves the group, gets another command line or an id is used again, and `/proc` cannot be read.",
+ "function": {
+  "python": "worker_wrappers.batch",
+  "rust_op": "worker.batch",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   [
+    "supervise",
+    [
+     {
+      "tag": "job-tag",
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "anchor": 4194500,
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "4194402/stat",
+        "own",
+        "4194402 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+       ],
+       [
+        "4194402/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194402/cmdline",
+        "text",
+        "sleep\u000060\u0000"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "write",
+        "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok\"}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_b1\",\"name\":\"Bash\",\"input\":{\"command\":\"true\"}}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"b1\",\"task_type\":\"local_bash\",\"description\":\"task b1\"}],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_started\",\"task_id\":\"b1\",\"tool_use_id\":\"toolu_b1\",\"description\":\"task b1\",\"is_backgrounded\":true,\"task_type\":\"local_bash\",\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"user\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_b1\",\"content\":\"running\",\"is_error\":false}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "2.0"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "5.0"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194401 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=other:job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "8.0"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194401 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 777 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "stranger\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "20.0"
+        },
+        "write",
+        "{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_updated\",\"task_id\":\"b1\",\"patch\":{\"status\":\"completed\",\"end_time\":1},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"b1\",\"tool_use_id\":\"toolu_b1\",\"status\":\"completed\",\"summary\":\"x\",\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400/x",
+           "dir",
+           ""
+          ],
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ],
+        [
+         {
+          "__float__": "0.3"
+         },
+         "exit",
+         0
+        ],
+        [
+         {
+          "__float__": "2.3"
+         },
+         "tree",
+         [
+          [
+           "4194402",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   ],
+   [
+    "supervise",
+    [
+     {
+      "tag": "job-tag",
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "anchor": 4194500,
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "write",
+        "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok\"}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_b1\",\"name\":\"Bash\",\"input\":{\"command\":\"true\"}}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"b1\",\"task_type\":\"local_bash\",\"description\":\"task b1\"}],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_started\",\"task_id\":\"b1\",\"tool_use_id\":\"toolu_b1\",\"description\":\"task b1\",\"is_backgrounded\":true,\"task_type\":\"local_bash\",\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"user\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_b1\",\"content\":\"running\",\"is_error\":false}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "2.0"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194401 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "gpg-agent\u0000--daemon\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194403/stat",
+          "own",
+          "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+         ],
+         [
+          "4194403/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194403/cmdline",
+          "text",
+          ""
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "6.0"
+        },
+        "tree",
+        [
+         [
+          "4194403/cmdline",
+          "text",
+          "now\u0000known\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "9.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ],
+         [
+          "4194403",
+          "gone",
+          ""
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "12.0"
+        },
+        "write",
+        "{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_updated\",\"task_id\":\"b1\",\"patch\":{\"status\":\"completed\",\"end_time\":1},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"b1\",\"tool_use_id\":\"toolu_b1\",\"status\":\"completed\",\"summary\":\"x\",\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400/x",
+           "dir",
+           ""
+          ],
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ],
+        [
+         {
+          "__float__": "0.3"
+         },
+         "exit",
+         0
+        ]
+       ]
+      }
+     }
+    ]
+   ],
+   [
+    "supervise",
+    [
+     {
+      "tag": "job-tag",
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "anchor": 4194500,
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "write",
+        "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok\"}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_b1\",\"name\":\"Bash\",\"input\":{\"command\":\"true\"}}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"b1\",\"task_type\":\"local_bash\",\"description\":\"task b1\"}],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_started\",\"task_id\":\"b1\",\"tool_use_id\":\"toolu_b1\",\"description\":\"task b1\",\"is_backgrounded\":true,\"task_type\":\"local_bash\",\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"user\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_b1\",\"content\":\"running\",\"is_error\":false}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "2.0"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "3.0"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "mode",
+          "000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "7.0"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "mode",
+          "600"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "9.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "12.0"
+        },
+        "write",
+        "{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_updated\",\"task_id\":\"b1\",\"patch\":{\"status\":\"completed\",\"end_time\":1},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"b1\",\"tool_use_id\":\"toolu_b1\",\"status\":\"completed\",\"summary\":\"x\",\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400/x",
+           "dir",
+           ""
+          ],
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ],
+        [
+         {
+          "__float__": "0.3"
+         },
+         "exit",
+         0
+        ]
+       ]
+      }
+     }
+    ]
+   ],
+   [
+    "supervise",
+    [
+     {
+      "tag": "job-tag",
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "anchor": 4194500,
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "write",
+        "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok\"}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_b1\",\"name\":\"Bash\",\"input\":{\"command\":\"true\"}}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"b1\",\"task_type\":\"local_bash\",\"description\":\"task b1\"}],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_started\",\"task_id\":\"b1\",\"tool_use_id\":\"toolu_b1\",\"description\":\"task b1\",\"is_backgrounded\":true,\"task_type\":\"local_bash\",\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"user\",\"parent_tool_use_id\":null,\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_b1\",\"content\":\"running\",\"is_error\":false}]},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "2.0"
+        },
+        "tree",
+        [
+         [
+          "4194413/stat",
+          "own",
+          "4194413 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 603 0 0\n"
+         ],
+         [
+          "4194413/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194413/cmdline",
+          "text",
+          "n\u00003\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194420/stat",
+          "own",
+          "4194420 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 610 0 0\n"
+         ],
+         [
+          "4194420/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194420/cmdline",
+          "text",
+          "n\u000010\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "6.0"
+        },
+        "tree",
+        [
+         [
+          "4194427/stat",
+          "own",
+          "4194427 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 617 0 0\n"
+         ],
+         [
+          "4194427/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194427/cmdline",
+          "text",
+          "n\u000017\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "8.0"
+        },
+        "tree",
+        [
+         [
+          "4194434/stat",
+          "own",
+          "4194434 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 624 0 0\n"
+         ],
+         [
+          "4194434/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194434/cmdline",
+          "text",
+          "n\u000024\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "10.0"
+        },
+        "tree",
+        [
+         [
+          "4194416/stat",
+          "own",
+          "4194416 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 606 0 0\n"
+         ],
+         [
+          "4194416/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194416/cmdline",
+          "text",
+          "n\u00006\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "12.0"
+        },
+        "tree",
+        [
+         [
+          "4194423/stat",
+          "own",
+          "4194423 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 613 0 0\n"
+         ],
+         [
+          "4194423/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194423/cmdline",
+          "text",
+          "n\u000013\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "14.0"
+        },
+        "tree",
+        [
+         [
+          "4194430/stat",
+          "own",
+          "4194430 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 620 0 0\n"
+         ],
+         [
+          "4194430/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194430/cmdline",
+          "text",
+          "n\u000020\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "16.0"
+        },
+        "tree",
+        [
+         [
+          "4194412/stat",
+          "own",
+          "4194412 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 602 0 0\n"
+         ],
+         [
+          "4194412/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194412/cmdline",
+          "text",
+          "n\u00002\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "18.0"
+        },
+        "tree",
+        [
+         [
+          "4194419/stat",
+          "own",
+          "4194419 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 609 0 0\n"
+         ],
+         [
+          "4194419/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194419/cmdline",
+          "text",
+          "n\u00009\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "20.0"
+        },
+        "tree",
+        [
+         [
+          "4194426/stat",
+          "own",
+          "4194426 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 616 0 0\n"
+         ],
+         [
+          "4194426/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194426/cmdline",
+          "text",
+          "n\u000016\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "22.0"
+        },
+        "tree",
+        [
+         [
+          "4194433/stat",
+          "own",
+          "4194433 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 623 0 0\n"
+         ],
+         [
+          "4194433/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194433/cmdline",
+          "text",
+          "n\u000023\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "24.0"
+        },
+        "tree",
+        [
+         [
+          "4194415/stat",
+          "own",
+          "4194415 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 605 0 0\n"
+         ],
+         [
+          "4194415/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194415/cmdline",
+          "text",
+          "n\u00005\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "26.0"
+        },
+        "tree",
+        [
+         [
+          "4194422/stat",
+          "own",
+          "4194422 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 612 0 0\n"
+         ],
+         [
+          "4194422/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194422/cmdline",
+          "text",
+          "n\u000012\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "28.0"
+        },
+        "tree",
+        [
+         [
+          "4194429/stat",
+          "own",
+          "4194429 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 619 0 0\n"
+         ],
+         [
+          "4194429/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194429/cmdline",
+          "text",
+          "n\u000019\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "30.0"
+        },
+        "tree",
+        [
+         [
+          "4194411/stat",
+          "own",
+          "4194411 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 601 0 0\n"
+         ],
+         [
+          "4194411/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194411/cmdline",
+          "text",
+          "n\u00001\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "32.0"
+        },
+        "tree",
+        [
+         [
+          "4194418/stat",
+          "own",
+          "4194418 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 608 0 0\n"
+         ],
+         [
+          "4194418/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194418/cmdline",
+          "text",
+          "n\u00008\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "34.0"
+        },
+        "tree",
+        [
+         [
+          "4194425/stat",
+          "own",
+          "4194425 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 615 0 0\n"
+         ],
+         [
+          "4194425/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194425/cmdline",
+          "text",
+          "n\u000015\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "36.0"
+        },
+        "tree",
+        [
+         [
+          "4194432/stat",
+          "own",
+          "4194432 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 622 0 0\n"
+         ],
+         [
+          "4194432/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194432/cmdline",
+          "text",
+          "n\u000022\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "38.0"
+        },
+        "tree",
+        [
+         [
+          "4194414/stat",
+          "own",
+          "4194414 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 604 0 0\n"
+         ],
+         [
+          "4194414/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194414/cmdline",
+          "text",
+          "n\u00004\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "40.0"
+        },
+        "tree",
+        [
+         [
+          "4194421/stat",
+          "own",
+          "4194421 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 611 0 0\n"
+         ],
+         [
+          "4194421/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194421/cmdline",
+          "text",
+          "n\u000011\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "42.0"
+        },
+        "tree",
+        [
+         [
+          "4194428/stat",
+          "own",
+          "4194428 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 618 0 0\n"
+         ],
+         [
+          "4194428/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194428/cmdline",
+          "text",
+          "n\u000018\u0000"
+         ],
+         [
+          "4194410/stat",
+          "own",
+          "4194410 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 600 0 0\n"
+         ],
+         [
+          "4194410/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194410/cmdline",
+          "text",
+          "n\u00000\u0000"
+         ],
+         [
+          "4194417/stat",
+          "own",
+          "4194417 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 607 0 0\n"
+         ],
+         [
+          "4194417/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194417/cmdline",
+          "text",
+          "n\u00007\u0000"
+         ],
+         [
+          "4194424/stat",
+          "own",
+          "4194424 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 614 0 0\n"
+         ],
+         [
+          "4194424/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194424/cmdline",
+          "text",
+          "n\u000014\u0000"
+         ],
+         [
+          "4194431/stat",
+          "own",
+          "4194431 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 621 0 0\n"
+         ],
+         [
+          "4194431/environ",
+          "text",
+          ""
+         ],
+         [
+          "4194431/cmdline",
+          "text",
+          "n\u000021\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "49.0"
+        },
+        "tree",
+        [
+         [
+          "4194410",
+          "gone",
+          ""
+         ],
+         [
+          "4194411",
+          "gone",
+          ""
+         ],
+         [
+          "4194412",
+          "gone",
+          ""
+         ],
+         [
+          "4194413",
+          "gone",
+          ""
+         ],
+         [
+          "4194414",
+          "gone",
+          ""
+         ],
+         [
+          "4194415",
+          "gone",
+          ""
+         ],
+         [
+          "4194416",
+          "gone",
+          ""
+         ],
+         [
+          "4194417",
+          "gone",
+          ""
+         ],
+         [
+          "4194418",
+          "gone",
+          ""
+         ],
+         [
+          "4194419",
+          "gone",
+          ""
+         ],
+         [
+          "4194420",
+          "gone",
+          ""
+         ],
+         [
+          "4194421",
+          "gone",
+          ""
+         ],
+         [
+          "4194422",
+          "gone",
+          ""
+         ],
+         [
+          "4194423",
+          "gone",
+          ""
+         ],
+         [
+          "4194424",
+          "gone",
+          ""
+         ],
+         [
+          "4194425",
+          "gone",
+          ""
+         ],
+         [
+          "4194426",
+          "gone",
+          ""
+         ],
+         [
+          "4194427",
+          "gone",
+          ""
+         ],
+         [
+          "4194428",
+          "gone",
+          ""
+         ],
+         [
+          "4194429",
+          "gone",
+          ""
+         ],
+         [
+          "4194430",
+          "gone",
+          ""
+         ],
+         [
+          "4194431",
+          "gone",
+          ""
+         ],
+         [
+          "4194432",
+          "gone",
+          ""
+         ],
+         [
+          "4194433",
+          "gone",
+          ""
+         ],
+         [
+          "4194434",
+          "gone",
+          ""
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "52.0"
+        },
+        "write",
+        "{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_updated\",\"task_id\":\"b1\",\"patch\":{\"status\":\"completed\",\"end_time\":1},\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"b1\",\"tool_use_id\":\"toolu_b1\",\"status\":\"completed\",\"summary\":\"x\",\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400/x",
+           "dir",
+           ""
+          ],
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ],
+        [
+         {
+          "__float__": "0.3"
+         },
+         "exit",
+         0
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  ]
+ ]
+}

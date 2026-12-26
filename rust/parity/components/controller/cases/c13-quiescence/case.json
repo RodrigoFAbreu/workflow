@@ -1,0 +1,64 @@
+{
+  "id": "c13-quiescence",
+  "kind": "function",
+  "note": "The longer wait after a listed task that ended during or after the last turn, else the short one.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "quiescence",
+        [
+          ""
+        ]
+      ],
+      [
+        "quiescence",
+        [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\"}\n"
+        ]
+      ],
+      [
+        "quiescence",
+        [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\"}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"s\", \"queued_turn_count\": 0, \"result\": \"ok\"}\n"
+        ]
+      ],
+      [
+        "quiescence",
+        [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"task_started\", \"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"background_tasks_changed\", \"tasks\": [{\"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\"}], \"session_id\": \"s\"}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"s\", \"queued_turn_count\": 0, \"result\": \"ok\"}\n"
+        ]
+      ],
+      [
+        "quiescence",
+        [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"task_started\", \"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"background_tasks_changed\", \"tasks\": [{\"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\"}], \"session_id\": \"s\"}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"s\", \"queued_turn_count\": 0, \"result\": \"ok\"}\n{\"type\": \"system\", \"subtype\": \"task_notification\", \"task_id\": \"a\", \"status\": \"completed\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"background_tasks_changed\", \"tasks\": [], \"session_id\": \"s\"}\n"
+        ]
+      ],
+      [
+        "quiescence",
+        [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"task_started\", \"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"background_tasks_changed\", \"tasks\": [{\"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\"}], \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"task_notification\", \"task_id\": \"a\", \"status\": \"completed\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"background_tasks_changed\", \"tasks\": [], \"session_id\": \"s\"}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"s\", \"queued_turn_count\": 0, \"result\": \"ok\"}\n"
+        ]
+      ],
+      [
+        "quiescence",
+        [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"task_started\", \"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"background_tasks_changed\", \"tasks\": [{\"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\"}], \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"task_notification\", \"task_id\": \"a\", \"status\": \"completed\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"background_tasks_changed\", \"tasks\": [], \"session_id\": \"s\"}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"s\", \"queued_turn_count\": 0, \"result\": \"ok\"}\n{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\"}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"s\", \"queued_turn_count\": 0, \"result\": \"ok\"}\n"
+        ]
+      ],
+      [
+        "quiescence",
+        [
+          "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"task_started\", \"task_id\": \"a\", \"task_type\": \"local_bash\", \"description\": \"d\", \"session_id\": \"s\"}\n{\"type\": \"system\", \"subtype\": \"task_notification\", \"task_id\": \"a\", \"status\": \"completed\", \"session_id\": \"s\"}\n{\"type\": \"result\", \"subtype\": \"success\", \"is_error\": false, \"session_id\": \"s\", \"queued_turn_count\": 0, \"result\": \"ok\"}\n"
+        ]
+      ]
+    ]
+  ]
+}

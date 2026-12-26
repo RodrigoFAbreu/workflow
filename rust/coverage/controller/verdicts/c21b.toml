@@ -1,0 +1,96 @@
+# The job records of `controller/job.py`: the check of a record, the kinds of records and their files, the blocks of a
+# record and its event log, the record of a run, and the records of a step that starts no worker.
+#
+# Not proven here: the class drives a whole step, a resume, the command line or the notifications. The parity cases that
+# hold the part of the records (c21b-*):
+# test_job.py::JobEventLogPathTest, ::JobEventLogVerifiedPathTest | persist, worker-state, no-launch
+# test_job.py::NoLaunchRecordTest, ::BootstrapRowSevenTest | no-launch, blocks
+# test_job.py::LaunchPathTest, ::StreamingJobTest | blocks, launch-parts, worker-state
+# test_job.py::WorkerEventBestEffortTest | persist-failures
+# test_job.py::WorkerStatePersistenceTest, ::DrainDetachJobTest, ::TelemetryCompletionTest | worker-state, validate-worker
+# test_job.py::InProcessConcurrencyTest, ::PendingJobReconciliationRefusalTest | persist, commands
+# test_job.py::UsageLimitLegacyTest | validate-worker
+# test_resume.py::Case1UninterpretableRecordTest | validate-format
+# test_resume.py::Case2UnresolvableSubjectTest | validate-format
+# test_resume.py::Case3WorkerOutcomeDisagreementTest | validate-worker
+# test_resume.py::Case4DerivedFieldDisagreementTest, ::UnknownStatusRowTest | validate-kinds
+# test_resume.py::BaseVersionRecordShapeTest | validate-format, rewrite
+# test_resume.py::TerminalRecordsTest, ::TargetScopingTest | scan, validate-format
+# test_resume.py::ReconciliationEventTest, ::CrossProcessEventSeqTest | persist, rewrite
+# test_review_job.py::RecordShapeTest | validate-kinds
+# test_job_codex_review.py::RecordKindTests | kinds; its second test is about the route
+# test_job_codex_worker_resume.py::RecordTest | kinds, validate-worker
+# test_protocol_job.py::AFunctionalRecordIsResumableTest | validate-kinds, rewrite
+# test_usage_record_job.py::CodexReviewRecordTest | validate-format
+# test_worker.py::StreamParseTest | blocks; the rest is the reading of the stream
+# test_hints_parse.py::HintsParseTest | commands; it parses them with the command line's parser
+# test_cli.py::RunRecordExitPathTest, ::RunRecordJobTrackingTest, ::RunRecordCtrlCTest, ::RunRecordBestEffortTest |
+#   run, run-failures
+# test_observe.py::BestEffortTest | persist-failures, run-failures; a Ctrl-C is no exception in Rust (D-034), so its test
+#   of KeyboardInterrupt and SystemExit has no counterpart
+#
+# Live tests, which start the real codex: test_codex_worker_clone_live.py::LiveCloneLandingTest,
+# test_codex_worker_job_live.py::LiveJobRecordTest, test_codex_worker_usage_live.py::LiveUsageTest.
+#
+# Of the classes named here, these have their verdict in another file of this folder: RecordKindTests (c21i.toml);
+# Case2UnresolvableSubjectTest, Case3WorkerOutcomeDisagreementTest, Case4DerivedFieldDisagreementTest,
+# UnknownStatusRowTest, BaseVersionRecordShapeTest, TerminalRecordsTest, TargetScopingTest, ReconciliationEventTest,
+# AFunctionalRecordIsResumableTest (c21l.toml); UsageLimitLegacyTest (c21m.toml).
+#
+# Test method | Parity case, or test of tests/job_record.rs
+#
+# WorkerTaskTest
+# test_bare_command_without_an_addendum | blocks
+# test_command_blank_line_addendum | blocks
+#
+# WorkerStateValidationTest
+# test_the_real_records_are_valid | rewrite
+# test_every_worker_state_is_accepted_on_a_launched_record | validate-worker
+# test_a_record_without_worker_state_takes_todays_path | validate-worker
+# test_an_unknown_or_malformed_worker_state_is_refused | validate-worker
+# test_a_completed_record_must_say_ended | validate-worker
+# test_ending_offset_only_once_the_session_was_ended | validate-worker
+# test_the_ending_facts_need_ending_offset | validate-worker
+# test_the_bracket_declaration_names_its_command_uuid | validate-worker
+# test_settled_wakeups_is_a_list_of_distinct_non_empty_strings | validate-worker
+# test_a_terminal_record_is_not_judged_on_worker_state | validate-worker
+#
+# UnchangedTest
+# test_the_group_label_of_a_review_record_is_the_text_it_always_had | kinds
+#
+# AppendJsonlTest
+# test_each_call_appends_one_line_to_a_0600_file | persist
+# test_an_existing_log_is_appended_to_never_truncated | persist
+# test_a_path_outside_the_runtime_root_is_refused | c2-append-escape
+# test_a_non_json_value_raises_before_the_file_is_touched | a_value_that_is_no_json_is_refused_before_the_file_is_touched
+
+["test_job.py::WorkerTaskTest"]
+verdict = "mirrored"
+reason = "the worker's task with and without an addendum"
+evidence = [
+    "rust/parity/components/controller/cases/c21b-blocks",
+]
+
+["test_job_validation.py::WorkerStateValidationTest"]
+verdict = "mirrored"
+reason = "the worker's state and the supervisor's facts of a record, for every JSON type, and the records that Python writes"
+evidence = [
+    "rust/parity/components/controller/cases/c21b-validate-worker",
+    "rust/parity/components/controller/cases/c21b-rewrite",
+]
+
+["test_job_codex_worker_resume.py::UnchangedTest"]
+verdict = "mirrored"
+reason = "what a message calls the record of each harness"
+evidence = [
+    "rust/parity/components/controller/cases/c21b-kinds",
+]
+
+["test_observe.py::AppendJsonlTest"]
+verdict = "mirrored"
+reason = "the lines and the mode of an event log, a path that leads out, and a value that is no JSON"
+evidence = [
+    "rust/parity/components/controller/cases/c21b-persist",
+    "rust/parity/components/controller/cases/c2-append-escape",
+    "rust/crates/workflow-controller/tests/job_record.rs",
+]

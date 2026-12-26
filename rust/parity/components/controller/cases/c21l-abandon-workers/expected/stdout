@@ -1,0 +1,240 @@
+== the worker runs
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   job_id: "a"
+   worker_liveness: {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== the worker runs, acknowledged
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   job_id: "a"
+   worker_liveness: {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== the worker of an unknown status runs
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   job_id: "a"
+   worker_liveness: {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== the worker of an unknown status runs, acknowledged
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   job_id: "a"
+   worker_liveness: {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== the worker is gone
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   worker_liveness: {"acknowledged": false, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": "not live", "process_basis": "leader_pid_reused", "reason": "no running member of the recorded process group exists in this boot and pid namespace", "recorded": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": 1}, "row": "same_boot", "verdict": "inactive"}
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+process w runs
+== the worker is gone, acknowledged
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   worker_liveness: {"acknowledged": false, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": "not live", "process_basis": "leader_pid_reused", "reason": "no running member of the recorded process group exists in this boot and pid namespace", "recorded": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": 1}, "row": "same_boot", "verdict": "inactive"}
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+process w runs
+== another machine
+refused LifecycleWorkerUnverifiableError: `resume --abandon 'a'` refused without --acknowledge-unverifiable-worker: Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+== another machine, acknowledged
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   worker_liveness: {"acknowledged": true, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": null, "process_basis": null, "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "recorded": {"boot_id": "b", "hostname": "other", "machine_id": "m", "pgid": 7, "pid": 7, "pid_namespace": "pid:[1]", "start_ticks": 7}, "row": "other_host", "verdict": "unverifiable"}
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+== an empty identity
+refused LifecycleWorkerUnverifiableError: `resume --abandon 'a'` refused without --acknowledge-unverifiable-worker: Job a's recorded worker cannot be verified from here: the recorded worker_process carries no usable pid/pgid/start_ticks (pid=None, pgid=None, start_ticks=None). Recorded context: hostname=None, machine_id=None, boot_id=None, pid_namespace=None; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "malformed", "reason": "the recorded worker_process carries no usable pid/pgid/start_ticks (pid=None, pgid=None, start_ticks=None)", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": null, "pgid": null, "start_ticks": null, "boot_id": null, "pid_namespace": null, "hostname": null, "machine_id": null}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+== an empty identity, acknowledged
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   worker_liveness: {"acknowledged": true, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": null, "process_basis": null, "reason": "the recorded worker_process carries no usable pid/pgid/start_ticks (pid=None, pgid=None, start_ticks=None)", "recorded": {"boot_id": null, "hostname": null, "machine_id": null, "pgid": null, "pid": null, "pid_namespace": null, "start_ticks": null}, "row": "malformed", "verdict": "unverifiable"}
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+== an identity of another type
+refused LifecycleWorkerUnverifiableError: `resume --abandon 'a'` refused without --acknowledge-unverifiable-worker: Job a's recorded worker cannot be verified from here: the recorded worker_process carries no usable pid/pgid/start_ticks (pid=None, pgid=None, start_ticks=None). Recorded context: hostname=None, machine_id=None, boot_id=None, pid_namespace=None; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
+   job_id: "a"
+   worker_liveness: {"verdict": "unverifiable", "row": "malformed", "reason": "the recorded worker_process carries no usable pid/pgid/start_ticks (pid=None, pgid=None, start_ticks=None)", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": null, "pgid": null, "start_ticks": null, "boot_id": null, "pid_namespace": null, "hostname": null, "machine_id": null}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+== an identity of another type, acknowledged
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+   worker_liveness: {"acknowledged": true, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": null, "process_basis": null, "reason": "the recorded worker_process carries no usable pid/pgid/start_ticks (pid=None, pgid=None, start_ticks=None)", "recorded": {"boot_id": null, "hostname": null, "machine_id": null, "pgid": null, "pid": null, "pid_namespace": null, "start_ticks": null}, "row": "malformed", "verdict": "unverifiable"}
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+== a tool runs
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume --abandon a <ROOT>/repo`.
+   job_id: "a"
+   owned_processes: [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "tag", "cmdline": "sleep 300"}]
+process w runs
+== a tool runs, acknowledged
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume --abandon a <ROOT>/repo`.
+   job_id: "a"
+   owned_processes: [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "tag", "cmdline": "sleep 300"}]
+process w runs
+== a tool runs that the record names
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume --abandon a <ROOT>/repo`.
+   job_id: "a"
+   owned_processes: [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "recorded", "cmdline": "sleep 300"}]
+process w runs
+== a tool runs that the record names, acknowledged
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume --abandon a <ROOT>/repo`.
+   job_id: "a"
+   owned_processes: [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "recorded", "cmdline": "sleep 300"}]
+process w runs
+== a planned job with a worker
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   job_id: "a"
+   worker_liveness: {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== a planned job with a worker, acknowledged
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   job_id: "a"
+   worker_liveness: {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs
+== a job in another format whose worker runs
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   without controller_generation
+   without controller_runtime
+   without created_at
+   event_seq: 4
+   without expected_transition
+   without handoff_pending
+   without human_gate_pending
+   without observed_phase_before
+   without ownership_tag
+   without pre_state
+   without protocol
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   without selected_action
+   status: "FAILED"
+   target_repo: null
+   without target_workflow_version
+   updated_at: "2026-01-02T03:04:05Z"
+   without work_item_id
+   without worker_process
+   without worker_route
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 4, "v": 1}
+file 644 jobs/abandoned/a.json
+   {
+     "controller_generation": 5,
+     "controller_runtime": {
+       "kind": "release",
+       "version": "1.35.1"
+     },
+     "created_at": "2026-01-02T03:00:00Z",
+     "event_seq": 3,
+     "expected_transition": {
+       "from": "PLANNING",
+       "to_any_of": []
+     },
+     "handoff_pending": false,
+     "human_gate_pending": null,
+     "job_id": "a",
+     "observed_phase_before": "PLANNING",
+     "ownership_tag": "<TAG>",
+     "pre_state": {
+       "governing_workflow_version": "2.2",
+       "phase": "PLANNING",
+       "pre_work_item_keys": [
+         "wi-1"
+       ],
+       "target_head": "<HEAD>",
+       "tracked_changes": {}
+     },
+     "protocol": {
+       "action_id": "plan.create",
+       "decided_ns": 1,
+       "decision": {
+         "basis": {
+           "checkpoints": {
+             "CP1": "PENDING"
+           },
+           "head": null,
+           "phase": "PLANNING",
+           "state_identity": "sha256:aa",
+           "state_revision": 4,
+           "work_item_id": "wi-1"
+         }
+       },
+       "protocol_version": "1.0",
+       "reconcile": null,
+       "script_sha256": {
+         "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"
+       },
+       "state_identity": "sha256:aa",
+       "workflow_release": "2.12.0"
+     },
+     "schema_version": 7,
+     "selected_action": {
+       "command": "/milestone-plan wi-1",
+       "declined": false,
+       "routing_role": "planner"
+     },
+     "status": "LAUNCHED",
+     "target_repo": "<ROOT>/repo",
+     "target_workflow_version": "2.12.0",
+     "updated_at": "2026-01-02T03:00:00Z",
+     "work_item_id": "wi-1",
+     "worker_process": {
+       "boot_id": "<boot_id>",
+       "hostname": "<hostname>",
+       "machine_id": "<machine_id>",
+       "pgid": <w>,
+       "pid": <w>,
+       "pid_namespace": "<pid_namespace>",
+       "start_ticks": <start_ticks of w>
+     },
+     "worker_route": {
+       "effort": "high",
+       "harness": "claude",
+       "model": "m",
+       "role": "planner"
+     }
+   }
+process w runs
+== a job of another target whose worker runs
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target '<ROOT>/other', not <ROOT>/repo
+   job_id: "a"
+   target_repo: "<ROOT>/other"
+process w runs

@@ -1,0 +1,58 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "notifier",
+   {
+    "runtime_root": "$root/rt"
+   }
+  ],
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "spawned": false,
+     "refuse": {
+      "check": "build"
+     }
+    },
+    "run": {
+     "command": "step",
+     "run_id": "run1"
+    },
+    "identity": {
+     "generation": "g1",
+     "source_commit": "abc",
+     "tree_digest": "def",
+     "runtime_kind": "installed",
+     "version": "1.35.1"
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 show.py"
+  ]
+ ]
+}

@@ -27,3 +27,10 @@ kind = "divergence"
 description = "D-034: the generator of a bundle runs in a session of its own, which a Ctrl-C ends as a whole. Python ends the generator itself."
 link = "docs/rust-port/DECISIONS.md"
 cases = ["c24j-generator-child"]
+
+[[defect]]
+id = "DIV-CONTROLLER-RECORD-VALUES"
+kind = "divergence"
+description = "D-007: values of a wrong type in a damaged job record, which no Controller writes. A list of pairs in place of the decision or of the script digests: Python makes an object of it and ends the job, Rust ends with the TypeError that both give for any other list. A `work_item_id` that is no text: both end with a TypeError, Rust before it asks the Workflow or writes the decision file, Python after it, with another text. A `pre_step_tip` that is no text, in a finished job whose HEAD is not on the bound branch: Python ends the job FAILED and names the branch, Rust ends with a TypeError."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c24j-record-values"]

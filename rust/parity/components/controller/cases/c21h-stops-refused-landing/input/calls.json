@@ -1,0 +1,30 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place live impl"
+  ],
+  [
+   "start",
+   "$root/live",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked live impl"
+  ],
+  [
+   "sh",
+   "cd live/m; echo moved > other.txt; commit moved"
+  ],
+  [
+   "stops",
+   [
+    "reconcile",
+    "$root/live",
+    {}
+   ],
+   {}
+  ]
+ ]
+}

@@ -1,0 +1,153 @@
+== no target
+refused StaleJobRecordError: job 'a' names target_repo '<ROOT>/repo', which no longer resolves to a directory -- `workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED
+   job_id: "a"
+   target_repo: "<ROOT>/repo"
+   clearing_command: "`workflow-controller resume --abandon a <ROOT>/repo` marks it FAILED"
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: git rev-parse failed (exit 128): fatal: cannot change to '<ROOT>/repo': No such file or directory", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "landing_unreadable", "validity": "target_repo_unresolvable"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+== no Git directory, then restored
+refused GitDirectoryUnresolvableError: the git directory of <ROOT>/repo could not be resolved (git rev-parse --absolute-git-dir exited 128: fatal: not a git repository (or any of the parent directories): .git), so there is no lifecycle lock to take -- nothing was reconciled or launched
+   target_root: "<ROOT>/repo"
+   returncode: 128
+   git_stderr: "fatal: not a git repository (or any of the parent directories): .git"
+refused GitDirectoryUnresolvableError: the git directory of <ROOT>/repo could not be resolved (git rev-parse --absolute-git-dir exited 128: fatal: not a git repository (or any of the parent directories): .git), so there is no lifecycle lock to take -- nothing was reconciled or launched
+   target_root: "<ROOT>/repo"
+   returncode: 128
+   git_stderr: "fatal: not a git repository (or any of the parent directories): .git"
+""
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "landing_interrupted", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+tree
+{"tokens": "new"}
+== a Git index of nonsense
+1 records
+   'a' 'FAILED' CodexLandingRefused {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: git status failed (exit 128): fatal: .git/index: index file smaller than expected", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "code": "CodexLandingRefused", "landing": {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: git status failed (exit 128): fatal: .git/index: index file smaller than expected", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}, "message": "the branch could not be read: git status failed (exit 128): fatal: .git/index: index file smaller than expected"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexLandingRefused", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+tree
+{"tokens": "new"}
+== a Git index of nonsense, given up
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: git status failed (exit 128): fatal: .git/index: index file smaller than expected", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "landing_unreadable", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+tree
+{"tokens": "new"}
+== a Git index of nonsense under a drifted installation
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: git status failed (exit 128): fatal: .git/index: index file smaller than expected", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/a/tree", "code": "TransitionNotObservedError", "expected_to_any_of": [], "landing_cause": "landing_unreadable", "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+tree
+{"tokens": "new"}
+== a landing block of nonsense
+1 records
+   'a' 'FAILED' CodexLandingRefused {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: the landing block's outcome is 'landed?'", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "code": "CodexLandingRefused", "landing": {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: the landing block's outcome is 'landed?'", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}, "message": "the branch could not be read: the landing block's outcome is 'landed?'"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "CodexLandingRefused", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+tree
+{"tokens": "new"}
+== a landing block of nonsense, given up
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: the landing block is malformed", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "landing_unreadable", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+tree
+{"tokens": "new"}
+== a landing block of nonsense under a drifted installation
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/a/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: the landing block is malformed", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/a/tree", "code": "TransitionNotObservedError", "expected_to_any_of": [], "landing_cause": "landing_unreadable", "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+tree
+{"tokens": "new"}
+== no objects in the Git directory
+refused GitDirectoryUnresolvableError: the git directory of <ROOT>/repo could not be resolved (git rev-parse --absolute-git-dir exited 128: fatal: not a git repository (or any of the parent directories): .git), so there is no lifecycle lock to take -- nothing was reconciled or launched
+   target_root: "<ROOT>/repo"
+   returncode: 128
+   git_stderr: "fatal: not a git repository (or any of the parent directories): .git"
+refused GitDirectoryUnresolvableError: the git directory of <ROOT>/repo could not be resolved (git rev-parse --absolute-git-dir exited 128: fatal: not a git repository (or any of the parent directories): .git), so there is no lifecycle lock to take -- nothing was reconciled or launched
+   target_root: "<ROOT>/repo"
+   returncode: 128
+   git_stderr: "fatal: not a git repository (or any of the parent directories): .git"
+codex-home
+tree
+{"tokens": "old"}

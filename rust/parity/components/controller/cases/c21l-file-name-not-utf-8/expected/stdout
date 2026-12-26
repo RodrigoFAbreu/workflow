@@ -1,0 +1,12 @@
+== damaged
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/b\udcff.json could not be read or parsed as JSON: Expecting property name enclosed in double quotes: line 2 column 1 (char 2) -- `workflow-controller resume --abandon b\udcff <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/b\\udcff.json"
+   error: "Expecting property name enclosed in double quotes: line 2 column 1 (char 2)"
+   clearing_command: "workflow-controller resume --abandon b\\udcff <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}

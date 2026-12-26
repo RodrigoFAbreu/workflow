@@ -2,8 +2,10 @@
 //! process starts. The other scenarios of `tests/test_identity.py` and `tests/test_handoff.py` are
 //! the `c3-` parity cases.
 
+mod own_home;
 mod program;
 
+use own_home::OwnHome;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -64,7 +66,7 @@ impl Spy {
         }
         command
             .current_dir(self.dir())
-            .env("HOME", &self.0)
+            .own_home(&self.0)
             .env("GIT_CONFIG_NOSYSTEM", "1")
             .env("GIT_CONFIG_GLOBAL", "/dev/null");
         command

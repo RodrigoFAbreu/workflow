@@ -1,0 +1,134 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"null\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": 0}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": 1.5}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"text\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": []}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": [\"x\"]}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "python3 show.py brief"
+  ]
+ ]
+}

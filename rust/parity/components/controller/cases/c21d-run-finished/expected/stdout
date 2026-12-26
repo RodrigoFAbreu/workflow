@@ -1,0 +1,845 @@
+== jobnotify.scene: exit 0
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: completed, nothing pending\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 0: completed, nothing pending.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 10
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: stopped at a gate\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The step run ended with exit code 10: stopped at a gate.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 10, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "step",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 10,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 15
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: next action not automated\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 15: next action not automated.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 15, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 15,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 16
+#json, a list
+   ["run_finished"]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 16, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 16,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 17
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: stopped for the usage budget\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 17: stopped for the usage budget.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 17, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 17,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 20
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: refused (fail closed)\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 20: refused (fail closed).\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 20, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 20,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 30
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: a worker failed its expected outcome\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 30: a worker failed its expected outcome.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 30, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 30,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 35
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: a worker stopped without completing\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 35: a worker stopped without completing.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 35, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 35,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 45
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: the worktree is held\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 45: the worktree is held.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 45, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 45,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 50
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: a generation handoff is pending\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 50: a generation handoff is pending.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 50, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 50,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: exit 1
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: exit 1\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 1: exit 1.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 1, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 1,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: after other notices
+#json, a list
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
+   ["job_record"]
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: completed, nothing pending\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 0: completed, nothing pending.\"}"}]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "duplicate": 1, "event": "notifications_summary", "failed": 1, "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 500", "event_type": "step_done", "http_status": 500, "idempotency_key": "wc-step_done-repo-job-1", "status": "failed"}
+      {"at": "2026-10-12T00:00:00Z", "event_type": "step_done", "idempotency_key": "wc-step_done-repo-job-1", "source": "process", "status": "duplicate"}
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "run_finished", "http_status": 200, "idempotency_key": "wc-run_finished-repo-run-1", "status": "sent"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: no notifier
+#json, a list
+   ["run_finished"]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: a notifier that is off
+#json, a list
+   ["run_finished"]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "detail": "disabled: notifications.enabled is false", "status": "disabled"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: the type is off
+#json, a list
+   ["run_finished"]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "disabled": 1, "event": "notifications_summary", "run_id": "run-1", "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "detail": "the event type is disabled", "event_type": "run_finished", "idempotency_key": "wc-run_finished-repo-run-1", "status": "disabled"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: a notifier without a key
+#json, a list
+   ["run_finished"]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "detail": "no SignalHub URL or API key; looked in: ", "status": "not_configured"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: a Ctrl-C ended the run
+#json, a list
+   ["run_finished"]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_interrupted", "run_id": "run-1", "seq": 2, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": null,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "interrupted",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: a Ctrl-C while it waits
+#json, a list
+   ["run_finished"]
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "pending": 1, "run_id": "run-1", "seq": 3, "v": 1}
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }
+== jobnotify.scene: the log cannot be written
+#json, a list
+   ["run_finished", {"key": "wc-run_finished-repo-run-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Run finished: completed, nothing pending\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"run_finished\"}, \"message\": \"The run run ended with exit code 0: completed, nothing pending.\"}"}]
+   stderr workflow-controller: warning: could not write <ROOT>/runtime/runs/run-1/notifications.jsonl: [Errno 21] Is a directory: '<ROOT>/runtime/runs/run-1/notifications.jsonl'
+   600 runs/run-1/events.jsonl
+      {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+      {"at": "2026-01-02T03:04:10Z", "event": "run_ended", "exit_code": 0, "run_id": "run-1", "seq": 2, "v": 1}
+      {"at": "2026-01-02T03:04:11Z", "event": "notifications_summary", "run_id": "run-1", "sent": 1, "seq": 3, "v": 1}
+   644 runs/run-1.json
+      {
+        "command": "run",
+        "controller_process": {
+          "boot_id": "of this process",
+          "hostname": "of this process",
+          "machine_id": "of this process",
+          "pgid": "of this process",
+          "pid": "<PID>",
+          "pid_namespace": "of this process",
+          "start_ticks": "of this process"
+        },
+        "controller_runtime": {
+          "build_origin": null,
+          "generation": 5,
+          "package_digest": null,
+          "release_tag": null,
+          "runtime_kind": "source",
+          "source_commit": "c0ffee",
+          "source_kind": "snapshot",
+          "tree_digest": "sha256:aa",
+          "version": "1.35.1"
+        },
+        "current_job_id": null,
+        "ended_at": "2026-01-02T03:04:08Z",
+        "exit_code": 0,
+        "job_ids": [],
+        "max_steps": 20,
+        "run_id": "run-1",
+        "schema_version": 1,
+        "started_at": "2026-01-02T03:04:05Z",
+        "state": "ended",
+        "target_repo": "<ROOT>/repo",
+        "updated_at": "2026-01-02T03:04:09Z"
+      }

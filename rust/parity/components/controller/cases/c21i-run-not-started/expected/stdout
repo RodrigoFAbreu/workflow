@@ -1,0 +1,26 @@
+== ["notifier", {"runtime_root": "<ROOT>/rt"}]
+ok null
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"spawned": false, "refuse": {"check": "build"}}, "run": {"command": "step", "run_id": "run1"}, "identity": {"generation": "g1", "source_commit": "abc", "tree_digest": "def", "runtime_kind": "installed", "version": "1.35.1"}}]
+ok answer "FAILED"
+ok notified [{"key": "wc-lane_blocked-target-job1", "body": "{\"category\": \"BLOCKED\", \"severity\": \"CRITICAL\", \"title\": \"Blocked: /review-plan failed (wi-1)\", \"context\": \"target/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"target\", \"kind\": \"blocker\", \"event_type\": \"lane_blocked\", \"work_item\": \"wi-1\"}, \"message\": \"/review-plan failed (WorkerNotStarted).\"}"}]
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"preparing\"}"
+ok "record event_seq 2"
+ok "record reconciliation_evidence {\"code\": \"WorkerNotStarted\", \"error\": \"build\", \"evidence\": {\"managed_dirty\": {\"tracked_changes\": [\" M docs/ai-workflow/WORKFLOW_STATE.json\", \" A docs/ai-workflow/registry/wi-1-artifacts.json\", \" A docs/ai-workflow/registry/wi-1-registry.json\", \" A docs/ai-workflow/requirements/wi-1-mapping.json\", \" A docs/ai-workflow/wi-1-PLAN.md\"], \"untracked\": []}}, \"message\": \"refused\"}"
+ok "record status \"FAILED\""
+ok "record transition_verified false"
+ok "record updated_at \"2026-01-02T03:04:13Z\""
+ok "record worker_state since \"2026-01-02T03:04:12Z\""
+ok "record worker_state state \"ENDED\""
+ok "event {\"at\": \"2026-01-02T03:04:11Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:14Z\", \"error\": \"build\", \"event\": \"worker_not_started\", \"job_id\": \"job1\", \"seq\": 2, \"v\": 1}"
+ok "run {\"current_job_id\": null, \"job_ids\": [\"job1\"], \"state\": \"running\"}"
+ok "run event {\"at\": \"2026-01-02T03:04:07Z\", \"event\": \"run_started\", \"run_id\": \"run1\", \"seq\": 1, \"v\": 1}"
+ok "run event {\"at\": \"2026-01-02T03:04:09Z\", \"event\": \"job_started\", \"job_id\": \"job1\", \"run_id\": \"run1\", \"seq\": 2, \"v\": 1}"
+ok "run event {\"at\": \"2026-01-02T03:04:16Z\", \"event\": \"job_ended\", \"job_id\": \"job1\", \"run_id\": \"run1\", \"seq\": 3, \"status\": \"FAILED\", \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 0 state AWAITING_LOCAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""

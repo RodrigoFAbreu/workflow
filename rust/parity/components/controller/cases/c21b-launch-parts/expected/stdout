@@ -1,0 +1,42 @@
+== jobrecord.streams: new files
+#json {"format":"stream-json","stdout_path":"<ROOT>/runtime/jobs/job-1/worker.stdout","stderr_path":"<ROOT>/runtime/jobs/job-1/worker.stderr","events_path":"<ROOT>/runtime/jobs/job-1/events.jsonl"}
+   600 jobs/job-1/worker.stderr
+   600 jobs/job-1/worker.stdout
+== jobrecord.streams: the first one is there
+#refusal {"class":"WorkerLaunchError","code":"WORKER_LAUNCH_ERROR","message":"could not create the worker's stream file jobs/job-1/worker.stdout under <ROOT>/runtime: [Errno 17] File exists: '<ROOT>/runtime/jobs/job-1/worker.stdout'","evidence":{"runtime_root":"<ROOT>/runtime","path":"jobs/job-1/worker.stdout","os_error":"[Errno 17] File exists: '<ROOT>/runtime/jobs/job-1/worker.stdout'"}}
+== jobrecord.streams: the second one is there
+#refusal {"class":"WorkerLaunchError","code":"WORKER_LAUNCH_ERROR","message":"could not create the worker's stream file jobs/job-1/worker.stderr under <ROOT>/runtime: [Errno 17] File exists: '<ROOT>/runtime/jobs/job-1/worker.stderr'","evidence":{"runtime_root":"<ROOT>/runtime","path":"jobs/job-1/worker.stderr","os_error":"[Errno 17] File exists: '<ROOT>/runtime/jobs/job-1/worker.stderr'"}}
+   600 jobs/job-1/worker.stdout
+== jobrecord.streams: a file as the folder
+#refusal {"class":"WorkerLaunchError","code":"WORKER_LAUNCH_ERROR","message":"could not create the worker's stream file jobs/job-1/worker.stdout under <ROOT>/runtime: [Errno 17] File exists: '<ROOT>/runtime/jobs/job-1'","evidence":{"runtime_root":"<ROOT>/runtime","path":"jobs/job-1/worker.stdout","os_error":"[Errno 17] File exists: '<ROOT>/runtime/jobs/job-1'"}}
+== jobrecord.streams: a folder that leads out
+#refusal {"class":"RuntimeContainmentError","code":"RUNTIME_CONTAINMENT_VIOLATION","message":"refusing to write <ROOT>/runtime/jobs/job-1/worker.stdout -- it is outside the permitted root <ROOT>/runtime","evidence":{"path":"<ROOT>/runtime/jobs/job-1/worker.stdout","root":"<ROOT>/runtime"}}
+== jobrecord.streams: a runtime root behind a link
+#json {"format":"stream-json","stdout_path":"<ROOT>/real/jobs/job-1/worker.stdout","stderr_path":"<ROOT>/real/jobs/job-1/worker.stderr","events_path":"<ROOT>/real/jobs/job-1/events.jsonl"}
+   600 jobs/job-1/worker.stderr
+   600 jobs/job-1/worker.stdout
+== jobrecord.handoff: nothing
+#json {"pending":null}
+== jobrecord.handoff: a handoff
+#json {"pending":{"to_generation":6}}
+== jobrecord.handoff: null
+#json {"pending":null}
+== jobrecord.handoff: empty things
+#json {"pending":{}}
+== jobrecord.handoff: false
+#json {"pending":false}
+== jobrecord.handoff: no JSON
+#exception JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+== jobrecord.handoff: not UTF-8
+#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+== jobrecord.handoff: a folder
+#exception IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/runtime/handoff.json'
+== jobrecord.announce
+#json null
+   stderr worker pid 4242 exited; waiting for an unknown number of processes still in its process group
+== jobrecord.announce
+#json null
+   stderr worker pid 4242 exited; waiting for 1 process(es) still in its process group: 7
+== jobrecord.announce
+#json null
+   stderr worker pid 4242 exited; waiting for 3 process(es) still in its process group: 7 81 4194304

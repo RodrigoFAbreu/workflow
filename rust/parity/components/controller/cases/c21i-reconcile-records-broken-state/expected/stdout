@@ -1,0 +1,74 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["sh", "cp rt/jobs/job1.json first; echo x > target/docs/ai-workflow/WORKFLOW_STATE.json"]
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"None\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:05Z\"]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": \"null\"}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"None\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:07Z\"]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": []}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"None\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:09Z\"]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": \"text\"}'"]
+ok ""
+== ["reconcile", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"LAUNCHED\", null, null, null, null]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": {}}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"None\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:11Z\"]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state.phase\": 7}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"7\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:13Z\"]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"work_item_id\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:15Z\"]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"work_item_id\": \"null\"}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:17Z\"]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"work_item_id\": \"wi-9\"}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:19Z\"]"
+ok ""
+== ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"worker_process\": [1]}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
+ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}, \"2026-01-02T03:04:21Z\"]"
+ok ""

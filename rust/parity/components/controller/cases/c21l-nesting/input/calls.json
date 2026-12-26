@@ -1,0 +1,7 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "resume", "records": {"a": {"base": "launched"}, "b": {"base": "planned"}}, "sh": "python3 - <<'END'\np = \"rt/jobs/a.json\"\ntext = open(p).read().replace(\"{\", '{\"later\": ' + \"[\" * 1200 + \"]\" * 1200 + \",\", 1)\nopen(p, \"w\").write(text)\nEND\n"},
+  {"note": "abandon", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "launched"}, "b": {"base": "planned"}}, "sh": "python3 - <<'END'\np = \"rt/jobs/a.json\"\ntext = open(p).read().replace(\"{\", '{\"later\": ' + \"[\" * 1200 + \"]\" * 1200 + \",\", 1)\nopen(p, \"w\").write(text)\nEND\n"}
+ ]
+}

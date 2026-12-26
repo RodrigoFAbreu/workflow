@@ -1,0 +1,167 @@
+== launched
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== completed before its landing
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "landing_interrupted", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== before the merge
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "landing_interrupted", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== after the merge
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+gone worker/a/tree
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": null, "clone_kept": false, "commits": ["72800574c2d0a7d9e65f236b2bca1baa950e9469"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+file folder worker/a
+work
+init
+refs/heads/main
+{"tokens": "new"}
+== half a merge
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "merge_left_tree_dirty", "clone_kept": true, "commits": [], "dirty": [" M src.txt"], "message": "the merge was interrupted between its tree update and its ref update; nothing was repaired", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "merge_left_tree_dirty", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+init
+ M src.txt
+refs/heads/main
+tree
+{"tokens": "new"}
+== the branch is elsewhere
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_unverified", "clone_kept": true, "commits": [], "dirty": [], "message": "the managed branch is at c702a0d04a16979b38ad68e52cb066a5a92a6bb4, neither the base nor the intent's tip", "moved": true, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "landing_unverified", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+other
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== landed
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+file folder worker/a
+work
+init
+refs/controller/landing/a
+refs/heads/main
+{"tokens": "new"}
+== the worker failed
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone_kept": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved", "moved": false, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "landing_cause": "landing_interrupted", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+init
+refs/heads/main
+tree
+{"tokens": "new"}
+== the clone is gone
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/codex-home/auth.json
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": "landing_interrupted", "clone": null, "clone_kept": false, "clone_removed": true, "commits": [], "dirty": [], "message": "the landing was interrupted before the branch moved; the clone is not on disk (an earlier recovery or the operator removed it)", "moved": false, "outcome": "refused", "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "clone": null, "code": "OperatorAbandoned", "landing_cause": "landing_interrupted", "message": "the clone is not on disk (an earlier recovery or the operator removed it)", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+file folder worker/a
+init
+refs/heads/main
+{"tokens": "new"}

@@ -1,0 +1,145 @@
+# How the changes of a routed Codex apply job are carried back, and how such a job ends, in `controller/job.py`.
+#
+# Not proven here: each class starts a whole step, or drives `resume`, `resume --abandon`, `explain` or the scripts of a
+# released Workflow, and checks what those do too. The parity cases that hold the part of this file's functions (c21h-*);
+# "none" is a test with no such part:
+#
+# test_job_codex_apply.py::PlanRoleTest
+#   test_a_routed_plan_apply_ends_at_the_regeneration_gate, test_the_gate_message_names_the_plan_steps |
+#     judge-stale, generator-plan
+#   test_after_the_operator_regenerates_the_next_review_preconditions_pass | none: it is the next step
+#   test_a_gate_record_passes_validate_record_and_resume_never_reconciles_it | generator-plan (the record)
+#   test_a_worker_that_changed_nothing_is_the_no_progress_judgement | judge-ends
+#   test_a_reconcile_answer_that_is_not_the_stale_bundle_is_the_resolutions_own_ending,
+#   test_condition_1_the_carry_is_done_after_every_member_was_written,
+#   test_condition_2_one_reason_with_exactly_the_stale_bundle_text,
+#   test_condition_3_the_managed_manifest_is_an_older_integer_revision,
+#   test_condition_4_no_rejected_marker_and_a_bound_binding_at_the_revision | judge-stale
+# test_job_codex_apply.py::ImplRoleTest
+#   test_a_routed_implementation_apply_with_a_pending_entry_lands_over_the_carry_base_and_ends_at_the_gate |
+#     stages-impl, generator-impl
+#   test_after_the_operator_reads_the_range_and_regenerates_the_next_review_preconditions_pass | none: it is the next step
+#   test_the_gate_message_names_the_landed_range_before_the_steps | generator-impl
+#   test_a_usage_limit_with_no_change_is_interrupted_and_waits | judge-outcomes
+#   test_a_worker_killed_before_its_end_is_recorded_ends_interrupted_on_resume,
+#   test_a_kill_at_preparing_is_recovered_as_not_started_and_the_rerun_launches_from_the_kept_commit | stages-impl
+#   test_an_unrelated_branch_move_after_d4_still_refuses, test_a_refused_landing_carries_nothing_out_and_keeps_the_clone |
+#     refused-landing
+#   test_the_apply_branch_is_taken_before_the_review_and_worker_branches,
+#   test_the_usage_gate_is_asked_with_the_codex_provider_on_the_single_route_and_the_chain | none: it is the launch
+# test_job_codex_apply.py::PlanEndingsTest
+#   test_carry_foreign_dirt_at_carry_in_is_worker_not_started_with_no_codex_and_no_clone,
+#   test_carry_member_refused_at_carry_in_is_worker_not_started | none: it is the launch
+#   test_carry_out_of_set, test_carry_state_foreign, test_carry_unexpected_commit, test_clone_git_changed,
+#   test_carry_index_changed, test_carry_member_refused_at_carry_out, test_carry_managed_changed,
+#   test_carry_clone_gone_names_the_members_not_yet_written | refused-carry-plan; the names themselves: half-written
+#   test_a_worker_failure_keeps_the_launchers_subtype_and_the_clone,
+#   test_a_usage_limit_keeps_its_fact_and_is_interrupted_for_the_wait_path,
+#   test_a_sandbox_breach_is_failed_and_keeps_the_clone | judge-outcomes, stages-plan
+#   test_an_exception_after_the_spawn_is_failed_naming_it_with_the_stage_and_keeps_the_clone | half-written (the progress)
+# test_job_codex_apply.py::RecoveryTest
+#   test_resume_recovers_each_stage | stages-plan, reconcile-plan, stops-plan
+#   test_abandon_ends_each_stage_without_carrying_out, test_a_drifted_release_ends_each_stage_without_carrying_out |
+#     end-without-plan
+#   test_a_carry_record_never_reaches_the_worker_reconciler | none: it is the resume
+# test_job_codex_apply.py::ImplRecoveryTest
+#   test_resume_after_the_landing_finishes_the_carry_out_and_lands_nothing_twice,
+#   test_resume_before_the_landing_lands_then_carries_out | stages-impl, stops-impl
+#   test_abandon_after_the_landing_carries_nothing_out_and_keeps_the_clone,
+#   test_abandon_before_the_landing_lands_nothing_and_keeps_the_clone,
+#   test_a_drifted_release_after_the_landing_carries_nothing_out_and_keeps_the_clone | end-without-impl, stops-abandon
+# test_job_codex_apply.py::PlanGuardedRunTest, ::ImplGuardedRunTest
+#   test_a_clean_landing_is_regenerated_and_the_lane_continues,
+#   test_the_finished_block_keeps_the_runs_ownership_tag | generator-plan, generator-impl
+#   test_a_kill_during_the_run_is_run_again_by_resume, test_a_record_at_finished_is_run_again_by_resume,
+#   test_a_kill_in_the_middle_of_a_bundle_rewrite_is_run_again_by_resume | stops-plan, stops-impl, generator-again
+#   test_abandon_runs_no_generator | end-without-plan, end-without-impl
+#   test_a_kill_between_the_current_and_the_archive_replacement_leaves_a_missing_manifest_that_resume_regenerates,
+#   test_a_kill_between_the_current_and_the_archive_replacement_leaves_a_stale_archive_that_resume_regenerates |
+#     judge-torn-plan, judge-torn-impl, generator-again, stops-plan, stops-impl
+#   test_a_generator_that_survives_a_kill_is_ended_before_resume_runs_it_again | processes; that it is ended is c21g-end-group
+#   test_a_refusal_ends_at_the_gate_with_its_cause_and_runs_no_generator | generator-plan
+#   test_an_unrelated_invalid_reason_ends_the_plan_record_without_a_second_generator_run | judge-stale, judge-torn-plan
+#   test_a_staging_directory_left_by_a_cut_off_run_is_discarded | none: the real generator does it
+#   test_a_landing_that_touched_scripts_ends_at_the_gate | gate-before-queries
+# test_job_codex_apply.py::SelfReviewRoleTest
+#   test_a_clean_self_review_is_handed_to_the_guarded_implementation_run_and_ends_finished | generator-self, stops-self
+#   test_the_landing_is_judged_by_the_self_review_profile_and_the_implementer_surface,
+#   test_a_scripts_commit_is_surface_refused_and_an_approval_field_is_state_touched_with_the_profile_name |
+#     refused-landing-self
+#   test_a_dirty_managed_tree_is_managed_tree_not_clean_and_never_carry_foreign_dirt,
+#   test_a_checkpoint_claim_in_the_common_directory_is_refused_before_the_clone | check-tree
+#   test_commit_pending_is_not_called_for_the_role | none: it is the launch
+#   test_the_workers_own_bundle_is_discarded_and_the_managed_bundle_is_the_controllers | generator-self
+# test_job_codex_apply.py::SelfReviewFromImplementingTest, test_codex_selfreview_job.py::CleanSelfReviewTest,
+#   ::SelfReviewFromImplementingJobTest, ::RecoveredRoleTest | handover-ordinary, handover-recovered, generator-self
+# test_job_codex_apply.py::SelfReviewSitesTest: all but its last test here are proven.
+#   test_one_predicate_names_the_roles_that_land_commits,
+#   test_the_gate_text_names_the_implementation_stage_and_the_landed_range | predicates, generator-self
+#   test_the_gate_text_names_the_extra_exposure_only_for_a_landing_that_touched_the_surface,
+#   test_a_landing_that_changed_the_surface_ends_at_the_gate_naming_the_implementation_stage |
+#     gate-before-queries, generator-self
+#   test_abandon_of_a_record_with_a_begun_landing_runs_the_landings_recover_and_deletes_its_ref | end-without-impl
+#   test_the_landing_profile_is_the_roles_and_the_checkpoint_roles_otherwise | refused-landing-self, c21g-land-state
+#   test_the_route_enters_the_carry_branch_while_the_adapter_role_is_still_the_implementer | predicates; whether the route
+#     is an implementer's too is a question of the launch
+# test_codex_apply_regeneration.py::PlanRegenerationTest, ::PlanRegenerationRecordTest, ::ImplRegenerationTest
+#   test_a_clean_landing_is_regenerated_and_hands_the_next_stage_its_preconditions | generator-plan, generator-impl
+#   test_a_run_past_the_regeneration_gate_without_regenerating_launches_no_review | none: it is the next step
+#   test_a_poisoned_environment_runs_nothing | traps-impl; the rest is of `generator_run.py`
+#   test_an_absolute_traversal_and_link_line_each_end_at_the_gate_before_the_generator,
+#   test_a_context_list_rewritten_during_the_run_is_not_trusted,
+#   test_an_unreadable_record_and_an_unmanaged_generator_end_at_the_gate,
+#   test_a_failed_or_slow_generator_and_a_git_that_is_not_isolated_end_at_the_gate,
+#   test_a_context_list_naming_a_file_outside_the_repository_is_refused,
+#   test_a_plant_in_the_tree_ends_at_the_gate_or_runs_nothing,
+#   test_a_clean_context_list_of_repository_files_is_regenerated,
+#   test_a_changed_file_link_landed_by_the_worker_is_refused_and_never_followed,
+#   test_a_local_link_exposed_by_a_landing_that_removes_the_ignore_rule_never_reaches_the_generator |
+#     generator-plan, generator-impl (each group of causes); the checks themselves are of `generator_run.py`
+#   test_a_landed_path_on_the_surface_ends_at_the_gate,
+#   test_an_edited_managed_script_with_its_digest_edited_to_match_is_refused_by_the_landing_alone,
+#   test_a_record_cut_off_after_the_landing_runs_no_query_over_the_landed_scripts_on_resume | gate-before-queries
+# test_codex_apply_regeneration.py::CauseCoverageTest, ::RegenerationSplitShapeTest: they test Python's own tests.
+# test_codex_apply_safety.py::PlanRefusalsTest, ::PlanBoundaryTest | refused-carry-plan, half-written, traps-links; the checks
+#   themselves are of `codex_carry.py`
+# test_codex_apply_safety.py::ImplRefusalsTest, ::ImplBoundaryTest | refused-carry-landed, refused-landing, traps-impl
+# test_codex_apply_safety.py::PlanOperatorTest | judge-stale
+# test_codex_apply_safety.py::PlanRoleNoMarkerTest | none: it is the launch
+# test_codex_selfreview_safety.py::OutMemberPlantTest, ::LandingPlantTest | refused-landing-self
+# test_codex_selfreview_safety.py::GeneratorGuardPlantTest | generator-self
+#
+# Live tests, which start the real codex: test_codex_apply_live.py, test_codex_selfreview_live.py.
+#
+# Each test of the classes below | its cases:
+# RouteTest
+#   test_the_apply_branch_is_keyed_on_the_roles_and_the_harness | predicates
+#   test_the_gate_cause_is_not_a_refusal_cause | the_gate_is_no_cause_of_a_refused_carry in carry_gate.rs
+# SelfReviewHandoverTest. Python's tests ask a released Workflow too whether it takes the commit; the cases have the same
+#   commits and only the answer of the Controller.
+#   test_the_ordinary_record_with_an_advanced_revision_meets_it,
+#   test_the_wrong_phase_or_no_record_does_not,
+#   test_an_ordinary_record_whose_phase_an_earlier_commit_already_moved_is_not_handed_over,
+#   test_a_commit_that_touches_more_than_the_state_file_is_not_the_record | handover-ordinary
+#   test_the_recovered_record_leaves_the_revision_unchanged_and_names_the_record_at_the_base,
+#   test_a_recovered_record_that_changes_the_reviewed_head_is_not_handed_over | handover-recovered, handover-no-record-before
+#
+# Of the classes named here, these have their verdict in another file of this folder: RecoveryTest, ImplRecoveryTest
+# (c21l.toml).
+
+["test_job_codex_apply.py::RouteTest"]
+verdict = "mirrored"
+reason = "each role with each harness, and that the code of the gate is no cause of a refused carry"
+evidence = [
+    "rust/parity/components/controller/cases/c21h-predicates",
+    "rust/crates/workflow-controller/src/job/carry_gate.rs",
+]
+
+["test_job_codex_apply.py::SelfReviewHandoverTest"]
+verdict = "mirrored"
+reason = "the commit that ends the implementer's last review, ordinary and recovered, and each thing that makes it no such commit"
+evidence = [
+    "rust/parity/components/controller/cases/c21h-handover-ordinary",
+    "rust/parity/components/controller/cases/c21h-handover-recovered",
+    "rust/parity/components/controller/cases/c21h-handover-no-record-before",
+]

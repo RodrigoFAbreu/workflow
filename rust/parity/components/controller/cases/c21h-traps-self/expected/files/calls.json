@@ -1,0 +1,133 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s self"
+  ],
+  [
+   "start",
+   "$root/s",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked s self"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/hooks; for one in post-merge pre-merge-commit post-checkout reference-transaction post-index-change pre-auto-gc fsmonitor; do printf '#!/bin/sh\\necho %s >> \"$(git rev-parse --show-toplevel)/../ran\"\\n' $one > .git/hooks/$one; chmod 755 .git/hooks/$one; done)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; sort -u s/ran 2>/dev/null; look s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/hooks; for one in post-merge pre-merge-commit post-checkout reference-transaction post-index-change pre-auto-gc fsmonitor; do printf '#!/bin/sh\\necho %s >> \"$(git rev-parse --show-toplevel)/../ran\"\\n' $one > .git/hooks/$one; chmod 755 .git/hooks/$one; done; rm .git/hooks/post-index-change)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; sort -u s/ran 2>/dev/null; look s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/hooks; for one in post-merge pre-merge-commit post-checkout reference-transaction post-index-change pre-auto-gc fsmonitor; do printf '#!/bin/sh\\necho %s >> \"$(git rev-parse --show-toplevel)/../ran\"\\n' $one > .git/hooks/$one; chmod 755 .git/hooks/$one; done; git config core.fsmonitor $PWD/.git/hooks/fsmonitor)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; sort -u s/ran 2>/dev/null; look s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/hooks; for one in post-merge pre-merge-commit post-checkout reference-transaction post-index-change pre-auto-gc fsmonitor; do printf '#!/bin/sh\\necho %s >> \"$(git rev-parse --show-toplevel)/../ran\"\\n' $one > .git/hooks/$one; chmod 755 .git/hooks/$one; done; git config core.hooksPath .git/hooks)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; sort -u s/ran 2>/dev/null; look s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git config filter.f.smudge 'sh -c \"echo smudge >> ../ran; cat\"'; git config filter.f.clean 'sh -c \"echo clean >> ../ran; cat\"'; mkdir -p .git/info; echo '* filter=f' > .git/info/attributes)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; sort -u s/ran 2>/dev/null; look s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git config diff.external 'sh -c \"echo external >> ../ran\"'; git config diff.d.textconv 'sh -c \"echo textconv >> ../ran\"'; mkdir -p .git/info; echo '* diff=d' > .git/info/attributes)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; sort -u s/ran 2>/dev/null; look s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git config merge.ff false; git config merge.conflictStyle diff3; git config log.showSignature false; git config log.follow true; git config color.ui always; git config log.decorate full; git config diff.noprefix true)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; sort -u s/ran 2>/dev/null; look s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/info; printf '\\nsrc.txt\\n' >> .git/info/exclude; git update-index --assume-unchanged src.txt)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "faults": [
+     {
+      "when": "merge --ff-only",
+      "exit": 128,
+      "stderr": "kept: no"
+     }
+    ]
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; sort -u s/ran 2>/dev/null; look s"
+  ]
+ ]
+}

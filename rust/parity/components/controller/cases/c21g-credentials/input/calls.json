@@ -1,0 +1,323 @@
+{
+ "op": "jobcodex.run",
+ "calls": [
+  [
+   "sh",
+   "mkdir -p c1/rt/worker/job1/codex-home c1/op && cd c1 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/c1/op"
+    }
+   },
+   "$root/c1/rt"
+  ],
+  [
+   "sh",
+   "cd c1 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c2/rt/worker/job1/codex-home c2/op && cd c2 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 1}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/c2/op"
+    }
+   },
+   "$root/c2/rt"
+  ],
+  [
+   "sh",
+   "cd c2 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c3/rt/worker/job1/codex-home c3/op && cd c3 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '[]' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/c3/op"
+    }
+   },
+   "$root/c3/rt"
+  ],
+  [
+   "sh",
+   "cd c3 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c4/rt/worker/job1/codex-home c4/op && cd c4 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && true && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/c4/op"
+    }
+   },
+   "$root/c4/rt"
+  ],
+  [
+   "sh",
+   "cd c4 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c5/rt/worker/job1/codex-home c5/op && cd c5 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": null,
+     "operator_home": "$root/c5/op"
+    }
+   },
+   "$root/c5/rt"
+  ],
+  [
+   "sh",
+   "cd c5 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c6/rt/worker/job1/codex-home c6/op && cd c6 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": 7,
+     "operator_home": "$root/c6/op"
+    }
+   },
+   "$root/c6/rt"
+  ],
+  [
+   "sh",
+   "cd c6 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c7/rt/worker/job1/codex-home c7/op && cd c7 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": null
+    }
+   },
+   "$root/c7/rt"
+  ],
+  [
+   "sh",
+   "cd c7 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c8/rt/worker/job1/codex-home c8/op && cd c8 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": [
+      "x"
+     ]
+    }
+   },
+   "$root/c8/rt"
+  ],
+  [
+   "sh",
+   "cd c8 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c9/rt/worker/job1/codex-home c9/op && cd c9 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/c9/none"
+    }
+   },
+   "$root/c9/rt"
+  ],
+  [
+   "sh",
+   "cd c9 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c10/rt/worker/job1/codex-home c10/op && cd c10 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "0",
+     "operator_home": "$root/c10/op"
+    }
+   },
+   "$root/c10/rt"
+  ],
+  [
+   "sh",
+   "cd c10 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c11/rt/worker/job1/codex-home c11/op && cd c11 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": null
+   },
+   "$root/c11/rt"
+  ],
+  [
+   "sh",
+   "cd c11 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c12/rt/worker/job1/codex-home c12/op && cd c12 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": [
+     1
+    ]
+   },
+   "$root/c12/rt"
+  ],
+  [
+   "sh",
+   "cd c12 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p c13/rt/worker/job1/codex-home c13/op && cd c13 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && true"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {}
+   },
+   "$root/c13/rt"
+  ],
+  [
+   "sh",
+   "cd c13 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p d1/rt/worker/job1/codex-home d1/op && cd d1 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && mkdir -p rt/reviews && mkdir rt/reviews/codex-auth.lock"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/d1/op"
+    }
+   },
+   "$root/d1/rt"
+  ],
+  [
+   "sh",
+   "cd d1 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p d2/rt/worker/job1/codex-home d2/op && cd d2 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && true && mkdir rt/worker/job1/codex-home/auth.json && echo x > rt/worker/job1/codex-home/auth.json/f"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/d2/op"
+    }
+   },
+   "$root/d2/rt"
+  ],
+  [
+   "sh",
+   "cd d2 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p d3/rt/worker/job1/codex-home d3/op && cd d3 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && true && echo '{\"far\": 1}' > far && ln -s ../../../../far rt/worker/job1/codex-home/auth.json"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/d3/op"
+    }
+   },
+   "$root/d3/rt"
+  ],
+  [
+   "sh",
+   "cd d3 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ],
+  [
+   "sh",
+   "mkdir -p d4/rt/worker/job1/codex-home d4/op && cd d4 && printf '%s' '{\"tokens\": 1}' > op/auth.json && chmod 600 op/auth.json && printf '%s' '{\"tokens\": 2}' > rt/worker/job1/codex-home/auth.json && mv rt/worker w && ln -s ../w rt/worker"
+  ],
+  [
+   "settle_credentials",
+   {
+    "job_id": "job1",
+    "codex_worker": {
+     "captured_digest": "08ba1d2d4d332aee749f27ad8422249c55f8c15a0a8496837d28ae0ee6839e06",
+     "operator_home": "$root/d4/op"
+    }
+   },
+   "$root/d4/rt"
+  ],
+  [
+   "sh",
+   "cd d4 && cat op/auth.json; stat -c '%a %F' op/auth.json; ls -A rt/worker/job1/codex-home rt"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+== probe: a holder
+#json
+[["attached",[<H>]],["unattached",[]],["attached",[<H>]],["attached",[<H>]],["unattached",[]],["attached",[<H>]],["attached",[<H>]],["attached",[<H>]],["attached",[<H>]],["unattached",[]]]
+   644 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== probe: a holder that shares the lock
+#json
+[["attached",[<H>]],["unattached",[]]]
+   644 runtime/jobs/job-1/supervisor.lock, 0 bytes
+== probe: ids that name no job
+#json
+[["unknown",[]],["unknown",[]],["unknown",[]],["unknown",[]],["unknown",[]],["unknown",[]],["unknown",[]],["unknown",[]]]
+== probe: a link to a held file
+#json
+[["attached",[<H>]]]
+   777 runtime/jobs/job-1/supervisor.lock, 11 bytes
+== probe: a folder in the place of the lock
+#json
+[["unattached",[]]]
+== probe: a file in the place of the folder with the lock
+#json
+[["unattached",[]]]

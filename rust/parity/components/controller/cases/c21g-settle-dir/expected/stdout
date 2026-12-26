@@ -1,0 +1,116 @@
+== ["sh", "mkdir -p a/worker/job1 && cd a/worker/job1 && mkdir -p tree/x codex-home/sessions/1 scratch/ro && echo t > tree/x/f && echo c > codex-home/config.toml && echo s > codex-home/sessions/1/r && echo l > last.md && chmod 555 scratch/ro && ln -s /nowhere link && mkfifo pipe && : > \"$(printf 'b\\3
+ok ""
+== ["sh", "cp -a a b && cp -a a c && cp -a a d && cp -a a e && cp -a a f && cp -a a g"]
+ok ""
+== ["settle_worker_dir", "<ROOT>/a", "job1", true]
+ok null
+== ["sh", "find a | LC_ALL=C sort | cat -v"]
+ok "a"
+ok "a/worker"
+ok "a/worker/job1"
+ok "a/worker/job1/codex-home"
+ok "a/worker/job1/codex-home/sessions"
+ok "a/worker/job1/codex-home/sessions/1"
+ok "a/worker/job1/codex-home/sessions/1/r"
+ok "a/worker/job1/link"
+ok "a/worker/job1/tree"
+ok "a/worker/job1/tree/x"
+ok "a/worker/job1/tree/x/f"
+ok ""
+== ["settle_worker_dir", "<ROOT>/a", "job1", false]
+ok null
+== ["sh", "find a | LC_ALL=C sort | cat -v"]
+ok "a"
+ok "a/worker"
+ok "a/worker/job1"
+ok "a/worker/job1/codex-home"
+ok "a/worker/job1/codex-home/sessions"
+ok "a/worker/job1/codex-home/sessions/1"
+ok "a/worker/job1/codex-home/sessions/1/r"
+ok "a/worker/job1/link"
+ok ""
+== ["settle_worker_dir", "<ROOT>/b", "job1", false]
+ok null
+== ["sh", "find b | LC_ALL=C sort | cat -v"]
+ok "b"
+ok "b/worker"
+ok "b/worker/job1"
+ok "b/worker/job1/codex-home"
+ok "b/worker/job1/codex-home/sessions"
+ok "b/worker/job1/codex-home/sessions/1"
+ok "b/worker/job1/codex-home/sessions/1/r"
+ok "b/worker/job1/link"
+ok ""
+== ["sh", "cd c/worker/job1 && rm -r codex-home/sessions"]
+ok ""
+== ["settle_worker_dir", "<ROOT>/c", "job1", true]
+ok null
+== ["sh", "find c | LC_ALL=C sort | cat -v"]
+ok "c"
+ok "c/worker"
+ok "c/worker/job1"
+ok "c/worker/job1/link"
+ok "c/worker/job1/tree"
+ok "c/worker/job1/tree/x"
+ok "c/worker/job1/tree/x/f"
+ok ""
+== ["sh", "cd d/worker/job1 && rm -r codex-home/sessions && echo f > codex-home/sessions"]
+ok ""
+== ["settle_worker_dir", "<ROOT>/d", "job1", false]
+ok null
+== ["sh", "find d | LC_ALL=C sort | cat -v"]
+ok "d"
+ok "d/worker"
+ok "d/worker/job1"
+ok "d/worker/job1/link"
+ok ""
+== ["sh", "cd e/worker/job1 && rm -r tree && ln -s ../../../t tree && mkdir -p ../../../t && echo keep > ../../../t/f"]
+ok ""
+== ["settle_worker_dir", "<ROOT>/e", "job1", false]
+ok "RuntimeContainmentError: refusing to write <ROOT>/e/worker/job1/tree -- it is outside the permitted root <ROOT>/e"
+== ["sh", "find e | LC_ALL=C sort | cat -v"]
+ok "e"
+ok "e/worker"
+ok "e/worker/job1"
+ok "e/worker/job1/codex-home"
+ok "e/worker/job1/codex-home/sessions"
+ok "e/worker/job1/codex-home/sessions/1"
+ok "e/worker/job1/codex-home/sessions/1/r"
+ok "e/worker/job1/link"
+ok "e/worker/job1/tree"
+ok ""
+== ["sh", "mv f/worker w && ln -s ../w f/worker"]
+ok ""
+== ["settle_worker_dir", "<ROOT>/f", "job1", false]
+ok "RuntimeContainmentError: refusing to remove <ROOT>/f/worker/job1/tree -- <ROOT>/f/worker is a symbolic link"
+== ["settle_worker_dir", "<ROOT>/f", "job1", true]
+ok null
+== ["sh", "find w | LC_ALL=C sort | cat -v"]
+ok "w"
+ok "w/job1"
+ok "w/job1/bM-^?"
+ok "w/job1/codex-home"
+ok "w/job1/codex-home/config.toml"
+ok "w/job1/codex-home/sessions"
+ok "w/job1/codex-home/sessions/1"
+ok "w/job1/codex-home/sessions/1/r"
+ok "w/job1/last.md"
+ok "w/job1/link"
+ok "w/job1/pipe"
+ok "w/job1/scratch"
+ok "w/job1/scratch/ro"
+ok "w/job1/tree"
+ok "w/job1/tree/x"
+ok "w/job1/tree/x/f"
+ok ""
+== ["settle_worker_dir", "<ROOT>/none", "job1", false]
+ok null
+== ["sh", "rm -rf g/worker/job1 && echo f > g/worker/job1"]
+ok ""
+== ["settle_worker_dir", "<ROOT>/g", "job1", false]
+ok null
+== ["sh", "find g | LC_ALL=C sort | cat -v"]
+ok "g"
+ok "g/worker"
+ok "g/worker/job1"
+ok ""

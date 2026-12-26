@@ -1,0 +1,382 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "the settings are null",
+   "asks": "checkpoint",
+   "given": {
+    "controller_settings": null,
+    "config_source": "settings"
+   }
+  },
+  {
+   "note": "the settings are {}",
+   "asks": "checkpoint",
+   "given": {
+    "controller_settings": {},
+    "config_source": "settings"
+   }
+  },
+  {
+   "note": "the settings are {\"values\": [1, \"\\u00e9\"], \"path\": 7}",
+   "asks": "checkpoint",
+   "given": {
+    "controller_settings": {
+     "values": [
+      1,
+      "\u00e9"
+     ],
+     "path": 7
+    },
+    "config_source": "settings"
+   }
+  },
+  {
+   "note": "the budget's file is true",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "files": {
+    "rt/usage.json": true
+   }
+  },
+  {
+   "note": "the budget's file is \"text\"",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "files": {
+    "rt/usage.json": "text"
+   }
+  },
+  {
+   "note": "the budget's file is [1]",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "files": {
+    "rt/usage.json": [
+     1
+    ]
+   }
+  },
+  {
+   "note": "the budget's file is {\"version\": 2}",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2
+    }
+   }
+  },
+  {
+   "note": "the budget's file is {\"version\": 2, \"reservations\": {\"0123456789abcdef\": [1]}}",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "reservations": {
+      "0123456789abcdef": [
+       1
+      ]
+     }
+    }
+   }
+  },
+  {
+   "note": "the budget's file is {\"version\": \"2\", \"reservations\": []}",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": "2",
+     "reservations": []
+    }
+   }
+  },
+  {
+   "note": "an old record has status 7",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "finished",
+     "set": {
+      "status": 7
+     }
+    }
+   }
+  },
+  {
+   "note": "an old record has status null",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "finished",
+     "set": {
+      "status": null
+     }
+    }
+   }
+  },
+  {
+   "note": "an old record has status [\"LAUNCHED\"]",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "finished",
+     "set": {
+      "status": [
+       "LAUNCHED"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "note": "an old record has target_repo 7",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "finished",
+     "set": {
+      "target_repo": 7
+     }
+    }
+   }
+  },
+  {
+   "note": "an old record has target_repo null",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "finished",
+     "set": {
+      "target_repo": null
+     }
+    }
+   }
+  },
+  {
+   "note": "an old record has job_id 3",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "finished",
+     "set": {
+      "job_id": 3
+     }
+    }
+   }
+  },
+  {
+   "note": "an old record has usage_token 7",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "finished",
+     "set": {
+      "usage_token": 7
+     }
+    }
+   }
+  },
+  {
+   "note": "an old record has usage_token {\"a\": 1}",
+   "asks": "checkpoint",
+   "given": {},
+   "records": {
+    "c21m-old": {
+     "base": "finished",
+     "set": {
+      "usage_token": {
+       "a": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "an old record is a list",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "rt/jobs/c21m-old.json": [
+     1
+    ]
+   }
+  },
+  {
+   "note": "an old record is no JSON",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "rt/jobs/c21m-old.json": "{"
+   }
+  },
+  {
+   "note": "the item has phase 7",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": 7,
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the item has phase null",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": null,
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the item has checkpoints [1]",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": [
+        1
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the item has checkpoints {\"CP1\": 7}",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": 7
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the item has governing_workflow_version 2.2",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": 2.2,
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the item has plan_revision true",
+   "asks": "checkpoint",
+   "given": {},
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_revision": true
+      }
+     }
+    }
+   }
+  }
+ ]
+}

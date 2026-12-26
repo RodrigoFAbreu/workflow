@@ -10,12 +10,12 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 366 | 2411 | Rust tests or parity cases cover the class's scenarios (cited) |
-| `function-covered` | 3 | 19 | every ported function the class uses has a parity case (cited) |
+| `mirrored` | 464 | 2894 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `function-covered` | 5 | 29 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 0 | 0 | it checks something the port does not replace; an exemption is the owner's decision |
 | `exempt` | 4 | 7 | the port does not replace what it checks; the owner exempted it (D-033) |
-| `dropped` | 6 | 34 | it tests only Workflow 2.5.1 or 2.6.0, whose support the owner dropped (D-031) |
-| `not-ported` | 960 | 4523 | open: its slice has not landed, or left it for later |
+| `dropped` | 63 | 381 | it tests only Workflow 2.5.1 or 2.6.0, whose support the owner dropped (D-031) |
+| `not-ported` | 803 | 3683 | open: its slice has not landed, or left it for later |
 | Total | 1339 | 6994 | 151 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -156,7 +156,7 @@ in its own setting, so it needs its own verdict.
 | `test_codex_implement_safety.py` | `CausesCoveredTest` | 2 | 0 | `not-ported` |  |
 | `test_codex_implement_safety.py` | `CheckpointStateTest` | 2 | 0 | `not-ported` |  |
 | `test_codex_implement_safety.py` | `GuardBreachTest` | 1 | 0 | `not-ported` |  |
-| `test_codex_implement_safety.py` | `NetChangeTest` | 2 | 0 | `not-ported` |  |
+| `test_codex_implement_safety.py` | `NetChangeTest` | 2 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-codex-clone` |
 | `test_codex_implement_safety.py` | `StatePlantTest` | 7 | 0 | `not-ported` |  |
 | `test_codex_implement_safety.py` | `SurfacePlantTest` | 12 | 0 | `not-ported` |  |
 | `test_codex_review_live.py` | `LiveFlowTests` | 1 | 0 | `not-ported` |  |
@@ -312,46 +312,46 @@ in its own setting, so it needs its own verdict.
 | `test_docs.py` | `VerificationPolicyTest` | 7 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ApplyImplementationReviewAdmissibilityTest` | 5 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ApplyingReviewFeedbackAutomaticPathTest` | 10 | 0 | `not-ported` |  |
-| `test_evidence.py` | `ApplyingReviewFeedbackCorrectedGateTest` | 4 | 0 | `not-ported` |  |
-| `test_evidence.py` | `AwaitingExternalImplementationReviewTest` | 4 | 0 | `not-ported` |  |
-| `test_evidence.py` | `AwaitingExternalImplementationReviewTwoStageTest` | 14 | 0 | `not-ported` |  |
-| `test_evidence.py` | `AwaitingExternalPlanReviewV1Test` | 5 | 0 | `not-ported` |  |
-| `test_evidence.py` | `AwaitingFunctionalReviewTest` | 5 | 0 | `not-ported` |  |
-| `test_evidence.py` | `AwaitingLocalImplementationReviewTest` | 10 | 0 | `not-ported` |  |
-| `test_evidence.py` | `AwaitingLocalPlanReviewTest` | 4 | 0 | `not-ported` |  |
-| `test_evidence.py` | `AwaitingManualExternalImplementationReviewTest` | 13 | 0 | `not-ported` |  |
-| `test_evidence.py` | `AwaitingManualExternalPlanReviewTest` | 10 | 0 | `not-ported` |  |
+| `test_evidence.py` | `ApplyingReviewFeedbackCorrectedGateTest` | 4 | 0 | `dropped` | 4 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `AwaitingExternalImplementationReviewTest` | 4 | 0 | `dropped` | 4 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `AwaitingExternalImplementationReviewTwoStageTest` | 14 | 0 | `dropped` | 14 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `AwaitingExternalPlanReviewV1Test` | 5 | 0 | `dropped` | 5 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `AwaitingFunctionalReviewTest` | 5 | 0 | `dropped` | 5 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `AwaitingLocalImplementationReviewTest` | 10 | 0 | `dropped` | 10 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `AwaitingLocalPlanReviewTest` | 4 | 0 | `dropped` | 4 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `AwaitingManualExternalImplementationReviewTest` | 13 | 0 | `dropped` | 13 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `AwaitingManualExternalPlanReviewTest` | 10 | 0 | `dropped` | 10 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
 | `test_evidence.py` | `BundleDirResolutionTest` | 3 | 0 | `not-ported` |  |
 | `test_evidence.py` | `BundleGenerationRecordRoleTest` | 3 | 0 | `mirrored` | the two legal sets of trailers, every other set, and records of another work item `rust/parity/components/controller/cases/c9-record-role`, `rust/crates/workflow-controller/tests/evidence.rs` |
 | `test_evidence.py` | `CommittedStateReadTest` | 6 | 0 | `mirrored` | the committed entry and statuses against a working tree that differs, malformed entries, and every state, revision and repository that cannot be read `rust/parity/components/controller/cases/c9-committed-state`, `rust/parity/components/controller/cases/c9-committed-odd-files`, `rust/parity/components/controller/cases/c9-committed-errors`, `rust/parity/components/controller/cases/c9-committed-work-item`, `rust/parity/components/controller/cases/c9-committed-statuses`, `rust/crates/workflow-controller/tests/evidence.rs` |
 | `test_evidence.py` | `ContentDriftedRealTest` | 2 | 0 | `not-ported` |  |
-| `test_evidence.py` | `ContentDriftedSeamTest` | 1 | 0 | `not-ported` |  |
-| `test_evidence.py` | `DecideWithdrawnBundleTest` | 3 | 0 | `not-ported` |  |
+| `test_evidence.py` | `ContentDriftedSeamTest` | 1 | 0 | `dropped` | 1 test: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `DecideWithdrawnBundleTest` | 3 | 0 | `dropped` | 3 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
 | `test_evidence.py` | `ExternalImplementationReviewGoldenTest` | 4 | 0 | `not-ported` |  |
 | `test_evidence.py` | `FeedbackDirResolutionTest` | 3 | 0 | `not-ported` |  |
 | `test_evidence.py` | `GenerationRecordViewTest` | 10 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ImplementationBundleCoherenceTest` | 19 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ImplementationBundleRecoveryGateTest` | 8 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ImplementationGeneratorStageTest` | 5 | 0 | `not-ported` |  |
-| `test_evidence.py` | `ImplementationRejectedMarkerGateTest` | 6 | 0 | `not-ported` |  |
+| `test_evidence.py` | `ImplementationRejectedMarkerGateTest` | 6 | 0 | `dropped` | 6 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
 | `test_evidence.py` | `ImplementationStageManifestLabelsTest` | 2 | 0 | `not-ported` |  |
-| `test_evidence.py` | `ManualExternalImplementationLedgerIncoherentTest` | 4 | 0 | `not-ported` |  |
-| `test_evidence.py` | `ManualExternalPlanLedgerIncoherentTest` | 5 | 0 | `not-ported` |  |
+| `test_evidence.py` | `ManualExternalImplementationLedgerIncoherentTest` | 4 | 0 | `dropped` | 4 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
+| `test_evidence.py` | `ManualExternalPlanLedgerIncoherentTest` | 5 | 0 | `dropped` | 5 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
 | `test_evidence.py` | `ManualImplementationStageAdmissibilityTest` | 8 | 0 | `not-ported` |  |
 | `test_evidence.py` | `PendingReviewStageWriteAddendumTest` | 3 | 0 | `not-ported` |  |
 | `test_evidence.py` | `PlanBundleCoherenceTest` | 11 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ProvenanceBlockTest` | 3 | 0 | `not-ported` |  |
 | `test_evidence.py` | `PublicationQueryFailureRealTest` | 1 | 0 | `not-ported` |  |
-| `test_evidence.py` | `PublicationStatusCellsTest` | 3 | 0 | `not-ported` |  |
+| `test_evidence.py` | `PublicationStatusCellsTest` | 3 | 0 | `dropped` | 3 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
 | `test_evidence.py` | `PublicationStatusNonReadyPhaseRealTest` | 7 | 0 | `not-ported` |  |
 | `test_evidence.py` | `PublicationStatusReadyPhaseRealTest` | 9 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ReadFeedbackFieldsRealArtifactShapeTest` | 1 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ReadImplementationReviewLedgerTest` | 4 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ReadManifestFieldsTest` | 3 | 0 | `not-ported` |  |
 | `test_evidence.py` | `ReadReviewRequestFieldsTest` | 4 | 0 | `not-ported` |  |
-| `test_evidence.py` | `RejectedMarkerQueryContractTest` | 2 | 0 | `not-ported` |  |
+| `test_evidence.py` | `RejectedMarkerQueryContractTest` | 2 | 0 | `dropped` | 2 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
 | `test_evidence.py` | `RejectedMarkerTest` | 3 | 0 | `not-ported` |  |
-| `test_evidence.py` | `StalePlanBundleGateTest` | 15 | 0 | `not-ported` |  |
+| `test_evidence.py` | `StalePlanBundleGateTest` | 15 | 0 | `dropped` | 15 tests: each asks `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031) |
 | `test_evidence.py` | `UncommittedImplementationStateGateTest` | 8 | 0 | `not-ported` |  |
 | `test_evidence.py` | `WorkflowQueryFeedbackPathTest` | 7 | 0 | `not-ported` |  |
 | `test_evidence.py` | `WorkflowQueryGoldenTest` | 5 | 0 | `not-ported` |  |
@@ -383,7 +383,7 @@ in its own setting, so it needs its own verdict.
 | `test_forge_adapter.py` | `ForgeRegistryTest` | 4 | 0 | `mirrored` | the registry, its capabilities, an unknown kind, and the same kinds as the policy allows `rust/crates/workflow-controller/tests/forge.rs`, `rust/crates/workflow-controller/tests/repo_policy.rs`, `rust/parity/components/controller/cases/c5-forge-constants` |
 | `test_functional_codex_route.py` | `CodexRouteTest` | 7 | 0 | `not-ported` |  |
 | `test_functional_codex_route.py` | `ReconcileTest` | 3 | 0 | `not-ported` |  |
-| `test_functional_codex_route.py` | `UsageAndTelemetryTest` | 5 | 0 | `not-ported` |  |
+| `test_functional_codex_route.py` | `UsageAndTelemetryTest` | 5 | 0 | `mirrored` | the usage and the telemetry of a test by Codex with and without its own figures, by Claude, and of one that never started `rust/parity/components/controller/cases/c21k-recorded`, `rust/parity/components/controller/cases/c21k-not-started` |
 | `test_functional_enforcement.py` | `ExcludeLinesTests` | 1 | 0 | `mirrored` | the lines that are added to an exclude file `rust/parity/components/controller/cases/c16b-writable-links`, `rust/crates/workflow-controller/tests/functional_enforcement.rs` |
 | `test_functional_enforcement.py` | `FakeSandboxEmulationTests` | 8 | 0 | `not-ported` |  |
 | `test_functional_enforcement.py` | `JudgeTests` | 7 | 0 | `mirrored` | the verdict on the probe's output, its command as a shell reads it, and the lines that write where nothing refuses them `rust/parity/components/controller/cases/c16b-probe`, `rust/crates/workflow-controller/tests/functional_enforcement.rs` |
@@ -491,71 +491,71 @@ in its own setting, so it needs its own verdict.
 | `test_integration_disposable_repo.py` | `LiveSingleAgentProbeTest` | 1 | 0 | `not-ported` |  |
 | `test_integration_disposable_repo.py` | `Protocol22ImplementationReviewGatesTest` | 1 | 0 | `not-ported` |  |
 | `test_integration_disposable_repo.py` | `RealManagerMigrationTest` | 3 | 0 | `not-ported` |  |
-| `test_job.py` | `ApplyingReviewFeedbackExecuteTest` | 10 | 0 | `not-ported` |  |
+| `test_job.py` | `ApplyingReviewFeedbackExecuteTest` | 10 | 0 | `dropped` | 10 tests: the text and the limit of a repeated apply for Workflow 2.5.1 and 2.6.0, which are not ported (D-031) |
 | `test_job.py` | `BaseVersionPlannedRecordTest` | 1 | 0 | `not-ported` |  |
 | `test_job.py` | `BootstrapRowSevenTest` | 5 | 0 | `not-ported` |  |
-| `test_job.py` | `BundleManifestBundleIdCaptureTest` | 3 | 0 | `not-ported` |  |
+| `test_job.py` | `BundleManifestBundleIdCaptureTest` | 3 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
 | `test_job.py` | `CtrlCTest` | 3 | 0 | `not-ported` |  |
-| `test_job.py` | `DecisionTimeWorkflowQueryTest` | 3 | 0 | `not-ported` |  |
+| `test_job.py` | `DecisionTimeWorkflowQueryTest` | 3 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
 | `test_job.py` | `DefaultPermissionModeTest` | 3 | 0 | `not-ported` |  |
-| `test_job.py` | `DispatchRuleDeclineTest` | 3 | 0 | `not-ported` |  |
+| `test_job.py` | `DispatchRuleDeclineTest` | 3 | 0 | `dropped` | 3 tests: the choices for Workflow 2.5.1 and 2.6.0 that the Controller declines, which are not ported (D-031) |
 | `test_job.py` | `DrainDetachJobTest` | 2 | 0 | `not-ported` |  |
 | `test_job.py` | `InProcessConcurrencyTest` | 3 | 0 | `not-ported` |  |
 | `test_job.py` | `JobEventLogPathTest` | 7 | 0 | `not-ported` |  |
 | `test_job.py` | `JobEventLogVerifiedPathTest` | 2 | 0 | `not-ported` |  |
-| `test_job.py` | `LastLaunchedApplyJobViewTest` | 9 | 0 | `not-ported` |  |
+| `test_job.py` | `LastLaunchedApplyJobViewTest` | 9 | 0 | `dropped` | a view of the job history that only the dropped decision asks for |
 | `test_job.py` | `LaunchPathTest` | 9 | 0 | `not-ported` |  |
-| `test_job.py` | `MissingGoverningVersionRowRegressionTest` | 1 | 0 | `not-ported` |  |
+| `test_job.py` | `MissingGoverningVersionRowRegressionTest` | 1 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
 | `test_job.py` | `NoActionClassTest` | 2 | 0 | `not-ported` |  |
 | `test_job.py` | `NoLaunchRecordTest` | 4 | 0 | `not-ported` |  |
-| `test_job.py` | `PartialApplyPlanReviewExecuteTest` | 4 | 0 | `not-ported` |  |
+| `test_job.py` | `PartialApplyPlanReviewExecuteTest` | 4 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
 | `test_job.py` | `PendingJobReconciliationRefusalTest` | 7 | 0 | `not-ported` |  |
-| `test_job.py` | `PredicateRow3RoleNormalizationTest` | 1 | 0 | `not-ported` |  |
+| `test_job.py` | `PredicateRow3RoleNormalizationTest` | 1 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
 | `test_job.py` | `ProseOverStateTest` | 2 | 0 | `not-ported` |  |
-| `test_job.py` | `ReattachTelemetryTest` | 3 | 0 | `not-ported` |  |
-| `test_job.py` | `ReleaseChangedRefusalTextTest` | 3 | 0 | `not-ported` |  |
+| `test_job.py` | `ReattachTelemetryTest` | 3 | 0 | `mirrored` | the figures of a job that was followed again, without the event of its start, and when they cannot be made `rust/parity/components/controller/cases/c21f-supervise-worker`, `rust/parity/components/controller/cases/c21f-supervise-lock`, `rust/parity/components/controller/cases/c21f-figures` |
+| `test_job.py` | `ReleaseChangedRefusalTextTest` | 3 | 0 | `mirrored` | the admitted release, each outcome of the preflight and an unreadable installation record `rust/parity/components/controller/cases/c21a-release-refused` |
 | `test_job.py` | `ReleaseRecheckBeforeDecisionTest` | 2 | 0 | `not-ported` |  |
 | `test_job.py` | `SpawnFlushFailureTest` | 1 | 0 | `not-ported` |  |
 | `test_job.py` | `StreamingJobTest` | 7 | 0 | `not-ported` |  |
 | `test_job.py` | `TelemetryCompletionTest` | 4 | 0 | `not-ported` |  |
 | `test_job.py` | `UnboundedDefaultTimeoutTest` | 1 | 0 | `not-ported` |  |
-| `test_job.py` | `UsageLimitLegacyTest` | 12 | 0 | `not-ported` |  |
+| `test_job.py` | `UsageLimitLegacyTest` | 12 | 0 | `dropped` | 12 tests: the end of a limited worker of Workflow 2.5.1 or 2.6.0, which is not ported (D-031); the same rules for a protocol are in test_protocol_outcome.py::UsageLimitTest |
 | `test_job.py` | `WorkerEventBestEffortTest` | 3 | 0 | `not-ported` |  |
 | `test_job.py` | `WorkerNotStartedTest` | 2 | 0 | `not-ported` |  |
 | `test_job.py` | `WorkerRouteTest` | 4 | 0 | `not-ported` |  |
 | `test_job.py` | `WorkerStatePersistenceTest` | 3 | 0 | `not-ported` |  |
-| `test_job.py` | `WorkerTaskTest` | 2 | 0 | `not-ported` |  |
+| `test_job.py` | `WorkerTaskTest` | 2 | 0 | `mirrored` | the worker's task with and without an addendum `rust/parity/components/controller/cases/c21b-blocks` |
 | `test_job_codex_apply.py` | `ImplGuardedRunTest` | 2 | 8 | `not-ported` |  |
-| `test_job_codex_apply.py` | `ImplRecoveryTest` | 5 | 0 | `not-ported` |  |
+| `test_job_codex_apply.py` | `ImplRecoveryTest` | 5 | 0 | `mirrored` | the same for the implementer, before and after the landing `rust/parity/components/controller/cases/c21l-carries`, `rust/parity/components/controller/cases/c21l-carries-given-up`, `rust/parity/components/controller/cases/c21l-stops-carry`, `rust/parity/components/controller/cases/c21h-stages-impl`, `rust/parity/components/controller/cases/c21h-end-without-impl` |
 | `test_job_codex_apply.py` | `ImplRoleTest` | 10 | 0 | `not-ported` |  |
 | `test_job_codex_apply.py` | `PlanEndingsTest` | 14 | 0 | `not-ported` |  |
 | `test_job_codex_apply.py` | `PlanGuardedRunTest` | 3 | 8 | `not-ported` |  |
 | `test_job_codex_apply.py` | `PlanRoleTest` | 10 | 0 | `not-ported` |  |
-| `test_job_codex_apply.py` | `RecoveryTest` | 4 | 0 | `not-ported` |  |
-| `test_job_codex_apply.py` | `RouteTest` | 2 | 0 | `not-ported` |  |
+| `test_job_codex_apply.py` | `RecoveryTest` | 4 | 0 | `mirrored` | a carry that was lost at each stage: resumed, given up, and under a drifted installation `rust/parity/components/controller/cases/c21l-carries`, `rust/parity/components/controller/cases/c21l-carries-given-up`, `rust/parity/components/controller/cases/c21l-stops-carry`, `rust/parity/components/controller/cases/c21h-stages-plan`, `rust/parity/components/controller/cases/c21h-end-without-plan` |
+| `test_job_codex_apply.py` | `RouteTest` | 2 | 0 | `mirrored` | each role with each harness, and that the code of the gate is no cause of a refused carry `rust/parity/components/controller/cases/c21h-predicates`, `rust/crates/workflow-controller/src/job/carry_gate.rs` |
 | `test_job_codex_apply.py` | `SelfReviewFromImplementingTest` | 2 | 0 | `not-ported` |  |
-| `test_job_codex_apply.py` | `SelfReviewHandoverTest` | 6 | 0 | `not-ported` |  |
+| `test_job_codex_apply.py` | `SelfReviewHandoverTest` | 6 | 0 | `mirrored` | the commit that ends the implementer's last review, ordinary and recovered, and each thing that makes it no such commit `rust/parity/components/controller/cases/c21h-handover-ordinary`, `rust/parity/components/controller/cases/c21h-handover-recovered`, `rust/parity/components/controller/cases/c21h-handover-no-record-before` |
 | `test_job_codex_apply.py` | `SelfReviewRoleTest` | 7 | 0 | `not-ported` |  |
 | `test_job_codex_apply.py` | `SelfReviewSitesTest` | 7 | 0 | `not-ported` |  |
 | `test_job_codex_review.py` | `ImplementationJobTests` | 0 | 20 | `not-ported` |  |
 | `test_job_codex_review.py` | `PlanJobTests` | 0 | 34 | `not-ported` |  |
-| `test_job_codex_review.py` | `RecordKindTests` | 2 | 0 | `not-ported` |  |
+| `test_job_codex_review.py` | `RecordKindTests` | 2 | 0 | `mirrored` | which records are of a review by Codex, and which roles and harnesses lead to one `rust/parity/components/controller/cases/c21b-kinds`, `rust/parity/components/controller/cases/c21i-routes` |
 | `test_job_codex_worker.py` | `CleanRunTest` | 5 | 0 | `not-ported` |  |
 | `test_job_codex_worker.py` | `CodexHomeTest` | 1 | 0 | `not-ported` |  |
 | `test_job_codex_worker.py` | `OutcomeTest` | 3 | 0 | `not-ported` |  |
-| `test_job_codex_worker.py` | `ProtocolDecisionTest` | 2 | 0 | `not-ported` |  |
+| `test_job_codex_worker.py` | `ProtocolDecisionTest` | 2 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-codex-not-started`, `rust/parity/components/controller/cases/c21m-step-codex` |
 | `test_job_codex_worker.py` | `RefusalTest` | 9 | 0 | `not-ported` |  |
 | `test_job_codex_worker.py` | `UnchangedClaudePathTest` | 2 | 0 | `not-ported` |  |
 | `test_job_codex_worker.py` | `UnexpectedPathsTest` | 4 | 0 | `not-ported` |  |
-| `test_job_codex_worker.py` | `UsageGateTest` | 2 | 0 | `not-ported` |  |
-| `test_job_codex_worker_interrupt.py` | `BeforeTheSpawnTest` | 2 | 0 | `not-ported` |  |
+| `test_job_codex_worker.py` | `UsageGateTest` | 2 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-codex`, `rust/parity/components/controller/cases/c21m-step-codex-clone` |
+| `test_job_codex_worker_interrupt.py` | `BeforeTheSpawnTest` | 2 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/crates/workflow-controller/tests/job_step.rs`, `rust/parity/components/controller/cases/c21m-step-codex-lost` |
 | `test_job_codex_worker_interrupt.py` | `ChildController` | 1 | 0 | `not-ported` |  |
 | `test_job_codex_worker_interrupt.py` | `KilledControllerTest` | 2 | 0 | `not-ported` |  |
 | `test_job_codex_worker_landing.py` | `CloneNamedLiveTest` | 8 | 0 | `not-ported` |  |
 | `test_job_codex_worker_landing.py` | `DirectoryTest` | 3 | 0 | `not-ported` |  |
 | `test_job_codex_worker_landing.py` | `ImplementerNotStartedTest` | 11 | 0 | `not-ported` |  |
-| `test_job_codex_worker_landing.py` | `ImplementerRouteTest` | 4 | 0 | `not-ported` |  |
-| `test_job_codex_worker_landing.py` | `ImplementerUnfinishedWorkTest` | 5 | 0 | `not-ported` |  |
+| `test_job_codex_worker_landing.py` | `ImplementerRouteTest` | 4 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-codex`, `rust/parity/components/controller/cases/c21m-step-codex-ends`, `rust/parity/components/controller/cases/c21g-land-refused` |
+| `test_job_codex_worker_landing.py` | `ImplementerUnfinishedWorkTest` | 5 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-codex-clone`, `rust/parity/components/controller/cases/c21m-step-codex-ends` |
 | `test_job_codex_worker_landing.py` | `LandedTest` | 6 | 0 | `not-ported` |  |
 | `test_job_codex_worker_landing.py` | `OtherRouteNotCheckedTest` | 1 | 0 | `not-ported` |  |
 | `test_job_codex_worker_landing.py` | `OtherRouteTest` | 1 | 0 | `not-ported` |  |
@@ -564,48 +564,48 @@ in its own setting, so it needs its own verdict.
 | `test_job_codex_worker_limit.py` | `LimitedJobTest` | 5 | 0 | `not-ported` |  |
 | `test_job_codex_worker_limit.py` | `MidJobHoldProviderTest` | 3 | 0 | `not-ported` |  |
 | `test_job_codex_worker_limit.py` | `RunAndStepTest` | 2 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `AbandonLandingTest` | 9 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `AbandonTest` | 6 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `DriftedTest` | 1 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `ImplementerRecoveryTest` | 5 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `ImplementerWindowsTest` | 2 | 0 | `not-ported` |  |
+| `test_job_codex_worker_resume.py` | `AbandonLandingTest` | 9 | 0 | `mirrored` | a job that is given up at each point of its landing `rust/parity/components/controller/cases/c21l-codex-workers-abandon`, `rust/parity/components/controller/cases/c21l-abandon-replaced`, `rust/parity/components/controller/cases/c21l-codex-target-damaged`, `rust/parity/components/controller/cases/c21l-stops-abandon`, `rust/parity/components/controller/cases/c21g-evidence`, `rust/parity/components/controller/cases/c21g-recover-clone-block` |
+| `test_job_codex_worker_resume.py` | `AbandonTest` | 6 | 0 | `mirrored` | each answer about the worker, with and without the target `rust/parity/components/controller/cases/c21l-codex-processes`, `rust/parity/components/controller/cases/c21l-codex-workers-abandon` |
+| `test_job_codex_worker_resume.py` | `DriftedTest` | 1 | 0 | `mirrored` | a job of Codex that the drift does not explain is refused, and its worker goes on `rust/parity/components/controller/cases/c21l-codex-processes` |
+| `test_job_codex_worker_resume.py` | `ImplementerRecoveryTest` | 5 | 0 | `mirrored` | the clone of an implementer after a recovered landing: clean, with work no commit has, with a filter, and unreadable `rust/parity/components/controller/cases/c21g-recover`, `rust/parity/components/controller/cases/c21g-reconcile`, `rust/parity/components/controller/cases/c21g-recover-landing-block`, `rust/parity/components/controller/cases/c21g-recover-repository`, `rust/parity/components/controller/cases/c21g-stops-land-kept`, `rust/parity/components/controller/cases/c21g-stops-recover-kept` |
+| `test_job_codex_worker_resume.py` | `ImplementerWindowsTest` | 2 | 0 | `mirrored` | a Controller killed at each point of an implementer's landing, for commits that would land and commits that would not `rust/parity/components/controller/cases/c21g-recover`, `rust/parity/components/controller/cases/c21g-recover-repository`, `rust/parity/components/controller/cases/c21g-stops-land`, `rust/crates/workflow-controller/tests/job_codex_landing.rs` |
 | `test_job_codex_worker_resume.py` | `JobIdTest` | 3 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `LaunchedLandingTest` | 8 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `ProtocolCodexTest` | 5 | 0 | `not-ported` |  |
+| `test_job_codex_worker_resume.py` | `LaunchedLandingTest` | 8 | 0 | `mirrored` | a job that was lost before its landing; its two tests of a job that cannot be reconciled are about old releases only (D-031) `rust/parity/components/controller/cases/c21l-codex-workers`, `rust/parity/components/controller/cases/c21g-reconcile`, `rust/parity/components/controller/cases/c21g-reconcile-evidence`, `rust/parity/components/controller/cases/c21g-stops-launched` |
+| `test_job_codex_worker_resume.py` | `ProtocolCodexTest` | 5 | 0 | `mirrored` | the group is ended before the Workflow is asked; under a drifted installation nothing is ended `rust/parity/components/controller/cases/c21l-codex-processes`, `rust/parity/components/controller/cases/c21l-codex-workers-drift`, `rust/parity/components/controller/cases/c21g-settle-dir` |
 | `test_job_codex_worker_resume.py` | `ProtocolKilledLandingTest` | 6 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `ProtocolMergedDriftTest` | 2 | 0 | `not-ported` |  |
+| `test_job_codex_worker_resume.py` | `ProtocolMergedDriftTest` | 2 | 0 | `mirrored` | a landing that is there, under a drifted installation `rust/parity/components/controller/cases/c21l-codex-workers-drift`, `rust/parity/components/controller/cases/c21g-recover-repository`, `rust/parity/components/controller/cases/c21g-evidence` |
 | `test_job_codex_worker_resume.py` | `RecordTest` | 4 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `RemovedCloneTest` | 5 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `UnchangedTest` | 1 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `UnreadableTest` | 5 | 0 | `not-ported` |  |
+| `test_job_codex_worker_resume.py` | `RemovedCloneTest` | 5 | 0 | `mirrored` | a clone that is gone is never said to be kept `rust/parity/components/controller/cases/c21l-codex-workers`, `rust/parity/components/controller/cases/c21l-codex-workers-abandon`, `rust/parity/components/controller/cases/c21l-codex-target-damaged`, `rust/parity/components/controller/cases/c21g-recover-clone-block`, `rust/parity/components/controller/cases/c21g-recover-repository`, `rust/parity/components/controller/cases/c21g-kept-clone` |
+| `test_job_codex_worker_resume.py` | `UnchangedTest` | 1 | 0 | `mirrored` | what a message calls the record of each harness `rust/parity/components/controller/cases/c21b-kinds` |
+| `test_job_codex_worker_resume.py` | `UnreadableTest` | 5 | 0 | `mirrored` | a Git directory, an index and blocks that cannot be read `rust/parity/components/controller/cases/c21l-codex-target-damaged`, `rust/parity/components/controller/cases/c21g-recover`, `rust/parity/components/controller/cases/c21g-recover-clone-block` |
 | `test_job_codex_worker_resume.py` | `VerdictRowsTest` | 10 | 0 | `not-ported` |  |
-| `test_job_codex_worker_resume.py` | `WindowsTest` | 12 | 0 | `not-ported` |  |
+| `test_job_codex_worker_resume.py` | `WindowsTest` | 12 | 0 | `mirrored` | each point at which a landing can be lost `rust/parity/components/controller/cases/c21l-codex-workers`, `rust/parity/components/controller/cases/c21l-stops-codex`, `rust/parity/components/controller/cases/c21g-recover`, `rust/parity/components/controller/cases/c21g-recover-repository`, `rust/parity/components/controller/cases/c21g-recover-landing-block`, `rust/parity/components/controller/cases/c21g-stops-nothing` |
 | `test_job_codex_worker_usage.py` | `AccountingTest` | 7 | 0 | `not-ported` |  |
 | `test_job_codex_worker_usage.py` | `AdmissionTest` | 3 | 0 | `not-ported` |  |
-| `test_job_codex_worker_usage.py` | `ResumeSettlesTest` | 1 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `ApplyImplementationReviewRowExecuteTest` | 7 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `ArgumentBearingBootstrapTest` | 1 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `BootstrapRowSevenVerificationTest` | 3 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `CheckpointPredicateUnitTest` | 5 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `CheckpointProgressDetailUnitTest` | 2 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `CheckpointRowsExecuteTest` | 8 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `DeclarationAgainstArtifactTest` | 14 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `ExpectedOutcomesTableStructureTest` | 24 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `GenerationRowsExecuteTest` | 3 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `IncompleteEffectPhaseTest` | 2 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `LocalImplementationReviewRowExecuteTest` | 7 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `ManualImplementationReviewRowExecuteTest` | 6 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `PairKeyedReachabilityTest` | 10 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `PerReleaseWriterDeclarationTest` | 6 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `PlanBundlePostconditionExecuteTest` | 3 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `PlanBundlePostconditionRowSevenTest` | 5 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `PlanStagePostconditionQueryContractTest` | 6 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `Row3BlockPredicateBundleIdRegressionTest` | 5 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `SamePhaseDurableProgressExecuteTest` | 6 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `SelfLoopPredicateSingleSiteTest` | 6 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `TransitionVerificationTest` | 9 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `TwoPointTwoPlanReviewTransitionTest` | 7 | 0 | `not-ported` |  |
-| `test_job_validation.py` | `WorkerStateValidationTest` | 10 | 0 | `not-ported` |  |
+| `test_job_codex_worker_usage.py` | `ResumeSettlesTest` | 1 | 0 | `mirrored` | the reservation of a worker of Codex that a resume ended `rust/parity/components/controller/cases/c21l-usage` |
+| `test_job_validation.py` | `ApplyImplementationReviewRowExecuteTest` | 7 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `ArgumentBearingBootstrapTest` | 1 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `BootstrapRowSevenVerificationTest` | 3 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `CheckpointPredicateUnitTest` | 5 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `CheckpointProgressDetailUnitTest` | 2 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `CheckpointRowsExecuteTest` | 8 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `DeclarationAgainstArtifactTest` | 14 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `ExpectedOutcomesTableStructureTest` | 24 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `GenerationRowsExecuteTest` | 3 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `IncompleteEffectPhaseTest` | 2 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `LocalImplementationReviewRowExecuteTest` | 7 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `ManualImplementationReviewRowExecuteTest` | 6 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `PairKeyedReachabilityTest` | 10 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `PerReleaseWriterDeclarationTest` | 6 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `PlanBundlePostconditionExecuteTest` | 3 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `PlanBundlePostconditionRowSevenTest` | 5 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `PlanStagePostconditionQueryContractTest` | 6 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `Row3BlockPredicateBundleIdRegressionTest` | 5 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `SamePhaseDurableProgressExecuteTest` | 6 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `SelfLoopPredicateSingleSiteTest` | 6 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `TransitionVerificationTest` | 9 | 0 | `dropped` | 9 tests: how the end of a worker of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
+| `test_job_validation.py` | `TwoPointTwoPlanReviewTransitionTest` | 7 | 0 | `dropped` | the table of expected outcomes, its conditions or the queries that only it needs |
+| `test_job_validation.py` | `WorkerStateValidationTest` | 10 | 0 | `mirrored` | the worker's state and the supervisor's facts of a record, for every JSON type, and the records that Python writes `rust/parity/components/controller/cases/c21b-validate-worker`, `rust/parity/components/controller/cases/c21b-rewrite` |
 | `test_lifecycle_orchestration.py` | `AbandonedApplyRelaunchBoundTest` | 1 | 0 | `not-ported` |  |
 | `test_lifecycle_orchestration.py` | `ApplyRelaunchBoundTest` | 1 | 0 | `not-ported` |  |
 | `test_lifecycle_orchestration.py` | `FailClosedArtifactTest` | 2 | 0 | `not-ported` |  |
@@ -626,7 +626,7 @@ in its own setting, so it needs its own verdict.
 | `test_lifecycle_orchestration.py` | `WrongWakeupMatchTest` | 3 | 0 | `not-ported` |  |
 | `test_lock.py` | `AcquireContentionTest` | 4 | 0 | `mirrored` | The second acquire in one process is a case with the whole refusal; other processes, both directions against Python, and nothing written into the target are Rust tests. `rust/parity/components/controller/cases/c2-lifecycle`, `rust/parity/components/controller/cases/c2-lifecycle-active`, `rust/crates/workflow-controller/tests/lock.rs` |
 | `test_lock.py` | `GitDirectoryUnresolvableTest` | 2 | 0 | `mirrored` | The refusal with its evidence, no lock without a repository, the unknown probe, and the resolved directory. `rust/parity/components/controller/cases/c2-git-dir`, `rust/parity/components/controller/cases/c2-git-dir-none`, `rust/parity/components/controller/cases/c2-lifecycle-no-repo`, `rust/parity/components/controller/cases/c2-probe-no-repo` |
-| `test_lock.py` | `InheritedDescriptorTest` | 5 | 0 | `not-ported` |  |
+| `test_lock.py` | `InheritedDescriptorTest` | 5 | 0 | `mirrored` | a child that has the lock keeps it, and the refusal names the recorded worker, or the run that waits and holds it `rust/crates/workflow-controller/tests/lock.rs`, `rust/crates/workflow-controller/tests/job_supervise.rs`, `rust/parity/components/controller/cases/c21f-lock-workers`, `rust/parity/components/controller/cases/c21f-lock-runs` |
 | `test_lock.py` | `LifecycleLockErrorTest` | 4 | 0 | `mirrored` | ENOLCK and EBADF from flock are unit tests of the lock module; the open that is refused is a case; the class tree is checked in tests/errors.rs. `rust/crates/workflow-controller/src/lock.rs`, `rust/parity/components/controller/cases/c2-lifecycle-open-failed`, `rust/crates/workflow-controller/tests/errors.rs` |
 | `test_lock.py` | `ProbeChildPidNamespaceTest` | 1 | 0 | `mirrored` | In a child pid namespace a probe answers held while the taker lives and unknown once it is dead and its child has the lock, or when it cannot see the taker; an acquire there is refused. Skipped where namespaces are unavailable, as in Python. `rust/crates/workflow-controller/tests/lock.rs` |
 | `test_lock.py` | `ProbePatchedProcTest` | 17 | 0 | `mirrored` | Every patched view of the class, grouped by its answer. `rust/parity/components/controller/cases/c2-probe-held`, `rust/parity/components/controller/cases/c2-probe-free`, `rust/parity/components/controller/cases/c2-probe-unknown` |
@@ -658,24 +658,24 @@ in its own setting, so it needs its own verdict.
 | `test_no_rewrite_invariants.py` | `LandingDeleteTest` | 4 | 0 | `not-ported` |  |
 | `test_no_rewrite_invariants.py` | `MergeShapeTest` | 7 | 0 | `not-ported` |  |
 | `test_no_rewrite_invariants.py` | `PlantedFixtureTest` | 2 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `BranchGateIdentityTest` | 7 | 0 | `not-ported` |  |
+| `test_notifications_wiring.py` | `BranchGateIdentityTest` | 7 | 0 | `mirrored` | what makes a branch gate a new occurrence: item, generation, head, event, streak and revision `rust/parity/components/controller/cases/c21d-branch-gates`, `rust/parity/components/controller/cases/c21d-send-branch-gate`, `rust/parity/components/controller/cases/c21d-send-job` |
 | `test_notifications_wiring.py` | `BranchWiringTest` | 14 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `ChecksWaitUpgradeTest` | 4 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `DeriveJobEventTest` | 9 | 0 | `not-ported` |  |
+| `test_notifications_wiring.py` | `ChecksWaitUpgradeTest` | 4 | 0 | `mirrored` | the notice of a wait for checks and the later blocker `rust/parity/components/controller/cases/c21d-superseded` |
+| `test_notifications_wiring.py` | `DeriveJobEventTest` | 9 | 0 | `mirrored` | the events of a record of each status, command and phase, and that a second process builds the same bodies `rust/parity/components/controller/cases/c21d-derive-finished`, `rust/parity/components/controller/cases/c21d-derive-failed`, `rust/parity/components/controller/cases/c21d-derive-gates`, `rust/parity/components/controller/cases/c21d-bootstrap`, `rust/parity/components/controller/cases/c21d-recover-jobs`, `rust/parity/components/controller/cases/c21d-recover-crash`, `rust/crates/workflow-controller/tests/job_notices.rs` |
 | `test_notifications_wiring.py` | `FinishedJobWiringTest` | 4 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `GateClassificationTest` | 7 | 0 | `not-ported` |  |
+| `test_notifications_wiring.py` | `GateClassificationTest` | 7 | 0 | `mirrored` | the type of each code of a branch gate, with and without a wait, and the age of pending checks `rust/parity/components/controller/cases/c21d-branch-gates`, `rust/parity/components/controller/cases/c21d-facts`, `rust/parity/components/controller/cases/c21d-send-branch-gate` |
 | `test_notifications_wiring.py` | `GateStreakTest` | 4 | 0 | `not-ported` |  |
 | `test_notifications_wiring.py` | `NoSideEffectTest` | 1 | 0 | `not-ported` |  |
 | `test_notifications_wiring.py` | `ObservationTest` | 2 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `OrchestratorStopDeriveTest` | 5 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `PrMergedTest` | 2 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `RecoveryTest` | 10 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `RefusalRepositoryTest` | 1 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `ReviewWaitDeriveTest` | 6 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `RunRecordWiringTest` | 5 | 0 | `not-ported` |  |
+| `test_notifications_wiring.py` | `OrchestratorStopDeriveTest` | 5 | 0 | `mirrored` | the event of each row and code of a gate of the protocol `rust/parity/components/controller/cases/c21d-derive-gates`, `rust/parity/components/controller/cases/c21d-superseded` |
+| `test_notifications_wiring.py` | `PrMergedTest` | 2 | 0 | `mirrored` | the event of a merge with and without a pull request `rust/parity/components/controller/cases/c21d-facts` |
+| `test_notifications_wiring.py` | `RecoveryTest` | 10 | 0 | `mirrored` | the notices that a lost Controller did not send, through the whole call and at each rule `rust/parity/components/controller/cases/c21l-notices`, `rust/parity/components/controller/cases/c21d-recover-jobs`, `rust/parity/components/controller/cases/c21d-recover-order`, `rust/parity/components/controller/cases/c21d-recover-limit`, `rust/parity/components/controller/cases/c21d-recover-crash` |
+| `test_notifications_wiring.py` | `RefusalRepositoryTest` | 1 | 0 | `mirrored` | a refusal on a relative repository names its directory `rust/parity/components/controller/cases/c21d-send-refusal` |
+| `test_notifications_wiring.py` | `ReviewWaitDeriveTest` | 6 | 0 | `mirrored` | the event of each wait and stop at a lifecycle gate, with the exact titles `rust/parity/components/controller/cases/c21d-derive-gates`, `rust/parity/components/controller/cases/c21d-superseded`, `rust/parity/components/controller/cases/c21d-branch-gates`, `rust/parity/components/controller/cases/c21d-send-merges` |
+| `test_notifications_wiring.py` | `RunRecordWiringTest` | 5 | 0 | `mirrored` | the log and the summary of a run for each notifier and each end of the run `rust/parity/components/controller/cases/c21d-run-finished` |
 | `test_notifications_wiring.py` | `RunsTextTest` | 1 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `SupersededNoticeTest` | 11 | 0 | `not-ported` |  |
-| `test_notifications_wiring.py` | `TesterStopSupersededNoticeTest` | 0 | 11 | `not-ported` |  |
+| `test_notifications_wiring.py` | `SupersededNoticeTest` | 11 | 0 | `mirrored` | an older notice of the same stop, for each outcome and each place of the log `rust/parity/components/controller/cases/c21d-superseded`, `rust/parity/components/controller/cases/c21d-recover-crash`, `rust/parity/components/controller/cases/c21d-send-job` |
+| `test_notifications_wiring.py` | `TesterStopSupersededNoticeTest` | 0 | 11 | `mirrored` | the same for the stops of the tester `rust/parity/components/controller/cases/c21d-superseded`, `rust/parity/components/controller/cases/c21d-recover-crash`, `rust/parity/components/controller/cases/c21d-send-job` |
 | `test_notifications_wiring.py` | `UsageNotificationHookTest` | 4 | 0 | `not-ported` |  |
 | `test_notifications_wiring.py` | `UsageOccurrenceTest` | 9 | 0 | `not-ported` |  |
 | `test_notifications_wiring.py` | `UsageReleaseWiringTest` | 1 | 0 | `not-ported` |  |
@@ -693,7 +693,7 @@ in its own setting, so it needs its own verdict.
 | `test_observation_equivalence.py` | `FinalResultTest` | 1 | 0 | `not-ported` |  |
 | `test_observation_equivalence.py` | `FollowReadOnlyTest` | 2 | 0 | `not-ported` |  |
 | `test_observation_equivalence.py` | `RendererFailureTest` | 3 | 0 | `not-ported` |  |
-| `test_observe.py` | `AppendJsonlTest` | 4 | 0 | `not-ported` |  |
+| `test_observe.py` | `AppendJsonlTest` | 4 | 0 | `mirrored` | the lines and the mode of an event log, a path that leads out, and a value that is no JSON `rust/parity/components/controller/cases/c21b-persist`, `rust/parity/components/controller/cases/c2-append-escape`, `rust/crates/workflow-controller/tests/job_record.rs` |
 | `test_observe.py` | `BestEffortTest` | 5 | 0 | `not-ported` |  |
 | `test_observe.py` | `ControllerLivenessTest` | 6 | 0 | `not-ported` |  |
 | `test_observe.py` | `FdSinkTest` | 3 | 0 | `not-ported` |  |
@@ -735,16 +735,16 @@ in its own setting, so it needs its own verdict.
 | `test_plan_document_consistency.py` | `OperatorDocumentCommandLineTest` | 6 | 0 | `not-ported` |  |
 | `test_plan_document_consistency.py` | `ReadmeValidateJobTest` | 2 | 0 | `not-ported` |  |
 | `test_plan_document_consistency.py` | `RoundCountHalfInstantiationTest` | 3 | 0 | `not-ported` |  |
-| `test_pr_report.py` | `DispatchTest` | 3 | 0 | `not-ported` |  |
+| `test_pr_report.py` | `DispatchTest` | 3 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-report`, `rust/parity/components/controller/cases/c21m-plan-report`, `rust/parity/components/controller/cases/c21m-step-stop` |
 | `test_pr_report.py` | `PurePartsTest` | 5 | 0 | `mirrored` | all five tests, and the cases of the pr_report functions `rust/crates/workflow-controller/tests/pr_report.rs`, `rust/parity/components/controller/cases/c1b-checks-state-expected` |
-| `test_pr_report.py` | `ReportNotificationTest` | 7 | 0 | `not-ported` |  |
-| `test_pr_report.py` | `ReportRecordTest` | 3 | 0 | `not-ported` |  |
-| `test_pr_report.py` | `ReportRefusalTest` | 3 | 0 | `not-ported` |  |
-| `test_pr_report.py` | `ReportScopeTest` | 3 | 0 | `not-ported` |  |
-| `test_pr_report.py` | `ReporterExecutableTest` | 6 | 0 | `not-ported` |  |
+| `test_pr_report.py` | `ReportNotificationTest` | 7 | 0 | `mirrored` | the notice of each outcome, and of the records that the reporter makes while checks are pending `rust/parity/components/controller/cases/c21d-derive-gates`, `rust/parity/components/controller/cases/c21d-derive-finished`, `rust/parity/components/controller/cases/c21j-report-wait`, `rust/parity/components/controller/cases/c21j-report-outcomes` |
+| `test_pr_report.py` | `ReportRecordTest` | 3 | 0 | `mirrored` | a reported result with its record, files and notice, and the same answer of the forge a second time `rust/parity/components/controller/cases/c21j-report-outcomes`, `rust/parity/components/controller/cases/c21j-report-last` |
+| `test_pr_report.py` | `ReportRefusalTest` | 3 | 0 | `mirrored` | each refusal of the Workflow, and an unchanged report at both rows `rust/parity/components/controller/cases/c21j-report-outcomes` |
+| `test_pr_report.py` | `ReportScopeTest` | 3 | 0 | `mirrored` | a forge that cannot answer, no pull request, a target without a binding, and every gate that the reporter leaves alone `rust/parity/components/controller/cases/c21j-report-outcomes`, `rust/parity/components/controller/cases/c21j-report-nothing`, `rust/parity/components/controller/cases/c21j-report-row` |
+| `test_pr_report.py` | `ReporterExecutableTest` | 6 | 0 | `mirrored` | where the gh of the reporter may lie, and that a refused one is never run `rust/parity/components/controller/cases/c5-forge-vet`, `rust/parity/components/controller/cases/c21j-report-outcomes`, `rust/crates/workflow-controller/tests/forge.rs` |
 | `test_pr_report.py` | `VendoredAgreementTest` | 3 | 0 | `not-ported` |  |
-| `test_pr_report.py` | `WaitBudgetTest` | 4 | 0 | `not-ported` |  |
-| `test_pr_report.py` | `WaitReportsTest` | 3 | 0 | `not-ported` |  |
+| `test_pr_report.py` | `WaitBudgetTest` | 4 | 0 | `mirrored` | the wait for green checks: none, its length, its end, and no checks at all `rust/parity/components/controller/cases/c21j-report-wait` |
+| `test_pr_report.py` | `WaitReportsTest` | 3 | 0 | `mirrored` | pending checks that are reported at once `rust/parity/components/controller/cases/c21j-report-wait` |
 | `test_protocol.py` | `EnvelopeHandlingTest` | 16 | 0 | `mirrored` | every answer, exit status, version and start failure that is accepted or refused `rust/parity/components/controller/cases/c8-protocol-envelope`, `rust/parity/components/controller/cases/c8-protocol-no-document`, `rust/crates/workflow-controller/tests/protocol.rs` |
 | `test_protocol.py` | `IsolationTest` | 4 | 0 | `mirrored` | a hook, a planted module, a Python path and a script that never ends `rust/parity/components/controller/cases/c8-protocol-operations`, `rust/parity/components/controller/cases/c8-run-timeouts`, `rust/crates/workflow-controller/tests/protocol.rs` |
 | `test_protocol.py` | `NativeExecutableScriptSetTest` | 15 | 0 | `not-ported` |  |
@@ -764,23 +764,23 @@ in its own setting, so it needs its own verdict.
 | `test_protocol_decision.py` | `WarnAdvisoryTest` | 11 | 0 | `not-ported` |  |
 | `test_protocol_equivalence.py` | `EquivalenceTest` | 12 | 0 | `not-ported` |  |
 | `test_protocol_equivalence.py` | `NonObservableNotesTest` | 2 | 0 | `not-ported` |  |
-| `test_protocol_job.py` | `AFunctionalRecordIsResumableTest` | 1 | 0 | `not-ported` |  |
+| `test_protocol_job.py` | `AFunctionalRecordIsResumableTest` | 1 | 0 | `mirrored` | the record of a tester that a lost Controller left `rust/parity/components/controller/cases/c21l-external-testers`, `rust/parity/components/controller/cases/c21l-several` |
 | `test_protocol_job.py` | `BlockedDispositionProductionPathTest` | 1 | 0 | `not-ported` |  |
 | `test_protocol_job.py` | `ControllerCodedGateOverARow14DecisionTest` | 4 | 0 | `not-ported` |  |
-| `test_protocol_job.py` | `CurrencyCheckTest` | 9 | 0 | `not-ported` |  |
+| `test_protocol_job.py` | `CurrencyCheckTest` | 9 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-claude`, `rust/parity/components/controller/cases/c21e-current-bootstrap`, `rust/parity/components/controller/cases/c21e-current-stale`, `rust/parity/components/controller/cases/c21m-step-not-started`, `rust/parity/components/controller/cases/c21m-step-lost` |
 | `test_protocol_job.py` | `ExecutedBytesBindingTest` | 2 | 0 | `not-ported` |  |
-| `test_protocol_job.py` | `HostRerunWiringTest` | 7 | 0 | `not-ported` |  |
+| `test_protocol_job.py` | `HostRerunWiringTest` | 7 | 0 | `mirrored` | the rerun on the host that passes, fails, has a setup, has no command, is off, is not needed, or changes the repository `rust/parity/components/controller/cases/c21k-environment`, `rust/parity/components/controller/cases/c21k-ctrl-c` |
 | `test_protocol_job.py` | `IdentityRecheckTest` | 5 | 0 | `not-ported` |  |
 | `test_protocol_job.py` | `LoopGuardTest` | 13 | 0 | `not-ported` |  |
 | `test_protocol_job.py` | `NativeExecutableJobTest` | 4 | 0 | `not-ported` |  |
 | `test_protocol_job.py` | `OutcomesEvidenceTest` | 4 | 0 | `not-ported` |  |
 | `test_protocol_job.py` | `OutcomesFailureTest` | 4 | 0 | `not-ported` |  |
-| `test_protocol_job.py` | `RecordBlockTest` | 1 | 0 | `not-ported` |  |
-| `test_protocol_job.py` | `ReviewCapGateTest` | 12 | 0 | `not-ported` |  |
+| `test_protocol_job.py` | `RecordBlockTest` | 1 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-claude` |
+| `test_protocol_job.py` | `ReviewCapGateTest` | 12 | 0 | `mirrored` | the cap boundaries, both count sources, scope, advisory text and precedence of the loop guard `rust/parity/components/controller/cases/c21e-legacy-caps`, `rust/parity/components/controller/cases/c21e-split-caps`, `rust/parity/components/controller/cases/c21e-counted-rounds`, `rust/parity/components/controller/cases/c21e-current` |
 | `test_protocol_job.py` | `ReviewWaitLiveUpgradeTest` | 3 | 0 | `not-ported` |  |
 | `test_protocol_job.py` | `ReviewWaitProductionPathTest` | 3 | 0 | `not-ported` |  |
-| `test_protocol_job.py` | `TheFaultStopsRecordTest` | 6 | 0 | `not-ported` |  |
-| `test_protocol_job.py` | `TheFaultStopsSandboxTest` | 5 | 0 | `not-ported` |  |
+| `test_protocol_job.py` | `TheFaultStopsRecordTest` | 6 | 0 | `mirrored` | results that cannot be used, a result that the Workflow refuses, a limit, a fault after the run, and the reservation at each end `rust/parity/components/controller/cases/c21k-ends`, `rust/parity/components/controller/cases/c21k-refused`, `rust/parity/components/controller/cases/c21k-findings`, `rust/parity/components/controller/cases/c21f-pending-records`, `rust/crates/workflow-controller/tests/job_functional.rs` |
+| `test_protocol_job.py` | `TheFaultStopsSandboxTest` | 5 | 0 | `mirrored` | a tester that cannot run, found before and at its start, a breach and a clone that is not the candidate `rust/parity/components/controller/cases/c21k-unavailable`, `rust/parity/components/controller/cases/c21k-not-started`, `rust/parity/components/controller/cases/c21k-chain`, `rust/parity/components/controller/cases/c21k-breach`, `rust/parity/components/controller/cases/c17d-tester-refused`, `rust/parity/components/controller/cases/c17d-tester-selection`, `rust/parity/components/controller/cases/c18c-launch-refused` |
 | `test_protocol_job.py` | `ThePreLaunchStopsTest` | 6 | 0 | `not-ported` |  |
 | `test_protocol_job.py` | `TheRowThirtySevenNoteTest` | 1 | 0 | `not-ported` |  |
 | `test_protocol_lifecycle.py` | `GoldensUnchangedTest` | 2 | 0 | `not-ported` |  |
@@ -797,10 +797,10 @@ in its own setting, so it needs its own verdict.
 | `test_protocol_outcome.py` | `CheckpointCompletionTest` | 4 | 0 | `not-ported` |  |
 | `test_protocol_outcome.py` | `ClassToResultTest` | 7 | 0 | `not-ported` |  |
 | `test_protocol_outcome.py` | `CliResumeDriftTest` | 2 | 0 | `not-ported` |  |
-| `test_protocol_outcome.py` | `DriftedResumeTest` | 5 | 0 | `not-ported` |  |
+| `test_protocol_outcome.py` | `DriftedResumeTest` | 5 | 0 | `mirrored` | a drifted installation: what ends a job, what is refused, and that no script runs `rust/parity/components/controller/cases/c21l-drift`, `rust/parity/components/controller/cases/c21l-old-records` |
 | `test_protocol_outcome.py` | `InvalidAndFailingTest` | 4 | 0 | `not-ported` |  |
 | `test_protocol_outcome.py` | `ReleaseIdentityTest` | 3 | 0 | `not-ported` |  |
-| `test_protocol_outcome.py` | `ResumeTest` | 6 | 0 | `not-ported` |  |
+| `test_protocol_outcome.py` | `ResumeTest` | 6 | 0 | `mirrored` | launched and completed jobs that moved or did not move, and an edited script `rust/parity/components/controller/cases/c21l-judged` |
 | `test_protocol_outcome.py` | `UsageLimitTest` | 14 | 0 | `not-ported` |  |
 | `test_protocol_schema.py` | `EnumRulesTest` | 7 | 0 | `mirrored` | all seven tests, and the enum rules case `rust/crates/workflow-controller/tests/protocol_schema.rs`, `rust/parity/components/controller/cases/c1c-enum-rules` |
 | `test_protocol_schema.py` | `SchemaLoadTest` | 5 | 0 | `mirrored` | all five tests, and the c1c-load- cases `rust/crates/workflow-controller/tests/protocol_schema.rs`, `rust/parity/components/controller/cases/c1c-load-root-keyword` |
@@ -863,18 +863,18 @@ in its own setting, so it needs its own verdict.
 | `test_repo_policy.py` | `ValidationRefusalTest` | 26 | 0 | `mirrored` | every rule with its refusal, the accepted variants beside it, and which refusal wins `rust/parity/components/controller/cases/c7-policy-json`, `rust/parity/components/controller/cases/c7-policy-keys`, `rust/parity/components/controller/cases/c7-policy-schema-version`, `rust/parity/components/controller/cases/c7-policy-templates`, `rust/parity/components/controller/cases/c7-policy-trunk-forge`, `rust/parity/components/controller/cases/c7-policy-branch-format`, `rust/parity/components/controller/cases/c7-policy-pull-request`, `rust/parity/components/controller/cases/c7-policy-tags`, `rust/parity/components/controller/cases/c7-policy-commands`, `rust/parity/components/controller/cases/c7-policy-artifacts`, `rust/parity/components/controller/cases/c7-policy-order`, `rust/parity/components/controller/cases/c7-policy-methods`, `rust/parity/components/controller/cases/c7-policy-git-calls`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
 | `test_resume.py` | `AbandonBeyondPreMilestoneRecordsTest` | 7 | 0 | `not-ported` |  |
 | `test_resume.py` | `AbandonWithAnOrphanedAnchorTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `BaseVersionRecordShapeTest` | 1 | 0 | `not-ported` |  |
+| `test_resume.py` | `BaseVersionRecordShapeTest` | 1 | 0 | `mirrored` | a record that names no runtime of its Controller `rust/parity/components/controller/cases/c21l-judged` |
 | `test_resume.py` | `BootKeyedLivenessResumeTest` | 4 | 0 | `not-ported` |  |
 | `test_resume.py` | `BootstrapEndToEndInterruptionTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `Case1UninterpretableTest` | 7 | 0 | `not-ported` |  |
-| `test_resume.py` | `Case2UnresolvableSubjectTest` | 5 | 0 | `not-ported` |  |
-| `test_resume.py` | `Case3WorkerOutcomeDisagreementTest` | 5 | 0 | `not-ported` |  |
-| `test_resume.py` | `Case4DerivedFieldDisagreementTest` | 3 | 0 | `not-ported` |  |
+| `test_resume.py` | `Case1UninterpretableTest` | 7 | 0 | `mirrored` | records in another format or of a newer Controller: a final one is marked, any other ends the call `rust/parity/components/controller/cases/c21l-one-bad-record`, `rust/parity/components/controller/cases/c21l-damaged-history` |
+| `test_resume.py` | `Case2UnresolvableSubjectTest` | 5 | 0 | `mirrored` | a target or a work item that is gone, and a record without a work item `rust/parity/components/controller/cases/c21l-codex-target-damaged`, `rust/parity/components/controller/cases/c21l-one-bad-record`, `rust/parity/components/controller/cases/c21l-damaged-history`, `rust/parity/components/controller/cases/c21l-judged` |
+| `test_resume.py` | `Case3WorkerOutcomeDisagreementTest` | 5 | 0 | `mirrored` | an outcome that does not fit the status ends the call `rust/parity/components/controller/cases/c21l-one-bad-record` |
+| `test_resume.py` | `Case4DerivedFieldDisagreementTest` | 3 | 0 | `mirrored` | the mark of a declined action against the status `rust/parity/components/controller/cases/c21l-one-bad-record`, `rust/parity/components/controller/cases/c21l-damaged-history` |
 | `test_resume.py` | `CrossProcessEventSeqTest` | 2 | 0 | `not-ported` |  |
 | `test_resume.py` | `DrainDetachedReattachTest` | 2 | 0 | `not-ported` |  |
 | `test_resume.py` | `EndToEndInterruptionTest` | 1 | 0 | `not-ported` |  |
 | `test_resume.py` | `EndedSessionLossTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `ImplementationStageResumeTest` | 5 | 0 | `not-ported` |  |
+| `test_resume.py` | `ImplementationStageResumeTest` | 5 | 0 | `dropped` | 5 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
 | `test_resume.py` | `IncompleteLifecyclePairTest` | 4 | 0 | `not-ported` |  |
 | `test_resume.py` | `InterruptWhileWaitingTest` | 1 | 0 | `not-ported` |  |
 | `test_resume.py` | `NoKillAdviceAcrossBootsTest` | 1 | 0 | `not-ported` |  |
@@ -883,29 +883,29 @@ in its own setting, so it needs its own verdict.
 | `test_resume.py` | `OrphanWorkerTest` | 1 | 0 | `not-ported` |  |
 | `test_resume.py` | `ParentGuardChildStepTest` | 2 | 0 | `not-ported` |  |
 | `test_resume.py` | `ParentGuardLostControllerTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `PartialApplyPlanReviewResumeTest` | 4 | 0 | `not-ported` |  |
-| `test_resume.py` | `PlanBundlePostconditionResumeTest` | 5 | 0 | `not-ported` |  |
-| `test_resume.py` | `PlanBundlePostconditionRowSevenResumeTest` | 3 | 0 | `not-ported` |  |
+| `test_resume.py` | `PartialApplyPlanReviewResumeTest` | 4 | 0 | `dropped` | 4 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
+| `test_resume.py` | `PlanBundlePostconditionResumeTest` | 5 | 0 | `dropped` | 5 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
+| `test_resume.py` | `PlanBundlePostconditionRowSevenResumeTest` | 3 | 0 | `dropped` | 3 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
 | `test_resume.py` | `PreMilestoneUnreconcilableRecordTest` | 2 | 0 | `not-ported` |  |
 | `test_resume.py` | `ReattachAfterControllerLossTest` | 4 | 0 | `not-ported` |  |
 | `test_resume.py` | `RecognisedDaemonPresentationTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `ReconcileCompletedTest` | 7 | 0 | `not-ported` |  |
-| `test_resume.py` | `ReconcileLaunchedTest` | 8 | 0 | `not-ported` |  |
-| `test_resume.py` | `ReconcilePlannedTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `ReconciliationEventTest` | 6 | 0 | `not-ported` |  |
+| `test_resume.py` | `ReconcileCompletedTest` | 7 | 0 | `dropped` | 7 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
+| `test_resume.py` | `ReconcileLaunchedTest` | 8 | 0 | `dropped` | 8 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
+| `test_resume.py` | `ReconcilePlannedTest` | 1 | 0 | `mirrored` | a planned job is interrupted `rust/parity/components/controller/cases/c21l-several`, `rust/parity/components/controller/cases/c21l-one-bad-record` |
+| `test_resume.py` | `ReconciliationEventTest` | 6 | 0 | `mirrored` | the number and the fields of the event of each end; the end of an orphan that cannot be reconciled is one of old releases only (D-031), and its counterpart is the changed release `rust/parity/components/controller/cases/c21l-old-records`, `rust/parity/components/controller/cases/c21l-judged`, `rust/parity/components/controller/cases/c21l-record-fields`, `rust/parity/components/controller/cases/c21l-abandon-open`, `rust/parity/components/controller/cases/c21l-abandon-replaced` |
 | `test_resume.py` | `ReplayDeterminismTest` | 3 | 0 | `not-ported` |  |
-| `test_resume.py` | `ResumeLockScopeTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `RowPredicateResumePathTest` | 4 | 0 | `not-ported` |  |
+| `test_resume.py` | `ResumeLockScopeTest` | 1 | 0 | `mirrored` | a target without its Git directory: a refusal, with nothing written `rust/parity/components/controller/cases/c21l-codex-target-damaged` |
+| `test_resume.py` | `RowPredicateResumePathTest` | 4 | 0 | `dropped` | 4 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
 | `test_resume.py` | `SettleWindowLossTest` | 4 | 0 | `not-ported` |  |
 | `test_resume.py` | `StartingRecordTest` | 2 | 0 | `not-ported` |  |
 | `test_resume.py` | `SupervisorLockScopeTest` | 2 | 0 | `not-ported` |  |
 | `test_resume.py` | `SupervisorProbeTest` | 3 | 0 | `not-ported` |  |
-| `test_resume.py` | `TargetScopingTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `TerminalRecordsTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `UnknownStatusRowTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `UnreconcilableOrphanTest` | 1 | 0 | `not-ported` |  |
-| `test_resume.py` | `VerificationWorkflowFailureTest` | 11 | 0 | `not-ported` |  |
-| `test_resume.py` | `ZombieWorkerResumeTest` | 1 | 0 | `not-ported` |  |
+| `test_resume.py` | `TargetScopingTest` | 1 | 0 | `mirrored` | the jobs of another target are left alone `rust/parity/components/controller/cases/c21l-several`, `rust/parity/components/controller/cases/c21l-drift` |
+| `test_resume.py` | `TerminalRecordsTest` | 1 | 0 | `mirrored` | each final status is given back as it is `rust/parity/components/controller/cases/c21l-damaged-history` |
+| `test_resume.py` | `UnknownStatusRowTest` | 1 | 0 | `mirrored` | a record without a status ends the call `rust/parity/components/controller/cases/c21l-one-bad-record` |
+| `test_resume.py` | `UnreconcilableOrphanTest` | 1 | 0 | `dropped` | 1 test: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031) |
+| `test_resume.py` | `VerificationWorkflowFailureTest` | 11 | 0 | `dropped` | 11 tests: how a job of Workflow 2.5.1 or 2.6.0 is judged by the table of transitions, which is not ported (D-031); that a changed release fails is in c21l-old-records |
+| `test_resume.py` | `ZombieWorkerResumeTest` | 1 | 0 | `mirrored` | a worker that has ended and that nobody waited for is not running `rust/parity/components/controller/cases/c21l-workers`, `rust/parity/components/controller/cases/c21f-holds-worker` |
 | `test_review.py` | `BriefPromptTest` | 5 | 0 | `mirrored` | the default brief, an operator's brief, hostile briefs and the note, byte by byte, with the pinned paragraphs `rust/parity/components/controller/cases/c17a-prompts`, `rust/parity/components/controller/cases/c17a-constants` |
 | `test_review.py` | `BuildDirTest` | 1 | 0 | `exempt` | it checks the build folder of the Python tests' own fixtures |
 | `test_review.py` | `ChangesFileTest` | 3 | 0 | `mirrored` | the verified file, every problem that leaves it out, fences and seeded texts `rust/parity/components/controller/cases/c17a-changes-file`, `rust/parity/components/controller/cases/c17a-section` |
@@ -923,23 +923,23 @@ in its own setting, so it needs its own verdict.
 | `test_review_claude.py` | `FakeContractTest` | 2 | 0 | `not-ported` |  |
 | `test_review_claude.py` | `FakeLaunchTest` | 23 | 0 | `not-ported` |  |
 | `test_review_independence.py` | `MixedLaneJobTest` | 3 | 0 | `not-ported` |  |
-| `test_review_independence.py` | `MixedLaneTextTest` | 6 | 0 | `not-ported` |  |
-| `test_review_independence.py` | `UnchangedLanesTest` | 1 | 0 | `not-ported` |  |
+| `test_review_independence.py` | `MixedLaneTextTest` | 6 | 0 | `mirrored` | the mixed worker families, the pair reported for each stage, and the manual gate `rust/crates/workflow-controller/tests/review_mode.rs`, `rust/parity/components/controller/cases/c21e-review-choices` |
+| `test_review_independence.py` | `UnchangedLanesTest` | 1 | 0 | `function-covered` | single-family routing uses the ordinary review choices for both stages `rust/crates/workflow-controller/tests/review_mode.rs`, `rust/parity/components/controller/cases/c21e-review-choices` |
 | `test_review_job.py` | `CliTest` | 11 | 0 | `not-ported` |  |
 | `test_review_job.py` | `ExternalCapTest` | 7 | 0 | `not-ported` |  |
 | `test_review_job.py` | `FakeCodexEndToEndTest` | 2 | 0 | `not-ported` |  |
-| `test_review_job.py` | `GateSelectionTest` | 3 | 0 | `not-ported` |  |
+| `test_review_job.py` | `GateSelectionTest` | 3 | 0 | `mirrored` | the exact stage and disposition required to select an external review `rust/parity/components/controller/cases/c21e-review-stage` |
 | `test_review_job.py` | `HappyPathTest` | 4 | 0 | `not-ported` |  |
 | `test_review_job.py` | `LinkedAgentsCopyTest` | 1 | 0 | `not-ported` |  |
 | `test_review_job.py` | `LinkedAgentsJobTest` | 1 | 0 | `not-ported` |  |
 | `test_review_job.py` | `NotificationTest` | 2 | 0 | `not-ported` |  |
-| `test_review_job.py` | `OutcomeMappingTest` | 8 | 0 | `not-ported` |  |
+| `test_review_job.py` | `OutcomeMappingTest` | 8 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21j-review-outcomes`, `rust/parity/components/controller/cases/c21j-review-refused-verdict`, `rust/parity/components/controller/cases/c21j-review-ingest`, `rust/parity/components/controller/cases/c21m-step-external`, `rust/parity/components/controller/cases/c21j-review-not-started` |
 | `test_review_job.py` | `RecordShapeTest` | 4 | 0 | `not-ported` |  |
 | `test_review_job.py` | `ReplayTest` | 9 | 0 | `not-ported` |  |
 | `test_review_job.py` | `RetainedReadingsTest` | 5 | 0 | `not-ported` |  |
 | `test_review_job.py` | `RoundPromptWiringTest` | 5 | 0 | `not-ported` |  |
 | `test_review_job.py` | `UnconfiguredAndRefusalTest` | 3 | 0 | `not-ported` |  |
-| `test_review_job.py` | `UsageTest` | 9 | 0 | `not-ported` |  |
+| `test_review_job.py` | `UsageTest` | 9 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-external`, `rust/parity/components/controller/cases/c21j-review-outcomes`, `rust/parity/components/controller/cases/c21j-review-codex`, `rust/parity/components/controller/cases/c21j-review-not-started`, `rust/parity/components/controller/cases/c21j-review-after-start`, `rust/parity/components/controller/cases/c21j-review-ctrl-c` |
 | `test_review_job.py` | `VerdictEvidenceTest` | 6 | 0 | `not-ported` |  |
 | `test_review_job.py` | `VerdictFormatIngestTest` | 4 | 0 | `not-ported` |  |
 | `test_review_mode.py` | `CapturesTest` | 1 | 0 | `exempt` | checks that the Python repository's captures match its vendored Workflow |
@@ -948,7 +948,7 @@ in its own setting, so it needs its own verdict.
 | `test_review_mode.py` | `FlagTest` | 2 | 0 | `not-ported` |  |
 | `test_review_mode.py` | `JobChoiceTest` | 12 | 0 | `not-ported` |  |
 | `test_review_mode.py` | `SignalTest` | 10 | 0 | `mirrored` | the captured checks and every clause rule `rust/crates/workflow-controller/tests/review_mode.rs`, `rust/parity/components/controller/cases/c14-review-signal` |
-| `test_review_mode.py` | `WorkerFamiliesTest` | 9 | 0 | `not-ported` |  |
+| `test_review_mode.py` | `WorkerFamiliesTest` | 9 | 0 | `function-covered` | the families from actual routes and a test registry, and their effect on the job's choice `rust/crates/workflow-controller/tests/review_mode.rs`, `rust/parity/components/controller/cases/c21e-review-choices` |
 | `test_review_recorder.py` | `CausesTest` | 2 | 0 | `mirrored` | the public causes are unique and include every cause named by the driver `rust/crates/workflow-controller/src/review_recorder.rs`, `rust/parity/components/controller/cases/c20a-causes`, `rust/parity/components/controller/cases/c20a-driver-source` |
 | `test_review_recorder.py` | `ImplementationStageTest` | 19 | 0 | `mirrored` | all local implementation verdicts, including Git isolation and commit contents, pending commits and state carry `rust/parity/components/controller/cases/c20a-implementation-writes`, `rust/parity/components/controller/cases/c20a-implementation-guards`, `rust/parity/components/controller/cases/c20a-implementation-record-refusals`, `rust/parity/components/controller/cases/c20a-commit-pending`, `rust/parity/components/controller/cases/c20a-carry-state` |
 | `test_review_recorder.py` | `NativeExecutableTest` | 2 | 0 | `mirrored` | the private executable has its admitted bytes and mode, and the private driver runs without a handoff `rust/parity/components/controller/cases/c20a-runner` |
@@ -966,11 +966,11 @@ in its own setting, so it needs its own verdict.
 | `test_review_rounds.py` | `SplitRoundsTest` | 2 | 0 | `mirrored` | both tests, and the c1b-split-rounds- cases `rust/crates/workflow-controller/tests/review_rounds.rs`, `rust/parity/components/controller/cases/c1b-split-rounds-negative` |
 | `test_review_rounds.py` | `WorkflowIntegerTest` | 3 | 0 | `mirrored` | all three tests, and the c1b-stored-round- cases `rust/crates/workflow-controller/tests/review_rounds.rs`, `rust/parity/components/controller/cases/c1b-stored-round-float` |
 | `test_review_same_provider.py` | `AdoptedPolicyLoopTest` | 2 | 0 | `not-ported` |  |
-| `test_review_same_provider.py` | `ClaudeRecoveryTest` | 4 | 0 | `not-ported` |  |
-| `test_review_same_provider.py` | `DefaultPolicyRefusalTest` | 1 | 0 | `not-ported` |  |
+| `test_review_same_provider.py` | `ClaudeRecoveryTest` | 4 | 0 | `mirrored` | the credentials of a review by claude, and that the messages name it `rust/parity/components/controller/cases/c21l-external-reviews`, `rust/parity/components/controller/cases/c21l-external-processes`, `rust/parity/components/controller/cases/c21g-end-group-stuck`, `rust/parity/components/controller/cases/c21b-kinds` |
+| `test_review_same_provider.py` | `DefaultPolicyRefusalTest` | 1 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-plan-review` |
 | `test_review_same_provider.py` | `DistinctRefusalTest` | 7 | 0 | `not-ported` |  |
 | `test_review_same_provider.py` | `RemediesTest` | 1 | 0 | `not-ported` |  |
-| `test_review_same_provider.py` | `ReportTest` | 4 | 0 | `not-ported` |  |
+| `test_review_same_provider.py` | `ReportTest` | 4 | 0 | `mirrored` | every report choice, route-dependent independence, and the read-only stop at a previous refusal `rust/parity/components/controller/cases/c21e-review-choices` |
 | `test_review_same_provider.py` | `RunTest` | 7 | 0 | `not-ported` |  |
 | `test_review_same_provider.py` | `UsageTest` | 4 | 0 | `not-ported` |  |
 | `test_route_select.py` | `FamilyRuleTest` | 1 | 0 | `not-ported` |  |
@@ -1233,7 +1233,7 @@ in its own setting, so it needs its own verdict.
 | `test_usage.py` | `MalformedRecordTest` | 12 | 0 | `mirrored` | record refusal without rewriting, reading identity repair, and timestamp rules for shared and job readings `rust/crates/workflow-controller/src/usage/tests/records.rs`, `rust/parity/components/controller/cases/c12d-load-missing-readings`, `rust/parity/components/controller/cases/c12d-load-missing-spend`, `rust/parity/components/controller/cases/c12d-load-null`, `rust/parity/components/controller/cases/c12d-validate-overlap-reservations-lapsed`, `rust/parity/components/controller/cases/c12d-validate-overlap-reservations-settled`, `rust/parity/components/controller/cases/c12d-validate-reading-percent`, `rust/parity/components/controller/cases/c12d-validate-reading-provider`, `rust/parity/components/controller/cases/c12d-validate-reading-reset`, `rust/parity/components/controller/cases/c12d-validate-reading-stamp`, `rust/parity/components/controller/cases/c12d-validate-reading-window`, `rust/parity/components/controller/cases/c12d-validate-reservations-baseline`, `rust/parity/components/controller/cases/c12d-validate-reservations-five-hour`, `rust/parity/components/controller/cases/c12f-lifecycle`, `rust/parity/components/controller/cases/c12f-replay` |
 | `test_usage.py` | `MergeTest` | 9 | 0 | `mirrored` | window and observation precedence, missing values, concurrent writes, and unreadable record refusal `rust/crates/workflow-controller/src/usage/tests/records.rs`, `rust/parity/components/controller/cases/c12d-load-version-newer`, `rust/parity/components/controller/cases/c12d-merge` |
 | `test_usage.py` | `OutstandingAndRetentionTest` | 10 | 0 | `mirrored` | liability and spend, separate cap scopes, repository windows, and independent retention of ledger, settlements, and run activity `rust/crates/workflow-controller/src/usage/tests/records.rs`, `rust/parity/components/controller/cases/c12e-charges`, `rust/parity/components/controller/cases/c12e-prune-age`, `rust/parity/components/controller/cases/c12e-prune-count`, `rust/parity/components/controller/cases/c12e-spend`, `rust/parity/components/controller/cases/c12f-lifecycle` |
-| `test_usage.py` | `RenewalTickerTest` | 2 | 0 | `not-ported` |  |
+| `test_usage.py` | `RenewalTickerTest` | 2 | 0 | `mirrored` | renewal cadence, repeatable start and stop, and continuing after a callback error `rust/crates/workflow-controller/src/usage/tests/admission.rs`, `rust/crates/workflow-controller/src/usage/ticker.rs`, `rust/parity/components/controller/cases/c12f-renewal-interval` |
 | `test_usage.py` | `ReplayEquivalenceTest` | 8 | 0 | `mirrored` | stream and replay measurements, legacy blocks, and current-window liability after rollover or lapse `rust/crates/workflow-controller/src/usage/tests/replay.rs`, `rust/parity/components/controller/cases/c12f-replay` |
 | `test_usage.py` | `RolloverLapseRenewTest` | 12 | 0 | `mirrored` | window rollover, lapse and retained liability, expiry events, lease renewal and revival, abandonment, and job binding `rust/crates/workflow-controller/src/usage/tests/admission.rs`, `rust/parity/components/controller/cases/c12e-evaluate-caps`, `rust/parity/components/controller/cases/c12e-windows`, `rust/parity/components/controller/cases/c12f-holds`, `rust/parity/components/controller/cases/c12f-lapse-revive-abandon`, `rust/parity/components/controller/cases/c12f-lifecycle` |
 | `test_usage.py` | `SnapshotTest` | 2 | 0 | `mirrored` | loading a missing record and maintaining a copy without writing files `rust/parity/components/controller/cases/c12d-load-missing`, `rust/parity/components/controller/cases/c12f-sweep-read-only` |
@@ -1250,9 +1250,9 @@ in its own setting, so it needs its own verdict.
 | `test_usage_command.py` | `UsageUncalendarTimeTest` | 2 | 0 | `not-ported` |  |
 | `test_usage_command.py` | `UsageWaitTest` | 9 | 0 | `not-ported` |  |
 | `test_usage_gate.py` | `ExitSeventeenTest` | 5 | 0 | `not-ported` |  |
-| `test_usage_gate.py` | `GateAndLiveAccountingTest` | 8 | 0 | `not-ported` |  |
-| `test_usage_gate.py` | `NeverLaunchedPredicateTest` | 1 | 0 | `not-ported` |  |
-| `test_usage_gate.py` | `ReattachAccountingTest` | 5 | 0 | `not-ported` |  |
+| `test_usage_gate.py` | `GateAndLiveAccountingTest` | 8 | 0 | `mirrored` | every test has a case that runs the same step on both sides, or a Rust test `rust/parity/components/controller/cases/c21m-step-budget`, `rust/parity/components/controller/cases/c21m-step-claude-ends`, `rust/parity/components/controller/cases/c21c-settle`, `rust/parity/components/controller/cases/c21c-account`, `rust/parity/components/controller/cases/c21c-blocks`, `rust/parity/components/controller/cases/c21m-step-claude` |
+| `test_usage_gate.py` | `NeverLaunchedPredicateTest` | 1 | 0 | `mirrored` | which records prove that no worker started, for every status, both codes and every type of a field `rust/parity/components/controller/cases/c21c-never-launched` |
+| `test_usage_gate.py` | `ReattachAccountingTest` | 5 | 0 | `mirrored` | a reservation that lapsed, is gone or was settled, and a usage record that a newer Controller wrote `rust/parity/components/controller/cases/c21f-supervise-usage`, `rust/parity/components/controller/cases/c21c-unreadable`, `rust/parity/components/controller/cases/c21c-dispatch`, `rust/parity/components/controller/cases/c21c-crash-points` |
 | `test_usage_gate.py` | `RenewalTest` | 3 | 0 | `not-ported` |  |
 | `test_usage_gate.py` | `ReplayTest` | 15 | 0 | `not-ported` |  |
 | `test_usage_gate.py` | `RunLoopTest` | 9 | 0 | `not-ported` |  |
@@ -1270,7 +1270,7 @@ in its own setting, so it needs its own verdict.
 | `test_usage_record_job.py` | `CodexReviewRecordTest` | 8 | 0 | `not-ported` |  |
 | `test_usage_record_job.py` | `FailureBoundaryTest` | 2 | 0 | `not-ported` |  |
 | `test_usage_record_job.py` | `ReasoningFailureBoundaryTest` | 1 | 0 | `mirrored` | the same review with and without the failure, and the failure as a fact; the failed reading is a test of src/review/claude.rs `rust/crates/workflow-controller/tests/review_launch.rs` |
-| `test_usage_record_job.py` | `ReattachRecordTest` | 2 | 3 | `not-ported` |  |
+| `test_usage_record_job.py` | `ReattachRecordTest` | 2 | 3 | `mirrored` | the usage record of a job that was followed again, and both failures when its stream cannot be read `rust/parity/components/controller/cases/c21f-supervise-worker`, `rust/parity/components/controller/cases/c21f-figures` |
 | `test_usage_record_job.py` | `ResumeJsonTest` | 1 | 0 | `not-ported` |  |
 | `test_usage_record_job.py` | `RetriedCodexReviewRolloutsTest` | 1 | 0 | `mirrored` | the two roots and the two sub-agents of a retried review, each once, and the record that is made of such rollouts `rust/parity/components/controller/cases/c17d-codex-ends`, `rust/parity/components/controller/cases/c12a-codex-root-and-subagent` |
 | `test_usage_record_job.py` | `ScanKeepsRolloutFiguresTest` | 5 | 0 | `not-ported` |  |
@@ -1285,39 +1285,39 @@ in its own setting, so it needs its own verdict.
 | `test_version_authority.py` | `SourceRuntimeTest` | 5 | 0 | `not-ported` |  |
 | `test_version_authority.py` | `TagVersionTest` | 10 | 0 | `mirrored` | The highest reachable release tag of either kind, the ignored names, an unborn HEAD, the refusals, no git, a foreign GIT_DIR, and the version of a local build. `rust/parity/components/controller/cases/c3-tag-version`, `rust/parity/components/controller/cases/c3-tag-version-roots`, `rust/parity/components/controller/cases/c3-tag-version-git-env`, `rust/parity/components/controller/cases/c3-git-missing`, `rust/parity/components/controller/cases/c3-resolve-untracked` |
 | `test_worker.py` | `AmbiguousTest` | 4 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
-| `test_worker.py` | `AnchorTest` | 5 | 0 | `not-ported` |  |
+| `test_worker.py` | `AnchorTest` | 5 | 0 | `mirrored` | the launch around a real anchor, and the anchor alone, orphaned or beside a daemon `rust/crates/workflow-controller/tests/worker_launch.rs`, `rust/crates/workflow-controller/tests/worker_children.rs`, `rust/crates/workflow-controller/tests/anchor.rs`, `rust/parity/components/controller/cases/c13-anchor-orphaned`, `rust/parity/components/controller/cases/c13-anchor-tagged` |
 | `test_worker.py` | `ChildReapingTest` | 3 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_supervision.rs` |
-| `test_worker.py` | `CmdlineFillTest` | 4 | 0 | `not-ported` |  |
+| `test_worker.py` | `CmdlineFillTest` | 4 | 0 | `mirrored` | every test by its name over a made /proc `rust/crates/workflow-controller/src/worker/ownership/tests.rs`, `rust/crates/workflow-controller/src/worker/supervision/tests.rs`, `rust/parity/components/controller/cases/c13b-ownership-cmdline`, `rust/parity/components/controller/cases/c13c-supervise-owned` |
 | `test_worker.py` | `FailureTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `FollowerStartsNoProcessTest` | 1 | 0 | `not-ported` |  |
-| `test_worker.py` | `ForeignBornTest` | 6 | 0 | `not-ported` |  |
+| `test_worker.py` | `ForeignBornTest` | 6 | 0 | `mirrored` | every test by its name, the walk and the pruning against Python, and a real orphan of our own session `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/crates/workflow-controller/tests/worker_children.rs`, `rust/parity/components/controller/cases/c13b-reaping-session` |
 | `test_worker.py` | `GoldenTranscriptTest` | 1 | 0 | `not-ported` |  |
-| `test_worker.py` | `GroupDrainTest` | 7 | 0 | `not-ported` |  |
+| `test_worker.py` | `GroupDrainTest` | 7 | 0 | `mirrored` | six tests by their name with real launches; the drain by killpg and scripted drains against Python `rust/crates/workflow-controller/tests/worker_launch.rs`, `rust/parity/components/controller/cases/c13-killpg-form`, `rust/parity/components/controller/cases/c13c-supervise-drain` |
 | `test_worker.py` | `IdleReaperTest` | 3 | 0 | `mirrored` | every test by its name, the stop, and a real orphan that ends after its launch `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/crates/workflow-controller/tests/worker_children.rs` |
 | `test_worker.py` | `InterruptedTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `LaunchMechanicsTest` | 3 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
-| `test_worker.py` | `LaunchOnSpawnTest` | 7 | 0 | `not-ported` |  |
-| `test_worker.py` | `LifecycleBracketSupervisionTest` | 6 | 0 | `not-ported` |  |
+| `test_worker.py` | `LaunchOnSpawnTest` | 7 | 0 | `mirrored` | the callback, its failures and an interrupt with real launches; the captured identity against Python `rust/crates/workflow-controller/tests/worker_launch.rs`, `rust/crates/workflow-controller/tests/worker.rs`, `rust/parity/components/controller/cases/c13-capture` |
+| `test_worker.py` | `LifecycleBracketSupervisionTest` | 6 | 0 | `mirrored` | every test by its name with a real launch; scripted brackets against Python `rust/crates/workflow-controller/tests/worker_supervision.rs`, `rust/parity/components/controller/cases/c13c-supervise-brackets` |
 | `test_worker.py` | `LivenessBootKeyedVerdictTest` | 10 | 0 | `not-ported` |  |
 | `test_worker.py` | `LivenessProcessTestRealTest` | 6 | 0 | `not-ported` |  |
 | `test_worker.py` | `LivenessZombieTest` | 14 | 0 | `not-ported` |  |
-| `test_worker.py` | `OwnershipProvenanceTest` | 6 | 0 | `not-ported` |  |
-| `test_worker.py` | `OwnershipTest` | 17 | 0 | `not-ported` |  |
+| `test_worker.py` | `OwnershipProvenanceTest` | 6 | 0 | `mirrored` | every test by its name over a made /proc `rust/crates/workflow-controller/src/worker/ownership/tests.rs`, `rust/crates/workflow-controller/src/worker/supervision/tests.rs`, `rust/parity/components/controller/cases/c13c-supervise-owned` |
+| `test_worker.py` | `OwnershipTest` | 17 | 0 | `mirrored` | eleven tests by their name with real launches; the six that patch /proc, the subreaper or a record are scripted against Python `rust/crates/workflow-controller/tests/worker_supervision.rs`, `rust/parity/components/controller/cases/c13b-ownership-tag`, `rust/parity/components/controller/cases/c13b-ownership-membership`, `rust/parity/components/controller/cases/c13b-ownership-recorded`, `rust/parity/components/controller/cases/c13b-ownership-life`, `rust/parity/components/controller/cases/c13b-ownership-unreadable`, `rust/parity/components/controller/cases/c13c-supervise-owned`, `rust/parity/components/controller/cases/c13c-supervise-drain` |
 | `test_worker.py` | `QuiescenceConfirmationTest` | 2 | 0 | `not-ported` |  |
-| `test_worker.py` | `ReapingLaunchTest` | 13 | 0 | `not-ported` |  |
-| `test_worker.py` | `ReapingPredicateTest` | 5 | 0 | `not-ported` |  |
+| `test_worker.py` | `ReapingLaunchTest` | 13 | 0 | `mirrored` | the launches, exclusions and gates with real processes; no launch leaves a child, also after a detach or an error. The sweep has no switch, so the sequence without it is only compared by script `rust/crates/workflow-controller/tests/worker_supervision.rs`, `rust/crates/workflow-controller/tests/worker_launch.rs`, `rust/crates/workflow-controller/tests/worker_children.rs`, `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/parity/components/controller/cases/c13b-reaping-launches`, `rust/parity/components/controller/cases/c13c-supervise-turns` |
+| `test_worker.py` | `ReapingPredicateTest` | 5 | 0 | `mirrored` | every test by its name; exclusions, launches and killed children also against Python and with real processes `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/crates/workflow-controller/tests/worker_children.rs`, `rust/parity/components/controller/cases/c13b-reaping-excluded`, `rust/parity/components/controller/cases/c13b-reaping-killed` |
 | `test_worker.py` | `ReapingResetTest` | 3 | 0 | `exempt` | it tests a helper of the Python tests that empties the module's tables; in Rust each test has tables or a process of its own |
-| `test_worker.py` | `ReapingSweepTest` | 7 | 0 | `not-ported` |  |
+| `test_worker.py` | `ReapingSweepTest` | 7 | 0 | `mirrored` | every test by its name over a made /proc, sequences of sweeps against Python, and real orphans `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/crates/workflow-controller/tests/worker_children.rs`, `rust/parity/components/controller/cases/c13b-reaping-sweep`, `rust/parity/components/controller/cases/c13b-reaping-identity`, `rust/parity/components/controller/cases/c13b-reaping-full-scan`, `rust/parity/components/controller/cases/c13b-reaping-launches` |
 | `test_worker.py` | `RouteArgvTest` | 8 | 0 | `not-ported` |  |
 | `test_worker.py` | `StreamFilesTest` | 4 | 0 | `mirrored` | three tests by their name with a real launch; the fourth tests the fake worker of the Python tests `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `StreamParseTest` | 10 | 0 | `not-ported` |  |
 | `test_worker.py` | `SuccessTest` | 1 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
-| `test_worker.py` | `SupervisionTest` | 9 | 0 | `not-ported` |  |
+| `test_worker.py` | `SupervisionTest` | 9 | 0 | `mirrored` | every test by its name with a real launch; scripted streams, clocks and wakeups against Python `rust/crates/workflow-controller/tests/worker_supervision.rs`, `rust/parity/components/controller/cases/c13c-supervise-tasks`, `rust/parity/components/controller/cases/c13c-supervise-wakeups`, `rust/parity/components/controller/cases/c13c-supervise-anchor`, `rust/parity/components/controller/cases/c13c-supervise-times` |
 | `test_worker.py` | `TimeoutNoneTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
-| `test_worker.py` | `UserOnlyCommandTest` | 5 | 0 | `not-ported` |  |
+| `test_worker.py` | `UserOnlyCommandTest` | 5 | 0 | `mirrored` | a launch refuses every name and starts nothing; the accepted and refused tasks also against Python `rust/crates/workflow-controller/tests/worker_launch.rs`, `rust/parity/components/controller/cases/c13-user-only-accepted`, `rust/parity/components/controller/cases/c13-user-only-refused` |
 | `test_worker.py` | `UserOnlySpellingTest` | 5 | 0 | `not-ported` |  |
 | `test_worker.py` | `WorkerLaunchErrorTest` | 1 | 0 | `mirrored` | the test by its name, and what Popen says about each start that fails `rust/crates/workflow-controller/tests/worker_launch.rs` |
-| `test_worker.py` | `WrongMatchTest` | 5 | 0 | `not-ported` |  |
+| `test_worker.py` | `WrongMatchTest` | 5 | 0 | `mirrored` | every test by its name with a real launch; scripted settle windows against Python `rust/crates/workflow-controller/tests/worker_supervision.rs`, `rust/parity/components/controller/cases/c13c-supervise-wakeups`, `rust/parity/components/controller/cases/c13c-supervise-brackets` |
 | `test_worker_launch.py` | `ClaudeCodeLauncherTest` | 3 | 0 | `not-ported` |  |
 | `test_worker_launch.py` | `ImportDisciplineTest` | 2 | 0 | `not-ported` |  |
 | `test_worker_launch.py` | `RegistryTest` | 9 | 0 | `not-ported` |  |

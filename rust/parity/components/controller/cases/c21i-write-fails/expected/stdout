@@ -1,0 +1,64 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "clock": ["m
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/rt/jobs/job1.json'"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"interrupted\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "clock": [nu
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/rt/jobs/job1.json'"
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"preparing\"}"
+ok "record event_seq 2"
+ok "record observed_phase_after \"AWAITING_LOCAL_PLAN_REVIEW\""
+ok "record reconciled_at \"2026-01-02T03:04:11Z\""
+ok "record reconciliation_evidence {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}"
+ok "record status \"INTERRUPTED\""
+ok "record updated_at \"2026-01-02T03:04:11Z\""
+ok "event {\"at\": \"2026-01-02T03:04:09Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:12Z\", \"event\": \"interrupted\", \"job_id\": \"job1\", \"observed_phase_after\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"seq\": 2, \"transition_verified\": false, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 0 state AWAITING_LOCAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "clock": [nu
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/rt/jobs/job1.json'"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"interrupted\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict True left"
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "clock": [nu
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/rt/jobs/job1.json'"
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"recording\", \"verdict_sha256\": \"d6f72ccea66bc49820092bb1f3ba1cebaa2a8cd60dfc08c2e7b269d21df82c63\"}"
+ok "record event_seq 4"
+ok "record observed_phase_after \"AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW\""
+ok "record protocol reconcile {\"class\": \"gate_reached\", \"evidence\": {\"completed_checkpoints\": [], \"recorded_stage\": \"LOCAL_MODEL_PLAN_REVIEW\", \"started_checkpoints\": []}, \"from\": {\"phase\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"state_identity\": \"e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e\"}, \"invalid_reasons\": [], \"next\": {\"action\": {\"allowed_results\": [], \"arguments\": {\"work_item_id\": \"wi-1\"}, \"id\": \"plan.review.external\", \"invocation\": null, \"worker\": {\"fresh_session\": false, \"independent_of\": [], \"role\": \"external\", \"user_only\": false}}, \"alternatives\": [], \"basis\": {\"checkpoints\": {}, \"head\": \"57a1d9006400a2574216aec23976aa502174e390\", \"phase\": \"AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW\", \"state_identity\": \"fbdb05e3682907a1dac59e68e4b08216b502fad090bf2a3f9c0cf944217ef152\", \"state_revision\": 4, \"work_item_id\": \"wi-1\"}, \"disposition\": \"external_gate\", \"reason\": {\"code\": \"awaiting_external_review\", \"remedy\": null, \"text\": \"awaiting the manual external plan-review verdict\"}, \"row\": \"14\", \"satisfied_by\": \"plan_review_verdict\", \"snapshot\": {\"current_checkpoint_id\": null, \"governing_workflow_version\": \"2.2\", \"implementation_revision\": null, \"next_checkpoint_id\": null, \"phase\": \"AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW\", \"plan_approval\": null, \"plan_review_publication_status\": \"BOUND\", \"plan_revision\": 1, \"registry_complete\": null, \"review_round\": {\"current\": \"plan_external\", \"implementation\": null, \"implementation_external\": 0, \"implementation_local\": 0, \"plan\": 1, \"plan_external\": 0, \"plan_local\": 1}, \"technical_approval\": null, \"work_item_type\": \"product\"}}, \"to\": {\"phase\": \"AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW\", \"state_identity\": \"fbdb05e3682907a1dac59e68e4b08216b502fad090bf2a3f9c0cf944217ef152\"}}"
+ok "record reconciled_at \"2026-01-02T03:04:29Z\""
+ok "record status \"FINISHED\""
+ok "record transition_verified true"
+ok "record updated_at \"2026-01-02T03:04:29Z\""
+ok "record worker_process {\"has\": [\"boot_id\", \"hostname\", \"machine_id\", \"pgid\", \"pid\", \"pid_namespace\", \"start_ticks\"], \"is_in_event\": true, \"lives\": false}"
+ok "event {\"at\": \"2026-01-02T03:04:22Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:24Z\", \"event\": \"worker_spawned\", \"job_id\": \"job1\", \"pgid\": \"<PID>\", \"pid\": \"<PID>\", \"seq\": 2, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:27Z\", \"event\": \"codex_review_recording\", \"job_id\": \"job1\", \"seq\": 3, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:30Z\", \"event\": \"finished\", \"job_id\": \"job1\", \"observed_phase_after\": \"AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW\", \"seq\": 4, \"transition_verified\": true, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 1 state AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 1}}"
+ok ""
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "clock": [nu
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/jobs/.job1.json.<RANDOM>.tmp' -> '<ROOT>/rt/jobs/job1.json'"
+== ["sh", "python3 show.py brief"]
+ok "[\"FINISHED\", null, null, null, \"AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW\", [\"finished\"]] asked 1 state AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW [1, 0] feedback True verdict True left"
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "clock": [nu
+ok "FINISHED"
+== ["sh", "python3 show.py brief"]
+ok "[\"FINISHED\", null, null, null, \"AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW\", [\"finished\"]] asked 1 state AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW [1, 0] feedback True verdict True left"

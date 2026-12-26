@@ -1,0 +1,14 @@
+{"common": {"call": "report", "given": {"gh": ["[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}]}]"]}},
+ "runs": [
+{"note": "no binding", "files": {"rt/repositories/$key/milestones/wi-1.json": null}},
+{"note": "no pull request", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": null, "repository": {"forge_repository": "owner/name"}}}},
+{"note": "a pull request that is no object", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": [12], "repository": {"forge_repository": "owner/name"}}}},
+{"note": "a pull request without a number", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": {"number": null}, "repository": {"forge_repository": "owner/name"}}}},
+{"note": "a number that is a text", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": {"number": "12"}, "repository": {"forge_repository": "owner/name"}}}},
+{"note": "no commit", "given": {"item": {"reviewed_implementation_head": null}}},
+{"note": "an empty commit, and an approval without its content", "given": {"item": {"reviewed_implementation_head": "", "technical_approval": {"reviewed_content_commit": "5555555555555555555555555555555555555555"}}}},
+{"note": "the binding is another item's", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-2", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": {"number": 12}, "repository": {"forge_repository": "owner/name"}}}},
+{"note": "the binding is malformed", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "OTHER", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": {"number": 12}, "repository": {"forge_repository": "owner/name"}}}},
+{"note": "the binding is no JSON", "files": {"rt/repositories/$key/milestones/wi-1.json": "{"}},
+{"note": "the binding names no repository of the forge", "files": {"rt/repositories/$key/milestones/wi-1.json": {"schema_version": 1, "state": "PR_OPEN", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "pr": {"number": 12}, "repository": {}}}}
+]}

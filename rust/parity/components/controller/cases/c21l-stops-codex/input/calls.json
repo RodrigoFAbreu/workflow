@@ -1,0 +1,7 @@
+{
+ "common": {"stops": true},
+ "runs": [
+  {"note": "the landing had begun", "records": {"a": {"base": "worker_done", "set": {"codex_worker.clone": {"path": "$root/rt/worker/a/tree", "branch": "main", "base": "$head"}, "codex_worker.landing": {"outcome": "started", "base": "$head", "tip": "THE-TIP", "branch": "main"}}}}, "sh": "mkdir -p rt/worker/a/codex-home && git clone -q repo rt/worker/a/tree && echo '{\"tokens\": \"new\"}' > rt/worker/a/codex-home/auth.json && cd rt/worker/a/tree\necho two >> src.txt && git commit -q -am work && tip=$(git rev-parse HEAD) && cd \"$OLDPWD\" && sed -i \"s/THE-TIP/$tip/\" rt/jobs/a.json\ngit -C repo fetch -q ../rt/worker/a/tree main:refs/controller/landing/a\ngit -C repo merge -q --ff-only refs/controller/landing/a\n", "look": "git -C repo log --format=%s; git -C repo status --porcelain; git -C repo for-each-ref --format='%(refname)'; ls rt/worker/a 2>/dev/null; cat operator/auth.json"},
+  {"note": "a review", "records": {"a": {"base": "codex_review", "set": {"selected_action.routing_role": "review_plan"}}}, "sh": "mkdir -p rt/worker/a/codex-home; echo '{\"tokens\": \"new\"}' > rt/worker/a/codex-home/auth.json", "look": "cat operator/auth.json; ls rt/worker"}
+ ]
+}

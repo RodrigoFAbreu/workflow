@@ -1,0 +1,255 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s self; cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); true"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); echo x > new.txt"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); echo x > src.txt"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); echo x > src.txt; git add src.txt"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); echo x > ign; mkdir -p .git/info; echo ign >> .git/info/exclude"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); git commit -q --allow-empty -m moved"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); git checkout -q --detach"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); git checkout -q -b side"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); mkdir -p $claims; echo '{}' > $claims/$item.json"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); mkdir -p $claims; echo '{}' > $claims/other.json"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); mkdir -p $claims; echo '{' > $claims/$item.amendment.json"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); mkdir -p .git/ai-workflow; ln -s .. $claims"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); mkdir -p $claims; echo '{\"schema_version\": 1, \"work_item_id\": \"wi-1\", \"status\": \"OPEN\", \"amendment_seq\": 1}' > $claims/$item.amendment.json"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); mkdir -p $claims; echo x > new.txt; echo '{}' > $claims/$item.json"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); git worktree add -q -b side ../side"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); git config core.fsmonitor 'sh -c \"echo ran >> ../ran\"'"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); rm -rf .git"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); mv .git ../git; echo 'gitdir: ../git' > .git"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; cd s/m; claims=.git/ai-workflow/checkpoint-claims; item=$(printf wi-1 | sha256sum | cut -c1-64); git submodule --quiet init; printf '[submodule \"a\"]\\n\\tpath = a\\n\\turl = ./a\\n' > .gitmodules; commit sub; git rev-parse HEAD > ../base"
+  ],
+  [
+   "check_tree",
+   "$root/s",
+   "wi-1"
+  ],
+  [
+   "sh",
+   "cd s; cat ran 2>/dev/null; ls rt; git -C m --no-optional-locks status --porcelain 2>/dev/null; true"
+  ]
+ ]
+}

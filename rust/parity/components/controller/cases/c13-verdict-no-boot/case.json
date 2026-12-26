@@ -1,0 +1,962 @@
+{
+  "id": "c13-verdict-no-boot",
+  "kind": "function",
+  "note": "Without a boot id on one side a live process proves nothing, and only the same host can be asked.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026532862]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026532862]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026532862]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": 7,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": 7,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": 7,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": null,
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-b"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-b"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-b"
+          },
+          {
+            "boot_id": "boot-b",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-b",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-b",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-b",
+            "machine_id": "m-a"
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": "m-a"
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ],
+            [
+              "4194400/stat",
+              "text",
+              "4194400 (odd) (name ) S 1) S 1 4194400 4194400 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": null
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": null
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "{own}"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": 4194400,
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": null
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": null
+          }
+        ]
+      ],
+      [
+        "assess",
+        [
+          [
+            [
+              "self",
+              "link",
+              "1"
+            ]
+          ],
+          {
+            "pid": 4194400,
+            "pgid": "own",
+            "start_ticks": 100,
+            "boot_id": "boot-a",
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": null
+          },
+          {
+            "boot_id": null,
+            "pid_namespace": "pid:[4026531836]",
+            "hostname": "host-a",
+            "machine_id": null
+          }
+        ]
+      ]
+    ]
+  ]
+}

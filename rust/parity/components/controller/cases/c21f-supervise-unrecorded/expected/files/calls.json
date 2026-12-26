@@ -1,0 +1,1515 @@
+{
+ "bases": {
+  "run": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "created_at": "2026-01-02T03:00:00Z",
+   "event_seq": 2,
+   "updated_at": "2026-01-02T03:00:05Z",
+   "kept": {
+    "by": "a newer Controller"
+   },
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "STARTING",
+    "since": "2026-01-02T03:00:05Z"
+   },
+   "worker_streams": {
+    "stdout_path": "$root/tree/stdout",
+    "stderr_path": "$root/tree/stderr",
+    "events_path": "$root/runtime/jobs/job-1/events.jsonl",
+    "format": "stream-json"
+   },
+   "worker_route": {
+    "role": "implementer",
+    "harness": "claude",
+    "model": "m",
+    "effort": "high"
+   },
+   "worker_group_drain": {
+    "direct_child_exited_at": "2026-01-02T03:04:00Z"
+   }
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.supervise",
+   "note": "nothing runs",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {},
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "only an untagged process runs",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       "x\u0000"
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {},
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "a process has the tag",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {},
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "two have it",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ],
+      [
+       "4194600/stat",
+       "own",
+       "4194600 (x) S 1 4194600 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 400 0 0\n"
+      ],
+      [
+       "4194600/cmdline",
+       "text",
+       ""
+      ],
+      [
+       "4194600/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {},
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "no tag",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {},
+      "drop": [
+       "worker_process",
+       "ownership_tag"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the tag is null",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "ownership_tag": null
+      },
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the tag is \"\"",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "ownership_tag": ""
+      },
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the tag is 5",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "ownership_tag": 5
+      },
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the tag is [\"job-1\"]",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "ownership_tag": [
+        "job-1"
+       ]
+      },
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the worker is null",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_process": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the worker is 5",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_process": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the worker is \"x\"",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_process": "x"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the worker is [4194400]",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "worker_process": [
+        4194400
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.supervise",
+   "note": "the first of two jobs ends it",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "generation": 5,
+    "drain_detach_seconds": null,
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ],
+     "stdout": "",
+     "stderr": "",
+     "events": [],
+     "on": {
+      "release": [
+       [
+        {
+         "__float__": "0.3"
+        },
+        "tree",
+        [
+         [
+          "4194400",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "end_anchor": [
+       [
+        {
+         "__float__": "0.0"
+        },
+        "tree",
+        [
+         [
+          "4194500",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ]
+     }
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "run",
+      "set": {},
+      "drop": [
+       "worker_process",
+       "worker_anchor"
+      ]
+     }
+    },
+    {
+     "json": "runtime/jobs/job-2.json",
+     "value": {
+      "base": "run",
+      "set": {
+       "job_id": "job-2"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

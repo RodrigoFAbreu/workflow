@@ -1,0 +1,323 @@
+== ["sh", ". ./lib.sh; place s plan"]
+ok ""
+== ["start", "<ROOT>/s", "apply-plan-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "REVISING_PLAN", "target_h
+ok null
+== ["sh", ". ./lib.sh; worked s plan"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"writes\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"writes\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"writes\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"writes\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"writes\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state_after_sha256\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state_after_sha256\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state_after_sha256\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state_after_sha256\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"state_after_sha256\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"work_item_id\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "reconcile_invalid", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "reconcile_class": "invalid", "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}]}, "event_seq": 7}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files a4c9c0c9, refs heads/trunk , job , protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"work_item_id\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "reconcile_invalid", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "reconcile_class": "invalid", "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}]}, "event_seq": 7}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files a4c9c0c9, refs heads/trunk , job , protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"work_item_id\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "reconcile_invalid", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "reconcile_class": "invalid", "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}]}, "event_seq": 7}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files a4c9c0c9, refs heads/trunk , job , protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"work_item_id\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "reconcile_invalid", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "reconcile_class": "invalid", "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}]}, "event_seq": 7}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files a4c9c0c9, refs heads/trunk , job , protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"work_item_id\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "reconcile_invalid", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "reconcile_class": "invalid", "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}]}, "event_seq": 7}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files a4c9c0c9, refs heads/trunk , job , protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"in_digests\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'NoneType' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"in_digests\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'int' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"in_digests\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"in_digests\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'list' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"in_digests\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_out_of_set", "message": "the clone differs from the carried-in state outside the carry set: .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 1, "cause": "carry_out_of_set"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"managed\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'NoneType' object has no attribute 'items'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"managed\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'int' object has no attribute 'items'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"managed\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'str' object has no attribute 'items'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"managed\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'list' object has no attribute 'items'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"managed\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: .ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt, .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md, .ai-review/wi-1/plan-inputs/TEST_RESULTS.md, docs/ai-workflow/PLAN.md, docs/ai-workflow/registry/wi-1-registry.json, docs/ai-workflow/requirements/wi-1-mapping.json", "evidence": {"paths": [".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt", ".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json"], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"set\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"set\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"set\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"set\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"set\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"clone\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: 'NoneType' object is not subscriptable"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"clone\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: 'int' object is not subscriptable"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"clone\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: string indices must be integers, not 'str'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"clone\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: list indices must be integers or slices, not str"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"clone\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "KeyError: 'path'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"base_commit\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"base_commit\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"base_commit\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"base_commit\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"base_commit\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 10}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 2 changed, files 7aecf8f0, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok ""

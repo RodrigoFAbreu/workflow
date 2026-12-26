@@ -1,0 +1,1875 @@
+{
+ "id": "c13c-reattach-callback-fails",
+ "kind": "function",
+ "note": "A failing or interrupted callback, or a Ctrl-C, ends nothing.",
+ "function": {
+  "python": "worker_wrappers.batch",
+  "rust_op": "worker.batch",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "STARTING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+      "fail": [
+       [
+        "state",
+        1,
+        "error"
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "STARTING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+      "fail": [
+       [
+        "state",
+        1,
+        "interrupt"
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "STARTING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+      "fail": [
+       [
+        "state",
+        2,
+        "error"
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "STARTING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+      "fail": [
+       [
+        "state",
+        2,
+        "interrupt"
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "STARTING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+      "fail": [
+       [
+        "state",
+        3,
+        "error"
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "STARTING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+      "fail": [
+       [
+        "state",
+        3,
+        "interrupt"
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "STARTING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+      "fail": [
+       [
+        "state",
+        4,
+        "error"
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "tree",
+        [
+         [
+          "4194401/stat",
+          "own",
+          "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+         ],
+         [
+          "4194401/environ",
+          "text",
+          "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+         ],
+         [
+          "4194401/cmdline",
+          "text",
+          "bash\u0000-c\u0000gated\u0000"
+         ]
+        ]
+       ],
+       [
+        {
+         "__float__": "4.0"
+        },
+        "tree",
+        [
+         [
+          "4194401",
+          "gone",
+          ""
+         ]
+        ]
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "STARTING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n",
+      "fail": [
+       [
+        "state",
+        4,
+        "interrupt"
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.0"
+        },
+        "interrupt",
+        null
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "RUNNING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.52"
+        },
+        "interrupt",
+        null
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "RUNNING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "0.8"
+        },
+        "interrupt",
+        null
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "RUNNING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.5"
+        },
+        "write",
+        "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"terminal_reason\":\"completed\",\"stop_reason\":\"end_turn\",\"result\":\"done\",\"num_turns\":1,\"permission_denials\":[],\"total_cost_usd\":0.0,\"duration_ms\":1,\"queued_turn_count\":0,\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+       ],
+       [
+        {
+         "__float__": "1.0"
+        },
+        "interrupt",
+        null
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "RUNNING"
+      },
+      "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"cwd\":\"/r\",\"model\":\"fake\",\"tools\":[\"Bash\"],\"session_id\":\"11111111-2222-4333-8444-555555555555\"}\n"
+     }
+    ]
+   ],
+   [
+    "reattach",
+    [
+     {
+      "tree": [
+       [
+        "4194400/stat",
+        "own",
+        "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+       ],
+       [
+        "4194400/environ",
+        "text",
+        "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+       ],
+       [
+        "4194400/cmdline",
+        "text",
+        "claude\u0000"
+       ],
+       [
+        "4194500/stat",
+        "own",
+        "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+       ],
+       [
+        "4194500/environ",
+        "text",
+        "HOME=/x\u0000"
+       ],
+       [
+        "4194500/cmdline",
+        "text",
+        "anchor\u0000"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "Name:\tx\nSigCgt:\t0000000000000200\n"
+       ],
+       [
+        "4194500/status",
+        "text",
+        "SigCgt:\t0000000000000000\n"
+       ],
+       [
+        "self",
+        "link",
+        "{own}"
+       ]
+      ],
+      "events": [
+       [
+        {
+         "__float__": "0.4"
+        },
+        "interrupt",
+        null
+       ]
+      ],
+      "on": {
+       "release": [
+        [
+         {
+          "__float__": "0.3"
+         },
+         "tree",
+         [
+          [
+           "4194400",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ],
+       "end_anchor": [
+        [
+         {
+          "__float__": "0.0"
+         },
+         "tree",
+         [
+          [
+           "4194500",
+           "gone",
+           ""
+          ]
+         ]
+        ]
+       ]
+      },
+      "record": {
+       "worker_process": {
+        "pid": 4194400,
+        "pgid": 4194400,
+        "start_ticks": 100,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "anchor": {
+        "pid": 4194500,
+        "pgid": 4194500,
+        "start_ticks": 200,
+        "boot_id": "b",
+        "pid_namespace": "n",
+        "hostname": "h",
+        "machine_id": null
+       },
+       "ownership_tag": "job-tag",
+       "drain_detach_seconds": 40,
+       "state": "ENDING",
+       "ending_offset": 3
+      }
+     }
+    ]
+   ]
+  ]
+ ]
+}

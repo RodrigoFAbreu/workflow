@@ -1,0 +1,92 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage None"
+refused evidence stage null
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"null\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage 'null'"
+refused evidence stage "null"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage True"
+refused evidence stage true
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": 0}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage 0"
+refused evidence stage 0
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": 1.5}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage 1.5"
+refused evidence stage {"__float__": "1.5"}
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"text\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage 'text'"
+refused evidence stage "text"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": []}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage []"
+refused evidence stage []
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": [\"x\"]}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage ['x']"
+refused evidence stage ["x"]
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage {}"
+refused evidence stage {}
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
