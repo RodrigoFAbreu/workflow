@@ -1,0 +1,76 @@
+{
+ "id": "m7-report-spaced-target-unresolved",
+ "kind": "function",
+ "function": {
+  "python": "report_wrappers.report",
+  "rust_op": "compatibility.report",
+  "rust_shim": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/m7_world.py",
+   "{ORACLE}",
+   "{RUST_TARGET}/workflow-manager-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   {
+    "facts": {
+     "read": "a b",
+     "options": true
+    },
+    "inputs": {
+     "target_version": "2.12.0",
+     "latest_version": "2.12.0",
+     "pinned": [
+      "2.3.1",
+      "2.12.0"
+     ],
+     "installed_resolved": false
+    }
+   }
+  ]
+ ],
+ "kwargs": {
+  "world": [
+   [
+    "json",
+    "a b/.workflow-manager/installation.json",
+    {
+     "schema_version": 1,
+     "workflow_version": "2.12.0",
+     "profile": "runtime",
+     "upstream": {
+      "name": "x"
+     },
+     "installed_at": "2000-01-01T00:00:00Z",
+     "managed": {}
+    }
+   ],
+   [
+    "json",
+    "a b/docs/ai-workflow/WORKFLOW_STATE.json",
+    {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {}
+    }
+   ],
+   [
+    "write",
+    "a b/docs/ACTIVE_MILESTONE.md",
+    "milestone\n"
+   ],
+   [
+    "json",
+    "a b/docs/ai-workflow/WORKFLOW_CONFIG.json",
+    {
+     "default_workflow_version": "2.2"
+    }
+   ],
+   [
+    "repo",
+    "a b"
+   ]
+  ]
+ }
+}

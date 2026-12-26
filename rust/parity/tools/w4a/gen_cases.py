@@ -151,6 +151,45 @@ def floor_cases():
     yield case("provenance-failed-nothing-waiting",
                "a failed provenance is refused although no floor waits", repo)
 
+    observed = committed_floor()
+    observed["unstaged"] = {STATE: with_floor(waiting, observed=["0" * 64])}
+    observed["untracked"] = {POLICY: policy}
+    yield case("observed-edit-nothing-pending",
+               "a recorded floor with only observed edited commits nothing", observed)
+
+    undigested = json.loads(waiting)
+    del undigested[FLOOR]["digest"]
+    repo = committed_floor()
+    repo["unstaged"] = {STATE: dump(undigested)}
+    yield case("record-without-digest", "a recorded floor without its digest is refused with its code", repo)
+
+    plain = {"schema_version": 1, "work_items": json.loads(completed)["work_items"]}
+    no_floor = copy.deepcopy(records)
+    del no_floor["untracked"]
+    no_floor["commits"] = [{"id": "c0", "message": "complete\n", "files": {STATE: dump(plain)}}]
+    repo = copy.deepcopy(no_floor)
+    repo["unstaged"] = {STATE: dump(plain | {FLOOR: {
+        "policy": {"x": 1}, "digest": "0" * 64, "recorded_at": "t", "observed": []}})}
+    yield case("record-malformed-policy", "a waiting floor whose policy is malformed is refused with its code", repo)
+
+    looser_than_broken = copy.deepcopy(broken)
+    looser_than_broken[FLOOR] = json.loads(completed)[FLOOR]
+    repo = copy.deepcopy(records)
+    del repo["untracked"]
+    repo["commits"].append({"id": "bad", "files": {STATE: dump(broken)}, "message": "malformed floor\n"})
+    repo["unstaged"] = {STATE: dump(looser_than_broken)}
+    yield case("provenance-failed", "a failed provenance is refused although a valid floor waits", repo)
+    repo = copy.deepcopy(repo)
+    repo["staged"] = {"x.txt": "x"}
+    yield case("provenance-failed-dirty-index",
+               "a failed provenance is refused with its code before the index check", repo)
+
+    built = derive("git5f-floor-pending-floor-not-virtual-observed-stricter",
+                   "git5f-floor-pending-floor-not-virtual-dirty-index",
+                   "a floor that is not the computed one is refused before the index check")
+    built["repo"]["staged"] = {"x.txt": "x"}
+    yield built
+
     for name, description, step in (
             ("state-missing", "no state file", {"remove": STATE}),
             ("state-not-json", "a state file that is not JSON", {"write": STATE, "text": "{nope"}),
@@ -166,6 +205,13 @@ def floor_cases():
     for side in ("python", "rust"):
         two["argv"][side][-4:] = ["--commit-gate-policy-floor", "a", "--acceptance-gate", "b"]
     yield two
+    for flag in ("--plan-review-publication-status", "--finding-dispositions", "--satisfy-acceptance",
+                 "--write-findings-record"):
+        other = derive("git5g3-cli-two-of-the-group", f"git5g3-cli-floor-with-{flag[2:]}",
+                       f"--commit-gate-policy-floor is exclusive with {flag}")
+        for side in ("python", "rust"):
+            other["argv"][side][-4:] = ["--commit-gate-policy-floor", "a", flag, "b"]
+        yield other
 
 
 # -- the pending APPLYING_REVIEW_FEEDBACK commit ----------------------------------------------

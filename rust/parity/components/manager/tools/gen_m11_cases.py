@@ -122,6 +122,7 @@ def schema():
     errors("thresholds-unknown", changed(GOOD, thresholds={"Archives": 1, "ttl_days": 3, "it's": 1, "archives": 1}))
     for label, days in {"highest": 3650, "above": 3651, "true": True, "float": number("1.5"), "text": "30"}.items():
         errors(f"age-only-{label}", {"schema_version": 1, "mode": "cleanup", "thresholds": {"finished_max_age_days": days}})
+    errors("age-only-above-off", {"schema_version": 1, "mode": "off", "thresholds": {"finished_max_age_days": 3651}})
     errors("unknown-keys", changed(GOOD, extra=1, Mode="off", **{"\u00e9\u2028": 1, "k" * 41: 1}))
     errors("all", {"zz": 1, "schema_version": 2, "mode": "x", "thresholds": {"a": 1, "archives": 0}, "unattended": 1,
                    "aa": 1})

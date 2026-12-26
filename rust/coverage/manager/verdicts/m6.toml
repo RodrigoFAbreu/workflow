@@ -13,7 +13,7 @@ evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates
 
 ["test_compatibility.py::TestPartialClone"]
 verdict = "mirrored"
-reason = "an ordinary repository, each partial-clone marker, a failed detection and the skipped reads: the m6-read-git-calls, m6-read-partial-*, m6-detect-partial-* and m6-read-git-fails-partial* cases"
+reason = "an ordinary repository, each partial-clone marker, a detection that fails or runs past its time, and the skipped reads: the m6-read-git-calls, m6-read-partial-*, m6-detect-partial-* and m6-read-git-fails-partial* cases; that no status and no log is started: the Git calls in m6-read-partial-git-calls and m6-read-partial-detection-*"
 evidence = ["rust/parity/components/manager/tools/gen_m6_cases.py", "rust/crates/workflow-manager/src/compatibility.rs"]
 
 ["test_compatibility.py::TestRunGit"]

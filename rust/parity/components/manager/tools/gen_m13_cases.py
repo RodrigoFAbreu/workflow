@@ -452,6 +452,7 @@ def audit_cases():
         "own-modes-stay": [*earlier, *m12.step("chmod", AUDIT, "644"), *m12.step("chmod", STATE, "755")],
         "folder-through-a-link": [*m12.step("mkdir", "disk"), *m12.step("mkdir", "user/.local/state"),
                                   *m12.step("link", STATE, "../../../disk")],
+        "folder-above-open-to-all": [*m12.step("mkdir", "user/.local/state"), *m12.step("chmod", "user/.local/state", "777")],
         **{f"umask-{mask}": m12.step("umask", mask) for mask in ("000", "077", "277")},
     }
     for label, change in accepted.items():

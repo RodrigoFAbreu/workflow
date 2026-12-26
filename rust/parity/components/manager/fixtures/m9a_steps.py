@@ -47,13 +47,13 @@ ADAPTER = HERE.parent / "adapters/manager_cli.py"
 RECORD = "target/.workflow-manager/installation.json"
 MOMENT = "2000-01-01T00:00:00Z"
 
-#: The retention script of a release: it says in runs.log that it ran and prints report.json.
+#: The retention script of a release: it says in runs.log how it was called and prints report.json.
 SCRIPT = """import sys
 from pathlib import Path
 
 root = Path(sys.argv[sys.argv.index("--repo-root") + 1])
 with open(root.parent / "runs.log", "a") as log:
-    log.write("the release's script ran: %s\\n" % sys.argv[1])
+    log.write("the release's script ran: %s\\n" % " ".join(sys.argv[1:]).replace(str(root), "ROOT"))
 sys.stdout.write((root / "report.json").read_text("utf-8"))
 """
 

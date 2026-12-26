@@ -1,6 +1,6 @@
 //! Port slice P1: `src/protocol_catalogue.rs` against the frozen Python
-//! (`scripts/workflow_protocol.py`, imported live by the generator). Skipped with a message when
-//! the Python source or `python3` is absent.
+//! (`scripts/workflow_protocol.py`, imported live by the generator). The tests need `python3` and
+//! the frozen scripts, and fail without them: the coverage ledger names them as a class's proof.
 //!
 //! Three checks: the committed file is what the generator prints; the generator's own
 //! `--verify` (sizes, `covers`, `AUTOMATIC_EMISSIONS` recomputed, the committed file against the
@@ -24,36 +24,23 @@ fn repo() -> PathBuf {
         .unwrap()
 }
 
-fn generate(arg: &str) -> Option<(bool, Vec<u8>)> {
-    let root = repo();
-    let scripts = frozen::scripts()?;
-    if !scripts.join("workflow_protocol.py").exists() {
-        eprintln!(
-            "skipped: workflow_protocol.py not found in {}",
-            scripts.display()
-        );
-        return None;
-    }
-    match Command::new("python3")
+fn generate(arg: &str) -> (bool, Vec<u8>) {
+    let scripts = frozen::scripts().expect("the frozen Python scripts and python3");
+    let module = scripts.join("workflow_protocol.py");
+    assert!(module.exists(), "{} is missing", module.display());
+    let output = Command::new("python3")
         .env("PYTHONDONTWRITEBYTECODE", "1")
         .env("PYTHONHASHSEED", "0")
-        .arg(root.join("rust/codegen/gen_workflow_protocol_catalogue.py"))
+        .arg(repo().join("rust/codegen/gen_workflow_protocol_catalogue.py"))
         .arg(arg)
         .output()
-    {
-        Ok(o) => Some((o.status.success(), o.stdout)),
-        Err(e) => {
-            eprintln!("skipped: python3 not runnable: {e}");
-            None
-        }
-    }
+        .expect("python3 runs");
+    (output.status.success(), output.stdout)
 }
 
 #[test]
 fn catalogue_is_the_generated_one() {
-    let Some((ok, out)) = generate("--print") else {
-        return;
-    };
+    let (ok, out) = generate("--print");
     assert!(ok);
     let committed =
         std::fs::read(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("src/protocol_catalogue.rs"))
@@ -66,9 +53,7 @@ fn catalogue_is_the_generated_one() {
 
 #[test]
 fn generator_verify_passes() {
-    let Some((ok, out)) = generate("--verify") else {
-        return;
-    };
+    let (ok, out) = generate("--verify");
     assert!(ok, "{}", String::from_utf8_lossy(&out));
 }
 
@@ -163,9 +148,7 @@ fn compiled() -> Value {
 
 #[test]
 fn compiled_tables_equal_the_live_module() {
-    let Some((ok, out)) = generate("--json") else {
-        return;
-    };
+    let (ok, out) = generate("--json");
     assert!(ok);
     let live: Value = serde_json::from_slice(&out).unwrap();
     let mine = compiled();
