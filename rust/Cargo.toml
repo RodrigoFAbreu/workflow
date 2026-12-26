@@ -15,6 +15,11 @@ version = "0.0.0"
 edition = "2021"
 publish = false
 
+# Every comparison with Python runs a debug build. A release build keeps its overflow checks, so that
+# a number that does not fit stops the program and never wraps to a wrong value.
+[profile.release]
+overflow-checks = true
+
 [workspace.dependencies]
 serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
 sha2 = "=0.10.9"

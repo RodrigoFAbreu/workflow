@@ -52,8 +52,9 @@ options:
 `-h` is the one short option of the binary, an exception to the grammar's long-form-only rule (A2-INV section 1.1). It is kept as
 argparse's own alias of `--help`, which every pass-through user already types; no other short option is added.
 
-The version line is `workflow_core::version_line("workflow", CARGO_PKG_VERSION)`: `workflow 0.0.0` plus a newline while the workspace
-version is the placeholder. A release that stamps a version changes `wcli-top-bare` and `wcli-top-version`.
+The version line is `workflow <release version>` plus a newline, where the version is what the build got in
+`WORKFLOW_RELEASE_VERSION`. A build without it prints `workflow development build`, as the Rust Manager does. The cases
+`wcli-top-bare` and `wcli-top-version` record a build without a version.
 
 ### Usage errors
 
