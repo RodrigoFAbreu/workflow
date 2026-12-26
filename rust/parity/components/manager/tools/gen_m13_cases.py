@@ -464,6 +464,13 @@ def audit_cases():
             ["move", "b:t\\xe9", "target"]), *KEPT])
 
 
+def home_cases():
+    """The refusal of a HOME that is no absolute path has its line in the audit file, which is below that HOME too."""
+    both("home-relative", [*world(2, OLD_ONES), "--env", "HOME=user"], defect="DIV-HOME-NOT-ABSOLUTE")
+    command("home-relative-state-elsewhere", TEXT, [*world(2, OLD_ONES), "--env", "HOME=user", "--env",
+                                                    "XDG_STATE_HOME={CWD}/state"], defect="DIV-HOME-NOT-ABSOLUTE")
+
+
 def no_room_cases():
     """The line that follows the call fails."""
     room = {"before": [["no-room"]]}
@@ -528,7 +535,7 @@ def outside_cases():
 def build():
     FOUND.clear()
     for make in (selection_cases, difference_cases, phase_cases, place_cases, run_cases, stop_cases, authority_cases,
-                 audit_cases, no_room_cases, outside_cases, real_cases):
+                 audit_cases, home_cases, no_room_cases, outside_cases, real_cases):
         make()
     return {name: json.dumps(spec, indent=1) + "\n" for name, spec in FOUND.items()}
 

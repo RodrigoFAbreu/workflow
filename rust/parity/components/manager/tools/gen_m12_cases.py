@@ -470,6 +470,14 @@ def refusal_cases():
         command(f"refused-{label}-unmanaged", ["target", *arguments], ["--target", "plain", *quiet])
 
 
+def home_cases():
+    """A HOME that is no absolute path, and an empty one."""
+    for label, arguments in (("", ["target"]), ("-confirmed", ["target", "--confirm", OF_TWO])):
+        command(f"home-relative{label}", arguments, [*installed(TWO), "--env", "HOME=home", "--listed", "target"],
+                defect="DIV-HOME-NOT-ABSOLUTE")
+    command("home-empty", ["target", "--confirm", OF_TWO], [*installed(TWO), "--env", "HOME=", "--listed", "target"])
+
+
 def marking(name, answer="cat"):
     return f"#!/bin/sh\necho {name} >> ../marks\n{answer}\n"
 
@@ -707,7 +715,7 @@ def real_cases():
 
 def build():
     FOUND.clear()
-    for make in (small_cases, plan_cases, sentence_cases, preflight_cases, run_cases, refusal_cases, program_cases,
+    for make in (small_cases, plan_cases, sentence_cases, preflight_cases, run_cases, refusal_cases, home_cases, program_cases,
                  preview_cases, confirmed_cases, real_cases):
         make()
     return {name: json.dumps(spec, indent=1) + "\n" for name, spec in FOUND.items()}
