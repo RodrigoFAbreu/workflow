@@ -2,7 +2,7 @@
 
 ["test_bootstrap.py::TestReleaseResolution"]
 verdict = "mirrored"
-reason = "the pins, the cache, --release-dir and unpublished releases through the commands: the m9b-bootstrap-pins*, -broken-cache, -unreachable, -release-dir-*, -release-cache and m9b-sequence-*pins*/-older-reports cases, and the m9a-releases-* and m9a-*-record-unpublished cases"
+reason = "the pins, the cache, --release-dir and unpublished releases through the commands: the m9b-bootstrap-pins*, -broken-cache, -unreachable, -release-dir-*, -release-cache and m9b-sequence-*pins*/-older-reports cases, the m9a-releases-* and m9a-*-record-unpublished cases, m9b-verify-broken-cache-twice (the second verify is quiet) and m9a-status-record-source-* (a record without a source)"
 evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/tools/gen_m9a_cases.py"]
 
 ["test_bootstrap.py::TestManagerRootAlias"]
@@ -17,7 +17,7 @@ evidence = ["rust/crates/workflow-manager/tests/no_upstream_checkout.rs", "rust/
 
 ["test_bootstrap.py::TestBootstrapDoesNotClobberTheRepositorysOwnFiles"]
 verdict = "mirrored"
-reason = "every collision with and without force for bootstrap and update, through the functions and the commands: the m5-collision-*, m9b-bootstrap-way-*, m9b-bootstrap-force-* and m9b-update-*in-the-way* cases"
+reason = "every collision with and without force for bootstrap and update, through the functions and the commands: the m5-collision-*, m9b-bootstrap-way-*, m9b-bootstrap-force-* and m9b-update-*in-the-way* cases, and m9b-update-gitignore-folder for a folder at .gitignore"
 evidence = ["rust/parity/components/manager/tools/gen_m9b_cases.py", "rust/parity/components/manager/tools/gen_m5_cases.py"]
 
 ["test_operator_ux.py::TestRefusals"]

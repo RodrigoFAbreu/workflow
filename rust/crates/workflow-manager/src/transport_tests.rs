@@ -406,3 +406,143 @@ fn an_expired_read_ends_in_time_and_hangs_up() {
         );
     }
 }
+
+/// A server that answers its connections one after the other, each with parts that it sends after
+/// a wait of so many milliseconds. It then waits for the client to hang up, and the thread says
+/// of each connection whether that happened.
+fn in_turn(answers: Vec<Vec<(u64, String)>>) -> (SocketAddr, JoinHandle<Vec<bool>>) {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let address = listener.local_addr().unwrap();
+    let thread = std::thread::spawn(move || {
+        let serve = |parts: Vec<(u64, String)>| {
+            let (mut stream, _) = listener.accept().unwrap();
+            for (wait, part) in parts {
+                std::thread::sleep(Duration::from_millis(wait));
+                let _ = stream.write_all(part.as_bytes());
+            }
+            stream
+                .set_read_timeout(Some(Duration::from_millis(20)))
+                .unwrap();
+            let begun = Instant::now();
+            while begun.elapsed() < Duration::from_secs(30) {
+                match stream.read(&mut [0; 4096]) {
+                    Ok(0) => return true,
+                    Ok(_) => {}
+                    Err(e) => {
+                        if !matches!(e.kind(), IoErrorKind::WouldBlock | IoErrorKind::Interrupted) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            false
+        };
+        answers.into_iter().map(serve).collect()
+    });
+    (address, thread)
+}
+
+/// The answer that leads to the page of this number.
+fn moved(number: usize) -> String {
+    format!("HTTP/1.1 302 Found\r\nLocation: /{number}\r\nContent-Length: 0\r\n\r\n")
+}
+
+/// Redirects, headers and body share one deadline: a bound for each of them would let these reads
+/// last 3.5 seconds.
+#[test]
+fn one_deadline_covers_a_slow_start_and_the_silence_after_it() {
+    let late = "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nhel".to_owned();
+    for (shown, answers) in [
+        (
+            "a redirect, then silence",
+            vec![vec![(0, moved(1))], vec![]],
+        ),
+        (
+            "a slow redirect, then silence",
+            vec![vec![(1500, moved(1))], vec![]],
+        ),
+        (
+            "late headers and a body that stops",
+            vec![vec![(1500, late)]],
+        ),
+    ] {
+        let hops = answers.len();
+        let (address, server) = in_turn(answers);
+        let transport = plain();
+        let begun = Instant::now();
+        let deadline = Deadline::after(Duration::from_secs(2));
+        let error = transport
+            .read(
+                &format!("http://{address}/x"),
+                1 << 20,
+                Some(&deadline),
+                None,
+            )
+            .unwrap_err();
+        let elapsed = begun.elapsed();
+        assert!(
+            matches!(error, SourceError::Discovery(e) if e.expired),
+            "{shown}"
+        );
+        assert!(elapsed >= Duration::from_secs(2), "{shown}: {elapsed:?}");
+        assert!(
+            elapsed < Duration::from_millis(3250),
+            "{shown}: {elapsed:?}"
+        );
+        // For a machine so slow that the last request never connected.
+        drop(TcpStream::connect(address));
+        assert_eq!(
+            server.join().unwrap(),
+            vec![true; hops],
+            "{shown}: a connection was left open"
+        );
+        drop(transport);
+    }
+}
+
+/// So is the connection of a read that ended well or was refused, at every step of a redirect,
+/// while the transport lives on.
+#[test]
+fn a_read_that_did_not_expire_hangs_up_too() {
+    let redirects = |count: usize, last: &str| -> Vec<Vec<(u64, String)>> {
+        let mut answers: Vec<_> = (0..count).map(|number| vec![(0, moved(number))]).collect();
+        answers.push(vec![(0, last.to_owned())]);
+        answers
+    };
+    for (shown, answers, cap, kind) in [
+        ("a good read", redirects(0, OK), 5, None),
+        (
+            "an oversize body",
+            redirects(0, OK),
+            4,
+            Some("source-response"),
+        ),
+        ("a redirected read", redirects(1, OK), 5, None),
+        ("five redirects", redirects(5, OK), 5, None),
+        (
+            "a sixth redirect",
+            redirects(5, &moved(5)),
+            5,
+            Some("fetch-url"),
+        ),
+    ] {
+        let hops = answers.len();
+        let (address, server) = in_turn(answers);
+        let transport = plain();
+        let deadline = Deadline::after(Duration::from_secs(20));
+        let url = format!("http://{address}/x");
+        match (transport.read(&url, cap, Some(&deadline), None), kind) {
+            (Ok(read), None) => assert_eq!(read, b"hello", "{shown}"),
+            (Err(SourceError::Unavailable(error)), Some(_)) => {
+                assert_eq!(error.kind, kind, "{shown}")
+            }
+            (other, _) => panic!("{shown}: {other:?}"),
+        }
+        assert_eq!(
+            server.join().unwrap(),
+            vec![true; hops],
+            "{shown}: a connection was left open"
+        );
+        drop(transport);
+    }
+}

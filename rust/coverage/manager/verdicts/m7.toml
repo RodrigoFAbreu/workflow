@@ -23,7 +23,7 @@ evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/crates
 
 ["test_compatibility.py::TestHazardV240001"]
 verdict = "mirrored"
-reason = "protected paths by stage, phase and item type, removals, the fallback rule and the old-target warning: the m7-report-hazard* and m7-edges-* cases"
+reason = "protected paths by stage, phase and item type, an update that only merges files, removals, the fallback rule and the old-target warning: the m7-report-hazard* and m7-edges-* cases"
 evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/crates/workflow-manager/src/compatibility/report.rs"]
 
 ["test_compatibility.py::TestUnclassifiedPaths"]
@@ -53,7 +53,7 @@ evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/parity
 
 ["test_compatibility.py::TestMiscFindings"]
 verdict = "mirrored"
-reason = "dirty tree, worktrees, new-work-only notes, the refusals, the unverified-release note, headlines and exit codes: the m7-report-*, m7-damaged-* and m7-edges-* cases, and m6-recorded-release-*"
+reason = "dirty tree (m7-report-dirty), worktrees, new-work-only notes, the refusals, the unverified-release note with its command for a target with a space (m7-report-spaced-target-unresolved), headlines and exit codes: the m7-report-*, m7-damaged-* and m7-edges-* cases; recorded releases that are no version: m6-recorded-release-* and m6-strict-version-*"
 evidence = ["rust/parity/components/manager/tools/gen_m7_cases.py", "rust/parity/components/manager/tools/gen_m6_cases.py"]
 
 ["test_compatibility.py::TestReportText"]

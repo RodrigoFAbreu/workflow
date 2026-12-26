@@ -440,6 +440,9 @@ def stream_cases():
              defect="DIV-CLOSED-STDERR")
     case("status-record-source-text", ["status", "target"], pins=PINS,
          setup=[*INSTALLED, *step("record", {"source": "a text"})])
+    for label, source in (("null", None), ("empty", {})):
+        case(f"status-record-source-{label}", ["status", "target"], pins=PINS,
+             setup=[*INSTALLED, *step("record", {"source": source})])
     difference_cases()
 
 

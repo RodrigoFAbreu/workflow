@@ -1,0 +1,25 @@
+{
+  "id": "git5g3-cli-floor-with-write-findings-record",
+  "kind": "cli",
+  "description": "--commit-gate-policy-floor is exclusive with --write-findings-record",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--commit-gate-policy-floor",
+      "a",
+      "--write-findings-record",
+      "b"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--commit-gate-policy-floor",
+      "a",
+      "--write-findings-record",
+      "b"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

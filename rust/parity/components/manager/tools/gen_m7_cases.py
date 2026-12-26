@@ -155,6 +155,9 @@ def repositories():
     several("hazard", world, *[read(move(v, writes=WRITES, removals=["scripts/gone.py"]))
                                for v in ("2.5.1", "2.6.0", "2.4.0", "2.12.0")],
             read(move(None, writes=WRITES)), read(move("2.12.0")))
+    several("hazard-merge-only", managed({"p": entry()}, artifacts("p", {"excluded_paths": ["CLAUDE.md"]},
+                                                                   {"protected_paths": ["CLAUDE.md"]})),
+            read(move("2.12.0", writes=["CLAUDE.md"])), read(move("2.12.0", writes=[".gitignore"])))
     several("hazard-first-five", managed({"p": entry(), "r": entry()}, artifacts("p", {}, {"protected_prefixes": ["d/"]})),
             read(move("2.12.0", writes=[f"d/{n}" for n in range(8)] + [f"scripts/{n}" for n in range(5)])))
     legacy = {"act": entry("LEGACY_READY"), "kid": entry("IMPLEMENTING", parent_work_item_id="par"),
@@ -170,7 +173,7 @@ def repositories():
     for label, extra in (("no-policy", []), ("policy", [["json", f"t/{POLICY}", {}]])):
         several(f"gates-{label}", managed(gated, *extra, version="2.7.0"),
                 *[read(move(v)) for v in ("2.7.0", "2.8.0", "2.12.0", "2.6.0")])
-    several("dirty", managed({}, ["repo", "t", "one"], ["write", "t/new", "x"], version="2.5.0"),
+    several("dirty", [*managed({}, version="2.5.0"), ["write", "t/new", "x"]],
             read(move("2.6.0")), read(move("2.6.0", target_arg="-t x")))
     several("worktrees", managed({}, ["repo", "t", "one"], ["git", "t", "worktree", "add", "-q", "../other"],
                                  version="2.5.1"),
@@ -186,6 +189,8 @@ def repositories():
             read(move("2.12.0")))
     several("spaced-target", managed({}, target="a b"), read(move("2.12.0"), "a b"),
             read(move("2.3.1", target_arg="./a b/"), "a b"))
+    several("spaced-target-unresolved", managed({}, target="a b"),
+            read(move("2.12.0", installed_resolved=False), "a b"))
     weird = "a b;$(x)'&*"
     several("quoted-target", managed({"a": entry("LEGACY_READY")}, target=weird), read(move("2.12.0"), weird),
             read(move("2.3.1"), weird))

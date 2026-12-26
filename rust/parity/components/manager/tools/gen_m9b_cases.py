@@ -178,6 +178,7 @@ def updates():
     add("in-the-way", [*OLD, *step("write", "target/.claude/commands/parity-review.md", "mine\n")])
     add("in-the-way-force", [*OLD, *step("write", "target/.claude/commands/parity-review.md", "mine\n")],
         after=["--force"])
+    add("gitignore-folder", [*OLD, *step("remove", "target/.gitignore"), *step("mkdir", "target/.gitignore")], after=["--force"])
     add("folder-in-the-way", [*OLD, *step("mkdir", "target/.claude/commands/parity-review.md")], after=["--force"])
     add("file-link", [*OLD, *link("scripts/parity_state.py", "../../outside")])
     add("file-link-force", [*OLD, *link("scripts/parity_state.py", "../../outside")], after=["--force"])
@@ -236,7 +237,7 @@ def updates():
 
 TARGETS = {"quoted": "my 'own' target", "nonutf8": "b:t\\xff", "unmanaged-newline": "two\nlines"}
 #: Updates that refuse: the real run is checked to change nothing too.
-REFUSED = ("edited", "edited-leaving", "in-the-way", "folder-in-the-way", "file-link", "file-link-force",
+REFUSED = ("edited", "edited-leaving", "in-the-way", "folder-in-the-way", "gitignore-folder", "file-link", "file-link-force",
            "folder-link", "folder-link-git", "unmanaged", "unmanaged-named", "absent", "record-broken",
            "record-not-object", "record-without-fields", "record-newer-schema", "record-null", "record-number",
            "record-boolean", "record-word", "record-empty", "record-list", "record-above",
@@ -491,7 +492,10 @@ def release_cases():
          [*PLAIN, *then("run", "update", "target"), *verify], PINS)
     offline = ["--cache", "90.1.0", "--target", "plain"]
     boot("pins-offline", [*offline, *verify, *then("run", "releases")])
-    boot("broken-cache", [*PLAIN, *step("append", "cache/90.2.0/tree/manifest.json", " "), *verify])
+    damaged = step("append", "cache/90.2.0/tree/manifest.json", " ")
+    boot("broken-cache", [*PLAIN, *damaged, *verify])
+    # The fetched release replaces the damaged one: only the first of two commands says so.
+    case("verify-broken-cache-twice", ["verify", "target"], [*NEW, *damaged, *verify], PINS)
     # The copy of the cached release ends within its first file.
     case("bootstrap-cache-copy-cut-short", ["bootstrap", "target"], [*PLAIN, "--file-limit", "512"], PINS,
          normalize=[{"name": "temporary-name", "where": "stderr:re:discarding cache entry"}])

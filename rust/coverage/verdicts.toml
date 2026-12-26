@@ -19,16 +19,16 @@ verdict = "function-covered"
 reason = "not the protocol class of that name the port documents cite (their line numbers are workflow_protocol_test.py's); it calls wp.run and wp.state_identity and runs the adoption and floor through the module's PolicyRepo helpers"
 
 ["workflow_protocol_test.py::TestAllHumanEquivalence"]
-verdict = "mirrored"
-reason = "slice P9b mirrors its scenarios on the current side (docs/protocol/p9b.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list)"
+verdict = "function-covered"
+reason = "for the current version, a case for each decision its scenarios reach (slice P9b's matrix, verifyfile and describe families, and P7's cases); not covered: what the class is named for, that the 2.7.0 module answers the same, since that compares two versions of the Python (P9b's Not mirrored list)"
 
 ["workflow_protocol_test.py::TestEquivalenceAgainstV280"]
 verdict = "mirrored"
-reason = "slice P9b mirrors its scenarios on the current side; its comparison with the 2.8.0 module is Python against older Python and stays Python (P9b's Not mirrored list)"
+reason = "partly mirrored: for the current version, a case for each decision its scenarios reach (slice P9b's matrix and v280 families); not covered: that the 2.8.0 module answers the same, since that compares two versions of the Python (P9b's Not mirrored list)"
 
 ["workflow_protocol_test.py::TestUpdateSimulation27To28"]
-verdict = "mirrored"
-reason = "slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list)"
+verdict = "function-covered"
+reason = "after the update, next-action for the 15 items without a policy file (the protocol-p9b-update-nofile-*-next cases) and with the all-human file (protocol-p9b-update-human-*-next), and the item that waits for its flows (protocol-p9b-update-acceptance-38e-next); not covered: what the published 2.7.0 does with the new state (test_2_7_0_reads_the_new_state_and_takes_a_policy_satisfied_gate and its neighbour), which runs an older version of the Python"
 
 ["workflow_protocol_test.py::TestRaisingConditions"]
 verdict = "mirrored"
@@ -383,12 +383,12 @@ verdict = "mirrored"
 reason = "cases g2-copy-containment (listed paths and changed symlinks) and g2-copy-symlinked-directory (a tracked file below a symlinked directory, a link to a directory, a listed glob name)"
 
 ["workflow_integration_test.py::TestGoverningVersionSweepEarlyCommandConformance"]
-verdict = "mirrored"
-reason = "the generator's checks: cases g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep (the order); its other methods check command and document text, which no case covers"
+verdict = "exempt-candidate"
+reason = "command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep"
 
 ["workflow_integration_test.py::TestDeclarationCoverageEarlyCommandConformance"]
-verdict = "mirrored"
-reason = "the generator's checks: cases g2-plan-declaration and g2-plan-sweep-before-declaration (the order); its other methods check command and document text, which no case covers"
+verdict = "exempt-candidate"
+reason = "command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-declaration and g2-plan-sweep-before-declaration"
 
 # -- Sequences, locks and the retention archive, recorded or tested one by one.
 
@@ -414,11 +414,11 @@ reason = "its own two tests only skip (the stand-in pin runs once, on the proces
 
 ["workflow_protocol_test.py::TestCommandAgreement"]
 verdict = "mirrored"
-reason = "the w4b-guards-automatic-rows cases walk each automatic row and run its command guard; the other three tests check the test's own table and the command text"
+reason = "partly mirrored: the w4b-guards-automatic-rows-* cases walk each automatic row and run its command guard; not covered: two tests of the command text (D-033 keeps them) and one of the test's own table"
 
 ["workflow_gate_policy_test.py::TestCommitFloorCommand"]
 verdict = "mirrored"
-reason = "git_transitions_5f_policy::tests::a_waiting_floor_looser_than_heads_is_refused_before_anything_is_staged; no public input reaches the refusal, so it replaces virtual_floor as the Python test does"
+reason = "the git5f-floor-cli-* cases (what is committed, what is refused with which code, with and without a foreign path in the index), git5f-floor-pending-* (the floor against the computed one) and git5g3-cli-floor-* (its flag beside each other flag of the group); a_waiting_floor_looser_than_heads_is_refused_before_anything_is_staged (git_transitions_5f_policy::tests) for the one refusal no input reaches, where virtual_floor is replaced as in the Python test; not covered: its tests of the command text (D-033 keeps them)"
 
 ["workflow_state_completion_obligations_test.py::RetentionReport"]
 verdict = "mirrored"

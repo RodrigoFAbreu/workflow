@@ -17,7 +17,7 @@ evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
 
 ["test_retention_policy.py::TestAgeKey"]
 verdict = "mirrored"
-reason = "the age key's limits, digest and description: the m11-errors-age-only-*, m11-errors-thresholds-*, m11-digest-* and m11-describe-* cases"
+reason = "the age key's limits (its own error alone while the mode is off: m11-errors-age-only-above-off), digest and description: the m11-errors-age-only-*, m11-errors-thresholds-*, m11-digest-* and m11-describe-* cases"
 evidence = ["rust/parity/components/manager/tools/gen_m11_cases.py"]
 
 ["test_retention_policy.py::TestBlockLastLine"]

@@ -24,8 +24,8 @@ reason = "the dry run names the real update's changes for every verb, changes no
 evidence = ["rust/parity/components/manager/cases/m9b-both-added", "rust/parity/components/manager/cases/m9b-both-removed", "rust/parity/components/manager/cases/m9b-both-updated", "rust/parity/components/manager/cases/m9b-both-fixed", "rust/parity/components/manager/cases/m9b-both-created", "rust/parity/components/manager/cases/m9b-both-appended", "rust/parity/components/manager/cases/m9b-both-replaced", "rust/parity/components/manager/cases/m9b-both-prepended", "rust/parity/components/manager/cases/m9b-dry-edited", "rust/parity/components/manager/cases/m9b-update-edited", "rust/parity/components/manager/cases/m9b-dry-edited-force", "rust/parity/components/manager/cases/m9b-dry-in-the-way", "rust/parity/components/manager/cases/m9b-update-in-the-way", "rust/parity/components/manager/cases/m9b-dry-unmanaged", "rust/parity/components/manager/cases/m9b-dry-named-unpublished", "rust/parity/components/manager/cases/m9b-update-named-unpublished", "rust/parity/components/manager/cases/m15-dry-unresolvable-drift", "rust/parity/components/manager/cases/m9a-help-doctor-80", "rust/parity/components/manager/cases/m9a-help-update-80"]
 
 ["test_doctor_cli.py::TestPrintedCommandExtractor"]
-verdict = "mirrored"
-reason = "the one scenario about the product, the inline inspection commands of a real report, is the same report compared byte for byte; the other three test the test module's own command extractor"
+verdict = "function-covered"
+reason = "one of its four tests is about the product: the inline inspection commands of a real report, compared byte for byte in the m15-printed-* cases and m15-retired-config-missing; the other three test the test module's own command extractor and have no counterpart"
 evidence = ["rust/parity/components/manager/cases/m15-retired-config-missing", "rust/parity/components/manager/cases/m15-printed-partial-clone"]
 
 ["test_doctor_cli.py::TestPrintedCommands"]

@@ -10,9 +10,9 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::sync::OnceLock;
 
-/// The frozen `scripts/` directory, or `None` (the caller skips, loudly) when `python3` is not
-/// runnable or, outside CI, when the oracle cannot be resolved (offline with an empty cache, for
-/// example). Under CI an unresolvable oracle fails the test.
+/// The frozen `scripts/` directory. Without a runnable `python3`, or when the oracle cannot be
+/// resolved (offline with an empty cache, for example), the test fails under CI; elsewhere this is
+/// `None` and the caller skips, loudly.
 #[allow(dead_code)]
 pub fn scripts() -> Option<PathBuf> {
     static DIR: OnceLock<Option<PathBuf>> = OnceLock::new();
@@ -29,22 +29,24 @@ fn resolve() -> Option<PathBuf> {
     {
         Ok(o) => o,
         Err(e) => {
-            eprintln!("skipped: python3 not runnable: {e}");
-            return None;
+            return unavailable(&format!("python3 not runnable: {e}"));
         }
     };
     if !out.status.success() {
-        let msg = format!(
+        return unavailable(&format!(
             "the frozen Python is unavailable (rust/parity/oracle.py scripts-dir): {}",
             String::from_utf8_lossy(&out.stderr).trim()
-        );
-        let ci = ["CI", "GITHUB_ACTIONS"]
-            .iter()
-            .any(|k| std::env::var(k).as_deref() == Ok("true"));
-        assert!(!ci, "{msg}");
-        eprintln!("skipped: {msg}");
-        return None;
+        ));
     }
     let dir = String::from_utf8(out.stdout).expect("the scripts directory is UTF-8");
     Some(PathBuf::from(dir.trim_end_matches('\n')))
+}
+
+fn unavailable(msg: &str) -> Option<PathBuf> {
+    let ci = ["CI", "GITHUB_ACTIONS"]
+        .iter()
+        .any(|k| std::env::var(k).as_deref() == Ok("true"));
+    assert!(!ci, "{msg}");
+    eprintln!("skipped: {msg}");
+    None
 }

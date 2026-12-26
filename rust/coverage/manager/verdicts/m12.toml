@@ -52,8 +52,8 @@ evidence = ["rust/parity/components/manager/cases/m9a-help-retention-cleanup-200
 
 ["test_retention_run.py::TestSentence"]
 verdict = "mirrored"
-reason = "right, wrong, empty, doubled, mixed, old and other sentences, an empty plan and a refusal before the sentence is looked at: the m12-cleanup-sentence-* cases"
-evidence = ["rust/parity/components/manager/cases/m12-confirmations", "rust/parity/components/manager/cases/m12-cleanup-sentence-double", "rust/parity/components/manager/cases/m12-cleanup-sentence-mixed", "rust/parity/components/manager/cases/m12-cleanup-sentence-nothing-planned", "rust/parity/components/manager/cases/m12-cleanup-refused-changed-file-confirmed"]
+reason = "right, wrong, empty, doubled, mixed, old and other sentences, one with the policy's digest, an empty plan and a refusal before the sentence is looked at: the m12-cleanup-sentence-* cases"
+evidence = ["rust/parity/components/manager/cases/m12-cleanup-sentence-of-the-policy", "rust/parity/components/manager/cases/m12-confirmations", "rust/parity/components/manager/cases/m12-cleanup-sentence-double", "rust/parity/components/manager/cases/m12-cleanup-sentence-mixed", "rust/parity/components/manager/cases/m12-cleanup-sentence-nothing-planned", "rust/parity/components/manager/cases/m12-cleanup-refused-changed-file-confirmed"]
 
 ["test_retention_run.py::TestAgeOnlyConfirmedRun"]
 verdict = "mirrored"

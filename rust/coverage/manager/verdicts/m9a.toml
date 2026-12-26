@@ -77,7 +77,7 @@ evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-policy-bo
 
 ["test_retention_alert.py::TestNothingElse"]
 verdict = "mirrored"
-reason = "one report call and an unchanged tree through verify and doctor"
+reason = "one report call with exactly its arguments (the stand-in script logs them all) and an unchanged tree through verify and doctor"
 evidence = ["rust/parity/components/manager/cases/m9a-retention-verify-good", "rust/parity/components/manager/cases/m9a-retention-doctor-policy-both"]
 
 ["test_retention_alert.py::TestAgeStepEndToEnd"]

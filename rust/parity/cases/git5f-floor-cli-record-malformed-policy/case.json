@@ -1,0 +1,34 @@
+{
+  "id": "git5f-floor-cli-record-malformed-policy",
+  "kind": "function",
+  "description": "a waiting floor whose policy is malformed is refused with its code",
+  "function": {
+    "python": "parity_wrappers.g5f_commit_gate_policy_floor_cli",
+    "rust_op": "git.commit_gate_policy_floor_cli",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "message": "complete\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"phase\": \"MILESTONE_COMPLETE\",\n      \"work_item_id\": \"wi\"\n    }\n  }\n}\n"
+        }
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"phase\": \"MILESTONE_COMPLETE\",\n      \"work_item_id\": \"wi\"\n    }\n  },\n  \"gate_policy_floor\": {\n    \"policy\": {\n      \"x\": 1\n    },\n    \"digest\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n    \"recorded_at\": \"t\",\n    \"observed\": []\n  }\n}\n"
+    }
+  }
+}

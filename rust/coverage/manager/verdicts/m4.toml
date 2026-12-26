@@ -12,7 +12,7 @@ evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/crates
 
 ["test_discovery.py::TestAnExpiredReadLeavesNothingBehind"]
 verdict = "mirrored"
-reason = "each stalling server ends as an expired failure (the m4-deadline-* cases), in time and with the connection closed (transport_tests.rs); redirects, the size limit and a refused connection before the deadline: m4-redirect-*, m4-answer-* and m4-refused. The check for worker threads has no counterpart, since the client may use one"
+reason = "each stalling server ends as an expired failure (the m4-deadline-* cases); in transport_tests.rs: one deadline for a redirect, the headers and the body together, and the connection of each hop closed after an expired, good, oversize, redirected or refused read; redirects, the size limit and a refused connection before the deadline: m4-redirect-*, m4-answer-* and m4-refused. The check for worker threads has no counterpart, since the client may use one"
 evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/crates/workflow-manager/src/transport_tests.rs"]
 
 ["test_discovery.py::TestAProxyConnectReplyIsBounded"]
