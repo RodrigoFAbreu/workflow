@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "milestone-9",
+  "work_items": {
+    "milestone-9": {
+      "work_item_type": "product",
+      "work_item_kind": "product",
+      "work_item_id": "milestone-9",
+      "parent_work_item_id": null,
+      "plan_path": "docs/milestones/milestone-9-plan.md",
+      "registry_path": "docs/ai-workflow/registry/milestone-9-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/milestone-9-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "REVISING_PLAN",
+      "plan_revision": 3,
+      "implementation_revision": null,
+      "functional_review_round": null,
+      "base_commit": "3bb3a461eb44ccba92c317392df2284564f1f887",
+      "reviewed_implementation_head": null,
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": "CP1",
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE",
+          "start_commit": "7dad7ba1efc437d61c040b43541f8d770693b8db"
+        }
+      },
+      "current_bundle_id": "5cce74134110f22fabd4fb8233b82964c79147636867bd1dbff17b955a311f14",
+      "plan_approval": {
+        "status": "SUPERSEDED",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+        "approved_review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/milestone-9-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "e66eee88e1d1073562c6cba8b1ae17f8338018bc"
+          },
+          {
+            "path": "docs/ai-workflow/requirements/milestone-9-mapping.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "5826c7551e4b1914180e995c0116e1883a4d57fb"
+          },
+          {
+            "path": "docs/milestones/milestone-9-plan.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "eec608883fe5a35aab9c445df7eaa8b070d6e31b"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "user_confirmation": "I approve milestone-9 at the plan stage",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-12T00:00:00Z"
+      },
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": {
+        "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-12-12T00:00:00Z"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-12-12T00:00:00Z"
+        }
+      },
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 2,
+          "external": 1
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 13,
+      "last_transition": "2026-12-12T00:00:00Z",
+      "feedback_layout": "scoped",
+      "plan_review_binding": {
+        "status": "PUBLISHED",
+        "at": "2026-12-12T00:00:00Z",
+        "consumed": {
+          "review_content_id": "53710c748134b1d5f65b020cb2a984301a42e2e1aad87bc1e8fafdbdfdabe8b6",
+          "plan_revision": 2,
+          "legacy": false
+        },
+        "published": {
+          "review_content_id": "31ccfe76cf28bbed6624083f49230495be375b874fce7a07931065ba93db55a2",
+          "plan_revision": 3
+        },
+        "bound": null
+      },
+      "amendment_history": [
+        {
+          "amendment_id": "0",
+          "requested_at": "2026-12-12T00:00:00Z",
+          "requested_from_phase": "SELF_REVIEWING_IMPLEMENTATION",
+          "reason": "the design changed",
+          "superseded_plan_revision": 1,
+          "superseded_plan_approval": {
+            "status": "CURRENT",
+            "basis": "EXTERNAL_APPROVE",
+            "reviewed_bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+            "approved_review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+            "review_content_manifest": [
+              {
+                "path": "docs/ai-workflow/registry/milestone-9-registry.json",
+                "exists": true,
+                "mode": "100644",
+                "blob": "e66eee88e1d1073562c6cba8b1ae17f8338018bc"
+              },
+              {
+                "path": "docs/ai-workflow/requirements/milestone-9-mapping.json",
+                "exists": true,
+                "mode": "100644",
+                "blob": "5826c7551e4b1914180e995c0116e1883a4d57fb"
+              },
+              {
+                "path": "docs/milestones/milestone-9-plan.md",
+                "exists": true,
+                "mode": "100644",
+                "blob": "eec608883fe5a35aab9c445df7eaa8b070d6e31b"
+              }
+            ],
+            "reviewed_content_commit": null,
+            "legacy_evidence": null,
+            "user_confirmation": "I approve milestone-9 at the plan stage",
+            "waived_guarantees": [],
+            "recorded_at": "2026-12-12T00:00:00Z"
+          },
+          "checkpoints_snapshot": {
+            "CP1": {
+              "status": "COMPLETE",
+              "start_commit": "7dad7ba1efc437d61c040b43541f8d770693b8db"
+            }
+          },
+          "pre_amendment_approval_commit": "7dad7ba1efc437d61c040b43541f8d770693b8db",
+          "resolved_at_plan_revision": null
+        }
+      ],
+      "amendment_base_commit": "279ea40fc2927a5c08eb4f6a302cfb0c9c6f5978",
+      "consumed_plan_review_content_ids": [
+        "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+        "53710c748134b1d5f65b020cb2a984301a42e2e1aad87bc1e8fafdbdfdabe8b6"
+      ]
+    }
+  }
+}

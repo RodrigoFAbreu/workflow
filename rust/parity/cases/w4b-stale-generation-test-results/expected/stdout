@@ -1,0 +1,413 @@
+$ workflow plan route --work-item milestone-9 --work-item-type product --work-item-kind product --plan-path docs/milestones/milestone-9-plan.md --registry-path docs/ai-workflow/registry/milestone-9-registry.json --mapping-path docs/ai-workflow/requirements/milestone-9-mapping.json --plan-revision 1 --base-commit 3bb3a461eb44ccba92c317392df2284564f1f887
+{
+  "active_work_item_id": "milestone-9",
+  "commit": null,
+  "created": true,
+  "governing_workflow_version": "2.2",
+  "ok": true,
+  "phase": "PLANNING",
+  "plan_revision": 1,
+  "result": "routed",
+  "state_changed": true,
+  "state_revision": 1,
+  "step": "plan route",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow plan sync-registry --work-item milestone-9 --checkpoints-file .ai-review/checkpoints.json --requirements-file .ai-review/requirements.json --plan-revision 1 --artifacts write
+exit 0
+$ workflow plan publish --work-item milestone-9 --plan-revision 1
+{
+  "advisories": {
+    "plan_files": "warning: CP1 names no files, so its paths are not checked",
+    "plan_size": null
+  },
+  "commit": null,
+  "ok": true,
+  "phase": "PLANNING",
+  "plan_revision": 1,
+  "record": {
+    "at": "2026-12-12T00:00:00Z",
+    "bound": null,
+    "consumed": null,
+    "published": {
+      "plan_revision": 1,
+      "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba"
+    },
+    "status": "PUBLISHED"
+  },
+  "result": "published",
+  "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+  "state_changed": true,
+  "step": "plan publish",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 1,
+  "result": "context",
+  "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+=== wrote MANIFEST.md (stage: plan) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): 34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba
+bundle_id (write -> recompute -> equal): b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f
+Bundle ready:
+  stage:        plan
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         3bb3a461eb44ccba92c317392df2284564f1f887
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+$ workflow plan bind --work-item milestone-9
+{
+  "binding": {
+    "bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+    "plan_revision": 1,
+    "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba"
+  },
+  "commit": null,
+  "current_bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "result": "bound",
+  "state_changed": true,
+  "step": "plan bind",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- revision 1, bound
+phase: AWAITING_LOCAL_PLAN_REVIEW plan_revision: 1 registry: 1 binding: BOUND
+== the local REVISE and /apply-plan-review
+$ workflow review record-local --work-item milestone-9 --stage plan --verdict-file .ai-review/verdict.md
+{
+  "advisory": null,
+  "audit": null,
+  "bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+  "commit": null,
+  "feedback_path": ".ai-review/milestone-9/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "phase": "REVISING_PLAN",
+  "result": "recorded",
+  "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+  "round": 1,
+  "stage": "plan",
+  "state_changed": true,
+  "step": "review record-local",
+  "verdict": "REVISE",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- revised
+phase: REVISING_PLAN plan_revision: 1 registry: 1 binding: CONSUMED
+$ workflow plan entry --work-item milestone-9 --command apply-plan-review
+{
+  "command": "apply-plan-review",
+  "commit": null,
+  "governing_workflow_version": "2.2",
+  "marker_written": false,
+  "ok": true,
+  "phase": "REVISING_PLAN",
+  "result": "entered",
+  "state_changed": false,
+  "status": {
+    "fresh_review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+    "phase": "REVISING_PLAN",
+    "remedy": "the normal path",
+    "row": "10",
+    "status": "NEEDS_EDIT",
+    "work_item_id": "milestone-9"
+  },
+  "step": "plan entry",
+  "withdrawal": null,
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow review apply-check --work-item milestone-9 --stage plan
+{
+  "acceptance": "bundle",
+  "binding": {
+    "advisory": null,
+    "binding": "content",
+    "bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+    "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba"
+  },
+  "commit": null,
+  "feedback_path": ".ai-review/milestone-9/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "result": "applicable",
+  "stage": "plan",
+  "state_changed": false,
+  "status": {
+    "fresh_review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+    "phase": "REVISING_PLAN",
+    "remedy": "the normal path",
+    "row": "10",
+    "status": "NEEDS_EDIT",
+    "work_item_id": "milestone-9"
+  },
+  "step": "review apply-check",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow plan sync-registry --work-item milestone-9 --checkpoints-file .ai-review/checkpoints.json --requirements-file .ai-review/requirements.json --plan-revision 2 --artifacts write
+exit 0
+$ workflow plan publish --work-item milestone-9 --plan-revision 2
+{
+  "advisories": {
+    "plan_files": "warning: CP1 names no files, so its paths are not checked",
+    "plan_size": null
+  },
+  "commit": null,
+  "ok": true,
+  "phase": "REVISING_PLAN",
+  "plan_revision": 2,
+  "record": {
+    "at": "2026-12-12T00:00:00Z",
+    "bound": null,
+    "consumed": {
+      "legacy": false,
+      "plan_revision": 1,
+      "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba"
+    },
+    "published": {
+      "plan_revision": 2,
+      "review_content_id": "197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa"
+    },
+    "status": "PUBLISHED"
+  },
+  "result": "published",
+  "review_content_id": "197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa",
+  "state_changed": true,
+  "step": "plan publish",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- published
+phase: REVISING_PLAN plan_revision: 2 registry: 2 binding: PUBLISHED
+== the generation with a stale input
+before: .pin/
+before: .pin/docs/
+before: .pin/docs/ai-workflow/
+before: .pin/docs/ai-workflow/registry/
+before: .pin/docs/ai-workflow/registry/milestone-9-registry.json
+before: .pin/docs/ai-workflow/requirements/
+before: .pin/docs/ai-workflow/requirements/milestone-9-mapping.json
+before: .pin/docs/milestones/
+before: .pin/docs/milestones/milestone-9-plan.md
+before: current/
+before: current/CHANGED_FILES.txt
+before: current/COMMITS.txt
+before: current/CONTEXT_FILES.txt
+before: current/DIFF.patch
+before: current/IMPLEMENTATION_SUMMARY.md
+before: current/MANIFEST.md
+before: current/PLAN.md
+before: current/REVIEW_REQUEST.md
+before: current/TEST_RESULTS.md
+before: current/files/
+before: current/files/docs/
+before: current/files/docs/ai-workflow/
+before: current/files/docs/ai-workflow/WORKFLOW_STATE.json
+before: current/files/docs/ai-workflow/registry/
+before: current/files/docs/ai-workflow/registry/milestone-9-artifacts.json
+before: current/files/docs/ai-workflow/registry/milestone-9-registry.json
+before: current/files/docs/ai-workflow/requirements/
+before: current/files/docs/ai-workflow/requirements/milestone-9-mapping.json
+before: current/files/docs/milestones/
+before: current/files/docs/milestones/milestone-9-plan.md
+before: review-bundle.tar.gz
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 2,
+  "result": "context",
+  "review_content_id": "197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+=== wrote MANIFEST.md (stage: plan) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): 197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa
+bundle_id (write -> recompute -> equal): 645503daf3a7376f76f7434c08c5ad9c66ce1c6f2cbe82fa2ae0c7e7d97ee32d
+error: bundle generation did not finalize cleanly:
+status: failed
+message: /proc/self/cwd/.ai-review/milestone-9/current.staging-<random>/current/TEST_RESULTS.md states 'stage: plan (revision 1)', the authoritative plan document currently declares revision 2
+note: staging discarded; the previous current/, archive and .pin are unchanged; no REJECTED marker written
+exit 1
+-- after the refused generation
+current/, the archive and every other entry as before: True
+entries added or changed: []
+entries removed: []
+staging left: []
+REJECTED: False
+-- after the refused generation
+phase: REVISING_PLAN plan_revision: 2 registry: 2 binding: PUBLISHED
+$ workflow plan entry --work-item milestone-9 --command apply-plan-review
+{
+  "command": "apply-plan-review",
+  "commit": null,
+  "governing_workflow_version": "2.2",
+  "marker_written": false,
+  "ok": true,
+  "phase": "REVISING_PLAN",
+  "result": "entered",
+  "state_changed": false,
+  "status": {
+    "bundle_verifies": false,
+    "fresh_review_content_id": "197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa",
+    "phase": "REVISING_PLAN",
+    "remedy": "regenerate, then bind; never re-advance the revision",
+    "row": "9",
+    "status": "PUBLISHED_UNBOUND",
+    "work_item_id": "milestone-9"
+  },
+  "step": "plan entry",
+  "withdrawal": null,
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- the reader refuses, and writes nothing
+$ workflow review context --work-item milestone-9 --stage plan
+{
+  "commit": null,
+  "message": "milestone-9: phase is 'REVISING_PLAN', not \"AWAITING_LOCAL_PLAN_REVIEW\" -- /review-plan refuses rather than silently re-running (e.g. already completed this round); run /milestone-plan milestone-9 to make the item reviewable",
+  "ok": false,
+  "refusal": "WrongPhaseForPlanReviewStageError",
+  "state_changed": false,
+  "step": "review context"
+}
+stderr: error: WrongPhaseForPlanReviewStageError: milestone-9: phase is 'REVISING_PLAN', not "AWAITING_LOCAL_PLAN_REVIEW" -- /review-plan refuses rather than silently re-running (e.g. already completed this round); run /milestone-plan milestone-9 to make the item reviewable
+exit 3
+state as before: True
+== the explicit re-run
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 2,
+  "result": "context",
+  "review_content_id": "197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+=== wrote MANIFEST.md (stage: plan) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): 197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa
+bundle_id (write -> recompute -> equal): 915cb67dee55e99aafd5ba71a2206b7d49424e82f22c88a5b62078b336cb3ff2
+Bundle ready:
+  stage:        plan
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         3bb3a461eb44ccba92c317392df2284564f1f887
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+$ workflow plan bind --work-item milestone-9
+{
+  "binding": {
+    "bundle_id": "915cb67dee55e99aafd5ba71a2206b7d49424e82f22c88a5b62078b336cb3ff2",
+    "plan_revision": 2,
+    "review_content_id": "197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa"
+  },
+  "commit": null,
+  "current_bundle_id": "915cb67dee55e99aafd5ba71a2206b7d49424e82f22c88a5b62078b336cb3ff2",
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "result": "bound",
+  "state_changed": true,
+  "step": "plan bind",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- regenerated and bound
+phase: AWAITING_LOCAL_PLAN_REVIEW plan_revision: 2 registry: 2 binding: BOUND
+$ workflow review context --work-item milestone-9 --stage plan
+{
+  "advisory": null,
+  "base_commit": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "bundle_dir": ".ai-review/milestone-9/current",
+  "bundle_id": "915cb67dee55e99aafd5ba71a2206b7d49424e82f22c88a5b62078b336cb3ff2",
+  "changes_since_review": ".ai-review/milestone-9/CHANGES_SINCE_REVIEW.md",
+  "commit": null,
+  "feedback_path": ".ai-review/milestone-9/feedback/REVIEW_FEEDBACK.md",
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "governing_workflow_version": "2.2",
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "prior_feedback": true,
+  "requires_distinct": false,
+  "result": "context",
+  "review_content_id": "197ecb37f2d29f67526e5a493773ab30716bdfe27ee2cb7904ba432f712f8cfa",
+  "round": 2,
+  "stage": "plan",
+  "state_changed": false,
+  "step": "review context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0

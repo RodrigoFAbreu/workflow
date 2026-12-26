@@ -1,0 +1,55 @@
+{
+  "id": "w4b-approval-new-file-bytes",
+  "kind": "cli",
+  "description": "the plan approval over a protected file that was never tracked: a plain file; the committed mode, blob and bytes",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "drive.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "{PARITY}/adapters/g2/fixture.py",
+      "[\"{PYTHON}\", \"{WF}/scripts/workflow_protocol.py\"]",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "drive.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "{PARITY}/adapters/g2/fixture.py",
+      "[\"{RUST_TARGET}/workflow-core-protocol-cli\"]",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {
+    "PARITY_G2_STABLE_ROOT": "1",
+    "PARITY_G2_FAULT": "stable-archive"
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base: repository before this work item\n",
+        "files": {
+          ".gitignore": ".ai-review/\n",
+          "docs/ai-workflow/GATE_POLICY.json": "{\"schema_version\": 1, \"human_approval\": true}\n",
+          "docs/ai-workflow/WORKFLOW_CONFIG.json": "{\n  \"schema_version\": 1,\n  \"default_workflow_version\": \"2.2\",\n  \"supported_versions\": [\n    \"1\",\n    \"2.1\",\n    \"2.2\"\n  ]\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {}\n}\n",
+          "docs/ACTIVE_MILESTONE.md": "# Active milestone\n\n(nothing yet)\n",
+          "docs/ROADMAP.md": "# Roadmap\n",
+          "app/src/main/kotlin/Existing.kt": "class Existing\n"
+        }
+      }
+    ]
+  },
+  "timeout": 300
+}

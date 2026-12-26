@@ -1,0 +1,8 @@
+# next-item plan (Revision 1)
+
+Plan body.
+
+<!-- CP1 -->
+CP1 -- CP1 work.
+<!-- /CP1 -->
+
