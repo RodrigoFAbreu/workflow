@@ -6,7 +6,7 @@
 //! ignores SIGCHLD changes nothing.
 
 use std::fs;
-use std::io::Read;
+use std::io::{Read, Write};
 use std::net::TcpListener;
 use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::{Path, PathBuf};
@@ -320,7 +320,7 @@ fn a_ctrl_c_during_a_resolve_writes_nothing() {
         "bootstrap",
         "target",
     ];
-    let printed = interrupted(&scratch, &arguments, &[], true, asked(&listener));
+    let printed = interrupted(&scratch, &arguments, &[], true, asked(&listener, ""));
     assert_eq!(printed, "");
     assert_eq!(contents(&target), []);
 }
@@ -364,14 +364,19 @@ fn silent_source() -> (String, TcpListener) {
     (format!("http://{address}/v{{version}}/"), listener)
 }
 
-/// Whether the source has been asked; the connections stay open.
-fn asked(listener: &TcpListener) -> impl FnMut() -> bool + '_ {
+/// Whether the source has been asked, and gave this `answer`; the connections stay open.
+fn asked<'a>(listener: &'a TcpListener, answer: &'a str) -> impl FnMut() -> bool + 'a {
     let mut held = Vec::new();
     move || {
         if let Ok((mut connection, _)) = listener.accept() {
             connection.set_nonblocking(false).unwrap();
             let mut first = [0; 1];
             connection.read_exact(&mut first).unwrap();
+            connection.write_all(answer.as_bytes()).unwrap();
+            if !answer.is_empty() {
+                // Until the program reads the body.
+                std::thread::sleep(Duration::from_millis(300));
+            }
             held.push(connection);
         }
         !held.is_empty()
@@ -380,11 +385,14 @@ fn asked(listener: &TcpListener) -> impl FnMut() -> bool + '_ {
 
 #[test]
 fn a_ctrl_c_during_a_download_ends_the_resolve() {
-    let scratch = installed("resolve");
-    let (source, listener) = silent_source();
-    let arguments = ["--release-source", &source, "status", "target"];
-    let printed = interrupted(&scratch, &arguments, &[], true, asked(&listener));
-    assert!(!printed.contains("matches"), "{printed}");
+    for answer in ["", "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\npart"] {
+        let scratch = installed(&format!("resolve-{}", answer.len()));
+        let (source, listener) = silent_source();
+        let arguments = ["--release-source", &source, "status", "target"];
+        let started = asked(&listener, answer);
+        let printed = interrupted(&scratch, &arguments, &[], true, started);
+        assert!(!printed.contains("matches"), "{printed}");
+    }
 }
 
 #[test]

@@ -1195,6 +1195,26 @@ url http://localhost/
 want proxy http p.example 3128 -
 
 env http_proxy=http://p.example:3128
+env no_proxy=,
+url http://a.example./
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=b.example,
+url http://a.example./
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
+env no_proxy=example.
+url http://a.example./
+want direct
+
+env http_proxy=http://p.example:3128
+env no_proxy=example
+url http://a.example./
+want proxy http p.example 3128 -
+
+env http_proxy=http://p.example:3128
 url http://a.example/
 want proxy http p.example 3128 -
 

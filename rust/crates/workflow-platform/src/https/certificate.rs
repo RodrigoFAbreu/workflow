@@ -742,6 +742,18 @@ mod tests {
         for bad in [&[][..], &[0, 1], &[0xff, 0x80]] {
             assert!(Certificate::read(&with_serial(bad)).is_none());
         }
+        // After the body come the algorithm and the signature, and nothing else.
+        let start = der.len() - outer.len();
+        let mut signature = outer;
+        next(&mut signature).unwrap();
+        for bad in [
+            &der[start..der.len() - signature.len()],
+            &[outer, &[OCTET_STRING, 0]].concat(),
+        ] {
+            let body = &der[4..start];
+            let bad = element(SEQUENCE, &[body, bad].concat());
+            assert!(Certificate::read(&bad).is_none());
+        }
     }
 
     /// As in OpenSSL: the first second belongs to it, the last one no more.
