@@ -7,3 +7,24 @@ cases = [
 [[extend]]
 id = "DIV-NO-SIGNAL-HANDLERS"
 cases = ["g2-signal-cleanup-divergence"]
+
+[[defect]]
+id = "DIV-G2-CLOSED-STDOUT"
+kind = "divergence"
+description = "D-020: `prepare-review` started with descriptor 1 closed. The runtime of a Rust program opens /dev/null for a missing standard descriptor before main runs, so the binary cannot see that there was none without unsafe code that runs earlier: its output goes nowhere and it exits 0. Bash fails at the first echo of the closing words with 'echo: write error: Bad file descriptor' and exits 1. The files are the same on both sides: the bundle is complete and in place before those words."
+link = ""
+cases = ["g2-output-flat-closed"]
+
+[[defect]]
+id = "DIV-G2-IGNORED-SIGPIPE"
+kind = "divergence"
+description = "D-020: `prepare-review` started by a caller that ignores SIGPIPE, with nobody reading its closing words. The runtime of a Rust program ignores SIGPIPE itself before main runs, so the binary cannot see what it inherited without unsafe code that runs earlier: it exits 141, the status of a script that SIGPIPE ends, which is the usual case. Bash inherits the ignored signal, reports 'echo: write error: Broken pipe' and exits 1. The files are the same on both sides: the bundle is complete and in place before those words."
+link = ""
+cases = ["g2-output-flat-ignored-pipe"]
+
+[[defect]]
+id = "DIV-G2-MANY-ODD-NAMES"
+kind = "divergence"
+description = "Outside the parity domain under D-007: `prepare-review` with more names of untracked files than one program takes, one of them not UTF-8. For names that are not UTF-8 the port passes all of them to Git through stdin (g2.md, Reuse), where no limit applies, and makes the bundle. Bash passes them as arguments, cannot start Git and exits 126. With UTF-8 names only, both exit 126. No case: the recording would hold tens of thousands of names."
+link = ""
+cases = []

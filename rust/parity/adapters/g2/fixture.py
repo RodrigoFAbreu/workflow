@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Install the frozen scripts in a parity fixture and invoke the selected CLI."""
 
+import fcntl
 import hashlib
 import os
+import re
 from pathlib import Path
 import resource
 import shutil
@@ -38,8 +40,34 @@ def small_argument_list():
     resource.setrlimit(resource.RLIMIT_STACK, (4 << 20, hard))
 
 
+def file_limit(size):
+    """No file larger than `size` bytes. A core file of one byte at most: no system then writes one,
+    which Bash would say."""
+    hard = resource.getrlimit(resource.RLIMIT_CORE)[1]
+    resource.setrlimit(resource.RLIMIT_CORE, (1 if hard else 0, hard))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
+
+
+def without_numbers(stderr):
+    """What Bash says of a program that the limit ends, without the number of the process and without
+    what differs between versions of Bash: the line, and the spaces before the command."""
+    return re.sub(rb"(: line )\d+: +\d+ (File size limit exceeded) *", rb"\1<line>: <process> \2 ", stderr)
+
+
+#: The first number that is free for a file which the run inherits.
+INHERITED = 50
+
+
+def note_open_files(name, log):
+    """The part of a shim that notes which files the program gets beside the standard streams."""
+    return ('open=\nfor n in {3..99}; do [[ -e /proc/$$/fd/$n ]] && open+=" $n"; done\n'
+            f'echo "{name} $1 $2:$open" >> {str(log)!r}\n')
+
+
 class Stdout:
-    """The stdout of the run: "full", "closed", "pipe:N" or "ignored-pipe:N".
+    """The stdout of the run: "full", "closed", "joined", "pipe:N" or "ignored-pipe:N".
+
+    "joined" is one stream for stdout and stderr, which shows the order of the two.
 
     The reader of a pipe takes N lines, passes them on and goes away, as `head -N` does; only then
     is the file `gone` there. With "ignored-pipe" the caller of the run ignores SIGPIPE."""
@@ -51,6 +79,8 @@ class Stdout:
             self.fds = [os.open("/dev/full", os.O_WRONLY)]
         elif name == "closed":
             self.options["preexec_fn"] = lambda: os.close(1)
+        elif name == "joined":
+            self.options["stderr"] = subprocess.STDOUT
         elif name in ("pipe", "ignored-pipe"):
             reader, writer = os.pipe()
             self.fds = [writer]
@@ -130,8 +160,17 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
                 git_setup += 'if [[ "$1 $2" == "--literal-pathspecs add" ]]; then echo "fatal: fixture add failure" >&2; exit 128; fi\n'
             else:
                 raise ValueError(fault)
+        if env.get("PARITY_G2_INHERITED_FILE"):
+            log = tools / "open-files"
+            git_setup = note_open_files("git", log) + git_setup
+            shim(tools, "mkdir", note_open_files("mkdir", log) + f'exec {shutil.which("mkdir")!r} "$@"\n')
+            shim(tools, "tar", note_open_files("tar", log) + "exit 2\n")
         if git_setup:
             shim(tools, "git", git_setup + f'exec {shutil.which("git")!r} "$@"\n')
+        inherits = ()
+        if env.get("PARITY_G2_INHERITED_FILE"):
+            with open("/dev/null") as null:
+                inherits = (fcntl.fcntl(null, fcntl.F_DUPFD, INHERITED),)
         present = scripts.exists()
         exclude = current / ".git/info/exclude"
         special = current / "fifo"
@@ -186,6 +225,9 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
             prog = os.path.relpath(launcher, cwd)
             argv = [prog, *args] if side == "python" else [prog, "prepare-review", *args]
             # The launcher spelling of argv[0] preserves the frozen script's usage line.
+            if side == "python" and (env.get("PARITY_G2_STDOUT") == "closed" or sys.stderr is None):
+                # An `env` written in Rust, as in Ubuntu 26.04, would open /dev/null for what is closed.
+                argv.insert(0, shutil.which("bash"))
             fd = ()
             if trace is not None and side == "python":
                 setup = tools / "trace"
@@ -203,11 +245,22 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
                 for number in range(6000):
                     (many / f"{number:0200}").touch()
                 out.options["preexec_fn"] = small_argument_list
+            if limit := env.get("PARITY_G2_FILE_LIMIT"):
+                out.options.update(preexec_fn=lambda: file_limit(int(limit)), stderr=subprocess.PIPE)
             try:
-                code = subprocess.run(argv, executable=binary if side == "rust" else None,
-                                      cwd=cwd, env=env, pass_fds=fd, **out.options).returncode
+                done = subprocess.run(argv, executable=binary if side == "rust" else None,
+                                      cwd=cwd, env=env, pass_fds=fd + inherits, **out.options)
+                code = done.returncode
             finally:
                 out.close()
+            if limit:
+                sys.stderr.buffer.write(without_numbers(done.stderr))
+                status = subprocess.run(["git", "status", "--short"], cwd=current,
+                                        env=env, check=True, stdout=subprocess.PIPE).stdout
+                (current / "status-after.txt").write_bytes(status)
+            if inherits:
+                noted = set((tools / "open-files").read_text().splitlines(keepends=True))
+                (current / "open-files.txt").write_text("".join(sorted(noted)))
             if archive := env.get("PARITY_G2_MEMBER_LIST"):
                 member_list(current / archive)
             if env.get("PARITY_G2_FAULT") == "signal":
