@@ -601,6 +601,7 @@ def settled(text):
     text = re.sub(r"\b(wc-\w+-repo-)[0-9a-f]{64}", r"\1<DIGEST>", text)
     text = re.sub(r'("(?:duration_ms|wall_ms|job_seconds|worker_seconds|session_seconds)": )[0-9.]+', r"\1<TIME>", text)
     text = re.sub(r"(\.staging-)[0-9a-f]{32}\b", r"\1<RANDOM>", text)
+    text = re.sub(r"(/\.REVIEW_FEEDBACK\.md-)\w{8}(\.tmp)\b", r"\1<RANDOM>\2", text)
     text = re.sub(r"(can't decode byte 0x\w\w in position )\d+", r"\1<N>", text)
     # The hooks that Git puts into a new clone are those of the installed Git.
     text = re.sub(r'("guard": \{"alternates": \w+, "entries": )\{[^{}]*\}', r'\1{}', text)

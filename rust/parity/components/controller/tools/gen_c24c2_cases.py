@@ -82,6 +82,19 @@ def lose(when=WAITING):
     return {"args": STEP, "when": when, "then": "kill -KILL $(cat work/side)"}
 
 
+#: The commands that the record of the lost Controller names, and the first event after its last one.
+FIRST_SEEN = """import glob, json
+kept = json.load(open("kept"))
+[log] = glob.glob("rt/jobs/*/events.jsonl")
+print("lost with", [one.get("command_uuid") for one in kept["worker_state"]["waiting_on"]["command_lifecycles"]])
+event = next(event for event in map(json.loads, open(log)) if event["seq"] > kept["event_seq"])
+print("then", event["event"], "names", event.get("command_lifecycles"))
+[record] = glob.glob("rt/jobs/*.json")
+print("at the end", [[one["command_uuid"], one["state"]] for one in
+                     json.load(open(record))["worker"]["stream_diagnosis"]["command_lifecycles"]])
+"""
+
+
 def named(program):
     """Waits until the last process in the background has become `program`. It starts no process that a scan could see."""
     return f'until read -r _name < /proc/$!/comm && [ "$_name" = {program} ]; do :; done; '
@@ -147,6 +160,17 @@ def waiting_cases():
         "started twice while nobody watched": {
             "claude": first + 'held; bracket c1 started; fire c1 stop w2 0; echo > "$here/fired"; eof\n', "calls": [lose(), *fired]},
     })
+    before = {"sh": "cp rt/jobs/*.json kept"}
+    first_seen = {"sh": "python3 first.py"}
+    case("lost-bracket-seen", "The Controller is killed while a command is open, before its turn and after it: what the next one "
+         "first writes of the worker names that command.", {
+             "open, before its turn": {
+                 "claude": first + "bracket c1 started; held; turn stop w2 0; bracket c1 completed; eof\n",
+                 "calls": [lose(opened % "command_lifecycle"), before, watch[0], first_seen]},
+             "open, after its turn": {
+                 "claude": first + "bracket c1 started; turn stop w2 0; held; bracket c1 completed; eof\n",
+                 "calls": [lose(opened % '"type":"result"'), before, watch[0], first_seen]},
+         }, {"files": {"first.py": FIRST_SEEN}})
     # The worker writes a second after its start is noted, so that the time it ran, which a later Controller takes from the
     # last write, is never before its start.
     case("lost-draining", "The Controller is killed while a tool of the worker, which has ended, still runs: the next one waits for it.", {

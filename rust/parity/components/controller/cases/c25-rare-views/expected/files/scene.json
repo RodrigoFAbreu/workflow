@@ -1,0 +1,132 @@
+{
+  "common": {
+    "processes": {
+      "c": {
+        "tag": "$tag-c"
+      }
+    }
+  },
+  "runs": [
+    {
+      "note": "a damaged run",
+      "files": {
+        "rt/runs/c25-r.json": {
+          "schema_version": 1,
+          "run_id": "c25-r",
+          "command": "run",
+          "target_repo": "",
+          "state": "running",
+          "started_at": "2026-01-02T03:00:00Z",
+          "controller_process": {
+            "process": "c"
+          },
+          "exit_code": null
+        }
+      },
+      "calls": [
+        [
+          "status"
+        ],
+        [
+          "--json",
+          "status"
+        ]
+      ]
+    },
+    {
+      "note": "the times of a log",
+      "files": {
+        "rt/runs/c25-r.json": {
+          "schema_version": 1,
+          "run_id": "c25-r",
+          "command": "run",
+          "target_repo": "$root/repo",
+          "state": "ended",
+          "started_at": "2026-01-02T03:00:00Z",
+          "controller_process": {
+            "process": "c"
+          },
+          "exit_code": 17
+        },
+        "rt/runs/c25-r/events.jsonl": "{\"at\": \"2026-01-02T03:00:01Z\", \"event\": \"run_started\", \"run_id\": \"c25-r\"}\n{\"at\": \"2026-01-02T03:00:01Z\", \"event\": \"run_ended\", \"exit_code\": 17}\n"
+      },
+      "calls": [
+        {
+          "args": [
+            "follow",
+            "--run",
+            "c25-r",
+            "repo"
+          ],
+          "env": {
+            "TZ": "AAA23"
+          }
+        },
+        {
+          "args": [
+            "follow",
+            "--run",
+            "c25-r",
+            "repo"
+          ],
+          "env": {
+            "TZ": "AAA24"
+          }
+        },
+        {
+          "args": [
+            "follow",
+            "--run",
+            "c25-r",
+            "repo"
+          ],
+          "env": {
+            "TZ": "AAA-24"
+          }
+        }
+      ]
+    },
+    {
+      "note": "the end of a window",
+      "records": {
+        "c25-a": {
+          "base": "completed",
+          "set": {
+            "worker_outcome": "FAILURE",
+            "worker.stream_diagnosis": {
+              "usage_limit": {
+                "resets_at": 1767330000,
+                "rate_limit_type": "five_hour",
+                "window": "5h"
+              }
+            }
+          }
+        }
+      },
+      "flow": {
+        "reconcile": [
+          {
+            "result": {
+              "class": "no_progress",
+              "to": {
+                "phase": "PLANNING",
+                "state_identity": "sha256:aa"
+              }
+            }
+          }
+        ]
+      },
+      "calls": [
+        {
+          "args": [
+            "resume",
+            "repo"
+          ],
+          "env": {
+            "TZ": "AAA24"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 [[defect]]
 id = "DIV-CONTROLLER-GIT-CHILD"
 kind = "divergence"
-description = "How git, gh and a policy's commands are started. After a timeout Python closes its own ends of the pipes at once. The port starts them with the standard library and without unsafe code (D-020): after a timeout the pipes stay open until the child's own children close them. An entry of the environment that is `=a`, without a second equals sign, is dropped by the port; Python has it as an empty name."
+description = "How git, gh and a policy's commands are started. After a timeout Python closes its own ends of the pipes at once. The port starts them with the standard library and without unsafe code (D-020): after a timeout the pipes stay open until the child's own children close them. An entry of the environment that is `=a`, without a second equals sign, is dropped by the port; Python has it as an empty name. No case records it, because it depends on time and no shell makes such an entry: the test `a_process_that_git_leaves_behind_with_the_pipes_open_runs_into_the_timeout` in tests/gitrepo.rs shows the port's side of the first point."
 link = "docs/rust-port/DECISIONS.md"
 cases = []

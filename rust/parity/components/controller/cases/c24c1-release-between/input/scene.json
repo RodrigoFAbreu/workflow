@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n", "calls": [["step", "repo"], ["resume", "repo"], ["step", "repo"]]},
+ "runs": [
+  {"note": "a job whose worker has ended", "records": {"c24c1-a": {"base": "completed", "set": {"target_workflow_version": "2.11.0", "protocol.workflow_release": "2.11.0"}}}},
+  {"note": "a job that was started", "records": {"c24c1-a": {"base": "launched", "set": {"target_workflow_version": "2.11.0", "protocol.workflow_release": "2.11.0"}}}}
+ ]
+}

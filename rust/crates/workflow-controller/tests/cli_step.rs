@@ -13,13 +13,16 @@ mod own_home;
 
 use own_home::OwnHome;
 use std::fs;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitCode, Output, Stdio};
+use std::time::{Duration, Instant};
 
 use serde_json::{json, Value as Json};
 use workflow_controller::claude_build::{file_digest, record_verified};
+use workflow_controller::review::DEFAULT_BRIEF;
+use workflow_core::sys_access::pipe_fill;
 use workflow_platform::process::start_launcher_if_asked;
 
 use namespace::*;
@@ -32,7 +35,12 @@ const TESTS: &[(&str, fn())] = tests![
     a_review_that_meets_its_limit_ends_with_35,
     a_tester_gets_stand_ins_that_run_as_the_stored_copy,
     a_display_that_nobody_reads_changes_nothing_of_the_run,
+    the_display_of_a_step_ends_with_its_exit_code,
+    an_error_is_told_although_nobody_read_the_display,
+    the_brief_of_the_user_is_in_the_prompt_and_that_of_the_branch_is_not,
+    the_settings_say_how_long_a_step_and_a_resume_wait_for_what_a_worker_left,
     a_time_that_no_float_can_hold_is_no_limit,
+    a_step_with_too_few_open_files_is_refused,
     no_program_gets_a_file_that_the_caller_left_open,
 ];
 
@@ -142,17 +150,20 @@ impl Scene {
         found.remove(0)
     }
 
-    /// The names of the events in the log of the only run.
+    /// The names of the events in the log of the only run. They are numbered from 1 on.
     fn events(&self) -> Vec<String> {
         let log = self.new_record("runs", &[]).with_extension("");
         let log = fs::read_to_string(log.join("events.jsonl")).unwrap();
-        let name = |line| serde_json::from_str::<Json>(line).unwrap()["event"].clone();
-        log.lines()
-            .map(|line| name(line).as_str().unwrap().to_owned())
-            .collect()
+        let log = log.lines().zip(1..);
+        log.map(|(line, number)| {
+            let event: Json = serde_json::from_str(line).unwrap();
+            assert_eq!(event["seq"], number, "{event}");
+            event["event"].as_str().unwrap().to_owned()
+        })
+        .collect()
     }
 
-    /// Replaces the installed program by one of `generation`, as an update does.
+    /// Replaces the installed program by version 1.35.2 of `generation`, as an update does.
     fn update(&self, generation: &str) {
         let mut bytes = fs::read(self.installed()).unwrap();
         let mark = b"\"generation\":1}";
@@ -165,6 +176,15 @@ impl Scene {
             panic!("{places:?}");
         };
         bytes[place + mark.len() - 2] = generation.as_bytes()[0];
+        let block = bytes[..place]
+            .windows(9)
+            .rposition(|found| found == b"{\"build\":");
+        let block = &mut bytes[block.unwrap()..place];
+        for at in 0..block.len() - 6 {
+            if &block[at..at + 6] == b"1.35.1" {
+                block[at + 5] = b'2';
+            }
+        }
         // Another program, whatever its generation.
         bytes.extend(b"rebuilt");
         let new = self.path("bin/new");
@@ -207,18 +227,27 @@ fn gate() -> Json {
 
 fn a_newer_program_ends_a_run_between_two_steps() {
     let ended = json!({"base": "finished"});
+    let failed = json!({"base": "completed", "set": {"status": "FAILED"}});
     let scene = Scene::new(&json!({"flow": gate(), "claude": "exit 0\n", "records": {
-        "c23d-b": ended, "c23d-a": ended, "c23d-open": {"base": "launched"}}}));
+        "c23d-b": ended, "c23d-a": failed, "c23d-plan": {"base": "planned"}, "c23d-open": {"base": "launched"}}}));
+    // The list of the jobs comes from their records alone: it opens no log.
+    let pipes = "for job in c23d-a c23d-open; do mkdir -p rt/jobs/$job && mkfifo rt/jobs/$job/events.jsonl \
+                 rt/jobs/$job/decision.json rt/jobs/$job/worker.stdout || exit 1; done";
+    let made = sh(pipes).current_dir(scene.path("")).status();
+    assert!(made.unwrap().success());
     let done = scene.updated_run("2");
     assert_eq!(done.status.code(), Some(50), "{}", err(&done));
     assert_eq!((err(&done).as_str(), done.stdout.len()), ("", 0));
     let record = scene.json("rt/handoff.json");
-    assert_eq!(record["running"]["generation"], 1);
-    assert_eq!(record["approved"]["generation"], 2);
+    let commit = &scene.json("rt/identity.json")["source_commit"];
+    assert!(commit.is_string(), "{commit}");
+    let side = |generation, version| json!({"generation": generation, "commit": commit, "version": version});
+    assert_eq!(record["running"], side(1, "1.35.1"));
+    assert_eq!(record["approved"], side(2, "1.35.2"));
     let installed = scene.installed();
     assert_eq!(record["source_root"], installed.to_str().unwrap());
     assert_eq!(record["jobs_complete"], json!(["c23d-a", "c23d-b"]));
-    assert_eq!(record["jobs_open"], json!(["c23d-open"]));
+    assert_eq!(record["jobs_open"], json!(["c23d-open", "c23d-plan"]));
     let command = format!(
         "workflow-controller --runtime-dir {} run repo",
         scene.path("rt").display()
@@ -267,6 +296,11 @@ fn a_newer_program_ends_the_pause_of_a_run() {
     assert!(!events.contains(&"job_started".to_owned()), "{events:?}");
     let jobs = fs::read_dir(scene.path("rt/jobs"));
     assert_eq!(jobs.map_or(0, |jobs| jobs.count()), 0);
+    let record = scene.json("rt/handoff.json");
+    assert_eq!(
+        [&record["jobs_complete"], &record["jobs_open"]],
+        [&json!([]); 2]
+    );
 }
 
 fn another_program_of_the_same_generation_changes_nothing() {
@@ -357,6 +391,19 @@ fn a_tester_gets_stand_ins_that_run_as_the_stored_copy() {
     install(&exe(), &claude);
     let digest = file_digest(&claude).unwrap().unwrap();
     record_verified(&scene.path("rt"), &digest, vec![]).unwrap();
+    // `explain` foretells the test and starts nothing; the step then does what it said.
+    let told = scene
+        .start(&["explain", "repo"])
+        .wait_with_output()
+        .unwrap();
+    let told = String::from_utf8(told.stdout).unwrap();
+    assert!(
+        told.contains("functional review: the next step runs the tester on head ")
+            && told.contains("flows flow-1"),
+        "{told}"
+    );
+    let jobs = fs::read_dir(scene.path("rt/jobs")).map_or(0, |jobs| jobs.count());
+    assert!(jobs == 0 && !scene.path("said").exists(), "{jobs} jobs");
     let done = scene.start(&["step", "repo"]).wait_with_output().unwrap();
     let record = fs::read_to_string(scene.new_record("jobs", &[])).unwrap();
     let said = fs::read_to_string(scene.path("said"));
@@ -402,6 +449,158 @@ fn a_display_that_nobody_reads_changes_nothing_of_the_run() {
     assert_eq!(results[2], results[0]);
 }
 
+/// A worker waits until the test says so.
+const GO: &str = "until [ -e \"$here/go\" ]; do sleep 0.05; done";
+
+/// `StepFollowTest`, and the heartbeat of `SettingsWiringTest`
+fn the_display_of_a_step_ends_with_its_exit_code() {
+    let tool = json!({"type": "assistant", "session_id": "s", "parent_tool_use_id": null,
+        "timestamp": "2026-01-02T03:04:06.000Z", "message": {"role": "assistant", "content": [
+            {"type": "tool_use", "id": "t1", "name": "Bash", "input": {"command": "true"}}]}});
+    let scene = Scene::new(&json!({
+        "claude": format!("init; say '{tool}'; {GO}; words; result; eof\n"),
+        "files": {(SETTINGS): {"follow": {"heartbeat_seconds": 1}}}}));
+    let told = scene.path("told");
+    let child = scene.start_with(
+        &["step", "--follow", "repo"],
+        fs::File::create(&told).unwrap().into(),
+    );
+    let begun = Instant::now();
+    until(|| fs::read_to_string(&told).unwrap().contains("last event "));
+    // Without the setting the first one comes after 30 seconds.
+    assert!(begun.elapsed() < Duration::from_secs(20));
+    fs::write(scene.path("work/go"), "").unwrap();
+    let done = child.wait_with_output().unwrap();
+    let told = fs::read_to_string(&told).unwrap();
+    assert_eq!(
+        (done.status.code(), done.stdout.len()),
+        (Some(0), 0),
+        "{told}"
+    );
+    assert!(told.contains("worker session s"), "{told}");
+    assert!(told.contains("tool Bash: true"), "{told}");
+    let last = told.lines().last().unwrap();
+    assert!(last.ends_with("run ended: exit 0"), "{told}");
+}
+
+/// `RendererFailureTest.test_a_stalled_stderr_still_carries_a_controller_error_line`
+fn an_error_is_told_although_nobody_read_the_display() {
+    // The second job makes the state unreadable, once the display has filled the pipe.
+    let worker = format!(
+        "init; for i in $(seq 3000); do words; done; [ $n = 1 ] || {{ {GO}
+         echo '{{' > \"$here/../repo/docs/ai-workflow/WORKFLOW_STATE.json\"; }}; result; eof\n"
+    );
+    let mut results = Vec::new();
+    for follow in [false, true] {
+        let scene = Scene::new(&json!({"claude": worker}));
+        let mut args = vec!["run", "--max-steps", "3", "repo"];
+        if follow {
+            args.insert(1, "--follow");
+        }
+        let (mut reader, writer) = std::io::pipe().unwrap();
+        let filled = writer.try_clone().unwrap();
+        let mut child = scene.start_with(&args, writer.into());
+        let count = scene.path("work/n");
+        until(|| fs::read_to_string(&count).is_ok_and(|n| n.trim() == "2"));
+        if follow {
+            until(|| pipe_fill(&filled).unwrap().1 > 32 * 1024);
+        }
+        drop(filled);
+        fs::write(scene.path("work/go"), "").unwrap();
+        let code = child.wait().unwrap().code();
+        let mut told = Vec::new();
+        reader.read_to_end(&mut told).unwrap();
+        let told = String::from_utf8_lossy(&told).into_owned();
+        let errors: Vec<_> = told.match_indices("\nerror: ").collect();
+        if follow {
+            assert_eq!(errors.len(), 1, "{told}");
+            assert!(errors[0].0 > 32 * 1024, "the pipe was empty: {told}");
+        }
+        assert!(told.contains("is not valid JSON"), "{told}");
+        results.push((code, scene.events()));
+    }
+    assert_eq!(results[0].0, Some(20));
+    assert_eq!(results[1], results[0]);
+}
+
+/// `CliTest` of `test_review_job.py`: the two tests of the brief that read the prompt
+fn the_brief_of_the_user_is_in_the_prompt_and_that_of_the_branch_is_not() {
+    without_system_layers();
+    let brief = json!({"reviewer": {"harness": "codex", "brief": "Only report crashes."}});
+    let phase = "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW";
+    let (inside, copy) = ("repo/.git/s.json", "rt/reviews/c23d-old/s.json");
+    for (place, by_environment) in [
+        (SETTINGS, false),
+        (inside, false),
+        (inside, true),
+        (copy, false),
+        (copy, true),
+    ] {
+        let scene = Scene::new(&json!({
+            "flow": external("plan.review.external", "plan_review_verdict", phase,
+                             ("14", "awaiting_external_review")),
+            "claude": "exit 0\n", "codex": "exit 1\n", "files": {
+                (STATE): state(phase), (place): brief,
+                "repo/docs/bundle/MANIFEST.md": BUNDLE, "repo/docs/feedback/plan.md": "none\n",
+                "home/.codex/auth.json": "{\"tokens\": {\"refresh_token\": \"t\"}}"}}));
+        let mut program = Command::new(scene.installed());
+        if by_environment {
+            program.env("WORKFLOW_CONTROLLER_SETTINGS", scene.path(place));
+        } else {
+            program.arg("--settings").arg(scene.path(place));
+        }
+        let child = scene.start_as(program, &["step", "repo"], Stdio::piped());
+        let done = child.wait_with_output().unwrap();
+        let prompt = fs::read_to_string(scene.path("bin/prompt.1"));
+        let prompt = prompt.unwrap_or_else(|_| panic!("{place}: {}", err(&done)));
+        let is_used = place == SETTINGS;
+        assert_eq!(prompt.contains("Only report crashes."), is_used, "{place}");
+        assert_eq!(prompt.contains(DEFAULT_BRIEF), !is_used, "{place}");
+        let warnings = err(&done).matches("reviewer.brief is ignored").count();
+        assert_eq!(warnings, usize::from(!is_used), "{}", err(&done));
+    }
+}
+
+/// `SettingsWiringTest.test_worker_drain_detach_seconds_reaches_step_and_resume`, with the shortest
+/// time that the settings take. It waits for a minute, and nothing works meanwhile.
+fn the_settings_say_how_long_a_step_and_a_resume_wait_for_what_a_worker_left() {
+    let stays = "init; words; sleep 300 > /dev/null 2>&1 < /dev/null & result; eof\n";
+    let settings = json!({"worker": {"drain_detach_seconds": 60}});
+    let new = || Scene::new(&json!({"claude": stays, "files": {(SETTINGS): settings.clone()}}));
+    let (steps, resumes) = (new(), new());
+
+    // This Controller is lost while it waits.
+    let mut lost = resumes.start(&["step", "repo"]);
+    until(|| {
+        let jobs = fs::read_dir(resumes.path("rt/jobs")).into_iter().flatten();
+        let mut logs = jobs.map(|entry| entry.unwrap().path().join("events.jsonl"));
+        logs.any(|log| fs::read_to_string(log).is_ok_and(|log| log.contains("worker_draining")))
+    });
+    lost.kill().unwrap();
+    lost.wait().unwrap();
+
+    std::thread::scope(|threads| {
+        for (scene, command) in [(&steps, "step"), (&resumes, "resume")] {
+            threads.spawn(move || {
+                let begun = Instant::now();
+                let done = scene.start(&[command, "repo"]);
+                let done = done.wait_with_output().unwrap();
+                let seconds = begun.elapsed().as_secs();
+                assert_eq!(done.status.code(), Some(45), "{command}: {}", err(&done));
+                assert!((60..150).contains(&seconds), "{command}: {seconds}");
+                let told = "still running after 60 s: ";
+                assert!(err(&done).contains(told), "{command}: {}", err(&done));
+            });
+        }
+    });
+    // The option wins.
+    let done = resumes.start(&["resume", "--drain-timeout", "1", "repo"]);
+    let done = done.wait_with_output().unwrap();
+    assert_eq!(done.status.code(), Some(45));
+    let told = "still running after 1 s: ";
+    assert!(err(&done).contains(told), "{}", err(&done));
+}
+
 fn a_time_that_no_float_can_hold_is_no_limit() {
     let scene = Scene::new(&json!({"claude": "sleep 2; turn; eof\n"}));
     let time = "9".repeat(400);
@@ -410,6 +609,21 @@ fn a_time_that_no_float_can_hold_is_no_limit() {
     assert_eq!(done.status.code(), Some(0), "{}", err(&done));
     let job = fs::read_to_string(scene.new_record("jobs", &[])).unwrap();
     assert!(job.contains("\"status\": \"FINISHED\""), "{job}");
+}
+
+fn a_step_with_too_few_open_files_is_refused() {
+    let scene = Scene::new(&json!({"claude": "turn; eof\n"}));
+    let mut limited = sh("ulimit -n 13; exec \"$0\" \"$@\"");
+    limited.arg(scene.installed());
+    let done = scene.start_as(limited, &["step", "repo"], Stdio::piped());
+    let done = done.wait_with_output().unwrap();
+    assert_eq!(done.status.code(), Some(20), "{}", err(&done));
+    assert!(err(&done).contains("Too many open files"), "{}", err(&done));
+    let job = scene.new_record("jobs", &[]);
+    let job: Json = serde_json::from_slice(&fs::read(job).unwrap()).unwrap();
+    assert_eq!(job["status"], "FAILED", "{job}");
+    assert_eq!(job["worker_process"], Json::Null, "{job}");
+    assert!(!scene.path("work/n").exists());
 }
 
 /// The Controller keeps the lock of its caller. Neither a worker nor a Git has it open, under any number.

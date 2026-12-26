@@ -16,9 +16,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_c23b_cases as views
+import gen_c23c_cases as usage
 import gen_c23d_cases as steps
 from gen_c23b_cases import CASES, NOTHING, PYTHON, RUST, action, record, settings
-from gen_c23d_cases import DONE, FAR, GATE, NO_PROGRESS, NONE, RUN, STEP, WORK, next_actions, reading, then
+from gen_c23d_cases import DONE, FAR, GATE, LEFT, NO_PROGRESS, NONE, RUN, STEP, WORK, next_actions, reading, then
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "adapters"))
 from job_plan_wrappers import ANSWER, ANSWERS
@@ -28,10 +29,10 @@ STAGE = "cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.%d.jso
 FOUND = {}
 
 
-def case(label, note, runs, common=None, seconds=None):
+def case(label, note, runs, common=None, seconds=None, python=PYTHON):
     name = f"c24a1-{label}"
     assert name not in FOUND, name
-    spec = {"id": name, "kind": "cli", "note": note, "cwd_tree": True, "argv": {"python": [*START, *PYTHON], "rust": [*START, *RUST]}}
+    spec = {"id": name, "kind": "cli", "note": note, "cwd_tree": True, "argv": {"python": [*START, *python], "rust": [*START, *RUST]}}
     if seconds:
         spec["timeout"] = seconds
     text = json.dumps({"common": common or {}, "runs": [{"note": note, **run} for note, run in runs.items()]})
@@ -207,6 +208,9 @@ def cases():
         "its header names another item, twice": {"codex": other + "\n", "calls": [STEP, STEP]},
         "its header names another item, once": {"codex": f"if [ $n = 1 ]; then {other}; else verdict APPROVE; fi\n"},
         "its second verdict has another status": {"codex": f"if [ $n = 1 ]; then {other}; else verdict REVISE; fi\n"},
+        "its first verdict asks for changes, and the second one approves": {
+            "codex": f"if [ $n = 1 ]; then {other.replace('APPROVE', 'REVISE')}; else verdict APPROVE; fi\n"},
+        "it makes a new file in the repository": {"codex": 'verdict APPROVE; echo made > "$here/../repo/escaped.txt"\n'},
         "it changes the repository": {"codex": 'verdict APPROVE; echo more >> "$here/../repo/docs/feedback/plan.md"\n'},
         "it fails": {"codex": "exit 1\n", "calls": [STEP, STEP]},
         "it writes no verdict": {"codex": "true\n"},
@@ -241,6 +245,28 @@ def cases():
                      "calls": [{"args": one, "when": "grep -q usage_paused rt/usage-events.jsonl", "then": LOCK["sh"] + " > free"},
                                {"sh": "cat free"}, WORKERS]},
     }, {"claude": WORK})
+    # The time of the usage budget comes from a folder, where each pause is written down; the script `next` runs in the first one.
+    clock = {"WORKFLOW_CONTROLLER_PARITY_CLOCK": "$root/clock"}
+    begin = {"sh": "date +%s > clock/begin; cp clock/begin clock/now"}
+    pauses = {"sh": "if [ -e clock/pauses ]; then awk '{ all += $1 } END { print all, \"seconds of pauses\" }' clock/pauses; cat clock/free; else echo no pause; fi"}
+
+    def hours(which):
+        """A worker that the limit of a window meets; the window ends an hour after the one of the worker before."""
+        # `read` starts no process, which the Controller could count.
+        return (f"[ $n {which} ] && {{ init; read -r begin < \"$here/../clock/begin\"; window five_hour rejected $((begin + 3600 * n)) 1.0; "
+                f"result ',\"is_error\":true,\"result\":\"limit\",\"api_error_status\":429'; eof; exit 1; }}; {WORK}")
+
+    def waits(limits, *command, **values):
+        return {"claude": hours(limits),
+                "files": {**settings(usage={"resume_grace_seconds": 1, **values}), "clock/next": LOCK["sh"] + " > clock/free\n"},
+                "flow": {"reconcile": [{"result": NOTHING}, {"result": {}}] if limits == "= 1" else [{"result": NOTHING}]},
+                "calls": [begin, {"args": [*command, "repo"], "env": clock}, pauses, WORKERS]}
+    case("limit-waits", "How long a run waits after a worker met the limit: to the end of the window and the grace, with the lock free; not at all over the bound.", {
+        "the wait and the next worker": waits("= 1", "run", "--max-steps", "1", max_wait_seconds=7200),
+        "a step does not wait": waits("= 1", "step", max_wait_seconds=7200),
+        "the wait would be over the bound": waits("= 1", "run", max_wait_seconds=60),
+        "every worker meets the limit, and the budget is off": waits("-ge 1", "run", max_wait_seconds=20000, enabled=False),
+    }, python=usage.PYTHON)
     short = settings(usage={"max_wait_seconds": 60, "resume_grace_seconds": 1})
     case("budget-row", "A full window holds a run, a cap holds it without a wait, and after the end of the window the next run works.", {
         "held, capped, and after the window": {"files": short, "stages": [then(GATE, 2)], "calls": [
@@ -263,15 +289,28 @@ def cases():
             "calls": [{"args": STEP, **LOST}, LOCK, STEP, go, LOCK, ["resume", "repo"], LOCK, RUN, WORKERS]},
     }, {"flow": then(GATE)})
     second = f"work/controller step repo > second 2>&1; echo \"exit $?\" >> second; {LOCK['sh']} >> second"
+    #: Whether each of the two processes that stay after the Controller has the folder of the lock open.
+    holder = {"sh": "python3 -c \"import glob, json, os\nfound = json.load(open(glob.glob('rt/jobs/*.json')[0]))\n"
+                    "for name in ('worker_anchor', 'worker_process'):\n"
+                    "    top = '/proc/%d/fd/' % found[name]['pid']\n"
+                    "    held = any(os.path.realpath(top + fd) == os.path.realpath('repo/.git') for fd in os.listdir(top))\n"
+                    "    print(name, 'has it open' if held else 'does not have it open')\""}
+    #: The first worker leaves a process in a session of its own, which ends a second after the wait for it began.
+    leaves = LEFT.replace("'    time.sleep(0.05)'", "'    time.sleep(0.05)' 'time.sleep(1)' 'print(\"the left process ends\", file=open(\"../work/order\", \"a\"))'")
+    assert leaves != LEFT
+    starts = 'echo "worker $n starts" >> "$here/order"\n'
     case("waits", "A worker whose turn ended while a task of it runs: it is waited for, nothing else starts, and its next turn ends the job.", {
         "the task ends": {"calls": [{"args": STEP, "when": WAITING, "then": f"{second}; {GO}"}, {"sh": "cat second"}, LOCK, RUN, WORKERS]},
         "its anchor is killed in the wait, and its input ends": {"claude": f"{BEGINS}; eof\n", "calls": [
             {"args": STEP, "when": WAITING, "then": f"kill -9 $({ANCHOR})"}, LOCK, ["status"], RUN, WORKERS]},
         "the Controller is killed in the wait": {"calls": [
-            {"args": STEP, "when": "grep -q '\"WAITING\"' rt/jobs/*.json", "then": "kill -9 $(cat work/side)"}, LOCK, STEP, ["status"],
+            {"args": STEP, "when": "grep -q '\"WAITING\"' rt/jobs/*.json", "then": "kill -9 $(cat work/side)"}, LOCK, holder, STEP, ["status"],
             {"sh": f"{GO}; sleep 2"}, ["resume", "repo"], LOCK, ["resume", "repo"], RUN, WORKERS]},
         "the next worker of a run": {"claude": f"[ $n = 1 ] || {{ {WORK.strip()}; exit; }}\n{WAITS}", "flow": then(GATE, 2), "calls": [
             {"args": RUN, "when": WAITING, "then": f"{{ sleep 1; {WORKERS['sh']}; }} > second; {GO}"}, {"sh": "cat second"}, LOCK, WORKERS]},
+        "the next worker of a run, and a process that the first one left": {
+            "claude": f"{starts}if [ $n = 1 ]; then {leaves}else {WORK}fi\n", "flow": then(GATE, 2), "seen": False,
+            "calls": [RUN, {"sh": "cat work/order"}, LOCK, WORKERS]},
         "the worker ends in the wait with nothing more": {"claude": f'mkfifo "$here/fifo"; {BEGINS}; {PAUSE}\n', "calls": [
             {"args": STEP, "when": WAITING, "then": GO}, LOCK, RUN, WORKERS]},
     }, {"claude": WAITS, "flow": then(GATE)})
@@ -304,8 +343,20 @@ def cases():
     }, {"claude": WORK})
     path = "home/.config/workflow-controller/settings.json"
     look = {"sh": f"python3 -c \"import json; found = json.load(open('{path}')); print(found['worker']['timeout_seconds'], len(found))\""}
+    #: Each entry of the home folder, locks too.
+    home = {"sh": "find home -mindepth 1 -printf '%P %y %m\\n' | LC_ALL=C sort"}
+    clean, shows = ["settings", "clean"], [["--json", "settings", "show"], ["--json", "settings", "path"], ["settings", "show"]]
     case("settings", "A step fills the file of the settings and keeps what the user wrote; one that is no JSON stops a step and a run.", {
         "a value of the user": {"files": settings(schema_version=1, worker={"timeout_seconds": 90}), "calls": [STEP, look, STEP, look]},
+        "it is looked at, cleaned and filled": {"calls": [
+            home, *shows, home, clean, home, {"sh": f"cat {path}"}]},
+        "the first step makes it": {"calls": [home, STEP, home, {"sh": f"cat {path}"}, *shows]},
+        "a value of the user, and what the commands say of it": {"files": settings(worker={"timeout_seconds": 90}), "calls": [
+            home, *shows, ["--json", "--timeout", "120", *shows[0][1:]], home, {"sh": f"cat {path}"}, STEP, {"sh": f"cat {path}"}]},
+        "a key that nobody knows": {"files": settings(bogus={"x": 1}, worker={"timeout_seconds": 90}), "calls": [clean, {"sh": f"cat {path}"}]},
+        "a file of a newer release": {"files": settings(_table_generation=99, worker={"timeout_seconds": 90}, bogus=1), "calls": [
+            {"sh": f"cp {path} before"}, clean, {"sh": f"cmp {path} before && echo the same file"}, *shows, STEP,
+            {"sh": f"cmp {path} before && echo the same file; cat {path}"}, WORKERS]},
         "no JSON": {"files": {path: "{not json\n"}, "calls": [STEP, RUN, {"sh": f"cat {path}"}, WORKERS]},
     }, {"claude": WORK})
 
@@ -461,8 +512,9 @@ def branch_cases():
          "the next milestone; a merge commit.", {"a merge commit": {"calls": milestone(merge)}}, common, seconds=600)
     case("branch-views", "The commands that only look change nothing on a branch with a pull request, up to the gate before the merge.", {
         "at each phase of a milestone": {"calls": [
-            STEP, stage(1), *LOOKED, STEP, stage(2), *LOOKED, STEP, APPROVED, stage(3), STEP, *LOOKED, STEP, stage(4), STEP, stage(5), STEP,
-            {"act": [{"accept": "wi-1", "as": "accepted"}]}, stage(6), STEP, *LOOKED, {"act": [{"edit": 1, "checks": [["validate", "pass"]]}]}, STEP, *LOOKED, WORKERS]}},
+            *LOOKED, STEP, stage(1), *LOOKED, STEP, stage(2), *LOOKED, STEP, APPROVED, stage(3), *LOOKED, STEP, *LOOKED, STEP, stage(4),
+            *LOOKED, STEP, stage(5), *LOOKED, STEP,
+            {"act": [{"accept": "wi-1", "as": "accepted"}]}, stage(6), *LOOKED, STEP, *LOOKED, {"act": [{"edit": 1, "checks": [["validate", "pass"]]}]}, *LOOKED, STEP, *LOOKED, WORKERS]}},
         {key: common[key] for key in ("branch", "claude", "flow", "stages")}, seconds=600)
     held = 'if [ $n = 2 ]; then mkfifo "$here/fifo"; init; read -r go < "$here/fifo"; words; result; exit; fi\n'
     case("killed-branch", "The Controller is killed while a worker runs on the branch: the branch stays bound, and `resume` and a run go on there.", {

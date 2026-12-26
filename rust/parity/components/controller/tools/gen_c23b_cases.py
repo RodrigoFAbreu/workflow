@@ -133,6 +133,10 @@ def status_cases():
         "no command and no item": {"records": record("c23b-a", "completed", selected_action=GONE, work_item_id=GONE,
                                                      protocol=GONE)},
         "a review and a test": {"records": {**record("c23b-a", "review"), **record("c23b-b", "functional")}},
+        # The settings are read after the state that `status` shows, and nobody writes them before the second job is there.
+        "a job that is recorded while it starts": {"records": record("c23b-a", "finished"), "sh": "mkfifo slow", "calls": [
+            part for call in see for part in ({"args": ["--settings", "slow", *call], "when": "[ -e rt/identity.json ]", "then":
+                "sed s/c23b-a/c23b-b/ rt/jobs/c23b-a.json > rt/jobs/c23b-b.json; echo {} > slow"}, {"sh": "rm rt/jobs/c23b-b.json"})]},
     }, {"calls": see})
     case("status-open-jobs", "What each open job is doing, on every target.", {
         "the worker runs": {**WORKER, "records": record("c23b-a", **RUNNING)},
@@ -205,6 +209,7 @@ def event(name, at="2026-01-02T03:00:01Z", **fields):
 
 
 def follow_cases():
+    started = {"rt/runs/c23b-r/events.jsonl": event("run_started", run_id="c23b-r")}
     case("follow-nothing", "Nothing runs on the target: the last run is named. Nothing is made, also not the runtime root.", {
         "no run": {"calls": [["follow", "repo"], ["--json", "follow", "repo"], ["follow", "repo/docs"], ["follow", "./repo/"]]},
         "no runtime root": {"calls": [{"sh": "rm -rf rt"}, ["follow", "repo"], {"sh": "ls"}]},
@@ -218,6 +223,8 @@ def follow_cases():
         "no repository": {"calls": [["follow", "home"], ["follow", "nowhere"], ["follow", ""], ["follow", "repo/src.txt"]]},
         "the current folder": {"calls": [["follow"], ["follow", "repo", "--from-start"]]},
         "the repository of the current folder": {"calls": [{"args": ["follow"], "cwd": "repo"}, {"args": ["follow"], "cwd": "repo/docs"}]},
+        "the last run, from a folder of the repository": {"files": {**run_record("c23b-r", "ended", exit_code=0), **started}, "calls": [
+            {"args": ["follow", *more], "cwd": where} for where in ("repo", "repo/docs") for more in ([], ["--run", "c23b-r"])]},
         "a settings file that is not complete": {"files": settings(follow={"replay_events": 3})},
         "settings that cannot be read": {"files": {"home/.config/workflow-controller/settings.json": "{"}},
         "the outputs": {"calls": [{"args": ["follow", "repo"], "stdout": "closed"}, {"args": ["follow", "repo"], "stdout": "full"}]},
@@ -243,11 +250,16 @@ def follow_cases():
         "fewer events by a setting": {
             "files": {**done, "home/.config/workflow-controller/settings.json": {"follow": {"replay_events": 3}}},
             "calls": [["follow", "--run", "c23b-r", "repo"]]},
+        "a job that nobody ended, and its worker said no state": {**DEAD, "clock": True, "records": record("c23b-a", **ENDED), "files": {
+            "rt/jobs/c23b-a/events.jsonl": event("launched") + event("worker_spawned", pid=7, pgid=7)},
+            "calls": [["follow", "--job", "c23b-a", "repo"], ["--json", "follow", "--job", "c23b-a", "--from-start", "repo"]]},
         "no log": {"files": run_record("c23b-r", "ended", exit_code=1), "calls": [["follow", "--run", "c23b-r", "repo"]]},
         "a log with other lines": {"clock": True, "files": {**run_record("c23b-r", "interrupted"), "rt/runs/c23b-r/events.jsonl": "{\n[]\n7\n" + event("x")},
                                    "calls": [["follow", "--run", "c23b-r", "--from-start", "repo"]]},
         "the outputs": {"files": done, "calls": [{"args": ["follow", "--run", "c23b-r", "repo"], "stdout": "closed"},
                                                  {"args": ["follow", "--run", "c23b-r", "repo"], "stdout": "full"}]},
+        "nobody reads a long log": {"files": {**done, "rt/runs/c23b-r/events.jsonl": event("job_selected", job_id="c23b-a") * 200}, "calls": [
+            {"args": ["follow", *more, "repo"], "stdout": "closed"} for more in (["--run", "c23b-r", "--from-start"], ["--run", "c23b-r"], [])]},
     }, CONTROLLER)
     seen = {"when": "grep -q started out", "stdout": "file"}
     # The last line that comes by itself: one that follows it at once would come too late or in time by chance.
@@ -255,7 +267,6 @@ def follow_cases():
     closed = "python3 - <<'E'\nimport json, os\nf = 'rt/runs/c23b-r.json'\nr = json.load(open(f))\nr.update(state='ended', exit_code=30)\n" \
              "json.dump(r, open(f + '.new', 'w'))\nopen('rt/runs/c23b-r/events.jsonl', 'a').write('{\"at\": \"2026-01-02T03:00:09Z\", " \
              "\"event\": \"run_ended\", \"exit_code\": 30}\\n')\nos.rename(f + '.new', f)\nE"
-    started = {"rt/runs/c23b-r/events.jsonl": event("run_started", run_id="c23b-r")}
     waiting = {**WORKER, "records": record("c23b-a", **RUNNING, worker_state=state("RUNNING", turns=3))}
     case("follow-live", "A run that goes on: a Ctrl-C ends the display with 0, and so does the end of the run. It needs "
          "the first PID namespace: in another one `/proc/locks` does not say who has a lock, and the program says so.", {
@@ -325,6 +336,10 @@ def refusals(command, without_items="a state without items"):
 
 def inspect_cases():
     see = both("inspect", "repo")
+    case("inspect-timeout", "A script of the Workflow that does not answer ends after the time of the settings.", {
+        "ten seconds": {"flow": {"describe": [{"sh": "kill -STOP $PPID"}]}, "files": settings(timeouts={"workflow_query_seconds": 10}),
+                        "calls": see[:1]},
+    })
     case("inspect-refused", "What stops every command on a target, by name.", refusals("inspect"))
     case("inspect-items", "The work item, chosen by its name, by the state, or because it is the only one.", {
         "every field": {"files": items("wi-1", **{"wi-1": FULL})},
@@ -684,9 +699,14 @@ def resume_cases():
         "output that nobody reads": {"records": record("c23b-a", "planned"), "calls": [
             {"args": ["resume", "repo"], "stdout": "closed"}, {"args": ["resume", "repo"], "stdout": "full"}]},
     }, {"calls": see})
-    case("resume-installation", "Without the file of the installation nothing is reconciled. With it again the job is.", {
+    case("resume-installation", "Without the file of the installation, or with a damaged one, nothing is reconciled. With it again the job is.", {
         "the installation is gone, and comes back": {"records": record("c23b-a", "completed"), "calls": [
             {"sh": "mv repo/.workflow-manager/installation.json kept"}, *see, {"sh": "mv kept repo/.workflow-manager/installation.json"}, *see]},
+        "the installation is damaged, and comes back": {"records": {**record("c23b-a", "completed"), **record("c23b-b")}, "calls": [
+            {"sh": "cp repo/.workflow-manager/installation.json kept; echo '{not json' > repo/.workflow-manager/installation.json"},
+            see[0], {"sh": "mv kept repo/.workflow-manager/installation.json"}, see[0]]},
+        "it is gone while a job is launched": {"records": record("c23b-a"), "calls": [
+            {"sh": "mv repo/.workflow-manager/installation.json kept"}, see[0], {"sh": "mv kept repo/.workflow-manager/installation.json"}, see[0]]},
     }, {"calls": see})
     case("resume-final-records", "The record of a job that ended: what it says of an earlier resume is shown, and an odd one ends the command.", {
         "an odd final record": {"records": {**record("c23b-a", "finished", target_repo="$root/repo", created_at=5),
@@ -701,7 +721,8 @@ def resume_cases():
     case("resume-drift", "Under an installation that is not well only the jobs of the old scripts end.", {
         "no job": {}, "the same scripts": {"records": record("c23b-a")},
         "the scripts changed": {"records": {**record("c23b-a", protocol__script_sha256=changed),
-                                            **record("c23b-b", "completed", protocol__script_sha256=changed), **record("c23b-c", "finished")}},
+                                            **record("c23b-b", "completed", protocol__script_sha256=changed), **record("c23b-c", "finished")},
+                                "calls": [*see, {"sh": "cat flow.log || echo no script of the Workflow ran"}]},
         "one of two changed": {"records": {**record("c23b-a", protocol__script_sha256=changed), **record("c23b-b")}},
         "the worker runs": {**WORKER, "records": record("c23b-a", **RUNNING, protocol__script_sha256=changed)},
         "given up": {"records": record("c23b-a", protocol__script_sha256=changed), "calls": [["resume", "--abandon", "c23b-a", "repo"]]},
@@ -713,7 +734,8 @@ def resume_cases():
                         "calls": [[*give, "repo"], ["--json", "resume", "--abandon", "c23b-b", "repo"], [*give, "repo"]]},
         "a file that is no record": {"files": {"rt/jobs/c23b-a.json": "{", "rt/jobs/c23b-b.json": "[]"},
                                      "calls": [[*give, "repo"], ["--json", "resume", "--abandon", "c23b-b", "repo"], ["status"]]},
-        "nobody can check the worker": {"records": record("c23b-a", worker_process=AWAY), "calls": [[*give, "repo"], [*sure, "repo"]]},
+        "nobody can check the worker": {"records": record("c23b-a", worker_process=AWAY), "calls": [
+            [*give, "repo"], [*sure, "repo"], ["resume", "repo"]]},
         "nobody can check it, as JSON": {"records": record("c23b-a", worker_process=AWAY), "calls": [["--json", *sure, "repo"]]},
         "the worker is gone": {**DEAD, "records": record("c23b-a", **ENDED), "calls": [[*sure, "repo"]]},
         "the worker runs": {**WORKER, "records": record("c23b-a", **RUNNING), "calls": [[*give, "repo"], [*sure, "repo"]]},
@@ -773,6 +795,13 @@ def binding_cases():
         "no binding": {"calls": [new, ["--work-item", "wi-9", "milestone-binding", "--abandon", "repo"]]},
         "the lock is held": {"binding": closed, "processes": {"h": LIFECYCLE}, "calls": [new]},
         "an odd installation": {"files": installation(profile="odd"), "calls": [new]},
+    })
+    look = ("scene=${0%/*}/..\n"
+            "if flock -n $scene/repo/.git true; then echo free; else echo held; fi >> $scene/gh-saw\n")
+    case("binding-lock", "The lock of the target is held while a person's word on a closed pull request is carried out.", {
+        "its `gh` tries to take the lock": {
+            "binding": closed, "sh": forge("CLOSED").replace("#!/bin/sh\n", "#!/bin/sh\n" + look),
+            "calls": [new, {"sh": "cat gh-saw; flock -n repo/.git echo free after it"}]},
     })
 
 

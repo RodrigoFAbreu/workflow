@@ -248,6 +248,8 @@ changed rt/usage.json 644
    settled.<TOKEN>: <NOW>
    spend.repository: {"claude": {"<ROOT>/repo": {"charged": 24.0, "window_resets_at": <NOW>}}}
    spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 16.0, "updated_at": <NOW>}}}
+$ python3 -c 'import glob, hashlib, json; f = "home/.config/workflow-controller/settings.json"; print([json.load(open(job))["controller_settings"]["sha256"] == hashlib.sha256(open(f, "rb").read()).hexdigest() for job in glob.glob("rt/jobs/*.json")])'
+[True, True, True]
 flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
@@ -797,4 +799,20 @@ stderr error: the settings file <HOME>/.config/workflow-controller/settings.json
 exit 20
 $ run repo
 stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: run must be an object, got 7
+exit 20
+== a number that is too small
+$ step repo
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: run.max_steps must be an integer from 1 to 1000, got 0
+exit 20
+$ run repo
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: run.max_steps must be an integer from 1 to 1000, got 0
+exit 20
+$ cat home/.config/workflow-controller/settings.json
+{"run": {"max_steps": 0}}
+== a program that no worker can be
+$ step repo
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: routing.roles.milestone-plan.harness: role 'milestone-plan' runs as a 'worker' and harness 'codex' declares only ['implementer', 'local-reviewer', 'local-applier', 'reviewer', 'functional-tester']
+exit 20
+$ run repo
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: routing.roles.milestone-plan.harness: role 'milestone-plan' runs as a 'worker' and harness 'codex' declares only ['implementer', 'local-reviewer', 'local-applier', 'reviewer', 'functional-tester']
 exit 20

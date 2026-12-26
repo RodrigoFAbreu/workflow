@@ -12,6 +12,7 @@
   {"note": "no repository", "calls": [["follow", "home"], ["follow", "nowhere"], ["follow", ""], ["follow", "repo/src.txt"]]},
   {"note": "the current folder", "calls": [["follow"], ["follow", "repo", "--from-start"]]},
   {"note": "the repository of the current folder", "calls": [{"args": ["follow"], "cwd": "repo"}, {"args": ["follow"], "cwd": "repo/docs"}]},
+  {"note": "the last run, from a folder of the repository", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "ended", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": 0}, "rt/runs/c23b-r/events.jsonl": "{\"at\": \"2026-01-02T03:00:01Z\", \"event\": \"run_started\", \"run_id\": \"c23b-r\"}\n"}, "calls": [{"args": ["follow"], "cwd": "repo"}, {"args": ["follow", "--run", "c23b-r"], "cwd": "repo"}, {"args": ["follow"], "cwd": "repo/docs"}, {"args": ["follow", "--run", "c23b-r"], "cwd": "repo/docs"}]},
   {"note": "a settings file that is not complete", "files": {"home/.config/workflow-controller/settings.json": {"follow": {"replay_events": 3}}}},
   {"note": "settings that cannot be read", "files": {"home/.config/workflow-controller/settings.json": "{"}},
   {"note": "the outputs", "calls": [{"args": ["follow", "repo"], "stdout": "closed"}, {"args": ["follow", "repo"], "stdout": "full"}]}

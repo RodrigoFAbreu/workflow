@@ -1,4 +1,39 @@
 == at each phase of a milestone
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ explain repo
+lifecycle lock: free
+repository preflight: proceed -- main equals origin/main (as of the last fetch of origin/main)
+phase: NO_PHASE
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 17: disposition automatic, action plan.start
+  evidence: protocol row 17: ready (automatic)
+  evidence: protocol action: plan.start
+reason: ready
+next automatic action: /milestone-plan <HEAD>
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: none -- no non-terminal work item exists and none was explicitly named
+repository policy: .workflow-controller/policy.json (HEAD, sha256 ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809) milestone_branches=True release=False trunk=origin/main forge=owner/name
+exit 0
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed.after; if [ $(wc -l < listed) -gt 100 ] && cmp -s listed listed.after; then echo nothing changed; else diff listed listed.after; true; fi
+nothing changed
 $ step repo
 exit 0
 made home/.config/workflow-controller/settings.json 644
@@ -354,6 +389,51 @@ made rt/runs/<ID 5>/notifications.jsonl 600
    status: "not_configured"
 $ true a person: [{"items": {"wi-1": {"phase": "IMPLEMENTING", "plan_approval": {"approval_id": "PLAN-1"}}}}, {"commit": "repo", "as": "approval", "files": {}, "message": "Approve wi-1\n\nWorkflow-Work-Item: wi-1\nWorkflow-Plan-Approval: PLAN-1\n"}]
 $ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.3.json flow.json
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 3 recorded
+  <ID 6> GATE_BLOCKED no command (work item wi-1): wall <AGE>
+  <ID 4> FINISHED /review-plan wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 2> FINISHED /milestone-plan <HEAD> (work item none) [reconcile progress]: wall <AGE>, cost $0.50
+handoff: none
+active: none
+last job telemetry: <ID 4> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+milestone: wi-1 BRANCH_BOUND on milestone/wi-1 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ explain repo
+lifecycle lock: free
+repository preflight: create_pr -- milestone/wi-1 is pushed and a draft pull request is created (as of <NOW>)
+phase: IMPLEMENTING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 17: disposition automatic, action implementation.checkpoint
+  evidence: protocol row 17: ready (automatic)
+  evidence: protocol action: implementation.checkpoint
+reason: ready
+next automatic action: /milestone-implement wi-1
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+last job telemetry: <ID 4> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: IMPLEMENTING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (binding, sha256 ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809) milestone_branches=True release=False trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (BRANCH_BOUND), branch point <HEAD>, no pull request, fresh (0 behind the trunk), observed <NOW>
+exit 0
+$ follow repo
+nothing active for <ROOT>/repo; last run <ID 5> ended with exit 10; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run <ID 5> --from-start <ROOT>/repo
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": null, "pull_request": null, "release": null, "state": "BRANCH_BOUND", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 3, "recent": [{"age_seconds": null, "command": null, "cost_usd": null, "created_at": "<NOW>", "finished": true, "job_id": "<ID 6>", "status": "GATE_BLOCKED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/review-plan wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 4>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan <HEAD>", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 2>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": null}]}, "ladder_row": 1, "last_job_telemetry": {"job_id": "<ID 4>", "status": "FINISHED", "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "work_item_id": "wi-1"}, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed.after; if [ $(wc -l < listed) -gt 100 ] && cmp -s listed listed.after; then echo nothing changed; else diff listed listed.after; true; fi
+nothing changed
 $ step repo
 exit 0
 made repo/src.txt 644
@@ -609,6 +689,53 @@ changed rt/usage.json 644
    spend.repository: {"claude": {"<ROOT>/repo": {"charged": 32.0, "window_resets_at": <NOW>}}}
    spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 7>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 9>": {"charged": 8.0, "updated_at": <NOW>}}}
 $ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.4.json flow.json
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 5 recorded
+  <ID 10> FINISHED /milestone-implement wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 8> FINISHED /milestone-implement wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 6> GATE_BLOCKED no command (work item wi-1): wall <AGE>
+  <ID 4> FINISHED /review-plan wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 2> FINISHED /milestone-plan <HEAD> (work item none) [reconcile progress]: wall <AGE>, cost $0.50
+handoff: none
+active: none
+last job telemetry: <ID 10> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+milestone: wi-1 PR_OPEN on milestone/wi-1, pull request #1 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ explain repo
+lifecycle lock: free
+repository preflight: push -- milestone/wi-1 is pushed at a0d50851948420bf804d90bccac8b01abd6ee15e (as of <NOW>)
+phase: IMPLEMENTING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 17: disposition automatic, action implementation.review.local
+  evidence: protocol row 17: ready (automatic)
+  evidence: protocol action: implementation.review.local
+reason: ready
+next automatic action: /review-implementation wi-1
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+last job telemetry: <ID 10> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: IMPLEMENTING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (binding, sha256 ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809) milestone_branches=True release=False trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (PR_OPEN), branch point <HEAD>, pull request #1 https://github.com/owner/name/pull/1 (draft), fresh (0 behind the trunk), observed <NOW>
+exit 0
+$ follow repo
+nothing active for <ROOT>/repo; last run <ID 9> ended with exit 0; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run <ID 9> --from-start <ROOT>/repo
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": null, "pull_request": 1, "release": null, "state": "PR_OPEN", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 5, "recent": [{"age_seconds": null, "command": "/milestone-implement wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 10>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-implement wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 8>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": null, "cost_usd": null, "created_at": "<NOW>", "finished": true, "job_id": "<ID 6>", "status": "GATE_BLOCKED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/review-plan wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 4>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan <HEAD>", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 2>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": null}]}, "ladder_row": 1, "last_job_telemetry": {"job_id": "<ID 10>", "status": "FINISHED", "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "work_item_id": "wi-1"}, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed.after; if [ $(wc -l < listed) -gt 100 ] && cmp -s listed listed.after; then echo nothing changed; else diff listed listed.after; true; fi
+nothing changed
 $ step repo
 exit 0
 made rt/jobs/<ID 12>.json 644
@@ -712,6 +839,54 @@ changed rt/usage.json 644
    spend.repository: {"claude": {"<ROOT>/repo": {"charged": 40.0, "window_resets_at": <NOW>}}}
    spend.run: {"claude": {"<ID 11>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 7>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 9>": {"charged": 8.0, "updated_at": <NOW>}}}
 $ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.5.json flow.json
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 6 recorded
+  <ID 12> FINISHED /review-implementation wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 10> FINISHED /milestone-implement wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 8> FINISHED /milestone-implement wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 6> GATE_BLOCKED no command (work item wi-1): wall <AGE>
+  <ID 4> FINISHED /review-plan wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 2> FINISHED /milestone-plan <HEAD> (work item none) [reconcile progress]: wall <AGE>, cost $0.50
+handoff: none
+active: none
+last job telemetry: <ID 12> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+milestone: wi-1 PR_OPEN on milestone/wi-1, pull request #1 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ explain repo
+lifecycle lock: free
+repository preflight: proceed -- the pull request is open (as of <NOW>)
+phase: IMPLEMENTING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 15: disposition human_gate, action none
+  evidence: protocol row 15: awaiting_approval (human_gate)
+reason: IMPLEMENTING: awaiting_approval: a person approves the plan
+human gate -- what is required: a person approves the plan; satisfied by: plan_approval
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+last job telemetry: <ID 12> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: IMPLEMENTING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (binding, sha256 ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809) milestone_branches=True release=False trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (PR_OPEN), branch point <HEAD>, pull request #1 https://github.com/owner/name/pull/1 (draft), fresh (0 behind the trunk), observed <NOW>
+exit 0
+$ follow repo
+nothing active for <ROOT>/repo; last run <ID 11> ended with exit 0; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run <ID 11> --from-start <ROOT>/repo
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": null, "pull_request": 1, "release": null, "state": "PR_OPEN", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 6, "recent": [{"age_seconds": null, "command": "/review-implementation wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 12>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-implement wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 10>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-implement wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 8>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": null, "cost_usd": null, "created_at": "<NOW>", "finished": true, "job_id": "<ID 6>", "status": "GATE_BLOCKED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/review-plan wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 4>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan <HEAD>", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 2>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": null}]}, "ladder_row": 1, "last_job_telemetry": {"job_id": "<ID 12>", "status": "FINISHED", "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "work_item_id": "wi-1"}, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed.after; if [ $(wc -l < listed) -gt 100 ] && cmp -s listed listed.after; then echo nothing changed; else diff listed listed.after; true; fi
+nothing changed
 $ step repo
 exit 10
 made rt/jobs/<ID 14>.json 644
@@ -775,6 +950,51 @@ made rt/runs/<ID 13>/notifications.jsonl 600
    status: "not_configured"
 $ true a person: [{"accept": "wi-1", "as": "accepted"}]
 $ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.6.json flow.json
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 7 recorded
+  <ID 14> GATE_BLOCKED no command (work item wi-1): wall <AGE>
+  <ID 12> FINISHED /review-implementation wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 10> FINISHED /milestone-implement wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 8> FINISHED /milestone-implement wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 6> GATE_BLOCKED no command (work item wi-1): wall <AGE>
+  <ID 4> FINISHED /review-plan wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 2> FINISHED /milestone-plan <HEAD> (work item none) [reconcile progress]: wall <AGE>, cost $0.50
+handoff: none
+active: none
+last job telemetry: <ID 12> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+milestone: wi-1 PR_OPEN on milestone/wi-1, pull request #1 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ explain repo
+lifecycle lock: free
+repository preflight: ready -- readiness is checked and the pull request is marked ready if it holds (as of <NOW>)
+phase: MILESTONE_COMPLETE
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 45: disposition complete, action none
+  evidence: protocol row 45: complete (complete)
+reason: the milestone is complete
+no action at this phase (e.g. LEGACY_READY or MILESTONE_COMPLETE)
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+last job telemetry: <ID 12> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+work item: none -- no non-terminal work item exists and none was explicitly named
+repository policy: .workflow-controller/policy.json (binding, sha256 ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809) milestone_branches=True release=False trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (PR_OPEN), branch point <HEAD>, pull request #1 https://github.com/owner/name/pull/1 (draft), fresh (0 behind the trunk), observed <NOW>
+exit 0
+$ follow repo
+nothing active for <ROOT>/repo; last run <ID 13> ended with exit 10; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run <ID 13> --from-start <ROOT>/repo
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": null, "pull_request": 1, "release": null, "state": "PR_OPEN", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 7, "recent": [{"age_seconds": null, "command": null, "cost_usd": null, "created_at": "<NOW>", "finished": true, "job_id": "<ID 14>", "status": "GATE_BLOCKED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/review-implementation wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 12>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-implement wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 10>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-implement wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 8>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": null, "cost_usd": null, "created_at": "<NOW>", "finished": true, "job_id": "<ID 6>", "status": "GATE_BLOCKED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/review-plan wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 4>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan <HEAD>", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 2>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": null}]}, "ladder_row": 1, "last_job_telemetry": {"job_id": "<ID 12>", "status": "FINISHED", "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "work_item_id": "wi-1"}, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed.after; if [ $(wc -l < listed) -gt 100 ] && cmp -s listed listed.after; then echo nothing changed; else diff listed listed.after; true; fi
+nothing changed
 $ step repo
 exit 10
 made rt/jobs/<ID 16>.json 644
@@ -887,6 +1107,52 @@ exit 0
 $ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed.after; if [ $(wc -l < listed) -gt 100 ] && cmp -s listed listed.after; then echo nothing changed; else diff listed listed.after; true; fi
 nothing changed
 $ true a person: [{"edit": 1, "checks": [["validate", "pass"]]}]
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 8 recorded
+  <ID 16> GATE_BLOCKED no command (work item wi-1): wall <AGE>
+  <ID 14> GATE_BLOCKED no command (work item wi-1): wall <AGE>
+  <ID 12> FINISHED /review-implementation wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 10> FINISHED /milestone-implement wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 8> FINISHED /milestone-implement wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 6> GATE_BLOCKED no command (work item wi-1): wall <AGE>
+  <ID 4> FINISHED /review-plan wi-1 (work item wi-1) [reconcile progress]: wall <AGE>, cost $0.50
+  <ID 2> FINISHED /milestone-plan <HEAD> (work item none) [reconcile progress]: wall <AGE>, cost $0.50
+handoff: none
+active: none
+last job telemetry: <ID 12> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+milestone: wi-1 PR_OPEN on milestone/wi-1, pull request #1 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ explain repo
+lifecycle lock: free
+repository preflight: ready -- readiness is checked and the pull request is marked ready if it holds (as of <NOW>)
+phase: MILESTONE_COMPLETE
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 45: disposition complete, action none
+  evidence: protocol row 45: complete (complete)
+reason: the milestone is complete
+no action at this phase (e.g. LEGACY_READY or MILESTONE_COMPLETE)
+exit 0
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+last job telemetry: <ID 12> (FINISHED, wi-1): cost $0.50, 1 turns, job <AGE>, worker <AGE>
+work item: none -- no non-terminal work item exists and none was explicitly named
+repository policy: .workflow-controller/policy.json (binding, sha256 ddfcd3bced6fd792a39eb60d74f85160d95995d1ca36812c016ff6b33967a809) milestone_branches=True release=False trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (PR_OPEN), branch point <HEAD>, pull request #1 https://github.com/owner/name/pull/1 (draft), fresh (0 behind the trunk), observed <NOW>
+exit 0
+$ follow repo
+nothing active for <ROOT>/repo; last run <ID 15> ended with exit 10; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run <ID 15> --from-start <ROOT>/repo
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": null, "pull_request": 1, "release": null, "state": "PR_OPEN", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 8, "recent": [{"age_seconds": null, "command": null, "cost_usd": null, "created_at": "<NOW>", "finished": true, "job_id": "<ID 16>", "status": "GATE_BLOCKED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": null, "cost_usd": null, "created_at": "<NOW>", "finished": true, "job_id": "<ID 14>", "status": "GATE_BLOCKED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/review-implementation wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 12>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-implement wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 10>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-implement wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 8>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": null, "cost_usd": null, "created_at": "<NOW>", "finished": true, "job_id": "<ID 6>", "status": "GATE_BLOCKED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/review-plan wi-1", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 4>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan <HEAD>", "cost_usd": 0.5, "created_at": "<NOW>", "finished": true, "invalid_reasons": [], "job_id": "<ID 2>", "reconcile_class": "progress", "status": "FINISHED", "wall_seconds": <AGE>, "work_item_id": null}]}, "ladder_row": 1, "last_job_telemetry": {"job_id": "<ID 12>", "status": "FINISHED", "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "work_item_id": "wi-1"}, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ { find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -printf '%p %m %l\n' | sort; find repo origin.git home rt -not -type d -not -name '*.lock' -not -path repo/.git/index -not -path rt/identity.json -type f -exec sha256sum {} + | sort -k 2; for at in repo origin.git; do git -C $at rev-parse HEAD; git -C $at for-each-ref; done; cat forge.json 2>/dev/null || true; } > listed.after; if [ $(wc -l < listed) -gt 100 ] && cmp -s listed listed.after; then echo nothing changed; else diff listed listed.after; true; fi
+nothing changed
 $ step repo
 exit 10
 made rt/jobs/<ID 18>.json 644
@@ -1003,6 +1269,10 @@ nothing changed
 $ echo workers: $(cat work/n 2>/dev/null || echo 0)
 workers: 5
 flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": []}
@@ -1031,6 +1301,10 @@ flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
@@ -1051,6 +1325,10 @@ flow {"held": ["repo/.git", "rt/jobs/<ID 10>/supervisor.lock"], "asked": "next-a
 flow {"held": ["repo/.git", "rt/jobs/<ID 10>/supervisor.lock"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git", "rt/jobs/<ID 10>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<ID 10>/decision.json", "--work-item", "wi-1"]}
 flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
@@ -1059,11 +1337,23 @@ flow {"held": ["repo/.git", "rt/jobs/<ID 12>/supervisor.lock"], "asked": "next-a
 flow {"held": ["repo/.git", "rt/jobs/<ID 12>/supervisor.lock"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git", "rt/jobs/<ID 12>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<ID 12>/decision.json", "--work-item", "wi-1"]}
 flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
 flow {"held": [], "asked": "describe", "args": []}
 flow {"held": [], "asked": "verify", "args": []}
 flow {"held": [], "asked": "next-action", "args": []}

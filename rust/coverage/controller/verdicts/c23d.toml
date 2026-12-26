@@ -1,7 +1,8 @@
 # The commands `step` and `run` of `controller/cli.py`. The `c23d-*` parity cases run whole commands on both sides, with a
 # stand-in for the Workflow and for the worker, and compare the text, the JSON, the exit code, the end of every process and
 # every file of the runtime root and the target. tests/cli_step.rs has what they cannot: an installed program that is
-# replaced during a run, and a review and a test that `/etc` would change. What Rust does differently on purpose is
+# replaced during a run, a review and a test that `/etc` would change, the display at its end, and the times of the settings
+# that no case can wait for. What Rust does differently on purpose is
 # DIV-CONTROLLER-CLI-TIMEOUT-OVERFLOW and DIV-CONTROLLER-STEP-DROPPED-RELEASES.
 #
 # Left without a verdict:
@@ -32,7 +33,7 @@
 
 ["test_cli.py::StepCommandTest"]
 verdict = "mirrored"
-reason = "each end of a step and its exit code; a newer Controller is found before the worker starts"
+reason = "each end of a step and its exit code; a newer Controller is found before the worker starts. test_declined_exits_15: no command of the port ends with 15 (`declined`): only `decision::apply_dispatch_rule` makes a declined decision, and only the decisions for Workflow 2.5.1 and 2.6.0 call it, which `step` and `run` do not use (D-031); the table test in src/cli/step.rs shows which code the status DECLINED has. Of test_no_action_decision_exits_ok_and_writes_no_record the phase LEGACY_READY is of the table for Workflow 2.5.1 (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c23d-step-ends",
     "rust/parity/components/controller/cases/c23d-step-stops",
@@ -74,7 +75,7 @@ evidence = [
 
 ["test_cli.py::ExplainPendingJobsTest"]
 verdict = "mirrored"
-reason = "explain tells the open jobs first, and a step is refused until resume ended them; the gate after two applies is Workflow 2.5.1's (D-031)"
+reason = "explain tells the open jobs first, and a step is refused until resume ended them; of test_explain_reports_the_pending_job_ahead_of_its_decision_until_resume_clears_it the decision that it prints and the gate after the resume are Workflow 2.5.1's and not ported (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c23d-step-pending",
     "rust/parity/components/controller/cases/c23b-explain-jobs",
@@ -99,7 +100,7 @@ evidence = [
 
 ["test_cli.py::StepFollowTest"]
 verdict = "mirrored"
-reason = "the display goes to stderr and ends with the exit code, which is that of a plain step"
+reason = "the display goes to stderr, shows the session and the tools, and ends with the exit code, which is that of a plain step"
 evidence = [
     "rust/parity/components/controller/cases/c23d-run-follow",
     "rust/parity/components/controller/cases/c23d-step-ends",
@@ -113,7 +114,7 @@ evidence = ["rust/parity/components/controller/cases/c23d-run-pause-file"]
 
 ["test_cli.py::ChildReapingCliTest"]
 verdict = "mirrored"
-reason = "both commands reap what a worker left; the reaper between two launches has its own cases"
+reason = "both commands reap what a worker left, a run before its next worker looks; the reaper between two launches has its own cases"
 evidence = [
     "rust/parity/components/controller/cases/c23d-step-left-process",
     "rust/parity/components/controller/cases/c13b-reaping-launches",
@@ -124,7 +125,7 @@ evidence = [
 
 ["test_cli.py::RunRecordExitPathTest"]
 verdict = "mirrored"
-reason = "each end of both commands, with the record of the run and its log"
+reason = "each end of both commands, with the record of the run and its log. Of test_every_exit_code_is_recorded the DECLINED row is not ported: no command of the port ends with 15 (`declined`): only `decision::apply_dispatch_rule` makes a declined decision, and only the decisions for Workflow 2.5.1 and 2.6.0 call it, which `step` and `run` do not use (D-031); the table test in src/cli/step.rs shows which code the status DECLINED has"
 evidence = [
     "rust/parity/components/controller/cases/c23d-step-ends",
     "rust/parity/components/controller/cases/c23d-step-stops",
@@ -153,16 +154,18 @@ evidence = ["rust/parity/components/controller/cases/c23d-run-ctrl-c"]
 
 ["test_cli.py::RunRecordBestEffortTest"]
 verdict = "mirrored"
-reason = "a log and a record of the run that nobody can write change nothing and are told once"
+reason = "a log and a record of the run, and a log of the job, that nobody can write are told once; the job ends as any other, with the numbers of its events"
 evidence = [
     "rust/parity/components/controller/cases/c23d-step-logs",
     "rust/parity/components/controller/cases/c23d-step-ends",
+    "rust/parity/components/controller/cases/c24c1-step-run-record",
+    "rust/parity/components/controller/cases/c24c1-step-events",
     "rust/crates/workflow-controller/tests/job_record.rs",
 ]
 
 ["test_cli.py::SettingsWiringTest"]
 verdict = "mirrored"
-reason = "the settings and the options that win over them, in the record, on the worker's command line and in what the step does"
+reason = "the settings and the options that win over them, in the record, on the worker's command line and in what the step does; a bad value ends both commands before a record"
 evidence = [
     "rust/parity/components/controller/cases/c23d-settings",
     "rust/parity/components/controller/cases/c23d-options",
@@ -175,13 +178,17 @@ evidence = [
     "rust/parity/components/controller/cases/c23a-usage-step-external-cap",
     "rust/parity/components/controller/cases/c23a-usage-step-round-cap",
     "rust/parity/components/controller/cases/c23a-usage-step-mode",
+    "rust/parity/components/controller/cases/c23d-brief",
     "rust/crates/workflow-controller/src/cli/tests.rs",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
 ]
 
 ["test_handoff.py::ClassifyJobsTest"]
 verdict = "mirrored"
-reason = "the record of a handoff names the jobs that ended and those that did not"
-evidence = ["rust/crates/workflow-controller/tests/cli_step.rs"]
+reason = "the record of a handoff names the jobs that ended, also in a failure, and those that did not, also a planned one, or none"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+]
 
 ["test_handoff.py::PauseFileGatingTest"]
 verdict = "mirrored"
@@ -190,7 +197,7 @@ evidence = ["rust/parity/components/controller/cases/c23d-run-pause-file"]
 
 ["test_handoff.py::RunLoopExitCodeTest"]
 verdict = "mirrored"
-reason = "each exit code of a run; a newer Controller is found before the worker starts"
+reason = "each exit code of a run; a newer Controller is found before the worker starts. test_declined_exits_15: no command of the port ends with 15 (`declined`): only `decision::apply_dispatch_rule` makes a declined decision, and only the decisions for Workflow 2.5.1 and 2.6.0 call it, which `step` and `run` do not use (D-031); the table test in src/cli/step.rs shows which code the status DECLINED has"
 evidence = [
     "rust/parity/components/controller/cases/c23d-run-ends",
     "rust/parity/components/controller/cases/c23d-handoff-waits",
@@ -205,12 +212,12 @@ evidence = ["rust/crates/workflow-controller/tests/cli_step.rs"]
 
 ["test_handoff.py::EndToEndHandoffSubprocessTest"]
 verdict = "mirrored"
-reason = "the installed program is replaced while the run waits between two steps"
+reason = "the installed program is replaced while the run waits between two steps; the record names both programs"
 evidence = ["rust/crates/workflow-controller/tests/cli_step.rs"]
 
 ["test_packaged_runtime.py::UpgradeHandoffTest"]
 verdict = "mirrored"
-reason = "a newer program installed during a run ends it with 50"
+reason = "a newer program installed during a run ends it with 50, and the record names generation, commit and version of both"
 evidence = ["rust/crates/workflow-controller/tests/cli_step.rs"]
 
 ["test_packaged_runtime.py::ReproducedDefectTest"]
@@ -250,7 +257,7 @@ evidence = [
 
 ["test_usage_gate.py::RunLoopTest"]
 verdict = "mirrored"
-reason = "a run waits, for one budget of time, and then decides again; a newer Controller and a Ctrl-C end the wait"
+reason = "a run waits, more than once within one budget of time, and then decides again; a newer Controller and a Ctrl-C end the wait"
 evidence = [
     "rust/parity/components/controller/cases/c23d-budget-run",
     "rust/parity/components/controller/cases/c23d-budget-step",
@@ -268,7 +275,7 @@ evidence = [
 
 ["test_usage_gate.py::ReplayTest"]
 verdict = "mirrored"
-reason = "one charge after a crash at each write, a usage record that cannot be read, and a step whose budget is off; c21c.toml has the list by test"
+reason = "one charge after a crash at each write, by the sweep, by resume and by the next step; a usage record that cannot be read, also from the middle of a job on, and a step whose budget is off; c21c.toml has the list by test"
 evidence = [
     "rust/parity/components/controller/cases/c23d-budget-step",
     "rust/parity/components/controller/cases/c21c-blocks",
@@ -276,6 +283,9 @@ evidence = [
     "rust/parity/components/controller/cases/c21c-settle",
     "rust/parity/components/controller/cases/c21c-settle-figures",
     "rust/parity/components/controller/cases/c21c-unreadable",
+    "rust/parity/components/controller/cases/c21l-usage",
+    "rust/parity/components/controller/cases/c21f-supervise-usage",
+    "rust/parity/components/controller/cases/c21m-step-settles",
 ]
 
 ["test_usage_gate.py::RenewalTest"]
@@ -286,6 +296,7 @@ evidence = [
     "rust/parity/components/controller/cases/c21c-account",
     "rust/parity/components/controller/cases/c12f-reset",
     "rust/parity/components/controller/cases/c12f-lapse-revive-abandon",
+    "rust/parity/components/controller/cases/c21f-supervise-usage",
 ]
 
 ["test_review_job.py::RetainedReadingsTest"]
@@ -305,7 +316,7 @@ evidence = ["rust/crates/workflow-controller/src/cli/tests.rs"]
 
 ["test_review_job.py::CliTest"]
 verdict = "mirrored"
-reason = "the settings become the reviewers, whose brief is not taken from a file of the branch; 35 for a limit; the other ends of a review are those of the job"
+reason = "the settings become the reviewers, whose prompt has the brief of the user and not that of the branch; 35 for a limit; the other ends of a review are those of the job"
 evidence = [
     "rust/parity/components/controller/cases/c23d-external",
     "rust/parity/components/controller/cases/c23d-brief",
@@ -316,6 +327,7 @@ evidence = [
     "rust/crates/workflow-controller/src/cli/tests.rs",
     "rust/crates/workflow-controller/src/cli/step.rs",
     "rust/crates/workflow-controller/tests/cli_step.rs",
+    "rust/parity/components/controller/cases/c24a1-review-limit",
 ]
 
 ["test_review_job.py::ExternalCapTest"]
@@ -357,7 +369,7 @@ evidence = [
 
 ["test_observation_equivalence.py::RendererFailureTest"]
 verdict = "mirrored"
-reason = "a stderr that nobody reads, or whose reader is gone, changes neither the exit code nor the jobs; the last bytes of the pipe stay free for the command"
+reason = "a stderr that nobody reads, or whose reader is gone, changes neither the exit code nor the jobs, and the line of an error still comes; the last bytes of the pipe stay free for the command"
 evidence = [
     "rust/crates/workflow-controller/src/cli/tests.rs",
     "rust/crates/workflow-controller/tests/cli_step.rs",

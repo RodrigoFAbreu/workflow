@@ -478,6 +478,34 @@ fn a_path_that_no_record_can_hold_is_refused_by_name() {
     );
 }
 
+/// The locales need not be installed: the port asks for none of them.
+#[test]
+fn a_path_is_printed_as_its_bytes_in_every_locale() {
+    use std::os::unix::ffi::OsStrExt;
+    let scene = Scene::new();
+    let file = scene
+        .0
+        .path()
+        .join(std::ffi::OsStr::from_bytes(b"s\xff.toml"));
+    for locale in ["C", "C.UTF-8", "en_US.UTF-8", "de_DE.ISO-8859-1"] {
+        let mut command = scene.command(RELEASE, &["--settings"]);
+        command.arg(&file).args(["settings", "path"]);
+        let done = command.env("LC_ALL", locale).output().unwrap();
+        assert_eq!(done.status.code(), Some(0), "{locale}: {}", err(&done));
+        let line = [file.as_os_str().as_bytes(), b"\n"].concat();
+        assert_eq!(done.stdout, line, "{locale}");
+    }
+}
+
+#[test]
+fn a_stdout_that_cannot_be_written_changes_no_exit_code() {
+    let scene = Scene::new();
+    let only_read = fs::File::open("/dev/null").unwrap();
+    let mut command = scene.command(RELEASE, &["settings", "path"]);
+    let done = command.stdout(only_read).output().unwrap();
+    assert_eq!((done.status.code(), err(&done).as_str()), (Some(0), ""));
+}
+
 /// `bwrap` stands for a step that takes long.
 #[test]
 fn a_ctrl_c_ends_the_program_as_the_signal_does() {

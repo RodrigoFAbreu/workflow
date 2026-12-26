@@ -1,0 +1,28 @@
+{
+ "id": "c24b1-review-ends-plan",
+ "kind": "cli",
+ "note": "How the job of a review of the kind plan by Codex ends when it is no plain verdict: a refused answer, a limit, a change of its clone, of the state or of the Workflow meanwhile, and a Workflow that cannot record. Where the text of the answer is kept is listed.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "job_step_wrappers.run"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

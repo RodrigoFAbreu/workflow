@@ -1,0 +1,47 @@
+{
+  "common": {},
+  "runs": [
+    {
+      "note": "a list",
+      "records": {
+        "c25-a": {
+          "base": "completed",
+          "set": {
+            "status": {
+              "json": [
+                "LAUNCHED"
+              ]
+            }
+          }
+        }
+      },
+      "calls": [
+        [
+          "explain",
+          "repo"
+        ]
+      ]
+    },
+    {
+      "note": "an object",
+      "records": {
+        "c25-a": {
+          "base": "completed",
+          "set": {
+            "status": {
+              "json": {
+                "a": 1
+              }
+            }
+          }
+        }
+      },
+      "calls": [
+        [
+          "explain",
+          "repo"
+        ]
+      ]
+    }
+  ]
+}

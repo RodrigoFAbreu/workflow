@@ -1,0 +1,237 @@
+== no flow is recognised
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step stops at checklist_unrecognised without running the tester (no functional flow can be recognised in the 'Functional review checklist' section: none of the four shapes finds a flow. The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.)
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ step repo
+exit 10
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"gate": "checklist_unrecognised", "head": "144b6689cba25db92e62bebdbeb668acb79057e1"}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "checklist_unrecognised: the functional review checklist has no flow the Controller can recognise (no functional flow can be recognised in the 'Functional review checklist' section: none of the four shapes finds a flow. The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.): no tester was started and nothing was recorded. The section 'Functional review checklist' of docs/ACTIVE_MILESTONE.md must carry its flows as table rows whose first cell is a flow label, as bold labelled paragraphs (`**A. ...`, `**Flow K: ...`), as headings that start with a label or `Flow`, or as a numbered list, and every item of the shape it uses must be a flow, and a flow that another shape recognised, or a bold `**Flow` line no shape reads, must lie inside a flow of the shape used (or, for a table, hold its rows); or set `functional.automated` false to keep the stop for a person", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "144b6689cba25db92e62bebdbeb668acb79057e1", "tracked_changes": {}}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "checklist_unrecognised", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (checklist_unrecognised)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence"
+   seq: <N>
+   v: 1
+   what_is_required: "checklist_unrecognised: the functional review checklist has no flow the Controller can recognise (no functional flow can be recognised in the 'Functional review checklist' section: none of the four shapes finds a flow. The section has to carry flows of one of these shapes: (1) table rows whose first cell is a flow label (`| A | do | expect |`, `| F1 | ... |`); (2) bold labelled paragraphs (`**A. The title.**`, `**Optional, K. Title.**`, `**Flow K: Title.**`); (3) headings below the section's own that start with a label or `Flow`; (4) a top-level numbered list. Fix the checklist, or set `functional.automated` false to keep the person's stop.): no tester was started and nothing was recorded. The section 'Functional review checklist' of docs/ACTIVE_MILESTONE.md must carry its flows as table rows whose first cell is a flow label, as bold labelled paragraphs (`**A. ...`, `**Flow K: ...`), as headings that start with a label or `Flow`, or as a numbered list, and every item of the shape it uses must be a flow, and a flow that another shape recognised, or a bold `**Flow` line no shape reads, must lie inside a flow of the shape used (or, for a table, hold its rows); or set `functional.automated` false to keep the stop for a person"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== the bound of its rounds
+$ cd repo && git add -A && git commit -q -m Checklist
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step stops at functional_rounds_exhausted without running the tester
+  the previous tester job c24c1-3 ended findings at head 000000000000; 3 run(s) ended with findings
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ step repo
+exit 10
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"gate": "functional_rounds_exhausted", "head": "1c26dd2244623bec5aec339d5b333c787311ea09"}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "functional_rounds_exhausted: the tester has failed 3 times for this work item (the bound is 3): no further tester run is started. To go on, test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "1c26dd2244623bec5aec339d5b333c787311ea09", "tracked_changes": {}}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "functional_rounds_exhausted", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_rounds_exhausted)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence"
+   seq: <N>
+   v: 1
+   what_is_required: "functional_rounds_exhausted: the tester has failed 3 times for this work item (the bound is 3): no further tester run is started. To go on, test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== every flow was recorded at this commit
+$ cd repo && git add -A && git commit -q -m Checklist
+$ cd repo && NOW=$(git rev-parse HEAD) LIST=$(git rev-parse HEAD:docs/ACTIVE_MILESTONE.md) && sed -i "s/HEAD/$NOW/; s/BLOB/$LIST/" ../rt/jobs/c24c1-1.json
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38e: disposition external_gate, action functional.evidence.external
+  evidence: protocol row 38e: awaiting_functional_evidence (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence
+functional review: the next step stops at functional_unchanged without running the tester (the gate awaits functional evidence)
+  the previous tester job c24c1-1 ended recorded at head 1c26dd224462; 0 run(s) ended with findings
+human gate -- what is required: the gate awaits functional evidence; action: functional.evidence.external; satisfied by: functional_evidence
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ step repo
+exit 10
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"gate": "functional_unchanged", "head": "1c26dd2244623bec5aec339d5b333c787311ea09"}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "1c26dd2244623bec5aec339d5b333c787311ea09", "tracked_changes": {}}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "functional_unchanged", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_unchanged)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "AWAITING_FUNCTIONAL_REVIEW: awaiting_functional_evidence: the gate awaits functional evidence"
+   seq: <N>
+   v: 1
+   what_is_required: "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}

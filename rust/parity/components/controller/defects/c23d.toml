@@ -1,7 +1,7 @@
 [[defect]]
 id = "DIV-CONTROLLER-CLI-TIMEOUT-OVERFLOW"
 kind = "divergence"
-description = "D-009: a `--timeout` that no float can hold, of more than 308 digits, is no limit."
+description = "D-009: a `--timeout` that no float can hold, of more than 308 digits, is no limit, because no worker can run that long. No case records it: the test `a_time_that_no_float_can_hold_is_no_limit` in tests/cli_step.rs shows the port's side."
 link = "docs/rust-port/DECISIONS.md"
 cases = []
 

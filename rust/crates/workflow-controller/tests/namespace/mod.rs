@@ -18,6 +18,16 @@ use workflow_core::sys_access::{self, Signal};
 
 /// It only guards against a hang: a busy machine can need many times the usual time.
 pub const LIMIT: Duration = Duration::from_secs(120);
+/// The limit of the tests with several whole commands, or with a time of the settings that is never below a
+/// minute.
+const LONG: Duration = Duration::from_secs(180);
+const LONG_ONES: [&str; 5] = [
+    "the_settings_say_how_long_a_step_and_a_resume_wait_for_what_a_worker_left",
+    "a_job_beside_the_proc_of_another_namespace_stays_held_until_its_anchor_has_ended",
+    "a_lost_controller_beside_the_proc_of_another_namespace_leaves_the_lock_to_the_anchor",
+    "a_reviewer_beside_the_proc_of_another_namespace_can_leave_a_process_and_a_warning_says_so",
+    "a_command_of_the_checklist_gets_the_whole_path",
+];
 
 pub type Tests = &'static [(&'static str, fn())];
 
@@ -115,14 +125,19 @@ fn init(name: &str) -> ExitCode {
         .process_group(0)
         .spawn()
         .unwrap();
-    let end = Instant::now() + LIMIT;
+    let limit = if LONG_ONES.contains(&name) {
+        LONG
+    } else {
+        LIMIT
+    };
+    let end = Instant::now() + limit;
     while Instant::now() < end {
         if let Some(status) = test.try_wait().unwrap() {
             return ExitCode::from(u8::from(!status.success()));
         }
         std::thread::sleep(Duration::from_millis(5));
     }
-    eprintln!("still running after {LIMIT:?}");
+    eprintln!("still running after {limit:?}");
     test.kill().unwrap();
     test.wait().unwrap();
     ExitCode::FAILURE

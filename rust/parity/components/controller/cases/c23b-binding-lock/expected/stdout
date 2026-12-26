@@ -1,0 +1,23 @@
+== its `gh` tries to take the lock
+$ --work-item wi-1 milestone-binding --new-pr repo
+milestone-binding --new-pr: the milestone/wi-1 binding of wi-1 is now BRANCH_BOUND
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   without merge
+   pr: null
+   state: "BRANCH_BOUND"
+   superseded_prs: [3, 12]
+   updated_at: "<NOW>"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   disposition: "new-pr"
+   event: "acknowledged"
+   pr: 12
+   previous_state: "PR_CLOSED_UNMERGED"
+   reason: "milestone-binding --new-pr on a PR_CLOSED_UNMERGED binding"
+   state: "PR_CLOSED_UNMERGED"
+$ cat gh-saw; flock -n repo/.git echo free after it
+held
+free after it

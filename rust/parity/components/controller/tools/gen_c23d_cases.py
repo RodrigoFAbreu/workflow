@@ -124,6 +124,8 @@ def step_cases():
                **record("c23d-g", "planned", target_repo="$root/other")}
     case("step-pending", "Open jobs stop a step until `resume` ends them, all at once.", {
         "one": {"records": record("c23d-a"), "calls": [*see, ["resume", "repo"], STEP]},
+        "explain tells it until then": {"records": record("c23d-a"), "calls": [
+            ["explain", "repo"], STEP, ["resume", "repo"], *both("explain", "repo")]},
         "several": {"records": pending, "calls": [STEP, RUN, ["resume", "repo"], STEP]},
         "several, in the other order": {"records": pending, "calls": [["--json", "resume", "repo"], ["--json", *STEP]]},
         "a file that is no record": {"files": {"rt/jobs/c23d-x.json": "{not json"}, "calls": [
@@ -151,6 +153,8 @@ def step_cases():
     case("step-names", "The record has the root of the repository, however it was named.", {
         "a folder below": {"calls": [["step", "repo/docs"], ["run", "--max-steps", "1", "./repo/"]]},
         "a link": {"sh": "ln -s repo link", "calls": [["step", "link"]]},
+        "with the display": {"clock": True, "sh": "ln -s repo link", "calls": [
+            [*words, name] for name in ("repo/docs", "link") for words in (["step", "--follow"], ["run", "--max-steps", "1", "--follow"])]},
         "no name: the current folder is not taken": {"calls": [{"args": ["step"], "cwd": "repo"}]},
         "a work item": {"files": items(**{"wi-1": item("wi-1"), "wi-2": item("wi-2")}), "calls": [STEP, ["--work-item", "wi-1", "step", "repo"]]},
     }, {"claude": WORK})
@@ -160,6 +164,15 @@ def step_cases():
     }, {"claude": WORK, "calls": [STEP]})
     case("step-left-process", "A process that the worker leaves in a session of its own.", {
         "it ends": {"claude": LEFT},
+        # The Controller waits for it and is its parent when it ends. The next worker looks for what is left of it.
+        "a run goes on without it": {"claude": "if [ $n = 1 ]; then\n" + LEFT + """echo $! > "$here/left"
+else
+    read left < "$here/left"; i=0
+    while [ -e /proc/$left ] && [ $i -lt 500 ]; do i=$((i + 1)); pause; done
+    if [ -e /proc/$left ]; then echo "it is still there" >> "$here/log"; else echo "it is gone" >> "$here/log"; fi
+    turn; eof
+fi
+""", "calls": [["run", "--max-steps", "2", "repo"]]},
     }, {"calls": [STEP]})
 
 
@@ -196,8 +209,11 @@ def option_cases():
     }, {"claude": WORK})
     rows = {"worker": {"timeout_seconds": 300, "drain_detach_seconds": 120}, "run": {"max_steps": 2}, "review": {"local_round_cap": 2},
             "functional": {"automated": False}, "merge": {"auto": False}}
+    file = "home/.config/workflow-controller/settings.json"
     case("settings", "The settings are in the record of the job.", {
-        "of the file": {"files": settings(**rows), "calls": [STEP, RUN]},
+        "of the file": {"files": settings(**rows), "calls": [STEP, RUN, {
+            "sh": f"python3 -c 'import glob, hashlib, json; f = \"{file}\"; print([json.load(open(job))[\"controller_settings\"][\"sha256\"] "
+                  "== hashlib.sha256(open(f, \"rb\").read()).hexdigest() for job in glob.glob(\"rt/jobs/*.json\")])'"}]},
         "options win": {"files": settings(**rows), "calls": [["--timeout", "70", "step", "--review-round-cap", "9", "repo"],
                                                              ["run", "--max-steps", "1", "repo"]]},
         "a round over the cap": {"files": settings(**rows), "flow": next_actions({
@@ -205,6 +221,8 @@ def option_cases():
             "snapshot": {"review_round": {"plan_local": 2, "plan_external": 1}}}), "calls": [STEP, ["step", "--review-round-cap", "7", "repo"]]},
         "another file": {"files": {"mine.json": {"run": {"max_steps": 1}}}, "calls": [["--settings", "mine.json", *RUN]]},
         "a file that nobody can read": {"files": settings(run=7), "calls": [STEP, RUN]},
+        "a number that is too small": {"files": settings(run={"max_steps": 0}), "calls": [STEP, RUN, {"sh": f"cat {file}"}]},
+        "a program that no worker can be": {"files": settings(routing={"roles": {"milestone-plan": {"harness": "codex"}}}), "calls": [STEP, RUN]},
     }, {"claude": WORK})
     brief = {"reviewer": {"harness": "codex", "brief": "Only crashes."}}
     case("brief", "A brief for the reviewer from a file that the branch could have written is not used, and that is told once.", {
@@ -253,7 +271,8 @@ def run_cases():
     see = {"when": "[ -e go ] && grep -q worker_running rt/jobs/*/events.jsonl", "claude": alone}
     case("run-live", "What others see while a job runs.", {
         "a second run": {"sh": "mkfifo end", "claude": alone, "calls": [{"args": two, "when": see["when"], "then":
-            "cp rt/runs/*.json seen; grep -E '\"(state|exit_code)\"' seen > look; echo > end"}, {"sh": "cat look"}]},
+            "cp rt/runs/*.json seen; grep -A1 -E '\"(state|exit_code|job_ids|current_job_id)\"' seen > look; "
+            "grep -h -E '\"(job_id|run_id|status)\"' rt/jobs/*.json >> look; echo > end"}, {"sh": "cat look"}]},
     }, {"claude": WORK})
     #: The scene waits, not the worker: a `sleep` of the worker would be one of its processes.
     works = "init; words; exec sleep 300\n"
@@ -321,6 +340,14 @@ def budget_cases():
                                                "calls": [STEP]},
         "another zone": {"calls": [reading(80), {"args": STEP, "env": {"TZ": "EST5EDT,M3.2.0,M11.1.0"}}]},
         "a record that nobody can read": {"files": {"rt/usage.json": "{"}, "calls": [STEP]},
+        # The worker starts no program: the Controller could see it.
+        "nobody can read it when the worker ends": {"calls": [reading(10), STEP, {"sh": "cp kept rt/usage.json"}, *[["resume", "repo"]] * 2],
+            "claude": "init; words; cd \"$here/..\"; while IFS= read -r line; do printf '%s\\n' \"$line\"; done < rt/usage.json > kept; "
+                      "echo '{\"version\": 3}' > rt/usage.json; result; eof\n"},
+        **{f"a reading {words}": {"calls": [reading(10), {
+            "sh": f"python3 -c 'import json; r = json.load(open(\"rt/usage.json\")); w = r[\"readings\"][\"claude\"][\"five_hour\"]; {change}; "
+                  "json.dump(r, open(\"rt/usage.json\", \"w\"))'"}, STEP], "claude": f"init; window five_hour allowed {FAR} 0.1; words; result; eof\n"}
+           for words, change in (("without a time", "del w[\"observed_at\"]"), ("whose time is null", "w[\"observed_at\"] = None"))},
     }, {"claude": WORK})
     case("budget-run", "A run waits for the end of a window when that is soon enough, with no lock held.", {
         "it waits, and takes its one step": {"files": soon, "calls": clocked(one)},
@@ -331,6 +358,13 @@ def budget_cases():
         "a cap": {"calls": [["run", "--max-steps", "1", "--usage-cap", "5", "repo"]]},
         "the lock is free": {"files": {**soon, "clock/next": "python3 -c \"import fcntl, os; fcntl.flock(os.open('repo/.git', 0), 6); "
                                                              "print('free')\" > free"}, "calls": [*clocked(one), {"sh": "cat free"}]},
+        "the next window is full too, and there is time for both": {"files": {
+            **settings(usage={"resume_grace_seconds": 1, "max_wait_seconds": 60}), "clock/next": reading(90, 8)["sh"]}, "calls": clocked(one)},
+        "another item after it": {"files": {
+            **soon, **items("wi-1", **{"wi-1": item("wi-1"), "wi-2": item("wi-2")}), "clock/next":
+                f"sed -i 's/\"active_work_item_id\": \"wi-1\"/\"active_work_item_id\": \"wi-2\"/' {views.STATE}"}, "flow": next_actions(
+            {}, {}, {"basis": {"work_item_id": "wi-2"}, "action": {
+                **action("plan.author", invocation="/milestone-plan wi-2"), "arguments": {"work_item_id": "wi-2"}}}), "calls": clocked(one)},
         "another decision after it": {"files": soon, "flow": next_actions({}, {}, GATE), "calls": clocked(RUN)},
     }, {"claude": WORK}, python=CLOCK)
     pause = "grep -q usage_paused rt/usage-events.jsonl && sleep 1"
@@ -394,6 +428,9 @@ def other_cases():
         "the time is over": {"files": merge, "calls": [forge, RUN]},
         "a Ctrl-C": {"calls": [forge, {"args": RUN, "when": waiting + " && sleep 1", "then": "INT"}, ["status"]]},
         "no wait": {"files": settings(merge={"wait_seconds": 0}), "calls": [forge, RUN]},
+        "it asks every ten seconds": {"files": settings(merge={"wait_seconds": 15, "poll_seconds": 10}), "calls": [forge, RUN]},
+        "the settings leave the merge to a person": {"files": settings(merge={"auto": False}), "calls": [
+            forge, {"sh": f"echo '{checks % 'pass'}' > checks"}, STEP, RUN]},
     }, {"claude": NONE, "policy": merges, "binding": ready})
     released = {"state": "ALREADY_RELEASED", "version": "1.0.0", "tag": "v1.0.0", "url": "https://github.com/owner/name/releases/tag/v1.0.0"}
     merged = {"state": "MERGED", "accepted_head": "$head", "merged_head": "$head", "pr": pull, "release": released}

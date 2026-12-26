@@ -28,7 +28,8 @@
 #   test_a_reconciled_launched_record_is_charged_unknown_and_never_released,
 #   test_a_bound_reservation_with_no_record_is_released_only_once_lapsed | crash-points
 #   test_the_sweep_releases_only_structurally_never_launched_failures | settle
-#   test_a_step_with_the_budget_off_ignores_an_unreadable_or_newer_record | none: it is the step
+#   test_a_step_with_the_budget_off_ignores_an_unreadable_or_newer_record | c23d-budget-step "it is off, and nobody can
+#     read its record", "it is off, and its record is newer"
 #   test_resume_with_a_newer_record_reconciles_and_a_later_sweep_settles_once,
 #   test_resume_with_a_structurally_corrupt_record_keeps_the_outcome_and_the_bytes,
 #   test_a_step_whose_record_turns_unreadable_while_the_job_runs_returns_the_outcome_and_settles_later | unreadable

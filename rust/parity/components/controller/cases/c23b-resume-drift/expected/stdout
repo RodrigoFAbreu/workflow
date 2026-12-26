@@ -74,6 +74,8 @@ made rt/notifications.jsonl 600
    at: "<NOW>"
    detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
    status: "not_configured"
+$ cat flow.log || echo no script of the Workflow ran
+no script of the Workflow ran
 == one of two changed
 $ resume repo
 stderr error: <ROOT>/repo's Workflow installation failed verification (verify exit 3, status exit 3)

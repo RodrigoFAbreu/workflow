@@ -1,0 +1,31 @@
+{
+  "id": "c25-rare-views",
+  "kind": "cli",
+  "note": "A run without the name of its repository, and the time zones that are a whole day from UTC. Of the end of a window its zone and its epoch are compared; the date itself is masked.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_step_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_step_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  },
+  "defect": "DIV-CONTROLLER-RARE-VIEWS"
+}

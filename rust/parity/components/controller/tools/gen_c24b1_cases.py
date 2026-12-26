@@ -248,9 +248,10 @@ def stops_cases():
                     before="echo '# more' >> scripts/workflow_state.py; record_digests; ")
     runs += [
         run("impl: an entry of the state is committed first, and then lost when the stage is preparing", "impl",
-            worked("impl"), late=". ./lib.sh; " + PENDING % COMMITS, then=[["resume"]],
+            worked("impl"), late=". ./lib.sh; " + PENDING % ONCE,
+            then=[["resume"], ["step"]],
             given={"lost": {"codex_carry.stage": "preparing"}}, flow={"reconcile": [{"result": {"class": "no_progress", "to": {
-                "phase": "APPLYING_REVIEW_FEEDBACK", "state_identity": "sha256:aa"}}}]}),
+                "phase": "APPLYING_REVIEW_FEEDBACK", "state_identity": "sha256:aa"}}}, {}]}),
         run("impl: a script and its digest are landed, and then lost while the members are written", "impl",
             worked("impl", edited), then=[["resume"]], given={"lost": {"codex_carry.stage": "out"}}),
         run("plan: lost while the members are written", "plan", worked("plan"), then=[["resume"]],
@@ -393,6 +394,8 @@ PENDING = ("cd repo; state $state_file \"i['pending_entry'] = 'REVISE'\"; cat > 
            "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid "
            "GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\n%s\nEOF\n")
 COMMITS = "git commit -q -am 'pending entry'; git rev-parse HEAD"
+#: The entry is committed once, and the stand-in of Codex then answers for the job after the lost one.
+ONCE = "rm .git/pending.sh; sed -i 's#worker/$job/#worker/$job-2/#g' ../fake/composed.json; " + COMMITS
 
 
 #: From the moment that the record says `preparing`, the first Git command of the Controller finds a new commit.
@@ -488,6 +491,45 @@ TOKEN = {"claude": {"token": "0123456789abcdef"}, "codex": {"token": "fedcba9876
 APPROVE = 'cat > "$say" <<\'END\'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n'
 REVIEW_LOOK = ("cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | "
                "xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; true")
+
+
+def review_end_cases():
+    """What ends a review by Codex, through a whole step, for both stages."""
+    limit = 'cp "$here/limit-full.jsonl" "$here/main.jsonl"; cp "$here/main.jsonl" "$day/rollout-1.jsonl"; exit 1\n'
+    unique = "VERDICT-MARKER-4f1c9"
+    marked = APPROVE.replace("## Usability concerns\n\nNone.", f"## Usability concerns\n\nNone. {unique}")
+    told = ('cat "$say"; { echo "the log of Codex"; cat "$say"; } >&2\n')
+    repo = '"$here/../repo"'
+    ends = (
+        ("its answer is also in what it prints, and the reviewer got a brief",
+         'grep -c "Look hard at the migration" "$here/prompt" >&2\n' + marked + told,
+         {"reviewer": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high", "timeout_seconds": 60,
+                       "operator_home": "$root/operator", "binary": "$root/p/bin/codex",
+                       "brief": "Look hard at the migration."}}),
+        ("its answer has a private key", APPROVE.replace("## Usability concerns\n\nNone.", "## Usability concerns\n\nNone. "
+                                                         "-----BEGIN OPENSSH PRIVATE KEY-----"), {}),
+        ("it fails after it printed its answer", marked + told + "exit 3\n", {}),
+        ("it meets the usage limit", 'echo partial > "$say"\n' + limit, {}),
+        ("it changes a hook of its clone", "mkdir -p .git/hooks; echo x > .git/hooks/post-merge\n" + APPROVE, {}),
+        ("the state changes meanwhile", 'sed -i "s/\\"work_item_id\\": \\"wi-1\\"/\\"later\\": 1, &/" ' + repo +
+         "/docs/ai-workflow/WORKFLOW_STATE.json\n" + APPROVE, {}),
+        ("a script of the Workflow changes meanwhile", f"echo '# more' >> {repo}/scripts/workflow_state.py\n" + APPROVE, {}),
+        ("the Workflow cannot write the feedback", f"mkdir -p {repo}/.ai-review/wi-1/feedback; "
+         f"chmod 555 {repo}/.ai-review/wi-1/feedback\n" + marked + told, {}),
+    )
+    # Only the verdict on an implementation that asks for changes is committed by the Workflow.
+    locked = ("Git is locked when the Workflow commits", f"touch {repo}/.git/index.lock\n" + APPROVE.replace(
+        "APPROVE", "REVISE").replace("## Important findings\n\nNone.", "## Important findings\n\n- I1: The test is missing."), {})
+    look = "chmod -R u+w repo/.ai-review; " + REVIEW_LOOK.replace("; true", f"; grep -rl {unique} ../rt | LC_ALL=C sort; "
+                               "cat ../rt/jobs/*/worker.stderr; true")
+    for target, role in (("plan", "review-plan"), ("implementation", "review-implementation")):
+        runs = [{"note": note, "asks": "checkpoint", "target": target, "look": look, "codex": codex, "files": {}, "given": {
+            "routes": {"schema_version": 1, "roles": {role: CODEX}}, "admit": "$root/p/bin/codex",
+            "run": {"run_id": "run-1", "command": "run", "max_steps": 3}, **more}} for note, codex, more in (
+                ends if target == "plan" else (*ends, locked))]
+        case(f"review-ends-{target}", f"How the job of a review of the kind {target} by Codex ends when it is no plain verdict: "
+             "a refused answer, a limit, a change of its clone, of the state or of the Workflow meanwhile, and a Workflow that "
+             "cannot record. Where the text of the answer is kept is listed.", runs)
 
 
 def gate_cases():
@@ -885,7 +927,7 @@ def given_up_cases():
 
 
 SECTIONS = [plan_refused_cases, plan_end_cases, stops_cases, generator_cases, impl_cases, self_cases, gate_cases,
-            checkpoint_cases, after_cases, real_cases, given_up_cases]
+            review_end_cases, checkpoint_cases, after_cases, real_cases, given_up_cases]
 
 
 def main():

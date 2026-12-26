@@ -7,14 +7,17 @@
 
 #[macro_use]
 mod namespace;
+mod command_scene;
 mod own_home;
 
+use command_scene::{CommandScene, STATE};
 use own_home::OwnHome;
 use std::cell::Cell;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
+use workflow_controller::claude_build::{file_digest, record_verified};
 use workflow_controller::codex_sandbox::StandIns;
 use workflow_controller::decision::{Decision, Phase};
 use workflow_controller::functional_review::{Interpreter, ReviewError};
@@ -35,6 +38,7 @@ use workflow_core::clock::FixedClock;
 use workflow_platform::process::{start_launcher_if_asked, Interrupts};
 
 use namespace::Dir;
+use serde_json::json;
 
 /// One of the tests that share the checks of a job: each has a time limit.
 macro_rules! part {
@@ -59,10 +63,17 @@ const TESTS: &[(&str, fn())] = &[
     part!(6),
     part!(7),
     part!(8),
+    (
+        "a_command_of_the_checklist_gets_the_whole_path",
+        a_command_of_the_checklist_gets_the_whole_path,
+    ),
 ];
 
 fn main() -> ExitCode {
     start_launcher_if_asked();
+    if std::env::current_exe().is_ok_and(|exe| exe.ends_with("scene/bin/claude")) {
+        return tester();
+    }
     namespace::main(TESTS)
 }
 
@@ -429,4 +440,104 @@ fn stopped_at_each_change(part: u32) {
             open.push((middle, high));
         }
     }
+}
+
+// ---- a whole step ----
+
+/// Writes the stand-in of the parity cases for a tester into the folder of its second argument: it says that
+/// only the sandbox kept the first flow from passing.
+const TESTER: &str = r#"
+import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import job_functional_wrappers as jobs
+place = Path(sys.argv[2])
+place.mkdir()
+files = json.loads((jobs.CASES / "c17d-codex/input/calls.json").read_text("utf-8"))["files"]
+program, = [file["text"] for file in files if file.get("write") == "cbin/claude"]
+(place / "claude").write_text(program, "utf-8")
+says = "results 'entry flow-1 failed environment'\n"
+(place / "run").write_text(jobs.HELPERS + jobs.CLAUDE + says + jobs.SAID, "utf-8")
+"#;
+
+/// What this program does as the Claude of a scene, whose build must be a program and not a script: it runs the
+/// stand-in.
+fn tester() -> ExitCode {
+    let exe = std::env::current_exe().unwrap();
+    let script = exe
+        .parent()
+        .unwrap()
+        .with_file_name("tester")
+        .join("claude");
+    let mut shell = Command::new("/bin/sh");
+    let ended = shell.arg(script).args(std::env::args_os().skip(1)).status();
+    ExitCode::from(u8::from(!ended.unwrap().success()))
+}
+
+fn a_command_of_the_checklist_gets_the_whole_path() {
+    // The rules of this machine for Claude: this namespace shows none.
+    let script = "[ ! -e /etc/claude-code ] || mount -t tmpfs none /etc/claude-code";
+    assert!(namespace::sh(script).status().unwrap().success());
+    let folder = Dir::new();
+    let seen = folder.0.join("seen");
+    let phase = "AWAITING_FUNCTIONAL_REVIEW";
+    let gate = json!({
+        "row": "38e", "disposition": "external_gate", "satisfied_by": "functional_evidence",
+        "action": {"id": "functional.evidence.external", "invocation": null, "worker": {"role": "external"}},
+        "basis": {"phase": phase}, "reason": {"code": "awaiting_functional_evidence", "text": "awaiting it"},
+        "policy": {"source": "policy.json", "digest": "3", "gate": "acceptance", "mode": "automatic"},
+        "snapshot": {"phase": phase, "review_round": {"plan_local": 1, "plan_external": 1}}});
+    let state = json!({"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {
+        "work_item_id": "wi-1", "phase": phase, "governing_workflow_version": "2.2",
+        "reviewed_implementation_head": "5555555555555555555555555555555555555555",
+        "checkpoints": {"CP1": {"status": "COMPLETE"}}}}});
+    let checklist = format!(
+        "# M\n\n## Functional review checklist\n\n1. Run it.\n\n   ```host-rerun\n   \
+         printf '%s' \"$PATH\" > {}\n   ```\n",
+        seen.display()
+    );
+    let scene = CommandScene::new(
+        &folder.0,
+        &json!({
+            "flow": {"next-action": [{"result": gate}]},
+            "files": {(STATE): state, "repo/docs/ACTIVE_MILESTONE.md": checklist,
+                "home/.claude/.credentials.json": "{\"claudeAiOauth\": {\"accessToken\": \"t\"}}"}}),
+    );
+    scene.shell(
+        "git -C repo add -A
+         git -C repo -c user.name=t -c user.email=t@example.com commit -q -m Checklist
+         mkdir repo/.ai-review
+         for name in bwrap socat; do printf '#!/bin/sh\\nexit 0\\n' > bin/$name; done
+         printf '%s\\n' '#!/bin/sh' 'while case $1 in --*) ;; *) false ;; esac; do shift; done' 'exec \"$@\"' \
+             > bin/unshare
+         chmod +x bin/bwrap bin/socat bin/unshare",
+    );
+    let adapters = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut python = Command::new("python3");
+    let made = python
+        .args(["-B", "-c", TESTER])
+        .arg(adapters.join("../../parity/components/controller/adapters"))
+        .arg(scene.path("tester"))
+        .own_home(&folder.0)
+        .status();
+    assert!(made.unwrap().success());
+    // The build of Claude is this program, and a check of it was recorded.
+    let claude = scene.path("bin/claude");
+    let own = namespace::exe();
+    let install = "rm \"$2\"; strip -o \"$2\" \"$1\" || cp \"$1\" \"$2\"";
+    let mut copy = Command::new("sh");
+    let copied = copy.args(["-c", install, "sh"]).args([&own, &claude]);
+    assert!(copied.status().unwrap().success());
+    let digest = file_digest(&claude).unwrap().unwrap();
+    record_verified(&scene.path("rt"), &digest, vec![]).unwrap();
+
+    let path = scene.search(&["repo/.ai-review", "=repo", "bin"]);
+    let done = scene.run_with(&path, &["step", "repo"]);
+    let seen = fs::read_to_string(&seen);
+    let seen = seen.unwrap_or_else(|_| panic!("{done:?} {:?}", scene.job()));
+    assert_eq!(seen, path);
+    // The stand-in of the protocol takes no result: the step ends with the run of the command.
+    let job = scene.job().unwrap();
+    let flow = &job["functional"]["host_rerun"]["flows"][0];
+    assert_eq!(flow["passed"], true, "{job}");
 }

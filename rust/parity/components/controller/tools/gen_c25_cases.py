@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "adapters"))
-from gen_c23b_cases import CASES, PYTHON, RUST
+from gen_c23b_cases import CASES, CONTROLLER, LIMIT, NOTHING, PYTHON, RUST, event, record, run_record
 
 START = ["{PYTHON}", "{COMPONENT}/adapters/cli_step_wrappers.py", "scene.json"]
 FOUND = {}
@@ -80,6 +80,20 @@ def main():
     case("no-folder", "The working directory is deleted.", {
         "a step": {"calls": [["inspect", "."], ["inspect", "repo"], ["step", "."]]},
     }, under=["/bin/sh", "-c", 'mkdir gone && cd gone && rmdir ../gone; exec "$0" "$@"'])
+    case("explain-status", "A damaged job record whose status is no text.", {
+        kind: {"records": record("c25-a", "completed", status={"json": value}), "calls": [["explain", "repo"]]}
+        for kind, value in (("a list", ["LAUNCHED"]), ("an object", {"a": 1}))
+    }, defect="DIV-CONTROLLER-EXPLAIN-STATUS")
+    log = event("run_started", run_id="c25-r") + event("run_ended", exit_code=17)
+    zones = [{"args": ["follow", "--run", "c25-r", "repo"], "env": {"TZ": zone}} for zone in ("AAA23", "AAA24", "AAA-24")]
+    case("rare-views", "A run without the name of its repository, and the time zones that are a whole day from UTC. "
+         "Of the end of a window its zone and its epoch are compared; the date itself is masked.", {
+        "a damaged run": {"files": run_record("c25-r", target_repo=""), "calls": [["status"], ["--json", "status"]]},
+        "the times of a log": {"files": {**run_record("c25-r", "ended", exit_code=17), "rt/runs/c25-r/events.jsonl": log}, "calls": zones},
+        "the end of a window": {
+            "records": record("c25-a", "completed", worker_outcome="FAILURE", worker__stream_diagnosis=LIMIT),
+            "flow": {"reconcile": [{"result": NOTHING}]}, "calls": [{"args": ["resume", "repo"], "env": {"TZ": "AAA24"}}]},
+    }, CONTROLLER, "DIV-CONTROLLER-RARE-VIEWS")
     differ = []
     for name, files in FOUND.items():
         for relative, text in files.items():

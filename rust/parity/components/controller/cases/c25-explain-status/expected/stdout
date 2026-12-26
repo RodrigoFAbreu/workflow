@@ -1,0 +1,10 @@
+== a list
+$ explain repo
+stderr TypeError: cannot use 'list' as a set element (unhashable type: 'list')
+exit 1
+flow {"held": [], "asked": "describe", "args": []}
+== an object
+$ explain repo
+stderr TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')
+exit 1
+flow {"held": [], "asked": "describe", "args": []}

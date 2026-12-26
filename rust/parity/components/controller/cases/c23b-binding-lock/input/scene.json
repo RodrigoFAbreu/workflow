@@ -1,0 +1,6 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "its `gh` tries to take the lock", "binding": {"state": "PR_CLOSED_UNMERGED", "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12", "is_draft": false, "head_oid": "$head"}, "superseded_prs": [3], "merge": {"state": "sending", "attempts": 1}}, "sh": "cat > bin/gh <<'E'\n#!/bin/sh\nscene=${0%/*}/..\nif flock -n $scene/repo/.git true; then echo free; else echo held; fi >> $scene/gh-saw\ncat <<'F'\n{\"number\": 12, \"state\": \"CLOSED\", \"isDraft\": false, \"headRefName\": \"milestone/wi-1\", \"headRefOid\": \"0000000000000000000000000000000000000000\", \"baseRefName\": \"main\", \"isCrossRepository\": false, \"url\": \"https://github.com/owner/name/pull/12\", \"mergedAt\": null, \"mergeCommit\": null, \"title\": \"t\", \"body\": \"b\", \"mergeStateStatus\": \"CLEAN\"}\nF\nE\n", "calls": [["--work-item", "wi-1", "milestone-binding", "--new-pr", "repo"], {"sh": "cat gh-saw; flock -n repo/.git echo free after it"}]}
+ ]
+}

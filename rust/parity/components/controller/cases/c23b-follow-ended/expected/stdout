@@ -95,6 +95,19 @@ $ follow --run c23b-r repo
 03:00:01 run    run ended: exit 0
 exit 0
 process c runs
+== a job that nobody ended, and its worker said no state
+$ follow --job c23b-a repo
+<TIME> job    job c23b-a LAUNCHED (/milestone-plan wi-1, planner, m/high)
+<TIME> job    job c23b-a worker spawned: pid 7, process group 7
+<TIME> follow worker exited; job c23b-a awaits resume
+exit 0
+$ --json follow --job c23b-a --from-start repo
+{"at": "2026-01-02T03:00:01Z", "command": "/milestone-plan wi-1", "effort": "high", "event": "launched", "job_id": "c23b-a", "kind": "job_event", "model": "m", "observed_phase": "PLANNING", "role": "planner", "seq": null, "source": "job"}
+{"at": "2026-01-02T03:00:01Z", "event": "worker_spawned", "job_id": "c23b-a", "kind": "job_event", "pgid": 7, "pid": 7, "seq": null, "source": "job"}
+{"kind": "notice", "message": "worker exited; job c23b-a awaits resume", "source": "follow"}
+exit 0
+process c runs
+process w has ended
 == no log
 $ follow --run c23b-r repo
 exit 0
@@ -116,4 +129,12 @@ stderr OSError: [Errno 28] No space left on device
 stderr Exception ignored while flushing sys.stdout:
 stderr OSError: [Errno 28] No space left on device
 exit 120
+process c runs
+== nobody reads a long log
+$ follow --run c23b-r --from-start repo (stdout closed)
+exit 0
+$ follow --run c23b-r repo (stdout closed)
+exit 0
+$ follow repo (stdout closed)
+exit 0
 process c runs

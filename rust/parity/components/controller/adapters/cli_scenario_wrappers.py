@@ -29,7 +29,7 @@ It is `cli_step_wrappers.py`, whose docstring has the fields of SCENE, and a run
 
     hub      "up", a SignalHub on this machine that takes every event; "error", one that answers 500; "slow", one that never answers; "down", an address
              where nobody listens. The login for it is in the home folder. At the end it is told what the hub was sent, in
-             order, and how many files of the scene and lines of the output have the key: there must be none.
+             order, whether the key is anywhere but in its own header, and how many files of the scene and lines of the output have the key: there must be none.
 """
 import hashlib
 import json
@@ -288,6 +288,8 @@ class Scene(steps.Scene):
             sent = [entry for entry in (self.servers.log["hub"] if self.servers else []) if isinstance(entry, list)]
             for first, headers, body in sent:
                 known = "with the key" if headers.get("authorization") == f"Bearer {KEY}" else "WITHOUT THE KEY"
+                if any(KEY in part for part in (first, body, *(value for name, value in headers.items() if name != "authorization"))):
+                    known += " AND THE KEY IN ITS TEXT"
                 kind = json.loads(body).get("metadata", {}).get("event_type") if body.lstrip().startswith("{") else None
                 lines.append(f"hub {first} {known}: {kind}")
             keys = {headers.get("idempotency-key") for _first, headers, _body in sent}

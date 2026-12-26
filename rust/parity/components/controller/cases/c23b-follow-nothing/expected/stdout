@@ -85,6 +85,20 @@ $ follow (cwd repo/docs)
 nothing active for <ROOT>/repo; no runs recorded
 exit 0
 process c runs
+== the last run, from a folder of the repository
+$ follow (cwd repo)
+nothing active for <ROOT>/repo; last run c23b-r ended with exit 0; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run c23b-r --from-start <ROOT>/repo
+exit 0
+$ follow --run c23b-r (cwd repo)
+03:00:01 run    run c23b-r started
+exit 0
+$ follow (cwd repo/docs)
+nothing active for <ROOT>/repo; last run c23b-r ended with exit 0; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run c23b-r --from-start <ROOT>/repo
+exit 0
+$ follow --run c23b-r (cwd repo/docs)
+03:00:01 run    run c23b-r started
+exit 0
+process c runs
 == a settings file that is not complete
 $ follow repo
 nothing active for <ROOT>/repo; no runs recorded

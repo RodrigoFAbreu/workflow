@@ -3,6 +3,7 @@
  "runs": [
   {"note": "a folder below", "calls": [["step", "repo/docs"], ["run", "--max-steps", "1", "./repo/"]]},
   {"note": "a link", "sh": "ln -s repo link", "calls": [["step", "link"]]},
+  {"note": "with the display", "clock": true, "sh": "ln -s repo link", "calls": [["step", "--follow", "repo/docs"], ["run", "--max-steps", "1", "--follow", "repo/docs"], ["step", "--follow", "link"], ["run", "--max-steps", "1", "--follow", "link"]]},
   {"note": "no name: the current folder is not taken", "calls": [{"args": ["step"], "cwd": "repo"}]},
   {"note": "a work item", "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {}}, "wi-2": {"work_item_id": "wi-2", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {}}}}}, "calls": [["step", "repo"], ["--work-item", "wi-1", "step", "repo"]]}
  ]

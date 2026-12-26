@@ -12,6 +12,9 @@
   {"note": "it is off, and nobody can read its record", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"enabled": false}}, "rt/usage.json": "{not json"}, "calls": [["step", "repo"]]},
   {"note": "it is off, and its record is newer", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"enabled": false}}, "rt/usage.json": {"version": 3, "readings": {}}}, "calls": [["step", "repo"]]},
   {"note": "another zone", "calls": [{"sh": "python3 reading.py 80 4102444800 claude"}, {"args": ["step", "repo"], "env": {"TZ": "EST5EDT,M3.2.0,M11.1.0"}}]},
-  {"note": "a record that nobody can read", "files": {"rt/usage.json": "{"}, "calls": [["step", "repo"]]}
+  {"note": "a record that nobody can read", "files": {"rt/usage.json": "{"}, "calls": [["step", "repo"]]},
+  {"note": "nobody can read it when the worker ends", "calls": [{"sh": "python3 reading.py 10 4102444800 claude"}, ["step", "repo"], {"sh": "cp kept rt/usage.json"}, ["resume", "repo"], ["resume", "repo"]], "claude": "init; words; cd \"$here/..\"; while IFS= read -r line; do printf '%s\\n' \"$line\"; done < rt/usage.json > kept; echo '{\"version\": 3}' > rt/usage.json; result; eof\n"},
+  {"note": "a reading without a time", "calls": [{"sh": "python3 reading.py 10 4102444800 claude"}, {"sh": "python3 -c 'import json; r = json.load(open(\"rt/usage.json\")); w = r[\"readings\"][\"claude\"][\"five_hour\"]; del w[\"observed_at\"]; json.dump(r, open(\"rt/usage.json\", \"w\"))'"}, ["step", "repo"]], "claude": "init; window five_hour allowed 4102444800 0.1; words; result; eof\n"},
+  {"note": "a reading whose time is null", "calls": [{"sh": "python3 reading.py 10 4102444800 claude"}, {"sh": "python3 -c 'import json; r = json.load(open(\"rt/usage.json\")); w = r[\"readings\"][\"claude\"][\"five_hour\"]; w[\"observed_at\"] = None; json.dump(r, open(\"rt/usage.json\", \"w\"))'"}, ["step", "repo"]], "claude": "init; window five_hour allowed 4102444800 0.1; words; result; eof\n"}
  ]
 }

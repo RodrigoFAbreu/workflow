@@ -1,5 +1,5 @@
 == a second run
-$ run --max-steps 2 repo (then cp rt/runs/*.json seen; grep -E '"(state|exit_code)"' seen > look; echo > end)
+$ run --max-steps 2 repo (then cp rt/runs/*.json seen; grep -A1 -E '"(state|exit_code|job_ids|current_job_id)"' seen > look; grep -h -E '"(job_id|run_id|status)"' rt/jobs/*.json >> look; echo > end)
 exit 16
 made home/.config/workflow-controller/settings.json 644
 made rt/jobs/<ID 2>.json 644
@@ -157,8 +157,19 @@ made rt/usage.json 644
    spend: {"repository": {"claude": {"<ROOT>/repo": {"charged": 16.0, "window_resets_at": <NOW>}}}, "run": {"claude": {"<ID 1>": {"charged": 16.0, "updated_at": <NOW>}}}}
    version: 2
 $ cat look
+  "current_job_id": "<ID 2>",
+  "ended_at": null,
   "exit_code": null,
+  "job_ids": [
+    "<ID 2>"
+--
   "state": "running",
+  "target_repo": "<ROOT>/repo",
+  "job_id": "<ID 2>",
+        "status": "PENDING"
+  "run_id": "<ID 1>",
+  "status": "LAUNCHED",
+    "run_id": "<ID 1>",
 flow {"held": [], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}

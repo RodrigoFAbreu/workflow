@@ -1,10 +1,12 @@
 {
  "common": {"claude": "turn; eof\n"},
  "runs": [
-  {"note": "of the file", "files": {"home/.config/workflow-controller/settings.json": {"worker": {"timeout_seconds": 300, "drain_detach_seconds": 120}, "run": {"max_steps": 2}, "review": {"local_round_cap": 2}, "functional": {"automated": false}, "merge": {"auto": false}}}, "calls": [["step", "repo"], ["run", "repo"]]},
+  {"note": "of the file", "files": {"home/.config/workflow-controller/settings.json": {"worker": {"timeout_seconds": 300, "drain_detach_seconds": 120}, "run": {"max_steps": 2}, "review": {"local_round_cap": 2}, "functional": {"automated": false}, "merge": {"auto": false}}}, "calls": [["step", "repo"], ["run", "repo"], {"sh": "python3 -c 'import glob, hashlib, json; f = \"home/.config/workflow-controller/settings.json\"; print([json.load(open(job))[\"controller_settings\"][\"sha256\"] == hashlib.sha256(open(f, \"rb\").read()).hexdigest() for job in glob.glob(\"rt/jobs/*.json\")])'"}]},
   {"note": "options win", "files": {"home/.config/workflow-controller/settings.json": {"worker": {"timeout_seconds": 300, "drain_detach_seconds": 120}, "run": {"max_steps": 2}, "review": {"local_round_cap": 2}, "functional": {"automated": false}, "merge": {"auto": false}}}, "calls": [["--timeout", "70", "step", "--review-round-cap", "9", "repo"], ["run", "--max-steps", "1", "repo"]]},
   {"note": "a round over the cap", "files": {"home/.config/workflow-controller/settings.json": {"worker": {"timeout_seconds": 300, "drain_detach_seconds": 120}, "run": {"max_steps": 2}, "review": {"local_round_cap": 2}, "functional": {"automated": false}, "merge": {"auto": false}}}, "flow": {"next-action": [{"result": {"row": "9", "action": {"id": "plan.apply_review", "invocation": "/apply-plan-review wi-1", "worker": {"role": "applier", "user_only": false}}, "snapshot": {"review_round": {"plan_local": 2, "plan_external": 1}}}}]}, "calls": [["step", "repo"], ["step", "--review-round-cap", "7", "repo"]]},
   {"note": "another file", "files": {"mine.json": {"run": {"max_steps": 1}}}, "calls": [["--settings", "mine.json", "run", "repo"]]},
-  {"note": "a file that nobody can read", "files": {"home/.config/workflow-controller/settings.json": {"run": 7}}, "calls": [["step", "repo"], ["run", "repo"]]}
+  {"note": "a file that nobody can read", "files": {"home/.config/workflow-controller/settings.json": {"run": 7}}, "calls": [["step", "repo"], ["run", "repo"]]},
+  {"note": "a number that is too small", "files": {"home/.config/workflow-controller/settings.json": {"run": {"max_steps": 0}}}, "calls": [["step", "repo"], ["run", "repo"], {"sh": "cat home/.config/workflow-controller/settings.json"}]},
+  {"note": "a program that no worker can be", "files": {"home/.config/workflow-controller/settings.json": {"routing": {"roles": {"milestone-plan": {"harness": "codex"}}}}}, "calls": [["step", "repo"], ["run", "repo"]]}
  ]
 }

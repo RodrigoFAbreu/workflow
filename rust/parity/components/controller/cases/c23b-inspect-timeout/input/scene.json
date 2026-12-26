@@ -1,0 +1,6 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "ten seconds", "flow": {"describe": [{"sh": "kill -STOP $PPID"}]}, "files": {"home/.config/workflow-controller/settings.json": {"timeouts": {"workflow_query_seconds": 10}}}, "calls": [["inspect", "repo"]]}
+ ]
+}

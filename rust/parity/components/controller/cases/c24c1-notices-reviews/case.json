@@ -1,0 +1,30 @@
+{
+  "id": "c24c1-notices-reviews",
+  "kind": "cli",
+  "note": "What the user is told of the gate that a step wrote down: a review that is waited for is no question to the user, a verdict that blocks and a stop of the Controller itself at the same gate are, and a blocked item is a blocker.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}
