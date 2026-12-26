@@ -4,7 +4,8 @@
 //! - processes, for `workflow_platform::process` and the Controller's worker and anchor only:
 //!   the SIGINT and SIGUSR1 handlers, pipes, `poll`, sessions, signals to a group or to one
 //!   process, a look at a child without reaping it, reaping one child, the child subreaper,
-//!   `execv`, giving up an inherited descriptor, and choosing which ones the next program gets;
+//!   `execv`, giving up an inherited descriptor, and choosing which ones the next program gets
+//!   ([`keep_open_files`] is for every program);
 //! - the user ids, for the Manager and the Controller;
 //! - the Controller's live display: `localtime_r` for local times, and how full a pipe is.
 //!
@@ -69,6 +70,11 @@ const F_SETFD: c_int = 2;
 const F_GETPIPE_SZ: c_int = 1032;
 const FIONREAD: c_ulong = 0x541B;
 const FD_CLOEXEC: c_int = 1;
+const EBADF: i32 = 9;
+const SC_OPEN_MAX: c_int = 4;
+/// How many numbers [`open_files`] tries at most: the highest limit of open files that Linux allows
+/// where nobody has raised `fs.nr_open`. It takes a quarter of a second.
+const MOST_OPEN_FILES: c_long = 1 << 20;
 const POLLIN: i16 = 1;
 const POLLOUT: i16 = 4;
 const P_PID: c_int = 1;
@@ -129,6 +135,7 @@ extern "C" {
     fn fcntl(fd: c_int, command: c_int, ...) -> c_int;
     fn ioctl(fd: c_int, request: c_ulong, ...) -> c_int;
     fn localtime_r(time: *const i64, result: *mut Tm) -> *mut Tm;
+    fn sysconf(name: c_int) -> c_long;
     fn dup2(from: c_int, to: c_int) -> c_int;
     fn setsid() -> c_int;
     fn getpgid(pid: c_int) -> c_int;
@@ -309,6 +316,71 @@ pub fn replace_inherited(fd: RawFd, file: &impl AsFd) -> io::Result<()> {
 pub fn close_on_exec(fd: RawFd) -> io::Result<()> {
     // SAFETY: plain integers; the call changes only what an `exec` does with the descriptor.
     checked(unsafe { fcntl(fd, F_SETFD, FD_CLOEXEC) }).map(drop)
+}
+
+/// The flags of the descriptor `fd`; an error when it is not open.
+fn descriptor_flags(fd: RawFd) -> io::Result<c_int> {
+    // SAFETY: a plain integer; the call only reads the descriptor's flags.
+    checked(unsafe { fcntl(fd, F_GETFD) })
+}
+
+/// The open files of this process but the standard streams. As in Python's `close_fds` they come
+/// from `/proc/self/fd`, and where that cannot be listed every number up to the limit of open files
+/// is tried. The descriptor of the listing itself is closed by then, and not among them.
+fn open_files() -> Vec<RawFd> {
+    open_files_from(Path::new("/proc/self/fd"))
+}
+
+fn open_files_from(listing: &Path) -> Vec<RawFd> {
+    let listed = || -> io::Result<Vec<RawFd>> {
+        let open: Vec<_> = std::fs::read_dir(listing)?.collect::<Result<_, _>>()?;
+        let number = |fd: &std::fs::DirEntry| fd.file_name().to_str()?.parse().ok();
+        Ok(open.iter().filter_map(number).collect())
+    };
+    let numbers = listed().unwrap_or_else(|_| {
+        // SAFETY: the call reads a limit of this process.
+        (0..numbers_to_try(unsafe { sysconf(SC_OPEN_MAX) })).collect()
+    });
+    let is_open = |fd: &RawFd| *fd > 2 && descriptor_flags(*fd).is_ok();
+    numbers.into_iter().filter(is_open).collect()
+}
+
+/// `limit` is negative when there is none. Python tries 256 numbers then.
+fn numbers_to_try(limit: c_long) -> RawFd {
+    let tried = if limit < 0 {
+        MOST_OPEN_FILES
+    } else {
+        limit.min(MOST_OPEN_FILES)
+    };
+    tried as RawFd
+}
+
+/// Keep every open file but the standard streams from the programs that this process starts or
+/// becomes, as Python's `close_fds` does: also one that this process inherited. It stays open here.
+/// What the standard library opens later is kept from them anyway. A `main` calls it before it
+/// starts a program.
+pub fn keep_open_files() -> io::Result<()> {
+    for fd in open_files() {
+        match close_on_exec(fd) {
+            // Another thread has closed it since.
+            Err(e) if e.raw_os_error() != Some(EBADF) => return Err(e),
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+/// The open files but the standard streams that this process would hand on to a program: before
+/// [`keep_open_files`], those that it inherited.
+pub fn inherited_files() -> io::Result<Vec<RawFd>> {
+    let handed_on = |fd: &RawFd| descriptor_flags(*fd).is_ok_and(|flags| flags & FD_CLOEXEC == 0);
+    Ok(open_files().into_iter().filter(handed_on).collect())
+}
+
+/// Hand the descriptor `fd` on to the programs that this process starts or becomes.
+pub fn keep_over_exec(fd: RawFd) -> io::Result<()> {
+    // SAFETY: plain integers; the call changes only what an `exec` does with the descriptor.
+    checked(unsafe { fcntl(fd, F_SETFD, 0) }).map(drop)
 }
 
 /// Duplicate `file` to a free number of 3 or higher that the program which this process becomes
@@ -761,17 +833,47 @@ mod tests {
     #[test]
     fn a_descriptor_is_kept_for_the_next_program_or_from_it() {
         let null = std::fs::File::open("/dev/null").unwrap();
-        // SAFETY: a plain integer; the call only reads the descriptor's flags.
-        let flags = |fd| checked(unsafe { fcntl(fd, F_GETFD) });
+        let flags = descriptor_flags;
         let copy = duplicate_for_exec(&null).unwrap();
         assert!(copy >= 3);
         assert_eq!(flags(copy).unwrap(), 0);
         assert_eq!(flags(null.as_raw_fd()).unwrap(), FD_CLOEXEC);
         close_on_exec(copy).unwrap();
         assert_eq!(flags(copy).unwrap(), FD_CLOEXEC);
+        let other = duplicate_for_exec(&null).unwrap();
+        // Without `/proc` the numbers are tried.
+        for open in [open_files(), open_files_from(Path::new("/dev/null/fd"))] {
+            for fd in [null.as_raw_fd(), copy, other] {
+                assert!(open.contains(&fd), "{fd} {open:?}");
+            }
+            assert!(![0, 1, 2].iter().any(|fd| open.contains(fd)));
+        }
+        let inherited = inherited_files().unwrap();
+        assert!(inherited.contains(&other));
+        assert!(![0, 1, 2, copy, null.as_raw_fd()]
+            .iter()
+            .any(|fd| inherited.contains(fd)));
+        keep_open_files().unwrap();
+        for fd in [copy, other] {
+            assert_eq!(flags(fd).unwrap(), FD_CLOEXEC);
+        }
+        // The standard streams stay for the programs.
+        assert_eq!(flags(0).unwrap(), 0);
+        keep_over_exec(other).unwrap();
+        assert_eq!(flags(other).unwrap(), 0);
+        // SAFETY: as below.
+        drop(unsafe { OwnedFd::from_raw_fd(other) });
         // SAFETY: the copy is open and nothing else owns it.
         drop(unsafe { OwnedFd::from_raw_fd(copy) });
         assert_eq!(close_on_exec(i32::MAX).unwrap_err().raw_os_error(), Some(9));
+    }
+
+    #[test]
+    fn the_numbers_to_try_have_an_end() {
+        for (limit, tried) in [(64, 64), (1 << 20, 1 << 20), (1 << 30, 1 << 20)] {
+            assert_eq!(numbers_to_try(limit), tried);
+        }
+        assert_eq!(numbers_to_try(-1), 1 << 20);
     }
 
     #[test]

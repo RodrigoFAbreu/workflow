@@ -33,7 +33,6 @@ mod retention;
 mod state;
 mod steps;
 
-use std::ffi::OsString;
 use std::io::Write;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::Path;
@@ -42,7 +41,7 @@ use std::process::ExitCode;
 use dispatch::Command;
 use workflow_core::generator_g1;
 use workflow_core::pyfmt::os::{oserror_class, oserror_text};
-use workflow_core::sys_access::outlive_file_size_limit;
+use workflow_core::sys_access::{keep_open_files, outlive_file_size_limit};
 
 /// What the process writes and exits with. Built whole before anything is written.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -78,13 +77,13 @@ fn guard(body: impl FnOnce() -> generator_g1::Output) -> generator_g1::Output {
     })
 }
 
-/// The outcome of one invocation: `argv0` is the process's `argv[0]`, `args` the rest.
+/// The outcome of one invocation: `argv0` is the process's `argv[0]`, `command` what the rest asks.
 fn run(
     argv0: Option<&std::ffi::OsStr>,
-    args: Vec<OsString>,
+    command: Command,
     cwd: Option<&Path>,
 ) -> generator_g1::Output {
-    let output = match dispatch::parse(args) {
+    let output = match command {
         Command::Version => Outcome {
             stdout: format!("{}\n", version()),
             stderr: String::new(),
@@ -153,23 +152,37 @@ fn emit(out: &generator_g1::Output) -> ExitCode {
 
 fn main() -> ExitCode {
     if let Err(error) = outlive_file_size_limit() {
-        eprintln!("error: {error}");
+        eprintln!("error: the signal of the limit on file sizes cannot be handled: {error}");
         return ExitCode::from(1);
     }
     let out = guard(|| {
         let mut raw = std::env::args_os();
         let argv0 = raw.next();
+        let command = dispatch::parse(raw.collect());
+        // Python closes the files that it inherited in each program that it starts. The original of
+        // `prepare-review` is a Bash script, which passes them on.
+        if !matches!(command, Command::PrepareReview(_)) {
+            if let Err(error) = keep_open_files() {
+                eprintln!("error: open files cannot be kept from other programs: {error}");
+                return generator_g1::Output {
+                    status: 1,
+                    ..generator_g1::Output::default()
+                };
+            }
+        }
         // `current_dir().ok()` maps every getcwd failure to the FileNotFoundError text; on Linux
         // only ENOENT (a removed working directory) is practical, so the one text is the right
         // one (as in workflow-core-protocol-cli and workflow-core-state-cli).
         let cwd = std::env::current_dir().ok();
-        run(argv0.as_deref(), raw.collect(), cwd.as_deref())
+        run(argv0.as_deref(), command, cwd.as_deref())
     });
     emit(&out)
 }
 
 #[cfg(test)]
 mod tests {
+    use std::ffi::OsString;
+
     use super::*;
 
     #[test]
@@ -198,7 +211,7 @@ mod tests {
     #[test]
     fn bare_and_version_print_the_version_line() {
         for args in [vec![], vec![OsString::from("--version")]] {
-            let out = run(Some("workflow".as_ref()), args, None);
+            let out = run(Some("workflow".as_ref()), dispatch::parse(args), None);
             assert_eq!(out.stdout, b"workflow 0.0.0\n");
             assert!(out.stderr.is_empty());
             assert_eq!(out.status, 0);
@@ -207,7 +220,7 @@ mod tests {
 
     #[test]
     fn an_unknown_subcommand_is_a_usage_error() {
-        let out = run(None, vec![OsString::from("bogus")], None);
+        let out = run(None, dispatch::parse(vec![OsString::from("bogus")]), None);
         assert!(out.stdout.is_empty());
         assert_eq!(out.status, 2);
         assert_eq!(

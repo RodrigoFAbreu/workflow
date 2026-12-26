@@ -37,7 +37,7 @@ DESCRIPTION_EDITED_AFTER_B2 = {
 }
 #: Entries a later slice added to a B2 file (slice BK2: shared spawn and signal records); their
 #: cases come from `[[extend]]` tables in the slice's own file.
-ADDED_AFTER_B2 = ("DIV-SPAWN-INHERITED-FDS", "DIV-NO-SIGNAL-HANDLERS")
+ADDED_AFTER_B2 = ("DIV-NO-SIGNAL-HANDLERS",)
 
 
 def normalized(entries):

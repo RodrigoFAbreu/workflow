@@ -248,6 +248,11 @@ def cases():
                files={".ai-review/current/REVIEW_REQUEST.md/marker": ""})
     yield from output_cases()
     yield from limit_cases()
+    fixture, base = p7("impl-2.2")
+    case, files = spec("inherited-file", [base, "implementation", "wi"], fixture=fixture,
+                       env={"PARITY_G2_INHERITED_FILE": "1", **OUTPUT}, norm=(date(f"{SCOPED}/current"),))
+    yield {"id": case.pop("id"), "description": "the caller has a file open: each program that the script starts "
+           "gets it, those that its Python programs start do not", **case}, files
     for stage in ("plan", "implementation", "functional-review"):
         fixture, base, ids = repo(), "{{sha:base}}", []
         if stage != "functional-review":

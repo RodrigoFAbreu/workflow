@@ -16,6 +16,7 @@ use workflow_core::git::{
 };
 use workflow_core::pyfmt::os::strerror;
 use workflow_core::pyfmt::shutil::which;
+use workflow_core::sys_access::{close_on_exec, inherited_files, keep_over_exec};
 
 type Step<T = ()> = Result<T, i32>;
 const MANIFEST: &str = "MANIFEST.md";
@@ -81,6 +82,20 @@ fn write_streams(out: &Output) -> io::Result<()> {
     let _ = stderr.write_all(&out.stderr).and_then(|()| stderr.flush());
     let mut stdout = io::stdout().lock();
     stdout.write_all(&out.stdout).and_then(|()| stdout.flush())
+}
+
+/// Does in this process what a Python program of the script does. The programs that the script
+/// starts get the files that it inherited; those that its Python programs start do not.
+fn as_python<T>(body: impl FnOnce() -> T) -> T {
+    let inherited = inherited_files().unwrap_or_default();
+    for fd in &inherited {
+        let _ = close_on_exec(*fd);
+    }
+    let result = body();
+    for fd in &inherited {
+        let _ = keep_over_exec(*fd);
+    }
+    result
 }
 
 struct Shell<'a> {
@@ -701,7 +716,7 @@ impl Shell<'_> {
     fn generator(&mut self, name: &str, args: &[&OsStr], emit: bool) -> Step<Vec<u8>> {
         let mut argv = vec![name.into()];
         argv.extend(args.iter().map(|arg| arg.to_os_string()));
-        let result = generator_g1::run(&argv);
+        let result = as_python(|| generator_g1::run(&argv));
         let shown = if emit { &result.stdout[..] } else { b"" };
         self.program_output(shown, &result.stderr)?;
         status(result.status)?;
@@ -709,11 +724,8 @@ impl Shell<'_> {
     }
 
     fn call_fingerprint(&self, args: &[&str]) -> crate::Outcome {
-        crate::fingerprint::run(
-            "workflow_fingerprint.py",
-            args.iter().map(OsString::from).collect(),
-            self.cwd.as_deref(),
-        )
+        let args = args.iter().map(OsString::from).collect();
+        as_python(|| crate::fingerprint::run("workflow_fingerprint.py", args, self.cwd.as_deref()))
     }
 
     fn fingerprint(&mut self, args: &[&str]) -> Step {

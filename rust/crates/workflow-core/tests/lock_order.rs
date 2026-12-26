@@ -68,6 +68,8 @@ const SITES: &[(&str, &str, Site)] = &[
     // `fcntl` with a command that locks nothing
     ("sys_access", "replace_inherited", Outside("asks for the flags of a descriptor")),
     ("sys_access", "close_on_exec", Outside("sets the flags of a descriptor")),
+    ("sys_access", "descriptor_flags", Outside("asks for the flags of a descriptor")),
+    ("sys_access", "keep_over_exec", Outside("sets the flags of a descriptor")),
     ("sys_access", "duplicate_for_exec", Outside("duplicates a descriptor")),
     ("sys_access", "pipe_fill", Outside("asks for the size of a pipe")),
     ("state_io", "new", Outside("the registry of held primitives, not a lock")),

@@ -23,7 +23,7 @@ use workflow_core::pyargparse::{
     can_colorize_stdout, os_args, ArgValue, FormatEnv, Namespace, ParseError,
 };
 use workflow_core::pyfmt::os;
-use workflow_core::sys_access::outlive_file_size_limit;
+use workflow_core::sys_access::{keep_open_files, outlive_file_size_limit};
 use workflow_platform::process::{end_unhandled, Interrupted, Interrupts};
 use workflow_pyvalue::value::Value;
 
@@ -83,8 +83,16 @@ pub fn main_with(argv: Vec<OsString>, pins: &Pins, version: Option<&str>) -> Exi
             return ExitCode::from(1);
         }
     };
+    if let Err(error) = keep_open_files() {
+        io::error_line(&format!(
+            "error: open files cannot be kept from other programs: {error}"
+        ));
+        return ExitCode::from(1);
+    }
     if let Err(error) = outlive_file_size_limit() {
-        io::error_line(&format!("error: {error}"));
+        io::error_line(&format!(
+            "error: the signal of the limit on file sizes cannot be handled: {error}"
+        ));
         return ExitCode::from(1);
     }
     match run(argv, pins, version, &interrupts) {
