@@ -1,0 +1,7 @@
+== claude
+$ usage --refresh --provider claude
+exit -2
+$ grep -o '"kind": *"[^"]*"' launched.jsonl; rm -f launched.jsonl
+"kind":"-p"
+$ find rt/usage-probe -mindepth 1; pgrep -c -f "$root/[b]in/claude" || true
+0

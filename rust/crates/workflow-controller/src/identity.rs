@@ -45,13 +45,19 @@ pub const SOURCE_KIND_COMMIT: &str = "commit";
 pub const SOURCE_KIND_WORKTREE: &str = "worktree";
 pub const SOURCE_KIND_UNPINNED: &str = "unpinned";
 pub const SOURCE_KIND_PACKAGE: &str = "package";
+/// A checked copy of this program ([`crate::self_copy`]).
+pub const SOURCE_KIND_BINARY: &str = "binary";
 
 /// The closed `runtime_kind` enumeration.
 pub const RUNTIME_KIND_SOURCE: &str = "source";
 pub const RUNTIME_KIND_PACKAGE: &str = "package";
+/// This program; Python does not know the kind.
+pub const RUNTIME_KIND_BINARY: &str = "binary";
 pub const RUNTIME_KIND_UNIDENTIFIED: &str = "unidentified";
 
 pub const GENERATION_SOURCE_PACKAGE: &str = "package";
+/// The generation is compiled into the program.
+pub const GENERATION_SOURCE_BINARY: &str = "binary";
 
 /// The version of an `unidentified` runtime that has no readable one.
 pub const UNKNOWN_VERSION: &str = "unknown";
@@ -493,24 +499,28 @@ fn shown(value: &Value) -> Result<String, WorkflowError> {
 /// One line that names what runs, for `--version` and `status`. Git is asked only for an unpinned
 /// checkout, whether it is dirty.
 pub fn describe_runtime(ident: &ControllerIdentity) -> Result<String, WorkflowError> {
-    if let (RUNTIME_KIND_PACKAGE, Some(build)) = (ident.runtime_kind.as_str(), &ident.build) {
+    let kind = ident.runtime_kind.as_str();
+    if let (RUNTIME_KIND_PACKAGE | RUNTIME_KIND_BINARY, Some(build)) = (kind, &ident.build) {
         let commit = match item(build, "source_commit")? {
             commit if !is_true(commit) => "None".to_owned(),
             _ => build_prefix(build, "source_commit")?,
         };
         if *item(build, "build_origin")? == text(BUILD_ORIGIN_RELEASE) {
+            let tag = shown(item(build, "release_tag")?)?;
+            if kind == RUNTIME_KIND_BINARY {
+                return Ok(format!("binary (release {tag}; built from {commit})"));
+            }
             return Ok(format!(
-                "package (release {}; built from {commit}; package {})",
-                shown(item(build, "release_tag")?)?,
+                "package (release {tag}; built from {commit}; package {})",
                 build_prefix(build, "package_digest")?
             ));
         }
         return Ok(match item(build, "source_dirty")? {
-            Value::None => "package (local build, unknown provenance)".to_owned(),
+            Value::None => format!("{kind} (local build, unknown provenance)"),
             dirty if is_true(dirty) => {
-                format!("package (local build from {commit}, uncommitted changes)")
+                format!("{kind} (local build from {commit}, uncommitted changes)")
             }
-            _ => format!("package (local build from {commit})"),
+            _ => format!("{kind} (local build from {commit})"),
         });
     }
     if ident.runtime_kind == RUNTIME_KIND_SOURCE {
@@ -660,6 +670,16 @@ pub fn pinned_version(data: &Value, source_root: &Path) -> Result<String> {
 /// Refuse a package that no commit identifies, unless `allow_dirty`: one built from uncommitted
 /// changes or without provenance.
 pub fn refuse_unverifiable_package(origin: &Path, build: &Dict, allow_dirty: bool) -> Result<()> {
+    refuse_unverifiable_build(origin, RUNTIME_KIND_PACKAGE, build, allow_dirty)
+}
+
+/// [`refuse_unverifiable_package`] for an installation of this `kind`: a package or a program.
+pub fn refuse_unverifiable_build(
+    origin: &Path,
+    kind: &str,
+    build: &Dict,
+    allow_dirty: bool,
+) -> Result<()> {
     let source_dirty = item(build, "source_dirty")?;
     let cause = match source_dirty {
         Value::Bool(false) => return Ok(()),
@@ -668,15 +688,20 @@ pub fn refuse_unverifiable_package(origin: &Path, build: &Dict, allow_dirty: boo
         _ => "built without verifiable source provenance",
     };
     let origin = path_text(origin);
+    let what = if kind == RUNTIME_KIND_BINARY {
+        "program"
+    } else {
+        "package"
+    };
     Err(ControllerError::new(
         ErrorKind::DirtyControllerSourceError,
         format!(
-            "the installed package at {origin} was {cause} -- pass --allow-dirty-source to run it"
+            "the installed {what} at {origin} was {cause} -- pass --allow-dirty-source to run it"
         ),
     )
     .with_evidence(evidence(vec![
         ("origin_source_root", text(origin)),
-        ("runtime_kind", text(RUNTIME_KIND_PACKAGE)),
+        ("runtime_kind", text(kind)),
         ("source_dirty", source_dirty.clone()),
     ]))
     .into())

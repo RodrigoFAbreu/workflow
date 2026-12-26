@@ -1,3 +1,5 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # Slice C5: the GitHub boundary, `controller/forge.py`, and `controller/checkpoint_claims.py`. The
 # `c5-*` parity cases compare results, refusals, and the exact calls of a scripted `gh` and of Git.
 #
@@ -5,7 +7,6 @@
 # - test_forge.py::MergeTest: the merge itself is covered by `c5-forge-merge` and tests/forge.rs.
 #   Open are the tests that check the Python tests' own model of GitHub (which states merge, the
 #   squash commit, the refused flags), which waits for a port of that fake.
-# - test_forge_adapter.py::ContextForgeTest: needs the context of `milestone_branch.py`.
 # - test_checkpoint_claims.py::LaggingAgreementTest and PinTest: they ask a released Workflow, whose
 #   files are not in this repository. tests/checkpoint_claims.rs has the expected decisions, and
 #   compares the layout with this repository's own port of the Workflow.

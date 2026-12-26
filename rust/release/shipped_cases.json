@@ -7,5 +7,10 @@
       "m9a-version-checkout-tagged": "`--version` of a checkout: a release has its number",
       "m9a-version-no-checkout": "`--version` says `development build`: a release has its number"
     }
+  },
+  "workflow-controller": {
+    "minimum": 8,
+    "minimum_is": "every case that runs {RUST_TARGET}/workflow-controller and no other program of the build; the other cases need the test programs, which are not packed",
+    "versioned": {}
   }
 }

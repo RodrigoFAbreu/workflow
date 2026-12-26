@@ -1,0 +1,30 @@
+{
+  "id": "c24a1-budget-row",
+  "kind": "cli",
+  "note": "A full window holds a run, a cap holds it without a wait, and after the end of the window the next run works.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_scenario_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_scenario_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

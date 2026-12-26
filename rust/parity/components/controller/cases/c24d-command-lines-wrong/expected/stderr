@@ -1,0 +1,68 @@
+$ --help --bogus
+$ step --help --bogus
+$ milestone-binding . --help --bogus
+$ milestone-binding . --help --new-pr --abandon
+$ stpe --help
+usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR] [--work-item WORK_ITEM]
+                           [--workflow-manager WORKFLOW_MANAGER] [--claude-binary CLAUDE_BINARY]
+                           [--permission-mode PERMISSION_MODE] [--timeout TIMEOUT] [--model MODEL]
+                           [--effort EFFORT] [--role-model ROLE=MODEL] [--role-effort ROLE=EFFORT]
+                           [--role-harness ROLE=HARNESS] [--routing-config PATH] [--settings PATH]
+                           [--allow-dirty-source] [--json]
+                           {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+workflow-controller: error: argument command: invalid choice: 'stpe' (choose from 'inspect', 'explain', 'step', 'run', 'resume', 'status', 'milestone-binding', 'follow', 'settings', 'telemetry', 'verify-claude', 'verify-codex', 'notifications', 'usage')
+$ step
+usage: workflow-controller step [-h] [--follow] [--usage-cap PERCENT] [--review-round-cap N]
+                                [--review-local-round-cap N] [--review-external-round-cap N]
+                                [--review-mode MODE]
+                                repo
+workflow-controller step: error: the following arguments are required: repo
+$ milestone-binding .
+usage: workflow-controller milestone-binding [-h] (--new-pr | --abandon) repo
+workflow-controller milestone-binding: error: one of the arguments --new-pr --abandon is required
+$ step . --nope
+usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR] [--work-item WORK_ITEM]
+                           [--workflow-manager WORKFLOW_MANAGER] [--claude-binary CLAUDE_BINARY]
+                           [--permission-mode PERMISSION_MODE] [--timeout TIMEOUT] [--model MODEL]
+                           [--effort EFFORT] [--role-model ROLE=MODEL] [--role-effort ROLE=EFFORT]
+                           [--role-harness ROLE=HARNESS] [--routing-config PATH] [--settings PATH]
+                           [--allow-dirty-source] [--json]
+                           {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+workflow-controller: error: unrecognized arguments: --nope
+$ run . --max-steps zero
+usage: workflow-controller run [-h] [--follow] [--max-steps MAX_STEPS] [--usage-cap PERCENT]
+                               [--review-round-cap N] [--review-local-round-cap N]
+                               [--review-external-round-cap N] [--review-mode MODE]
+                               [--pause-file PAUSE_FILE]
+                               repo
+workflow-controller run: error: argument --max-steps: invalid positive integer: 'zero'
+$ settings
+usage: workflow-controller settings [-h] {show,path,clean} ...
+workflow-controller settings: error: the following arguments are required: settings_action
+$
+usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR] [--work-item WORK_ITEM]
+                           [--workflow-manager WORKFLOW_MANAGER] [--claude-binary CLAUDE_BINARY]
+                           [--permission-mode PERMISSION_MODE] [--timeout TIMEOUT] [--model MODEL]
+                           [--effort EFFORT] [--role-model ROLE=MODEL] [--role-effort ROLE=EFFORT]
+                           [--role-harness ROLE=HARNESS] [--routing-config PATH] [--settings PATH]
+                           [--allow-dirty-source] [--json]
+                           {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+workflow-controller: error: the following arguments are required: command
+$ step placeholder --permission-mode X
+usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR] [--work-item WORK_ITEM]
+                           [--workflow-manager WORKFLOW_MANAGER] [--claude-binary CLAUDE_BINARY]
+                           [--permission-mode PERMISSION_MODE] [--timeout TIMEOUT] [--model MODEL]
+                           [--effort EFFORT] [--role-model ROLE=MODEL] [--role-effort ROLE=EFFORT]
+                           [--role-harness ROLE=HARNESS] [--routing-config PATH] [--settings PATH]
+                           [--allow-dirty-source] [--json]
+                           {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+workflow-controller: error: unrecognized arguments: --permission-mode X
+$ follow --bogus placeholder
+usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR] [--work-item WORK_ITEM]
+                           [--workflow-manager WORKFLOW_MANAGER] [--claude-binary CLAUDE_BINARY]
+                           [--permission-mode PERMISSION_MODE] [--timeout TIMEOUT] [--model MODEL]
+                           [--effort EFFORT] [--role-model ROLE=MODEL] [--role-effort ROLE=EFFORT]
+                           [--role-harness ROLE=HARNESS] [--routing-config PATH] [--settings PATH]
+                           [--allow-dirty-source] [--json]
+                           {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+workflow-controller: error: unrecognized arguments: --bogus

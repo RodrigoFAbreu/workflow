@@ -10,4 +10,39 @@ id = "DIV-CONTROLLER-UNKNOWN-LOCALE"
 kind = "divergence"
 description = "D-009, D-020: a `LANG` or `LC_CTYPE` that names a locale that is not installed. For Python that is the C locale, so it sets LC_CTYPE=C.UTF-8 for itself and its children. The port cannot ask the C library without unsafe code and passes the variables on as they are."
 link = "docs/rust-port/DECISIONS.md"
+cases = ["c25-locale-unknown"]
+
+[[defect]]
+id = "DIV-CONTROLLER-CHILD-SIGNAL"
+kind = "divergence"
+description = "D-020: a Controller that is started with SIGCHLD ignored, as some services do. The port gives SIGCHLD its default action first, so it can wait for its programs, and they do not inherit an ignored signal."
+link = "docs/rust-port/DECISIONS.md"
+cases = []
+
+[[defect]]
+id = "DIV-CONTROLLER-COPY-PLACE"
+kind = "divergence"
+description = "D-032: a command that writes copies the program, about 20 MB, into the runtime root and goes on from there (DIV-CONTROLLER-SELF-COPY). So the runtime root needs a file system that runs programs, and room for one copy of each version. Where it is mounted `noexec`, where the user's limit on the size of files is lower or where the disk is full, the command is refused before a worker starts, with the reason. Python copies a few MB of source files and starts its interpreter from its own place, so it goes on in such a root. `--runtime-dir` names another place."
+link = "docs/rust-port/DECISIONS.md"
+cases = []
+
+[[defect]]
+id = "DIV-CONTROLLER-FEW-DESCRIPTORS"
+kind = "divergence"
+description = "D-009: a limit of fewer than 17 open files. Python can still run a step with 13. The port has a few more files open at the same time and refuses the step with `Too many open files`. The usual limit is 1024."
+link = "docs/rust-port/DECISIONS.md"
+cases = []
+
+[[defect]]
+id = "DIV-CONTROLLER-UNWRITABLE-STDOUT"
+kind = "divergence"
+description = "D-009: a stdout that is open but cannot be written, because it was opened for reading only. The output is lost in both. Python says so on stderr and ends with 120, the port ends with the exit code of the command. The standard library of Rust takes such a stream for a closed one, for which both end in the same way."
+link = "docs/rust-port/DECISIONS.md"
+cases = []
+
+[[defect]]
+id = "DIV-CONTROLLER-OTHER-PROCESS-NUMBERS"
+kind = "divergence"
+description = "D-009: a Controller in a PID namespace of its own that still has the `/proc` of another one. The process numbers of another namespace name nothing here, so the port signals only the groups and children it started itself. A process that the worker left outside its group is shown and not ended: when the time of a step is over, the job stays held with exit code 45. For one that a reviewer left, a warning is written. The job's anchor is not ended either: `resume` and `resume --abandon` are refused while it runs, and it ends itself 60 s after the last process of the job; where nobody reaps the ended anchor, it counts as running for `resume`, and `resume --abandon` gives the job up once the lock is free. Where the Controller was lost and nobody reaps the ended worker, its group still exists for the kernel and the anchor keeps the lock; then only the end of the namespace frees it. With the `/proc` of its own namespace, as in an ordinary container, nothing differs."
+link = "docs/rust-port/DECISIONS.md"
 cases = []

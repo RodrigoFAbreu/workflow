@@ -1,0 +1,9 @@
+usage: workflow-controller milestone-binding [-h] (--new-pr | --abandon) repo
+
+positional arguments:
+  repo
+
+options:
+  -h, --help  show this help message and exit
+  --new-pr    rebind to the same branch; the next branch commit opens a new pull request
+  --abandon   retire the binding; the milestone is planned again from the trunk

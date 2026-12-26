@@ -19,8 +19,7 @@ use workflow_controller::worker::{OWNERSHIP_VAR, PROC};
 use workflow_core::pyfmt::conv::PyInt;
 use workflow_core::sys_access::{pipe, poll, session_of, PollFd};
 
-/// The program that starts an anchor here: the parity shim, until the Controller's own does.
-const PROGRAM: &str = env!("CARGO_BIN_EXE_workflow-controller-parity-shim");
+const PROGRAM: &str = env!("CARGO_BIN_EXE_workflow-controller");
 const POLL: f64 = 0.05;
 
 /// A running anchor, and the read end of the stdin it holds.

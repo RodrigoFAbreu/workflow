@@ -1,0 +1,35 @@
+{
+  "id": "c23a-settings-clean-bad-value",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"run\\\": {\\\"max_steps\\\": \\\"many\\\"}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "settings",
+      "clean"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"run\\\": {\\\"max_steps\\\": \\\"many\\\"}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "settings",
+      "clean"
+    ]
+  },
+  "cwd_tree": true
+}

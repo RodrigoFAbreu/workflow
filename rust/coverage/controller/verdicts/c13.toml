@@ -1,15 +1,59 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # Slice C13: the worker's identity and liveness, its launch, supervision and reattach, the stdin
 # anchor, and the worker's children: ownership, reaping and kills (`controller/worker.py`,
-# `controller/anchor.py`). The classes are shown by the Rust tests and the `c13-*` cases.
+# `controller/anchor.py`).
 #
-# Left without a verdict:
+# Left without a verdict, because a part of the class needs another module:
+# - test_worker.py::UserOnlySpellingTest: the check is compared for every name and spelling
+#   (`c13-user-only-*`, `c13-task-tokens`), and tests/worker_launch.rs shows that a refused task
+#   starts no process. Open are the texts that `job.py` builds.
 # - test_worker.py::RouteArgvTest: the command line is compared (`c13-worker-argv`), and
-#   tests/worker_launch.rs shows that the worker receives it. Every route's own command line, which
-#   `job.py` puts together, is not compared here.
+#   tests/worker_launch.rs shows that the worker receives it. Open is every route's own command
+#   line, which `job.py` puts together.
 # - test_unsafe_process_group.py::UnsafeGroupNeverReachesTheOsTest: five of eight tests are in
-#   src/worker/kill.rs. The other three are of `review.py` and `job.py`.
+#   src/worker/kill.rs. Open are the three of `review.py` and `job.py`.
 # - test_unsafe_process_group.py::TestProcessSignalGuardTest: it tests a guard of the Python test
 #   suite itself.
+
+["test_worker.py::LivenessProcessTestRealTest"]
+verdict = "mirrored"
+reason = "real groups: a reused id, a member that outlives its leader, no recorded start, and a /proc of another namespace"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker.rs",
+    "rust/parity/components/controller/cases/c13-process-test",
+    "rust/parity/components/controller/cases/c13-killpg-form",
+]
+
+["test_worker.py::LivenessZombieTest"]
+verdict = "mirrored"
+reason = "real zombies, and trees with dead states, threads, vanished and unreadable entries; the second scan is a unit test"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker.rs",
+    "rust/crates/workflow-controller/src/worker/liveness.rs",
+    "rust/parity/components/controller/cases/c13-process-test",
+    "rust/parity/components/controller/cases/c13-no-answer",
+    "rust/parity/components/controller/cases/c13-parse-stat",
+]
+
+["test_worker.py::LivenessBootKeyedVerdictTest"]
+verdict = "mirrored"
+reason = "every rule with a live and a dead group, malformed records, and the whole assessment as a record"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker.rs",
+    "rust/parity/components/controller/cases/c13-verdict-same-boot",
+    "rust/parity/components/controller/cases/c13-verdict-other-boot",
+    "rust/parity/components/controller/cases/c13-verdict-no-boot",
+    "rust/parity/components/controller/cases/c13-verdict-malformed",
+]
+
+["test_worker.py::QuiescenceConfirmationTest"]
+verdict = "mirrored"
+reason = "the recorded streams at the measured gaps, and which ended tasks ask for the longer wait"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker.rs",
+    "rust/parity/components/controller/cases/c13-quiescence",
+]
 
 ["test_unsafe_process_group.py::SignalableGroupTest"]
 verdict = "mirrored"

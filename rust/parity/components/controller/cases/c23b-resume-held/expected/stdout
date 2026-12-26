@@ -1,0 +1,186 @@
+== the worker runs
+$ resume repo
+c23b-a: LAUNCHED (resume_marked=worker_active: Job c23b-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`.)
+c23b-b: INTERRUPTED
+c23b-c: FINISHED
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-b.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-b"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+changed rt/jobs/c23b-c.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-c/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-c/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-c"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 3, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_process": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": <start_ticks of w>}, "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}, "resume_marked": {"outcome": "worker_active", "reason": "Job c23b-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`.", "liveness": {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 2, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-b", "observed_phase_before": "PLANNING", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-c", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 3 recorded
+  c23b-c FINISHED /milestone-plan wi-1 (work item wi-1) [reconcile progress]: wall <AGE> s
+  c23b-b INTERRUPTED /milestone-plan wi-1 (work item wi-1): wall <AGE> s
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): worker pid <w> active
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (LAUNCHED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+process w runs
+== nobody can tell
+$ resume repo
+c23b-a: LAUNCHED (resume_marked=worker_unverifiable: Job c23b-a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon c23b-a --acknowledge-unverifiable-worker <ROOT>/repo`.)
+c23b-b: INTERRUPTED
+c23b-c: FINISHED
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-b.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-b"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+changed rt/jobs/c23b-c.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-c/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-c/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-c"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 3, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_process": {"boot_id": "b", "hostname": "other", "machine_id": "m", "pgid": 7, "pid": 7, "pid_namespace": "pid:[1]", "start_ticks": 7}, "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}, "resume_marked": {"outcome": "worker_unverifiable", "reason": "Job c23b-a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon c23b-a --acknowledge-unverifiable-worker <ROOT>/repo`.", "liveness": {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 2, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-b", "observed_phase_before": "PLANNING", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-c", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+== a tool still runs
+$ resume --drain-timeout 1 repo
+c23b-a: COMPLETED (resume_marked=owned_work_active: Job c23b-a's worker has ended, but 2 process(es) it owns are still running: pid <w> (sleep 300), pid <t> (sleep 300). Wait for them, or end them (`kill <w> <t>`); then run `workflow-controller resume <ROOT>/repo`.)
+c23b-b: INTERRUPTED
+c23b-c: FINISHED
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-b.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-b"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+changed rt/jobs/c23b-c.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-c/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-c/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-c"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+$ --json resume --drain-timeout 1 repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>-t", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "COMPLETED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_process": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": 1}, "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}, "worker_state": {"since": "2026-01-02T03:00:05Z", "state": "ENDED"}, "resume_marked": {"outcome": "owned_work_active", "reason": "Job c23b-a's worker has ended, but 2 process(es) it owns are still running: pid <w> (sleep 300), pid <t> (sleep 300). Wait for them, or end them (`kill <w> <t>`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "group", "cmdline": "sleep 300"}, {"pid": <t>, "start_ticks": <start_ticks of t>, "source": "tag", "cmdline": "sleep 300"}]}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 2, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-b", "observed_phase_before": "PLANNING", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-c", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+process w runs
+process t runs
+== another Controller has it
+$ resume repo
+stderr error: job c23b-a's supervisor lock <ROOT>/rt/jobs/c23b-a/supervisor.lock is held by another Controller (pid <h>), which is attached to the job and supervising it -- nothing was reconciled
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+stderr error: job c23b-a's supervisor lock <ROOT>/rt/jobs/c23b-a/supervisor.lock is held by another Controller (pid <h>), which is attached to the job and supervising it -- nothing was reconciled
+exit 45
+process w runs
+process h runs
+== the lifecycle lock is held
+$ resume repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+process h runs
+== the lock is held by a run
+$ resume repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+process h runs
+process c runs

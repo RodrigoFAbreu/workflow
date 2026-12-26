@@ -1,7 +1,9 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # The job of `controller/job.py` that runs the functional tester at the Workflow's gate for the functional evidence, and
 # hands the result of each flow to the Workflow.
 #
-# Not proven here: the class starts a whole step of a real Workflow, or drives `resume`, `explain` or the command line, and
+# Not proven yet: the class starts a whole step of a real Workflow, or drives `resume`, `explain` or the command line, and
 # checks what those do too. The parity cases that hold the part of this job (c21k-*); "none" is a test with no such part:
 #
 # test_functional_lifecycle.py::CycleClosesTest | recorded, findings, goes-on; the fix, the reviews and the acceptance
@@ -38,9 +40,6 @@
 #
 # Live tests: test_codex_tester_live.py::LiveTesterRunTest starts the real Codex. Its second test goes through the start of
 # this job; c21k-recorded and c18c-launch do that with a fake one.
-#
-# Of the classes named here, these have their verdict in another file of this folder: AFunctionalRecordIsResumableTest
-# (c21l.toml).
 #
 # Test method | Parity case (c21k-*)
 #

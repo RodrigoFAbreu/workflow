@@ -1,0 +1,33 @@
+{
+  "id": "c23a-usage-usage-stream-alone",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "usage",
+      "--stream",
+      "x"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "usage",
+      "--stream",
+      "x"
+    ]
+  },
+  "cwd_tree": true
+}

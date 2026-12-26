@@ -1,0 +1,33 @@
+{
+  "id": "c23a-usage-resume-acknowledge",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "resume",
+      "x",
+      "--acknowledge-unverifiable-worker"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "resume",
+      "x",
+      "--acknowledge-unverifiable-worker"
+    ]
+  },
+  "cwd_tree": true
+}

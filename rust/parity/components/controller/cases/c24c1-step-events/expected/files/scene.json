@@ -1,0 +1,8 @@
+{
+ "common": {"calls": [["step", "repo"]], "events": true},
+ "runs": [
+  {"note": "a finished job", "claude": "turn; eof\n"},
+  {"note": "a failed job", "claude": "turn; eof; exit 3\n"},
+  {"note": "it cannot be written from the first state of the worker to its end", "claude": "mkfifo $here/go; (cd $here/.. && exec python3 away.py) > /dev/null 2>&1 < /dev/null & until [ -e $here/ready ]; do sleep 0.01; done; init; words; read go < $here/go; result; eof\n", "files": {"away.py": "import glob, os, time\n[record] = glob.glob(\"rt/jobs/*.json\")\nlog = record[:-5] + \"/events.jsonl\"\ndef until(path, word):\n    while word not in open(path).read():\n        time.sleep(0.01)\nopen(\"work/ready\", \"w\").close()\nuntil(log, \"worker_running\")\nos.rename(log, \"kept.log\")\nos.mkdir(log)\nopen(\"work/go\", \"w\").write(\"go\\n\")\nuntil(record, \"worker_group_drain\")\ntime.sleep(0.5)\nos.rmdir(log)\nos.rename(\"kept.log\", log)\n"}}
+ ]
+}

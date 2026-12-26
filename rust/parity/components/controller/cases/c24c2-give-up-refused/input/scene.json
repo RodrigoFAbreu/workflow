@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "a newer Controller", "records": {"c24c2-a": {"base": "launched", "set": {"controller_generation": 99}}}, "calls": [["step", "repo"], ["resume", "repo"], ["resume", "--abandon", "c24c2-a", "repo"], ["step", "repo"]]},
+  {"note": "names that are no open job", "records": {"c24c2-real": {"base": "launched", "set": {}}}, "files": {"rt/handoff.json": {"pending": true}, "rt/kept.json": {"kept": true}, "rt/jobs/abandoned/old.json": "{not json"}, "sh": "ln -s ../kept.json rt/jobs/link.json", "calls": [["resume", "--abandon", "../identity", "repo"], ["resume", "--abandon", "../handoff", "repo"], ["resume", "--abandon", "../kept", "repo"], ["resume", "--abandon", "abandoned/old", "repo"], ["resume", "--abandon", "$root/rt/jobs/c24c2-real", "repo"], ["resume", "--abandon", "/etc/passwd", "repo"], ["resume", "--abandon", ".", "repo"], ["resume", "--abandon", "..", "repo"], ["resume", "--abandon", "", "repo"], ["resume", "--abandon", "no-such-stem", "repo"], ["resume", "--abandon", "link", "repo"], ["resume", "--abandon", "c24c2-real.json", "repo"]]}
+ ]
+}

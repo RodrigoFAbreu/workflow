@@ -1,0 +1,277 @@
+== an action
+$ step repo
+exit 50
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: true
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-plan wi-1", "declined": false, "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "kind": "slash_command", "reason": "the item needs a plan", "task_addendum": null}
+   status: "HANDOFF_PENDING"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "handoff_pending"
+   job_id: "<ID 2>"
+   reason: "the item needs a plan"
+   seq: <N>
+   v: 1
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 50
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "HANDOFF_PENDING", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 50, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ --json step repo
+exit 50
+made rt/jobs/<ID 4>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: true
+   human_gate_pending: null
+   job_id: "<ID 4>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   run_id: "<ID 3>"
+   schema_version: 1
+   selected_action: as before
+   status: "HANDOFF_PENDING"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 4>/events.jsonl 600
+   at: "<NOW>"
+   event: "handoff_pending"
+   job_id: "<ID 4>"
+   reason: "the item needs a plan"
+   seq: <N>
+   v: 1
+made rt/runs/<ID 3>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 50
+   job_ids: ["<ID 4>"]
+   max_steps: null
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "status": "HANDOFF_PENDING", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 50, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: as before
+   status: "not_configured"
+$ run repo
+exit 50
+made rt/jobs/<ID 6>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: true
+   human_gate_pending: null
+   job_id: "<ID 6>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   run_id: "<ID 5>"
+   schema_version: 1
+   selected_action: as before
+   status: "HANDOFF_PENDING"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 6>/events.jsonl 600
+   at: "<NOW>"
+   event: "handoff_pending"
+   job_id: "<ID 6>"
+   reason: "the item needs a plan"
+   seq: <N>
+   v: 1
+made rt/runs/<ID 5>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 50
+   job_ids: ["<ID 6>"]
+   max_steps: 20
+   run_id: "<ID 5>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 5>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 6>", "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 6>", "run_id": "<ID 5>", "seq": <N>, "status": "HANDOFF_PENDING", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 50, "run_id": "<ID 5>", "seq": <N>, "v": 1}
+made rt/runs/<ID 5>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: as before
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+== a gate
+$ step repo
+exit 10
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "/approve-review plan wi-1", "what_is_required": "a person approves; remedy: read the plan; action: plan.approve (/approve-review plan wi-1); satisfied by: approval", "work_item_id": "wi-1"}
+   job_id: "<ID 2>"
+   observed_phase_before: "PLANNING"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol_gate: {"action_id": "plan.approve", "code": null, "disposition": "human_gate", "reason_code": "plan_needed", "row": "7"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 7: plan_needed (human_gate)"], "kind": "slash_command", "reason": "PLANNING: plan_needed: a person approves", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 2>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 2>"
+   reason: "PLANNING: plan_needed: a person approves"
+   seq: <N>
+   v: 1
+   what_is_required: "a person approves; remedy: read the plan; action: plan.approve (/approve-review plan wi-1); satisfied by: approval"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== nothing is left
+$ step repo
+exit 0
+made home/.config/workflow-controller/settings.json 644
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "no_action", "observed_phase": "PLANNING", "reason": "it is done", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== a file that is no JSON
+$ step repo
+stderr JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 1

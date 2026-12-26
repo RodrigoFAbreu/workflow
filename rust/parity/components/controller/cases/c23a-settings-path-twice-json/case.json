@@ -1,0 +1,41 @@
+{
+  "id": "c23a-settings-path-twice-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "--settings",
+      "a.json",
+      "--settings",
+      "b.json",
+      "settings",
+      "path"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "--settings",
+      "a.json",
+      "--settings",
+      "b.json",
+      "settings",
+      "path"
+    ]
+  },
+  "cwd_tree": true
+}

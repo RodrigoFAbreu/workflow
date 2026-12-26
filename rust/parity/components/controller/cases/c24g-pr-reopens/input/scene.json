@@ -1,0 +1,180 @@
+{
+ "common": {
+  "target": "implementation",
+  "claude": "\"$here/../effect\" task \"$task\" > \"$here/did\" 2>&1 || { cat \"$here/did\" > \"$here/gave-up\"; exit 9; }\nturn; eof\n",
+  "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\ncd repo; git log --format=%s; git status --short"
+ },
+ "runs": [
+  {
+   "note": "the change is made, and the milestone is accepted",
+   "world": {
+    "checks": "pending"
+   },
+   "given": {
+    "any_gh": true,
+    "notifier": true,
+    "wait_seconds": 100,
+    "poll_seconds": 1,
+    "calls": [
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "sh",
+      "$root/effect world '{\"checks\": \"green\", \"decision\": \"CHANGES_REQUESTED\"}'"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect external_review"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect evidence"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ]
+    ],
+    "job_ids": [
+     "$job-01",
+     "$job-02",
+     "$job-03",
+     "$job-04",
+     "$job-05",
+     "$job-06",
+     "$job-07",
+     "$job-08",
+     "$job-09"
+    ]
+   }
+  },
+  {
+   "note": "what changes nothing is not reported again",
+   "world": {
+    "checks": "pending"
+   },
+   "acceptance": {
+    "requires_pr_approved": true
+   },
+   "given": {
+    "any_gh": true,
+    "notifier": true,
+    "wait_seconds": 100,
+    "poll_seconds": 1,
+    "calls": [
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "sh",
+      "$root/effect world '{\"checks\": \"green\"}'"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "step"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "$root/effect phase"
+     ],
+     [
+      "sh",
+      "$root/explain"
+     ],
+     [
+      "sh",
+      "$root/explain --json"
+     ]
+    ],
+    "job_ids": [
+     "$job-01",
+     "$job-02",
+     "$job-03",
+     "$job-04",
+     "$job-05"
+    ]
+   }
+  }
+ ]
+}

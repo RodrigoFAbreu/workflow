@@ -1,0 +1,85 @@
+# Slice C6, roles and routes. The classes of test_routing_chain.py and test_route_select.py that are not here needed
+# the settings, the usage, the review mode or the command line; their verdicts are in sweep.toml.
+
+["test_routing.py::RoutingTableTest"]
+verdict = "mirrored"
+reason = "the closed role set and every built-in route"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::RoleDerivationTest"]
+verdict = "mirrored"
+reason = "the role of every command in every phase"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs", "rust/crates/workflow-controller/tests/sweep.rs"]
+
+["test_routing.py::PrecedenceTest"]
+verdict = "mirrored"
+reason = "each level against every level below it, for each field"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::SingleAgentNotOverridableTest"]
+verdict = "mirrored"
+reason = "no override changes the single-agent flag"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::ValueCheckTest"]
+verdict = "mirrored"
+reason = "accepted and refused values and assignments"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::HarnessFieldTest"]
+verdict = "mirrored"
+reason = "which roles accept which harness, at every place that names one; left out: that the module has no list of roles that cannot be routed yet, which is about the Python module"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::HarnessResolutionTest"]
+verdict = "mirrored"
+reason = "the source and value of the harness at each level, and the review roles on Codex; left out: the default of an omitted constructor argument, which only Python has"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::RoutingConfigTest"]
+verdict = "mirrored"
+reason = "whole, partial, malformed and unreadable configurations"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::CheckRouteValuesTest"]
+verdict = "mirrored"
+reason = "accepted and refused models and efforts, and what a refusal names; left out: a registry replaced by a mock, which only Python has"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::CodexTesterRouteTest"]
+verdict = "mirrored"
+reason = "which Codex selections are refused, and one that resolves"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::ModelDiscoveryRecordTest"]
+verdict = "mirrored"
+reason = "the names of the lookup sources and the record's values; left out: that a field of the record refuses a new value when the program runs, which only Python's frozen dataclass does"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing.py::DiscoveredModelRouteTest"]
+verdict = "mirrored"
+reason = "found, pinned and unknown models, and the refusal for each lookup; left out: that the mapping of what was found refuses an assignment when the program runs, which only Python's read-only mapping does"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs"]
+
+["test_routing_chain.py::RefusedTest"]
+verdict = "mirrored"
+reason = "all its tests"
+evidence = ["rust/crates/workflow-controller/tests/routing_chain.rs"]
+
+["test_route_select.py::SelectTest"]
+verdict = "mirrored"
+reason = "every outcome of a chain: chosen, held, capped and unavailable"
+evidence = ["rust/crates/workflow-controller/tests/route_select.rs"]
+
+["test_route_select.py::FamilyRuleTest"]
+verdict = "mirrored"
+reason = "both entries of a chain can be chosen, and the family of each is one of the worker families"
+evidence = [
+    "rust/crates/workflow-controller/tests/route_select.rs",
+    "rust/crates/workflow-controller/tests/sweep.rs",
+]
+
+["test_routing.py::RoutingOptionsHarnessCheckTest"]
+verdict = "mirrored"
+reason = "bad models and efforts from every source, added models, and the built-in and fixture routes"
+evidence = ["rust/crates/workflow-controller/tests/routing.rs", "rust/crates/workflow-controller/tests/routing_chain.rs"]

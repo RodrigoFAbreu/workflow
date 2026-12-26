@@ -1,0 +1,35 @@
+{
+  "id": "c23a-help-status-80",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "COLUMNS=80",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "status",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "COLUMNS=80",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "status",
+      "--help"
+    ]
+  },
+  "cwd_tree": true
+}

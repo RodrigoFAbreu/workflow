@@ -1,0 +1,556 @@
+# Verdicts of part A1 of C24: the lifecycle scenarios of Python (tests/scenarios) and the tests around them.
+#
+# A scenario of Python is a row of commands in one target with the acts of a person between them. Most of them run on a
+# target of Workflow 2.5.1, which is not ported (D-031); what they claim about the Controller does not depend on that, so
+# the c24a1-* cases run the same rows on both sides against a stand-in for a Workflow that decides itself
+# (adapters/cli_scenario_wrappers.py, tools/gen_c24a1_cases.py). A scenario is `mirrored` only when each of its claims
+# is in a compared recording. A mutation class is `mirrored` when the claim that the mutation breaks is one of those.
+#
+# The scenario kit, its runner (tools/run_scenarios.py) and the tests of both are tools of Python's tests:
+# `exempt` (D-033). The scenarios themselves are judged one by one.
+#
+# In the functional-review scenarios the tester runs as a whole: `claude` is a native program made by the adapter, with its
+# digest in the record of the verified builds, and `bwrap` and `socat` do nothing. The stand-in of the tester obeys the
+# settings that the Controller writes for it, as the stand-in of Python does; that a real Claude obeys them is not shown.
+#
+# In the c24a1-milestone*, c24a1-branch-views and c24a1-killed-{branch,starting} cases `repo` is a clone of a real bare repository, and `gh` answers from a
+# model of GitHub. A kill is a SIGKILL from the `git` that the Controller calls last before, or first after, a file is written.
+#
+# Not shown as whole commands, and why:
+#   kill-and-resume-job-before and its mutation: the kill between the start of the worker and the record that names it. The
+#     Controller calls no program there, and a worker that kills it at once does so before or after that record as it
+#     happens.
+#   review-mode-single-provider and its mutation: the review by Claude in a policy that allows it.
+
+["test_run_scenarios.py::CheckTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, the comparison of two runs of the scenarios; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::DeterminismTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, that two runs of the runner give the same records; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::DiscoveryIsolationTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, how the runner finds the scenarios; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::FixtureClassificationTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, how the runner sorts its fixtures; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::IngestionTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, how the runner reads the results; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::IsolationRefusalTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, that the runner refuses to run outside its sandbox; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::OutputOwnershipTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, who owns the files of the runner; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::OutputPlacementTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, where the runner writes; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::PinBaseToCheckoutTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, the base of the runner's checkout; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::RecordShapeTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, the shape of the runner's records; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::ScopedRefusalTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, the runner's refusals by scope; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::SubsetDeterminismTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, that a part of the scenarios gives the same records; test support of the scenario runs, not behaviour of the program."
+
+["test_run_scenarios.py::SymlinkedEvidenceTest"]
+verdict = "exempt"
+reason = "It tests tools/run_scenarios.py, links among the runner's files; test support of the scenario runs, not behaviour of the program."
+
+["test_scenario_kit.py::KillPointTest"]
+verdict = "exempt"
+reason = "It tests the kit's own way to stop Python inside a function; test support of the scenario runs, not behaviour of the program."
+
+["test_scenario_kit.py::SandboxEnforcementTest"]
+verdict = "exempt"
+reason = "It tests the sandbox of the scenario kit; test support of the scenario runs, not behaviour of the program."
+
+["test_scenarios.py::GeneratedClassTest"]
+verdict = "exempt"
+reason = "It tests how the test classes are made from the list of scenarios; test support of the scenario runs, not behaviour of the program."
+
+["test_scenarios.py::ImportTimeConfinementTest"]
+verdict = "exempt"
+reason = "It tests that the kit is confined when it is imported; test support of the scenario runs, not behaviour of the program."
+
+["test_scenarios.py::ScenarioInventoryTest"]
+verdict = "exempt"
+reason = "It tests the list of the scenarios against Python's documents; test support of the scenario runs, not behaviour of the program."
+
+["test_scenarios_negative.py::EveryScenarioHasAMutationTest"]
+verdict = "exempt"
+reason = "It tests that the list of mutations is complete; test support of the scenario runs, not behaviour of the program."
+
+["test_scenarios_negative.py::Mutation_scenario_full_lifecycle_to_merge_remote_outside"]
+verdict = "exempt"
+reason = "The mutation breaks the guard of the scenario kit against a remote outside its sandbox; test support of the scenario runs, not behaviour of the program."
+
+["test_scenarios.py::Scenario_scenario_human_gates_stop_and_resume"]
+verdict = "mirrored"
+reason = "A run stops with 10 at each of three gates and starts no worker there, goes on after the act of a person, and ends with 0 and no job when nothing is left."
+evidence = ["rust/parity/components/controller/cases/c24a1-gates"]
+
+["test_scenarios_negative.py::Mutation_scenario_human_gates_stop_and_resume_gate_launches_worker"]
+verdict = "mirrored"
+reason = "The mutation breaks the count of workers at a gate, 0; the cases record it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-gates"]
+
+["test_scenarios.py::Scenario_scenario_worker_failure_fails_closed"]
+verdict = "mirrored"
+reason = "A worker that fails (30), or that runs out of time (the job is INTERRUPTED, 40), ends a run with one job and one worker, and the next run starts exactly one more; a worker that fails is a failed job also when the Workflow would see work. One that ends well and moves nothing is no failure when the Workflow decides: a run starts it twice and stops at the gate no_progress_repeated, and the next run starts none; that Python calls such a job FAILED belongs to the table of transitions of Workflow 2.5.1 (D-031)."
+evidence = ["rust/parity/components/controller/cases/c24a1-worker-fails", "rust/parity/components/controller/cases/c23d-step-ends", "rust/parity/components/controller/cases/c23d-options"]
+
+["test_scenarios_negative.py::Mutation_scenario_worker_failure_fails_closed_advancing_worker"]
+verdict = "mirrored"
+reason = "The mutation breaks the failed job of a worker that fails although the Workflow sees its work; the cases record it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-worker-fails", "rust/parity/components/controller/cases/c23d-step-ends"]
+
+["test_scenarios.py::Scenario_scenario_usage_limit_mid_job_waits_and_repeats"]
+verdict = "mirrored"
+reason = "A job that meets the limit: a step ends with 17, a run waits and repeats it as its one step, a wait over the bound does not sleep, three in a row stop the run, and nothing holds the lock in the wait."
+evidence = ["rust/parity/components/controller/cases/c23d-limit", "rust/parity/components/controller/cases/c24a1-limit-lock", "rust/parity/components/controller/cases/c24a1-worker-fails"]
+
+["test_scenarios_negative.py::Mutation_scenario_usage_limit_mid_job_waits_and_repeats_plain_failure"]
+verdict = "mirrored"
+reason = "The mutation breaks that a failure without a limit in the stream is a failed job (30), not a pause; the cases record it on both sides."
+evidence = ["rust/parity/components/controller/cases/c23d-limit", "rust/parity/components/controller/cases/c24a1-limit-lock", "rust/parity/components/controller/cases/c24a1-worker-fails"]
+
+["test_scenarios.py::Scenario_scenario_notifications_never_steer"]
+verdict = "mirrored"
+reason = "The same run with a hub that takes the events, answers 500, never answers, does not listen or is not set: the same exit and workers; the events in order, each with its own key and the login; the key in no file and no output."
+evidence = ["rust/parity/components/controller/cases/c24a1-hub"]
+
+["test_scenarios_negative.py::Mutation_scenario_notifications_never_steer_steering_hub"]
+verdict = "mirrored"
+reason = "The mutation breaks the same exit and jobs whatever the hub answers; the cases record it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-hub"]
+
+["test_scenarios.py::Scenario_scenario_usage_pause_and_resume"]
+verdict = "mirrored"
+reason = "A full window holds a run with 17 and the time to come back, a cap of the run holds it and says that no reset lifts it, neither starts a worker, and after the end of the window the run works to its gate."
+evidence = ["rust/parity/components/controller/cases/c24a1-budget-row", "rust/parity/components/controller/cases/c23d-budget-run"]
+
+["test_scenarios_negative.py::Mutation_scenario_usage_pause_and_resume_no_reading"]
+verdict = "mirrored"
+reason = "The mutation breaks that without a reading nothing is held; the cases record it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-budget-row", "rust/parity/components/controller/cases/c23d-budget-run"]
+
+["test_scenarios.py::Scenario_scenario_read_only_commands_change_nothing"]
+verdict = "mirrored"
+reason = "status, explain, inspect and follow change no file of the target, the runtime folder or the home folder, before and after each step up to a gate; and at each phase of a milestone on a branch, up to the gate before the merge, also no commit, no branch of the target or of its origin and no pull request. Not compared are the files of locks, the times of the files and Git's index."
+evidence = ["rust/parity/components/controller/cases/c24a1-branch-views", "rust/parity/components/controller/cases/c24a1-views"]
+
+["test_scenarios_negative.py::Mutation_scenario_read_only_commands_change_nothing_step_as_status"]
+verdict = "mirrored"
+reason = "The mutation breaks that a step, in the place of a command that only looks, is seen to make files; the cases record it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-views"]
+
+["test_scenarios.py::Scenario_scenario_settings_file_effect"]
+verdict = "mirrored"
+reason = "show and path write nothing, clean makes or cleans the file and refuses a newer one, a step fills the file and keeps the value of the user, and a file that is no JSON stops step and run with 20, unchanged."
+evidence = ["rust/parity/components/controller/cases/c24a1-settings", "rust/parity/components/controller/cases/c24a1-views", "rust/parity/components/controller/cases/c23a-settings-show-missing-json", "rust/parity/components/controller/cases/c23a-settings-show-changed-json", "rust/parity/components/controller/cases/c23a-settings-show-overrides-json", "rust/parity/components/controller/cases/c23a-settings-path-json", "rust/parity/components/controller/cases/c23a-settings-clean-missing", "rust/parity/components/controller/cases/c23a-settings-clean-unknown-json", "rust/parity/components/controller/cases/c23a-settings-clean-newer"]
+
+["test_scenarios_negative.py::Mutation_scenario_settings_file_effect_show_writes"]
+verdict = "mirrored"
+reason = "The mutation breaks that clean, unlike show, writes the file; the cases record it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-settings", "rust/parity/components/controller/cases/c24a1-views", "rust/parity/components/controller/cases/c23a-settings-show-missing-json", "rust/parity/components/controller/cases/c23a-settings-show-changed-json", "rust/parity/components/controller/cases/c23a-settings-show-overrides-json", "rust/parity/components/controller/cases/c23a-settings-path-json", "rust/parity/components/controller/cases/c23a-settings-clean-missing", "rust/parity/components/controller/cases/c23a-settings-clean-unknown-json", "rust/parity/components/controller/cases/c23a-settings-clean-newer"]
+
+["test_scenarios.py::Scenario_scenario_kill_and_resume_job_after"]
+verdict = "mirrored"
+reason = "The Controller is killed while its worker runs: the lock stays held, a step is refused with 45, resume takes the job to its end and frees the lock, a second resume changes nothing, and the run goes on to the gate with no second worker for the job; and on a branch, which stays bound from the kill to the end."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-branch", "rust/parity/components/controller/cases/c24a1-killed", "rust/parity/components/controller/cases/c24a1-waits"]
+
+["test_scenarios_negative.py::Mutation_scenario_kill_and_resume_job_after_resume_true"]
+verdict = "mirrored"
+reason = "The mutation breaks that resume changes the record of the job from started to finished; the cases record it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed", "rust/parity/components/controller/cases/c24a1-waits"]
+
+["test_lifecycle_orchestration.py::FullLifecycleRunTest"]
+verdict = "dropped"
+reason = "It tests how a run of Workflow 2.5.1 goes through every row of the table of transitions, which is not ported (D-031)."
+
+["test_lifecycle_orchestration.py::ManualVerdictTest"]
+verdict = "dropped"
+reason = "It tests how a pasted verdict is judged by the table of transitions of Workflow 2.5.1, which is not ported (D-031)."
+
+["test_lifecycle_orchestration.py::FailClosedArtifactTest"]
+verdict = "dropped"
+reason = "It tests how the artifacts of a job of Workflow 2.5.1 are judged by Python's own evidence, which is not ported (D-031)."
+
+["test_lifecycle_orchestration.py::UncommittedImplementationStateTest"]
+verdict = "dropped"
+reason = "It tests how uncommitted state of a job of Workflow 2.5.1 is judged by Python's own evidence, which is not ported (D-031)."
+
+["test_lifecycle_orchestration.py::GatesLaunchNothingTest"]
+verdict = "dropped"
+reason = "It tests the gates of the table of transitions of Workflow 2.5.1; that table is not ported (D-031). That a gate starts no worker is in c24a1-gates."
+
+["test_lifecycle_orchestration.py::LiteralApplyWorkerTest"]
+verdict = "dropped"
+reason = "It tests the apply worker of Workflow 2.5.1 and how its result is judged, which is not ported (D-031)."
+
+["test_lifecycle_orchestration.py::ApplyRelaunchBoundTest"]
+verdict = "dropped"
+reason = "It tests the bound on apply jobs of Workflow 2.5.1, which is not ported (D-031)."
+
+["test_lifecycle_orchestration.py::AbandonedApplyRelaunchBoundTest"]
+verdict = "dropped"
+reason = "It tests the bound on apply jobs of Workflow 2.5.1 after an abandoned one, which is not ported (D-031). Abandon itself is in c23b-abandon and c21l-abandon-open."
+
+["test_lifecycle_orchestration.py::SameContentGeneratorFailureTest"]
+verdict = "dropped"
+reason = "It tests how a generator of Workflow 2.5.1 that fails is judged, which is not ported (D-031)."
+
+["test_lifecycle_orchestration.py::NoCheckpointPartialRunTest"]
+verdict = "dropped"
+reason = "It tests a partial run without a checkpoint as the table of Workflow 2.5.1 sees it, which is not ported (D-031)."
+
+["test_lifecycle_orchestration.py::PlanStageUnchangedTest"]
+verdict = "dropped"
+reason = "It tests nothing of its own: it runs the plan-stage suites and the golden decisions of Workflow 2.5.1 again, which are dropped (D-031)."
+
+["test_lifecycle_orchestration.py::ScriptedWorkerTest"]
+verdict = "exempt"
+reason = "It tests the scripted stand-in worker of Python's lifecycle tests; test support, not behaviour of the program."
+
+["test_lifecycle_orchestration.py::WaitingWorkerRegressionTest"]
+verdict = "mirrored"
+reason = "2 tests: a worker whose turn ended while its task runs is waited for and finishes on the next turn; with its anchor killed in the wait the job fails and the lock is free. Both as the command step."
+evidence = ["rust/parity/components/controller/cases/c24a1-waits", "rust/crates/workflow-controller/tests/worker_supervision.rs"]
+
+["test_lifecycle_orchestration.py::LifecycleLockLifetimeTest"]
+verdict = "mirrored"
+reason = "1 test: the lock is held while the worker waits (a second step ends with 45), stays held by the anchor after the Controller is killed, and is free after resume ended the job."
+evidence = ["rust/parity/components/controller/cases/c24a1-waits", "rust/parity/components/controller/cases/c24a1-killed"]
+
+["test_lifecycle_orchestration.py::NextActionWaitsForOwnedWorkTest"]
+verdict = "mirrored"
+reason = "2 tests: the second worker of a run starts only after the task of the first one ended (c24a1-waits). A process that the worker left in a session of its own is waited for before its job, and with it the step, ends (c23d-step-left-process, one step; the tests of worker_supervision.rs); that a run then starts the next worker after it follows from the first and is not shown for such a process."
+evidence = ["rust/parity/components/controller/cases/c24a1-waits", "rust/parity/components/controller/cases/c23d-step-left-process", "rust/crates/workflow-controller/tests/worker_supervision.rs"]
+
+["test_lifecycle_orchestration.py::ResumeReconciliationTest"]
+verdict = "mirrored"
+reason = "1 test: a started job whose worker moved nothing becomes interrupted at resume, with 40 once. The other 2 tests judge jobs of Workflow 2.5.1 by the table of transitions and the apply bundle, which is not ported (D-031)."
+evidence = ["rust/parity/components/controller/cases/c24a1-resumed", "rust/parity/components/controller/cases/c21l-judged"]
+
+# The reviews of the scenarios of Codex are whole steps and runs with the stand-in of Codex of c17d-codex. What Python asserts of
+# its own stand-in (no tool that is forbidden was used) is no claim about the program.
+
+["test_scenarios.py::Scenario_scenario_review_round_cap_stops_and_continues"]
+verdict = "mirrored"
+reason = "A run with a cap of one round reviews once and stops at the gate with no worker for the apply, explain says the same gate and changes nothing, and a run with the option 2 over the setting 1 applies, reviews and stops at round 2; with the rounds of the job records and with those of the Workflow."
+evidence = ["rust/parity/components/controller/cases/c24a1-round-cap"]
+
+["test_scenarios_negative.py::Mutation_scenario_review_round_cap_stops_and_continues_cap_ignored"]
+verdict = "mirrored"
+reason = "The mutation breaks the gate at the cap, before the apply starts; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-round-cap"]
+
+["test_scenarios.py::Scenario_scenario_codex_review_plan_stage"]
+verdict = "mirrored"
+reason = "A hold starts nothing; each check before a review refuses it; a wrong header is tried once more and ends FAILED, as does a second verdict of another status; a review that changes the repository is void (35); and a right verdict is given to the Workflow, with the words, the folder and the whole environment of each program of Codex shown, no copy left, the renewed login copied back, and the next run at the gate."
+evidence = ["rust/parity/components/controller/cases/c24a1-review", "rust/parity/components/controller/cases/c24a1-review-ends", "rust/parity/components/controller/cases/c24a1-review-refused", "rust/parity/components/controller/cases/c17d-codex-refused", "rust/parity/components/controller/cases/c23d-external"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_no_header_check"]
+verdict = "mirrored"
+reason = "The mutation breaks that a verdict with a wrong header is not given to the Workflow; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-ends"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_no_ingest"]
+verdict = "mirrored"
+reason = "The mutation breaks that the Workflow is given the verdict; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_copy_kept"]
+verdict = "mirrored"
+reason = "The mutation breaks that the copy of the repository is gone after the review; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_repository_unguarded"]
+verdict = "mirrored"
+reason = "The mutation breaks that a review that changed the repository ends with 35 and gives no verdict; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-ends"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_sandbox_dropped"]
+verdict = "mirrored"
+reason = "The mutation breaks the sandbox, the approval policy and the network setting among the words of Codex; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_overrides_dropped"]
+verdict = "mirrored"
+reason = "The mutation breaks the settings for notify and the search and the features that are off, among the words of Codex; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_provider_pin_dropped"]
+verdict = "mirrored"
+reason = "The mutation breaks the provider among the words of Codex; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_trust_pin_dropped"]
+verdict = "mirrored"
+reason = "The mutation breaks that the copy is not trusted, among the words of Codex; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_skills_pin_dropped"]
+verdict = "mirrored"
+reason = "The mutation breaks that the skills are off, among the words of Codex; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_features_not_disabled"]
+verdict = "mirrored"
+reason = "The mutation breaks the features that are off, among the words of Codex, and the refusal of one that nobody knows; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review", "rust/parity/components/controller/cases/c24a1-review-refused"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_env_widened"]
+verdict = "mirrored"
+reason = "The mutation breaks the whole environment of each program of Codex, without the key and the variable of the caller; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_inherited_home"]
+verdict = "mirrored"
+reason = "The mutation breaks that the home of the review has a configuration of its own, without the command, the server and the hook of the user; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_mcp_list_unchecked"]
+verdict = "mirrored"
+reason = "The mutation breaks that a listed server refuses the review; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-refused"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_effective_unchecked"]
+verdict = "mirrored"
+reason = "The mutation breaks that a setting in effect or a layer that is not the wanted one refuses the review; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-refused"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_outside_layers_unchecked"]
+verdict = "mirrored"
+reason = "The mutation breaks that a configuration of the machine refuses the review; it lies in /etc, so the case calls the review and not the command, as Python does; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c17d-codex-refused"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_home_unchecked"]
+verdict = "mirrored"
+reason = "The mutation breaks that something new in the home of the review refuses the next start; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-refused"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_no_copy_back"]
+verdict = "mirrored"
+reason = "The mutation breaks that the renewed login is copied back; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_no_launch_intent"]
+verdict = "mirrored"
+reason = "The mutation breaks that the record says launched before Codex reviews; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_retry_status_unchecked"]
+verdict = "mirrored"
+reason = "The mutation breaks that a second verdict of another status is not given to the Workflow; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-ends"]
+
+["test_scenarios.py::Scenario_scenario_codex_review_implementation_stage_limit"]
+verdict = "mirrored"
+reason = "The review of the implementation meets the limit: 35, INCOMPLETE, the measured 29 % charged and no reservation left; the next run is held (17) by the kept session of that review alone; after the end of the window a run reviews, gives the verdict and stops at the next gate, the new login of the user stays, and the hub gets the seven events in order."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-limit"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_implementation_stage_limit_copy_back_over_changes"]
+verdict = "mirrored"
+reason = "The mutation breaks that a login that the user changed meanwhile stays; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-limit"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_implementation_stage_limit_admission_without_readings"]
+verdict = "mirrored"
+reason = "The mutation breaks that a run after the limit is held; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-limit"]
+
+["test_scenarios_negative.py::Mutation_scenario_codex_review_implementation_stage_limit_admission_operator_only"]
+verdict = "mirrored"
+reason = "The mutation breaks that the kept session of the review is enough to hold a run; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-review-limit"]
+
+["test_scenarios.py::Scenario_scenario_functional_review_closes_the_cycle"]
+verdict = "mirrored"
+reason = "A tester that passes every flow leaves no findings, and the policy accepts; a failed flow is written to the findings, the applier is the only worker, its repair moves the head, a second tester records both flows at the new head and the policy accepts; findings of the same words at a new head differ and the applier runs again. That a failed run counts once is in c1b-functional-rounds-matching."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-closes", "rust/parity/components/controller/cases/c1b-functional-rounds-matching"]
+
+["test_scenarios_negative.py::Mutation_scenario_functional_review_closes_the_cycle_applier_noop"]
+verdict = "mirrored"
+reason = "The mutation takes the repair from the applier, which is a stand-in here too. What it breaks for the program is that the new head is tested again and closes the cycle, and the case records that on both sides; an applier that changes nothing is in c24a1-functional-stops."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-stops", "rust/parity/components/controller/cases/c24a1-functional-closes"]
+
+["test_scenarios.py::Scenario_scenario_functional_review_stops_for_a_person"]
+verdict = "mirrored"
+reason = "After an applier that changes nothing the Workflow's own stop is reported and no tester or worker runs again; evidence that is still wanted at a tested head stops at functional_unchanged with one lane_blocked and no second tester; the step after three failed rounds stops at functional_rounds_exhausted with lane_blocked, three testers and the setting named as the remedy."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-stops"]
+
+["test_scenarios_negative.py::Mutation_scenario_functional_review_stops_for_a_person_no_bound"]
+verdict = "mirrored"
+reason = "The mutation breaks that no tester runs after three failed rounds; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-stops"]
+
+["test_scenarios.py::Scenario_scenario_functional_review_without_a_run"]
+verdict = "mirrored"
+reason = "With the setting off the step stops with orchestrator_wait and no tester; flows that fail for the environment, with a call of the stand-in gh, are all given to the Workflow as failed, with no findings and no worker, and stop at flows_not_runnable with lane_blocked; three checklists that cannot be read stop with their own words before a sandbox, a tester or a reservation exists. That such a run is not counted is in c1b-functional-rounds-matching."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-no-run", "rust/parity/components/controller/cases/c1b-functional-rounds-matching"]
+
+["test_scenarios_negative.py::Mutation_scenario_functional_review_without_a_run_automated_ignored"]
+verdict = "mirrored"
+reason = "The mutation breaks that no tester runs with the setting off; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-no-run"]
+
+["test_scenarios.py::Scenario_scenario_functional_tester_isolation"]
+verdict = "mirrored"
+reason = "The settings given to the tester are shown and refuse a write to its clone, so an edit of the checklist and of the source does not happen; an edit of a copy is recorded as a pass; a clone that changed ends at tested_bytes_unbound with review_wait and a session in the tester's home at isolation_breach, both with nothing given to the Workflow; the repository, its head and its refs stay each time, and the folder for the sockets goes with a sandbox that is removed and stays with one that is kept."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-isolation"]
+
+["test_scenarios_negative.py::Mutation_scenario_functional_tester_isolation_sandbox_off"]
+verdict = "mirrored"
+reason = "The mutation breaks that the settings of the tester refuse a write to its clone; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-isolation"]
+
+["test_functional_lifecycle.py::CycleClosesTest"]
+verdict = "mirrored"
+reason = "The flow is the one of the scenario functional-review-closes-the-cycle; see there."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-closes", "rust/parity/components/controller/cases/c1b-functional-rounds-matching"]
+
+["test_functional_lifecycle.py::PersonStopsTest"]
+verdict = "mirrored"
+reason = "The flow is the one of the scenario functional-review-stops-for-a-person; see there."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-stops"]
+
+["test_functional_lifecycle.py::NoRunTest"]
+verdict = "mirrored"
+reason = "The flow is the one of the scenario functional-review-without-a-run; see there. The step without any functional options, which Python also takes, is not shown: a command always gives them."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-no-run", "rust/parity/components/controller/cases/c1b-functional-rounds-matching"]
+
+["test_functional_lifecycle.py::IsolationTest"]
+verdict = "mirrored"
+reason = "The flow is the one of the scenario functional-tester-isolation; see there."
+evidence = ["rust/parity/components/controller/cases/c24a1-functional-isolation"]
+
+["test_scenarios.py::Scenario_scenario_full_lifecycle_to_merge"]
+verdict = "mirrored"
+reason = "One milestone from the trunk to the next one: seven workers in the order that the Workflow gives (plan, its review, two checkpoints, the review of the work, the next plan and its review), with the branch guard on the five that run on a branch and not on the two planners; one branch, one pull request, no force and no merge by the Controller, every event of the binding, the accepted head merged, and the next branch from the new tip of the trunk."
+evidence = ["rust/parity/components/controller/cases/c24a1-milestone"]
+
+["test_scenarios_negative.py::Mutation_scenario_full_lifecycle_to_merge_skip_trailer"]
+verdict = "mirrored"
+reason = "The mutation makes a worker commit a checkpoint that does not count. Here the Workflow decides that: when it sees no progress, the job is finished without progress, and after two of them the run stops at the gate no_progress_repeated and the milestone does not go on, on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-worker-fails", "rust/parity/components/controller/cases/c24a1-milestone"]
+
+["test_scenarios.py::Scenario_scenario_trunk_drift"]
+verdict = "mirrored"
+reason = "A commit lands on the trunk in the milestone: the branch is one behind, the acceptance ends at the gate that the Controller does not integrate, the pull request is not made ready and the branch stays as accepted; after the merge of a person the binding is CLOSED without a ready event and the next plan starts at the merge."
+evidence = ["rust/parity/components/controller/cases/c24a2-branch-lifecycle"]
+
+["test_scenarios_negative.py::Mutation_scenario_trunk_drift_no_drift"]
+verdict = "mirrored"
+reason = "The mutation breaks that the trunk moved, so that no gate would follow; the milestone is recorded with and without it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a2-branch-lifecycle", "rust/parity/components/controller/cases/c24a1-milestone"]
+
+["test_scenarios.py::Scenario_scenario_squash_merge_and_release_classification"]
+verdict = "mirrored"
+reason = "The Controller's part: the title of the plan on the pull request, the body with the accepted head, the gate that asks for a squash, the event merged_squashed, the merged, accepted and squash commits, and a squash without trailers or the history of the branch. The classification of the trunk after it is tools/release.py, release tooling of the Python wheel and not behaviour of the program."
+evidence = ["rust/parity/components/controller/cases/c24a2-branch-lifecycle"]
+
+["test_scenarios_negative.py::Mutation_scenario_squash_merge_and_release_classification_docs_as_feat"]
+verdict = "exempt"
+reason = "The mutation breaks only what tools/release.py says of a docs commit; release tooling of the Python wheel, not behaviour of the program."
+
+["test_scenarios.py::Scenario_scenario_kill_and_resume_run_before"]
+verdict = "mirrored"
+reason = "The Controller is killed before the run has a record: nothing of the step is left; no worker and no job, the lock is free, resume ends with 0 and changes nothing, and a run ends at the gate with the branch bound, one more finished job and two workers in all."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-starting"]
+
+["test_scenarios_negative.py::Mutation_scenario_kill_and_resume_run_before_run_true"]
+verdict = "mirrored"
+reason = "The mutation breaks that the run after the kill makes the branch and does the job; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-starting"]
+
+["test_scenarios.py::Scenario_scenario_kill_and_resume_run_after"]
+verdict = "mirrored"
+reason = "The Controller is killed after the run has a record: the run is left without an end; no worker and no job, the lock is free, resume ends with 0 and changes nothing, and a run ends at the gate with the branch bound, one more finished job and two workers in all."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-starting"]
+
+["test_scenarios_negative.py::Mutation_scenario_kill_and_resume_run_after_run_true"]
+verdict = "mirrored"
+reason = "The mutation breaks that the run after the kill makes the branch and does the job; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-starting"]
+
+["test_scenarios.py::Scenario_scenario_kill_and_resume_binding_before"]
+verdict = "mirrored"
+reason = "The Controller is killed before the branch has a record: only the run is left; no worker and no job, the lock is free, resume ends with 0 and changes nothing, and a run ends at the gate with the branch bound, one more finished job and two workers in all."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-starting"]
+
+["test_scenarios_negative.py::Mutation_scenario_kill_and_resume_binding_before_run_true"]
+verdict = "mirrored"
+reason = "The mutation breaks that the run after the kill makes the branch and does the job; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-starting"]
+
+["test_scenarios.py::Scenario_scenario_kill_and_resume_binding_after"]
+verdict = "mirrored"
+reason = "The Controller is killed after the branch has a record and before it is there: the record stays BRANCH_PLANNED; no worker and no job, the lock is free, resume ends with 0 and changes nothing, and a run ends at the gate with the branch bound, one more finished job and two workers in all."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-starting"]
+
+["test_scenarios_negative.py::Mutation_scenario_kill_and_resume_binding_after_run_true"]
+verdict = "mirrored"
+reason = "The mutation breaks that the run after the kill makes the branch and does the job; the case records it on both sides."
+evidence = ["rust/parity/components/controller/cases/c24a1-killed-starting"]
+
+["test_lifecycle_orchestration.py::ResumingWorkerTest"]
+verdict = "function-covered"
+reason = "Test by test. waiting_on_a_background_task: c24a1-waits. waiting_on_a_wakeup: the first run of c24a1-wakeups, and the pending wakeup of the event in c13c-supervise-wakeups. without_a_stop_settles_after_the_window: test_a_matched_wakeup_with_no_stop_settles_after_the_window with a window of one second, and the field of the record in c21b-worker-state; in a command the window is 300 s. an_irregular_fire_fails_closed: test_an_irregular_bracket_matches_nothing_and_the_wakeup_becomes_overdue; that such an end makes the job FAILED with 30 and keeps the commit is in c24a1-wakeups."
+evidence = ["rust/parity/components/controller/cases/c24a1-waits", "rust/parity/components/controller/cases/c24a1-wakeups", "rust/parity/components/controller/cases/c13c-supervise-wakeups", "rust/parity/components/controller/cases/c21b-worker-state", "rust/crates/workflow-controller/tests/worker_supervision.rs"]
+
+["test_lifecycle_orchestration.py::WrongWakeupMatchTest"]
+verdict = "function-covered"
+reason = "Test by test. fails_the_implementing_job_closed: the second run of c24a1-wakeups, where a step is refused with 45 while the wrong match is held, the input ends after the real wakeup, and the job is FAILED with its work committed and the Workflow not asked about it; there a stop ends the window, and test_the_real_fire_inside_the_window_is_observed_and_fails_the_run_closed lets it pass. fails_the_self_reviewing_job_closed: the same, since the phase is the Workflow's now. a_stop_inside_the_spurious_bracket: the third run."
+evidence = ["rust/parity/components/controller/cases/c24a1-wakeups", "rust/crates/workflow-controller/tests/worker_supervision.rs"]
+
+["test_scenarios.py::Scenario_scenario_kill_and_resume_job_before"]
+verdict = "function-covered"
+reason = "A record that was planned and names no worker, and what the next step and `resume` make of it, are compared; so is the `resume` after a kill with a recorded worker. Not shown: a whole command that is killed between the start of the worker and that record."
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-lost",
+    "rust/parity/components/controller/cases/c24a1-killed",
+]
+
+["test_scenarios_negative.py::Mutation_scenario_kill_and_resume_job_before_resume_true"]
+verdict = "function-covered"
+reason = "The mutation breaks the answer to such a record; the answer is compared in the process, not after a kill at that place."
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-lost",
+    "rust/parity/components/controller/cases/c24a1-killed",
+]
+
+["test_scenarios.py::Scenario_scenario_review_mode_single_provider"]
+verdict = "function-covered"
+reason = "`explain` with each mode, and the stops of a step, are whole commands. The review by Claude in a policy that allows it is compared in the process only."
+evidence = [
+    "rust/parity/components/controller/cases/c23b-explain-review-modes",
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/parity/components/controller/cases/c24b2-review-claude",
+]
+
+["test_scenarios_negative.py::Mutation_scenario_review_mode_single_provider_mode_ignored"]
+verdict = "function-covered"
+reason = "The mutation makes a step ignore the mode; a step that is given the mode stops for its own reason. The review that the mode starts is compared in the process only."
+evidence = [
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/parity/components/controller/cases/c24b2-review-claude",
+]

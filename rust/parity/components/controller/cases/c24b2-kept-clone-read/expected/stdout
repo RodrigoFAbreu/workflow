@@ -1,0 +1,26 @@
+== a finished job with a clone that is kept
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c24b2-a FINISHED /milestone-plan wi-1 (work item wi-1): wall 600 s
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": true, "invalid_reasons": [], "job_id": "c24b2-a", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 600, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0

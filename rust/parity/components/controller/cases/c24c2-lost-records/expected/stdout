@@ -1,0 +1,83 @@
+== the worker was never recorded
+$ resume repo
+stderr error: job c24c2-a's Controller was lost between spawning its worker and recording it, so there is nothing to re-attach to, but process(es) carrying its ownership tag are running: pid <t> (sleep 300). End that worker by hand (`kill <t>`); its stdin anchor then ends itself within 60 s, and a later `workflow-controller resume <ROOT>/repo` reconciles the record (fail-closed) -- nothing was reconciled
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ python3 lost.py end $pid:t
+ended
+$ resume repo
+c24c2-a: INTERRUPTED
+exit 40
+changed rt/jobs/c24c2-a.json 644
+   event_seq: <N>
+   observed_phase_after: "PLANNING"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+made rt/jobs/c24c2-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c24c2-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c24c2-a"
+   seq: <N>
+   status: "INTERRUPTED"
+   v: 1
+process t has ended
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c24c2-a/decision.json", "--work-item", "wi-1"]}
+== a tool of a job that ended
+$ resume repo
+c24c2-a: COMPLETED (resume_marked=owned_work_active: Job c24c2-a's worker has ended, but 2 process(es) it owns are still running: pid <w> (sleep 300), pid <t> (sleep 300). Wait for them, or end them (`kill <w> <t>`); then run `workflow-controller resume <ROOT>/repo`.)
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ python3 lost.py end $pid:t
+ended
+$ resume repo
+c24c2-a: COMPLETED (resume_marked=owned_work_active: Job c24c2-a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume <ROOT>/repo`.)
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+$ python3 lost.py end $pid:w
+ended
+$ resume repo
+c24c2-a: FINISHED
+exit 0
+changed rt/jobs/c24c2-a.json 644
+   event_seq: <N>
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+made rt/jobs/c24c2-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c24c2-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c24c2-a"
+   seq: <N>
+   status: "FINISHED"
+   v: 1
+process w has ended
+process t has ended
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c24c2-a/decision.json", "--work-item", "wi-1"]}
+== wakeups settled without the end of the stream
+$ resume repo
+stderr error: job 'c24c2-a' is 'LAUNCHED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING -- `workflow-controller resume --abandon c24c2-a <ROOT>/repo` marks it FAILED
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+process w has ended
+flow {"held": [], "asked": "describe", "args": []}

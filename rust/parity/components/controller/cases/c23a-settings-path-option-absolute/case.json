@@ -1,0 +1,35 @@
+{
+  "id": "c23a-settings-path-option-absolute",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--settings",
+      "{CWD}/s.json",
+      "settings",
+      "path"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--settings",
+      "{CWD}/s.json",
+      "settings",
+      "path"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,224 @@
+# Slice C24, part D: the classes about documents, repository tools and the Python package.
+#
+# An `exempt` class here (D-033) checks a document, a tool of the Python repository or its wheel. Where a test of the class also
+# asks the program something, the reason says so and the evidence proves that part. The checks of documents must keep
+# running until something else makes them (D-033).
+#
+# test_packaged_runtime.py::TamperedInstallTest: its verdict is in c24g.toml.
+
+["test_docs.py::CommandRuleTest"]
+verdict = "exempt"
+reason = "6 tests of how tools/check_docs.py finds and judges the command lines of a page; that the program takes and refuses the same lines is proven by the cases"
+evidence = [
+    "rust/parity/components/controller/cases/c24d-command-lines-documented",
+    "rust/parity/components/controller/cases/c24d-command-lines-right",
+    "rust/parity/components/controller/cases/c24d-command-lines-wrong",
+    "rust/crates/workflow-controller/tests/documents.rs",
+]
+
+["test_docs.py::DigestRuleTest"]
+verdict = "exempt"
+reason = "2 tests that tools/check_docs.py compares the digests on the compatibility page with the program's table; the only two digests of that table are Workflow 2.6.0's, which is dropped (D-031)"
+
+["test_docs.py::ExitCodeRuleTest"]
+verdict = "exempt"
+reason = "6 tests that tools/check_docs.py compares the exit codes on a page with the program's; the one test of the real program, the set of its codes, is proven by the evidence"
+evidence = [
+    "rust/crates/workflow-controller/tests/documents.rs",
+    "rust/parity/components/controller/cases/c24d-command-lines-wrong",
+    "rust/parity/components/controller/cases/c23c-release-unknown",
+]
+
+["test_docs.py::HarnessTableRuleTest"]
+verdict = "exempt"
+reason = "4 tests that tools/check_docs.py reports a harness page that was not generated again; what the page says of the program is proven by the evidence"
+evidence = [
+    "rust/crates/workflow-controller/tests/documents.rs",
+]
+
+["test_docs.py::LiveRepositoryTest"]
+verdict = "exempt"
+reason = "4 tests that the documents in the Python repository pass tools/check_docs.py; what they state about the program at v1.35.1, its command lines, exit codes and harnesses, is proven by the evidence"
+evidence = [
+    "rust/parity/components/controller/cases/c24d-command-lines-documented",
+    "rust/parity/components/controller/cases/c24d-command-lines-right",
+    "rust/parity/components/controller/cases/c24d-command-lines-wrong",
+    "rust/crates/workflow-controller/tests/documents.rs",
+]
+
+["test_docs.py::SlugTest"]
+verdict = "exempt"
+reason = "5 tests of how tools/check_docs.py makes the anchor of a heading; they say nothing about the program"
+
+["test_release_txn.py::ReleaseNotesTransactionTest"]
+verdict = "function-covered"
+reason = "22 of the 23 tests and half of the last one; the half that is not proven, that tools/release.py notes-block refuses bad notes, is about the repository's own tool and stands with test_release_notes.py"
+evidence = [
+    "rust/crates/workflow-controller/tests/release_txn.rs",
+    "rust/parity/components/controller/cases/c15a-notes-publish",
+    "rust/parity/components/controller/cases/c15a-notes-race",
+    "rust/parity/components/controller/cases/c15a-notes-range",
+    "rust/parity/components/controller/cases/c15a-notes-render",
+    "rust/parity/components/controller/cases/c15a-notes-resume",
+    "rust/parity/components/controller/cases/c15a-notes-resume-direct",
+    "rust/parity/components/controller/cases/c15a-stop-notes",
+    "rust/parity/components/controller/cases/c7-notes-lines",
+    "rust/parity/components/controller/cases/c7-notes-block",
+    "rust/parity/components/controller/cases/c15b-titles-text",
+    "rust/crates/workflow-controller/tests/documents.rs",
+]
+
+["test_plan_document_consistency.py::CommandLineHalfInstantiationTest"]
+verdict = "exempt"
+reason = "4 tests of which command lines the document check finds in made-up text; that a global option is refused after the command and taken before it is proven by the cases"
+evidence = [
+    "rust/parity/components/controller/cases/c24d-command-lines-right",
+    "rust/parity/components/controller/cases/c24d-command-lines-wrong",
+    "rust/parity/components/controller/cases/c23a-usage-global-after-command",
+]
+
+["test_plan_document_consistency.py::LiveDocumentTest"]
+verdict = "exempt"
+reason = "7 tests that a plan, its registry and an ADR of the Python repository agree with each other and with the program; the program's part, its exit codes and the command lines of the plan, is proven by the evidence"
+evidence = [
+    "rust/parity/components/controller/cases/c24d-command-lines-documented",
+    "rust/crates/workflow-controller/tests/documents.rs",
+]
+
+["test_plan_document_consistency.py::OperatorDocumentCommandLineTest"]
+verdict = "exempt"
+reason = "6 tests that the README, the guide, two ADRs and a plan state only command lines that the program takes; that it takes each of them, and refuses a wrong one, is proven by the cases"
+evidence = [
+    "rust/parity/components/controller/cases/c24d-command-lines-documented",
+    "rust/parity/components/controller/cases/c24d-command-lines-wrong",
+]
+
+["test_harness_table.py::RenderTest"]
+verdict = "exempt"
+reason = "12 tests of the tables that tools/harness_table.py writes into a page; the facts in them, the harnesses and which role each may take, are proven by the evidence"
+evidence = [
+    "rust/crates/workflow-controller/tests/documents.rs",
+    "rust/crates/workflow-controller/tests/harness.rs",
+    "rust/crates/workflow-controller/tests/routing.rs",
+    "rust/parity/components/controller/cases/c6a-tables",
+]
+
+["test_checklist_corrections.py::ChecklistFileExistsTest"]
+verdict = "exempt"
+reason = "1 test that a document of the Python repository exists"
+
+["test_checklist_corrections.py::ExplainExitCodeTest"]
+verdict = "exempt"
+reason = "2 tests: that a document states the exit code of explain, and that the Python source returns no other; that explain ends with 0 whatever it reports is proven by the evidence"
+evidence = [
+    "rust/crates/workflow-controller/src/cli/explain.rs",
+    "rust/parity/components/controller/cases/c23b-explain-bounds",
+    "rust/parity/components/controller/cases/c23b-explain-branches",
+    "rust/parity/components/controller/cases/c23b-explain-decisions",
+    "rust/parity/components/controller/cases/c23b-explain-failures",
+    "rust/parity/components/controller/cases/c23b-explain-functional",
+    "rust/parity/components/controller/cases/c23b-explain-jobs",
+    "rust/parity/components/controller/cases/c23b-explain-pull-requests",
+    "rust/parity/components/controller/cases/c23b-explain-review-modes",
+]
+
+["test_checklist_corrections.py::FunctionalReviewPreconditionTest"]
+verdict = "exempt"
+reason = "1 test that a document names a file and a condition"
+
+["test_checklist_corrections.py::InspectJsonPayloadTest"]
+verdict = "exempt"
+reason = "2 tests: that a document names four fields that inspect --json leaves out, and that it does leave them out; the second is proven by the case, which compares every field"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-inspect-items",
+]
+
+["test_checklist_corrections.py::JsonPlacementTest"]
+verdict = "exempt"
+reason = "2 tests that a document writes --json before the command; that the program takes it only there is proven by the cases"
+evidence = [
+    "rust/parity/components/controller/cases/c23a-usage-global-after-command",
+    "rust/parity/components/controller/cases/c23b-inspect-items",
+]
+
+["test_packaged_runtime.py::CheckoutAbsentTest"]
+verdict = "mirrored"
+reason = "every command of the installed program works when the checkout is gone, and a step binds the branch, pushes it and opens the draft pull request"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_installed.rs",
+    "rust/parity/components/controller/cases/c21m-step-branch",
+    "rust/parity/components/controller/cases/c24d-step-opens-pull-request",
+]
+
+["test_packaged_runtime.py::CheckoutRenamedTest"]
+verdict = "mirrored"
+reason = "the same with a checkout that was renamed"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_installed.rs",
+    "rust/parity/components/controller/cases/c21m-step-branch",
+    "rust/parity/components/controller/cases/c24d-step-opens-pull-request",
+]
+
+["test_packaged_runtime.py::CheckoutModifiedTest"]
+verdict = "mirrored"
+reason = "a newer version and generation in the checkout change nothing for the installed program"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_installed.rs",
+]
+
+["test_packaged_runtime.py::VenvInsideCheckoutTest"]
+verdict = "mirrored"
+reason = "a program installed inside a checkout keeps its own identity and its state outside of it, or where --runtime-dir says"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_installed.rs",
+]
+
+["test_packaged_runtime.py::VersionEqualsArtifactTest"]
+verdict = "exempt"
+reason = "1 test that the metadata of Python's wheel and tools/release.py name one version; that the program tells the version and the commit of its own build is proven by the evidence"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_installed.rs",
+    "rust/crates/workflow-controller/src/binary_info.rs",
+]
+
+["test_release_tools.py::ReleaseTransactionCliTest"]
+verdict = "exempt"
+reason = "5 tests of the command line of tools/release.py: its options, RELEASE_VERSION, its output lines and its exit code; the classify, build, verify and publish that it calls are proven by the evidence"
+evidence = [
+    "rust/crates/workflow-controller/tests/release_txn.rs",
+    "rust/parity/components/controller/cases/c15a-version-first",
+    "rust/parity/components/controller/cases/c15a-build",
+    "rust/parity/components/controller/cases/c15a-build-version",
+    "rust/parity/components/controller/cases/c15a-verify",
+    "rust/parity/components/controller/cases/c15a-publish-version",
+    "rust/parity/components/controller/cases/c15a-publish-refusals",
+    "rust/parity/components/controller/cases/c15a-classify-refusals",
+    "rust/parity/components/controller/cases/c15a-elsewhere",
+]
+
+["test_buildinfo.py::VersionSourceTest"]
+verdict = "exempt"
+reason = "4 tests, 3 of them about pyproject.toml of the Python package; the fourth, how a tag and a version name each other, is proven by the evidence"
+evidence = [
+    "rust/crates/workflow-controller/tests/documents.rs",
+    "rust/parity/components/controller/cases/c3-tags",
+]
+
+["test_catalogue_determinism.py::CatalogueDeterminismLeg0Test"]
+verdict = "exempt"
+reason = "1 test that two runs of the first half of the scenarios by Python's tools/run_scenarios.py write the same records; what a scenario shows of the program has its verdict at the scenario's own class"
+
+["test_catalogue_determinism.py::CatalogueDeterminismLeg1Test"]
+verdict = "exempt"
+reason = "1 test that two runs of the second half of the scenarios by Python's tools/run_scenarios.py write the same records; what a scenario shows of the program has its verdict at the scenario's own class"
+
+["test_release_notes.py::NotesBlockToolTest"]
+verdict = "exempt"
+reason = "2 tests of the command notes-block of tools/release.py; the block, the trimming and the checks that it asks the program for are proven by the evidence"
+evidence = [
+    "rust/parity/components/controller/cases/c7-notes-block",
+    "rust/parity/components/controller/cases/c7-notes-lines",
+    "rust/parity/components/controller/cases/c7-notes-paragraphs",
+    "rust/parity/components/controller/cases/c7-notes-resolve",
+    "rust/crates/workflow-controller/tests/documents.rs",
+]

@@ -1,0 +1,6 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "nothing moved", "records": {"c24a1-a": {"base": "launched", "set": {}}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["resume", "repo"], ["resume", "repo"], ["step", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}]}
+ ]
+}

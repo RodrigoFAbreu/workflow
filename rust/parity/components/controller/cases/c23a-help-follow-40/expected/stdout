@@ -1,0 +1,17 @@
+usage: workflow-controller follow
+       [-h] [--job JOB_ID |
+       --run RUN_ID] [--from-start]
+       [repo]
+
+positional arguments:
+  repo
+
+options:
+  -h, --help    show this help message
+                and exit
+  --job JOB_ID
+  --run RUN_ID
+  --from-start  replay every event,
+                not only the last
+                follow.replay_events
+                (default 20)

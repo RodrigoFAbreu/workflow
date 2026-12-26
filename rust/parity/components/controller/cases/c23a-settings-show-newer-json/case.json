@@ -1,0 +1,37 @@
+{
+  "id": "c23a-settings-show-newer-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"table_generation\\\": 9999, \\\"run\\\": {\\\"max_steps\\\": 5}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"table_generation\\\": 9999, \\\"run\\\": {\\\"max_steps\\\": 5}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

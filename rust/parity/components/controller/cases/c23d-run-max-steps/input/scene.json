@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "numbers", "calls": [["run", "--max-steps", "0", "repo"], ["run", "--max-steps", "-1", "repo"], ["run", "--max-steps", "x", "repo"], ["run", "--max-steps", "1", "repo"]]},
+  {"note": "a large one", "flow": {"next-action": [{"result": {}}, {"result": {}}, {"result": {}}, {"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"code": "plan_needed", "remedy": "read the plan", "text": "a person approves"}, "satisfied_by": "approval"}}]}, "calls": [["run", "--max-steps", "9999999999999999999999999999999999999999", "repo"]]}
+ ]
+}

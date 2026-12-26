@@ -1,0 +1,14 @@
+{
+ "common": {"calls": [["status"], ["--json", "status"]]},
+ "runs": [
+  {"note": "both", "files": {"rt/identity.json": {"source_kind": "commit", "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "generation": 7, "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "rt/handoff.json": {"from": 3, "é": [1.5, null, true]}}},
+  {"note": "little is known", "files": {"rt/identity.json": {"generation": null}, "rt/handoff.json": "0"}},
+  {"note": "an empty identity", "files": {"rt/identity.json": {}, "rt/handoff.json": {}}},
+  {"note": "a list", "files": {"rt/identity.json": [1]}},
+  {"note": "a text", "files": {"rt/identity.json": "\"words\""}},
+  {"note": "null", "files": {"rt/identity.json": "null", "rt/handoff.json": "null"}},
+  {"note": "no JSON", "files": {"rt/identity.json": "{"}},
+  {"note": "a handoff that is no JSON", "files": {"rt/handoff.json": "{"}},
+  {"note": "no UTF-8", "files": {"rt/identity.json": {"hex": "7b22ff227d"}}}
+ ]
+}

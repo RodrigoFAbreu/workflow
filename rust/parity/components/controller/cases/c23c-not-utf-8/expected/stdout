@@ -1,0 +1,49 @@
+== names
+$ ./controller usage --check --run-id "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+go
+exit 0
+workflow-controller: usage: repository cap not evaluated (no --repo)
+workflow-controller: usage: run cap evaluated for run a\udcff
+changed rt/usage.json 644
+$ ./controller usage --check --reserve --role "$(printf 'a\377')" --model "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+<TOKEN 1>
+exit 0
+workflow-controller: usage: repository cap not evaluated (no --repo)
+workflow-controller: usage: run cap not evaluated (no --run-id)
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": "a\udcff", "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": "a\udcff", "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+$ ./controller usage --json --run-id "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [{"expires_at": 1767330245.0, "five_hour": 8.0, "job_id": null, "model": "a\udcff", "repository": null, "role": "a\udcff", "run_id": null, "state": "live", "token": "<TOKEN 1>", "weekly": 1.0}], "run": {"cap": null, "outstanding": 0, "run_id": "a\udcff", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": {"cap": null, "outstanding": 0, "run_id": "a\udcff", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+$ ./controller usage --renew "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+error: the token a\udcff is unknown or already accounted; nothing was renewed, and `usage --release` cannot account an unknown manual token or further work behind an already-settled token
+changed rt/usage.json 644
+$ ./controller usage --release "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+error: the token a\udcff is unknown; nothing was accounted
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_complete_unknown_token"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: "a\udcff"
+   window: null
+changed rt/usage.json 644
+$ ./controller usage --release "$(printf 'a\377')" --outcome not_started 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+error: the token a\udcff is unknown; nothing was accounted
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "a\udcff", "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_complete_unknown_token", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "a\udcff", "window": null}
+changed rt/usage.json 644
+== a repository
+$ mkdir "$(printf 'a\377')"; git init -q "$(printf 'a\377')"; ./controller usage --check --repo "$(printf 'a\377')" 2> err; echo exit $?; grep -v "^ " err | sed "s/ in position.*//"
+exit 1
+Traceback (most recent call last):
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff

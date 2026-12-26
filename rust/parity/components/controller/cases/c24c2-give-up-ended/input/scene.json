@@ -1,0 +1,6 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "a job that failed", "records": {"c24c2-a": {"base": "completed", "set": {"status": "FAILED"}}}, "calls": [["resume", "--abandon", "c24c2-a", "repo"], ["resume", "repo"]]}
+ ]
+}

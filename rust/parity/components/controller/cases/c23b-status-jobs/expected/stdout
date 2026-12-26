@@ -1,0 +1,110 @@
+== one that ended
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a FINISHED /milestone-plan wi-1 (work item wi-1): wall 600 s
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 600, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== more than are shown
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 13 recorded
+  c23b-12 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-11 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-10 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-09 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-08 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-07 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-06 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-05 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-04 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+  c23b-03 FINISHED /milestone-plan wi-1 (work item wi-1): wall 3601 s
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 13, "recent": [{"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:12:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-12", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:11:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-11", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:10:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-10", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:09:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-09", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:08:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-08", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:07:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-07", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:06:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-06", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:05:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-05", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:04:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-04", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:03:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-03", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 3601, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== figures
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 2 recorded
+  c23b-b FINISHED /milestone-plan wi-1 (work item wi-1): wall unknown
+  c23b-a FINISHED /milestone-plan wi-1 (work item wi-1): wall 1400 s, cost $11.66
+handoff: none
+active: none
+last job telemetry: c23b-b (FINISHED, wi-1): telemetry unavailable
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 2, "recent": [{"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:01:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-b", "reconcile_class": null, "status": "FINISHED", "wall_seconds": null, "work_item_id": "wi-1"}, {"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": 11.656, "created_at": "2026-01-02T03:00:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 1400, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": {"job_id": "c23b-b", "status": "FINISHED", "telemetry": "failed", "work_item_id": "wi-1"}, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== figures of other types
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a FINISHED /milestone-plan wi-1 (work item wi-1): wall unknown
+handoff: none
+active: none
+last job telemetry: c23b-a (FINISHED, wi-1): cost unknown, job 1.5 s
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 1.5, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": {"job_id": "c23b-a", "status": "FINISHED", "telemetry": {"cost_usd": "x", "duration_api_ms": null, "job_seconds": 1.5, "results": "1", "tokens": null, "turns": true, "worker_seconds": null}, "work_item_id": "wi-1"}, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== what the Workflow said
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a FAILED /milestone-plan wi-1 (work item wi-1) [reconcile invalid: bundle_missing, None]: wall 0 s
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": true, "invalid_reasons": [{"code": "bundle_missing", "text": "no bundle"}, {"code": null, "text": null}], "job_id": "c23b-a", "reconcile_class": "invalid", "status": "FAILED", "wall_seconds": 0, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== no command and no item
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a COMPLETED no command (work item none): age <AGE>
+handoff: none
+active:
+  job c23b-a (COMPLETED, no command, work item none, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "no worker recorded", "command": null, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "COMPLETED", "target_repo": "<ROOT>/repo", "work_item_id": null}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": <AGE>, "command": null, "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "job_id": "c23b-a", "status": "COMPLETED", "wall_seconds": null, "work_item_id": null}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== a review and a test
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 2 recorded
+  c23b-b LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+  job c23b-b (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [{"activity": "no worker recorded", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}, {"activity": "no worker recorded", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-b", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 2, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "job_id": "c23b-b", "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}, {"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "job_id": "c23b-a", "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0

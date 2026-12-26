@@ -1,0 +1,2581 @@
+# Exempted classes of the sweep over the classes that are about something the port does not
+# replace. The owner accepted them (D-033). Each section says what has to stand in its place
+# before the Python program is retired.
+# A class with one test about what the program itself does stays not-ported.
+
+# -- The sharded runner of the Python tests (tools/test_shards.py). Nothing has to replace it: cargo runs the Rust tests.
+
+["test_test_shards.py::SyntheticInventoryTest"]
+verdict = "exempt"
+reason = "checks that an inventory of a made-up tree matches discovery and refuses import errors, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::ConformanceFamilyTest"]
+verdict = "exempt"
+reason = "checks that the conformance suites are taken from the managed run lines in workflow order, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::RealInventoryTest"]
+verdict = "exempt"
+reason = "checks that the inventory of the Python tests equals what unittest discovers, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::SelectionTest"]
+verdict = "exempt"
+reason = "checks that names on the command line select the right tests, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::CiPlacementTest"]
+verdict = "exempt"
+reason = "checks that each test module is placed in exactly one CI job, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::ResultRecordTest"]
+verdict = "exempt"
+reason = "checks that a shard result record validates and round-trips, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::TimingFileTest"]
+verdict = "exempt"
+reason = "checks that an unusable timing file falls back to defaults with one warning, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::TimingUpdateTest"]
+verdict = "exempt"
+reason = "checks that new observations are merged into the timing file, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::EstimateTest"]
+verdict = "exempt"
+reason = "checks that the duration of a test group is estimated from recorded times, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::RealInventoryTimingTest"]
+verdict = "exempt"
+reason = "checks that the committed timing defaults cover the real inventory, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::ShardCountTest"]
+verdict = "exempt"
+reason = "checks that the number of shards follows the formula and its limits, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::ProfileParametersTest"]
+verdict = "exempt"
+reason = "checks that the planning profiles have their defaults and refuse invalid values, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::PlanTest"]
+verdict = "exempt"
+reason = "checks that test groups are assigned to shards deterministically, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::LocalFloorTest"]
+verdict = "exempt"
+reason = "checks that the local cache sets the floor of the shard count only when it recorded the test, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::RealInventoryLocalFloorTest"]
+verdict = "exempt"
+reason = "checks that a cold or partial local timing cache still plans enough shards, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::PlanValidationTest"]
+verdict = "exempt"
+reason = "checks that a tampered shard plan is refused, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::ExclusiveAtomsTest"]
+verdict = "exempt"
+reason = "checks that the registry of tests that must run alone names existing tests with a reason, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::SnapshotAffinityTest"]
+verdict = "exempt"
+reason = "checks that tests that share a fixture snapshot land on one shard, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::EquivalencePropertyTest"]
+verdict = "exempt"
+reason = "checks that every plan partitions its selection into whole groups, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::DeterminismTest"]
+verdict = "exempt"
+reason = "checks that the same inputs give the same plan digest, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::BaselineBalanceTest"]
+verdict = "exempt"
+reason = "checks that the planner balances a recorded baseline, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::ExecutorRecordingTest"]
+verdict = "exempt"
+reason = "checks that fixture errors and subtests are recorded per test, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::ExecutorRefusalTest"]
+verdict = "exempt"
+reason = "checks that a planned test that no longer loads refuses the shard, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::LeakedShardTest"]
+verdict = "exempt"
+reason = "checks that a shard that leaked a process fails, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::AggregateTest"]
+verdict = "exempt"
+reason = "checks that the combined shard results cover the selection exactly, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::AttemptSelectionTest"]
+verdict = "exempt"
+reason = "checks that the right CI attempt of each shard is taken, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::EnvironmentShapingTest"]
+verdict = "exempt"
+reason = "checks that each shard gets its own temporary folder, state folder and marker, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::LeakScanTest"]
+verdict = "exempt"
+reason = "checks that a marked process left behind is found and killed, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::CommittedSnapshotAffinityTest"]
+verdict = "exempt"
+reason = "checks that the committed affinity table names existing tests once, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::NamespaceLauncherTest"]
+verdict = "exempt"
+reason = "checks that the namespace launcher passes the command through and is probed before use, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::SplitHistoricalAtomsTest"]
+verdict = "exempt"
+reason = "checks that old recorded times are divided between the two halves of a split test class, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::CommittedTimingsTest"]
+verdict = "exempt"
+reason = "checks that the committed CI timing file is valid and fresh enough, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::LanePlanningTest"]
+verdict = "exempt"
+reason = "checks that the estimate counts the conformance lane next to the other tests, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+["test_test_shards.py::ConformanceLaneExecutionTest"]
+verdict = "exempt"
+reason = "checks that the conformance lane runs beside the other tests and leaves no process, part of tools/test_shards.py, the sharded runner of the Python tests; the Rust program has no such runner"
+
+# -- The command that runs the Python tests (tools/run_tests.py). Nothing has to replace it.
+
+["test_run_tests.py::RunnerVerdictTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that the exit status follows the test results, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::EnvironmentTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that each shard gets the intended environment, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::ProcessHygieneTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that leaked processes are killed and reported, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::NamespaceModeTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that the namespace modes resolve and wrap the shards, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::NamespaceKillProofTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that killing everything inside the namespace spares processes outside, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::NamespaceUnsafeShardTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that tests that cannot run in a namespace run without it, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::NamespaceUnsafeListTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that the list of such tests names existing modules with a reason, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::NestedRunTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that a nested run leaves its parents alone, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::ExclusivePhaseTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that the exclusive shard runs after the others, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::BuildingBlocksTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that the plan and shard subcommands of the runner behave as their help says, part of tools/run_tests.py which only runs the Python tests"
+
+["test_run_tests.py::MainCheckTest"]
+verdict = "exempt"
+reason = "checks on made-up test trees that a skipped or partly run module fails the check mode, part of tools/run_tests.py which only runs the Python tests"
+
+# -- CI of this repository (tools/ci_workflows.py and .github/workflows). The Rust release needs its own CI and checks of it.
+
+["test_ci_workflows.py::CommittedFilesTest"]
+verdict = "exempt"
+reason = "checks that the committed workflow files equal what the generator writes; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::EmitterTest"]
+verdict = "exempt"
+reason = "checks the YAML writer of the workflow generator; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::CoverageTest"]
+verdict = "exempt"
+reason = "checks that every Python test module is placed in a CI job; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::ValidatePlanTest"]
+verdict = "exempt"
+reason = "checks the job graph of the validation workflow; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::ChangeDetectionTest"]
+verdict = "exempt"
+reason = "checks how CI jobs read the change detection result; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::AllJobsTest"]
+verdict = "exempt"
+reason = "checks rules that hold for every CI job, such as runner and permissions; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::BlindShardsTest"]
+verdict = "exempt"
+reason = "checks which CI job hides the documentation set before the tests run; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::CiWorkflowTest"]
+verdict = "exempt"
+reason = "checks the triggers and jobs of the CI workflow; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::DocsTestsTest"]
+verdict = "exempt"
+reason = "checks the CI job that runs the documentation tests; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::BuildPublishWorkflowTest"]
+verdict = "exempt"
+reason = "checks the build and publish workflow of the Python wheel; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::AfterMergeChecksTest"]
+verdict = "exempt"
+reason = "checks the CI jobs that run after a merge; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::ReuseTest"]
+verdict = "exempt"
+reason = "checks the permissions and conditions of the CI result reuse job; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::PrTitleWorkflowTest"]
+verdict = "exempt"
+reason = "checks the pull request title workflow; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::RunnerLimitTest"]
+verdict = "exempt"
+reason = "checks that no event starts more runners than the limit; this is CI configuration of the Python repository, not behaviour of the program"
+
+["test_ci_workflows.py::TimingsRefreshWorkflowTest"]
+verdict = "exempt"
+reason = "checks the scheduled workflow that refreshes test timings; this is CI configuration of the Python repository, not behaviour of the program"
+
+# -- CI helper tools (tools/ci_changes.py, ci_reuse.py, timings_refresh.py). Only what the CI of the Rust release wants to keep has to be replaced.
+
+["test_ci_changes.py::ClassifyTests"]
+verdict = "exempt"
+reason = "checks which changed paths count as documentation in tools/ci_changes.py, which only this repository's CI uses"
+
+["test_ci_changes.py::DetectRepoTests"]
+verdict = "exempt"
+reason = "checks change detection on real repository trees in tools/ci_changes.py, which only this repository's CI uses"
+
+["test_ci_changes.py::PushDetectTests"]
+verdict = "exempt"
+reason = "checks change detection for a push in tools/ci_changes.py, which only this repository's CI uses"
+
+["test_ci_changes.py::DraftDetectTests"]
+verdict = "exempt"
+reason = "checks change detection for a draft pull request, including that it knows every Workflow phase in tools/ci_changes.py, which only this repository's CI uses"
+
+["test_ci_changes.py::RequireTests"]
+verdict = "exempt"
+reason = "checks the gate that requires the earlier CI results in tools/ci_changes.py, which only this repository's CI uses"
+
+["test_ci_changes.py::HideTests"]
+verdict = "exempt"
+reason = "checks the hiding and restoring of the documentation set in tools/ci_changes.py, which only this repository's CI uses"
+
+["test_ci_reuse.py::ModeTest"]
+verdict = "exempt"
+reason = "checks the reuse mode variable in tools/ci_reuse.py, which only this repository's CI uses"
+
+["test_ci_reuse.py::FindCandidateTest"]
+verdict = "exempt"
+reason = "checks the search for an earlier CI run to reuse in tools/ci_reuse.py, which only this repository's CI uses"
+
+["test_ci_reuse.py::CompareTest"]
+verdict = "exempt"
+reason = "checks the comparison of an earlier run with the current tree in tools/ci_reuse.py, which only this repository's CI uses"
+
+["test_ci_reuse.py::DecideTest"]
+verdict = "exempt"
+reason = "checks the decision to reuse a CI result in tools/ci_reuse.py, which only this repository's CI uses"
+
+["test_ci_reuse.py::CommandLineTest"]
+verdict = "exempt"
+reason = "checks the command line and its outputs in tools/ci_reuse.py, which only this repository's CI uses"
+
+["test_timings_refresh.py::CollectTest"]
+verdict = "exempt"
+reason = "checks which CI runs are collected in tools/timings_refresh.py, which refreshes the timing file of the Python tests"
+
+["test_timings_refresh.py::ChronologicalMergeTest"]
+verdict = "exempt"
+reason = "checks the order in which observations are merged in tools/timings_refresh.py, which refreshes the timing file of the Python tests"
+
+["test_timings_refresh.py::PlanChangeTest"]
+verdict = "exempt"
+reason = "checks whether a merge changed the plan in tools/timings_refresh.py, which refreshes the timing file of the Python tests"
+
+["test_timings_refresh.py::ProposeTest"]
+verdict = "exempt"
+reason = "checks the opening of the refresh pull request in tools/timings_refresh.py, which refreshes the timing file of the Python tests"
+
+# -- Release tooling of the Python wheel (tools/release.py). The Rust release needs its own checks of version, title, artifacts and checksums.
+
+["test_release_tools.py::VerifyWheelTest"]
+verdict = "exempt"
+reason = "checks the wheel verification of tools/release.py, the build tool of the Python wheel"
+
+["test_release_tools.py::ChecksumsTest"]
+verdict = "exempt"
+reason = "checks the checksum file writer of tools/release.py, the build tool of the Python wheel"
+
+["test_release_tools.py::VersionCommandTest"]
+verdict = "exempt"
+reason = "checks the version subcommand of tools/release.py, the build tool of the Python wheel"
+
+["test_release_tools.py::CheckedOutVersionTest"]
+verdict = "exempt"
+reason = "checks how subcommands follow the checked out pyproject.toml of tools/release.py, the build tool of the Python wheel"
+
+["test_release_tools.py::DynamicVersionWheelTest"]
+verdict = "exempt"
+reason = "checks wheels whose version comes from a tag of tools/release.py, the build tool of the Python wheel"
+
+["test_release_tools.py::RetiredSubcommandsTest"]
+verdict = "exempt"
+reason = "checks that two retired subcommands stay removed of tools/release.py, the build tool of the Python wheel"
+
+["test_release_tools.py::CheckTitleTest"]
+verdict = "exempt"
+reason = "checks the pull request title check of tools/release.py, the build tool of the Python wheel"
+
+# -- The repository's own documentation and backlog checks. The checks must keep running on the repository after the Python tests go.
+
+["test_docs.py::LinkRuleTest"]
+verdict = "exempt"
+reason = "checks the link rule of tools/check_docs.py on made-up trees; the documentation check is a repository tool and must keep running"
+
+["test_docs.py::PageRuleTest"]
+verdict = "exempt"
+reason = "checks the page header rule of tools/check_docs.py on made-up pages; it says nothing about the program"
+
+["test_docs.py::StubRuleTest"]
+verdict = "exempt"
+reason = "checks the rule of tools/check_docs.py for stub pages on made-up pages; it says nothing about the program"
+
+["test_docs.py::VerificationPolicyTest"]
+verdict = "exempt"
+reason = "checks the wording of the repository's test policy and that the Python modules it names exist"
+
+["test_plan_document_consistency.py::ReadmeValidateJobTest"]
+verdict = "exempt"
+reason = "checks that the README names every CI validation job; the CI of the Rust release needs its own statement"
+
+["test_plan_document_consistency.py::ComplexityHalfInstantiationTest"]
+verdict = "exempt"
+reason = "checks on made-up text that the plan document checker catches a wrong complexity"
+
+["test_plan_document_consistency.py::ExitCodeHalfInstantiationTest"]
+verdict = "exempt"
+reason = "checks on made-up text that the checker catches differing exit code tables"
+
+["test_plan_document_consistency.py::AdrExitCodeConstantsInstantiationTest"]
+verdict = "exempt"
+reason = "checks on made-up text that the checker catches a missing or extra exit code row"
+
+["test_plan_document_consistency.py::Gen1ExitCodeRowInstantiationTest"]
+verdict = "exempt"
+reason = "checks on made-up text that the checker catches a lost first-generation exit code row"
+
+["test_plan_document_consistency.py::RoundCountHalfInstantiationTest"]
+verdict = "exempt"
+reason = "checks on made-up text that the checker catches a stale round count"
+
+["test_backlog.py::LiveBacklogTests"]
+verdict = "exempt"
+reason = "checks this repository's own backlog file and roadmap rows; the program does not read them"
+
+["test_backlog.py::ValidatorIsTheRealOneTests"]
+verdict = "exempt"
+reason = "checks that the backlog test uses the Workflow's own validator, not behaviour of the program"
+
+["test_backlog.py::InlineFixtureTests"]
+verdict = "exempt"
+reason = "checks the Workflow's next-item selection on made-up backlogs, not behaviour of the program"
+
+["test_backlog.py::DeclaredPageTests"]
+verdict = "exempt"
+reason = "checks that this repository's generated roadmap page is current"
+
+# -- The harness table tool (tools/harness_table.py). Whatever keeps the guide table equal to the Rust registry replaces it.
+
+["test_harness_table.py::CliTest"]
+verdict = "exempt"
+reason = "checks the check and write options of tools/harness_table.py on a made-up page"
+
+["test_harness_table.py::WriteTest"]
+verdict = "exempt"
+reason = "checks that tools/harness_table.py replaces only its marked region and refuses bad markers"
+
+["test_harness_table.py::CheckWordingTest"]
+verdict = "exempt"
+reason = "checks that tools/harness_table.py reports a registry value it has no wording for"
+
+# -- The scripted fake Claude Code and its helpers in the Python tests. The Rust cases need no replacement while they keep their own fakes; recorded captures that pin real streams should be kept.
+
+["test_fake_claude_contract.py::FixtureDigestTest"]
+verdict = "exempt"
+reason = "checks that the recorded capture files match their digests, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::RecogniserEvidenceTest"]
+verdict = "exempt"
+reason = "checks what the recorded real Claude streams contain, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::P12FixtureTest"]
+verdict = "exempt"
+reason = "checks the two recorded captures used for one probe, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::P12AdmissionTest"]
+verdict = "exempt"
+reason = "checks the script that admits probe captures, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::FixtureReplayTest"]
+verdict = "exempt"
+reason = "checks that the fake Claude replays the recorded streams, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::FakeStreamingModeTest"]
+verdict = "exempt"
+reason = "checks the streaming modes of the fake Claude, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::PidReadinessHelperTest"]
+verdict = "exempt"
+reason = "checks the helper that waits for a process id file, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::OrphanWatchdogTest"]
+verdict = "exempt"
+reason = "checks the watchdog that ends an orphaned fake, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::ChildControllerLifetimeTest"]
+verdict = "exempt"
+reason = "checks the deadlines of child processes started by the tests, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::ReapRecordedWorkersTest"]
+verdict = "exempt"
+reason = "checks the cleanup of worker processes the tests recorded, test support of the Python suite that the program never loads"
+
+["test_fake_claude_contract.py::HangChildPidFileTest"]
+verdict = "exempt"
+reason = "checks how the fake writes its process id file, test support of the Python suite that the program never loads"
+
+["test_review_claude.py::FakeContractTest"]
+verdict = "exempt"
+reason = "checks that the Python fake reviewer emits the captured init and rate limit events, so it tests the fake and not the program"
+
+# -- The scenario kit of the Python tests (tests/scenarios and the runner around it). Nothing has to replace it unless the Rust port wants the same sandboxed scenarios.
+
+["test_scenario_kit.py::DeterminismTest"]
+verdict = "exempt"
+reason = "checks that the scenario kit normalises what differs between two runs; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::RemoteGuardTest"]
+verdict = "exempt"
+reason = "checks that the kit refuses a Git remote outside its scratch tree; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::CheckoutSnapshotTest"]
+verdict = "exempt"
+reason = "checks the kit's digest of the checkout used to detect changes; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::GitMetadataTest"]
+verdict = "exempt"
+reason = "checks that the kit protects the Git metadata of a linked worktree; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::ProtectionPlanTemporaryDirectoryTest"]
+verdict = "exempt"
+reason = "checks which folders the kit's sandbox makes read-only around the temporary folder; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::ScratchInsideProtectedLocationTest"]
+verdict = "exempt"
+reason = "checks that the scratch tree stays writable inside a protected folder; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::LeakScanTest"]
+verdict = "exempt"
+reason = "checks the kit's scan for files leaked outside the scratch tree; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::FailClosedTest"]
+verdict = "exempt"
+reason = "checks that the kit runs no scenario when its sandbox is unavailable; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::RegistryTest"]
+verdict = "exempt"
+reason = "checks the registry of scenario names; test support of the scenario runs, not behaviour of the program"
+
+["test_scenario_kit.py::FixtureHygieneTest"]
+verdict = "exempt"
+reason = "checks that no scenario helper uses chmod to force a failure; test support of the scenario runs, not behaviour of the program"
+
+["test_catalogue_determinism.py::PassCheckTest"]
+verdict = "exempt"
+reason = "checks that the determinism check fails on records that are not valid; test support of the scenario runs, not behaviour of the program"
+
+["test_catalogue_determinism.py::PartitionTest"]
+verdict = "exempt"
+reason = "checks the split of scenarios into parts; test support of the scenario runs, not behaviour of the program"
+
+["test_catalogue_determinism.py::CatalogueCoverageTest"]
+verdict = "exempt"
+reason = "checks that the parts together cover every registered scenario; test support of the scenario runs, not behaviour of the program"
+
+["test_catalogue_determinism.py::RunConcurrentlyTest"]
+verdict = "exempt"
+reason = "checks the helper that runs two passes at once; test support of the scenario runs, not behaviour of the program"
+
+["test_catalogue_determinism.py::RunBoundedTest"]
+verdict = "exempt"
+reason = "checks the helper that bounds a pass and reaps its processes; test support of the scenario runs, not behaviour of the program"
+
+["test_catalogue_determinism.py::IsolationGateTest"]
+verdict = "exempt"
+reason = "checks that the determinism test skips or fails without a sandbox; test support of the scenario runs, not behaviour of the program"
+
+["test_shared_snapshot.py::CopyTest"]
+verdict = "exempt"
+reason = "checks that a fixture snapshot copy is independent in tests/fixtures.py, which only saves test setup time"
+
+["test_shared_snapshot.py::FallbackTest"]
+verdict = "exempt"
+reason = "checks that a failed snapshot copy falls back to building the fixture in tests/fixtures.py, which only saves test setup time"
+
+["test_shared_snapshot.py::InputsTest"]
+verdict = "exempt"
+reason = "checks which inputs separate two fixture snapshots in tests/fixtures.py, which only saves test setup time"
+
+["test_shared_snapshot.py::LatePartTest"]
+verdict = "exempt"
+reason = "checks the parts of a fixture that are set after the copy in tests/fixtures.py, which only saves test setup time"
+
+["test_shared_snapshot.py::FreshBuildTest"]
+verdict = "exempt"
+reason = "checks that a copied fixture behaves as a freshly built one in tests/fixtures.py, which only saves test setup time"
+
+["test_shared_snapshot.py::ReviewRowTest"]
+verdict = "exempt"
+reason = "checks that a copied review fixture reads as a fresh one in tests/fixtures.py, which only saves test setup time"
+
+["test_shared_snapshot.py::CountersTest"]
+verdict = "exempt"
+reason = "checks the counters and report of the snapshot use in tests/fixtures.py, which only saves test setup time"
+
+# -- Checks of the Python test code itself and of its test doubles. Nothing has to replace them.
+
+["test_fixtures_git_hygiene.py::RepositoryCreationGuardTest"]
+verdict = "exempt"
+reason = "checks that the Python tests create Git repositories only through their fixtures"
+
+["test_fixtures_git_hygiene.py::GuardSelfTest"]
+verdict = "exempt"
+reason = "checks the scanner of that rule on made-up lines"
+
+["test_fixtures_git_hygiene.py::QuietMaintenanceReadBackTest"]
+verdict = "exempt"
+reason = "checks the Git settings the Python fixtures write into new repositories"
+
+["test_unsafe_process_group.py::TestProcessSignalGuardTest"]
+verdict = "exempt"
+reason = "checks the guard that stops a Python test from signalling an unsafe process target"
+
+["test_version_authority.py::FixtureTest"]
+verdict = "exempt"
+reason = "checks the Python fixtures that build version checkouts"
+
+["test_protocol.py::NoGlobalGitIdentityTest"]
+verdict = "exempt"
+reason = "checks that the Python fixtures can commit without a global Git identity"
+
+["test_golden_plan_stage_decisions.py::NormaliseTest"]
+verdict = "exempt"
+reason = "checks the path and commit id normaliser of the Python golden generator"
+
+["test_codex_review_safety.py::CoverageTests"]
+verdict = "exempt"
+reason = "checks that the Python safety test file has a test for every refusal cause; the Rust ledger does this job for the port"
+
+# -- The layout, imports and packaging of the Python package. A Rust crate has its own module rules, so nothing has to replace them.
+
+["test_package_structure.py::DependencyGraphTest"]
+verdict = "exempt"
+reason = "checks the import order between the Python modules"
+
+["test_package_structure.py::EagerLoadTest"]
+verdict = "exempt"
+reason = "checks that the Python package imports all its modules at start"
+
+["test_package_structure.py::NoLateResourceReadTest"]
+verdict = "exempt"
+reason = "checks that Python modules read no package resource late, which a compiled binary cannot do anyway"
+
+["test_package_structure.py::SubpackageListedTest"]
+verdict = "exempt"
+reason = "checks that pyproject.toml lists every Python package folder"
+
+["test_harness.py::ImportSetTest"]
+verdict = "exempt"
+reason = "checks which Python modules the harness registry imports and that they import in a fresh interpreter"
+
+["test_worker_launch.py::ImportDisciplineTest"]
+verdict = "exempt"
+reason = "checks which Python modules the worker launch module imports and is imported by"
+
+# -- Tests of the choice for Workflow 2.5.1 and 2.6.0 (D-031).
+
+["test_golden_plan_stage_decisions.py::PlanStageDecisionGoldenTest"]
+verdict = "dropped"
+reason = "6 tests: each is about the recorded output of `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::ExternalImplementationReviewGoldenTest"]
+verdict = "dropped"
+reason = "4 tests: each is about the recorded output of `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+["test_evidence.py::WorkflowQueryGoldenTest"]
+verdict = "dropped"
+reason = "5 tests: each is about the recorded output of `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+# ==================================================================================================
+# Classes about ported parts whose slice had left them open. Before each verdict: test | what proves it.
+# A case is named by its folder under cases/, a Rust test by its file. "Only in Python" is what no other
+# program can have: a replaced function, an object's identity, the text of the Python source.
+
+# -- Routing and settings
+
+# UnchangedTest
+# test_a_chainless_routing_has_one_entry_equal_to_resolve | tests/routing_chain.rs, the test of the same name
+# test_the_mapping_written_back_is_the_one_parsed, test_a_settings_section_with_no_fallback_is_unchanged |
+#   sweep-routing-mapping
+["test_routing_chain.py::UnchangedTest"]
+verdict = "mirrored"
+reason = "the one entry of a routing without a chain, and the mapping that is written back"
+evidence = [
+    "rust/crates/workflow-controller/tests/routing_chain.rs",
+    "rust/parity/components/controller/cases/sweep-routing-mapping",
+]
+
+# LoadsTest
+# test_from_a_routing_config_file | sweep-routing-chain-none, sweep-routing-chain-other-role
+# test_from_a_settings_section | sweep-routing-mapping, sweep-settings-chain
+# test_a_chain_may_stand_without_a_first_route, test_a_two_family_chain_loads_with_a_second_worker_harness,
+#   test_a_fallback_entry_equal_to_the_first_route_loads | tests/routing_chain.rs, c6b-options-chain
+["test_routing_chain.py::LoadsTest"]
+verdict = "mirrored"
+reason = "a chain from a file and from the settings, without a first route, of two families, and with an entry equal to the first"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-routing-chain-none",
+    "rust/parity/components/controller/cases/sweep-routing-chain-other-role",
+    "rust/parity/components/controller/cases/sweep-routing-mapping",
+    "rust/parity/components/controller/cases/sweep-settings-chain",
+    "rust/crates/workflow-controller/tests/routing_chain.rs",
+    "rust/parity/components/controller/cases/c6b-options-chain",
+]
+
+# SettingsFileTest
+# test_the_chain_loads_with_no_warning_and_clean_keeps_it,
+#   test_an_unknown_role_named_like_the_key_is_removed_and_the_chain_survives | sweep-settings-chain; that clean keeps the
+#   bytes of a filled file: tests/routing_chain.rs, test_the_chain_loads_with_no_warning_and_clean_keeps_it
+# test_an_unknown_key_in_an_entry_is_exit_20_naming_the_key | sweep-settings-show-chain-key
+["test_routing_chain.py::SettingsFileTest"]
+verdict = "mirrored"
+reason = "a chain in the settings file: read, kept when the file is cleaned, and an unknown key in an entry"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-settings-chain",
+    "rust/parity/components/controller/cases/sweep-settings-show-chain-key",
+    "rust/crates/workflow-controller/tests/routing_chain.rs",
+]
+
+# PrecedenceTest
+# every test | sweep-routing-chain-model, sweep-routing-chain-effort, sweep-routing-chain-role-model,
+#   sweep-routing-chain-role-effort, sweep-routing-chain-role-harness, sweep-routing-chain-none
+["test_routing_chain.py::PrecedenceTest"]
+verdict = "mirrored"
+reason = "each option of the command line over the first entry, and none over the others"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-routing-chain-model",
+    "rust/parity/components/controller/cases/sweep-routing-chain-effort",
+    "rust/parity/components/controller/cases/sweep-routing-chain-role-model",
+    "rust/parity/components/controller/cases/sweep-routing-chain-role-effort",
+    "rust/parity/components/controller/cases/sweep-routing-chain-role-harness",
+    "rust/parity/components/controller/cases/sweep-routing-chain-none",
+]
+
+# FamiliesTest
+# test_a_fallback_entry_joins_the_worker_families | c14-review-texts; tests/sweep.rs,
+#   test_a_chosen_entrys_family_is_in_the_worker_families
+# test_the_mixed_lane_is_refused_by_every_mode_but_manual | c14-review-choose; tests/review_mode.rs,
+#   test_a_codex_local_review_role_with_a_codex_external_reviewer_is_the_mixed_lane
+# test_the_reason_names_the_fallback_entry_and_judges_the_pair_over_the_chain,
+#   test_the_shipped_registry_changes_nothing | c14-review-texts; the implementation stage with a chain on the plan role
+#   alone: tests/routing_chain.rs, test_a_chain_of_the_plan_role_is_not_named_for_the_implementation_stage
+["test_routing_chain.py::FamiliesTest"]
+verdict = "mirrored"
+reason = "the families of all entries, and the refusal that names the entry of the chain"
+evidence = [
+    "rust/parity/components/controller/cases/c14-review-texts",
+    "rust/crates/workflow-controller/tests/sweep.rs",
+    "rust/parity/components/controller/cases/c14-review-choose",
+    "rust/crates/workflow-controller/tests/review_mode.rs",
+    "rust/crates/workflow-controller/tests/routing_chain.rs",
+]
+
+# ProviderTest
+# test_constants_match_the_budget | c6b-provider-claude, c6b-provider-codex: the names that the budget uses too
+# test_every_registered_adapter_maps_to_a_provider_like_the_review_job | c6b-provider-claude, c6b-provider-codex
+# test_an_added_adapter_does_not_raise | only in Python: the registry is replaced
+# test_an_unknown_harness_raises_the_registrys_error | tests/route_select.rs
+["test_route_select.py::ProviderTest"]
+verdict = "function-covered"
+reason = "the provider of every harness, and the error for an unknown one; an adapter that is added while the program runs is only in Python"
+evidence = [
+    "rust/parity/components/controller/cases/c6b-provider-claude",
+    "rust/parity/components/controller/cases/c6b-provider-codex",
+    "rust/crates/workflow-controller/tests/route_select.rs",
+]
+
+# MergeRowsTest
+# test_the_bool_type_takes_only_true_and_false | c14-types
+# test_the_defaults_are_on_an_hour_and_thirty_seconds | c14-table, c14-types
+# test_the_fill_of_a_generation_1_file_adds_the_three_rows_and_moves_nothing,
+#   test_clean_of_a_generation_1_file_fills_the_rows_and_removes_nothing_known | sweep-settings-older-files
+# test_a_generation_1_release_ignores_the_rows_and_its_clean_refuses | sweep-settings-newer-file, c14-unknown,
+#   c14-clean
+# test_show_lists_the_rows | sweep-settings-show-rows-text, sweep-settings-show-rows-json
+["test_settings.py::MergeRowsTest"]
+verdict = "mirrored"
+reason = "the three rows, their type, defaults, fill, clean and show; the older release is stood in by files with rows of a later one"
+evidence = [
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/c14-table",
+    "rust/parity/components/controller/cases/sweep-settings-older-files",
+    "rust/parity/components/controller/cases/sweep-settings-newer-file",
+    "rust/parity/components/controller/cases/c14-unknown",
+    "rust/parity/components/controller/cases/c14-clean",
+    "rust/parity/components/controller/cases/sweep-settings-show-rows-text",
+    "rust/parity/components/controller/cases/sweep-settings-show-rows-json",
+]
+
+# UsageRowsTest
+# test_the_caps_are_the_only_rows_with_a_flag_and_default_to_none | c14-table
+# test_each_row_refuses_a_value_outside_its_bounds_with_exit_20 | c14-types, c23a-settings-show-out-of-range
+# test_the_fill_of_a_generation_3_file_adds_the_rows_and_moves_nothing | sweep-settings-older-files
+# test_a_fill_does_not_move_a_set_usage_value | c14-fill, sweep-settings-older-files
+# test_an_older_release_ignores_the_rows_with_one_warning | sweep-settings-newer-file, sweep-settings-show-newer-file
+# test_show_lists_the_rows_and_the_flag_overrides_the_setting | sweep-settings-show-rows-text,
+#   c23a-settings-show-overrides, c23a-usage-run-cap-zero, c23a-usage-run-cap-over
+["test_settings.py::UsageRowsTest"]
+verdict = "mirrored"
+reason = "every row with its bounds, the two caps with an option, the fill and show; the older release is stood in by files with rows of a later one"
+evidence = [
+    "rust/parity/components/controller/cases/c14-table",
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/c23a-settings-show-out-of-range",
+    "rust/parity/components/controller/cases/sweep-settings-older-files",
+    "rust/parity/components/controller/cases/c14-fill",
+    "rust/parity/components/controller/cases/sweep-settings-newer-file",
+    "rust/parity/components/controller/cases/sweep-settings-show-newer-file",
+    "rust/parity/components/controller/cases/sweep-settings-show-rows-text",
+    "rust/parity/components/controller/cases/c23a-settings-show-overrides",
+    "rust/parity/components/controller/cases/c23a-usage-run-cap-zero",
+    "rust/parity/components/controller/cases/c23a-usage-run-cap-over",
+]
+
+# FunctionalRowsTest
+# test_defaults_and_bounds | c14-table, c14-types
+# test_the_fill_of_a_generation_12_file_adds_exactly_the_two_rows_and_moves_nothing | sweep-settings-older-files
+# test_an_older_release_warns_about_the_section_and_ignores_it | sweep-settings-newer-file
+["test_settings.py::FunctionalRowsTest"]
+verdict = "mirrored"
+reason = "the rows with their bounds and the fill; the older release is stood in by files with rows of a later one"
+evidence = [
+    "rust/parity/components/controller/cases/c14-table",
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/sweep-settings-older-files",
+    "rust/parity/components/controller/cases/sweep-settings-newer-file",
+]
+
+# RoutingHarnessTest
+# test_a_generation_14_release_warns_once_and_ignores_the_entry | sweep-settings-newer-file,
+#   sweep-settings-show-new-role
+# test_this_release_writes_no_harness_default_into_the_file | c14-fill, sweep-settings-older-files
+# test_an_unsupported_pair_in_the_file_is_exit_20_through_load_fill_and_the_cli | sweep-settings-harness-pairs,
+#   c23a-settings-show-harness, c23a-settings-show-harness-default (the pair in `default`)
+# test_the_same_value_in_a_routing_config_file_is_exit_20,
+#   test_the_codex_tester_is_accepted_in_the_file_and_in_a_routing_config_file | sweep-settings-harness-pairs,
+#   tests/routing.rs
+["test_settings.py::RoutingHarnessTest"]
+verdict = "mirrored"
+reason = "a harness in the routing section: each pair, the refusal through every reader and what is never written; the older release is stood in by a file of a later one"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-settings-newer-file",
+    "rust/parity/components/controller/cases/sweep-settings-show-new-role",
+    "rust/parity/components/controller/cases/c14-fill",
+    "rust/parity/components/controller/cases/sweep-settings-older-files",
+    "rust/parity/components/controller/cases/sweep-settings-harness-pairs",
+    "rust/parity/components/controller/cases/c23a-settings-show-harness",
+    "rust/crates/workflow-controller/tests/routing.rs",
+    "rust/parity/components/controller/cases/c23a-settings-show-harness-default",
+]
+
+# NotificationsRowsTest
+# test_each_row_refuses_a_bad_value_with_exit_20_and_leaves_the_file, test_each_row_accepts_its_bounds | c14-types,
+#   c23a-settings-show-bad-value
+# test_the_defaults_and_the_fill | c14-table, sweep-settings-older-files
+# test_an_unconfigured_event_resolves_to_the_lanes_mapping | c11-tables
+# test_the_events_mapping_is_validated_and_stored_clean,
+#   test_a_bad_category_severity_or_enabled_refuses_and_leaves_the_file,
+#   test_an_unknown_name_is_ignored_with_one_warning_and_clean_removes_it | c14-mappings, sweep-settings-events
+# test_orchestrator_wait_validates_in_a_settings_file | sweep-settings-events
+# test_a_generation_4_file_is_filled_and_an_older_release_leaves_it_alone | sweep-settings-older-files,
+#   sweep-settings-newer-file
+# test_show_lists_the_rows | sweep-settings-show-rows-text, sweep-settings-show-rows-json
+["test_settings.py::NotificationsRowsTest"]
+verdict = "mirrored"
+reason = "the rows and the mapping of the events: checked, stored, filled, cleaned and shown; the older release is stood in by a file of a later one"
+evidence = [
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/c23a-settings-show-bad-value",
+    "rust/parity/components/controller/cases/c14-table",
+    "rust/parity/components/controller/cases/sweep-settings-older-files",
+    "rust/parity/components/controller/cases/c11-tables",
+    "rust/parity/components/controller/cases/c14-mappings",
+    "rust/parity/components/controller/cases/sweep-settings-events",
+    "rust/parity/components/controller/cases/sweep-settings-newer-file",
+    "rust/parity/components/controller/cases/sweep-settings-show-rows-text",
+    "rust/parity/components/controller/cases/sweep-settings-show-rows-json",
+]
+
+# SharedRoutingTest
+# test_release_n_ignores_what_it_does_not_know_and_routes_the_rest | sweep-settings-newer-file,
+#   sweep-settings-show-newer-file
+# test_a_file_filled_by_this_release_is_readable_by_a_1_6_0_shaped_release | sweep-settings-newer-file,
+#   sweep-settings-show-new-role
+# test_release_n_still_refuses_what_is_malformed | c14-mappings, c23a-settings-show-wrong-type
+# test_routing_config_with_the_same_unknown_role_still_refuses | tests/routing.rs
+# -- The functional tester's sandbox and its run
+["test_settings.py::SharedRoutingTest"]
+verdict = "function-covered"
+reason = "what this release does with a routing section of a later one, and with one that is malformed; the later release is stood in by its files; not shown: that a release which knows the new role reads its route from the file that this one kept, since a test cannot replace the table of roles"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-settings-newer-file",
+    "rust/parity/components/controller/cases/sweep-settings-show-newer-file",
+    "rust/parity/components/controller/cases/sweep-settings-show-new-role",
+    "rust/parity/components/controller/cases/c14-mappings",
+    "rust/parity/components/controller/cases/c23a-settings-show-wrong-type",
+    "rust/crates/workflow-controller/tests/routing.rs",
+]
+
+# SandboxBuildTest
+# test_each_fake_logs_its_argv_and_exits_non_zero | c16b-fake-calls; tests/cli_restart.rs,
+#   a_stand_in_logs_its_call_and_refuses
+# test_the_launcher_runs_the_package_not_the_clone_the_tester_stands_in | c16b-launchers; tests/cli_restart.rs,
+#   the_launchers_of_a_sandbox_start_the_program_itself. A `controller` folder in the clone means nothing to a program
+#   that is one file
+# the other tests | tests/functional_sandbox.rs, each under its own name
+["test_functional_sandbox.py::SandboxBuildTest"]
+verdict = "mirrored"
+reason = "the sandbox of a tester; its stand-in programs start the program itself"
+evidence = [
+    "rust/parity/components/controller/cases/c16b-fake-calls",
+    "rust/crates/workflow-controller/tests/cli_restart.rs",
+    "rust/parity/components/controller/cases/c16b-launchers",
+    "rust/crates/workflow-controller/tests/functional_sandbox.rs",
+]
+
+# SandboxPathTest
+["test_functional_sandbox.py::SandboxPathTest"]
+verdict = "exempt"
+reason = "checks the search path of the fake sandbox that only Python's own tests use"
+
+# ArgvAndSettingsTest
+# test_the_command_line_is_checked_element_by_element, test_an_alias_model_and_a_bad_effort_refuse |
+#   c17b-functional-argv
+# test_the_settings_on_disk_must_be_the_ones_the_sandbox_derives,
+#   test_the_settings_hold_exactly_the_read_denies_and_a_missing_or_extra_entry_is_refused | c17b-settings,
+#   c16b-settings
+# test_a_writable_root_outside_the_sandbox_or_at_the_candidate_is_refused_even_if_settings_agree | c17b-settings,
+#   c16b-write-denies
+# test_a_runtime_root_inside_the_operator_claude_home_ends_before_the_tester_starts | c17d-tester-refused
+# test_a_launch_with_the_test_double_reads_no_credential_and_the_clone_stays_readable | sweep-tester-actions: the
+#   denials that the tester gets. Which reads they stop is a matter of the real sandbox
+# test_the_guide_and_the_roadmap_archive_name_the_runtime_root_remainder | only in Python: the text of its documents
+["test_functional_sandbox.py::ArgvAndSettingsTest"]
+verdict = "function-covered"
+reason = "the command line and the settings, each part changed; left out: a check of the wording of Python's own guide and roadmap, and what the fake sandbox of Python's tests refuses to read"
+evidence = [
+    "rust/parity/components/controller/cases/c17b-functional-argv",
+    "rust/parity/components/controller/cases/c17b-settings",
+    "rust/parity/components/controller/cases/c16b-settings",
+    "rust/parity/components/controller/cases/c16b-write-denies",
+    "rust/parity/components/controller/cases/c17d-tester-refused",
+    "rust/parity/components/controller/cases/sweep-tester-actions",
+]
+
+# RunTest
+# test_a_clean_run_leaves_the_real_repository_byte_identical_and_the_sandbox_until_settled | sweep-tester-actions,
+#   c17d-tester
+# test_the_final_message_is_captured_flattened_and_bounded, test_a_short_final_message_is_kept_whole |
+#   c17d-tester-ends
+# test_the_tester_is_launched_under_the_closed_boundary | c17d-tester, c17b-functional-argv, sweep-tester-actions
+# test_a_write_into_the_real_repository_is_refused_by_the_sandbox_and_the_repository_is_unchanged,
+#   test_a_write_into_an_ignored_path_of_the_real_repository_is_refused_by_the_sandbox,
+#   test_restored_source_and_checklist_edits_are_refused_at_the_first_write_and_never_differ,
+#   test_an_unlink_of_the_link_is_judged_at_the_clone_directory_and_refused | sweep-tester-actions, c16b-settings
+# test_a_write_into_the_real_repository_is_a_breach_when_the_sandbox_fails,
+#   test_a_push_to_the_real_origin_path_is_detected | c17d-tester-breach
+# test_a_push_by_url_to_a_non_file_remote_is_prevented_by_git_and_the_real_origin_is_unchanged | sweep-tester-actions
+# test_a_call_of_a_fake_is_logged_and_is_not_a_breach | c17d-tester, c16b-fake-calls
+# test_the_real_claude_started_by_absolute_path_makes_a_session_and_is_a_breach,
+#   test_a_session_created_in_the_jobs_claude_home_is_a_breach,
+#   test_the_jobs_credential_copy_does_not_survive_a_kept_sandbox | c17d-tester-breach
+# test_an_edited_copy_under_tmpdir_is_recorded_as_the_stated_boundary_allows,
+#   test_an_ignored_build_output_file_is_allowed | sweep-tester-actions
+# test_the_four_binding_cases_report_passed_and_are_refused_with_the_sandbox_kept | c17d-tester-breach for an edit and
+#   a new file, sweep-tester-actions for the checklist and a moved head
+# test_the_git_cases_of_a_tester_that_steers_git_end_unbound | sweep-tester-actions
+# test_the_sandbox_is_kept_after_a_breach_and_removed_when_the_items_next_job_starts | c17d-tester-breach
+# test_a_run_past_the_timeout_ends_at_timeout_with_the_group_killed,
+#   test_a_usage_limit_is_reported_and_the_credential_copy_back_ran | c17d-tester-ends
+# -- Processes, launchers, the target and its scripts
+["test_functional_sandbox.py::RunTest"]
+verdict = "mirrored"
+reason = "every end of a run and what a tester changes. Where Python's fake sandbox refuses a write, the cases compare the settings that make the real one refuse it, and that an unchanged repository is no breach"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-tester-actions",
+    "rust/parity/components/controller/cases/c17d-tester",
+    "rust/parity/components/controller/cases/c17d-tester-ends",
+    "rust/parity/components/controller/cases/c17b-functional-argv",
+    "rust/parity/components/controller/cases/c16b-settings",
+    "rust/parity/components/controller/cases/c17d-tester-breach",
+    "rust/parity/components/controller/cases/c16b-fake-calls",
+]
+
+# UnsafeGroupNeverReachesTheOsTest
+# test_kill_drained_group_refuses_every_unsafe_id, test_kill_drained_group_still_ends_a_worker_group,
+#   test_kill_process_group_refuses_a_leader_whose_group_is_unsafe, test_kill_process_group_still_ends_a_worker_group,
+#   test_the_killpg_seam_refuses_a_real_signal_to_an_unsafe_group_but_not_the_probe | src/worker/kill.rs, each under
+#   its own name
+# test_review_kill_group_refuses_every_unsafe_id_and_ends_a_real_one | the review has no function of its own: its
+#   child is one of the worker's launches, src/worker/kill.rs
+# test_end_review_group_of_a_record_with_a_fake_group_sends_nothing | the group of the record goes to
+#   kill_drained_group, src/worker/kill.rs
+# test_end_review_group_of_a_record_with_a_real_group_ends_it | c21g-end-group, c21i-group
+["test_unsafe_process_group.py::UnsafeGroupNeverReachesTheOsTest"]
+verdict = "mirrored"
+reason = "every signal to a group passes the same guard, which is tested with a recorder in the place of the system call"
+evidence = [
+    "rust/crates/workflow-controller/src/worker/kill.rs",
+    "rust/parity/components/controller/cases/c21g-end-group",
+    "rust/parity/components/controller/cases/c21i-group",
+]
+
+# RegistryTest
+# test_launchers_are_exactly_the_launchable_roles_each_adapter_declares, test_codex_declares_no_worker_role,
+#   test_a_worker_adapter_without_a_launcher_is_refused, test_a_declared_role_with_no_entry_is_refused |
+#   sweep-launchers: the tester's role is declared and has no launcher
+# test_the_adapter_name_and_its_reviewer_alias_resolve_alike | sweep-launchers
+# test_codex_reaches_a_launcher_for_the_local_review_roles_only,
+#   test_codex_reaches_the_real_launcher_for_the_implementer_role,
+#   test_codex_reaches_the_real_launcher_for_the_apply_roles | sweep-launchers; which program a step starts:
+#   c21m-step-codex, c21m-step-apply-plan, c21m-step-review-plan, c21m-step-claude
+# test_the_review_launcher_never_spawns | only in Python: an object that stands for a review by Codex and refuses to
+#   be used
+["test_worker_launch.py::RegistryTest"]
+verdict = "function-covered"
+reason = "every role with every harness: which has a launcher, and the refusal of the others with the whole list; left out: tests that replace the list, and the class of a Python object"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-launchers",
+    "rust/parity/components/controller/cases/c21m-step-codex",
+    "rust/parity/components/controller/cases/c21m-step-apply-plan",
+    "rust/parity/components/controller/cases/c21m-step-review-plan",
+    "rust/parity/components/controller/cases/c21m-step-claude",
+]
+
+# ClaudeCodeLauncherTest
+# every test | c21m-step-claude; tests/worker_launch.rs
+["test_worker_launch.py::ClaudeCodeLauncherTest"]
+verdict = "function-covered"
+reason = "the one launch of Claude and all that a step gives it; that the launcher finds a replaced function, and the names in the Python source, are only in Python"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+]
+
+# SeamTest
+# test_launch_job_launches_only_through_the_launcher | only in Python: the text of its source
+# test_execute_step_resolves_the_launcher_before_the_usage_gate_and_forwards_it | tests/route_select.rs, where a
+#   chain is probed before the usage is asked; sweep-launchers, c21e-launchers
+["test_worker_launch.py::SeamTest"]
+verdict = "function-covered"
+reason = "a role without a launcher is refused; both tests read the Python source for the order of the calls, and no routing that is accepted reaches that refusal in a step"
+evidence = [
+    "rust/crates/workflow-controller/tests/route_select.rs",
+    "rust/parity/components/controller/cases/sweep-launchers",
+    "rust/parity/components/controller/cases/c21e-launchers",
+]
+
+# KnownPhaseSetEqualityTest
+# every test | c6d-tables: a phase that is missing or added is a difference
+["test_target_state.py::KnownPhaseSetEqualityTest"]
+verdict = "mirrored"
+reason = "the port's phases are those of the Python Controller, which this class compares with each release"
+evidence = [
+    "rust/parity/components/controller/cases/c6d-tables",
+]
+
+# NoPhaseSentinelTest
+# test_no_phase_is_not_a_known_phase_or_none, test_no_phase_wire_is_the_reserved_literal_and_not_a_known_phase |
+#   tests/target_state.rs, c6d-tables
+# test_no_work_item_yet_is_a_singleton_and_not_a_work_item_view | c10-target-select, which tells the two answers apart
+["test_target_state.py::NoPhaseSentinelTest"]
+verdict = "mirrored"
+reason = "the reserved word, and a repository without a work item; that there is only one such object is only in Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/target_state.rs",
+    "rust/parity/components/controller/cases/c6d-tables",
+    "rust/parity/components/controller/cases/c10-target-select",
+]
+
+# ReadOnlySourceScanTest
+# every test | tests/sweep.rs, reading_the_target_state_writes_nothing
+["test_target_state.py::ReadOnlySourceScanTest"]
+verdict = "function-covered"
+reason = "the tests look for a write in the Python source, which has no counterpart; that reading a target writes nothing is tested by comparing every file before and after"
+evidence = [
+    "rust/crates/workflow-controller/tests/sweep.rs",
+]
+
+# CleanManagedRepositoryTest
+# test_stub_manager_admits_a_clean_managed_repository | c10-managed-admit; tests/managed_repo.rs
+# test_real_workflow_manager_admits_this_repository | not repeated: it needs an installed Workflow Manager
+["test_managed_repo.py::CleanManagedRepositoryTest"]
+verdict = "function-covered"
+reason = "a clean repository with a stand-in of the Workflow Manager; the test that runs an installed one, where there is one, is not repeated"
+evidence = [
+    "rust/parity/components/controller/cases/c10-managed-admit",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+]
+
+# InstallProfilePairTest
+# test_real_runtime_profile_bootstrap_installs_all_seventeen_command_files | not repeated: it needs an installed
+#   Workflow Manager
+# the other tests | tests/managed_repo.rs, c10-managed-protocol
+["test_managed_repo.py::InstallProfilePairTest"]
+verdict = "function-covered"
+reason = "the two profiles, and the refusal of others before the state is read; the test that lets an installed Workflow Manager install one is not repeated"
+evidence = [
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+    "rust/parity/components/controller/cases/c10-managed-protocol",
+]
+
+# InstalledWorkflowVersionTest
+# test_it_reads_the_declared_release_without_the_manager | tests/managed_repo.rs, c10-managed-admit
+# test_a_missing_or_malformed_manifest_is_the_parser_s_own_refusal | tests/managed_repo.rs, c10-managed-records
+# test_an_os_error_the_parser_does_not_map_is_a_malformed_manifest | c10-managed-records; the reader of the port has
+#   no error that is left over
+["test_managed_repo.py::InstalledWorkflowVersionTest"]
+verdict = "mirrored"
+reason = "the release that the record names, read without the Workflow Manager, and every record that is refused"
+evidence = [
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+    "rust/parity/components/controller/cases/c10-managed-admit",
+    "rust/parity/components/controller/cases/c10-managed-records",
+]
+
+# ProtocolAdmissionTest
+# test_2_7_0_is_admitted_in_protocol_mode, test_a_bumped_release_stand_in_is_admitted,
+#   test_a_release_without_the_executable_has_an_unchanged_identity | c10-managed-admit, sweep-managed-scripts
+# test_every_vendored_protocol_release_is_runnable | not repeated for the older releases; c21m-step-review-plan runs
+#   the real 2.29.22
+# test_legacy_releases_have_no_protocol_identity | c10-managed-dropped
+# test_an_extra_sibling_module_is_admitted_with_its_digest_recorded,
+#   test_a_candidate_release_with_the_executable_is_admitted_with_its_digest_in_the_identity,
+#   test_a_candidate_whose_executable_differs_from_the_record_is_refused,
+#   test_a_missing_sibling_module_is_refused_naming_it,
+#   test_a_non_workflow_symlink_in_scripts_does_not_block_admission,
+#   test_a_listed_protocol_script_that_is_a_symlink_is_refused_naming_it | sweep-managed-scripts
+# test_a_coherent_change_of_record_and_executable_after_admission_moves_the_identity | sweep-protocol-identity
+# test_a_release_without_the_protocol_script_is_refused_no_protocol | c10-managed-versions; tests/managed_repo.rs
+# test_protocol_major_2_is_refused | c10-managed-protocol
+["test_managed_repo.py::ProtocolAdmissionTest"]
+verdict = "function-covered"
+reason = "the admission by the protocol and each refusal, with scripts that answer as a Workflow does; left out: the real scripts of 2.7.0 and 2.9.0. The real 2.29.22 runs in the c21i-* and c21m-* cases. 2.5.1 and 2.6.0 are refused by name (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c10-managed-admit",
+    "rust/parity/components/controller/cases/sweep-managed-scripts",
+    "rust/parity/components/controller/cases/c21m-step-review-plan",
+    "rust/parity/components/controller/cases/c10-managed-dropped",
+    "rust/parity/components/controller/cases/sweep-protocol-identity",
+    "rust/parity/components/controller/cases/c10-managed-versions",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+    "rust/parity/components/controller/cases/c10-managed-protocol",
+]
+
+# ProtocolIdentityTest
+# every test | sweep-protocol-identity
+# -- The self-review and the review by Codex
+["test_managed_repo.py::ProtocolIdentityTest"]
+verdict = "mirrored"
+reason = "what changes the identity of the installed scripts and what does not"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-protocol-identity",
+]
+
+# OutMemberPlantTest
+# every test | sweep-selfreview-plants
+["test_codex_selfreview_safety.py::OutMemberPlantTest"]
+verdict = "mirrored"
+reason = "a link, a link to nothing and a FIFO as each member of the bundle are refused before anything lands"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-selfreview-plants",
+]
+
+# LandingPlantTest
+# test_each_plant_is_refused_by_the_landing_and_nothing_of_the_managed_repository_changes | c21h-refused-landing-self
+#   for a script, sweep-selfreview-plants for the others
+# test_a_generation_record_commit_from_the_worker_is_not_refused_by_the_profile | c21h-reconcile-self
+["test_codex_selfreview_safety.py::LandingPlantTest"]
+verdict = "mirrored"
+reason = "a script, a hook and each field that a self-review may not set are refused, and the repository stays as it was"
+evidence = [
+    "rust/parity/components/controller/cases/c21h-refused-landing-self",
+    "rust/parity/components/controller/cases/sweep-selfreview-plants",
+    "rust/parity/components/controller/cases/c21h-reconcile-self",
+]
+
+# GeneratorGuardPlantTest
+# every test | sweep-selfreview-context
+["test_codex_selfreview_safety.py::GeneratorGuardPlantTest"]
+verdict = "mirrored"
+reason = "a context list with a file outside the repository stops after the landing, before the generator, and copies nothing"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-selfreview-context",
+]
+
+# CleanSelfReviewTest
+# test_the_out_members_are_carried_out_and_the_bundle_verifies,
+#   test_the_generation_record_commit_is_the_landed_tip_and_no_phase_commit_is_made | c21h-reconcile-self,
+#   c21m-step-apply-self
+# test_a_bundle_the_worker_generated_is_ignored_and_the_managed_bundle_is_the_controllers | sweep-selfreview-ends
+["test_codex_selfreview_job.py::CleanSelfReviewTest"]
+verdict = "mirrored"
+reason = "what lands and what is carried out, and that a bundle which the worker made is not taken. The generator and the Workflow of the cases are stand-ins"
+evidence = [
+    "rust/parity/components/controller/cases/c21h-reconcile-self",
+    "rust/parity/components/controller/cases/c21m-step-apply-self",
+    "rust/parity/components/controller/cases/sweep-selfreview-ends",
+]
+
+# SelfReviewFromImplementingJobTest
+# every test | sweep-selfreview-ends
+["test_codex_selfreview_job.py::SelfReviewFromImplementingJobTest"]
+verdict = "mirrored"
+reason = "both commits in order, and a review that only started, after which nothing is generated"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-selfreview-ends",
+]
+
+# RecoveredRoleTest
+# every test | c21h-handover-recovered, c21h-generator-self
+["test_codex_selfreview_job.py::RecoveredRoleTest"]
+verdict = "mirrored"
+reason = "a record that recovers the one before the job is the end of the review; the generator runs once"
+evidence = [
+    "rust/parity/components/controller/cases/c21h-handover-recovered",
+    "rust/parity/components/controller/cases/c21h-generator-self",
+]
+
+# PlanSafetyTests
+# test_a_symlink_and_a_special_file_input_are_refused_before_any_codex,
+#   test_a_git_component_and_a_gitmodules_input_are_refused_before_any_codex,
+#   test_a_credential_name_and_an_armoured_input_are_refused_before_any_codex,
+#   test_a_path_that_escapes_is_refused_before_any_codex | c20c-role-inputs; that such a job ends as one whose worker
+#   never started: c21i-not-started
+# test_an_input_over_a_bound_is_refused_before_any_codex | c20c-role-input-bounds
+# test_an_armour_line_in_the_bundle_never_reaches_a_codex | the Workflow decides it from the bundle's digest:
+#   c20c-role-plan-not-started, c21e-current for a step that it blocks
+# test_a_managed_config_hook_is_refused_before_any_codex | sweep-protocol-identity for the question to the Workflow
+# test_the_trees_own_check_refuses_a_config_hook | c19a-tree-refusals
+# test_a_managed_hooks_path_is_neutralised_in_the_clone_and_no_hook_runs,
+#   test_a_crafted_ref_head_move_or_input_edit_violates_the_read_only_run,
+#   test_a_recorded_review_changes_only_the_feedback_file_and_the_state | sweep-review-does-plan
+# test_a_codex_that_writes_a_clone_hook_ends_sandbox_breach | c19c-breach for the check, c21i-worker-failed for the
+#   end of the job
+# test_a_forged_header_or_a_second_status_is_unparsed, test_an_undecodable_message_is_unparsed,
+#   test_a_plan_run_never_changes_the_external_stages_ledger, test_a_verdict_over_a_mebibyte_is_refused,
+#   test_armour_in_the_final_message_is_refused_with_the_four_fields_emptied,
+#   test_armour_on_stderr_of_a_failed_worker_is_refused_not_failed, test_prose_naming_the_markers_is_recorded,
+#   test_a_real_block_in_the_same_place_is_refused | sweep-review-says-plan
+["test_codex_review_safety.py::PlanSafetyTests"]
+verdict = "mirrored"
+reason = "every refusal of D5 for the review of a plan: through the job for what the reviewer says and does, at the role for its inputs"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-role-inputs",
+    "rust/parity/components/controller/cases/c21i-not-started",
+    "rust/parity/components/controller/cases/c20c-role-input-bounds",
+    "rust/parity/components/controller/cases/c20c-role-plan-not-started",
+    "rust/parity/components/controller/cases/c21e-current",
+    "rust/parity/components/controller/cases/sweep-protocol-identity",
+    "rust/parity/components/controller/cases/c19a-tree-refusals",
+    "rust/parity/components/controller/cases/sweep-review-does-plan",
+    "rust/parity/components/controller/cases/c19c-breach",
+    "rust/parity/components/controller/cases/c21i-worker-failed",
+    "rust/parity/components/controller/cases/sweep-review-says-plan",
+]
+
+# ImplementationSafetyTests
+# test_a_symlink_and_a_special_file_input_are_refused_before_any_codex,
+#   test_a_git_component_and_a_gitmodules_input_are_refused_before_any_codex,
+#   test_a_credential_name_and_an_armoured_input_are_refused_before_any_codex,
+#   test_a_path_that_escapes_is_refused_before_any_codex, test_an_input_over_a_bound_is_refused_before_any_codex |
+#   c20c-role-inputs, c20c-role-input-bounds
+# test_an_armour_line_in_the_bundle_never_reaches_a_codex, test_a_managed_config_hook_is_refused_before_any_codex,
+#   test_the_trees_own_check_refuses_a_config_hook, test_a_codex_that_writes_a_clone_hook_ends_sandbox_breach | as for
+#   a plan: c20c-role-implementation-refused, sweep-protocol-identity, c19a-tree-refusals, c19c-breach
+# test_a_managed_hooks_path_is_neutralised_in_the_clone_and_no_hook_runs,
+#   test_a_crafted_ref_head_move_or_input_edit_violates_the_read_only_run,
+#   test_a_recorded_review_changes_only_the_feedback_file_and_the_state | sweep-review-does-implementation
+# the other tests | sweep-review-says-implementation
+# -- The identity of the running program. The port copies one file (tests/self_copy.rs) where Python copies a package or a
+# checkout; the functions that read a package or a checkout are ported for the records of the Python Controller.
+["test_codex_review_safety.py::ImplementationSafetyTests"]
+verdict = "mirrored"
+reason = "the same tests for the review of an implementation; the checks of the inputs are the same function for both"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-role-inputs",
+    "rust/parity/components/controller/cases/c20c-role-input-bounds",
+    "rust/parity/components/controller/cases/c20c-role-implementation-refused",
+    "rust/parity/components/controller/cases/sweep-protocol-identity",
+    "rust/parity/components/controller/cases/c19a-tree-refusals",
+    "rust/parity/components/controller/cases/c19c-breach",
+    "rust/parity/components/controller/cases/sweep-review-does-implementation",
+    "rust/parity/components/controller/cases/sweep-review-says-implementation",
+]
+
+# ResolveRuntimeTest
+# test_planted_build_info_step_exits_20_and_status_prints_the_reason | c3-resolve-order for the answer,
+#   c3-describe-runtime for the line; no step
+# test_a_package_inside_a_git_work_tree_makes_no_git_call,
+#   test_site_packages_inside_a_checkout_without_build_info_is_unidentified,
+#   test_a_checkout_with_planted_valid_build_info_is_unidentified | tests/identity.rs, c3-resolve-package
+# test_empty_path_package_still_resolves_and_a_checkout_names_the_missing_git | c3-git-missing
+# test_planted_build_info_without_git_or_untracked_is_still_unidentified | c3-resolve-order, c3-git-missing
+# the other tests | c3-resolve-package, c3-resolve-source, c3-build-info
+["test_identity.py::ResolveRuntimeTest"]
+verdict = "function-covered"
+reason = "every answer about a package and a checkout, and that no Git is asked; left out: the exit code of a step and the status line of a checkout with planted build information, since the program is never run from a checkout"
+evidence = [
+    "rust/parity/components/controller/cases/c3-resolve-order",
+    "rust/parity/components/controller/cases/c3-describe-runtime",
+    "rust/crates/workflow-controller/tests/identity.rs",
+    "rust/parity/components/controller/cases/c3-resolve-package",
+    "rust/parity/components/controller/cases/c3-git-missing",
+    "rust/parity/components/controller/cases/c3-resolve-source",
+    "rust/parity/components/controller/cases/c3-build-info",
+]
+
+# UnpinnedIdentityByKindTest
+# test_package_inside_a_work_tree_takes_the_build_commit_without_git,
+#   test_dirty_or_unknown_provenance_builds_have_no_commit | c3-runtime-record; tests/self_copy.rs,
+#   the_copy_knows_itself_and_the_installed_program_is_unpinned
+# test_unidentified_has_no_commit_and_runs_no_git, test_source_is_unchanged | c3-runtime-record, c3-resolve-source;
+#   the program itself is never of these kinds
+["test_identity.py::UnpinnedIdentityByKindTest"]
+verdict = "function-covered"
+reason = "the commit of a package by its build information; the program itself always is one file with compiled-in build information"
+evidence = [
+    "rust/parity/components/controller/cases/c3-runtime-record",
+    "rust/crates/workflow-controller/tests/self_copy.rs",
+    "rust/parity/components/controller/cases/c3-resolve-source",
+]
+
+# MaterialisePackageTest
+# test_package_snapshot_pin_records_the_package_identity_without_git,
+#   test_a_second_materialisation_reuses_the_snapshot, test_dirty_or_unknown_provenance_needs_the_flag,
+#   test_pin_in_a_package_snapshot_cross_checks_the_exec_handoff | tests/self_copy.rs
+# test_an_edited_installed_byte_is_refused_naming_both_digests, test_a_symlink_in_the_installed_tree_is_refused | no
+#   counterpart; c3-unverifiable-package, c3-verify-snapshot for the ported checks of a package
+# test_unidentified_refuses | tests/cli_restart.rs, a_program_without_build_information_runs_only_when_asked
+# test_a_pin_without_runtime_kind_reads_as_source | c3-pinned-version, c3-describe-runtime; the port reads only pins
+#   that it wrote
+["test_identity.py::MaterialisePackageTest"]
+verdict = "function-covered"
+reason = "the pin, the reuse, the option and the handoff of the copy. On purpose without a counterpart: a changed or linked file inside an installed package, since the port is one file and does not notice an edit of it"
+evidence = [
+    "rust/crates/workflow-controller/tests/self_copy.rs",
+    "rust/parity/components/controller/cases/c3-unverifiable-package",
+    "rust/parity/components/controller/cases/c3-verify-snapshot",
+    "rust/crates/workflow-controller/tests/cli_restart.rs",
+    "rust/parity/components/controller/cases/c3-pinned-version",
+    "rust/parity/components/controller/cases/c3-describe-runtime",
+]
+
+# DirectoryCreationOrderingTest
+# every test | tests/self_copy.rs, nothing_is_written_through_a_link_out_of_the_runtime_root
+["test_identity.py::DirectoryCreationOrderingTest"]
+verdict = "function-covered"
+reason = "nothing is written through a link out of the runtime root; the copy of the changed files of a checkout has no counterpart"
+evidence = [
+    "rust/crates/workflow-controller/tests/self_copy.rs",
+]
+
+# PinCachingTest
+# every test | tests/self_copy.rs, the_copy_knows_itself_and_the_installed_program_is_unpinned
+["test_identity.py::PinCachingTest"]
+verdict = "function-covered"
+reason = "the program asks no Git about itself; that two calls give the same object is only in Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/self_copy.rs",
+]
+
+# GuardTest
+# test_read_only_commands_succeed_unpinned | c23a-version-no-self-copy, c23b-status-identity
+# test_non_read_only_command_function_refuses_when_called_directly_unpinned | tests/cli_restart.rs,
+#   a_command_that_writes_goes_on_as_the_copy
+# test_non_git_unpinned_directory_refuses_from_materialise_through_cli_main | tests/cli_restart.rs,
+#   a_program_without_build_information_runs_only_when_asked
+["test_identity.py::GuardTest"]
+verdict = "mirrored"
+reason = "a command that writes nothing makes no copy, and one that writes never runs from the installed file"
+evidence = [
+    "rust/parity/components/controller/cases/c23a-version-no-self-copy",
+    "rust/parity/components/controller/cases/c23b-status-identity",
+    "rust/crates/workflow-controller/tests/cli_restart.rs",
+]
+
+# -- The flows of a checklist. Each input of a named test is a call of the named case.
+
+# BoldFlowHeaderTest
+# test_history_reads_as_before | sweep-checklists for the four files under tests/fixtures; the other 34 were compared
+#   once
+# test_the_shapes_and_the_stop_name_the_spelling | c16-constants; tests/functional_review.rs
+# the other tests | c16-bold-flows
+["test_functional_review.py::BoldFlowHeaderTest"]
+verdict = "function-covered"
+reason = "every form of a bold flow, accepted and refused; the checklists of the Python repository's own history were read by both programs once, with the same result, and are not kept as cases but for four"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-checklists",
+    "rust/parity/components/controller/cases/c16-constants",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+    "rust/parity/components/controller/cases/c16-bold-flows",
+]
+
+# LabelGrammarTest
+# test_the_manager_checklists_read_as_five_flows | sweep-checklists
+# the other tests | c16-labels
+["test_functional_review.py::LabelGrammarTest"]
+verdict = "mirrored"
+reason = "every form of a label in each shape, and two whole checklists"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-checklists",
+    "rust/parity/components/controller/cases/c16-labels",
+]
+
+# ShapeChoiceTest
+# test_the_documentation_reorganisation_checklist_keeps_its_headings,
+#   test_the_settings_and_telemetry_checklist_reads_its_sub_steps_as_flows | compared once, not kept
+# the other tests | c16-shapes
+["test_functional_review.py::ShapeChoiceTest"]
+verdict = "function-covered"
+reason = "which shape decides; two of the tests read documents of the Python repository, which were compared once"
+evidence = [
+    "rust/parity/components/controller/cases/c16-shapes",
+]
+
+# CrossShapeTest
+# test_the_historical_checklists_read_as_before | compared once, not kept
+# the other tests | c16-cross-shapes
+["test_functional_review.py::CrossShapeTest"]
+verdict = "function-covered"
+reason = "flows of a shape that did not decide; one test reads documents of the Python repository, which were compared once"
+evidence = [
+    "rust/parity/components/controller/cases/c16-cross-shapes",
+]
+
+# DroppedRowsTest
+# every test | c16-labels for the labels
+["test_functional_review.py::DroppedRowsTest"]
+verdict = "function-covered"
+reason = "the labels L1 to L4 and 7b in a table; the test reads two documents of the Python repository, which were compared once"
+evidence = [
+    "rust/parity/components/controller/cases/c16-labels",
+]
+
+# CommittedChecklistsTest
+# test_a_bold_expectation_paragraph_is_never_dropped | c16-bold-flows
+# test_the_vendored_sections_are_byte_for_byte_the_commits | a check of the fixtures
+# the other tests | sweep-checklists
+["test_functional_review.py::CommittedChecklistsTest"]
+verdict = "mirrored"
+reason = "the two kept checklists, flow by flow; that they equal two commits of the Python repository is a check of its fixtures"
+evidence = [
+    "rust/parity/components/controller/cases/c16-bold-flows",
+    "rust/parity/components/controller/cases/sweep-checklists",
+]
+
+# PromptTest
+# test_the_row_37_note_shares_the_limits,
+#   test_the_namespace_launcher_limit_is_stated_try_first_with_every_refusal_form | c16-constants, c18b-constants:
+#   each list equals Python's; c16-prompt
+# the other tests | c16-prompt; tests/functional_review.rs
+# -- The runs of the Workflow's scripts
+["test_functional_review.py::PromptTest"]
+verdict = "mirrored"
+reason = "the whole prompt and every text that it shares with the prompts of Codex"
+evidence = [
+    "rust/parity/components/controller/cases/c16-constants",
+    "rust/parity/components/controller/cases/c18b-constants",
+    "rust/parity/components/controller/cases/c16-prompt",
+    "rust/crates/workflow-controller/tests/functional_review.rs",
+]
+
+# QueryIsolationTest
+# test_a_modified_script_is_refused_and_never_runs, test_a_missing_or_unreadable_script_is_refused | only the queries
+#   of 2.6.0 (D-031); the scripts of a protocol release are compared with the record: sweep-managed-scripts
+# the other tests | tests/workflow_contract.rs, each under its own name; c8-private-copy
+["test_workflow_contract.py::QueryIsolationTest"]
+verdict = "function-covered"
+reason = "the private copy runs exactly the given bytes and nothing planted; that the scripts of 2.6.0 are compared with known digests goes with that release (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-managed-scripts",
+    "rust/crates/workflow-controller/tests/workflow_contract.rs",
+    "rust/parity/components/controller/cases/c8-private-copy",
+]
+
+# GitIsolationTest
+# test_a_hook_that_edits_the_plan_is_refused_where_workflow_drifts,
+#   test_an_fsmonitor_that_edits_the_plan_is_refused_where_workflow_drifts,
+#   test_a_boolean_fsmonitor_a_git_before_2_36_runs_is_refused_where_workflow_drifts | only with the queries of 2.6.0;
+#   the refusals: c8-git-programs, c8-git-fsmonitor
+# test_the_builtin_fsmonitor_is_switched_off | tests/workflow_contract.rs,
+#   an_empty_fsmonitor_or_a_git_from_2_36_leaves_the_answer_workflows; c8-git-fsmonitor
+# the other tests | tests/workflow_contract.rs, each under its own name
+["test_workflow_contract.py::GitIsolationTest"]
+verdict = "function-covered"
+reason = "every program that Git could start is refused or switched off; left out: three tests that show with the queries of 2.6.0 what such a program would change (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c8-git-programs",
+    "rust/parity/components/controller/cases/c8-git-fsmonitor",
+    "rust/crates/workflow-controller/tests/workflow_contract.rs",
+]
+
+# RunnerFailureTest
+# test_a_real_timeout_is_a_query_error_and_leaves_no_private_directory | c8-run-timeouts;
+#   tests/workflow_contract.rs, the_private_directory_is_removed_after_success_failure_and_timeout
+# test_a_failed_private_copy_executes_nothing | tests/workflow_contract.rs, for a file that cannot be written; not
+#   for a directory that cannot be made
+# the other tests | tests/workflow_contract.rs, each under its own name; c8-private-copy
+["test_workflow_contract.py::RunnerFailureTest"]
+verdict = "function-covered"
+reason = "every failure around a run and what stays of it; that the creation of the private directory fails is only reached in Python with a replaced function"
+evidence = [
+    "rust/parity/components/controller/cases/c8-run-timeouts",
+    "rust/crates/workflow-controller/tests/workflow_contract.rs",
+    "rust/parity/components/controller/cases/c8-private-copy",
+]
+
+# RunInPlaceTest
+# test_a_hostile_python3_first_on_the_operators_path_is_not_the_one_run | D-032:
+#   a_python3_of_the_target_on_the_operators_path_is_not_the_one_run in tests/workflow_contract.rs,
+#   c8-python-on-path
+# the other tests | tests/workflow_contract.rs, each under its own name; c8-run-in-place
+["test_workflow_contract.py::RunInPlaceTest"]
+verdict = "function-covered"
+reason = "the start, environment and end of a run in the target; on purpose different: the port has no interpreter of its own, so the first python3 on PATH outside the target runs (D-032)"
+evidence = [
+    "rust/crates/workflow-controller/tests/workflow_contract.rs",
+    "rust/parity/components/controller/cases/c8-python-on-path",
+    "rust/parity/components/controller/cases/c8-run-in-place",
+]
+
+# NativeExecutableHandoffTest
+# test_the_variable_name_and_key_are_the_protocols | c8-private-copy, c8-protocol-keys
+# test_an_inherited_value_is_removed_with_and_without_the_executable | c8-private-copy
+# test_a_failed_create_write_chmod_and_cleanup_each_report_their_step_and_set_nothing | the write:
+#   a_failed_private_copy_executes_nothing in tests/workflow_contract.rs; the removal: c8-private-copy; the other
+#   three are open
+# test_a_python_only_release_or_no_handoff_never_reaches_the_noexec_check | the last two runs of
+#   a_noexec_directory_is_refused_before_the_child_starts, tests/workflow_contract.rs (skipped where no mount
+#   namespace is allowed)
+# test_run_in_place_removes_an_inherited_value_and_sets_none_by_default,
+#   test_run_in_place_sets_the_passed_executable_path_last | tests/workflow_contract.rs,
+#   run_in_place_removes_an_inherited_value_and_sets_the_passed_path
+# test_run_in_place_sets_nothing_when_the_run_fails_to_prepare | open: a replaced function
+# the other tests | tests/workflow_contract.rs, each under its own name
+["test_workflow_contract.py::NativeExecutableHandoffTest"]
+verdict = "function-covered"
+reason = "the copy, its mode, the variable and the check of the file system; failures of the creation, the mode change and the check itself are only reached in Python with replaced functions"
+evidence = [
+    "rust/parity/components/controller/cases/c8-private-copy",
+    "rust/parity/components/controller/cases/c8-protocol-keys",
+    "rust/crates/workflow-controller/tests/workflow_contract.rs",
+]
+
+# OwnershipTagVariableTest
+# every test | tests/sweep.rs
+# -- The releases of the Workflow that the Python repository keeps for its tests
+["test_workflow_contract.py::OwnershipTagVariableTest"]
+verdict = "mirrored"
+reason = "one name for the variable"
+evidence = [
+    "rust/crates/workflow-controller/tests/sweep.rs",
+]
+
+# CheckTest
+["test_workflow_releases.py::CheckTest"]
+verdict = "exempt"
+reason = "checks the copies of old Workflow releases in the Python repository with its tool tools/workflow_releases.py; the port keeps one archive of a release for its cases"
+
+# SyncTest
+["test_workflow_releases.py::SyncTest"]
+verdict = "exempt"
+reason = "the command that copies a Workflow release into the Python repository, tools/workflow_releases.py; the port does not have it"
+
+# ManagerManifestTest
+["test_workflow_releases.py::ManagerManifestTest"]
+verdict = "exempt"
+reason = "compares those copies with a distribution of the Workflow Manager"
+
+# InstalledReleaseTest
+["test_workflow_releases.py::InstalledReleaseTest"]
+verdict = "exempt"
+reason = "checks the Workflow that is installed in the Python repository itself and the copies of its releases; when the port has a repository of its own, that repository needs such a check"
+
+# InstalledReleaseRefusalTest
+# test_an_untouched_installation_is_admitted_and_matches_its_record | c10-managed-admit for the admission
+# test_a_release_without_the_protocol_script_is_refused | c10-managed-versions
+# test_protocol_major_2_is_refused, test_an_unsupported_profile_is_refused | c10-managed-protocol;
+#   tests/managed_repo.rs
+# test_a_modified_file_is_reported_by_name, test_a_missing_file_is_reported_by_name,
+#   test_an_extra_command_file_is_reported_by_name, test_a_changed_mode_is_reported_by_name | the helper of the test
+#   module
+["test_workflow_releases.py::InstalledReleaseRefusalTest"]
+verdict = "function-covered"
+reason = "the admission and its three refusals; the comparison of an installation with its record is a helper of this test module, not of the Controller"
+evidence = [
+    "rust/parity/components/controller/cases/c10-managed-admit",
+    "rust/parity/components/controller/cases/c10-managed-versions",
+    "rust/parity/components/controller/cases/c10-managed-protocol",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+]
+
+# PythonOnlyReleasesUnchangedTest
+# test_every_vendored_release_selects_flat_python_files_only_and_digests_them | c8-protocol-keys,
+#   c8-protocol-script-set, sweep-managed-scripts
+# test_an_inherited_handoff_never_reaches_a_python_only_child | c8-private-copy
+# -- The harnesses
+["test_workflow_releases.py::PythonOnlyReleasesUnchangedTest"]
+verdict = "function-covered"
+reason = "the script set, digests and wording of a release without a native executable, and no inherited handoff; not with the real files of the older releases"
+evidence = [
+    "rust/parity/components/controller/cases/c8-protocol-keys",
+    "rust/parity/components/controller/cases/c8-protocol-script-set",
+    "rust/parity/components/controller/cases/sweep-managed-scripts",
+    "rust/parity/components/controller/cases/c8-private-copy",
+]
+
+# DeclaredFactsTest
+# test_adapter_is_frozen | a static value in Rust
+# the other tests | tests/harness.rs
+["test_harness.py::DeclaredFactsTest"]
+verdict = "mirrored"
+reason = "every declared fact of both adapters, and that there are two; that Python's object cannot be changed is only in Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/harness.rs",
+]
+
+# DeclaredModelsAndEffortsTest
+# test_every_adapter_declares_models_and_efforts | tests/harness.rs
+# the other tests | tests/sweep.rs, a_review_harness_agrees_with_its_adapter
+["test_harness.py::DeclaredModelsAndEffortsTest"]
+verdict = "mirrored"
+reason = "each adapter's models and efforts, and the defaults of a review among them"
+evidence = [
+    "rust/crates/workflow-controller/tests/harness.rs",
+    "rust/crates/workflow-controller/tests/sweep.rs",
+]
+
+# DerivedValuesTest
+# every test | c14-review-texts; tests/harness.rs, derived_registry_values
+["test_harness.py::DerivedValuesTest"]
+verdict = "mirrored"
+reason = "the families by the reviewer's name, and the harness that a record names"
+evidence = [
+    "rust/parity/components/controller/cases/c14-review-texts",
+    "rust/crates/workflow-controller/tests/harness.rs",
+]
+
+# PinnedDeclarationsTest
+# every test | tests/sweep.rs, a_review_harness_agrees_with_its_adapter and test_worker_declarations
+["test_harness.py::PinnedDeclarationsTest"]
+verdict = "mirrored"
+reason = "the reviewers, families, pinned versions and the worker are the adapters'"
+evidence = [
+    "rust/crates/workflow-controller/tests/sweep.rs",
+]
+
+# BuildVerificationTest
+# test_every_declared_command_is_a_controller_command | tests/harness.rs for the names, c23a-help-top-80 for the
+#   commands
+# test_the_claude_command_is_the_one_the_refusal_names | c16b-identity
+# test_nothing_else_under_controller_reads_the_field, test_the_command_admits_the_functional_tester_launch_only | only
+#   in Python: the text of its source; c17d-tester-selection for the one use
+# -- The launches of a review
+["test_harness.py::BuildVerificationTest"]
+verdict = "function-covered"
+reason = "the commands of both adapters exist, and the refusal names Claude's; two tests search the Python source for who reads the recorded builds"
+evidence = [
+    "rust/crates/workflow-controller/tests/harness.rs",
+    "rust/parity/components/controller/cases/c23a-help-top-80",
+    "rust/parity/components/controller/cases/c16b-identity",
+    "rust/parity/components/controller/cases/c17d-tester-selection",
+]
+
+# CaptureContractTest
+# test_every_capture_digest_is_the_one_the_readme_records | a check of the recorded files
+# test_the_command_line_is_the_captured_recommended_run | c17b-argv
+# test_the_environment_is_the_captured_one | c17b-attempt, c17d-claude
+# test_the_init_event_of_the_captured_runs_passes_the_boundary_check,
+#   test_the_uncontrolled_runs_fail_the_boundary_check_by_name | c17b-init
+# test_the_captured_result_shapes_are_the_ones_the_parser_reads | c17b-stream
+["test_review_claude.py::CaptureContractTest"]
+verdict = "function-covered"
+reason = "the command line, the environment, the check of the init event and the reading of the stream; the recorded files of the Python repository are not read by the port"
+evidence = [
+    "rust/parity/components/controller/cases/c17b-argv",
+    "rust/parity/components/controller/cases/c17b-attempt",
+    "rust/parity/components/controller/cases/c17d-claude",
+    "rust/parity/components/controller/cases/c17b-init",
+    "rust/parity/components/controller/cases/c17b-stream",
+]
+
+# FakeLaunchTest
+# test_an_exact_verdict_is_returned_and_the_job_files_are_gone,
+#   test_the_child_gets_exactly_the_captured_environment_and_command,
+#   test_the_disposable_copy_holds_no_dot_git_of_the_real_repository,
+#   test_project_hooks_and_mcp_files_are_stripped_and_never_loaded | c17d-claude
+# test_the_fake_does_load_a_hook_and_a_server_when_the_flags_are_missing | a test of the fake
+# test_the_boundary_in_the_init_event_voids_the_review | c17b-init for each key, c17d-claude-ends for the review
+# test_the_reported_cost_and_tokens_survive_an_init_refusal,
+#   test_the_reported_cost_and_tokens_survive_a_missing_init_refusal | c17d-claude-ends, c21e-review-evidence
+# test_a_wrong_family_verdict_is_a_mismatch_then_retried_once,
+#   test_the_first_reading_of_each_window_survives_the_header_retry,
+#   test_the_cost_and_tokens_of_each_attempt_are_summed | c17d-claude-header, c17a-headers
+# test_a_run_with_no_result_adds_nothing_and_an_unreadable_figure_stays_unknown,
+#   test_a_figure_only_the_running_total_has_becomes_unknown | c17b-figures
+# test_a_revise_and_a_block_verdict_are_returned_as_they_are, test_a_limit_result_is_a_limit_and_the_reading_is_full,
+#   test_an_api_error_is_a_failure_with_its_text_and_an_empty_result_is_empty,
+#   test_a_deadline_kills_the_run_and_the_job_is_settled, test_a_not_logged_in_run_is_a_failure_not_a_verdict,
+#   test_the_real_repository_and_the_state_are_guarded_before_and_after | c17d-claude-ends
+# test_the_credential_is_copied_in_private_and_back_only_when_it_changed | c17d-claude, c17d-claude-ends
+# test_an_operator_file_changed_during_the_run_is_not_overwritten | c17a-copy-back for both harnesses,
+#   c17d-codex-settled in a whole review
+# test_a_missing_credential_file_refuses_before_anything_runs | c17d-claude-refused
+# test_a_job_directory_left_by_a_crash_is_swept_with_its_claude_home | c17a-settle, c17e-sweep
+["test_review_claude.py::FakeLaunchTest"]
+verdict = "mirrored"
+reason = "whole reviews with a fake Claude; one test is of the fake of Python's tests"
+evidence = [
+    "rust/parity/components/controller/cases/c17d-claude",
+    "rust/parity/components/controller/cases/c17b-init",
+    "rust/parity/components/controller/cases/c17d-claude-ends",
+    "rust/parity/components/controller/cases/c21e-review-evidence",
+    "rust/parity/components/controller/cases/c17d-claude-header",
+    "rust/parity/components/controller/cases/c17a-headers",
+    "rust/parity/components/controller/cases/c17b-figures",
+    "rust/parity/components/controller/cases/c17a-copy-back",
+    "rust/parity/components/controller/cases/c17d-codex-settled",
+    "rust/parity/components/controller/cases/c17d-claude-refused",
+    "rust/parity/components/controller/cases/c17a-settle",
+    "rust/parity/components/controller/cases/c17e-sweep",
+]
+
+# FakeLaunchTest
+# test_an_exact_verdict_is_returned_and_the_job_files_are_gone,
+#   test_every_invocation_gets_exactly_the_allowlisted_environment_and_the_minimal_home,
+#   test_inherited_servers_hooks_notify_and_profiles_are_never_run, test_browser_and_computer_use_are_unavailable,
+#   test_the_private_tmpdir_is_the_only_extra_writable_root, test_the_implementation_stage_uses_its_own_values |
+#   c17d-codex: the checks, command, environment, home and prompt of each program that runs
+# test_the_same_servers_do_run_when_the_launch_uses_the_operators_home | a test of the fake
+# test_a_system_or_managed_layer_with_content_refuses_and_nothing_runs, test_an_empty_outside_layer_does_not_refuse,
+#   test_a_feature_not_in_the_allowlist_stops_the_launch, test_a_non_empty_mcp_list_stops_the_launch,
+#   test_a_missing_credential_file_refuses_the_launch, test_codex_written_state_does_not_refuse_the_retry |
+#   c17d-codex-refused
+# test_a_managed_layer_is_caught_by_the_composed_values_check, test_each_managed_override_in_turn_is_refused |
+#   c17d-codex-composed, c17a-effective, c17a-layers
+# test_a_composing_command_that_fails_or_answers_nothing_does_not_launch,
+#   test_the_production_composing_command_speaks_json_rpc_and_returns_layers | c17d-codex-composed
+# test_the_composing_command_keeps_stdin_open_until_config_read_is_answered | c17b-conversation
+# test_the_composing_command_deadline_holds_when_the_server_never_answers | c17d-codex-deadline
+# test_a_write_outside_the_working_roots_is_blocked_by_the_fake_and_recorded | blocked by the fake; the sandbox
+#   settings that block it: c17a-argv, c17a-effective
+# test_the_runtime_directory_inside_an_unignored_worktree_is_not_a_change,
+#   test_a_relative_binary_path_survives_the_change_of_directory,
+#   test_the_operators_brief_reaches_the_prompt_of_the_first_attempt_and_the_retry | sweep-review-brief
+# test_an_unlisted_state_entry_refuses_the_next_launch_by_name,
+#   test_a_transient_file_in_the_home_is_removed_once_and_the_review_goes_on, test_a_second_refusal_raises,
+#   test_nothing_but_an_unexpected_plain_file_is_retried | c17d-codex-home, c17a-check-home
+# test_a_refusal_of_another_check_or_a_claude_harness_is_not_retried | c17d-codex-refused, c17d-claude-header
+# test_a_wrong_id_gets_one_retry_with_the_exact_values,
+#   test_a_second_mismatch_ends_the_job_with_the_diff_and_ingests_nothing,
+#   test_a_header_retry_that_changes_the_status_is_not_ingested, test_a_header_retry_with_the_same_status_is_ingested,
+#   test_a_first_verdict_without_a_status_leaves_the_retry_free_to_say_any | c17d-codex-header
+# test_a_verdict_file_that_cannot_be_written_is_not_named | c17d-codex-settled, c17d-verdicts
+# test_no_verdict_a_limit_and_a_failure_are_told_apart,
+#   test_a_limit_is_read_from_the_rollout_never_from_the_transcript, test_a_limit_in_a_sub_agent_rollout_counts,
+#   test_a_sub_agent_spawn_is_detected_with_its_usage_and_a_retry_is_not_one,
+#   test_the_end_readings_come_from_the_jobs_own_home_and_the_sessions_stay | c17d-codex-ends, c17b-rollouts
+# test_the_rollout_limit_classification_over_the_captured_shapes | c17b-limit-error
+# test_every_verdict_obtained_is_recorded_with_its_digest_status_and_disposition | c17d-codex-header, c17d-codex-ends
+# test_the_prompt_discourages_spawning_sub_agents | c17a-prompts
+# test_the_pinned_trust_override_keeps_config_toml_unchanged_across_the_retry,
+#   test_the_bundled_skills_override_keeps_skills_out_of_the_home | c17a-argv for the overrides, c17d-codex-home for a
+#   changed config.toml and a skill in the home
+# test_a_failing_clean_up_step_neither_skips_the_next_nor_replaces_an_exception_in_flight | tests/review_launch.rs
+# test_a_hung_review_is_killed_at_the_deadline_with_its_descendants | c17d-codex-deadline; tests/review_launch.rs,
+#   a_deadline_ends_the_descendants
+# test_a_sandbox_escape_into_the_real_worktree_voids_the_verdict, test_a_state_identity_change_voids_the_verdict |
+#   c17d-codex-changed
+# test_git_commands_the_reviewer_runs_cannot_move_the_real_refs | c17d-codex-ends
+# test_a_refreshed_credential_is_written_back_and_the_working_copy_deleted,
+#   test_an_operator_file_changed_meanwhile_is_left_alone,
+#   test_a_verdict_file_left_unretained_is_kept_before_the_job_is_settled,
+#   test_a_resumed_run_keeps_an_earlier_retained_verdict_and_the_pending_one | c17d-codex-settled
+# test_an_interruption_right_after_the_verdict_is_read_keeps_it | tests/review_launch.rs,
+#   a_ctrl_c_at_any_check_keeps_the_verdict_and_removes_the_credentials
+# test_retaining_never_replaces_an_existing_verdict_file | c17d-verdicts
+# test_an_unregistered_harness_never_starts_anything | c17d-codex-refused, c17d-verdicts
+["test_review.py::FakeLaunchTest"]
+verdict = "mirrored"
+reason = "whole reviews with a fake Codex; left out: one test of the fake of Python's tests, and what that fake blocks itself"
+evidence = [
+    "rust/parity/components/controller/cases/c17d-codex",
+    "rust/parity/components/controller/cases/c17d-codex-refused",
+    "rust/parity/components/controller/cases/c17d-codex-composed",
+    "rust/parity/components/controller/cases/c17a-effective",
+    "rust/parity/components/controller/cases/c17a-layers",
+    "rust/parity/components/controller/cases/c17b-conversation",
+    "rust/parity/components/controller/cases/c17d-codex-deadline",
+    "rust/parity/components/controller/cases/c17a-argv",
+    "rust/parity/components/controller/cases/sweep-review-brief",
+    "rust/parity/components/controller/cases/c17d-codex-home",
+    "rust/parity/components/controller/cases/c17a-check-home",
+    "rust/parity/components/controller/cases/c17d-claude-header",
+    "rust/parity/components/controller/cases/c17d-codex-header",
+    "rust/parity/components/controller/cases/c17d-codex-settled",
+    "rust/parity/components/controller/cases/c17d-verdicts",
+    "rust/parity/components/controller/cases/c17d-codex-ends",
+    "rust/parity/components/controller/cases/c17b-rollouts",
+    "rust/parity/components/controller/cases/c17b-limit-error",
+    "rust/parity/components/controller/cases/c17a-prompts",
+    "rust/crates/workflow-controller/tests/review_launch.rs",
+    "rust/parity/components/controller/cases/c17d-codex-changed",
+]
+
+# -- The evidence of a work item. All of `controller/evidence.py` but the four functions of the c9-* cases runs only for
+# Workflow 2.5.1 and 2.6.0: `job.py` leaves it out for a target of the protocol (`_capture_pre_state`), and the
+# conditions of a job's end that use it belong to its table for those releases.
+
+# ProvenanceBlockTest
+["test_evidence.py::ProvenanceBlockTest"]
+verdict = "dropped"
+reason = "3 tests of the head of a bundle, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ReadFeedbackFieldsRealArtifactShapeTest
+["test_evidence.py::ReadFeedbackFieldsRealArtifactShapeTest"]
+verdict = "dropped"
+reason = "1 test of the fields of a feedback file, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# BundleDirResolutionTest
+["test_evidence.py::BundleDirResolutionTest"]
+verdict = "dropped"
+reason = "3 tests of the folder of a bundle, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# FeedbackDirResolutionTest
+["test_evidence.py::FeedbackDirResolutionTest"]
+verdict = "dropped"
+reason = "3 tests of the folder of the feedback, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# RejectedMarkerTest
+["test_evidence.py::RejectedMarkerTest"]
+verdict = "dropped"
+reason = "3 tests of the mark of a rejected bundle, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ReadManifestFieldsTest
+["test_evidence.py::ReadManifestFieldsTest"]
+verdict = "dropped"
+reason = "3 tests of the manifest of a bundle, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# PlanBundleCoherenceTest
+["test_evidence.py::PlanBundleCoherenceTest"]
+verdict = "dropped"
+reason = "11 tests of whether the bundle of a plan is whole, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ImplementationStageManifestLabelsTest
+["test_evidence.py::ImplementationStageManifestLabelsTest"]
+verdict = "dropped"
+reason = "2 tests of the manifest of an implementation, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ImplementationBundleCoherenceTest
+["test_evidence.py::ImplementationBundleCoherenceTest"]
+verdict = "dropped"
+reason = "19 tests of whether the bundle of an implementation is whole, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ReadReviewRequestFieldsTest
+["test_evidence.py::ReadReviewRequestFieldsTest"]
+verdict = "dropped"
+reason = "4 tests of the request of a review, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ReadImplementationReviewLedgerTest
+["test_evidence.py::ReadImplementationReviewLedgerTest"]
+verdict = "dropped"
+reason = "4 tests of the ledger of the implementation reviews, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# GenerationRecordViewTest
+["test_evidence.py::GenerationRecordViewTest"]
+verdict = "dropped"
+reason = "10 tests of the record of a bundle, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ManualImplementationStageAdmissibilityTest
+["test_evidence.py::ManualImplementationStageAdmissibilityTest"]
+verdict = "dropped"
+reason = "8 tests of when a manual review may be recorded, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ApplyImplementationReviewAdmissibilityTest
+["test_evidence.py::ApplyImplementationReviewAdmissibilityTest"]
+verdict = "dropped"
+reason = "5 tests of when a review may be applied, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ImplementationGeneratorStageTest
+["test_evidence.py::ImplementationGeneratorStageTest"]
+verdict = "dropped"
+reason = "5 tests of the stages that the generator takes, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ImplementationBundleRecoveryGateTest
+["test_evidence.py::ImplementationBundleRecoveryGateTest"]
+verdict = "dropped"
+reason = "8 tests of the gate for a bundle that is not whole, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ApplyingReviewFeedbackAutomaticPathTest
+["test_evidence.py::ApplyingReviewFeedbackAutomaticPathTest"]
+verdict = "dropped"
+reason = "10 tests of the choice while a review is applied, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# PendingReviewStageWriteAddendumTest
+["test_evidence.py::PendingReviewStageWriteAddendumTest"]
+verdict = "dropped"
+reason = "3 tests of a note for a worker that applies a review, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# WorkflowQueryFeedbackPathTest
+["test_evidence.py::WorkflowQueryFeedbackPathTest"]
+verdict = "dropped"
+reason = "7 tests of the feedback path that 2.6.0 answers, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# PublicationStatusReadyPhaseRealTest
+["test_evidence.py::PublicationStatusReadyPhaseRealTest"]
+verdict = "dropped"
+reason = "9 tests of the publication status that 2.6.0 answers, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# PublicationStatusNonReadyPhaseRealTest
+["test_evidence.py::PublicationStatusNonReadyPhaseRealTest"]
+verdict = "dropped"
+reason = "7 tests of the publication status that 2.6.0 answers, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# ContentDriftedRealTest
+["test_evidence.py::ContentDriftedRealTest"]
+verdict = "dropped"
+reason = "2 tests of a changed plan by the publication status of 2.6.0, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# PublicationQueryFailureRealTest
+["test_evidence.py::PublicationQueryFailureRealTest"]
+verdict = "dropped"
+reason = "1 test of a failed publication query of 2.6.0, which the Controller itself reads only for Workflow 2.5.1 and 2.6.0 (D-031)"
+
+# UncommittedImplementationStateGateTest
+# test_it_replaces_only_a_launching_selection | only the choice for the older releases; the gate of the port:
+#   c10-decision-committed
+# test_a_committed_durable_state_still_selects_milestone_implement, test_an_uncommitted_checkpoint_completion_gates,
+#   test_an_uncommitted_self_review_transition_gates | tests/evidence.rs: a_committed_durable_state_has_no_facts,
+#   an_uncommitted_checkpoint_completion, an_uncommitted_self_review_transition; c9-uncommitted,
+#   c10-decision-committed
+# the other tests | tests/evidence.rs, each under its own name; c9-uncommitted
+# -- The phases and the choice by them
+["test_evidence.py::UncommittedImplementationStateGateTest"]
+verdict = "function-covered"
+reason = "the facts of each scene and the gate that shows them for a protocol target; the choice of `evidence.decide` that the tests ask is not ported (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c10-decision-committed",
+    "rust/crates/workflow-controller/tests/evidence.rs",
+    "rust/parity/components/controller/cases/c9-uncommitted",
+]
+
+# KnownPhaseSetTest
+# every test | tests/decision.rs; c6d-tables
+["test_decision.py::KnownPhaseSetTest"]
+verdict = "mirrored"
+reason = "the twenty phases; that both Python modules share one object is only in Python, the port has one list"
+evidence = [
+    "rust/crates/workflow-controller/tests/decision.rs",
+    "rust/parity/components/controller/cases/c6d-tables",
+]
+
+# Revision64PhaseWideningTest
+# test_awaiting_local_implementation_review_is_automatic_with_a_coherent_bundle_and_gated_without | only
+#   `evidence.decide` (D-031); the table: c6d-decide-awaiting-local-implementation-review
+# test_amending_plan_is_declined_naming_milestone_plan | c6d-decide-amending-plan
+# test_awaiting_manual_external_implementation_review_is_a_gate_not_declined |
+#   c6d-decide-awaiting-manual-external-implementation-review
+# test_all_three_are_members_of_known_phases_and_report_only | c6d-tables, c6d-uniform-reason; not the handlers of
+#   `evidence`
+["test_decision.py::Revision64PhaseWideningTest"]
+verdict = "function-covered"
+reason = "what each of the three phases answers by the table; the bundle gate and the handlers of `evidence` are not ported (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c6d-decide-awaiting-local-implementation-review",
+    "rust/parity/components/controller/cases/c6d-decide-amending-plan",
+    "rust/parity/components/controller/cases/c6d-decide-awaiting-manual-external-implementation-review",
+    "rust/parity/components/controller/cases/c6d-tables",
+    "rust/parity/components/controller/cases/c6d-uniform-reason",
+]
+
+# AutomaticTriplesTest
+# test_equal_to_the_expected_outcome_keys_in_both_directions | c6d-tables: the same triples; the other table is only
+#   for the older releases
+# the other tests | tests/decision.rs
+["test_decision.py::AutomaticTriplesTest"]
+verdict = "function-covered"
+reason = "the triples are Python's, and name only commands that may be launched; the table of outcomes that one test compares with is not ported (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c6d-tables",
+    "rust/crates/workflow-controller/tests/decision.rs",
+]
+
+# DispatchRuleTest
+# test_removing_a_triple_turns_the_same_decision_into_a_decline,
+#   test_removing_the_bootstrap_triple_declines_the_bootstrap_too | only in Python: a replaced table; a pair without a
+#   triple: c6d-apply-rule
+# test_the_former_interim_phases_classify_by_the_rule_alone | c6d-classify, c6d-tables
+# test_the_uniform_reason_names_the_phase_version_and_command | c6d-uniform-reason
+# test_a_gate_or_no_action_decision_passes_through_the_rule_unchanged | c6d-apply-rule; tests/decision.rs
+["test_decision.py::DispatchRuleTest"]
+verdict = "function-covered"
+reason = "the rule for every phase, version and command, and the reason; two tests take a triple out of the table while the program runs, which is only in Python"
+evidence = [
+    "rust/parity/components/controller/cases/c6d-apply-rule",
+    "rust/parity/components/controller/cases/c6d-classify",
+    "rust/parity/components/controller/cases/c6d-tables",
+    "rust/parity/components/controller/cases/c6d-uniform-reason",
+    "rust/crates/workflow-controller/tests/decision.rs",
+]
+
+# DecideNoWorkItemTest
+# test_an_explicit_base_names_the_one_argument_form | c6d-no-work-item
+# test_target_state_re_exports_the_same_canonical_sentinel | the port has one constant; tests/target_state.rs
+# the other tests | tests/decision.rs, c6d-no-work-item
+["test_decision.py::DecideNoWorkItemTest"]
+verdict = "mirrored"
+reason = "the start without a work item, with and without a base; that both Python modules share one object is only in Python"
+evidence = [
+    "rust/parity/components/controller/cases/c6d-no-work-item",
+    "rust/crates/workflow-controller/tests/target_state.rs",
+    "rust/crates/workflow-controller/tests/decision.rs",
+]
+
+# NoMilestonePlanAtPlanReviewReadyPhaseTest
+# test_the_ready_phases_are_workflow_2_6_0_s, test_no_decision_at_a_ready_phase_dispatches_or_advertises_it | only
+#   Workflow 2.6.0 and `evidence.decide` (D-031)
+# the other tests | tests/decision.rs; c6d-tables, c6d-decide-awaiting-local-plan-review,
+#   c6d-decide-awaiting-manual-external-plan-review, c6d-decide-awaiting-plan-approval
+["test_decision.py::NoMilestonePlanAtPlanReviewReadyPhaseTest"]
+verdict = "function-covered"
+reason = "no triple and no answer of the table names the command at these phases; the phases of 2.6.0 and the recorded choices of `evidence` are not ported (D-031)"
+evidence = [
+    "rust/crates/workflow-controller/tests/decision.rs",
+    "rust/parity/components/controller/cases/c6d-tables",
+    "rust/parity/components/controller/cases/c6d-decide-awaiting-local-plan-review",
+    "rust/parity/components/controller/cases/c6d-decide-awaiting-manual-external-plan-review",
+    "rust/parity/components/controller/cases/c6d-decide-awaiting-plan-approval",
+]
+
+# PerPhaseSetRemovalTest
+["test_decision.py::PerPhaseSetRemovalTest"]
+verdict = "exempt"
+reason = "checks that names which were deleted from the Python source stay deleted; the port never had them"
+
+# InterimSetRemovalTest
+# -- The protocol of the Workflow
+["test_decision.py::InterimSetRemovalTest"]
+verdict = "exempt"
+reason = "checks that a name which was deleted from the Python source stays deleted; the port never had it"
+
+# ActionTableTest
+# test_the_table_agrees_with_what_describe_lists_and_names_no_user_only_command,
+#   test_the_validations_agree_with_the_2_12_0_catalogue, test_pr_apply_review_agrees_with_the_2_12_0_catalogue |
+#   c10-decision-tables: the table is Python's; not compared with a catalogue
+# test_inspect_advises_of_listed_ids_this_release_does_not_know_and_never_refuses | c10-decision-tables,
+#   c23b-inspect-target
+# test_the_repository_line_says_managed_files_only_when_the_native_executable_is_counted | c8-protocol-keys for the
+#   word, c23b-inspect-items for the line
+# test_the_two_new_roles_are_routed_and_the_legacy_command_map_is_untouched | tests/routing.rs, tests/sweep.rs;
+#   c6d-tables
+# test_a_protocol_job_is_launched_as_a_fresh_session | c21e-worker-route, c21m-step-claude for the command line
+# the other tests | tests/protocol_decision.rs, each under its own name
+["test_protocol_decision.py::ActionTableTest"]
+verdict = "function-covered"
+reason = "the table of the actions and every answer to it; the tests that compare the table with the catalogues of Workflow 2.7.0 and 2.12.0 have no counterpart, a whole step with the real 2.29.22 is in c21m-step-claude"
+evidence = [
+    "rust/parity/components/controller/cases/c10-decision-tables",
+    "rust/parity/components/controller/cases/c23b-inspect-target",
+    "rust/parity/components/controller/cases/c8-protocol-keys",
+    "rust/parity/components/controller/cases/c23b-inspect-items",
+    "rust/crates/workflow-controller/tests/routing.rs",
+    "rust/crates/workflow-controller/tests/sweep.rs",
+    "rust/parity/components/controller/cases/c6d-tables",
+    "rust/parity/components/controller/cases/c21e-worker-route",
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/crates/workflow-controller/tests/protocol_decision.rs",
+]
+
+# JobWiringTest
+# test_a_protocol_step_decides_through_the_workflow_and_reconciles_its_worker | c21m-step-claude
+# test_plan_start_is_the_bare_command_and_its_document_reconciles | c21m-plan-start
+# test_a_blocked_mismatch_records_a_gate_and_spawns_no_worker | c21m-step-not-started
+# test_an_unhealthy_verify_is_a_gate_naming_each_failing_check_and_launches_nothing | c10-decision-preflight,
+#   c21e-current, c21d-derive-gates, c23b-explain-failures
+# test_a_warn_check_does_not_stop_a_step_and_is_recorded_in_the_job | c21e-current
+# test_a_protocol_worker_is_routed_by_its_route_key | c21e-worker-route
+# test_explain_shows_the_workflows_row_disposition_and_action | c23b-explain-decisions
+# test_explain_applies_the_loop_guard_step_applies | c21e-loop-guard, c23b-explain-bounds
+# test_explain_applies_the_review_round_cap_with_the_settings_cap | c21e-split-caps, c23b-explain-bounds
+# test_a_legacy_explain_has_no_protocol_key | only the older releases (D-031)
+["test_protocol_decision.py::JobWiringTest"]
+verdict = "function-covered"
+reason = "the step and `explain` for a target of the protocol, from the decision to the worker; one test is of the older releases (D-031), and the repositories are of 2.29.22 or a stand-in, not of 2.7.0"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/parity/components/controller/cases/c21m-plan-start",
+    "rust/parity/components/controller/cases/c21m-step-not-started",
+    "rust/parity/components/controller/cases/c10-decision-preflight",
+    "rust/parity/components/controller/cases/c21e-current",
+    "rust/parity/components/controller/cases/c21d-derive-gates",
+    "rust/parity/components/controller/cases/c23b-explain-failures",
+    "rust/parity/components/controller/cases/c21e-worker-route",
+    "rust/parity/components/controller/cases/c23b-explain-decisions",
+    "rust/parity/components/controller/cases/c21e-loop-guard",
+    "rust/parity/components/controller/cases/c23b-explain-bounds",
+    "rust/parity/components/controller/cases/c21e-split-caps",
+]
+
+# VendoredSchemaTest
+# test_the_package_copy_is_the_published_schema, test_the_eight_protocol_1_2_action_ids_are_catalogue_members,
+#   test_status_accepts_warn_and_an_unlisted_value_is_advisory | tests/sweep.rs, the_schema_is_the_published_one
+# test_only_the_protocol_client_names_record_external_result, test_the_schema_is_packaged | only in Python: the text
+#   of its source and its package
+# the other tests | tests/protocol_schema.rs
+["test_protocol_schema.py::VendoredSchemaTest"]
+verdict = "function-covered"
+reason = "the schema is the published one, its open lists and the known actions; left out: two checks of the Python source and its packaging"
+evidence = [
+    "rust/crates/workflow-controller/tests/sweep.rs",
+    "rust/crates/workflow-controller/tests/protocol_schema.rs",
+]
+
+# ValidationTest
+# test_the_decision_is_kept_as_received | c8-protocol-operations
+# the other tests | tests/protocol_schema.rs, tests/protocol_decision.rs, each under its own name
+["test_protocol_schema.py::ValidationTest"]
+verdict = "mirrored"
+reason = "what the schema refuses and what it lets through"
+evidence = [
+    "rust/parity/components/controller/cases/c8-protocol-operations",
+    "rust/crates/workflow-controller/tests/protocol_schema.rs",
+    "rust/crates/workflow-controller/tests/protocol_decision.rs",
+]
+
+# EquivalenceTest
+["test_protocol_equivalence.py::EquivalenceTest"]
+verdict = "dropped"
+reason = "12 tests of the recorded differences between the Workflow's decision and `evidence.decide`, the choice for Workflow 2.5.1 and 2.6.0, which is not ported (D-031)"
+
+# NonObservableNotesTest
+# every test | c10-decision-gate, c10-decision-dispositions, c23b-explain-decisions
+["test_protocol_equivalence.py::NonObservableNotesTest"]
+verdict = "function-covered"
+reason = "a blocked answer's gate carries the Workflow's code, text, remedy and alternatives; not with the real scripts of a release in these two states"
+evidence = [
+    "rust/parity/components/controller/cases/c10-decision-gate",
+    "rust/parity/components/controller/cases/c10-decision-dispositions",
+    "rust/parity/components/controller/cases/c23b-explain-decisions",
+]
+
+# NativeExecutableScriptSetTest
+# test_an_entry_that_is_not_an_object_is_invalid | sweep-native-executable, c8-protocol-script-set
+# test_a_missing_file_symlink_directory_and_unreadable_file_keep_the_modified_refusal,
+#   test_run_and_identity_refuse_an_in_place_edit_with_the_record_unchanged,
+#   test_the_read_only_readers_report_the_observed_digest,
+#   test_the_read_only_readers_still_return_none_for_read_errors | sweep-native-executable
+# test_a_release_without_the_executable_is_unchanged | c8-protocol-script-set, c8-protocol-keys
+# test_a_noexec_private_directory_is_a_protocol_refusal_before_anything_runs | the refusal of the runner:
+#   tests/workflow_contract.rs, a_noexec_directory_is_refused_before_the_child_starts; its wording as one of the
+#   protocol is only read
+# test_an_invalid_record_entry_does_not_stop_the_read_only_readers | c8-protocol-script-set
+# the other tests | tests/protocol.rs, each under its own name
+["test_protocol.py::NativeExecutableScriptSetTest"]
+verdict = "function-covered"
+reason = "the native executable among the installed scripts, for the run and for every reader; a read error in the middle of a file, and the file system without execution at this level, are only reached in Python with replaced functions"
+evidence = [
+    "rust/parity/components/controller/cases/sweep-native-executable",
+    "rust/parity/components/controller/cases/c8-protocol-script-set",
+    "rust/parity/components/controller/cases/c8-protocol-keys",
+    "rust/crates/workflow-controller/tests/workflow_contract.rs",
+    "rust/crates/workflow-controller/tests/protocol.rs",
+]
+
+# -- The classes that were left of the smaller modules. Elsewhere are:
+# - test_version_authority.py::SingleAuthorityTest: in guards.toml.
+# - test_hints_parse.py::HintsParseTest and test_usage_limit_mid_job.py::InterruptedJobMappingTest, ::MidJobHoldTest: in c23d.toml.
+
+# MergeTest
+# test_the_exact_argv_and_no_re_read, test_a_short_head_is_a_caller_error_and_sends_nothing | c5-forge-merge
+# test_a_lost_reply_is_undecidable_but_the_merge_happened | c5-forge-merge, tests/forge.rs,
+#   a_failed_merge_says_nothing_about_the_pull_request
+# the other tests | none: the fake GitHub of the Python suite (it refuses, merges, lags); what the Controller does
+#   with such answers is in c15b-merge-gates and c15b-merge-refused
+["test_forge.py::MergeTest"]
+verdict = "function-covered"
+reason = "the merge command and its undecidable ends; the other tests are about Python's own model of GitHub, which the port does not have"
+evidence = [
+    "rust/parity/components/controller/cases/c5-forge-merge",
+    "rust/crates/workflow-controller/tests/forge.rs",
+    "rust/parity/components/controller/cases/c15b-merge-gates",
+    "rust/parity/components/controller/cases/c15b-merge-refused",
+]
+
+# LaggingAgreementTest
+# test_the_decision_matches_the_release | c5-claims-lagging, c5-claims-lagging-shared, tests/checkpoint_claims.rs,
+#   a_lagging_worktree_decides_as_expected
+["test_checkpoint_claims.py::LaggingAgreementTest"]
+verdict = "function-covered"
+reason = "the decision about a lagging worktree equals Python's; the Workflow's own _lagging_checks is not asked, as the class asks release 2.6.0 (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c5-claims-lagging",
+    "rust/parity/components/controller/cases/c5-claims-lagging-shared",
+    "rust/crates/workflow-controller/tests/checkpoint_claims.rs",
+]
+
+# PinTest
+# every test | guards-claims, c5-claims-constants, tests/checkpoint_claims.rs, the_copied_layout_is_the_one_of_the_ported_workflow
+["test_checkpoint_claims.py::PinTest"]
+verdict = "function-covered"
+reason = "the names, paths and digests are those of the published scripts of 2.29.22; the Python test uses 2.6.0, which stays open"
+evidence = [
+    "rust/parity/components/controller/cases/guards-claims",
+    "rust/parity/components/controller/cases/c5-claims-constants",
+    "rust/crates/workflow-controller/tests/checkpoint_claims.rs",
+]
+
+# PriceTableTest
+# every test | tests/usage_record.rs, tests/sweep.rs, the_default_models_of_reviews_and_probes_have_a_price
+["test_usage_record.py::PriceTableTest"]
+verdict = "mirrored"
+reason = "every test under its own name; the default models of reviews and probes come from their Rust modules. Left out: the declaration as data of a Python package"
+evidence = [
+    "rust/crates/workflow-controller/tests/usage_record.rs",
+    "rust/crates/workflow-controller/tests/sweep.rs",
+]
+
+# ReferencePolicyTest
+# test_the_reference_file_validates, test_the_reference_version_source_reads_this_repositorys_pyproject |
+#   tests/repo_policy.rs, the test of the same name
+# the other tests | none: documents of the Python repository
+["test_repo_policy.py::ReferencePolicyTest"]
+verdict = "function-covered"
+reason = "the reference policy is read as by Python; two tests compare that file and two texts of the test suite with plan documents of the Python repository"
+evidence = [
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+# AutoMergePolicyTest
+# test_the_predicates_read_the_binding_snapshot | tests/sweep.rs, the test of the same name; c15b-policy-snapshot,
+#   c15b-merge-gates
+# the other tests | tests/repo_policy.rs, the test of the same name
+["test_repo_policy.py::AutoMergePolicyTest"]
+verdict = "mirrored"
+reason = "the key, its rules and the two predicates that read the snapshot of a binding"
+evidence = [
+    "rust/crates/workflow-controller/tests/sweep.rs",
+    "rust/parity/components/controller/cases/c15b-policy-snapshot",
+    "rust/parity/components/controller/cases/c15b-merge-gates",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+# RouteArgvTest
+# test_without_a_route_the_argv_is_the_streaming_form_with_no_prompt_argument,
+#   test_model_effort_the_note_and_the_disallow_list_last, test_each_flag_is_independent,
+#   test_the_argv_is_the_production_argv_cp1_captured, test_the_branch_guard_rules_stay_one_last_element |
+#   c13-worker-argv, tests/worker_launch.rs, the_worker_gets_the_whole_command_line
+# test_every_routes_disallow_list_ends_with_the_unownable_tools | c6a-tables (the route of each role), c6a-tools-0-0,
+#   c6a-tools-0-1, c6a-tools-1-0, c6a-tools-1-1
+# test_every_resolved_route_reaches_the_argv_with_no_session_reuse_flag | c6a-tables, c13-worker-argv,
+#   c21e-worker-route; every role under each set of options: tests/routing.rs, the test of the same name
+# test_the_launch_source_passes_no_session_reuse_flag | c21m-step-claude (the whole command line of a job)
+["test_worker.py::RouteArgvTest"]
+verdict = "mirrored"
+reason = "the command line for each option, the denied tools of every role, and what a started worker gets. Left out: the scan of the Python source for flags; no case has such a flag"
+evidence = [
+    "rust/parity/components/controller/cases/c13-worker-argv",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+    "rust/parity/components/controller/cases/c6a-tables",
+    "rust/parity/components/controller/cases/c6a-tools-0-0",
+    "rust/parity/components/controller/cases/c6a-tools-0-1",
+    "rust/parity/components/controller/cases/c6a-tools-1-0",
+    "rust/parity/components/controller/cases/c6a-tools-1-1",
+    "rust/parity/components/controller/cases/c21e-worker-route",
+    "rust/parity/components/controller/cases/c21m-step-claude",
+    "rust/crates/workflow-controller/tests/routing.rs",
+]
+
+# UserOnlySpellingTest
+# test_every_name_is_refused_in_every_spelling | c13-user-only-refused
+# test_launch_starts_no_process_for_any_spelling | tests/worker_launch.rs, the test of the same name
+# test_a_name_inside_a_longer_word_or_path_is_not_refused | c13-user-only-accepted
+# test_the_fixed_corpus_agrees_with_the_reference_rule | sweep-worker-tasks
+# test_tokens_drop_empty_pieces_and_keep_path_dots | c13-task-tokens
+["test_worker.py::UserOnlySpellingTest"]
+verdict = "mirrored"
+reason = "every spelling of the names that only the user may run, and every task that the Python tests let pass, also those that the Controller builds"
+evidence = [
+    "rust/parity/components/controller/cases/c13-user-only-refused",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+    "rust/parity/components/controller/cases/c13-user-only-accepted",
+    "rust/parity/components/controller/cases/sweep-worker-tasks",
+    "rust/parity/components/controller/cases/c13-task-tokens",
+]
+
+# PlanCountTest
+# test_the_count_is_a_lower_bound_of_the_workflows_plan_round | guards-plan-count
+# the other tests | tests/review_rounds.rs, the test of the same name without the prefix
+["test_review_rounds.py::PlanCountTest"]
+verdict = "mirrored"
+reason = "the count of plan rounds; the last test asks the calculator of the published scripts of 2.29.22, the release that the Python test uses"
+evidence = [
+    "rust/parity/components/controller/cases/guards-plan-count",
+    "rust/crates/workflow-controller/tests/review_rounds.rs",
+]
+
+# ReadyPhasesPinTest
+# test_the_copies_equal_the_workflows_own | guards-ready-phases, c24d-workflow-*-ready-phases; tests/review_rounds.rs, each count at its ready phase
+["test_review_rounds.py::ReadyPhasesPinTest"]
+verdict = "mirrored"
+reason = "the phases are those of the published scripts of 2.29.22, 2.12.0, 2.9.0 and 2.7.0, asked for every phase that they know. Left out: 2.6.0, which the Rust Controller refuses (D-031), and Python's second copy in evidence.py, which Rust does not have"
+evidence = [
+    "rust/parity/components/controller/cases/guards-ready-phases",
+    "rust/parity/components/controller/cases/c24d-workflow-2.12.0-ready-phases",
+    "rust/parity/components/controller/cases/c24d-workflow-2.9.0-ready-phases",
+    "rust/parity/components/controller/cases/c24d-workflow-2.7.0-ready-phases",
+    "rust/crates/workflow-controller/tests/review_rounds.rs",
+]
+
+# CodexRouteTest
+# test_the_codex_route_runs_the_codex_launch_with_the_codex_provider_and_home,
+#   test_the_claude_branch_is_called_with_todays_keyword_arguments | c21k-recorded
+# test_a_codex_refusal_ends_at_the_gate_not_started | c21k-not-started
+# test_a_codex_route_with_an_unverified_build_stops_before_any_reservation | c21k-unavailable
+# the other tests | none: a caller without the entry of a tester
+["test_functional_codex_route.py::CodexRouteTest"]
+verdict = "function-covered"
+reason = "the start of either tester and its refusals; the options of the port always hold both testers, so three tests of a caller that leaves one out have no counterpart"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-recorded",
+    "rust/parity/components/controller/cases/c21k-not-started",
+    "rust/parity/components/controller/cases/c21k-unavailable",
+]
+
+# ReconcileTest
+# every test | c21l-external-testers (refreshed credentials of Claude, a tester of Codex, and sandboxes without
+#   credentials)
+["test_functional_codex_route.py::ReconcileTest"]
+verdict = "mirrored"
+reason = "a lost tester of either harness gives its own credentials back, and one without credentials none"
+evidence = [
+    "rust/parity/components/controller/cases/c21l-external-testers",
+]
+
+# SelectionTest
+# test_a_one_entry_chain_is_unchanged, test_a_codex_one_entry_chain_is_unchanged,
+#   test_a_one_entry_claude_record_has_no_selection_dimensions | c21k-recorded
+# test_a_codex_entry_without_options_falls_through | none: the options always hold both testers
+# test_every_entry_held_returns_the_usage_hold_and_writes_nothing | c21k-held
+# the other tests | c21k-chain (one run for each kind of entry: chosen, not there, no login, held, refused by the
+#   probe, all of them, and one that began)
+["test_functional_select.py::SelectionTest"]
+verdict = "function-covered"
+reason = "the walk along a route, what the record and the telemetry say of it, and that a started test is not tried elsewhere; one test leaves the options of Codex out, which the port cannot"
+evidence = [
+    "rust/parity/components/controller/cases/c21k-recorded",
+    "rust/parity/components/controller/cases/c21k-held",
+    "rust/parity/components/controller/cases/c21k-chain",
+]
+
+# IndependenceTest
+# test_a_second_entry_codex_tester_changes_no_worker_family | tests/sweep.rs, the test of the same name
+# test_a_second_entry_codex_tester_leaves_the_reviewer_choice_unchanged | c14-review-choose (the choice depends on the
+#   families alone)
+["test_functional_select.py::IndependenceTest"]
+verdict = "mirrored"
+reason = "a functional tester of Codex further down its route is no worker, so the choice of a reviewer stays the same"
+evidence = [
+    "rust/crates/workflow-controller/tests/sweep.rs",
+    "rust/parity/components/controller/cases/c14-review-choose",
+]
+
+# FamilyTest
+# test_a_registered_harness_is_in_the_family_table | tests/sweep.rs, a_review_harness_agrees_with_its_adapter;
+#   c14-review-choose
+["test_review_mode.py::FamilyTest"]
+verdict = "mirrored"
+reason = "each reviewer has a family, and that of Codex is not the workers' own"
+evidence = [
+    "rust/crates/workflow-controller/tests/sweep.rs",
+    "rust/parity/components/controller/cases/c14-review-choose",
+]
+
+# JobChoiceTest
+# test_the_codex_review_record_carries_the_adapter_name_and_the_reviewer_source, test_cross_model_with_codex_runs_it |
+#   c21j-review-codex
+# test_the_same_provider_review_record_names_claude_code_and_the_review_mode | c21j-review-claude
+# test_the_brief_reaches_the_prompt_of_both_reviewers_through_the_real_launch | sweep-review-brief, c17d-codex,
+#   c17d-claude
+# test_the_round_paragraph_reaches_the_harness_of_both_stages_and_reviewers_and_the_retry | c17a-prompts, c17d-codex,
+#   c17d-claude, c17d-codex-header, c17d-claude-header
+# test_an_unreadable_verify_is_no_signal | c21e-review-verify
+# the other tests | c21e-review-choices, c14-review-choose (each mode, reviewer and signal), c21m-plan-review (what
+#   the step then says)
+["test_review_mode.py::JobChoiceTest"]
+verdict = "mirrored"
+reason = "the choice before a review, how often the signal is read, what the record says of the reviewer, and the prompt that each gets"
+evidence = [
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21j-review-claude",
+    "rust/parity/components/controller/cases/sweep-review-brief",
+    "rust/parity/components/controller/cases/c17d-codex",
+    "rust/parity/components/controller/cases/c17d-claude",
+    "rust/parity/components/controller/cases/c17a-prompts",
+    "rust/parity/components/controller/cases/c17d-codex-header",
+    "rust/parity/components/controller/cases/c17d-claude-header",
+    "rust/parity/components/controller/cases/c21e-review-verify",
+    "rust/parity/components/controller/cases/c21e-review-choices",
+    "rust/parity/components/controller/cases/c14-review-choose",
+    "rust/parity/components/controller/cases/c21m-plan-review",
+]
+
+# MixedLaneJobTest
+# every test | c21e-review-choices, c14-review-choose, c21m-plan-review
+["test_review_independence.py::MixedLaneJobTest"]
+verdict = "mirrored"
+reason = "a plan review by Codex when Codex also works: refused with the same text, manual mode and the report"
+evidence = [
+    "rust/parity/components/controller/cases/c21e-review-choices",
+    "rust/parity/components/controller/cases/c14-review-choose",
+    "rust/parity/components/controller/cases/c21m-plan-review",
+]
+
+# SourceRuntimeTest
+# test_a_stale_egg_info_in_the_checkout_is_ignored, test_the_working_tree_pyproject_is_read,
+#   test_a_dynamic_checkout_reports_its_tag_version, test_an_unreadable_version_leaves_the_checkout_unidentified |
+#   c3-resolve-source, c3-source-probe, c3-best-effort-version
+# test_another_distribution_on_sys_path_is_ignored | none: Python's import path
+["test_version_authority.py::SourceRuntimeTest"]
+verdict = "mirrored"
+reason = "the version of a checkout, from its file or its tag. Left out: a second distribution on Python's import path, which a Rust program does not have"
+evidence = [
+    "rust/parity/components/controller/cases/c3-resolve-source",
+    "rust/parity/components/controller/cases/c3-source-probe",
+    "rust/parity/components/controller/cases/c3-best-effort-version",
+]
+
+# PackageRuntimeTest
+# every test | c3-resolve-package, c3-package-version, tests/identity.rs, a_package_is_resolved_without_git
+["test_version_authority.py::PackageRuntimeTest"]
+verdict = "mirrored"
+reason = "the version of an installed package, and the two ways in which it is not known"
+evidence = [
+    "rust/parity/components/controller/cases/c3-resolve-package",
+    "rust/parity/components/controller/cases/c3-package-version",
+    "rust/crates/workflow-controller/tests/identity.rs",
+]
+
+# PinnedChildTest
+# test_a_pinned_child_reports_its_pins_version, test_a_missing_or_non_semver_pin_version_is_refused |
+#   c3-pinned-version, c3-verify-snapshot
+# the other tests | c3-snapshot-version; that a child of the port reports its pin: tests/self_copy.rs,
+#   the_copy_knows_itself_and_the_installed_program_is_unpinned
+["test_version_authority.py::PinnedChildTest"]
+verdict = "function-covered"
+reason = "which version a snapshot has and which pins are refused; the port copies its program instead of making a source snapshot (tests/self_copy.rs)"
+evidence = [
+    "rust/parity/components/controller/cases/c3-pinned-version",
+    "rust/parity/components/controller/cases/c3-verify-snapshot",
+    "rust/parity/components/controller/cases/c3-snapshot-version",
+    "rust/crates/workflow-controller/tests/self_copy.rs",
+]
+
+# CheckpointWrittenFieldsTest
+# every test | guards-checkpoint-fields; that a landing keeps to the fields: c19b-constants, c19b-state-fields
+["test_codex_worker_landing.py::CheckpointWrittenFieldsTest"]
+verdict = "mirrored"
+reason = "the published scripts of 2.29.22, the release that the Python test uses, change exactly these fields of the state when their writers run"
+evidence = [
+    "rust/parity/components/controller/cases/guards-checkpoint-fields",
+    "rust/parity/components/controller/cases/c19b-constants",
+    "rust/parity/components/controller/cases/c19b-state-fields",
+]
+
+# SelfReviewWrittenFieldsTest
+# every test | guards-self-review-fields; that a landing keeps to the fields: c19b-constants, c19b-state-fields
+["test_codex_worker_landing.py::SelfReviewWrittenFieldsTest"]
+verdict = "mirrored"
+reason = "the two writers of the published scripts of 2.29.22, the release that the Python test uses, change exactly these fields, for both governing versions and both outcomes"
+evidence = [
+    "rust/parity/components/controller/cases/guards-self-review-fields",
+    "rust/parity/components/controller/cases/c19b-constants",
+    "rust/parity/components/controller/cases/c19b-state-fields",
+]
+
+# CleanCheckpointTest
+# every test | c21m-step-codex, c21m-step-codex-clone, c21g-land-lands
+["test_codex_implement_job.py::CleanCheckpointTest"]
+verdict = "function-covered"
+reason = "a checkpoint by Codex lands and ends the job; the scripts of the Workflow are a stand-in, so that its own checkpoint command works in the clone is not shown"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-codex",
+    "rust/parity/components/controller/cases/c21m-step-codex-clone",
+    "rust/parity/components/controller/cases/c21g-land-lands",
+]
+
+# IndependenceTest
+# every test | tests/sweep.rs, test_a_chosen_entrys_family_is_in_the_worker_families; c14-review-choose
+["test_codex_implement_job.py::IndependenceTest"]
+verdict = "mirrored"
+reason = "Codex as implementer makes the lane mixed, and a reviewer of Codex is refused"
+evidence = [
+    "rust/crates/workflow-controller/tests/sweep.rs",
+    "rust/parity/components/controller/cases/c14-review-choose",
+]
+
+# ModuleTests
+# test_the_armour_pattern_matches_a_plain_key_line_and_not_a_public_key_line,
+#   test_the_causes_are_the_ones_the_plan_names, test_the_abandon_and_drift_codes_are_the_ones_the_job_writes |
+#   c20c-role-names
+# test_the_body_is_the_message_unchanged_from_its_first_section,
+#   test_a_message_with_no_section_or_a_missing_one_is_refused | c20c-role-parse
+# test_the_sections_are_the_headings_the_protocol_requires | c17a-constants (the same headings as Python; the document
+#   is not read)
+# test_the_module_does_not_import_the_landing | none: the imports of a Python module
+["test_codex_review_role.py::ModuleTests"]
+verdict = "function-covered"
+reason = "the verdict, its sections, the causes and the codes; one test reads the imports of the Python module and one a document of the Workflow"
+evidence = [
+    "rust/parity/components/controller/cases/c20c-role-names",
+    "rust/parity/components/controller/cases/c20c-role-parse",
+    "rust/parity/components/controller/cases/c17a-constants",
+]
+
+# BestEffortTest
+# test_each_failure_class_is_swallowed_and_warned_once_per_process, test_success_writes_and_warns_nothing |
+#   c21b-run-failures, c21b-persist-failures
+# test_a_broken_stderr_does_not_raise_out_of_the_warning | tests/runtime.rs,
+#   a_best_effort_write_survives_a_broken_stderr
+# test_a_real_non_json_detail_is_swallowed, test_keyboard_interrupt_and_system_exit_propagate | none: nothing in Rust
+#   can do this
+["test_observe.py::BestEffortTest"]
+verdict = "mirrored"
+reason = "a file that cannot be written gives one warning and stops nothing. Left out: a value that is no JSON and an interrupt as an exception (D-034), which Rust does not have"
+evidence = [
+    "rust/parity/components/controller/cases/c21b-run-failures",
+    "rust/parity/components/controller/cases/c21b-persist-failures",
+    "rust/crates/workflow-controller/tests/runtime.rs",
+]
+
+# LauncherTest
+# test_the_real_registrations_are_unchanged | tests/codex_worker.rs, codex_has_no_worker_role
+# test_launch_calls_the_launch_with_the_options_unchanged | c19c-launch, tests/codex_worker.rs,
+#   a_launch_takes_the_options_of_a_job
+# the other tests | none: the object that Python looks up for a harness
+["test_codex_worker.py::LauncherTest"]
+verdict = "function-covered"
+reason = "Codex has no worker role by default; the port has no launcher object, and an option that Codex lacks does not compile"
+evidence = [
+    "rust/crates/workflow-controller/tests/codex_worker.rs",
+    "rust/parity/components/controller/cases/c19c-launch",
+]
+
+# WakeupTimeTest
+# every test | tests/worker_stream/wakeup_time.rs, c12b-wakeups-delay-clamp, c12b-wakeups-harness-text,
+#   c12b-wakeups-skew, c12b-wakeups-missing-time-and-fractions
+["test_worker_stream.py::WakeupTimeTest"]
+verdict = "mirrored"
+reason = "the due time of a wakeup and the turns that match it. Left out: a clock that raises; the captured streams are far in the past and give the same answer"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_stream/wakeup_time.rs",
+    "rust/parity/components/controller/cases/c12b-wakeups-delay-clamp",
+    "rust/parity/components/controller/cases/c12b-wakeups-harness-text",
+    "rust/parity/components/controller/cases/c12b-wakeups-skew",
+    "rust/parity/components/controller/cases/c12b-wakeups-missing-time-and-fractions",
+]
+
+# VendoredAgreementTest
+# every test | c24d-workflow-2.12.0-pull-request, guards-pull-request, c1b-pending-checks-pending, c1b-pending-checks-empty-rollup, c1b-pending-checks-failed-and-pending,
+#   c1b-pending-checks-changes-requested, c21j-report-outcomes
+["test_pr_report.py::VendoredAgreementTest"]
+verdict = "mirrored"
+reason = "the reading of the checks for each of its 13 answers, the query and the commit agree with the published scripts of 2.12.0, as in the Python test, and with those of 2.9.0 and 2.29.22; the work item of the commit is written by the case, not made by a run"
+evidence = [
+    "rust/parity/components/controller/cases/c24d-workflow-2.12.0-pull-request",
+    "rust/parity/components/controller/cases/c24d-workflow-2.9.0-pull-request",
+    "rust/parity/components/controller/cases/guards-pull-request",
+    "rust/parity/components/controller/cases/c1b-pending-checks-pending",
+    "rust/parity/components/controller/cases/c1b-pending-checks-empty-rollup",
+    "rust/parity/components/controller/cases/c1b-pending-checks-failed-and-pending",
+    "rust/parity/components/controller/cases/c1b-pending-checks-changes-requested",
+    "rust/parity/components/controller/cases/c21j-report-outcomes",
+]
+
+# SettleRolloutsTest
+# test_settle_stores_the_rollouts_of_its_single_scan | c18c-launch, c18c-launch-ends
+# test_a_failing_scan_is_guarded_like_the_other_steps | none: a replaced function
+["test_codex_tester_launch.py::SettleRolloutsTest"]
+verdict = "function-covered"
+reason = "the sessions of a tester and their use are kept; a scan that fails comes from a replaced function, and no case makes it fail"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-launch",
+    "rust/parity/components/controller/cases/c18c-launch-ends",
+]
+
+# WiringTest
+# test_codex_still_declares_no_worker_role_and_launchers_are_unchanged | tests/codex_worker.rs,
+#   codex_has_no_worker_role
+# the other tests | none: the source of the Python package
+["test_command_files.py::WiringTest"]
+verdict = "function-covered"
+reason = "Codex has no worker role by default; the other test reads the imports of the Python package"
+evidence = [
+    "rust/crates/workflow-controller/tests/codex_worker.rs",
+]
+
+# ModuleShapeTest
+["test_codex_worker_job.py::ModuleShapeTest"]
+verdict = "exempt"
+reason = "it reads the imports and words of one Python source file"
+
+# LaunchTests
+# test_the_build_whose_digest_is_recorded_is_launched_and_the_same_build_unrecorded_is_not,
+#   test_a_malformed_record_does_not_admit_and_the_stop_text_says_it_was_ignored,
+#   test_the_launch_resolves_claude_on_path_and_ignores_the_binary_name_of_the_worker | c17d-tester-selection
+# test_the_probe_gets_the_resolved_binary_and_a_symlink_re_pointed_after_it_still_runs_that_file |
+#   tests/review_launch.rs, the test of the same name
+# test_a_runtime_root_inside_the_tester_s_folders_refuses_the_launch |
+#   a_runtime_root_in_a_folder_of_the_tester_is_refused, to be checked when the branches are joined
+["test_claude_build.py::LaunchTests"]
+verdict = "mirrored"
+reason = "which claude file the functional tester starts and what refuses it; the test of the runtime root is a_runtime_root_in_a_folder_of_the_tester_is_refused in src/review/tester.rs, which is on port/ctr-joined and not in this tree"
+evidence = [
+    "rust/parity/components/controller/cases/c17d-tester-selection",
+    "rust/crates/workflow-controller/tests/review_launch.rs",
+]

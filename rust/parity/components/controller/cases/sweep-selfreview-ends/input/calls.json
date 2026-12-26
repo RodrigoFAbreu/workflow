@@ -1,0 +1,107 @@
+{
+  "calls": [
+    [
+      "sh",
+      "place s self"
+    ],
+    [
+      "start",
+      "$root/s",
+      "milestone-implement-self-review"
+    ],
+    [
+      "sh",
+      "worked s self"
+    ],
+    [
+      "sh",
+      "cd s/rt/worker/job1/tree/$item && mkdir -p current/files && echo forged > current/MANIFEST.md && echo forged > current/DIFF.patch && echo forged > current/files/README.md && echo forged > review-bundle.tar.gz && echo forged > .pin"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log; git -C s/m log --format=%s; grep -rl forged s/m; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+    ],
+    [
+      "resolution",
+      "$root/s",
+      {
+        "outcome": "SUCCESS"
+      }
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log; git -C s/m log --format=%s; grep -rl forged s/m; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+    ],
+    [
+      "sh",
+      "rm -rf s; place s self; cd s/m; state $state_file \"i['phase'] = 'IMPLEMENTING'\"; commit implementing"
+    ],
+    [
+      "start",
+      "$root/s",
+      "milestone-implement-self-review"
+    ],
+    [
+      "sh",
+      "(cd s/rt/worker/job1/tree; state $state_file \"i['phase'] = 'SELF_REVIEWING_IMPLEMENTATION'\"; commit 'enter self-review'); worked s self"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log; git -C s/m log --format=%s; grep -rl forged s/m; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+    ],
+    [
+      "resolution",
+      "$root/s",
+      {
+        "outcome": "SUCCESS"
+      }
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log; git -C s/m log --format=%s; grep -rl forged s/m; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+    ],
+    [
+      "sh",
+      "rm -rf s; place s self; cd s/m; state $state_file \"i['phase'] = 'IMPLEMENTING'\"; commit implementing"
+    ],
+    [
+      "start",
+      "$root/s",
+      "milestone-implement-self-review"
+    ],
+    [
+      "sh",
+      "cd s/rt/worker/job1/tree; state $state_file \"i['phase'] = 'SELF_REVIEWING_IMPLEMENTATION'\"; commit 'enter self-review'"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log; git -C s/m log --format=%s; grep -rl forged s/m; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+    ],
+    [
+      "resolution",
+      "$root/s",
+      {
+        "outcome": "SUCCESS"
+      }
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log; git -C s/m log --format=%s; grep -rl forged s/m; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+    ]
+  ]
+}

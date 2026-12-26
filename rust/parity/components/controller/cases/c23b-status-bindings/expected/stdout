@@ -1,0 +1,67 @@
+== bound
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+milestone: wi-1 BRANCH_BOUND on milestone/wi-1 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": null, "pull_request": null, "release": null, "state": "BRANCH_BOUND", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== with a pull request
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+milestone: wi-1 PR_OPEN on milestone/wi-1, pull request #12 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": null, "pull_request": 12, "release": null, "state": "PR_OPEN", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== merged and released
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+milestone: wi-1 MERGED_SQUASHED on milestone/wi-1 (worktree <ROOT>/repo), merge: accepted at None (attempt 1), release: PUBLISHED 1.0.0: None
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": {"attempts": 1, "state": "accepted"}, "pull_request": null, "release": {"state": "PUBLISHED", "tag": "v1.0.0", "version": "1.0.0"}, "state": "MERGED_SQUASHED", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== abandoned
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+milestone: wi-1 ABANDONED on milestone/wi-1 (worktree <ROOT>/repo)
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [{"branch": "milestone/wi-1", "merge": null, "pull_request": null, "release": null, "state": "ABANDONED", "work_item_id": "wi-1", "worktree_root": "<ROOT>/repo"}], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== damaged
+$ for f in rt/repositories/*/milestones/*.json; do echo '{' > $f; done
+$ status
+stderr error: the binding record <ROOT>/rt/repositories/<KEY>/milestones/wi-1.json cannot be read: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+exit 20
+$ --json status
+stderr error: the binding record <ROOT>/rt/repositories/<KEY>/milestones/wi-1.json cannot be read: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+exit 20
+== an unknown state
+$ status
+stderr error: the binding record <ROOT>/rt/repositories/<KEY>/milestones/wi-1.json is malformed
+exit 20
+$ --json status
+stderr error: the binding record <ROOT>/rt/repositories/<KEY>/milestones/wi-1.json is malformed
+exit 20

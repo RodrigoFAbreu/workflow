@@ -1,0 +1,28 @@
+{
+  "id": "sweep-native-executable",
+  "kind": "cli",
+  "note": "A native executable that was edited, is gone, or is a link or a folder, for every reader of the installed scripts.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "contract_wrappers.MODULE"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

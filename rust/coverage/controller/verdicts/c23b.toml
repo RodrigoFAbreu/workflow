@@ -1,0 +1,308 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
+# The commands that look at a target (`status`, `follow`, `inspect`, `explain`), `resume` and `milestone-binding` of
+# `controller/cli.py`. The `c23b-*` parity cases run whole commands on both sides and compare the text, the JSON, the
+# exit code, the end of every process, and every file of the runtime root and the target. What Rust does differently on
+# purpose is DIV-CONTROLLER-CLI-DROPPED-RELEASES, -RECORD-SURROGATES and -RECORD-NESTING.
+#
+# Left without a verdict:
+# - test_cli.py::ExplainPendingJobsTest: explain-jobs, explain-branches and resume-usage-limit have the reports; it also
+#   runs `step`. So do StepCommandTest, PermissionModePassThroughTest, RoutingOptionsPassThroughTest,
+#   PartialApplyPlanReviewCliTest, ApplyingReviewFeedbackCliTest, ExitCodeTableTest, LockErrorCliTest, FollowHintTest,
+#   StepFollowTest, FollowSourceCheckoutTest, ReleaseChangedDuringRunTest, ChildReapingCliTest and SettingsWiringTest.
+# - test_cli.py::FollowAttributeReadTest: only_the_option_starts_the_display in src/cli/tests.rs; `step` and `run` start
+#   it.
+# - test_checklist_corrections.py::ExplainExitCodeTest and InspectJsonPayloadTest: one test of each reads a guide of the
+#   Python repository. The others are explain-decisions (exit code 0 at a gate too) and inspect-items.
+# - test_handoff.py::ClassifyJobsTest: the handoff of `run` uses it.
+# - test_identity.py::GuardTest: `status` and `resume` are status-runtime and c23a-verify-self-copy; `step` and `run` are
+#   not ported.
+# - test_hints_parse.py::HintsParseTest: it scans Python's source. The texts of the commands here are in the c23b-* cases.
+# - test_observation_equivalence.py: all classes run `step` or `run`. That `follow` changes nothing is
+#   the_commands_that_look_change_nothing_and_take_no_lock in tests/cli_views.rs.
+# - test_resume.py: the classes that c21l.toml lists start or refuse a `step`. ObservationPathsNeverReadTest watches
+#   which files Python opens; resume-ends has the same scene, with a run that would block whoever reads it.
+# - test_trunk_preflight.py::ObservationTest and MilestoneBindingTest: inspect-branches, explain-branches,
+#   status-bindings and binding have the commands; the classes also run `step`.
+# - test_review_job.py::CliTest and RetainedReadingsTest: the options of the reviewers are in src/cli/tests.rs; the rest
+#   is `step` and its usage gate.
+# - test_job_codex_worker_resume.py::ProtocolKilledLandingTest and test_job_codex_worker_landing.py::CloneNamedLiveTest:
+#   a step of a Codex worker writes their record.
+# - test_packaged_runtime.py, test_workflow_release_migration.py, test_lifecycle_orchestration.py: whole steps.
+# - test_protocol_decision.py::ActionTableTest: it asks vendored releases for their catalogues.
+#
+# Test method | Parity case (without c23b-) or Rust test
+#
+# StatusFirstLineTest
+# test_controller_line_comes_first_and_the_rest_is_unchanged | status-nothing, status-runtime, status-identity; the
+#   words for a source checkout are c3-*
+#
+# InspectCommandTest
+# test_text_report_names_repository_and_phase, test_json_report_carries_the_full_work_item_payload | inspect-items
+# test_2_6_0_target_text_and_json_reports_name_the_release | dropped-releases (D-031)
+# test_unvalidated_and_outside_line_releases_refuse_through_the_cli, test_unmanaged_repository_refuses | inspect-refused
+# test_no_work_item_yet_text_report_names_repository_only, test_no_work_item_yet_json_report_carries_a_null_work_item |
+#   inspect-items
+#
+# ExplainCommandTest
+# test_automatic_phase_reports_the_action_and_exits_ok, test_gate_phase_reports_what_a_human_must_do,
+#   test_json_report_carries_gate_and_reason | explain-decisions
+# test_implementing_without_a_current_plan_approval_reports_the_gate, test_declined_phase_reports_the_declined_action |
+#   dropped-releases: decisions for Workflow 2.5.1 only (D-031)
+# test_never_writes_a_job_record | every explain-* case; tests/cli_views.rs
+# test_no_work_item_yet_reports_bare_milestone_plan, test_no_work_item_yet_json_report_carries_the_wire_form_phase |
+#   explain-branches (no item and no policy)
+#
+# RoutingOptionsParserTest (src/cli/tests.rs)
+# test_the_routing_options_parse_before_the_subcommand, test_the_defaults_are_no_overrides |
+#   an_option_of_a_role_is_repeated, the_routes_come_from_the_options_the_file_and_the_given_configuration
+# test_the_role_harness_option_accepts_the_codex_tester, test_a_local_review_role_parses_with_the_codex_harness,
+#   test_the_role_harness_option_parses_into_the_routing_options |
+#   the_routes_come_from_the_options_the_file_and_the_given_configuration
+# test_every_malformed_routing_option_exits_2_and_writes_nothing | a_malformed_routing_option_is_a_usage_error_that_names_it,
+#   c23a-usage-*
+#
+# ResumeCommandTest
+# test_no_records_exits_ok, test_terminal_finished_record_is_reported_and_exits_ok,
+#   test_historical_terminal_interrupted_record_alone_does_not_exit_40,
+#   test_a_record_this_invocation_reconciles_to_interrupted_exits_40, test_json_output_is_a_list_of_records,
+#   test_json_output_strips_reconciled_this_call_marker | resume-ends
+# test_never_launches_a_worker | every resume-* case: a program of the scene that starts writes its call
+#
+# ResumeWorkerHoldExitTest
+# test_an_active_worker_exits_45_naming_its_group | resume-held
+# test_an_unverifiable_worker_exits_45_naming_no_group_and_abandon_clears_it | resume-held, abandon
+#
+# LifecycleLockReportTest | inspect-target, explain-jobs
+#
+# JobActivitySurfacesTest
+# test_status_uses_the_presenter_for_a_waiting_job, test_status_names_resume_for_an_unsupervised_job | status-open-jobs
+# test_inspect_gains_a_jobs_block_only_when_a_job_is_pending | inspect-jobs
+# test_explain_appends_the_activity_to_each_pending_job,
+#   test_explain_prints_a_completed_records_diagnosis_and_the_last_terminal_jobs,
+#   test_a_quiet_terminal_job_adds_no_last_job_block | explain-jobs
+#
+# FollowCommandTest
+# the two tests of a running run, the two of an orphan job | follow-live
+# test_a_running_run_whose_controller_is_gone_is_not_chosen, test_nothing_active,
+#   test_the_repo_defaults_to_the_working_directory, test_a_nonexistent_runtime_dir_is_not_created | follow-nothing
+# test_explicit_run_and_job | follow-ended
+# test_a_target_mismatch_or_an_unknown_id_exits_20 | follow-refused
+# test_a_stdout_whose_reader_is_gone_exits_0_without_a_traceback | follow-ended, follow-nothing (the outputs)
+# test_follow_writes_nothing, test_follow_never_pins_materialises_or_locks |
+#   the_commands_that_look_change_nothing_and_take_no_lock (tests/cli_views.rs), follow-nothing
+#
+# StatusActiveSectionTest | status-jobs (idle), status-runs, status-open-jobs
+#
+# StatusJobsTest
+# test_the_count_and_the_ten_newest, test_json | status-jobs
+# test_a_job_recorded_after_the_process_started_is_not_reported | status-identity: the state is read before the own
+#   identity is written, and only the jobs named then are shown (src/cli/status.rs)
+# test_json_without_runtime_state | status-nothing
+#
+# UnreadableJobFileCliTest | explain-jobs (a file that may not be read)
+# ResumeWithUnreadableManifestTest | resume-errors (the installation is gone, and comes back)
+# InspectRepositoryBlockTest | inspect-target; the older release is dropped-releases (D-031)
+# CliResumeDriftTest | resume-drift: the scripts changed, the same scripts
+# ResumeJsonTest | resume-ends (keys of its usage)
+#
+# PresentationTest
+# test_summary_text | c12c-summary-numbers
+# test_status_prints_the_newest_job_with_a_block, test_status_without_a_block_prints_no_line | status-jobs
+# test_a_job_with_no_work_item_reads_none, test_last_finished_is_per_target | c12c-last-job
+# test_follow_completed_line | c22a-job-events
+#
+# InspectLastJobTest | inspect-jobs, c12c-last-job
+#
+# WarnAdvisoryTest
+# test_explain_shows_the_advisory_in_text_and_json | explain-failures, explain-review-modes
+# the others | tests/protocol_decision.rs, c10-decision-preflight, c10-decision-dispositions, c21e-bootstrap-loop
+#
+# FlagTest | the_review_mode_is_an_option_of_three_commands, an_option_wins_over_the_file,
+#   the_settings_become_the_options_of_the_reviewers_and_the_tester (src/cli/tests.rs)
+#
+# RoundCapsInForceTest
+# the tests of `settings show` | c23a-settings-show-cap-*
+# test_a_cli_source_reports_its_origin | a_round_cap_from_an_option_says_where_it_comes_from
+# test_the_caps_a_run_uses_equal_the_lines_shown | explain-bounds; both come from one function
+#
+# ProcessDefaultsTest
+# test_main_applies_the_files_values | follow-nothing (a settings file that is not complete), tests/settings.rs
+# the others | tests/settings.rs, c14-*; that one function gives the process its values holds by construction
+
+["test_cli.py::StatusFirstLineTest"]
+verdict = "mirrored"
+reason = "the first line, a new runtime root, and what a second start says of the first"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-status-nothing",
+    "rust/parity/components/controller/cases/c23b-status-runtime",
+    "rust/parity/components/controller/cases/c23b-status-identity",
+]
+
+["test_cli.py::InspectCommandTest"]
+verdict = "mirrored"
+reason = "the report in text and JSON, a target without a work item, and each refusal; Workflow 2.6.0 is refused by name (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-inspect-items",
+    "rust/parity/components/controller/cases/c23b-inspect-refused",
+    "rust/parity/components/controller/cases/c23b-dropped-releases",
+]
+
+["test_cli.py::ExplainCommandTest"]
+verdict = "mirrored"
+reason = "an action, a gate and a target without a work item in text and JSON; the two decisions of Workflow 2.5.1 are not ported (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-explain-decisions",
+    "rust/parity/components/controller/cases/c23b-explain-branches",
+    "rust/parity/components/controller/cases/c23b-dropped-releases",
+    "rust/crates/workflow-controller/tests/cli_views.rs",
+]
+
+["test_cli.py::RoutingOptionsParserTest"]
+verdict = "mirrored"
+reason = "what the options say, the routes that they give, and each malformed one"
+evidence = ["rust/crates/workflow-controller/src/cli/tests.rs"]
+
+["test_cli.py::ResumeCommandTest"]
+verdict = "mirrored"
+reason = "the lines, the JSON and the exit codes for jobs that ended now or before"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-resume-ends",
+    "rust/parity/components/controller/cases/c23b-resume-errors",
+]
+
+["test_cli.py::ResumeWorkerHoldExitTest"]
+verdict = "mirrored"
+reason = "a worker that runs or cannot be judged gives 45, and the acknowledged `--abandon` ends the second"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-resume-held",
+    "rust/parity/components/controller/cases/c23b-abandon",
+    "rust/crates/workflow-controller/tests/cli_views.rs",
+]
+
+["test_cli.py::LifecycleLockReportTest"]
+verdict = "mirrored"
+reason = "a free and a held lock, in text and JSON of both commands"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-inspect-target",
+    "rust/parity/components/controller/cases/c23b-explain-jobs",
+]
+
+["test_cli.py::JobActivitySurfacesTest"]
+verdict = "mirrored"
+reason = "what each of the three commands says of a job that waits, that nobody supervises, or that ended badly"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-status-open-jobs",
+    "rust/parity/components/controller/cases/c23b-inspect-jobs",
+    "rust/parity/components/controller/cases/c23b-explain-jobs",
+]
+
+["test_cli.py::FollowCommandTest"]
+verdict = "mirrored"
+reason = "which run or job is chosen, the replay, the refusals, a closed output, and that nothing is written"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-follow-nothing",
+    "rust/parity/components/controller/cases/c23b-follow-refused",
+    "rust/parity/components/controller/cases/c23b-follow-ended",
+    "rust/parity/components/controller/cases/c23b-follow-live",
+    "rust/crates/workflow-controller/tests/cli_views.rs",
+]
+
+["test_cli.py::StatusActiveSectionTest"]
+verdict = "mirrored"
+reason = "the runs and the open jobs with the command that follows them"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-status-jobs",
+    "rust/parity/components/controller/cases/c23b-status-runs",
+    "rust/parity/components/controller/cases/c23b-status-open-jobs",
+]
+
+["test_cli.py::StatusJobsTest"]
+verdict = "mirrored"
+reason = "the count, the ten newest, and the JSON with and without a runtime state"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-status-jobs",
+    "rust/parity/components/controller/cases/c23b-status-identity",
+    "rust/parity/components/controller/cases/c23b-status-nothing",
+]
+
+["test_cli.py::UnreadableJobFileCliTest"]
+verdict = "mirrored"
+reason = "a record that may not be read is named, and `--abandon` refuses it"
+evidence = ["rust/parity/components/controller/cases/c23b-explain-jobs"]
+
+["test_cli.py::ResumeWithUnreadableManifestTest"]
+verdict = "mirrored"
+reason = "without the installation file nothing is reconciled, and with it again the job is"
+evidence = ["rust/parity/components/controller/cases/c23b-resume-errors"]
+
+["test_protocol_lifecycle.py::InspectRepositoryBlockTest"]
+verdict = "mirrored"
+reason = "the mode, the protocol and the digests; Workflow 2.6.0 is refused by name (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-inspect-target",
+    "rust/parity/components/controller/cases/c23b-dropped-releases",
+]
+
+["test_protocol_outcome.py::CliResumeDriftTest"]
+verdict = "mirrored"
+reason = "a job whose scripts changed fails, and an installation that drifted otherwise is refused"
+evidence = ["rust/parity/components/controller/cases/c23b-resume-drift"]
+
+["test_usage_record_job.py::ResumeJsonTest"]
+verdict = "mirrored"
+reason = "the two keys are printed as the record has them, and the marker of this call is not"
+evidence = ["rust/parity/components/controller/cases/c23b-resume-ends"]
+
+["test_telemetry.py::PresentationTest"]
+verdict = "mirrored"
+reason = "the figures, the newest job that has them, and the line of `status`"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-status-jobs",
+    "rust/parity/components/controller/cases/c12c-summary-numbers",
+    "rust/parity/components/controller/cases/c12c-last-job",
+    "rust/parity/components/controller/cases/c22a-job-events",
+]
+
+["test_telemetry.py::InspectLastJobTest"]
+verdict = "mirrored"
+reason = "the newest job of the target in text and JSON"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-inspect-jobs",
+    "rust/parity/components/controller/cases/c12c-last-job",
+]
+
+["test_protocol_decision.py::WarnAdvisoryTest"]
+verdict = "mirrored"
+reason = "a warning is shown and is no gate, also by the command in text and JSON"
+evidence = [
+    "rust/crates/workflow-controller/tests/protocol_decision.rs",
+    "rust/parity/components/controller/cases/c10-decision-preflight",
+    "rust/parity/components/controller/cases/c10-decision-dispositions",
+    "rust/parity/components/controller/cases/c21e-bootstrap-loop",
+    "rust/parity/components/controller/cases/c23b-explain-failures",
+    "rust/parity/components/controller/cases/c23b-explain-review-modes",
+]
+
+["test_review_mode.py::FlagTest"]
+verdict = "mirrored"
+reason = "the values of the option, and that it wins over the file"
+evidence = ["rust/crates/workflow-controller/src/cli/tests.rs"]
+
+["test_settings.py::RoundCapsInForceTest"]
+verdict = "mirrored"
+reason = "the caps that are shown and where they come from; a run takes them from the same function"
+evidence = [
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+    "rust/parity/components/controller/cases/c23a-settings-show-cap-local",
+    "rust/parity/components/controller/cases/c23a-settings-show-missing",
+    "rust/parity/components/controller/cases/c23b-explain-bounds",
+]
+
+["test_settings.py::ProcessDefaultsTest"]
+verdict = "mirrored"
+reason = "each value reaches its reader, and a command that only reads never completes the file"
+evidence = [
+    "rust/crates/workflow-controller/tests/settings.rs",
+    "rust/parity/components/controller/cases/c23b-follow-nothing",
+]

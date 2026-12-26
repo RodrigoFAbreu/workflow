@@ -1,7 +1,9 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # The two jobs of `controller/job.py` that start no worker: the external review whose verdict the Controller gives to the
 # Workflow, and the report of a pull request.
 #
-# Not proven here: the class starts a whole step, or drives `resume`, `resume --abandon`, `explain` or the command line,
+# Not proven yet: the class starts a whole step, or drives `resume`, `resume --abandon`, `explain` or the command line,
 # and checks what those do too. The parity cases that hold the part of these two jobs (c21j-*); "none" is a test with no
 # such part:
 #
@@ -74,9 +76,6 @@
 #
 # Live tests: test_codex_review_live.py starts the real Codex as the reviewer of an ordinary job, which is another part.
 # None runs these two jobs.
-#
-# Of the classes named here, these have their verdict in another file of this folder: ClaudeRecoveryTest (c21l.toml);
-# DispatchTest, OutcomeMappingTest, UsageTest, DefaultPolicyRefusalTest (c21m.toml).
 #
 # Test method | Parity case (c21j-*)
 #

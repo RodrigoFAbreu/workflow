@@ -1,0 +1,6 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the wrong command", "claude": "clock; both() { wakeup w1 0; begun a; }; turn both; bracket c0 started; notified a; bracket c0 completed; held; fire c1 stop w2 0; eof\n", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json && grep -q fire_matched rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py seen"}, {"args": ["resume", "repo"], "when": "python3 lost.py attached", "then": "python3 lost.py go"}, {"sh": "python3 lost.py seen"}]}
+ ]
+}

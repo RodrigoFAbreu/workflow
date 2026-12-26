@@ -1,0 +1,68 @@
+/cwd/user/.config/workflow-controller/settings.json
+$ status
+exit 20
+$ settings path
+/cwd/user/.config/workflow-controller/settings.json
+exit 0
+$ settings show
+exit 20
+$ inspect .
+exit 20
+$ explain .
+exit 20
+$ step .
+exit 20
+$ run --follow .
+exit 20
+$ follow .
+exit 20
+$ resume .
+exit 20
+$ run --max-steps 1 .
+exit 20
+$ run --review-external-round-cap 6 .
+exit 20
+$ notifications
+exit 20
+$ notifications --test
+exit 20
+$ usage --refresh --provider codex
+exit 20
+$ usage --check --provider codex
+exit 20
+$ --work-item placeholder explain placeholder
+exit 20
+$ --role-effort review-implementation=max run placeholder
+exit 20
+$ inspect placeholder
+exit 20
+$ --work-item placeholder milestone-binding --new-pr placeholder
+exit 20
+$ --work-item placeholder milestone-binding --abandon placeholder
+exit 20
+$ --routing-config routing.json run placeholder
+exit 20
+$ run placeholder
+exit 20
+$ explain placeholder
+exit 20
+$ resume placeholder
+exit 20
+$ resume --abandon placeholder placeholder
+exit 20
+$ follow placeholder
+exit 20
+$ resume --abandon JOB_ID placeholder
+exit 20
+$ resume --abandon JOB_ID --acknowledge-unverifiable-worker placeholder
+exit 20
+$ step --follow placeholder
+exit 20
+$ run --follow placeholder
+exit 20
+$ --runtime-dir placeholder run placeholder --pause-file placeholder
+exit 20
+$ step placeholder
+exit 20
+$ --permission-mode bypassPermissions step placeholder
+exit 20

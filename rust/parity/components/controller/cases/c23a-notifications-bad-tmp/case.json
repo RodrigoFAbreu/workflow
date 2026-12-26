@@ -1,0 +1,35 @@
+{
+  "id": "c23a-notifications-bad-tmp",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "TMPDIR=/nowhere",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "notifications",
+      "--test"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "TMPDIR=/nowhere",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "notifications",
+      "--test"
+    ]
+  },
+  "cwd_tree": true
+}

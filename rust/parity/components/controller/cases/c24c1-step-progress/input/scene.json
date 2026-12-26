@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "its time is over, and the Workflow sees progress", "claude": "init; exec sleep 300\n", "calls": [["--timeout", "1", "step", "repo"]]},
+  {"note": "a class that nobody knows", "flow": {"reconcile": [{"result": {"class": "surprise"}}]}, "calls": [["step", "repo"]]}
+ ]
+}

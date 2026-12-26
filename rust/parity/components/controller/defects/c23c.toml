@@ -1,0 +1,6 @@
+[[defect]]
+id = "DIV-CONTROLLER-CLI-USAGE-SURROGATES"
+kind = "divergence"
+description = "D-006, D-007: a role, a model, a run id or a token of `usage` that is not UTF-8. Rust refuses it with exit code 1 and names the option; nothing is evaluated, reserved or released. Python stores the name in the usage record with lone surrogates, and answers that such a token is unknown. A repository path that is not UTF-8 ends both with exit code 1 and the same UnicodeDecodeError, in Python below a traceback."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c23c-not-utf-8"]

@@ -1,0 +1,71 @@
+# The rules about the program's own source, which Python's tests check over the syntax trees of the
+# package. tests/source_rules.rs reads every Rust file of the Controller; its lists give a reason
+# for each allowed place, and it says what a scan cannot see.
+#
+# Python class | Test in tests/source_rules.rs
+#
+# test_no_rewrite_invariants.py
+#   PlantedFixtureTest, ControllerScanTest | test_every_command_that_changes_something_is_known,
+#     test_nothing_rewrites_or_deletes, test_the_scans_catch_planted_commands,
+#     test_every_place_that_starts_a_program_is_known, test_every_place_that_names_git_or_gh_is_known
+#   MergeShapeTest | the same: one `pr merge`, with --squash and --match-head-commit, called by the close-out only
+#   LandingDeleteTest | test_only_a_landing_ref_is_deleted, test_nothing_rewrites_or_deletes
+# test_write_containment.py | test_every_write_is_checked_or_known, test_the_write_scan_catches_planted_writes,
+#   test_the_writers_for_one_purpose_have_no_other_caller, test_no_writer_is_taken_under_another_name
+# test_protocol_decision.py::StaticTest | test_the_protocol_decision_reads_no_file_of_the_lifecycle
+# test_package_structure.py
+#   NoHotReloadOrUserOverrideTest | test_there_is_no_user_override; a compiled program cannot load its
+#     modules again, and test_every_place_that_starts_a_program_is_known allows one place that replaces the process
+#   RaisedByInvariantTest | test_every_refusal_of_a_source_says_who_raised_it
+# test_version_authority.py::SingleAuthorityTest | test_the_version_has_one_source. Not ported: the test that
+#   pyproject.toml of the Python repository is before or after its change to tagged versions.
+
+["test_no_rewrite_invariants.py::PlantedFixtureTest"]
+verdict = "mirrored"
+reason = "the scans of the source catch planted commands that force, delete or rewrite, also when the word is put together, and stay quiet on the rest"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_no_rewrite_invariants.py::ControllerScanTest"]
+verdict = "mirrored"
+reason = "every command that changes something is in a list with its place and a reason, and nothing forces, deletes or rewrites"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_no_rewrite_invariants.py::MergeShapeTest"]
+verdict = "mirrored"
+reason = "there is one gh pr merge, a squash bound to the accepted head, and nothing that merges later, closes, or deletes the branch"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_no_rewrite_invariants.py::LandingDeleteTest"]
+verdict = "mirrored"
+reason = "one place deletes a ref, and a run of it with bad job ids shows that it reaches only the landing refs of the Controller"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_write_containment.py::PackageWideWriteContainmentScanTest"]
+verdict = "mirrored"
+reason = "every write is behind the check of its path in the same function, or in a list with a reason"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_write_containment.py::SyntheticInstantiationTest"]
+verdict = "mirrored"
+reason = "planted writes before, without and behind the check, through imports and through the writers of runtime.rs"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_protocol_decision.py::StaticTest"]
+verdict = "mirrored"
+reason = "the decision for a protocol target names no lifecycle file, opens none and asks one fact about the target"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_package_structure.py::NoHotReloadOrUserOverrideTest"]
+verdict = "mirrored"
+reason = "no user override; a compiled program has no reload, and one place replaces the process"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_package_structure.py::RaisedByInvariantTest"]
+verdict = "mirrored"
+reason = "every refusal of a source or a copy names the step that raised it, checked in the call or in the variable that it passes"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+["test_version_authority.py::SingleAuthorityTest"]
+verdict = "function-covered"
+reason = "the version comes only from the variables of the build and one function says what a version is; the test of pyproject.toml is about the packaging of the Python program"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]

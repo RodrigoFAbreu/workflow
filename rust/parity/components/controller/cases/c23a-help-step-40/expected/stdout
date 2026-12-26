@@ -1,0 +1,62 @@
+usage: workflow-controller step
+       [-h] [--follow]
+       [--usage-cap PERCENT]
+       [--review-round-cap N]
+       [--review-local-round-cap N]
+       [--review-external-round-cap N]
+       [--review-mode MODE]
+       repo
+
+positional arguments:
+  repo
+
+options:
+  -h, --help      show this help
+                  message and exit
+  --follow        render the run's
+                  events and worker
+                  output on stderr
+                  while it runs
+  --usage-cap PERCENT
+                  cap this run's
+                  Claude usage at
+                  PERCENT of the
+                  account window
+                  (default: the usage.
+                  run_cap_percent
+                  setting, none)
+  --review-round-cap N
+                  deprecated: use the
+                  local and external
+                  caps; retired after
+                  1.17.0. Sets both
+                  caps for this
+                  command unless its
+                  own option is given
+  --review-local-round-cap N
+                  stop a protocol
+                  review loop at N
+                  local review rounds
+                  of a stage for this
+                  command (default:
+                  the review.local_rou
+                  nd_cap setting, 6)
+  --review-external-round-cap N
+                  stop a protocol
+                  review loop at N
+                  external review
+                  rounds of a stage
+                  for this command
+                  (default: the review
+                  .external_round_cap
+                  setting, 4)
+  --review-mode MODE
+                  how the external
+                  review of a protocol
+                  target runs for this
+                  command: auto,
+                  cross-model, single-
+                  provider or manual
+                  (default: the
+                  review.mode setting,
+                  auto)

@@ -1,0 +1,9 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "one that ends by itself", "claude": "(exec sleep 3) > /dev/null 2>&1 < /dev/null & until read -r _name < /proc/$!/comm && [ \"$_name\" = sleep ]; do :; done; turn; eof\n", "calls": [["step", "repo"]], "events": true},
+  {"note": "the time is over meanwhile", "claude": "(exec sleep 300) > /dev/null 2>&1 < /dev/null & until read -r _name < /proc/$!/comm && [ \"$_name\" = sleep ]; do :; done; turn; eof\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["--timeout", "4", "step", "repo"]]},
+  {"note": "nobody reads what is told: the job is finished, and the command ends with 120", "claude": "(exec sleep 3) > /dev/null 2>&1 < /dev/null & until read -r _name < /proc/$!/comm && [ \"$_name\" = sleep ]; do :; done; turn; eof\n", "calls": [{"args": ["step", "repo"], "stderr": "closed"}]},
+  {"note": "a daemon that is known", "seen": false, "claude": "setsid python3 -c 'import os; os.closerange(3, 1024); os.execvp(\"sleep\", [\"gpg-agent\", \"30\"])' > /dev/null 2>&1 < /dev/null & until grep -qa gpg-agent /proc/$!/cmdline; do sleep 0.01; done; turn; eof\n", "calls": [["step", "repo"], ["step", "repo"]]}
+ ]
+}

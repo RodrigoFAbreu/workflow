@@ -1,0 +1,37 @@
+{
+  "id": "c23a-settings-show-routing-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"routing\\\": {\\\"default\\\": {\\\"model\\\": \\\"sonnet\\\"}, \\\"roles\\\": {\\\"milestone-plan\\\": {\\\"effort\\\": \\\"high\\\"}}}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"routing\\\": {\\\"default\\\": {\\\"model\\\": \\\"sonnet\\\"}, \\\"roles\\\": {\\\"milestone-plan\\\": {\\\"effort\\\": \\\"high\\\"}}}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

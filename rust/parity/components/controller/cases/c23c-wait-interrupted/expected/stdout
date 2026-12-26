@@ -1,0 +1,73 @@
+== text
+$ touch clock/block
+$ usage --wait --reserve (then INT)
+stderr workflow-controller: usage: held (claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold); waiting until 2026-01-02 03:04:11 UTC (epoch 1767323051)
+stderr error: interrupted while paused for the usage budget (the pause would have ended at 2026-01-02 03:04:11 UTC (epoch 1767323051)); nothing was started
+exit 130
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767323050.0
+   percent: 80
+   provider: "claude"
+   reason: "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: null
+   resume_at: 1767323050.0
+   run_id: null
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+1 pauses of 1.0
+== JSON
+$ touch clock/block
+$ --json usage --wait (then INT)
+stderr workflow-controller: usage: held (claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold); waiting until 2026-01-02 03:04:11 UTC (epoch 1767323051)
+stderr error: interrupted while paused for the usage budget (the pause would have ended at 2026-01-02 03:04:11 UTC (epoch 1767323051)); nothing was started
+exit 130
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767323050.0
+   percent: 80
+   provider: "claude"
+   reason: "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: null
+   resume_at: 1767323050.0
+   run_id: null
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+== in another zone
+$ touch clock/block
+$ usage --wait (env {'TZ': 'EST5EDT,M3.2.0,M11.1.0'}) (then INT)
+stderr workflow-controller: usage: held (claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold); waiting until 2026-01-01 22:04:11 EST (epoch 1767323051)
+stderr error: interrupted while paused for the usage budget (the pause would have ended at 2026-01-01 22:04:11 EST (epoch 1767323051)); nothing was started
+exit 130
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767323050.0
+   percent: 80
+   provider: "claude"
+   reason: "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: null
+   resume_at: 1767323050.0
+   run_id: null
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644

@@ -1,0 +1,148 @@
+== spent and outstanding
+$ usage --repo repo --run-id r1
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 1 live, 1 lapsed
+    aaaaaaaa live -/- 8% five-hour, 1% weekly, repository <ROOT>/repo, run r1
+    bbbbbbbb lapsed -/- 8% five-hour, 1% weekly, repository <ROOT>/repo, run r1
+  forecast: the provider default (no jobs recorded)
+  run cap none: spent 12%, outstanding 16%
+  repository cap none: spent 20%, outstanding 16%
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap none: spent 0%, outstanding 0%
+  repository cap none: spent 0%, outstanding 0%
+exit 0
+$ --json usage --repo repo --run-id r1
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": {"cap": null, "outstanding": 16.0, "repository": "<ROOT>/repo", "spent": 20}, "reservations": [{"expires_at": 1767329645.0, "five_hour": 8, "job_id": null, "model": null, "repository": "<ROOT>/repo", "role": null, "run_id": "r1", "state": "live", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "weekly": 1}, {"expires_at": 1767321245.0, "five_hour": 8, "job_id": null, "model": null, "repository": "<ROOT>/repo", "role": null, "run_id": "r1", "state": "lapsed", "token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "weekly": 1}], "run": {"cap": null, "outstanding": 16, "run_id": "r1", "spent": 12.5}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": {"cap": null, "outstanding": 0.0, "repository": "<ROOT>/repo", "spent": 0.0}, "reservations": [], "run": {"cap": null, "outstanding": 0, "run_id": "r1", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== with caps
+$ usage --repo repo --run-id r1
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 1 live, 0 lapsed
+    aaaaaaaa live -/- 8% five-hour, 1% weekly, repository <ROOT>/repo, run r1
+  forecast: the provider default (no jobs recorded)
+  run cap 30%: spent 12%, outstanding 8%
+  repository cap 40%: spent 20%, outstanding 8%
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap 50%: spent 0%, outstanding 0%
+  repository cap 60%: spent 0%, outstanding 0%
+exit 0
+$ --json usage --repo repo --run-id r1
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": {"cap": 40, "outstanding": 8.0, "repository": "<ROOT>/repo", "spent": 20}, "reservations": [{"expires_at": 1767329645.0, "five_hour": 8, "job_id": null, "model": null, "repository": "<ROOT>/repo", "role": null, "run_id": "r1", "state": "live", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "weekly": 1}], "run": {"cap": 30, "outstanding": 8, "run_id": "r1", "spent": 12.5}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": {"cap": 60, "outstanding": 0.0, "repository": "<ROOT>/repo", "spent": 0.0}, "reservations": [], "run": {"cap": 50, "outstanding": 0, "run_id": "r1", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== caps of the options
+$ usage --repo repo --run-id r1 --usage-cap 21 --usage-codex-cap 22
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap 21%: spent 12%, outstanding 0%
+  repository cap none: spent 20%, outstanding 0%
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap 22%: spent 0%, outstanding 0%
+  repository cap none: spent 0%, outstanding 0%
+exit 0
+$ --json usage --repo repo --run-id r1 --usage-cap 21 --usage-codex-cap 22
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": {"cap": null, "outstanding": 0.0, "repository": "<ROOT>/repo", "spent": 20}, "reservations": [], "run": {"cap": 21, "outstanding": 0, "run_id": "r1", "spent": 12.5}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": {"cap": null, "outstanding": 0.0, "repository": "<ROOT>/repo", "spent": 0.0}, "reservations": [], "run": {"cap": 22, "outstanding": 0, "run_id": "r1", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== from below the repository
+$ usage --repo . (cwd repo/below)
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap none: spent 20%, outstanding 0%
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap none: spent 0%, outstanding 0%
+exit 0
+$ usage --repo  (cwd repo)
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap none: spent 20%, outstanding 0%
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap none: spent 0%, outstanding 0%
+exit 0
+== no repository
+$ usage --repo .
+stderr error: . is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+$ --json usage --repo .
+stderr error: . is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+$ usage --check --repo missing
+stderr error: missing is not a Git repository (or none of its parents is): fatal: cannot change to 'missing': No such file or directory
+exit 20
+== empty names
+$ usage --run-id  --role
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap none: spent 0%, outstanding 0%
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap none: spent 0%, outstanding 0%
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage --run-id  --role
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": {"cap": null, "outstanding": 0.0, "run_id": "", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": {"cap": null, "outstanding": 0.0, "run_id": "", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== names with odd letters
+$ usage --run-id é
+"x" --role ß
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap none: spent 0%, outstanding 0%
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap none: spent 0%, outstanding 0%
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage --run-id é
+"x" --role ß
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": {"cap": null, "outstanding": 0, "run_id": "\u00e9\n\"x\"", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": {"cap": null, "outstanding": 0, "run_id": "\u00e9\n\"x\"", "spent": 0.0}, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0

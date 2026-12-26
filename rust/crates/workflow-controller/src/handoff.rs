@@ -8,14 +8,16 @@ use std::cmp::Ordering;
 use std::path::{Path, PathBuf};
 
 use workflow_core::errors::WorkflowError;
-use workflow_core::pyfmt::os::{path_text, py_join};
+use workflow_core::pyfmt::digest::sha256_hex;
+use workflow_core::pyfmt::os::{path_text, py_join, read_bytes};
 use workflow_core::pyfmt::py_strip;
 
+use crate::binary_info;
 use crate::buildinfo::{validate_build_info, BUILD_INFO_NAME};
 use crate::errors::{ControllerError, ErrorKind};
 use crate::identity::{
-    generation_of, read_json_file, run_git, snapshot_error, ControllerIdentity,
-    GENERATION_REL_PATH, RUNTIME_KIND_PACKAGE,
+    generation_of, package_commit, read_json_file, run_git, snapshot_error, ControllerIdentity,
+    GENERATION_REL_PATH, RUNTIME_KIND_BINARY, RUNTIME_KIND_PACKAGE,
 };
 use crate::pynum::Num;
 use crate::runtime::{evidence, write_json, Raised};
@@ -153,6 +155,41 @@ fn read_installed_generation(package_root: &Path) -> Result<(Value, Option<Strin
     })
 }
 
+/// The same of the program at `path`, from one read of its bytes, which are never run. `None` when
+/// they are those of `own_digest`, the program that runs.
+fn read_installed_program(
+    path: &Path,
+    own_digest: Option<&str>,
+) -> Result<Option<(Value, Option<String>, String)>> {
+    let read = || -> Result<Option<(Value, Option<String>, String)>, WorkflowError> {
+        let bytes = read_bytes(path).map_err(|e| e.exception(path))?;
+        if Some(sha256_hex(&bytes).as_str()) == own_digest {
+            return Ok(None);
+        }
+        let found = binary_info::find(&bytes)?;
+        let commit = match package_commit(&found.build)? {
+            Value::Str(commit) => Some(commit),
+            _ => None,
+        };
+        Ok(Some((found.generation, commit, found.version)))
+    };
+    read().map_err(|e| {
+        let shown = path_text(path);
+        snapshot_error(
+            format!(
+                "the installed program at {shown} cannot be read -- cannot resolve the approved \
+                 generation number ({})",
+                e.message()
+            ),
+            vec![
+                ("raised_by", text("detect")),
+                ("source_root", text(shown)),
+                ("error", text(e.message())),
+            ],
+        )
+    })
+}
+
 /// Python's `approved > pinned` and `approved == pinned` in one answer.
 fn compare(approved: &Value, pinned: &Value) -> Result<Ordering, WorkflowError> {
     let numbers = (Num::from_value(approved), Num::from_value(pinned));
@@ -171,7 +208,8 @@ fn compare(approved: &Value, pinned: &Value) -> Result<Ordering, WorkflowError> 
 }
 
 /// Compare the running generation with the approved one, which is read anew on every call: for a
-/// `package` runtime the package installed at `source_root`, otherwise the committed `HEAD` of the
+/// `package` runtime the package installed at `source_root`, for a `binary` one the program there,
+/// otherwise the committed `HEAD` of the
 /// checkout there.
 ///
 /// A newer approved generation is a [`Handoff`], the same one is `None` whatever the commit, and an
@@ -189,7 +227,14 @@ pub fn detect(identity: &ControllerIdentity, source_root: &Path) -> Result<Optio
         ));
     };
     let is_package = identity.runtime_kind == RUNTIME_KIND_PACKAGE;
-    let (approved, commit, installed_version) = if is_package {
+    let is_program = identity.runtime_kind == RUNTIME_KIND_BINARY;
+    let (approved, commit, installed_version) = if is_program {
+        let own = identity.tree_digest.as_deref();
+        match read_installed_program(source_root, own)? {
+            Some((generation, commit, version)) => (generation, commit, Some(version)),
+            None => return Ok(None),
+        }
+    } else if is_package {
         let (generation, commit, version) = read_installed_generation(source_root)?;
         (generation, commit, Some(version))
     } else {
@@ -205,7 +250,7 @@ pub fn detect(identity: &ControllerIdentity, source_root: &Path) -> Result<Optio
             to_commit: commit,
             source_root: source_root.to_owned(),
             from_version: Some(identity.version.clone()),
-            to_version: if is_package {
+            to_version: if is_package || is_program {
                 installed_version
             } else {
                 read_committed_version(source_root)?
@@ -213,10 +258,13 @@ pub fn detect(identity: &ControllerIdentity, source_root: &Path) -> Result<Optio
         })),
         Ordering::Less => {
             let root = path_text(source_root);
+            let named = match is_program {
+                true => "the installed program",
+                false => "the source repository",
+            };
             let message = format!(
-                "the source repository at {root} declares generation {}, older than the running \
-                 generation {} -- the source repository declares an older generation than the one \
-                 running",
+                "{named} at {root} declares generation {}, older than the running generation {} -- \
+                 {named} declares an older generation than the one running",
                 approved.py_repr()?,
                 pinned.py_repr()?
             );

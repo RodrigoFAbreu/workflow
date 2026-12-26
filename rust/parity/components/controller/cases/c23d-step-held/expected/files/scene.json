@@ -1,0 +1,8 @@
+{
+ "common": {"claude": "exit 0\n"},
+ "runs": [
+  {"note": "the lock is held", "processes": {"h": {"sh": "exec python3 -c 'import fcntl, os, time; f = os.open(\"repo/.git\", 0); fcntl.flock(f, 2); print(\"ready\", flush=True); time.sleep(300)'"}}, "calls": [["step", "repo"], ["--json", "step", "repo"], ["run", "repo"]]},
+  {"note": "a worker runs", "processes": {"w": {"tag": "$tag", "sh": "sleep 0.05; echo ready; exec sleep 300"}}, "records": {"c23d-a": {"base": "launched", "set": {"worker_process": {"process": "w"}}}}, "calls": [["step", "repo"], ["--json", "step", "repo"], ["run", "repo"], ["resume", "repo"]]},
+  {"note": "a tool still runs", "processes": {"w": {"sh": "sleep 0.05; echo ready; exec sleep 300"}, "t": {"tag": "$tag-t"}}, "records": {"c23d-a": {"base": "completed", "set": {"worker_process": {"process": "w", "with": {"start_ticks": 1}}, "ownership_tag": "$tag-t"}}}, "calls": [["step", "repo"]]}
+ ]
+}

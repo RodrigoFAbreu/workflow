@@ -1,0 +1,8 @@
+CP1 start: checkpoints current_checkpoint_id last_transition state_revision
+CP1 done: checkpoints current_checkpoint_id last_completed_checkpoint_id last_transition state_revision
+CP2 start: checkpoints current_checkpoint_id last_transition state_revision
+CP2 done: checkpoints current_checkpoint_id last_completed_checkpoint_id last_transition state_revision
+CP3 start: checkpoints current_checkpoint_id last_transition state_revision
+CP3 done: checkpoints current_checkpoint_id last_completed_checkpoint_id last_transition phase state_revision
+the phase then: SELF_REVIEWING_IMPLEMENTATION
+agree the fields of a checkpoint: ["checkpoints", "current_checkpoint_id", "last_completed_checkpoint_id", "last_transition", "phase", "state_revision"]

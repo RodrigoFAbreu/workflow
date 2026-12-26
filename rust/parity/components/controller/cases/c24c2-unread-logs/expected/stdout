@@ -1,0 +1,85 @@
+== a step, a job given up and a resume
+$ step repo
+stderr error: refusing to decide or launch for <ROOT>/repo: 2 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c24c2-a (LAUNCHED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`; job c24c2-b (LAUNCHED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+$ explain repo
+pending job files: 2 -- `step`/`run` refuse until each is cleared
+  pending job: c24c2-a (LAUNCHED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+  pending job: c24c2-b (LAUNCHED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ resume --abandon c24c2-b repo
+c24c2-b: FAILED (OperatorAbandoned; was LAUNCHED; validity=None)
+exit 0
+changed rt/jobs/c24c2-b.json 644
+   event_seq: <N>
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+changed rt/jobs/c24c2-b/events.jsonl 644
+   {"v": 1, "seq": <N>}
+   {"abandoned_status": "LAUNCHED", "at": "<NOW>", "event": "abandoned", "job_id": "c24c2-b", "seq": <N>, "v": 1}
+$ resume repo
+c24c2-a: INTERRUPTED
+c24c2-b: FAILED
+c24c2-c: FINISHED
+exit 40
+changed rt/jobs/c24c2-a.json 644
+   event_seq: <N>
+   observed_phase_after: "PLANNING"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+made rt/jobs/c24c2-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+changed rt/jobs/c24c2-a/events.jsonl 644
+   {"v": 1, "seq": <N>}
+   {"at": "<NOW>", "code": null, "event": "reconciled", "job_id": "c24c2-a", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+$ cat rt/jobs/c24c2-a/events.jsonl rt/jobs/c24c2-b/events.jsonl
+{"v": 1, "seq": <N>}
+{"at": "<NOW>", "code": null, "event": "reconciled", "job_id": "c24c2-a", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+{"v": 1, "seq": <N>}
+{"abandoned_status": "LAUNCHED", "at": "<NOW>", "event": "abandoned", "job_id": "c24c2-b", "seq": <N>, "v": 1}
+$ python3 lost.py log
+job 1:  | record 5
+job 2: 99 None, 3 abandoned | record 3
+job 3: 99 None, 3 reconciled | record 3
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c24c2-a/decision.json", "--work-item", "wi-1"]}

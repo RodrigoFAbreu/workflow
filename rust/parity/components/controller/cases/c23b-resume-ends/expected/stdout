@@ -1,0 +1,426 @@
+== no job
+$ resume repo
+no job records for <ROOT>/repo
+exit 0
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[]
+exit 0
+== every kind
+$ resume repo
+c23b-a: INTERRUPTED
+c23b-b: FINISHED
+c23b-c: FINISHED
+c23b-d: FINISHED
+c23b-e: INCOMPLETE
+c23b-f: INCOMPLETE
+c23b-h: FAILED
+c23b-i: GATE_BLOCKED
+exit 40
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+changed rt/jobs/c23b-b.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-b"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+changed rt/jobs/c23b-c.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-c/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-c/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-c"
+   seq: 6
+   status: "FINISHED"
+   v: 1
+changed rt/jobs/c23b-e.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewTimeout", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INCOMPLETE"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-e/events.jsonl 600
+   at: "<NOW>"
+   code: "ReviewTimeout"
+   event: "reconciled"
+   job_id: "c23b-e"
+   seq: 4
+   status: "INCOMPLETE"
+   v: 1
+changed rt/jobs/c23b-f.json 644
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INCOMPLETE"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-f/events.jsonl 600
+   at: "<NOW>"
+   code: "FunctionalInterrupted"
+   event: "reconciled"
+   job_id: "c23b-f"
+   seq: 4
+   status: "INCOMPLETE"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 2, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-b", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-c", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-d", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-e", "kind": "review", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "reconciled_at": "<NOW>", "reconciliation_evidence": {"abandoned_status": "LAUNCHED", "code": "ReviewTimeout", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}, "review": {"captured_digest": "3d9cd86741299cbf1e4cfd7aa8497e6bf613e8a3162bf148af51bc10748059ae", "credentials": null, "harness": "codex", "launched": true, "launched_at": "2026-01-02T03:03:05Z", "operator_home": "<ROOT>/operator", "outcome": "interrupted", "stage": "plan", "timeout_seconds": 1800, "verdicts": []}, "schema_version": 2, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INCOMPLETE", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": false, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"harness": "codex", "role": "external-review"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "functional": {"captured_digest": "3d9cd86741299cbf1e4cfd7aa8497e6bf613e8a3162bf148af51bc10748059ae", "credentials": null, "harness": "claude", "launched": true, "launched_at": "2026-01-02T03:03:05Z", "operator_home": "<ROOT>/operator", "outcome": "interrupted", "timeout_seconds": 1800}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-f", "kind": "functional_test", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "reconciled_at": "<NOW>", "reconciliation_evidence": {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}, "schema_version": 2, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INCOMPLETE", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": false, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"harness": "claude", "role": "functional-tester"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-h", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FAILED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-i", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "GATE_BLOCKED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 9 recorded
+  c23b-i GATE_BLOCKED /milestone-plan wi-1 (work item wi-1): wall 0 s
+  c23b-h FAILED /milestone-plan wi-1 (work item wi-1): wall 0 s
+  c23b-g PLANNED /milestone-plan wi-1 (work item wi-1): age <AGE>
+  c23b-f INCOMPLETE /milestone-plan wi-1 (work item wi-1): wall <AGE> s
+  c23b-e INCOMPLETE /milestone-plan wi-1 (work item wi-1): wall <AGE> s
+  c23b-d FINISHED /milestone-plan wi-1 (work item wi-1): wall 0 s
+  c23b-c FINISHED /milestone-plan wi-1 (work item wi-1) [reconcile progress]: wall <AGE> s
+  c23b-b FINISHED /milestone-plan wi-1 (work item wi-1) [reconcile progress]: wall <AGE> s
+  c23b-a INTERRUPTED /milestone-plan wi-1 (work item wi-1): wall <AGE> s
+handoff: none
+active:
+  job c23b-g (PLANNED, /milestone-plan wi-1, work item wi-1, target <ROOT>/other, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/other
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+== every kind, as JSON
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 2, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1", "reconciled_at": "<NOW>"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-b", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "started_checkpoints": [], "recorded_stage": null}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}, "next": {"open": 1}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}, "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciled_at": "<NOW>"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-c", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "started_checkpoints": [], "recorded_stage": null}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}, "next": {"open": 1}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}, "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciled_at": "<NOW>"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-d", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-e", "kind": "review", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "review": {"captured_digest": "3d9cd86741299cbf1e4cfd7aa8497e6bf613e8a3162bf148af51bc10748059ae", "harness": "codex", "launched": true, "launched_at": "2026-01-02T03:03:05Z", "operator_home": "<ROOT>/operator", "stage": "plan", "timeout_seconds": 1800, "verdicts": [], "outcome": "interrupted", "credentials": null}, "schema_version": 2, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INCOMPLETE", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"harness": "codex", "role": "external-review"}, "transition_verified": false, "reconciliation_evidence": {"code": "ReviewTimeout", "abandoned_status": "LAUNCHED", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}, "reconciled_at": "<NOW>"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "functional": {"captured_digest": "3d9cd86741299cbf1e4cfd7aa8497e6bf613e8a3162bf148af51bc10748059ae", "harness": "claude", "launched": true, "launched_at": "2026-01-02T03:03:05Z", "operator_home": "<ROOT>/operator", "timeout_seconds": 1800, "outcome": "interrupted", "credentials": null}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-f", "kind": "functional_test", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "schema_version": 2, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INCOMPLETE", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"harness": "claude", "role": "functional-tester"}, "transition_verified": false, "reconciliation_evidence": {"code": "FunctionalInterrupted", "abandoned_status": "LAUNCHED", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}, "reconciled_at": "<NOW>"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-h", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FAILED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-i", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "GATE_BLOCKED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 40
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+changed rt/jobs/c23b-b.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-b"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+changed rt/jobs/c23b-c.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-c/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-c/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-c"
+   seq: 6
+   status: "FINISHED"
+   v: 1
+changed rt/jobs/c23b-e.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewTimeout", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INCOMPLETE"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-e/events.jsonl 600
+   at: "<NOW>"
+   code: "ReviewTimeout"
+   event: "reconciled"
+   job_id: "c23b-e"
+   seq: 4
+   status: "INCOMPLETE"
+   v: 1
+changed rt/jobs/c23b-f.json 644
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INCOMPLETE"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-f/events.jsonl 600
+   at: "<NOW>"
+   code: "FunctionalInterrupted"
+   event: "reconciled"
+   job_id: "c23b-f"
+   seq: 4
+   status: "INCOMPLETE"
+   v: 1
+$ resume repo
+c23b-a: INTERRUPTED
+c23b-b: FINISHED
+c23b-c: FINISHED
+c23b-d: FINISHED
+c23b-e: INCOMPLETE
+c23b-f: INCOMPLETE
+c23b-h: FAILED
+c23b-i: GATE_BLOCKED
+exit 0
+== one that finishes
+$ resume repo
+c23b-a: FINISHED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 6
+   status: "FINISHED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+== one that was interrupted before
+$ resume repo
+c23b-a: INTERRUPTED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+== one that never started
+$ resume repo
+c23b-a: INTERRUPTED
+exit 40
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 2, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1"}]
+exit 0
+== keys of its usage
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "started_checkpoints": [], "recorded_stage": null}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}, "next": {"open": 1}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "usage_record": {"input": 1}, "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}, "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciled_at": "<NOW>"}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-b", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "started_checkpoints": [], "recorded_stage": null}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}, "next": {"open": 1}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "usage_record_failed": "RuntimeError: x", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}, "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciled_at": "<NOW>"}]
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 6
+   status: "FINISHED"
+   v: 1
+changed rt/jobs/c23b-b.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-b"
+   seq: 6
+   status: "FINISHED"
+   v: 1
+== logs that nobody reads
+$ resume --abandon c23b-b repo
+c23b-b: FAILED (OperatorAbandoned; was LAUNCHED; validity=None)
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-b.json 644
+   event_seq: 4
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+changed rt/jobs/c23b-b/events.jsonl 644
+   {"v": 1, "seq": 99}
+   {"abandoned_status": "LAUNCHED", "at": "<NOW>", "event": "abandoned", "job_id": "c23b-b", "seq": 4, "v": 1}
+$ resume repo
+c23b-a: FINISHED
+c23b-b: FAILED
+c23b-c: FINISHED
+exit 0
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+changed rt/jobs/c23b-a/events.jsonl 644
+   {"v": 1, "seq": 99}
+   {"at": "<NOW>", "code": null, "event": "reconciled", "job_id": "c23b-a", "seq": 4, "status": "FINISHED", "v": 1}
+== one that failed
+$ resume repo
+c23b-a: FAILED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: "TransitionNotObservedError"
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 6
+   status: "FAILED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_after": "PLANNING", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "reconciliation_evidence": {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FAILED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": false, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_outcome": "FAILURE", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+== an invalid end
+$ resume repo
+c23b-a: FAILED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "invalid", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "reason": "reconcile_invalid", "reconcile_class": "invalid", "worker_outcome": "SUCCESS"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: "TransitionNotObservedError"
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 6
+   status: "FAILED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "invalid", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "reconciliation_evidence": {"code": "TransitionNotObservedError", "expected_to_any_of": [], "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "reason": "reconcile_invalid", "reconcile_class": "invalid", "worker_outcome": "SUCCESS"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FAILED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": false, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+== from a folder below
+$ resume repo/docs
+c23b-a: FINISHED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 6
+   status: "FINISHED"
+   v: 1

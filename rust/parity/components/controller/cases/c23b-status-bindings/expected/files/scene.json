@@ -1,0 +1,11 @@
+{
+ "common": {"calls": [["status"], ["--json", "status"]]},
+ "runs": [
+  {"note": "bound", "binding": {}},
+  {"note": "with a pull request", "binding": {"state": "PR_OPEN", "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12"}}},
+  {"note": "merged and released", "binding": {"state": "MERGED_SQUASHED", "merge": {"state": "accepted", "attempts": 1}, "release": {"state": "PUBLISHED", "tag": "v1.0.0", "version": "1.0.0"}}},
+  {"note": "abandoned", "binding": {"state": "ABANDONED"}},
+  {"note": "damaged", "binding": {}, "calls": [{"sh": "for f in rt/repositories/*/milestones/*.json; do echo '{' > $f; done"}, ["status"], ["--json", "status"]]},
+  {"note": "an unknown state", "binding": {"state": "ODD"}}
+ ]
+}

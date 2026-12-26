@@ -1,0 +1,127 @@
+{
+ "common": {
+  "asks": "checkpoint",
+  "given": {
+   "routes": {
+    "schema_version": 1,
+    "roles": {
+     "milestone-implement": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+     }
+    }
+   },
+   "admit": "$root/p/bin/codex"
+  },
+  "sh": "cd repo && git add -A && git commit -q -m commands",
+  "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true",
+  "files": {
+   "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+  }
+ },
+ "runs": [
+  {
+   "note": "the worker of the first one fails, and then another step",
+   "codex": "echo two >> src.txt; git add -A; git commit -q -m work; echo done > \"$say\"\nexit 3\n",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "no_progress",
+       "to": {
+        "phase": "PLANNING",
+        "state_identity": "sha256:aa"
+       }
+      }
+     }
+    ]
+   },
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "job_ids": [
+     "$job",
+     "$job-2"
+    ],
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd $root; sed -i \"s|/worker/$job|/worker/$job-2|g\" fake/composed.json; grep -c \"/worker/$job-2\" fake/composed.json"
+     ],
+     [
+      "step"
+     ]
+    ]
+   }
+  },
+  {
+   "note": "the Controller is lost, and a resume",
+   "codex": "touch \"$here/../work/at\"; sleep 300\n",
+   "flow": {
+    "reconcile": [
+     {
+      "result": {
+       "class": "no_progress",
+       "to": {
+        "phase": "PLANNING",
+        "state_identity": "sha256:aa"
+       }
+      }
+     }
+    ]
+   },
+   "wait": "work/at",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "then": [
+    [
+     "resume"
+    ]
+   ],
+   "look": "[ -e work/at ] || exit 1\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true"
+  }
+ ]
+}

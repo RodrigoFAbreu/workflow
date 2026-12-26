@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "in the repository", "files": {"repo/.git/s.json": {"reviewer": {"harness": "codex", "brief": "Only crashes."}}}, "calls": [["--settings", "repo/.git/s.json", "step", "repo"], ["--settings", "repo/.git/s.json", "run", "--max-steps", "2", "repo"]]},
+  {"note": "of the user", "files": {"home/.config/workflow-controller/settings.json": {"reviewer": {"harness": "codex", "brief": "Only crashes."}}}, "calls": [["step", "repo"]]}
+ ]
+}

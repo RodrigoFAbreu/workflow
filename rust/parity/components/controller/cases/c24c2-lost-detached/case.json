@@ -1,0 +1,30 @@
+{
+  "id": "c24c2-lost-detached",
+  "kind": "cli",
+  "note": "A process outlives the worker for longer than the bound: `resume` leaves the job to it, a second one waits again and leaves it again, and a third ends the job once the process is gone. It needs the first PID namespace: in another one `/proc/locks` does not say who has a lock, and the program says so.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

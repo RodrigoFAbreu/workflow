@@ -1,0 +1,7 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "Workflow 2.5.1", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "profile": "runtime", "managed": {}, "workflow_version": "2.5.1"}}, "records": {"c23b-a": {"base": "old_launched", "set": {}}}, "calls": [["status"], ["inspect", "repo"], ["explain", "repo"], ["--json", "explain", "repo"], ["follow", "repo"], ["resume", "--abandon", "c23b-a", "repo"], ["resume", "repo"]]},
+  {"note": "Workflow 2.6.0", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "profile": "runtime", "managed": {}, "workflow_version": "2.6.0"}}, "records": {"c23b-a": {"base": "old_launched", "set": {}}}, "calls": [["status"], ["inspect", "repo"], ["explain", "repo"], ["--json", "explain", "repo"], ["follow", "repo"], ["resume", "--abandon", "c23b-a", "repo"], ["resume", "repo"]]}
+ ]
+}

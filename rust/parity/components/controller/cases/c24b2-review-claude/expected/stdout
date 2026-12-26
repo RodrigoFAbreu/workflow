@@ -1,0 +1,937 @@
+== Claude approves, with a reservation whose window has ended
+the record
+   '<JOB>' 'FINISHED' None {}
+asked [{"role": "external-review", "model": "claude-opus-5-5", "effort": "high", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.same_provider_model", "effort": "reviewer.same_provider_effort", "harness": "review.mode"}}, "claude"]
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "credentials": "unchanged", "detail": null, "harness": "claude", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "lowered": true, "mode": "auto", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "verdict", "round": 2, "row": "14", "signal_key": ["warn", true, false, false], "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "telemetry": {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}, "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<JOB>-verdict-1.md", "sha256": "4fb0cc79fce23a1bd46319b96ac797b80f18d2751295a243719fd816c5432d35", "status": "APPROVE"}]}
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage: {"accounting": "done", "charged": 5.0, "delta": "measured", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour": 5.0, "five_hour_after_reset": null, "five_hour_end": 7.0, "five_hour_first": 2.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1767000000}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-opus-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "none", "effort": "high", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.same_provider_effort", "harness": "review.mode", "model": "reviewer.same_provider_model"}}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "charged", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+file folder reviews/<JOB>
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: anthropic/claude-opus-5-5
+
+   ## Blocking findings
+
+   None.
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 5.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 5.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1767000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 7.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 5.0, "updated_at": 1767323045.0}}}}
+   version: 2
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "claude:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"}
+== Claude asks for changes, after changes since an earlier round
+the record
+   '<JOB>' 'FINISHED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "credentials": "unchanged", "detail": null, "external_round": 2, "harness": "claude", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "lowered": true, "mode": "auto", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "verdict", "round": 2, "row": "14", "signal_key": ["warn", true, false, false], "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "telemetry": {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}, "timeout_seconds": 60, "verdict_status": "REVISE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<JOB>-verdict-1.md", "sha256": "5d6e491168ae5beca697be9d970b72e1b51dc3e114401e83d469eaaf264f9522", "status": "REVISE"}]}
+   schema_version: 2
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": 4, "v": 1}
+file folder reviews/<JOB>
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: REVISE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: anthropic/claude-opus-5-5
+
+   ## Blocking findings
+
+   None.
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "claude:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: REVISE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"}
+This is external round 2 of this stage. The Workflow has written what changed since the previous round to `docs/CHANGES_SINCE_REVIEW.md`. Read its `## MANUAL_EXTERNAL_PLAN_REVIEW` section first. Check that each previous finding in it is resolved, review the changes, and report only what those show. A verdict that finds a Blocking or Important problem may state `Review scope: changes` in its header; an APPROVE is a review of the whole bundle (state no `Review scope` line, or `Review scope: full`), so before approving, confirm the unchanged parts still hold.
+== Claude meets its usage limit, with a reservation
+the record
+   '<JOB>' 'INCOMPLETE' ReviewLimit {}
+asked [{"role": as before
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   reconciliation_evidence: {"code": "ReviewLimit", "message": "Claude reported a limit (five_hour, resets at 1900000000)"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "credentials": "unchanged", "detail": "Claude reported a limit (five_hour, resets at 1900000000)", "harness": "claude", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "lowered": true, "mode": "auto", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "limit", "row": "14", "signal_key": ["warn", true, false, false], "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "telemetry": {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}, "timeout_seconds": 60, "verdict_status": null, "verdicts": []}
+   schema_version: 2
+   selected_action: as before
+   status: "INCOMPLETE"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage: {"accounting": "done", "charged": 99.0, "delta": "measured", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour": 99.0, "five_hour_after_reset": null, "five_hour_end": 100.0, "five_hour_first": 1.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1767000000}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-opus-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "incomplete", "job_id": "<JOB>", "review": {"detail": "Claude reported a limit (five_hour, resets at 1900000000)", "outcome": "limit", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "charged", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+file folder reviews/<JOB>
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 99.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 99.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1767000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 100.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 99.0, "updated_at": 1767323045.0}}}}
+   version: 2
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== Claude approves, and the Controller is lost before its charge: a resume takes it from the record
+the Controller is lost
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "credentials": "unchanged", "detail": null, "harness": "claude", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "lowered": true, "mode": "auto", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "verdict", "round": 2, "row": "14", "signal_key": ["warn", true, false, false], "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "telemetry": {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}, "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<JOB>-verdict-1.md", "sha256": "4fb0cc79fce23a1bd46319b96ac797b80f18d2751295a243719fd816c5432d35", "status": "APPROVE"}]}
+   schema_version: 2
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage: {"accounting": "pending", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 7.0, "five_hour_first": 2.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1767000000}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-opus-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+file folder reviews/<JOB>
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: anthropic/claude-opus-5-5
+
+   ## Blocking findings
+
+   None.
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {"0123456789abcdef": {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767000000}, "weekly": {"start": 2, "window_resets_at": 1900500000}}, "created_at": 1767323000, "expires_at": 1767330200, "five_hour": {"amount": 8, "start": 0.0, "window_resets_at": 1767324000}, "job_id": "<JOB>", "model": "claude-opus-5-5", "provider": "claude", "renewed_at": 1767323000, "repository": "/r", "role": "external-review", "rolled_over": 1, "run_id": "run-1", "weekly": {"amount": 1, "start": 2, "window_resets_at": 1900500000}}}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then 1 records
+then    '<JOB>' 'FINISHED' None {}
+then gone reviews/<JOB>
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    usage.accounting: "done"
+then    usage.charged: 5.0
+then    usage.delta: "measured"
+then    usage.five_hour: 5.0
+then    usage.five_hour_after_reset: null
+then    usage.weekly: null
+then    usage.weekly_after_reset: null
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+then    {"action": "charged", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: [{"charged": 5.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 5.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1767000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+then    readings: {}
+then    reservations: {}
+then    settled: {"0123456789abcdef": 1767323045.0}
+then    spend: {"repository": {"claude": {"/r": {"charged": 8, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 5.0, "updated_at": 1767323045.0}}}}
+then    version: 2
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "claude:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"}
+== the same, and the record has no first reading: the forecast is charged
+the Controller is lost
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   review: as before
+   schema_version: 2
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage: {"accounting": "pending", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour_end": 7.0, "five_hour_first": 2.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": 2, "window_resets_at": 1767000000}
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+file folder reviews/<JOB>
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: anthropic/claude-opus-5-5
+
+   ## Blocking findings
+
+   None.
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+then said
+then 1 records
+then    '<JOB>' 'FINISHED' None {}
+then gone reviews/<JOB>
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    usage.accounting: "done"
+then    usage.charged: 8
+then    usage.delta: "after_reset"
+then    usage.five_hour: null
+then    usage.five_hour_after_reset: 7.0
+then    usage.without five_hour_first
+then    usage.weekly: null
+then    usage.weekly_after_reset: null
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+then    {"action": "charged", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: [{"charged": 8, "delta": "after_reset", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": 7.0, "id": "0123456789abcdef", "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1767000000, "started_at": 1767323000, "weekly": null, "weekly_after_reset": null}]
+then    readings: {}
+then    reservations: {}
+then    settled: {"0123456789abcdef": 1767323045.0}
+then    spend: {"repository": {"claude": {"/r": {"charged": 7.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 8.0, "updated_at": 1767323045.0}}}}
+then    version: 2
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "claude:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"}
+== one provider is asked for, and the policy lowers nothing
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "review_mode_unavailable: review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: as before
+   protocol_gate: {"action_id": "plan.review.external", "code": "review_mode_unavailable", "disposition": "external_gate", "reason_code": "awaiting_external_review", "row": "14"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 14: awaiting_external_review (review_mode_unavailable)"], "kind": "slash_command", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "seq": 1, "v": 1, "what_is_required": "review_mode_unavailable: review.mode is single-provider, but the Workflow does not report the plan stage's plan_approval.require lowered (a same-provider approval is refused at APPROVE unless the policy lowered distinct_reviewer_models). Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review."}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+== one provider is asked for, and the policy allows it
+the record
+   '<JOB>' 'FINISHED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "credentials": "unchanged", "detail": null, "harness": "claude", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "lowered": true, "mode": "single-provider", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "verdict", "round": 2, "row": "14", "signal_key": ["warn", true, false, false], "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "telemetry": {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}, "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<JOB>-verdict-1.md", "sha256": "4fb0cc79fce23a1bd46319b96ac797b80f18d2751295a243719fd816c5432d35", "status": "APPROVE"}]}
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": 4, "v": 1}
+file folder reviews/<JOB>
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: anthropic/claude-opus-5-5
+
+   ## Blocking findings
+
+   None.
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "claude:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"}
+== Codex reviews in the mode of two providers
+the record
+   '<JOB>' 'FINISHED' None {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": null, "harness": "codex", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "mode": "cross-model", "mode_source": "file", "operator_home": "<ROOT>/operator", "outcome": "verdict", "round": 2, "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<JOB>-verdict-1.md", "sha256": "954398d198545b9438f9062c18598e345bfc4cd59b783e65f69730f145be6e96", "status": "APPROVE"}]}
+   schema_version: 2
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": 4, "v": 1}
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+file folder reviews/<JOB>/codex-home/sessions
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "codex:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"}
+== the Workflow refuses the model of the reviewer, and two more steps
+the record
+   '<JOB>' 'INCOMPLETE' DistinctReviewerModelsRequired {}
+the record
+   '<JOB>-2' 'GATE_BLOCKED' None {}
+the record
+   '<JOB>-3' 'GATE_BLOCKED' None {}
+gone jobs
+file 644 jobs/<JOB>-2.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "review_mode_unavailable: The last same-provider review of this stage was refused by the Workflow for the distinct-model rule and neither the state nor the policy signal has changed, so no review is paid for twice. Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (2) turn the plan_approval gate human with an uncommitted edit of docs/ai-workflow/GATE_POLICY.json: it takes effect at once and the next step stops at the ordinary gate for a person; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.", "work_item_id": "wi-1"}
+   job_id: "<JOB>-2"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: as before
+   protocol_gate: as before
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 14: awaiting_external_review (review_mode_unavailable)"], "kind": "slash_command", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-2/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>-2", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "seq": 1, "v": 1, "what_is_required": "review_mode_unavailable: The last same-provider review of this stage was refused by the Workflow for the distinct-model rule and neither the state nor the policy signal has changed, so no review is paid for twice. Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (2) turn the plan_approval gate human with an uncommitted edit of docs/ai-workflow/GATE_POLICY.json: it takes effect at once and the next step stops at the ordinary gate for a person; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review."}
+file 644 jobs/<JOB>-3.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: as before
+   job_id: "<JOB>-3"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: as before
+   protocol_gate: as before
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-3/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>-3", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "seq": 1, "v": 1, "what_is_required": "review_mode_unavailable: The last same-provider review of this stage was refused by the Workflow for the distinct-model rule and neither the state nor the policy signal has changed, so no review is paid for twice. Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (2) turn the plan_approval gate human with an uncommitted edit of docs/ai-workflow/GATE_POLICY.json: it takes effect at once and the next step stops at the ordinary gate for a person; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review."}
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   reconciliation_evidence: {"code": "DistinctReviewerModelsRequired", "message": "plan approval needs another model The next step stops without launching while the state and the policy signal are unchanged. Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (2) turn the plan_approval gate human with an uncommitted edit of docs/ai-workflow/GATE_POLICY.json: it takes effect at once and the next step stops at the ordinary gate for a person; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.", "outcome": "refused"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "credentials": "unchanged", "detail": null, "harness": "claude", "ingested": "refused", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "lowered": true, "mode": "auto", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "verdict", "row": "14", "signal_key": ["warn", true, false, false], "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "telemetry": {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}, "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "refused by the Workflow: DistinctReviewerModelsRequiredError", "path": "reviews/<JOB>-verdict-1.md", "sha256": "4fb0cc79fce23a1bd46319b96ac797b80f18d2751295a243719fd816c5432d35", "status": "APPROVE"}]}
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "INCOMPLETE"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-opus-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "high", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.same_provider_effort", "harness": "review.mode", "model": "reviewer.same_provider_model"}}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "incomplete", "job_id": "<JOB>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": 4, "v": 1}
+file folder reviews/<JOB>
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: anthropic/claude-opus-5-5
+
+   ## Blocking findings
+
+   None.
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "claude:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+== the Workflow refuses the model of the reviewer of an implementation
+the record
+   '<JOB>' 'INCOMPLETE' DistinctReviewerModelsRequired {}
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   reconciliation_evidence: {"code": "DistinctReviewerModelsRequired", "message": "plan approval needs another model The next step stops without launching while the state and the policy signal are unchanged. Ways out: (1) lower the implementation stage's technical_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (2) turn the technical_approval gate human with an uncommitted edit of docs/ai-workflow/GATE_POLICY.json: it takes effect at once and the next step stops at the ordinary gate for a person; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.", "outcome": "refused"}
+   review: {"action_id": "implementation.review.external", "bundle": "docs/bundle", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "credentials": "unchanged", "detail": null, "harness": "claude", "ingested": "refused", "kind": "implementation_review_verdict", "launched": true, "launched_at": "<TIME>", "lowered": true, "mode": "auto", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "verdict", "row": "14", "signal_key": ["warn", true, false, false], "stage": "implementation", "state_identity": "sha256:aa", "subagents": [], "telemetry": {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}, "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "refused by the Workflow: DistinctReviewerModelsRequiredError", "path": "reviews/<JOB>-verdict-1.md", "sha256": "9c758772544e6e195fcf24158ee808423abaccc97262cbf99c17cec3b1c22029", "status": "APPROVE"}]}
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.implementation.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers technical_approval.require"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "INCOMPLETE"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.implementation.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "incomplete", "job_id": "<JOB>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": 4, "v": 1}
+file folder reviews/<JOB>
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Implementation revision reviewed: 2
+   Reviewer role: MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW
+   Reviewer model: anthropic/claude-opus-5-5
+
+   ## Blocking findings
+
+   None.
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "implementation_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "claude:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nImplementation revision reviewed: 2\nReviewer role: MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"}
+== after such a refusal, one provider is asked for
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "review_mode_unavailable: The last same-provider review of this stage was refused by the Workflow for the distinct-model rule and neither the state nor the policy signal has changed, so no review is paid for twice. Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review.", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: as before
+   protocol_gate: as before
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 14: awaiting_external_review (review_mode_unavailable)"], "kind": "slash_command", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "seq": 1, "v": 1, "what_is_required": "review_mode_unavailable: The last same-provider review of this stage was refused by the Workflow for the distinct-model rule and neither the state nor the policy signal has changed, so no review is paid for twice. Ways out: (1) lower the plan stage's plan_approval.require by adopting a policy (docs/ai-workflow/GATE_POLICY.md): the signal changes and the next step runs the review; an open review bundle is not changed by it, so withdraw the bundle and generate it again first; (3) record a verdict from a distinct model by hand through the Workflow's external-result ingest, or run with --review-mode manual (or set review.mode), or turn on a distinct provider (reviewer.harness, or --review-mode cross-model), which runs that review."}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+== after such a refusal, a person is to review
+the record
+   '<JOB>' 'GATE_BLOCKED' None {}
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 1
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "work_item_id": "wi-1"}
+   job_id: "<JOB>"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   pre_state: as before
+   protocol_gate: {"action_id": "plan.review.external", "code": null, "disposition": "external_gate", "reason_code": "awaiting_external_review", "row": "14"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"], "kind": "slash_command", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "seq": 1, "v": 1, "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict"}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== after such a refusal, Codex reviews
+the record
+   '<JOB>' 'FINISHED' None {}
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": null, "harness": "codex", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "mode": "auto", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "verdict", "round": 2, "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<JOB>-verdict-1.md", "sha256": "954398d198545b9438f9062c18598e345bfc4cd59b783e65f69730f145be6e96", "status": "APPROVE"}]}
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)", "verify gate_policy: warn: gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": 4, "v": 1}
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+file folder reviews/<JOB>/codex-home/sessions
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "codex:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"}
+== after such a refusal, Codex reviews in the mode of two providers
+the record
+   '<JOB>' 'FINISHED' None {}
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 4
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027", "credentials": "unchanged", "detail": null, "harness": "codex", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<TIME>", "mode": "cross-model", "mode_source": "cli", "operator_home": "<ROOT>/operator", "outcome": "verdict", "round": 2, "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 60, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<JOB>-verdict-1.md", "sha256": "954398d198545b9438f9062c18598e345bfc4cd59b783e65f69730f145be6e96", "status": "APPROVE"}]}
+   schema_version: 2
+   selected_action: as before
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "review.plan.external", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": 4, "v": 1}
+file 644 reviews/<JOB>-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+file folder reviews/<JOB>/codex-home/sessions
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<JOB>-verdict.md", "--run-ref", "codex:<JOB>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"}

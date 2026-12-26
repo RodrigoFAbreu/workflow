@@ -1,0 +1,6 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "given up", "claude": "sleep 300 > /dev/null 2>&1 & until read -r _name < /proc/$!/comm && [ \"$_name\" = sleep ]; do :; done; turn begun a; held; notified a; eof\n", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py worker"}, ["resume", "--abandon", "$id2", "repo"], {"sh": "python3 lost.py seen; python3 lost.py anchor; python3 lost.py group"}, ["resume", "--abandon", "$id2", "repo"], {"sh": "python3 lost.py anchor"}]}
+ ]
+}

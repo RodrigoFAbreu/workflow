@@ -1,0 +1,32 @@
+{
+  "id": "shipped-help-step",
+  "kind": "cli",
+  "note": "The options of one command.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "step",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller",
+      "step",
+      "--help"
+    ]
+  },
+  "cwd_tree": true
+}

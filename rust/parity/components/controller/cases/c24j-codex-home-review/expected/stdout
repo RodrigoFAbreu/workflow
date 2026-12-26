@@ -1,0 +1,1128 @@
+== in the usual place
+$ step repo
+exit 0
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "acd73692f576b2f3b3023e0fa62aaacaa6f0210c2d47e9162c9f9520acdb7f83", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "61de1c3574b8b062b05525bc9fdca6e4ca2add7d8ae49abbb73df44f10b698b4", "credentials": "unchanged", "detail": null, "external_round": 2, "harness": "codex", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "operator_home": "<HOME>/.codex", "outcome": "verdict", "round": 2, "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<ID 2>-verdict-1.md", "sha256": "954398d198545b9438f9062c18598e345bfc4cd59b783e65f69730f145be6e96", "status": "APPROVE"}]}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "settings", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.plan.external", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "job_id": "<ID 2>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/reviews/<ID 2>-verdict-1.md 644
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage.json 644
+   lapsed: {}
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"<TOKEN>": <NOW>}
+   spend: {"repository": {"codex": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": <NOW>}}}, "run": {"codex": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}}
+   version: 2
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<ID 2>-verdict.md", "--run-ref", "codex:<ID 2>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"}
+work/log given - mcp
+work/log given [mcp]
+work/log given [list]
+work/log given [--disable]
+work/log given [api_key_cyber_access_programs]
+work/log given [--disable]
+work/log given [apps]
+work/log given [--disable]
+work/log given [browser_annotation_api]
+work/log given [--disable]
+work/log given [browser_use]
+work/log given [--disable]
+work/log given [browser_use_external]
+work/log given [--disable]
+work/log given [browser_use_full_cdp_access]
+work/log given [--disable]
+work/log given [cli_daybreak]
+work/log given [--disable]
+work/log given [code_mode_interrupt]
+work/log given [--disable]
+work/log given [computer_use]
+work/log given [--disable]
+work/log given [daemon_auto_start]
+work/log given [--disable]
+work/log given [fast_mode]
+work/log given [--disable]
+work/log given [goals]
+work/log given [--disable]
+work/log given [guardian_approval]
+work/log given [--disable]
+work/log given [guardian_reuse_parent_compaction]
+work/log given [--disable]
+work/log given [hooks]
+work/log given [--disable]
+work/log given [image_generation]
+work/log given [--disable]
+work/log given [in_app_browser]
+work/log given [--disable]
+work/log given [in_app_chat]
+work/log given [--disable]
+work/log given [in_app_dictation]
+work/log given [--disable]
+work/log given [in_app_local_automation]
+work/log given [--disable]
+work/log given [in_app_updates]
+work/log given [--disable]
+work/log given [in_app_voice]
+work/log given [--disable]
+work/log given [instant_interrupt]
+work/log given [--disable]
+work/log given [multi_agent]
+work/log given [--disable]
+work/log given [plugin_sharing]
+work/log given [--disable]
+work/log given [plugins]
+work/log given [--disable]
+work/log given [realtime_conversation]
+work/log given [--disable]
+work/log given [remote_plugin]
+work/log given [--disable]
+work/log given [shell_snapshot]
+work/log given [--disable]
+work/log given [skill_mcp_dependency_install]
+work/log given [--disable]
+work/log given [skill_search]
+work/log given [--disable]
+work/log given [sleep_tool]
+work/log given [--disable]
+work/log given [system_proxy_fallback]
+work/log given [--disable]
+work/log given [tool_call_mcp_elicitation]
+work/log given [--disable]
+work/log given [tool_suggest]
+work/log given [--disable]
+work/log given [ultrafast_mode]
+work/log given [--disable]
+work/log given [unbounded_connection_retries]
+work/log given [--disable]
+work/log given [workspace_dependencies]
+work/log given [--disable]
+work/log given [worktrees]
+work/log given [--disable]
+work/log given [write_stdin_approval]
+work/log given [-c]
+work/log given [model_provider="openai"]
+work/log given [-c]
+work/log given [notify=[]]
+work/log given [-c]
+work/log given [web_search="disabled"]
+work/log given [-c]
+work/log given [project_root_markers=[".git"]]
+work/log given in <ROOT>/rt/reviews/<ID 2>/tree
+work/log given CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+work/log given GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+work/log given HOME=<ROOT>/rt/reviews/<ID 2>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+work/log given - features
+work/log given [features]
+work/log given [list]
+work/log given [--disable]
+work/log given [api_key_cyber_access_programs]
+work/log given [--disable]
+work/log given [apps]
+work/log given [--disable]
+work/log given [browser_annotation_api]
+work/log given [--disable]
+work/log given [browser_use]
+work/log given [--disable]
+work/log given [browser_use_external]
+work/log given [--disable]
+work/log given [browser_use_full_cdp_access]
+work/log given [--disable]
+work/log given [cli_daybreak]
+work/log given [--disable]
+work/log given [code_mode_interrupt]
+work/log given [--disable]
+work/log given [computer_use]
+work/log given [--disable]
+work/log given [daemon_auto_start]
+work/log given [--disable]
+work/log given [fast_mode]
+work/log given [--disable]
+work/log given [goals]
+work/log given [--disable]
+work/log given [guardian_approval]
+work/log given [--disable]
+work/log given [guardian_reuse_parent_compaction]
+work/log given [--disable]
+work/log given [hooks]
+work/log given [--disable]
+work/log given [image_generation]
+work/log given [--disable]
+work/log given [in_app_browser]
+work/log given [--disable]
+work/log given [in_app_chat]
+work/log given [--disable]
+work/log given [in_app_dictation]
+work/log given [--disable]
+work/log given [in_app_local_automation]
+work/log given [--disable]
+work/log given [in_app_updates]
+work/log given [--disable]
+work/log given [in_app_voice]
+work/log given [--disable]
+work/log given [instant_interrupt]
+work/log given [--disable]
+work/log given [multi_agent]
+work/log given [--disable]
+work/log given [plugin_sharing]
+work/log given [--disable]
+work/log given [plugins]
+work/log given [--disable]
+work/log given [realtime_conversation]
+work/log given [--disable]
+work/log given [remote_plugin]
+work/log given [--disable]
+work/log given [shell_snapshot]
+work/log given [--disable]
+work/log given [skill_mcp_dependency_install]
+work/log given [--disable]
+work/log given [skill_search]
+work/log given [--disable]
+work/log given [sleep_tool]
+work/log given [--disable]
+work/log given [system_proxy_fallback]
+work/log given [--disable]
+work/log given [tool_call_mcp_elicitation]
+work/log given [--disable]
+work/log given [tool_suggest]
+work/log given [--disable]
+work/log given [ultrafast_mode]
+work/log given [--disable]
+work/log given [unbounded_connection_retries]
+work/log given [--disable]
+work/log given [workspace_dependencies]
+work/log given [--disable]
+work/log given [worktrees]
+work/log given [--disable]
+work/log given [write_stdin_approval]
+work/log given [-c]
+work/log given [model_provider="openai"]
+work/log given [-c]
+work/log given [notify=[]]
+work/log given [-c]
+work/log given [web_search="disabled"]
+work/log given [-c]
+work/log given [project_root_markers=[".git"]]
+work/log given in <ROOT>/rt/reviews/<ID 2>/tree
+work/log given CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+work/log given GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+work/log given HOME=<ROOT>/rt/reviews/<ID 2>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+work/log given - app-server
+work/log given [app-server]
+work/log given [--strict-config]
+work/log given [--disable]
+work/log given [api_key_cyber_access_programs]
+work/log given [--disable]
+work/log given [apps]
+work/log given [--disable]
+work/log given [browser_annotation_api]
+work/log given [--disable]
+work/log given [browser_use]
+work/log given [--disable]
+work/log given [browser_use_external]
+work/log given [--disable]
+work/log given [browser_use_full_cdp_access]
+work/log given [--disable]
+work/log given [cli_daybreak]
+work/log given [--disable]
+work/log given [code_mode_interrupt]
+work/log given [--disable]
+work/log given [computer_use]
+work/log given [--disable]
+work/log given [daemon_auto_start]
+work/log given [--disable]
+work/log given [fast_mode]
+work/log given [--disable]
+work/log given [goals]
+work/log given [--disable]
+work/log given [guardian_approval]
+work/log given [--disable]
+work/log given [guardian_reuse_parent_compaction]
+work/log given [--disable]
+work/log given [hooks]
+work/log given [--disable]
+work/log given [image_generation]
+work/log given [--disable]
+work/log given [in_app_browser]
+work/log given [--disable]
+work/log given [in_app_chat]
+work/log given [--disable]
+work/log given [in_app_dictation]
+work/log given [--disable]
+work/log given [in_app_local_automation]
+work/log given [--disable]
+work/log given [in_app_updates]
+work/log given [--disable]
+work/log given [in_app_voice]
+work/log given [--disable]
+work/log given [instant_interrupt]
+work/log given [--disable]
+work/log given [multi_agent]
+work/log given [--disable]
+work/log given [plugin_sharing]
+work/log given [--disable]
+work/log given [plugins]
+work/log given [--disable]
+work/log given [realtime_conversation]
+work/log given [--disable]
+work/log given [remote_plugin]
+work/log given [--disable]
+work/log given [shell_snapshot]
+work/log given [--disable]
+work/log given [skill_mcp_dependency_install]
+work/log given [--disable]
+work/log given [skill_search]
+work/log given [--disable]
+work/log given [sleep_tool]
+work/log given [--disable]
+work/log given [system_proxy_fallback]
+work/log given [--disable]
+work/log given [tool_call_mcp_elicitation]
+work/log given [--disable]
+work/log given [tool_suggest]
+work/log given [--disable]
+work/log given [ultrafast_mode]
+work/log given [--disable]
+work/log given [unbounded_connection_retries]
+work/log given [--disable]
+work/log given [workspace_dependencies]
+work/log given [--disable]
+work/log given [worktrees]
+work/log given [--disable]
+work/log given [write_stdin_approval]
+work/log given [-c]
+work/log given [model_provider="openai"]
+work/log given [-c]
+work/log given [notify=[]]
+work/log given [-c]
+work/log given [web_search="disabled"]
+work/log given [-c]
+work/log given [project_root_markers=[".git"]]
+work/log given [-c]
+work/log given [model="gpt-6.1-sol"]
+work/log given [-c]
+work/log given [model_reasoning_effort="high"]
+work/log given [-c]
+work/log given [service_tier="default"]
+work/log given [-c]
+work/log given [approval_policy="never"]
+work/log given [-c]
+work/log given [sandbox_mode="workspace-write"]
+work/log given [-c]
+work/log given [sandbox_workspace_write.network_access=false]
+work/log given [-c]
+work/log given [sandbox_workspace_write.exclude_slash_tmp=true]
+work/log given [-c]
+work/log given [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+work/log given [-c]
+work/log given [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 2>/tmp"]]
+work/log given [-c]
+work/log given [projects={"<ROOT>/rt/reviews/<ID 2>/tree"={trust_level="untrusted"}}]
+work/log given [-c]
+work/log given [skills.bundled.enabled=false]
+work/log given [--listen]
+work/log given [stdio://]
+work/log given in <ROOT>/rt/reviews/<ID 2>/tree
+work/log given CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+work/log given GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+work/log given HOME=<ROOT>/rt/reviews/<ID 2>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+work/log given - exec
+work/log given [exec]
+work/log given [--strict-config]
+work/log given [--disable]
+work/log given [api_key_cyber_access_programs]
+work/log given [--disable]
+work/log given [apps]
+work/log given [--disable]
+work/log given [browser_annotation_api]
+work/log given [--disable]
+work/log given [browser_use]
+work/log given [--disable]
+work/log given [browser_use_external]
+work/log given [--disable]
+work/log given [browser_use_full_cdp_access]
+work/log given [--disable]
+work/log given [cli_daybreak]
+work/log given [--disable]
+work/log given [code_mode_interrupt]
+work/log given [--disable]
+work/log given [computer_use]
+work/log given [--disable]
+work/log given [daemon_auto_start]
+work/log given [--disable]
+work/log given [fast_mode]
+work/log given [--disable]
+work/log given [goals]
+work/log given [--disable]
+work/log given [guardian_approval]
+work/log given [--disable]
+work/log given [guardian_reuse_parent_compaction]
+work/log given [--disable]
+work/log given [hooks]
+work/log given [--disable]
+work/log given [image_generation]
+work/log given [--disable]
+work/log given [in_app_browser]
+work/log given [--disable]
+work/log given [in_app_chat]
+work/log given [--disable]
+work/log given [in_app_dictation]
+work/log given [--disable]
+work/log given [in_app_local_automation]
+work/log given [--disable]
+work/log given [in_app_updates]
+work/log given [--disable]
+work/log given [in_app_voice]
+work/log given [--disable]
+work/log given [instant_interrupt]
+work/log given [--disable]
+work/log given [multi_agent]
+work/log given [--disable]
+work/log given [plugin_sharing]
+work/log given [--disable]
+work/log given [plugins]
+work/log given [--disable]
+work/log given [realtime_conversation]
+work/log given [--disable]
+work/log given [remote_plugin]
+work/log given [--disable]
+work/log given [shell_snapshot]
+work/log given [--disable]
+work/log given [skill_mcp_dependency_install]
+work/log given [--disable]
+work/log given [skill_search]
+work/log given [--disable]
+work/log given [sleep_tool]
+work/log given [--disable]
+work/log given [system_proxy_fallback]
+work/log given [--disable]
+work/log given [tool_call_mcp_elicitation]
+work/log given [--disable]
+work/log given [tool_suggest]
+work/log given [--disable]
+work/log given [ultrafast_mode]
+work/log given [--disable]
+work/log given [unbounded_connection_retries]
+work/log given [--disable]
+work/log given [workspace_dependencies]
+work/log given [--disable]
+work/log given [worktrees]
+work/log given [--disable]
+work/log given [write_stdin_approval]
+work/log given [-c]
+work/log given [model_provider="openai"]
+work/log given [-c]
+work/log given [notify=[]]
+work/log given [-c]
+work/log given [web_search="disabled"]
+work/log given [-c]
+work/log given [project_root_markers=[".git"]]
+work/log given [-c]
+work/log given [model="gpt-6.1-sol"]
+work/log given [-c]
+work/log given [model_reasoning_effort="high"]
+work/log given [-c]
+work/log given [service_tier="default"]
+work/log given [-c]
+work/log given [approval_policy="never"]
+work/log given [-c]
+work/log given [sandbox_mode="workspace-write"]
+work/log given [-c]
+work/log given [sandbox_workspace_write.network_access=false]
+work/log given [-c]
+work/log given [sandbox_workspace_write.exclude_slash_tmp=true]
+work/log given [-c]
+work/log given [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+work/log given [-c]
+work/log given [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 2>/tmp"]]
+work/log given [-c]
+work/log given [projects={"<ROOT>/rt/reviews/<ID 2>/tree"={trust_level="untrusted"}}]
+work/log given [-c]
+work/log given [skills.bundled.enabled=false]
+work/log given [-s]
+work/log given [workspace-write]
+work/log given [-C]
+work/log given [<ROOT>/rt/reviews/<ID 2>/tree]
+work/log given [--ignore-rules]
+work/log given [--color]
+work/log given [never]
+work/log given [-o]
+work/log given [<ROOT>/rt/reviews/<ID 2>/verdict.md]
+work/log given [-]
+work/log given in <ROOT>/rt/reviews/<ID 2>/tree
+work/log given CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+work/log given GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+work/log given HOME=<ROOT>/rt/reviews/<ID 2>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+work/log got 600 ./auth.json
+work/log got | {"tokens": {"refresh_token": "made up"}}got 600 ./config.toml
+work/log got | # Written by the Controller for one review job; never edited.
+work/log got | model_provider = "openai"
+work/log got | project_root_markers = [".git"]
+work/log got the end
+== in the place that CODEX_HOME names
+$ step repo (env {'CODEX_HOME': '$root/elsewhere'})
+exit 0
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "PLAN_REVIEW_APPROVED"
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "acd73692f576b2f3b3023e0fa62aaacaa6f0210c2d47e9162c9f9520acdb7f83", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "captured_digest": "61de1c3574b8b062b05525bc9fdca6e4ca2add7d8ae49abbb73df44f10b698b4", "credentials": "unchanged", "detail": null, "external_round": 2, "harness": "codex", "ingested": "recorded", "kind": "plan_review_verdict", "launched": true, "launched_at": "<NOW>", "mode": "auto", "mode_source": "file", "operator_home": "<ROOT>/elsewhere", "outcome": "verdict", "round": 2, "row": "14", "stage": "plan", "state_identity": "sha256:aa", "subagents": [], "timeout_seconds": 3600, "verdict_status": "APPROVE", "verdicts": [{"attempt": 1, "disposition": "ingested", "path": "reviews/<ID 2>-verdict-1.md", "sha256": "954398d198545b9438f9062c18598e345bfc4cd59b783e65f69730f145be6e96", "status": "APPROVE"}]}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "settings", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.effort", "harness": "reviewer.harness", "model": "reviewer.model"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "review.plan.external", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "job_id": "<ID 2>", "review": {"detail": null, "outcome": "verdict", "subagents": []}, "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/reviews/<ID 2>-verdict-1.md 644
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: openai/gpt-6.1-sol
+
+   ## Blocking findings
+
+   None.
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage.json 644
+   lapsed: {}
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "gpt-6.1-sol", "provider": "codex", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "external-review", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings: {}
+   reservations: {}
+   settled: {"<TOKEN>": <NOW>}
+   spend: {"repository": {"codex": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": <NOW>}}}, "run": {"codex": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}}
+   version: 2
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "plan_review_verdict", "--input", "<ROOT>/rt/reviews/<ID 2>-verdict.md", "--run-ref", "codex:<ID 2>"], "mode": "0o644", "input": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: wi-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: openai/gpt-6.1-sol\n\n## Blocking findings\n\nNone.\n"}
+work/log given - mcp
+work/log given [mcp]
+work/log given [list]
+work/log given [--disable]
+work/log given [api_key_cyber_access_programs]
+work/log given [--disable]
+work/log given [apps]
+work/log given [--disable]
+work/log given [browser_annotation_api]
+work/log given [--disable]
+work/log given [browser_use]
+work/log given [--disable]
+work/log given [browser_use_external]
+work/log given [--disable]
+work/log given [browser_use_full_cdp_access]
+work/log given [--disable]
+work/log given [cli_daybreak]
+work/log given [--disable]
+work/log given [code_mode_interrupt]
+work/log given [--disable]
+work/log given [computer_use]
+work/log given [--disable]
+work/log given [daemon_auto_start]
+work/log given [--disable]
+work/log given [fast_mode]
+work/log given [--disable]
+work/log given [goals]
+work/log given [--disable]
+work/log given [guardian_approval]
+work/log given [--disable]
+work/log given [guardian_reuse_parent_compaction]
+work/log given [--disable]
+work/log given [hooks]
+work/log given [--disable]
+work/log given [image_generation]
+work/log given [--disable]
+work/log given [in_app_browser]
+work/log given [--disable]
+work/log given [in_app_chat]
+work/log given [--disable]
+work/log given [in_app_dictation]
+work/log given [--disable]
+work/log given [in_app_local_automation]
+work/log given [--disable]
+work/log given [in_app_updates]
+work/log given [--disable]
+work/log given [in_app_voice]
+work/log given [--disable]
+work/log given [instant_interrupt]
+work/log given [--disable]
+work/log given [multi_agent]
+work/log given [--disable]
+work/log given [plugin_sharing]
+work/log given [--disable]
+work/log given [plugins]
+work/log given [--disable]
+work/log given [realtime_conversation]
+work/log given [--disable]
+work/log given [remote_plugin]
+work/log given [--disable]
+work/log given [shell_snapshot]
+work/log given [--disable]
+work/log given [skill_mcp_dependency_install]
+work/log given [--disable]
+work/log given [skill_search]
+work/log given [--disable]
+work/log given [sleep_tool]
+work/log given [--disable]
+work/log given [system_proxy_fallback]
+work/log given [--disable]
+work/log given [tool_call_mcp_elicitation]
+work/log given [--disable]
+work/log given [tool_suggest]
+work/log given [--disable]
+work/log given [ultrafast_mode]
+work/log given [--disable]
+work/log given [unbounded_connection_retries]
+work/log given [--disable]
+work/log given [workspace_dependencies]
+work/log given [--disable]
+work/log given [worktrees]
+work/log given [--disable]
+work/log given [write_stdin_approval]
+work/log given [-c]
+work/log given [model_provider="openai"]
+work/log given [-c]
+work/log given [notify=[]]
+work/log given [-c]
+work/log given [web_search="disabled"]
+work/log given [-c]
+work/log given [project_root_markers=[".git"]]
+work/log given in <ROOT>/rt/reviews/<ID 2>/tree
+work/log given CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+work/log given GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+work/log given HOME=<ROOT>/rt/reviews/<ID 2>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+work/log given - features
+work/log given [features]
+work/log given [list]
+work/log given [--disable]
+work/log given [api_key_cyber_access_programs]
+work/log given [--disable]
+work/log given [apps]
+work/log given [--disable]
+work/log given [browser_annotation_api]
+work/log given [--disable]
+work/log given [browser_use]
+work/log given [--disable]
+work/log given [browser_use_external]
+work/log given [--disable]
+work/log given [browser_use_full_cdp_access]
+work/log given [--disable]
+work/log given [cli_daybreak]
+work/log given [--disable]
+work/log given [code_mode_interrupt]
+work/log given [--disable]
+work/log given [computer_use]
+work/log given [--disable]
+work/log given [daemon_auto_start]
+work/log given [--disable]
+work/log given [fast_mode]
+work/log given [--disable]
+work/log given [goals]
+work/log given [--disable]
+work/log given [guardian_approval]
+work/log given [--disable]
+work/log given [guardian_reuse_parent_compaction]
+work/log given [--disable]
+work/log given [hooks]
+work/log given [--disable]
+work/log given [image_generation]
+work/log given [--disable]
+work/log given [in_app_browser]
+work/log given [--disable]
+work/log given [in_app_chat]
+work/log given [--disable]
+work/log given [in_app_dictation]
+work/log given [--disable]
+work/log given [in_app_local_automation]
+work/log given [--disable]
+work/log given [in_app_updates]
+work/log given [--disable]
+work/log given [in_app_voice]
+work/log given [--disable]
+work/log given [instant_interrupt]
+work/log given [--disable]
+work/log given [multi_agent]
+work/log given [--disable]
+work/log given [plugin_sharing]
+work/log given [--disable]
+work/log given [plugins]
+work/log given [--disable]
+work/log given [realtime_conversation]
+work/log given [--disable]
+work/log given [remote_plugin]
+work/log given [--disable]
+work/log given [shell_snapshot]
+work/log given [--disable]
+work/log given [skill_mcp_dependency_install]
+work/log given [--disable]
+work/log given [skill_search]
+work/log given [--disable]
+work/log given [sleep_tool]
+work/log given [--disable]
+work/log given [system_proxy_fallback]
+work/log given [--disable]
+work/log given [tool_call_mcp_elicitation]
+work/log given [--disable]
+work/log given [tool_suggest]
+work/log given [--disable]
+work/log given [ultrafast_mode]
+work/log given [--disable]
+work/log given [unbounded_connection_retries]
+work/log given [--disable]
+work/log given [workspace_dependencies]
+work/log given [--disable]
+work/log given [worktrees]
+work/log given [--disable]
+work/log given [write_stdin_approval]
+work/log given [-c]
+work/log given [model_provider="openai"]
+work/log given [-c]
+work/log given [notify=[]]
+work/log given [-c]
+work/log given [web_search="disabled"]
+work/log given [-c]
+work/log given [project_root_markers=[".git"]]
+work/log given in <ROOT>/rt/reviews/<ID 2>/tree
+work/log given CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+work/log given GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+work/log given HOME=<ROOT>/rt/reviews/<ID 2>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+work/log given - app-server
+work/log given [app-server]
+work/log given [--strict-config]
+work/log given [--disable]
+work/log given [api_key_cyber_access_programs]
+work/log given [--disable]
+work/log given [apps]
+work/log given [--disable]
+work/log given [browser_annotation_api]
+work/log given [--disable]
+work/log given [browser_use]
+work/log given [--disable]
+work/log given [browser_use_external]
+work/log given [--disable]
+work/log given [browser_use_full_cdp_access]
+work/log given [--disable]
+work/log given [cli_daybreak]
+work/log given [--disable]
+work/log given [code_mode_interrupt]
+work/log given [--disable]
+work/log given [computer_use]
+work/log given [--disable]
+work/log given [daemon_auto_start]
+work/log given [--disable]
+work/log given [fast_mode]
+work/log given [--disable]
+work/log given [goals]
+work/log given [--disable]
+work/log given [guardian_approval]
+work/log given [--disable]
+work/log given [guardian_reuse_parent_compaction]
+work/log given [--disable]
+work/log given [hooks]
+work/log given [--disable]
+work/log given [image_generation]
+work/log given [--disable]
+work/log given [in_app_browser]
+work/log given [--disable]
+work/log given [in_app_chat]
+work/log given [--disable]
+work/log given [in_app_dictation]
+work/log given [--disable]
+work/log given [in_app_local_automation]
+work/log given [--disable]
+work/log given [in_app_updates]
+work/log given [--disable]
+work/log given [in_app_voice]
+work/log given [--disable]
+work/log given [instant_interrupt]
+work/log given [--disable]
+work/log given [multi_agent]
+work/log given [--disable]
+work/log given [plugin_sharing]
+work/log given [--disable]
+work/log given [plugins]
+work/log given [--disable]
+work/log given [realtime_conversation]
+work/log given [--disable]
+work/log given [remote_plugin]
+work/log given [--disable]
+work/log given [shell_snapshot]
+work/log given [--disable]
+work/log given [skill_mcp_dependency_install]
+work/log given [--disable]
+work/log given [skill_search]
+work/log given [--disable]
+work/log given [sleep_tool]
+work/log given [--disable]
+work/log given [system_proxy_fallback]
+work/log given [--disable]
+work/log given [tool_call_mcp_elicitation]
+work/log given [--disable]
+work/log given [tool_suggest]
+work/log given [--disable]
+work/log given [ultrafast_mode]
+work/log given [--disable]
+work/log given [unbounded_connection_retries]
+work/log given [--disable]
+work/log given [workspace_dependencies]
+work/log given [--disable]
+work/log given [worktrees]
+work/log given [--disable]
+work/log given [write_stdin_approval]
+work/log given [-c]
+work/log given [model_provider="openai"]
+work/log given [-c]
+work/log given [notify=[]]
+work/log given [-c]
+work/log given [web_search="disabled"]
+work/log given [-c]
+work/log given [project_root_markers=[".git"]]
+work/log given [-c]
+work/log given [model="gpt-6.1-sol"]
+work/log given [-c]
+work/log given [model_reasoning_effort="high"]
+work/log given [-c]
+work/log given [service_tier="default"]
+work/log given [-c]
+work/log given [approval_policy="never"]
+work/log given [-c]
+work/log given [sandbox_mode="workspace-write"]
+work/log given [-c]
+work/log given [sandbox_workspace_write.network_access=false]
+work/log given [-c]
+work/log given [sandbox_workspace_write.exclude_slash_tmp=true]
+work/log given [-c]
+work/log given [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+work/log given [-c]
+work/log given [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 2>/tmp"]]
+work/log given [-c]
+work/log given [projects={"<ROOT>/rt/reviews/<ID 2>/tree"={trust_level="untrusted"}}]
+work/log given [-c]
+work/log given [skills.bundled.enabled=false]
+work/log given [--listen]
+work/log given [stdio://]
+work/log given in <ROOT>/rt/reviews/<ID 2>/tree
+work/log given CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+work/log given GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+work/log given HOME=<ROOT>/rt/reviews/<ID 2>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+work/log given - exec
+work/log given [exec]
+work/log given [--strict-config]
+work/log given [--disable]
+work/log given [api_key_cyber_access_programs]
+work/log given [--disable]
+work/log given [apps]
+work/log given [--disable]
+work/log given [browser_annotation_api]
+work/log given [--disable]
+work/log given [browser_use]
+work/log given [--disable]
+work/log given [browser_use_external]
+work/log given [--disable]
+work/log given [browser_use_full_cdp_access]
+work/log given [--disable]
+work/log given [cli_daybreak]
+work/log given [--disable]
+work/log given [code_mode_interrupt]
+work/log given [--disable]
+work/log given [computer_use]
+work/log given [--disable]
+work/log given [daemon_auto_start]
+work/log given [--disable]
+work/log given [fast_mode]
+work/log given [--disable]
+work/log given [goals]
+work/log given [--disable]
+work/log given [guardian_approval]
+work/log given [--disable]
+work/log given [guardian_reuse_parent_compaction]
+work/log given [--disable]
+work/log given [hooks]
+work/log given [--disable]
+work/log given [image_generation]
+work/log given [--disable]
+work/log given [in_app_browser]
+work/log given [--disable]
+work/log given [in_app_chat]
+work/log given [--disable]
+work/log given [in_app_dictation]
+work/log given [--disable]
+work/log given [in_app_local_automation]
+work/log given [--disable]
+work/log given [in_app_updates]
+work/log given [--disable]
+work/log given [in_app_voice]
+work/log given [--disable]
+work/log given [instant_interrupt]
+work/log given [--disable]
+work/log given [multi_agent]
+work/log given [--disable]
+work/log given [plugin_sharing]
+work/log given [--disable]
+work/log given [plugins]
+work/log given [--disable]
+work/log given [realtime_conversation]
+work/log given [--disable]
+work/log given [remote_plugin]
+work/log given [--disable]
+work/log given [shell_snapshot]
+work/log given [--disable]
+work/log given [skill_mcp_dependency_install]
+work/log given [--disable]
+work/log given [skill_search]
+work/log given [--disable]
+work/log given [sleep_tool]
+work/log given [--disable]
+work/log given [system_proxy_fallback]
+work/log given [--disable]
+work/log given [tool_call_mcp_elicitation]
+work/log given [--disable]
+work/log given [tool_suggest]
+work/log given [--disable]
+work/log given [ultrafast_mode]
+work/log given [--disable]
+work/log given [unbounded_connection_retries]
+work/log given [--disable]
+work/log given [workspace_dependencies]
+work/log given [--disable]
+work/log given [worktrees]
+work/log given [--disable]
+work/log given [write_stdin_approval]
+work/log given [-c]
+work/log given [model_provider="openai"]
+work/log given [-c]
+work/log given [notify=[]]
+work/log given [-c]
+work/log given [web_search="disabled"]
+work/log given [-c]
+work/log given [project_root_markers=[".git"]]
+work/log given [-c]
+work/log given [model="gpt-6.1-sol"]
+work/log given [-c]
+work/log given [model_reasoning_effort="high"]
+work/log given [-c]
+work/log given [service_tier="default"]
+work/log given [-c]
+work/log given [approval_policy="never"]
+work/log given [-c]
+work/log given [sandbox_mode="workspace-write"]
+work/log given [-c]
+work/log given [sandbox_workspace_write.network_access=false]
+work/log given [-c]
+work/log given [sandbox_workspace_write.exclude_slash_tmp=true]
+work/log given [-c]
+work/log given [sandbox_workspace_write.exclude_tmpdir_env_var=true]
+work/log given [-c]
+work/log given [sandbox_workspace_write.writable_roots=["<ROOT>/rt/reviews/<ID 2>/tmp"]]
+work/log given [-c]
+work/log given [projects={"<ROOT>/rt/reviews/<ID 2>/tree"={trust_level="untrusted"}}]
+work/log given [-c]
+work/log given [skills.bundled.enabled=false]
+work/log given [-s]
+work/log given [workspace-write]
+work/log given [-C]
+work/log given [<ROOT>/rt/reviews/<ID 2>/tree]
+work/log given [--ignore-rules]
+work/log given [--color]
+work/log given [never]
+work/log given [-o]
+work/log given [<ROOT>/rt/reviews/<ID 2>/verdict.md]
+work/log given [-]
+work/log given in <ROOT>/rt/reviews/<ID 2>/tree
+work/log given CODEX_HOME=<ROOT>/rt/reviews/<ID 2>/codex-home
+work/log given GIT_CEILING_DIRECTORIES=<ROOT>/rt/reviews/<ID 2>
+work/log given HOME=<ROOT>/rt/reviews/<ID 2>/home
+work/log given LANG=C.UTF-8
+work/log given LC_ALL=C.UTF-8
+work/log given PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
+work/log given TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
+work/log given WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+work/log got 600 ./auth.json
+work/log got | {"tokens": {"refresh_token": "made up"}}got 600 ./config.toml
+work/log got | # Written by the Controller for one review job; never edited.
+work/log got | model_provider = "openai"
+work/log got | project_root_markers = [".git"]
+work/log got the end

@@ -1,0 +1,35 @@
+{
+  "id": "c23a-usage-resume-drain",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "resume",
+      "x",
+      "--drain-timeout",
+      "0"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "resume",
+      "x",
+      "--drain-timeout",
+      "0"
+    ]
+  },
+  "cwd_tree": true
+}

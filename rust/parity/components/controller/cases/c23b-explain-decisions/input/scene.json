@@ -1,0 +1,17 @@
+{
+ "common": {"calls": [["explain", "repo"], ["--json", "explain", "repo"]]},
+ "runs": [
+  {"note": "a step that writes the checklist", "flow": {"next-action": [{"result": {"action": {"id": "functional.prepare", "invocation": "/prepare-functional-review wi-1", "worker": {"role": "implementer", "user_only": false}}}}]}},
+  {"note": "a validation", "flow": {"next-action": [{"result": {"disposition": "validation", "action": {"id": "plan.satisfy", "invocation": "/satisfy-gate plan wi-1", "worker": {"role": "validator", "user_only": false}}}}]}},
+  {"note": "a person decides", "flow": {"next-action": [{"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"remedy": "read the plan"}, "satisfied_by": "approval"}}]}},
+  {"note": "blocked", "flow": {"next-action": [{"result": {"disposition": "blocked", "action": null, "alternatives": [{"id": "plan.author", "invocation": "/milestone-plan wi-1", "worker": {"role": "planner", "user_only": false, "fresh_session": false, "independent_of": []}, "arguments": {"work_item_id": "wi-1"}, "allowed_results": []}], "reason": {"code": "phase_not_legal", "text": "not legal here", "remedy": "amend the plan"}}}]}},
+  {"note": "complete", "flow": {"next-action": [{"result": {"row": "40", "disposition": "complete", "action": null, "reason": {"code": "milestone_complete", "text": "it is done"}}}]}},
+  {"note": "an unknown disposition", "flow": {"next-action": [{"result": {"disposition": "later"}}]}},
+  {"note": "an unknown action", "flow": {"next-action": [{"result": {"action": {"id": "plan.later", "invocation": "/x", "worker": {"role": "planner", "user_only": false}}}}]}},
+  {"note": "an action of a person", "flow": {"next-action": [{"result": {"action": {"id": "plan.author", "invocation": "/milestone-plan wi-1", "worker": {"role": "planner", "user_only": true}}}}]}},
+  {"note": "another role", "flow": {"next-action": [{"result": {"action": {"id": "plan.author", "invocation": "/milestone-plan wi-1", "worker": {"role": "cook", "user_only": false}}}}]}},
+  {"note": "another command", "flow": {"next-action": [{"result": {"action": {"id": "plan.author", "invocation": "/milestone-plan wi-1 now", "worker": {"role": "planner", "user_only": false}}}}]}},
+  {"note": "another item", "flow": {"next-action": [{"result": {"basis": {"work_item_id": "wi-2"}}}]}},
+  {"note": "no action", "flow": {"next-action": [{"result": {"action": null}}]}}
+ ]
+}

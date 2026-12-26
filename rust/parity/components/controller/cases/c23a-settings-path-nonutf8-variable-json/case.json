@@ -1,0 +1,37 @@
+{
+  "id": "c23a-settings-path-nonutf8-variable-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "WORKFLOW_CONTROLLER_SETTINGS=b:/x\\xff/s.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "settings",
+      "path"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "WORKFLOW_CONTROLLER_SETTINGS=b:/x\\xff/s.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "settings",
+      "path"
+    ]
+  },
+  "cwd_tree": true
+}

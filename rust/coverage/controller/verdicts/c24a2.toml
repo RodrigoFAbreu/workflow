@@ -1,0 +1,258 @@
+# Whole lifecycles: many commands, one after the other, in one target. The `c24a2-*` parity cases run each command on both
+# sides and compare, after every command, the text, the exit code, every file of the runtime root and of the target, the
+# notices, and in a repository with milestone branches every `git` and `gh` that was started.
+#
+# - branch-*: a stand-in for the Workflow, a bare repository as the remote, and a model of GitHub.
+# - real-*: the scripts of Workflow 2.29.22 decide and judge every job; the worker is a stand-in that does what the command
+#   of the Workflow does, with the functions of the Workflow. Python's tests run the same flows on its copies of Workflow
+#   2.7.0 and 2.12.0, which the cases do not have.
+# - streams, waiting: what a worker says, and a display beside it.
+# - counted-rounds: the rounds that the Controller counts itself, for a Workflow that gives no count (as 2.7.0).
+#
+# Left without a verdict:
+#
+# - test_protocol_lifecycle.py::PrDefectLoopLifecycleReopenTest, ::PrDefectLoopLifecycleReportTest,
+#   ::PrDefectLoopLifecycleStopTest: the Controller asks `gh` for the pull request itself, and takes no `gh` that lies in a
+#   temporary folder, where every case runs. Python's tests put another object in the place of `gh`; a whole command has no
+#   such place. What the report does is in c21j-report-* and c21m-step-report, with a stand-in for the Workflow; real-gates
+#   has the stop at row 38f without a binding, and the apply after a person's report. Not shown: the loop of report, apply
+#   and acceptance with the answers of a real Workflow.
+# - test_functional_lifecycle.py::CycleClosesTest, ::PersonStopsTest, ::NoRunTest, ::IsolationTest: a whole command that
+#   runs the functional test needs the real sandbox and a tester in it. The job is in c21k-*, the start of the tester in
+#   c17d-tester, the stop without a program in c23d-functional; real-loops has the fix after a functional review and the
+#   reviews that follow it, with the findings of a person.
+# - test_trunk_orchestration_e2e.py::ReleaseHistoryTest: it runs the release tool of Python's repository, which is in no part.
+# - test_integration_disposable_repo.py::DisposableRepoRealWorkflowActionTest, ::LiveImplementationLifecycleTest,
+#   ::LiveSingleAgentProbeTest, ::LiveConcurrencyDrillTest, ::LiveHarnessContractProbeTest: each starts a real `claude`.
+#
+# test_trunk_orchestration_e2e.py::InterruptedLifecycleTest kills the Controller in Python just before and just after each
+# write of the binding record. branch-killed-* kill it at each `git` that changes something or talks to the remote, at each
+# `gh`, and while the binding says that a push is done also at the next `git` that only reads, before the program does
+# anything and after it has done everything. The states of the binding and of the remote are those of Python's kills, but made by the processes and not by
+# the writes of the file. One window is not reached this way: between the two writes "pushed" and "pr_planned" of the first
+# push no program runs; the later pushes have it. Each of the five cases kills its own steps of the milestone.
+
+# ---------------------------------------------------------------------------------------- test_trunk_preflight.py
+
+["test_trunk_preflight.py::NoPolicyGoldenTest"]
+verdict = "mirrored"
+reason = "steps in a repository without a policy, also before its first commit, and a run to the gate of a person, with `inspect` and `explain` before and after; the file that Python compares with is of its own suite"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-branch-none",
+    "rust/parity/components/controller/cases/c24a2-real-lifecycle",
+]
+
+["test_trunk_preflight.py::ProbeTest"]
+verdict = "mirrored"
+reason = "no policy, no commit, a policy that is gone from the working tree, one that cannot be used, and a listing that fails"
+evidence = [
+    "rust/parity/components/controller/cases/c15c-inactive",
+    "rust/parity/components/controller/cases/c24a2-branch-none",
+    "rust/parity/components/controller/cases/c24a2-branch-steps",
+]
+
+["test_trunk_preflight.py::DisallowedToolsTest"]
+verdict = "mirrored"
+reason = "the list for a branch, and each of the four lists of a worker"
+evidence = [
+    "rust/parity/components/controller/cases/c6a-tables",
+    "rust/parity/components/controller/cases/c6a-tools-0-0",
+    "rust/parity/components/controller/cases/c6a-tools-0-1",
+    "rust/parity/components/controller/cases/c6a-tools-1-0",
+    "rust/parity/components/controller/cases/c6a-tools-1-1",
+]
+
+["test_trunk_preflight.py::PolicyStepTest"]
+verdict = "mirrored"
+reason = "the worker on the branch and its tools, a step on another branch or for another item, a worker that leaves or rewrites the branch, also after `resume`, and the step that closes the milestone after its release and starts no worker"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-branch-lifecycle",
+    "rust/parity/components/controller/cases/c24a2-branch-steps",
+    "rust/parity/components/controller/cases/c24a2-branch-waits",
+]
+
+["test_trunk_preflight.py::ObservationTest"]
+verdict = "mirrored"
+reason = "`inspect`, `explain` and `status` on the trunk and on a branch, without a fetch or a `gh`, and the display of a step"
+evidence = ["rust/parity/components/controller/cases/c24a2-branch-views"]
+
+["test_trunk_preflight.py::MilestoneBindingTest"]
+verdict = "mirrored"
+reason = "each decision of `milestone-binding` with the steps before and after it, one that does not apply, and no binding"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-branch-decisions",
+    "rust/parity/components/controller/cases/c23b-binding",
+]
+
+["test_trunk_preflight.py::RunWaitTest"]
+verdict = "mirrored"
+reason = "one run from open checks through the merge to the release, a time that runs out, no time at all, the fields of `inspect`, and a Ctrl-C during the wait; the lengths of the pauses are in the Rust tests"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-branch-waits",
+    "rust/crates/workflow-controller/tests/milestone_wait.rs",
+]
+
+# -------------------------------------------------------------------------------- test_trunk_orchestration_e2e.py
+
+["test_trunk_orchestration_e2e.py::PolicyLifecycleTest"]
+verdict = "mirrored"
+reason = "from the trunk to the merge commit of a person and to the next start on the trunk"
+evidence = ["rust/parity/components/controller/cases/c24a2-branch-lifecycle"]
+
+["test_trunk_orchestration_e2e.py::SquashLifecycleTest"]
+verdict = "mirrored"
+reason = "the same with a squash: the text of the pull request is brought up to date first, and a person merges it"
+evidence = ["rust/parity/components/controller/cases/c24a2-branch-lifecycle"]
+
+["test_trunk_orchestration_e2e.py::TrunkDriftTest"]
+verdict = "mirrored"
+reason = "a trunk that moves stops the pull request from getting ready, and a merge of the open one ends the same"
+evidence = ["rust/parity/components/controller/cases/c24a2-branch-lifecycle"]
+
+["test_trunk_orchestration_e2e.py::NoPolicyLifecycleTest"]
+verdict = "mirrored"
+reason = "the same steps without a policy, with every process shown"
+evidence = ["rust/parity/components/controller/cases/c24a2-branch-none"]
+
+["test_trunk_orchestration_e2e.py::InterruptedLifecycleTest"]
+verdict = "function-covered"
+reason = "the Controller is killed at every `git` that changes something and every `gh` of every step, before and after, and each step is run again until it ends; see above for where the kills are. Not shown: a kill between the two writes `pushed` and `pr_planned` of the first push"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-branch-killed-plan",
+    "rust/parity/components/controller/cases/c24a2-branch-killed-work",
+    "rust/parity/components/controller/cases/c24a2-branch-killed-review",
+    "rust/parity/components/controller/cases/c24a2-branch-killed-ready",
+    "rust/parity/components/controller/cases/c24a2-branch-killed-merged",
+]
+
+# -------------------------------------------------------------------------------------- test_protocol_lifecycle.py
+
+["test_protocol_lifecycle.py::ProtocolModeLifecycleTest"]
+verdict = "mirrored"
+reason = "a milestone from the review of its plan to its acceptance by a person, and the next step; with Workflow 2.29.22"
+evidence = ["rust/parity/components/controller/cases/c24a2-real-lifecycle"]
+
+["test_protocol_lifecycle.py::LegacyModeLifecycleTest"]
+verdict = "dropped"
+reason = "1 test: the lifecycle of a target with Workflow 2.6.0, which is refused by name (D-031)"
+
+["test_protocol_lifecycle.py::ReleaseMovedBetweenStepsTest"]
+verdict = "dropped"
+reason = "1 test: a target that goes from Workflow 2.6.0 to 2.7.0 between two steps; it starts with 2.6.0, which is refused by name (D-031)"
+
+["test_protocol_lifecycle.py::NativeCandidateLifecycleTest"]
+verdict = "mirrored"
+reason = "steps of a target that has the native executable among its scripts: every script of the private copy is given that executable, and the digest is in every record"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-real-lifecycle",
+    "rust/parity/components/controller/cases/sweep-native-executable",
+]
+
+["test_protocol_lifecycle.py::SatisfyGateLifecycleApprovalTest"]
+verdict = "mirrored"
+reason = "the three gates passed by policy without a stop, open checks until a person accepts, and the apply after a reported pull request"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-real-lifecycle",
+    "rust/parity/components/controller/cases/c24a2-real-gates",
+]
+
+["test_protocol_lifecycle.py::SatisfyGateLifecycleRefusalTest"]
+verdict = "mirrored"
+reason = "a validator that refuses twice, the stop at the third step, and the unmet requirement in `explain`, for each of the five forms of the report"
+evidence = ["rust/parity/components/controller/cases/c24a2-real-gates"]
+
+["test_protocol_lifecycle.py::GoldensUnchangedTest"]
+verdict = "exempt"
+reason = "it checks that the generators of Python's own test suite still make the files of that suite"
+
+# ----------------------------------------------------------------------------------- test_review_round_lifecycle.py
+
+["test_review_round_lifecycle.py::PlanLoopTest"]
+verdict = "mirrored"
+reason = "the cap stops the apply, a higher cap goes on, a plan published again with its revision is no round, and a first publication with the second revision is the first round"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-counted-rounds",
+    "rust/parity/components/controller/cases/c24a2-real-loops",
+    "rust/parity/components/controller/cases/c21e-counted-rounds",
+]
+
+["test_review_round_lifecycle.py::ImplementationLoopTest"]
+verdict = "mirrored"
+reason = "an apply opens a round, one with the same content does not, and one that ends at a gate does"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-counted-rounds",
+    "rust/parity/components/controller/cases/c24a2-real-loops",
+    "rust/parity/components/controller/cases/c21e-counted-rounds",
+]
+
+["test_review_round_lifecycle.py::FunctionalFixLoopTest"]
+verdict = "mirrored"
+reason = "a fix after the functional review is a round of the implementation, one with the same content is not; with a real Workflow the reviews run again after it"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-counted-rounds",
+    "rust/parity/components/controller/cases/c24a2-real-loops",
+]
+
+["test_review_round_lifecycle.py::WorkflowGivenRoundTest"]
+verdict = "mirrored"
+reason = "the round that the Workflow gives is the one of the cap and of `telemetry`, as one count and as two"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-counted-rounds",
+    "rust/parity/components/controller/cases/c24a2-real-loops",
+    "rust/parity/components/controller/cases/c21e-legacy-caps",
+]
+
+# ---------------------------------------------------------------------------------- test_observation_equivalence.py
+
+["test_observation_equivalence.py::EquivalenceTest"]
+verdict = "mirrored"
+reason = "two runs, and a run whose worker waits for a task, leave the same with the display as without it, and so does the latter beside a `follow` that saw the worker and is killed by its pid; the times and states that only a poll sees are not compared"
+evidence = [
+    "rust/parity/components/controller/cases/c24a2-real-lifecycle",
+    "rust/parity/components/controller/cases/c24a2-waiting",
+]
+
+["test_observation_equivalence.py::FinalResultTest"]
+verdict = "mirrored"
+reason = "a worker whose output is only its result ends as one that said more"
+evidence = ["rust/parity/components/controller/cases/c24a2-streams"]
+
+# ------------------------------------------------------------------------------- test_integration_disposable_repo.py
+
+["test_integration_disposable_repo.py::InstallationAdmissibilityTest"]
+verdict = "exempt"
+reason = "it checks two helpers of this test file of Python's own suite"
+
+["test_integration_disposable_repo.py::ControllerSourceTreeDigestVerificationTest"]
+verdict = "exempt"
+reason = "it checks two helpers of this test file of Python's own suite"
+
+["test_integration_disposable_repo.py::RealManagerMigrationTest"]
+verdict = "dropped"
+reason = "3 tests with the real Workflow Manager: a target that goes from Workflow 2.5.1 to 2.6.0, and two about the question that the Controller asks only a target with 2.6.0 (D-031)"
+
+["test_integration_disposable_repo.py::Protocol22ImplementationReviewGatesTest"]
+verdict = "dropped"
+reason = "1 test: the Controller's own choice at seven states of a target without the protocol, which is not ported (D-031)"
+
+# -------------------------------------------------------------------------------- test_workflow_release_migration.py
+
+["test_workflow_release_migration.py::BoundPlanReviewMigrationTest"]
+verdict = "dropped"
+reason = "6 tests: a bound milestone that goes from Workflow 2.5.1 to 2.6.0 during the review of its plan (D-031)"
+
+["test_workflow_release_migration.py::ImplementingMigrationTest"]
+verdict = "dropped"
+reason = "1 test: a bound milestone that goes from Workflow 2.5.1 to 2.6.0 while it is implemented (D-031)"
+
+["test_workflow_release_migration.py::TrunkUpdatedMigrationTest"]
+verdict = "dropped"
+reason = "1 test: a trunk that goes to Workflow 2.6.0 while the branch stays on 2.5.1 (D-031); a release that changes while the milestone is closed, for the releases that are left, is in c21m-step-refused and c21m-plan-preflight"
+
+["test_workflow_release_migration.py::NewScopedItemMigrationTest"]
+verdict = "dropped"
+reason = "1 test: an item that Workflow 2.6.0 makes after the update from 2.5.1, and where the Controller itself reads its feedback (D-031)"
+
+["test_workflow_release_migration.py::JobStraddlingUpdateTest"]
+verdict = "dropped"
+reason = "1 test: a job started with Workflow 2.5.1 whose target is 2.6.0 before it is verified (D-031); a job whose release changed, for the releases that are left, is in c21l-drift and c23b-resume-drift"

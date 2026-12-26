@@ -1,0 +1,106 @@
+== no run
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ --json follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ follow repo/docs
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ follow ./repo/
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+process c runs
+== no runtime root
+$ rm -rf rt
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ ls
+bin
+flow.json
+home
+operator
+repo
+tmp
+process c runs
+== the last run ended
+$ follow repo
+nothing active for <ROOT>/repo; last run c23b-s ended with exit 0; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run c23b-s --from-start <ROOT>/repo
+exit 0
+process c runs
+== it was interrupted
+$ follow repo
+nothing active for <ROOT>/repo; last run c23b-r was interrupted; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run c23b-r --from-start <ROOT>/repo
+exit 0
+process c runs
+== it was not closed
+$ follow repo
+nothing active for <ROOT>/repo; last run c23b-r was not closed; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run c23b-r --from-start <ROOT>/repo
+exit 0
+process c runs
+== a state of another type
+$ follow repo
+nothing active for <ROOT>/repo; last run c23b-r was not closed; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run c23b-r --from-start <ROOT>/repo
+exit 0
+process c runs
+== no exit code
+$ follow repo
+nothing active for <ROOT>/repo; last run c23b-r ended with exit None; replay: workflow-controller --runtime-dir <ROOT>/rt follow --run c23b-r --from-start <ROOT>/repo
+exit 0
+process c runs
+== a run of another target
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+process c runs
+== no repository
+$ follow home
+stderr error: home is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+$ follow nowhere
+stderr error: nowhere is not a Git repository (or none of its parents is): fatal: cannot change to 'nowhere': No such file or directory
+exit 20
+$ follow
+stderr error: . is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+$ follow repo/src.txt
+stderr error: repo/src.txt is not a Git repository (or none of its parents is): fatal: cannot change to 'repo/src.txt': Not a directory
+exit 20
+process c runs
+== the current folder
+$ follow
+stderr error: . is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+$ follow repo --from-start
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+process c runs
+== the repository of the current folder
+$ follow (cwd repo)
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ follow (cwd repo/docs)
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+process c runs
+== a settings file that is not complete
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+process c runs
+== settings that cannot be read
+$ follow repo
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+exit 20
+process c runs
+== the outputs
+$ follow repo (stdout closed)
+exit 0
+$ follow repo (stdout full)
+stderr OSError: [Errno 28] No space left on device
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120
+process c runs

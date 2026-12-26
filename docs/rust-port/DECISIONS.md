@@ -208,7 +208,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Added for both programs: `getuid` and `geteuid`, which cannot fail and which `std` does not have.
   - Added for the Controller: `gethostname`, which `std` does not have. The host name in a job record then needs no `/proc`.
 - Amendment (both lanes, 2026-12-24): `outlive_file_size_limit` gives SIGXFSZ a handler that does nothing, so that a write beyond the limit on file sizes fails with `EFBIG` as in Python, which ignores the signal. It is a handler because a program started later then gets the default action back, as Python's `subprocess` gives it. The Manager's and the Workflow's `main` call it once, before any command runs.
-- Amendment (both lanes, 2026-12-26): `keep_exit_codes` gives SIGCHLD its default action. A caller can hand on that the signal is ignored; the system then forgets how a program ended, and every wait for one fails with `ECHILD`. It is the first act of the Manager's and the Workflow's `main`.
+- Amendment (both lanes, 2026-12-26): `keep_exit_codes` gives SIGCHLD its default action. A caller can hand on that the signal is ignored; the system then forgets how a program ended, and every wait for one fails with `ECHILD`. It is the first act of the Manager's and the Workflow's `main`, and of the Controller's before it starts a program.
 - Amendment (both lanes, 2026-12-26): the module also declares `getrandom`, for `entropy::random_bytes`, which gives every program its random bytes. No program needs `/dev/urandom` or `/dev` for them. It asks for at most 256 bytes at a time, which the system never gives in part once its pool is ready, and asks again after `EINTR`. A refusal is an error that names the cause, never a panic and never bytes that were not filled. `std` has no stable function for this, and no crate is added.
 
 ## D-021: step 6 to the Manager lane, AGREED (joint)
@@ -346,6 +346,7 @@ merge instead of before it.
 - TOML: Python's `tomllib` is ported into the Controller crate. No dependency is added.
 - Floats: the Controller gets a separate JSON reader and value type with Python's exact float text. The Workflow's readers keep refusing floats, and D-008 does not change.
 - Self-restart: Python re-executes a snapshot of its own source. The Rust Controller copies and hashes its running executable instead. This is a registered divergence.
+  - Python also compares its installed files with the package's own list and refuses an edited one. The Rust Controller is one file without such a list: it does not notice that its installed file was edited, and records the SHA-256 of the file that ran.
 
 ## D-033: the test classes that need no Rust version, DECIDED (owner, 2026-12-23)
 
@@ -359,6 +360,7 @@ merge instead of before it.
 - Later on 2026-12-24 the owner exempted 165 more classes of the Controller (943 tests) and 148 of the Manager (650 tests), which each ledger lists with its reason. They check the Python tests' own tools and helpers, this repository's CI settings, the packaging, the releases and the source layout of the Python programs, and documents and records of the repositories. The owner set two conditions:
   - The Rust programs have their own checks of their packaging, their releases and their CI before their first release.
   - The checks of documents and records keep running until something else makes the same checks.
+- On 2026-12-25 the owner exempted the last 60 classes of the Controller that had no verdict (222 tests), under the same two conditions. They check the Python tests' own helpers, documents and document tools, versions and releases, and that an edited program file is refused (D-032).
 - In another answer of 2026-12-24 the owner exempted 11 more classes (57 tests), ten of the Manager (55 tests) and one of the Controller (2 tests), under the same two conditions:
   - Manager, documentation pages and help texts, 20 tests: `TestDocs` (`test_retention_cleanup.py`), `TestDocs` (`test_retention_policy.py`), `TestPage` (`test_retention_unattended.py`), `TestHelpAndWording` (`test_retention_unattended_prune.py`).
   - Manager, the Python tests' own tools, and the names and runs of tests, 16 tests: `TestTestsStayHermetic` and `TestTheDescriptorProbe` (`test_discovery.py`), `TestClosedDefectCensus` (`test_workflow_2_6_0_hardening_disposable_repo.py`).
@@ -398,7 +400,7 @@ merge instead of before it.
 - A new session: no code of ours runs between fork and exec, so a hidden launcher mode of the same binary calls `setsid` and then becomes the program. It reports a failed start with its errno over a pipe that it opens through `/proc`, so starting a program in its own session needs `/proc`.
   - A second launcher mode starts the Controller's worker and its anchor, which may outlive the Controller and hold its lifecycle lock (`Command::hand_over`). A lock works only while it is the same open file, and only `std` may prepare a child, so the lock travels in the standard input, one of the streams that `std` duplicates itself. The launcher moves it to a free number of 3 or higher, opens the real input, a pipe, through `/proc`, and keeps every other descriptor from the program, as Python's Popen does. Nothing in the parent loses its close-on-exec flag, so a child of another thread never gets the lock.
 - Differences from Python, on purpose:
-  - A. Rust reacts only at the named points, so an action and its record stay together. `bootstrap` and `update` have no check between the first write and the installation record.
+  - A. Rust reacts only at the named points, so an action and its record stay together. `bootstrap` and `update` have no check between the first write and the installation record. When the merge of a landing succeeds while a Ctrl-C arrives, Rust usually records the landing at once, and Python leaves that to `resume`, which then marks it as recovered.
   - B. A second Ctrl-C ends the grace period of a program that is being stopped, never the kill or the reap.
   - C. An unhandled Ctrl-C prints no traceback. The exit status is the same.
 - Code: `workflow_platform::process`, over `sys_access.rs` (D-020).

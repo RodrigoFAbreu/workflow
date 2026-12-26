@@ -1,0 +1,12 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "it waits, and takes its one step", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1}}}, "calls": [{"sh": "printf '#!/bin/sh\\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\\n' > bin/workflow-manager"}, ["run", "--max-steps", "1", "repo"]]},
+  {"note": "too long", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"max_wait_seconds": 60}}}, "calls": [{"sh": "python3 reading.py 80 3600 claude"}, ["run", "--max-steps", "1", "repo"]]},
+  {"note": "far away", "calls": [{"sh": "python3 reading.py 80 4102444800 claude"}, ["run", "--max-steps", "1", "repo"]]},
+  {"note": "the next window is full too", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1, "max_wait_seconds": 12}}}, "calls": [{"sh": "printf '#!/bin/sh\\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\\n' > bin/workflow-manager"}, {"args": ["run", "--max-steps", "1", "repo"], "when": "grep -q usage_paused rt/usage-events.jsonl && sleep 0.5", "then": "python3 reading.py 90 60 claude"}]},
+  {"note": "a cap", "calls": [["run", "--max-steps", "1", "--usage-cap", "5", "repo"]]},
+  {"note": "the lock is free", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1}}}, "calls": [{"sh": "printf '#!/bin/sh\\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\\n' > bin/workflow-manager"}, {"args": ["run", "--max-steps", "1", "repo"], "when": "grep -q usage_paused rt/usage-events.jsonl", "then": "python3 -c \"import fcntl, os; fcntl.flock(os.open('repo/.git', 0), 6); print('free')\" > free"}, {"sh": "cat free"}]},
+  {"note": "another decision after it", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1}}}, "flow": {"next-action": [{"result": {}}, {"result": {}}, {"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"code": "plan_needed", "remedy": "read the plan", "text": "a person approves"}, "satisfied_by": "approval"}}]}, "calls": [{"sh": "printf '#!/bin/sh\\ncd $root && [ -e made ] || { touch made; python3 reading.py 80 5; }\\n' > bin/workflow-manager"}, ["run", "repo"]]}
+ ]
+}

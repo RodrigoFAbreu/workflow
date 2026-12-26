@@ -1,0 +1,9 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "it exits with 3", "claude": "turn; eof; echo no >&2; exit 3\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["run", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}, ["run", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}]},
+  {"note": "it exits with 3, and the Workflow would see its work", "claude": "turn; eof; echo no >&2; exit 3\n", "calls": [["run", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}, ["run", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}]},
+  {"note": "it runs out of time", "claude": "init; exec sleep 300\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["--timeout", "1", "run", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}, ["--timeout", "1", "run", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}]},
+  {"note": "it ends well and moved nothing", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["run", "--max-steps", "4", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}, ["run", "repo"], {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}]}
+ ]
+}

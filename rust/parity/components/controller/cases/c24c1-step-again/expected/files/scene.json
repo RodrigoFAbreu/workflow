@@ -1,0 +1,11 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "after a program that is not there", "calls": [["--claude-binary", "none", "step", "repo"], ["step", "repo"]]},
+  {"note": "three without progress", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["step", "repo"], ["step", "repo"], ["step", "repo"]]},
+  {"note": "after a worker that left a process of its own", "claude": "setsid sleep 1 > /dev/null 2>&1 & until grep -qa '^sleep' /proc/$!/cmdline; do sleep 0.05; done; turn; eof\n", "calls": [["step", "repo"], ["step", "repo"]]},
+  {"note": "a folder of jobs that were given up", "sh": "mkdir -p rt/jobs/abandoned; echo '{' > rt/jobs/abandoned/old.json", "calls": [["step", "repo"]]},
+  {"note": "a folder with the name of a record", "sh": "mkdir -p rt/jobs/d.json", "calls": [["step", "repo"]]},
+  {"note": "a planned job of a Controller before the protocol", "records": {"c24c1-a": {"base": "old_planned", "set": {}}}, "calls": [["step", "repo"], ["resume", "repo"], ["step", "repo"]]}
+ ]
+}

@@ -19,7 +19,8 @@ use serde_json::{json, Value};
 use workflow_core::pyargparse::{
     self, textwrap, Arg, ArgValue, ArgumentParser, FormatEnv, ParseError, ValueType,
 };
-use workflow_core::pyfmt::py_path_str;
+use workflow_core::pyfmt::conv::py_int_from_str;
+use workflow_core::pyfmt::{py_path_str, py_repr_str};
 
 fn data() -> Value {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data/pyargparse_probes.json");
@@ -28,6 +29,32 @@ fn data() -> Value {
 
 fn s(v: &Value) -> &str {
     v.as_str().unwrap()
+}
+
+/// The checks of the generator's `percent`, `word` and `pair`.
+fn percent(text: &str) -> Result<(), String> {
+    let Ok(n) = py_int_from_str(text) else {
+        return Err(format!("invalid percentage: {}", py_repr_str(text)));
+    };
+    let sign = if n.neg { "-" } else { "" };
+    match n.digits.parse::<i64>() {
+        Ok(1..=100) if !n.neg => Ok(()),
+        _ => Err(format!("must be from 1 to 100, not {sign}{}", n.digits)),
+    }
+}
+
+fn word(text: &str) -> Result<(), String> {
+    if text.is_empty() || text.starts_with('-') {
+        return Err(format!("{} is not a word", py_repr_str(text)));
+    }
+    Ok(())
+}
+
+fn pair(text: &str) -> Result<(String, String), String> {
+    match text.split_once('=') {
+        Some((name, value)) if !value.is_empty() => Ok((name.into(), value.into())),
+        _ => Err(format!("expected NAME=VALUE, not {}", py_repr_str(text))),
+    }
 }
 
 fn add_arguments(p: &mut ArgumentParser, spec: &Value) {
@@ -58,6 +85,15 @@ fn add_arguments(p: &mut ArgumentParser, spec: &Value) {
         if a["kind"] == "store_true" {
             arg = arg.store_true();
         }
+        if a["kind"] == "assignments" {
+            arg = arg.assignments(pair, |name| format!("{} is given twice", py_repr_str(name)));
+        }
+        if let Some(dest) = a["explicit_dest"].as_str() {
+            arg = arg.dest(dest);
+        }
+        if a["suppressed"] == true {
+            arg = arg.suppress_default();
+        }
         if let Some(n) = a["nargs"].as_u64() {
             arg = arg.nargs(n as usize);
         }
@@ -70,8 +106,14 @@ fn add_arguments(p: &mut ArgumentParser, spec: &Value) {
         if let Some(d) = a["default"].as_str() {
             arg = arg.default(d);
         }
+        arg = match s(&a["type"]) {
+            "percent" => arg.check(percent),
+            "word" => arg.check(word),
+            _ => arg,
+        };
         arg = arg.value_type(match s(&a["type"]) {
-            "str" => ValueType::Str,
+            "str" | "word" | "pair" => ValueType::Str,
+            "percent" => ValueType::Int,
             "int" => ValueType::Int,
             "path" => ValueType::Path,
             other => panic!("type {other}"),
@@ -146,6 +188,7 @@ fn enc(v: Option<&ArgValue>) -> Value {
             json!({ "int": format!("{}{}", if n.neg { "-" } else { "" }, n.digits) })
         }
         Some(ArgValue::Path(raw)) => json!({ "path": py_path_str(raw) }),
+        Some(ArgValue::Map(items)) => json!({ "map": items }),
         Some(ArgValue::Bool(b)) => json!({ "bool": b }),
         Some(ArgValue::List(items)) => {
             json!({ "list": items.iter().map(|x| enc(Some(x))).collect::<Vec<_>>() })

@@ -1,0 +1,203 @@
+== no JSON
+$ usage
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   error: "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget"
+   event: "usage_record_unreadable"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: null
+   window: null
+$ --json usage
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --check
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --wait
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --renew aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: Expecting property name enclosed in double quotes: line 1 column 2 (char 1); repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+== a newer version
+$ usage
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   error: "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget"
+   event: "usage_record_unreadable"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: null
+   window: null
+$ --json usage
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --check
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --wait
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --renew aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+== a list
+$ usage
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   error: "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget"
+   event: "usage_record_unreadable"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: null
+   window: null
+$ --json usage
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --check
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --wait
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+$ usage --renew aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+stderr error: the usage record at <ROOT>/rt/usage.json is not a version 2 object; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+== a missing section
+$ usage
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: the section 'reservations' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   error: "the usage record at <ROOT>/rt/usage.json cannot be read: the section 'reservations' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget"
+   event: "usage_record_unreadable"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: null
+   window: null
+$ usage --check
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: the section 'reservations' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: the section 'reservations' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: the section 'reservations' is missing is malformed; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+== a folder
+$ usage
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: [Errno 21] Is a directory: '<ROOT>/rt/usage.json'; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   error: "the usage record at <ROOT>/rt/usage.json cannot be read: [Errno 21] Is a directory: '<ROOT>/rt/usage.json'; repair or remove it, or set usage.enabled=false to run without the budget"
+   event: "usage_record_unreadable"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: null
+   window: null
+$ usage --check
+stderr error: the usage record at <ROOT>/rt/usage.json cannot be read: [Errno 21] Is a directory: '<ROOT>/rt/usage.json'; repair or remove it, or set usage.enabled=false to run without the budget
+exit 20
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: [Errno 21] Is a directory: '<ROOT>/rt/usage.json'; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+   {"at": "2026-01-02T03:04:05+00:00", "error": "the usage record at <ROOT>/rt/usage.json cannot be read: [Errno 21] Is a directory: '<ROOT>/rt/usage.json'; repair or remove it, or set usage.enabled=false to run without the budget", "event": "usage_record_unreadable", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": null, "window": null}
+== settings
+$ usage
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: usage.pause_at_percent must be an integer from 1 to 100, got 0
+exit 20
+$ --json usage
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: usage.pause_at_percent must be an integer from 1 to 100, got 0
+exit 20
+$ usage --check
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: usage.pause_at_percent must be an integer from 1 to 100, got 0
+exit 20
+$ usage --wait
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: usage.pause_at_percent must be an integer from 1 to 100, got 0
+exit 20
+$ usage --renew aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: usage.pause_at_percent must be an integer from 1 to 100, got 0
+exit 20
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: usage.pause_at_percent must be an integer from 1 to 100, got 0
+exit 20
+== another settings file
+$ --settings mine.json usage --check
+stderr workflow-controller: usage: usage.enabled is false: nothing was evaluated or reserved
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0

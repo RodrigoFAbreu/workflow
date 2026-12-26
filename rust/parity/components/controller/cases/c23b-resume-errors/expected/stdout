@@ -1,0 +1,262 @@
+== a newer Controller
+$ resume repo
+stderr error: job 'c23b-b' was written by controller_generation=9, which is newer than this generation's own 1 -- possibly-live work belonging to a generation that supersedes this one -- it belongs to Controller generation 9, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 9` clears it
+exit 20
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ --json resume repo
+stderr error: job 'c23b-b' was written by controller_generation=9, which is newer than this generation's own 1 -- possibly-live work belonging to a generation that supersedes this one -- it belongs to Controller generation 9, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 9` clears it
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== an unknown status
+$ resume repo
+stderr error: job 'c23b-b' has status 'RUNNING', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon c23b-b <ROOT>/repo` marks it FAILED
+exit 20
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ --json resume repo
+stderr error: job 'c23b-b' has status 'RUNNING', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon c23b-b <ROOT>/repo` marks it FAILED
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== no JSON
+$ resume repo
+stderr error: job record at <ROOT>/rt/jobs/c23b-b.json could not be read or parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) -- `workflow-controller resume --abandon c23b-b <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+exit 20
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ --json resume repo
+stderr error: job record at <ROOT>/rt/jobs/c23b-b.json could not be read or parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) -- `workflow-controller resume --abandon c23b-b <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== the Workflow refuses
+$ resume repo
+c23b-a: FAILED
+c23b-b: INTERRUPTED
+exit 40
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_protocol_failed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_PROTOCOL_FAILED", "evidence": {"operation": "reconcile", "reason": "protocol_refused", "refusal": {"code": "invalid_state", "message": "the state is odd", "native": null, "retryable": false}}, "message": "protocol reconcile was refused (invalid_state): the state is odd"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: "TransitionNotObservedError"
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 4
+   status: "FAILED"
+   v: 1
+changed rt/jobs/c23b-b.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-b"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_after": "PLANNING", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "reconciliation_evidence": {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_protocol_failed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_PROTOCOL_FAILED", "evidence": {"operation": "reconcile", "reason": "protocol_refused", "refusal": {"code": "invalid_state", "message": "the state is odd", "native": null, "retryable": false}}, "message": "protocol reconcile was refused (invalid_state): the state is odd"}}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FAILED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": false, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}, {"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 2, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-b", "observed_phase_before": "PLANNING", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "<NOW>", "work_item_id": "wi-1"}]
+exit 0
+== the release changed
+$ resume repo
+c23b-a: FAILED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": [], "installed": "2.12.0", "recorded": "2.12.0", "reported": "2.12.0"}, "message": "<ROOT>/repo now reports Workflow 2.12.0 (installed 2.12.0), not Workflow 2.12.0, which the job was decided under; it is not reconciled under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: "TransitionNotObservedError"
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 4
+   status: "FAILED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 4, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_after": "PLANNING", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "reconciliation_evidence": {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": [], "installed": "2.12.0", "recorded": "2.12.0", "reported": "2.12.0"}, "message": "<ROOT>/repo now reports Workflow 2.12.0 (installed 2.12.0), not Workflow 2.12.0, which the job was decided under; it is not reconciled under any other"}}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FAILED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.11.0", "transition_verified": false, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+== the installation is gone, and comes back
+$ mv repo/.workflow-manager/installation.json kept
+$ resume repo
+stderr error: <ROOT>/repo has no .workflow-manager/installation.json -- not a Workflow-managed repository
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ --json resume repo
+stderr error: <ROOT>/repo has no .workflow-manager/installation.json -- not a Workflow-managed repository
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+$ mv kept repo/.workflow-manager/installation.json
+$ resume repo
+c23b-a: FINISHED
+exit 0
+changed rt/jobs/c23b-a.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 6
+   status: "FINISHED"
+   v: 1
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+== an odd final record
+$ resume repo
+stderr error: job 'c23b-b' has status 'ODD', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon c23b-b <ROOT>/repo` marks it FAILED
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ --json resume repo
+stderr error: job 'c23b-b' has status 'ODD', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon c23b-b <ROOT>/repo` marks it FAILED
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== a mark on disk
+$ resume repo
+c23b-a: FINISHED (resume_marked=worker_active: said on disk)
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "resume_marked": {"outcome": "worker_active", "reason": "said on disk"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+== a mark of another type
+$ resume repo
+stderr TypeError: string indices must be integers, not 'str'
+exit 1
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "resume_marked": "words", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+stderr AttributeError: 'str' object has no attribute 'get'
+exit 1
+== a mark without a reason
+$ resume repo
+stderr KeyError: 'reason'
+exit 1
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "resume_marked": {"outcome": "x"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+== a mark of this call on disk
+$ resume repo
+c23b-a: INTERRUPTED
+exit 40
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 40
+== output that nobody reads
+$ resume repo (stdout closed)
+stderr Exception ignored while flushing sys.stdout:
+stderr BrokenPipeError: [Errno 32] Broken pipe
+exit 120
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 2
+   reconciled_at: "<NOW>"
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 2
+   status: "INTERRUPTED"
+   v: 1
+$ resume repo (stdout full)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120

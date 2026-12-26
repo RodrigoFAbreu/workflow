@@ -1,0 +1,12 @@
+{
+ "common": {"calls": [["explain", "repo"], ["--json", "explain", "repo"]]},
+ "runs": [
+  {"note": "a check fails", "flow": {"verify": [{"result": {"healthy": false, "checks": [{"id": "state_valid", "status": "fail", "detail": "no registry"}, {"id": "git", "status": "warn", "detail": "old"}]}}]}},
+  {"note": "a check warns", "flow": {"verify": [{"result": {"checks": [{"id": "git", "status": "warn", "detail": "old"}]}}]}},
+  {"note": "no cause", "flow": {"verify": [{"result": {"healthy": false, "checks": []}}]}},
+  {"note": "a refusal", "flow": {"next-action": [{"error": {"code": "invalid_state", "message": "the state is odd", "retryable": false, "native": null}}]}},
+  {"note": "no JSON", "flow": {"next-action": [{"raw": "words\n", "exit": 0}]}},
+  {"note": "a missing field", "flow": {"next-action": [{"raw": "{}\n", "exit": 0}]}},
+  {"note": "the outputs", "calls": [{"args": ["explain", "repo"], "stdout": "closed"}, {"args": ["--json", "explain", "repo"], "stdout": "full"}]}
+ ]
+}
