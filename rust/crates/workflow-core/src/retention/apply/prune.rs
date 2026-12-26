@@ -326,3 +326,27 @@ fn prune(
         "result": {"removed": removed, "bytes": bytes}}),
     )
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testdir::TestDir;
+
+    /// `_seen_by_report`: an archive is a regular file of the size and the time that the report
+    /// saw. A folder or a link with the same two is not that archive.
+    #[test]
+    fn only_a_regular_file_is_the_archive_of_the_report() {
+        let dir = TestDir::new("prune-seen");
+        fs::write(dir.join("file"), "abc").unwrap();
+        fs::create_dir(dir.join("folder")).unwrap();
+        std::os::unix::fs::symlink("file", dir.join("link")).unwrap();
+        for (name, same) in [("file", true), ("folder", false), ("link", false)] {
+            let info = fs::symlink_metadata(dir.join(name)).unwrap();
+            let entry =
+                json!({"bytes": info.size(), "modified": iso(modified_micros(&info).unwrap())});
+            assert_eq!(seen_by_report(&entry, &info), same, "{name}");
+            let other = json!({"bytes": info.size() + 1, "modified": entry["modified"]});
+            assert!(!seen_by_report(&other, &info), "{name}: another size");
+        }
+    }
+}

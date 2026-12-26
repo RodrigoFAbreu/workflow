@@ -381,6 +381,9 @@ def gate():
     one = [{"outcome": {"report": report(entry("a"), totals={"finished_folder_bytes": size})}}
            for size in (MIB - 1, MIB, 2 * MIB - 1, MAX)]
     alerts("folder-in-mib", adopted(policy({"finished_folder_mib": 1})), one)
+    alerts("folder-in-mib-incomplete", adopted(policy({"finished_items": 1, "finished_folder_mib": 1})), [
+        {"outcome": {"report": report(entry("a"), complete=done, totals={"finished_folder_bytes": size})}}
+        for done in (True, False) for size in (MIB - 1, MIB)])
     alerts("age", adopted(policy({"finished_max_age_days": 30})),
            [{"outcome": {"report": found}} for found in (
                report(entry("a"), entry("b", last=None)), report(entry("a", last=None)),

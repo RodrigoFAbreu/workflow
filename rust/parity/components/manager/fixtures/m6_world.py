@@ -18,6 +18,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 #: The stand-in git. It answers as its first matching rule says, else it is the real git with the
@@ -91,6 +92,8 @@ def step(kind, *args):
         path = path_of(args[0])
         shutil.rmtree(path) if os.path.isdir(path) and not os.path.islink(path) else os.remove(path)
     elif kind == "chmod":
+        # Git compares whole seconds: in the second of the last change it would not see this one.
+        time.sleep(max(0, int(os.stat(path_of(args[0])).st_ctime) + 1.05 - time.time()))
         os.chmod(path_of(args[0]), int(args[1], 8))
     elif kind == "git":
         git(*(path_of(a) for a in args[1:]), cwd=path_of(args[0]))

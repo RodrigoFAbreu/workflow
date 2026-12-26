@@ -340,6 +340,12 @@ def run_cases():
     both("ttl-not-reached", world(1, OLD_ONES, unattended=authority(ttl=90)))
     command("run-twice", TEXT, [*world(2, OLD_ONES), "--then", json.dumps(["run", "retention-cleanup", *TEXT]),
                                 "--then", json.dumps(["run", "retention-cleanup", *JSON])])
+    command("run-whole-calls", TEXT, [json.dumps(["release", m12.OWN, {"engine": "prune", "whole_calls": True}]) if '"release"' in word
+                                      else word for word in world(1, OLD_ONES)])
+    # The policy allows the prune, but only the unattended run makes it.
+    sentence = m12.right([("item-1", False), ("item-2", False)], policy=m12.ITEMS | {"unattended": authority()})
+    command("confirmed-never-prunes", ["target", "--confirm", sentence], world(2, OLD_ONES))
+    command("preview-never-prunes", ["target"], world(2, OLD_ONES))
     both("own-script-changed", world(1, OLD_ONES, {"remove item-1": {"before": [
         ["write", "target/scripts/workflow_retention.py", "x\n"]]}}))
 
@@ -370,6 +376,8 @@ def stop_cases():
         command(f"another-policy-adopted-at-{named(call)}", TEXT, two({call: {"before": adopted(other, True)}}))
         command(f"ordinary-record-at-{named(call)}", TEXT, two({call: {"before": adopted(same, False)}}))
     command("same-policy-adopted-at-dry-run", TEXT, two({"dry-run": {"before": adopted(same, True)}}))
+    # The removal's dry run is read, not only its exit code: no folder goes and no archive after it.
+    both("verify-says-otherwise", two({"verify item-1": {"change": {"verify": {"matches": False}}}}))
     both("policy-changes-at-the-last-apply", two({"apply old-2": {"before": [["write", m12.POLICY, "{}\n"]]}}))
     for label, found in WRONG_DRY_RUNS.items():
         text = json.dumps(found).replace('"a"', '"old-1"').replace('"b"', '"old-2"')
@@ -400,6 +408,8 @@ def authority_cases():
         *base, *(word for change in ordinary for word in m12.step(*change)), *m12.step("commit")])
     old = [*m12.step("record", {"workflow_version": "2.25.4"}), *m12.step("commit")]
     odd = [*m12.step("record", {"workflow_version": "091.0.0"}), *m12.step("commit")]
+    command("not-allowed-not-adopted", TEXT, [*base, *m12.step("remove", m12.ADOPTION)])
+    command("not-allowed-without-git", TEXT, [*base, *m12.step("mkdir", "empty"), "--env", "PATH={CWD}/empty"])
     gone_script = [*m12.step("remove", "target/scripts/workflow_retention.py"), *m12.step("commit")]
     for label, change in {"old-release": old, "version-spelt-oddly": odd, "script-gone": gone_script,
                           "release-gone": m12.step("remove", f"source/{m12.OWN}"),
