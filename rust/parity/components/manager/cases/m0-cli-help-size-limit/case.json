@@ -1,0 +1,29 @@
+{
+  "id": "m0-cli-help-size-limit",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--limited-stdout",
+      "0",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--limited-stdout",
+      "0",
+      "--",
+      "{RUST_TARGET}/workflow-manager",
+      "--help"
+    ]
+  }
+}

@@ -173,8 +173,8 @@ A `compile_error!` refuses a build with `panic = "abort"`, and the workspace set
 | `protocol::run`: `protocol_cli::main` and everything below it | any panic | caught: exit 1, the `internal_error` envelope |
 | `state::run`: `plan_review_publication_status_cli` (`unreachable!` on `ParseError::Raised`) and everything below it | any panic | caught: exit 1, empty stdout. The verifier's `StderrWarnings` go to stderr as they happen, as Python's `warnings` do |
 | `state_io::state_transaction` (writes of `--satisfy-acceptance` and the protocol's `record-external-result`) | any panic in the mutator | its own `catch_unwind` runs `on_failure`, then resumes the unwind; then caught: exit 1 (under `protocol`, the envelope). The state file is published by rename only after the mutator returns, so a panic never leaves a partial file |
-| subprocess pipe readers (`git.rs` 267-309, `forge.rs` 674-722) | a panic in a reader thread | not propagated: `join().unwrap_or_default()` gives empty output. The threads only `read_to_end` into a `Vec`, so the only panic is allocation failure, which aborts |
-| `emit` (write and flush stdout and stderr) | no: errors are ignored, and `ExitCode::from(u8::try_from(status).unwrap_or(1))` | a closed stdout is not an error (Rust ignores `SIGPIPE`) |
+| subprocess pipe readers (`PipeThread` in `git.rs`, also used by `forge.rs`) | a panic in a reader thread; a thread that the system refuses | not propagated: `join().unwrap_or_default()` gives empty output. The threads only `read_to_end` into a `Vec`, so the only panic is allocation failure, which aborts. The threads are made before the program starts, so that a refused one is an error and nothing runs |
+| `emit` (write and flush stdout and stderr) | no: an error of stdout is exit 120 with Python's message, one of stderr is ignored, and `ExitCode::from(u8::try_from(status).unwrap_or(1))` | exit 120 also for a pipe that nobody reads any more (Rust ignores `SIGPIPE`). An answer beyond Python's buffer (128 KiB) that cannot be written ends with 1 and a traceback there, with 120 here |
 
 Outside the mapping, because these are aborts and not panics: a stack overflow, where the JSON readers bound nesting (D-008, D-011); an
 allocation failure; and a panic while unwinding. `workflow-core-protocol-cli` and `workflow-core-state-cli` are unchanged aliases and have
@@ -182,7 +182,7 @@ no mapping (a panic exits 101).
 
 ### Parity cases (`wcli-*`)
 
-There are 47 CLI cases, using only existing harness machinery: CLI cases, `{PYTHON}`, `{WF}`, `{RUST_TARGET}` and `sh -c` wrappers. Only
+There are 50 CLI cases, using only existing harness machinery: CLI cases, `{PYTHON}`, `{WF}`, `{RUST_TARGET}` and `sh -c` wrappers. Only
 the four non-UTF-8 cases list a defect (`DIV-NONUTF8-ARGV`, through `defects/a1.toml`), and no case edits an existing case.
 
 - **`wcli-top-*` (10): the binary's own words.** They have no Python counterpart. The Python side is `python3 -c` writing the bytes this
@@ -195,9 +195,10 @@ the four non-UTF-8 cases list a defect (`DIV-NONUTF8-ARGV`, through `defects/a1.
   - the launcher form;
   - an argument that is not UTF-8, as the operation (`operation` null) and as the work item id (`operation` named): the
     `DIV-NONUTF8-ARGV` envelope, copies of `protocol-p8-nonutf8-operation-divergence` and `protocol-p8-nonutf8-work-item-divergence`.
-- **`wcli-state-*` (17).** Copies of `git5g3-cli` cases:
+- **`wcli-state-*` (20).** Copies of `git5g3-cli` cases:
   - statuses 0, 1 (a JSON row and an escaping exception) and 2;
   - a removed working directory;
+  - a help text that cannot be written (`wcli-state-help-size-limit`, `-full-stdout`, `-closed-pipe`): exit 120;
   - `prog` both ways. Help, no argument, a missing value, two options of the group, and `protocol` or `--version` after the word run
     through the launcher (`prog` `workflow_state.py`, against the plain script) or directly (`prog` `workflow state`, against the script
     run with `sys.argv[0] = 'workflow state'`);

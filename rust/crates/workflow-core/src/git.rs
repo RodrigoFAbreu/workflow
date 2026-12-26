@@ -381,7 +381,7 @@ impl<P: Send + 'static, T: Send + 'static> PipeThread<P, T> {
         let _ = self.pipe.send(pipe);
     }
 
-    fn is_finished(&self) -> bool {
+    pub(crate) fn is_finished(&self) -> bool {
         self.thread.is_finished()
     }
 
@@ -391,7 +391,7 @@ impl<P: Send + 'static, T: Send + 'static> PipeThread<P, T> {
     }
 }
 
-fn read_all<P: Read>(mut pipe: P) -> Vec<u8> {
+pub(crate) fn read_all<P: Read>(mut pipe: P) -> Vec<u8> {
     let mut buf = Vec::new();
     let _ = pipe.read_to_end(&mut buf);
     buf

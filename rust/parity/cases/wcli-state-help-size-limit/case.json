@@ -1,0 +1,30 @@
+{
+  "id": "wcli-state-help-size-limit",
+  "kind": "cli",
+  "description": "state -h into a file with a size limit of 0 bytes: exit 120",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "(ulimit -f 0; exec \"$@\") > help",
+      "sh",
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nimport __main__\nscript = sys.argv[1]\nsys.argv = ['workflow state'] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\nexec(code, __main__.__dict__)\n",
+      "{WF}/scripts/workflow_state.py",
+      "-h"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "(ulimit -f 0; exec \"$@\") > help",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "state",
+      "-h"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

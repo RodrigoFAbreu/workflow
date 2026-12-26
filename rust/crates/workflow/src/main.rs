@@ -41,6 +41,8 @@ use std::process::ExitCode;
 
 use dispatch::Command;
 use workflow_core::generator_g1;
+use workflow_core::pyfmt::os::{oserror_class, oserror_text};
+use workflow_core::sys_access::outlive_file_size_limit;
 
 /// What the process writes and exits with. Built whole before anything is written.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -56,6 +58,9 @@ compile_error!("the workflow binary maps a panic to exit status 1 and needs pani
 
 /// The exit status of a panic: Python's status for an uncaught exception.
 const PANIC_STATUS: i32 = 1;
+
+/// Python's exit status when it cannot flush stdout at exit.
+const UNWRITTEN_STATUS: u8 = 120;
 
 /// Run `body` and map a panic to [`PANIC_STATUS`] with empty stdout and stderr (the default
 /// panic hook has already written its message to stderr).
@@ -125,15 +130,30 @@ fn version() -> String {
 
 fn emit(out: &generator_g1::Output) -> ExitCode {
     let mut stdout = std::io::stdout().lock();
-    let _ = stdout.write_all(&out.stdout);
-    let _ = stdout.flush();
+    let written = stdout.write_all(&out.stdout).and_then(|()| stdout.flush());
     let mut stderr = std::io::stderr().lock();
     let _ = stderr.write_all(&out.stderr);
+    let status = match written {
+        Ok(()) => u8::try_from(out.status).unwrap_or(1),
+        Err(error) => {
+            let class = oserror_class(error.raw_os_error().unwrap_or(0));
+            let text = oserror_text(&error, None, None);
+            let _ = writeln!(
+                stderr,
+                "Exception ignored while flushing sys.stdout:\n{class}: {text}"
+            );
+            UNWRITTEN_STATUS
+        }
+    };
     let _ = stderr.flush();
-    ExitCode::from(u8::try_from(out.status).unwrap_or(1))
+    ExitCode::from(status)
 }
 
 fn main() -> ExitCode {
+    if let Err(error) = outlive_file_size_limit() {
+        eprintln!("error: {error}");
+        return ExitCode::from(1);
+    }
     let out = guard(|| {
         let mut raw = std::env::args_os();
         let argv0 = raw.next();
