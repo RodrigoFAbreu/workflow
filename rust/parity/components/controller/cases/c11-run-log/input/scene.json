@@ -1,0 +1,151 @@
+{
+  "credentials": {
+    "url": "http://user:secret@hub.test/x",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY",
+    "warnings": [
+      "one",
+      "two é"
+    ]
+  },
+  "script": [],
+  "config": {
+    "events": {
+      "kinds": {
+        "gate": {
+          "enabled": false
+        }
+      },
+      "events": {
+        "usage_released": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "actions": [
+    [
+      "note",
+      {
+        "run_id": "run-1"
+      }
+    ],
+    [
+      "note",
+      {
+        "run_id": "run-1"
+      }
+    ],
+    [
+      "note",
+      {
+        "run_id": "run-2"
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "a"
+          }
+        ],
+        "run_id": "run-1"
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "user_gate",
+          {
+            "ident": "gate"
+          }
+        ],
+        "run_id": "run-1"
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "user_gate",
+          {
+            "ident": "gate"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "usage_released",
+          {
+            "ident": "released"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "a"
+          }
+        ],
+        "run_id": "run-2"
+      }
+    ],
+    [
+      "note",
+      {
+        "run_id": "../../outside"
+      }
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "warn",
+      {}
+    ],
+    [
+      "warn",
+      {}
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "warnings": []
+        }
+      }
+    ],
+    [
+      "warn",
+      {}
+    ]
+  ]
+}

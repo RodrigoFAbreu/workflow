@@ -1,0 +1,79 @@
+== ["settings.resolve_path", null, {}, "/nowhere/someone"]
+   {"ok": "/nowhere/someone/.config/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {}, "rel/dir"]
+   {"ok": "rel/dir/.config/workflow-controller/settings.json"}
+== ["settings.resolve_path", "/cli/s.json", {}, "/nowhere/someone"]
+   {"ok": "/cli/s.json"}
+== ["settings.resolve_path", "/cli/s.json", {}, "rel/dir"]
+   {"ok": "/cli/s.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": "/env/s.json", "XDG_CONFIG_HOME": "/xdg"}, "/nowhere/someone"]
+   {"ok": "/env/s.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": "/env/s.json", "XDG_CONFIG_HOME": "/xdg"}, "rel/dir"]
+   {"ok": "/env/s.json"}
+== ["settings.resolve_path", "/cli/s.json", {"WORKFLOW_CONTROLLER_SETTINGS": "/env/s.json", "XDG_CONFIG_HOME": "/xdg"}, "/nowhere/someone"]
+   {"ok": "/cli/s.json"}
+== ["settings.resolve_path", "/cli/s.json", {"WORKFLOW_CONTROLLER_SETTINGS": "/env/s.json", "XDG_CONFIG_HOME": "/xdg"}, "rel/dir"]
+   {"ok": "/cli/s.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "/xdg"}, "/nowhere/someone"]
+   {"ok": "/xdg/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "/xdg"}, "rel/dir"]
+   {"ok": "/xdg/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": "", "XDG_CONFIG_HOME": ""}, "/nowhere/someone"]
+   {"ok": "/nowhere/someone/.config/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": "", "XDG_CONFIG_HOME": ""}, "rel/dir"]
+   {"ok": "rel/dir/.config/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": "e.json"}, "/nowhere/someone"]
+   {"ok": "<ROOT>/e.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": "e.json"}, "rel/dir"]
+   {"ok": "<ROOT>/e.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": "~/e.json"}, "/nowhere/someone"]
+   {"ok": "<HOME>/e.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": "~/e.json"}, "rel/dir"]
+   {"ok": "<HOME>/e.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "rel/../x//y/."}, "/nowhere/someone"]
+   {"ok": "<ROOT>/x/y/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "rel/../x//y/."}, "rel/dir"]
+   {"ok": "<ROOT>/x/y/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "~"}, "/nowhere/someone"]
+   {"ok": "<HOME>/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "~"}, "rel/dir"]
+   {"ok": "<HOME>/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "//two"}, "/nowhere/someone"]
+   {"ok": "//two/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "//two"}, "rel/dir"]
+   {"ok": "//two/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "///three/"}, "/nowhere/someone"]
+   {"ok": "/three/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "///three/"}, "rel/dir"]
+   {"ok": "/three/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": " "}, "/nowhere/someone"]
+   {"ok": "<ROOT>/ "}
+== ["settings.resolve_path", null, {"WORKFLOW_CONTROLLER_SETTINGS": " "}, "rel/dir"]
+   {"ok": "<ROOT>/ "}
+== ["settings.resolve_path", "", {}, null]
+   {"ok": "<ROOT>"}
+== ["settings.resolve_path", ".", {}, null]
+   {"ok": "<ROOT>"}
+== ["settings.resolve_path", "rel/s.json", {}, null]
+   {"ok": "<ROOT>/rel/s.json"}
+== ["settings.resolve_path", "a/../../b", {}, null]
+   {"ok": "<HOME>/b"}
+== ["settings.resolve_path", "~", {}, null]
+   {"ok": "<HOME>"}
+== ["settings.resolve_path", "~/s.json", {}, null]
+   {"ok": "<HOME>/s.json"}
+== ["settings.resolve_path", "./~/s.json", {}, null]
+   {"ok": "<HOME>/s.json"}
+== ["settings.resolve_path", "a/~/b", {}, null]
+   {"ok": "<ROOT>/a/~/b"}
+== ["settings.resolve_path", "~no-such-user/s", {}, null]
+   {"raised": "RuntimeError: Could not determine home directory."}
+== ["settings.resolve_path", "/a//b/./c/..", {}, null]
+   {"ok": "/a/b"}
+== ["settings.resolve_path", null, {}, null]
+   {"ok": "<HOME>/.config/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, null, null]
+   {"ok": "<HOME>/.config/workflow-controller/settings.json"}
+== ["settings.resolve_path", null, {"XDG_CONFIG_HOME": "~no-such-user"}, null]
+   {"raised": "RuntimeError: Could not determine home directory."}
+== standard error

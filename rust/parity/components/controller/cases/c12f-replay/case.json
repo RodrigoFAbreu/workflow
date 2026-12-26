@@ -1,0 +1,226 @@
+{
+  "id": "c12f-replay",
+  "kind": "function",
+  "note": "Replay distinguishes absent readings, empty mappings and explicit readings, and honors observation time.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 100,
+          "fixed_token": "00000000000000000000000000000001",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 20,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 10,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 101,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 102,
+          "fixed_token": "00000000000000000000000000000003",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 103,
+          "fixed_token": "00000000000000000000000000000004",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 104,
+          "fixed_token": "00000000000000000000000000000005",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 110,
+          "usage_block": {
+            "five_hour_end": 24,
+            "weekly_end": 11,
+            "five_hour_first": 17,
+            "five_hour_first_resets_at": 1000
+          }
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000002",
+          {},
+          "ok"
+        ],
+        "kwargs": {
+          "now": 111,
+          "usage_block": {
+            "five_hour_end": 28,
+            "end_window_resets_at": 1000
+          }
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000003",
+          {
+            "five_hour": {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 22,
+              "resets_at": 1000,
+              "observed_at": 102,
+              "source": "fixture"
+            },
+            "weekly": null
+          },
+          "ok"
+        ],
+        "kwargs": {
+          "now": 112,
+          "usage_block": {
+            "five_hour_first": 10,
+            "five_hour_first_resets_at": 1000
+          }
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000004",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 24,
+              "resets_at": 1000,
+              "observed_at": null,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 25,
+              "resets_at": 1000,
+              "observed_at": null,
+              "source": "job-record"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 113,
+          "usage_block": {
+            "five_hour_first": 10,
+            "five_hour_first_resets_at": 1000
+          },
+          "stream_start": {}
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000005",
+          [],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 114,
+          "usage_block": {
+            "weekly_end": 11,
+            "weekly_end_resets_at": 605800
+          },
+          "stream_start": []
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

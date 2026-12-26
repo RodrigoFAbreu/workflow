@@ -1,0 +1,30 @@
+{
+  "id": "c12b-wakeups-matching-order",
+  "kind": "function",
+  "note": "Regular brackets match earliest due time and break due-time ties by scheduling offset.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"z\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"z\",\"content\":\"(in 90s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"é\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"é\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"a\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"a\",\"state\":\"started\"}\n{\"type\":\"system\",\"subtype\":\"init\"}\n{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:01:40Z\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false,\"origin\":{\"z\":0,\"a\":1}}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"a\",\"state\":\"completed\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"b\",\"state\":\"started\"}\n{\"type\":\"system\",\"subtype\":\"init\"}\n{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:01:40Z\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"b\",\"state\":\"completed\"}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"c\",\"state\":\"started\"}\n{\"type\":\"system\",\"subtype\":\"init\"}\n{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:01:40Z\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"c\",\"state\":\"completed\"}\n"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"z\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"z\",\"content\":\"(in 90s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"é\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"é\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"a\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"started\"}\n{\"type\":\"system\",\"subtype\":\"init\"}\n{\"type\":\"assistant\",\"timestamp\":\"2026-01-01T00:01:40Z\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"x\",\"state\":\"completed\"}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"stop\",\"input\":{\"stop\":true}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"stop\",\"content\":\"stopped\",\"is_error\":false}]},\"timestamp\":null,\"tool_use_result\":{\"cancelledWakeups\":2}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

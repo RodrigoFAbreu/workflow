@@ -1,0 +1,33 @@
+{
+  "id": "c12b-malformed-lines",
+  "kind": "function",
+  "note": "Blank lines, non-object JSON, a BOM, and bad syntax each add malformed line evidence.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.read_stream",
+        "args": [
+          "\n\r\n{}\nnull\n42\n[]\n\"str\"\ntrue\nNaN\n﻿{}\n{\n{\"type\":\"result\"}\r"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n\n[]\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      }
+    ]
+  ]
+}

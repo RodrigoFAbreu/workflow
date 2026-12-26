@@ -1,0 +1,52 @@
+{
+  "id": "c11-redact",
+  "kind": "function",
+  "note": "The URL as it is shown in the log.",
+  "function": {
+    "python": "notify_wrappers.pure",
+    "rust_op": "notify.pure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "redact_url",
+        null
+      ],
+      [
+        "redact_url",
+        ""
+      ],
+      [
+        "redact_url",
+        "https://user:pw@host/x"
+      ],
+      [
+        "redact_url",
+        "http://host:80/x"
+      ],
+      [
+        "redact_url",
+        "http://user@host"
+      ],
+      [
+        "redact_url",
+        "http://@host"
+      ],
+      [
+        "redact_url",
+        "http://host/a@b"
+      ],
+      [
+        "redact_url",
+        "http://u\n:p@h"
+      ],
+      [
+        "redact_url",
+        "https://é:p@h"
+      ]
+    ]
+  ]
+}

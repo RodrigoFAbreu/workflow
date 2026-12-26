@@ -1,0 +1,975 @@
+{
+  "id": "c12d-codex-holders",
+  "kind": "function",
+  "note": "Payload takes precedence when it has a rates object, including an empty one.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {}
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "y": 2,
+                "z": 1
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": -253402300800
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": -253402300799
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "-253402300799.0"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": -1
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "-0.0"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": 0
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "0.0"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": 1
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "1.0"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": 10000
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": 10001
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": 1000000
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "1000000.0"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "1000000.0000000001"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "253402300799.0"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": 253402300799
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": 253402300800
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": null
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": true
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": false
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": "2"
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": []
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {}
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "-inf"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "inf"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": {
+                "__float__": "nan"
+              }
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": {
+              "rate_limits": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            },
+            "rate_limits": {
+              "x": 1
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": -253402300800
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": -253402300799
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "-253402300799.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": -1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "-0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": 0
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "1.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": 10000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": 10001
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": 1000000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "1000000.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "1000000.0000000001"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "253402300799.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": 253402300799
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": 253402300800
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": null
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": false
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": "2"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": []
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "-inf"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "inf"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": {
+              "__float__": "nan"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._codex_rate_limits",
+        "args": [
+          {
+            "payload": 2,
+            "rate_limits": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

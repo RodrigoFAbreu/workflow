@@ -1,0 +1,50 @@
+{
+  "id": "c12a-claude-block-derived",
+  "kind": "function",
+  "note": "Claude falls back to the supplied wall time and derives cost when reported cost is Boolean.",
+  "function": {
+    "python": "usage_wrappers.from_claude_block",
+    "rust_op": "usage_record.from_claude_block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "tokens": {
+        "input": 3,
+        "cache_read": 5,
+        "cache_creation": 2,
+        "output": 7
+      },
+      "models": {
+        "m": null
+      },
+      "cost_usd": true,
+      "duration_ms": false,
+      "turns": true
+    }
+  ],
+  "kwargs": {
+    "reasoning": false,
+    "wall_ms": 70,
+    "table": {
+      "version": 4,
+      "currency": "EUR",
+      "models": {
+        "m": {
+          "input": {
+            "__float__": "0.123456789012345"
+          },
+          "cache_read": {
+            "__float__": "0.002"
+          },
+          "cache_write": 2,
+          "output": {
+            "__float__": "0.5"
+          }
+        }
+      }
+    }
+  }
+}

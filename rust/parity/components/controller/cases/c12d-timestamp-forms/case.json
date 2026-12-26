@@ -1,0 +1,408 @@
+{
+  "id": "c12d-timestamp-forms",
+  "kind": "function",
+  "note": "Python ISO calendar and week dates, time forms, offsets and boundary rounding.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          5
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          ""
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "20240229"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-W09"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024W09"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-W09-4"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024W094"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-060"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "20240229T12"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "20240229T1234"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "20240229T123456"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12:34"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12:34:56"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12.5"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12:34,5"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12:34:56,1"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12:34:56.123456789"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T123456123456789"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T24"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T24:00"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T240000.0000001"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T24:00:00.1"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12+03"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12+0315"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12+03:15:43,5"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12+00:00:00.5"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12+00:99"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12+24:00"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29Z"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29X12"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29\ud83d\ude0012"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29\u000012"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29XX12"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "0001-01-01"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "0001-01-01T00:00:00+23:59"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "9999-12-31T23:59:59.999999-23:59"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "9999-12-31T24:00"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-00T24:00"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "0000-12-31T24:00"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12:34:56x"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T12\u0000tail"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "2024-02-29T123456.123456x+00:00"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "1969-12-31T23:59:59.999999"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "1970-01-01T00:00:00.000001"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "19700101T000000-00:00:00.000001"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "1970-01-01T00:00:00-00:99:99.000001"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._parse_timestamp",
+        "args": [
+          "0100-01-02T03:04:05.123456+05:00"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

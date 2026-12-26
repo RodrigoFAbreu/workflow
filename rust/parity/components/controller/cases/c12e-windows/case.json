@@ -1,0 +1,362 @@
+{
+  "id": "c12e-windows",
+  "kind": "function",
+  "note": "The next window uses a future reading or advances an old reset repeatedly.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._new_window",
+        "args": [
+          {
+            "version": 2,
+            "readings": {
+              "claude": {
+                "five_hour": {
+                  "source": "fixture",
+                  "provider": "claude",
+                  "window": "five_hour",
+                  "percent": 18,
+                  "resets_at": 100000,
+                  "observed_at": 9
+                }
+              }
+            },
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "five_hour",
+          10,
+          9
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._new_window",
+        "args": [
+          {
+            "version": 2,
+            "readings": {
+              "claude": {
+                "five_hour": {
+                  "source": "fixture",
+                  "provider": "claude",
+                  "window": "five_hour",
+                  "percent": 18,
+                  "resets_at": 100000,
+                  "observed_at": 9
+                }
+              }
+            },
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "five_hour",
+          null,
+          100000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._new_window",
+        "args": [
+          {
+            "version": 2,
+            "readings": {
+              "claude": {
+                "five_hour": {
+                  "source": "fixture",
+                  "provider": "claude",
+                  "window": "five_hour",
+                  "percent": 18,
+                  "resets_at": 100000,
+                  "observed_at": 9
+                }
+              }
+            },
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "weekly",
+          1,
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._new_window",
+        "args": [
+          {
+            "version": 2,
+            "readings": {
+              "claude": {
+                "five_hour": {
+                  "source": "fixture",
+                  "provider": "claude",
+                  "window": "five_hour",
+                  "percent": 18,
+                  "resets_at": 100000,
+                  "observed_at": 9
+                }
+              }
+            },
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "weekly",
+          1,
+          1209601
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._new_window",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "five_hour",
+          {
+            "__float__": "1.441151880758559e+17"
+          },
+          144115188075955872
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._new_window",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          "claude",
+          "bad",
+          0,
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._roll_over",
+        "args": [
+          {
+            "version": 2,
+            "readings": {
+              "claude": {
+                "five_hour": {
+                  "source": "fixture",
+                  "provider": "claude",
+                  "window": "five_hour",
+                  "percent": 18,
+                  "resets_at": 100000,
+                  "observed_at": 9
+                }
+              }
+            },
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          {
+            "provider": "claude",
+            "role": "worker",
+            "model": "m",
+            "repository": "project",
+            "run_id": "run1",
+            "created_at": 0,
+            "expires_at": 20000,
+            "five_hour": {
+              "amount": 5,
+              "start": 10,
+              "window_resets_at": 1
+            },
+            "weekly": {
+              "amount": {
+                "__float__": "1.0"
+              },
+              "start": 10,
+              "window_resets_at": 100000
+            },
+            "baseline": {
+              "five_hour": {
+                "start": 10,
+                "window_resets_at": 1
+              },
+              "weekly": {
+                "start": 10,
+                "window_resets_at": 100000
+              }
+            }
+          },
+          1000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._roll_over",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          {
+            "provider": "claude",
+            "role": "worker",
+            "model": "m",
+            "repository": "project",
+            "run_id": "run1",
+            "created_at": 0,
+            "expires_at": 20000,
+            "five_hour": {
+              "amount": 5,
+              "start": 10,
+              "window_resets_at": {
+                "__float__": "1.0"
+              }
+            },
+            "weekly": {
+              "amount": {
+                "__float__": "1.0"
+              },
+              "start": 10,
+              "window_resets_at": 2
+            },
+            "baseline": {
+              "five_hour": {
+                "start": 10,
+                "window_resets_at": {
+                  "__float__": "1.0"
+                }
+              },
+              "weekly": {
+                "start": 10,
+                "window_resets_at": 2
+              }
+            },
+            "rolled_over": {
+              "__float__": "1.5"
+            }
+          },
+          1209600
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._roll_over",
+        "args": [
+          {
+            "version": 2,
+            "readings": {},
+            "reservations": {},
+            "lapsed": {},
+            "settled": {},
+            "ledger": [],
+            "spend": {
+              "run": {},
+              "repository": {}
+            }
+          },
+          {
+            "provider": "claude",
+            "role": "worker",
+            "model": "m",
+            "repository": "project",
+            "run_id": "run1",
+            "created_at": 0,
+            "expires_at": 20000,
+            "five_hour": {
+              "amount": 5,
+              "start": 10,
+              "window_resets_at": null
+            },
+            "weekly": {
+              "amount": {
+                "__float__": "1.0"
+              },
+              "start": 10,
+              "window_resets_at": null
+            },
+            "baseline": {
+              "five_hour": {
+                "start": 10,
+                "window_resets_at": null
+              },
+              "weekly": {
+                "start": 10,
+                "window_resets_at": null
+              }
+            }
+          },
+          900000
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

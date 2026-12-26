@@ -259,6 +259,20 @@ fn expanduser_component(component: &[u8]) -> Result<Option<Vec<u8>>, WorkflowErr
     }))
 }
 
+/// `os.path.expanduser`: the text as it is when there is no such user or home.
+pub(crate) fn expanduser_text(path: &[u8]) -> Result<Vec<u8>, WorkflowError> {
+    if path.first() != Some(&b'~') {
+        return Ok(path.to_vec());
+    }
+    let end = path.iter().position(|b| *b == b'/').unwrap_or(path.len());
+    let (user, rest) = path.split_at(end);
+    Ok(match expanduser_component(user)? {
+        None => path.to_vec(),
+        Some(home) if home == b"/" && !rest.is_empty() => rest.to_vec(),
+        Some(home) => [&home, rest].concat(),
+    })
+}
+
 fn no_home() -> WorkflowError {
     WorkflowError::builtin("RuntimeError", "Could not determine home directory.")
 }

@@ -1,0 +1,1010 @@
+{
+  "id": "c12c-render-groups",
+  "kind": "function",
+  "note": "Text formats each figure with Python rounding and labels missing dimensions.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 1000,
+                "mean": {
+                  "__float__": "1.5"
+                },
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 1000,
+                "mean": {
+                  "__float__": "1.5"
+                },
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": 1000,
+                "mean": {
+                  "__float__": "1.5"
+                },
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": 1000,
+                "mean": {
+                  "__float__": "1.5"
+                },
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": 1000,
+                "mean": {
+                  "__float__": "1.5"
+                },
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 1000,
+                "mean": {
+                  "__float__": "1.5"
+                },
+                "jobs": 2
+              }
+            }
+          ],
+          null
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "role": null,
+                "model": null,
+                "action": null,
+                "round": null,
+                "work_item_id": null,
+                "review_mode": null
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": {
+                  "__float__": "-0.0"
+                },
+                "mean": {
+                  "__float__": "1.125"
+                },
+                "jobs": 2
+              },
+              "tokens": {
+                "total": {
+                  "__float__": "-0.0"
+                },
+                "mean": {
+                  "__float__": "1.125"
+                },
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": {
+                  "__float__": "-0.0"
+                },
+                "mean": {
+                  "__float__": "1.125"
+                },
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": {
+                  "__float__": "-0.0"
+                },
+                "mean": {
+                  "__float__": "1.125"
+                },
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": {
+                  "__float__": "-0.0"
+                },
+                "mean": {
+                  "__float__": "1.125"
+                },
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": {
+                  "__float__": "-0.0"
+                },
+                "mean": {
+                  "__float__": "1.125"
+                },
+                "jobs": 2
+              }
+            }
+          ],
+          "work_item,action"
+        ],
+        "kwargs": {
+          "job_count": 1234
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "harness": "claude",
+                "stage": "plan",
+                "lowered": true
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": {
+                  "__float__": "nan"
+                },
+                "mean": {
+                  "__float__": "inf"
+                },
+                "jobs": 2
+              },
+              "tokens": {
+                "total": {
+                  "__float__": "nan"
+                },
+                "mean": {
+                  "__float__": "inf"
+                },
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": {
+                  "__float__": "nan"
+                },
+                "mean": {
+                  "__float__": "inf"
+                },
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": {
+                  "__float__": "nan"
+                },
+                "mean": {
+                  "__float__": "inf"
+                },
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": {
+                  "__float__": "nan"
+                },
+                "mean": {
+                  "__float__": "inf"
+                },
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": {
+                  "__float__": "nan"
+                },
+                "mean": {
+                  "__float__": "inf"
+                },
+                "jobs": 2
+              }
+            }
+          ],
+          "review_mode"
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "k": {
+                  "z": [
+                    null,
+                    true
+                  ],
+                  "a": {
+                    "__float__": "-inf"
+                  }
+                }
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": {
+                  "__float__": "-inf"
+                },
+                "mean": {
+                  "__float__": "-0.0"
+                },
+                "jobs": 2
+              },
+              "tokens": {
+                "total": {
+                  "__float__": "-inf"
+                },
+                "mean": {
+                  "__float__": "-0.0"
+                },
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": {
+                  "__float__": "-inf"
+                },
+                "mean": {
+                  "__float__": "-0.0"
+                },
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": {
+                  "__float__": "-inf"
+                },
+                "mean": {
+                  "__float__": "-0.0"
+                },
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": {
+                  "__float__": "-inf"
+                },
+                "mean": {
+                  "__float__": "-0.0"
+                },
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": {
+                  "__float__": "-inf"
+                },
+                "mean": {
+                  "__float__": "-0.0"
+                },
+                "jobs": 2
+              }
+            }
+          ],
+          "odd"
+        ],
+        "kwargs": {
+          "job_count": [
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "work_item_id": false
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 9007199254740993,
+                "mean": {
+                  "__float__": "2.5"
+                },
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 9007199254740993,
+                "mean": {
+                  "__float__": "2.5"
+                },
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": 9007199254740993,
+                "mean": {
+                  "__float__": "2.5"
+                },
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": 9007199254740993,
+                "mean": {
+                  "__float__": "2.5"
+                },
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": 9007199254740993,
+                "mean": {
+                  "__float__": "2.5"
+                },
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 9007199254740993,
+                "mean": {
+                  "__float__": "2.5"
+                },
+                "jobs": 2
+              }
+            }
+          ],
+          "stage,round"
+        ],
+        "kwargs": {
+          "job_count": true
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "role": [
+                  "odd"
+                ]
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": null,
+                "mean": null,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": null,
+                "mean": null,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": null,
+                "mean": null,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": null,
+                "mean": null,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": null,
+                "mean": null,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": null,
+                "mean": null,
+                "jobs": 2
+              }
+            }
+          ],
+          null
+        ],
+        "kwargs": {
+          "job_count": "7"
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "role": null
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": true,
+                "mean": false,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": true,
+                "mean": false,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": true,
+                "mean": false,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": true,
+                "mean": false,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": true,
+                "mean": false,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": true,
+                "mean": false,
+                "jobs": 2
+              }
+            }
+          ],
+          "role"
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "harness": null
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              }
+            }
+          ],
+          "harness"
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "lowered": null
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              }
+            }
+          ],
+          "review_mode"
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {
+                "stage": null
+              },
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 5,
+                "mean": 8,
+                "jobs": 2
+              }
+            }
+          ],
+          "stage"
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "mean": 2,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "mean": 2,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "mean": 2,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "mean": 2,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "mean": 2,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "mean": 2,
+                "jobs": 2
+              }
+            }
+          ],
+          "role"
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": {
+                  "__float__": "0.5"
+                },
+                "mean": {
+                  "__float__": "-2.5"
+                },
+                "jobs": 2
+              },
+              "tokens": {
+                "total": {
+                  "__float__": "0.5"
+                },
+                "mean": {
+                  "__float__": "-2.5"
+                },
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": {
+                  "__float__": "0.5"
+                },
+                "mean": {
+                  "__float__": "-2.5"
+                },
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": {
+                  "__float__": "0.5"
+                },
+                "mean": {
+                  "__float__": "-2.5"
+                },
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": {
+                  "__float__": "0.5"
+                },
+                "mean": {
+                  "__float__": "-2.5"
+                },
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": {
+                  "__float__": "0.5"
+                },
+                "mean": {
+                  "__float__": "-2.5"
+                },
+                "jobs": 2
+              }
+            }
+          ],
+          []
+        ],
+        "kwargs": {
+          "job_count": {
+            "__float__": "-0.0"
+          }
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": "1",
+                "mean": 2,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": "1",
+                "mean": 2,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": "1",
+                "mean": 2,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": "1",
+                "mean": 2,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": "1",
+                "mean": 2,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": "1",
+                "mean": 2,
+                "jobs": 2
+              }
+            }
+          ],
+          "role"
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": [],
+                "mean": 2,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": [],
+                "mean": 2,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": [],
+                "mean": 2,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": [],
+                "mean": 2,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": [],
+                "mean": 2,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": [],
+                "mean": 2,
+                "jobs": 2
+              }
+            }
+          ],
+          "role"
+        ],
+        "kwargs": {
+          "job_count": 2
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {}
+          ],
+          null
+        ],
+        "kwargs": {
+          "job_count": 1
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": []
+            }
+          ],
+          null
+        ],
+        "kwargs": {
+          "job_count": 1
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 3,
+              "telemetry_unavailable": 0,
+              "turns": {}
+            }
+          ],
+          null
+        ],
+        "kwargs": {
+          "job_count": 1
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "mean": 1
+              },
+              "job_seconds": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              }
+            }
+          ],
+          null
+        ],
+        "kwargs": {
+          "job_count": 1
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "duration_api_ms": {
+                "total": [],
+                "mean": 1
+              },
+              "job_seconds": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              }
+            }
+          ],
+          null
+        ],
+        "kwargs": {
+          "job_count": 1
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [
+            {
+              "key": {},
+              "jobs": 2,
+              "telemetry_unavailable": 0,
+              "turns": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "tokens": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "cost_usd": {
+                "total": {
+                  "__float__": "1.125"
+                },
+                "mean": null
+              },
+              "duration_api_ms": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "job_seconds": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              },
+              "worker_seconds": {
+                "total": 1,
+                "mean": 2,
+                "jobs": 2
+              }
+            }
+          ],
+          null
+        ],
+        "kwargs": {
+          "job_count": 1
+        }
+      },
+      {
+        "op": "telemetry.render_text",
+        "args": [
+          [],
+          "model"
+        ],
+        "kwargs": {
+          "job_count": 0
+        }
+      }
+    ]
+  ]
+}

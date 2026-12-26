@@ -1,0 +1,107 @@
+# Slice C14: the settings file, `controller/settings.py`, and the review mode,
+# `controller/review_mode.py`. The `c14-*` parity cases compare every value, refusal and warning,
+# and the files with their bytes and modes.
+#
+# Left without a verdict:
+# - test_settings.py: LocationTest, ValidationTest, MergeRowsTest, UsageRowsTest,
+#   SplitRoundCapRowsTest, RoundCapsInForceTest, FunctionalRowsTest, ReviewerBriefRowTest,
+#   HarnessModelsRowTest, RoutingHarnessTest, NotificationsRowsTest, ShowAndPathTest and
+#   SharedRoutingTest each hold a test of the command line (`settings show`, the re-exec, an exit
+#   code) or of another release's table. Their file and value tests are covered by the `c14-*`
+#   cases.
+# - test_settings.py::ProcessDefaultsTest and IsolationTest: need `cli.py` and Python's own test
+#   process. Setting and restoring the values is in tests/settings.rs.
+# - test_review_mode.py: FlagTest and JobChoiceTest need the command line and the job runner,
+#   FamilyTest the review harnesses, and WorkerFamiliesTest has a test of the job runner; its
+#   other tests are in tests/review_mode.rs and `c14-review-*`.
+
+["test_settings.py::TableTest"]
+verdict = "mirrored"
+reason = "the pinned rows, their compatibility rule and the flags, in Rust and row by row against Python"
+evidence = [
+    "rust/crates/workflow-controller/tests/settings.rs",
+    "rust/parity/components/controller/cases/c14-table",
+]
+
+["test_settings.py::FillTest"]
+verdict = "mirrored"
+reason = "what the fill adds and leaves, the bytes, no write without a change and an unwritable directory"
+evidence = [
+    "rust/parity/components/controller/cases/c14-fill",
+    "rust/parity/components/controller/cases/c14-files",
+]
+
+["test_settings.py::LockTest"]
+verdict = "mirrored"
+reason = "concurrent fills and cleans, and the re-read under a held lock"
+evidence = [
+    "rust/crates/workflow-controller/tests/settings.rs",
+]
+
+["test_settings.py::CleanTest"]
+verdict = "mirrored"
+reason = "what clean removes, dotted names and the refusal of a newer release's file"
+evidence = [
+    "rust/parity/components/controller/cases/c14-clean",
+    "rust/parity/components/controller/cases/c14-mappings",
+]
+
+["test_settings.py::UnknownKeyTest"]
+verdict = "mirrored"
+reason = "the one warning, its words and a newer release's file"
+evidence = [
+    "rust/parity/components/controller/cases/c14-unknown",
+]
+
+["test_settings.py::TwoReleasesTest"]
+verdict = "mirrored"
+reason = "an untouched value moves only to a newer generation, by its record; the other release is stood in by crafted records"
+evidence = [
+    "rust/parity/components/controller/cases/c14-fill",
+]
+
+["test_settings.py::ReviewerRowsTest"]
+verdict = "mirrored"
+reason = "the defaults, the fill and every bound of the reviewer rows"
+evidence = [
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/c14-fill",
+    "rust/parity/components/controller/cases/c14-table",
+]
+
+["test_settings.py::ReviewRoundCapRowTest"]
+verdict = "mirrored"
+reason = "the default, the fill and the bounds of the row"
+evidence = [
+    "rust/parity/components/controller/cases/c14-types",
+    "rust/parity/components/controller/cases/c14-fill",
+]
+
+["test_settings.py::RoutingSectionTest"]
+verdict = "mirrored"
+reason = "a default-filled section, the file against the routing config, and the two validator modes"
+evidence = [
+    "rust/parity/components/controller/cases/c14-resolve",
+    "rust/parity/components/controller/cases/c14-fill",
+    "rust/parity/components/controller/cases/c14-mappings",
+]
+
+["test_review_mode.py::SignalTest"]
+verdict = "mirrored"
+reason = "the captured checks and every clause rule"
+evidence = [
+    "rust/crates/workflow-controller/tests/review_mode.rs",
+    "rust/parity/components/controller/cases/c14-review-signal",
+]
+
+["test_review_mode.py::ChooseTest"]
+verdict = "mirrored"
+reason = "every mode, reviewer, stage and signal"
+evidence = [
+    "rust/crates/workflow-controller/tests/review_mode.rs",
+    "rust/parity/components/controller/cases/c14-review-choose",
+]
+
+["test_review_mode.py::CapturesTest"]
+verdict = "exempt"
+reason = "checks that the Python repository's captures match its vendored Workflow"

@@ -1,0 +1,2147 @@
+{
+  "id": "c12d-claude-events",
+  "kind": "function",
+  "note": "Unified and named entries, rejection fallback, hash failures and odd types in event fields.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "seven_day",
+              "utilization": {
+                "__float__": "0.3"
+              },
+              "resetsAt": {
+                "__float__": "801.0"
+              }
+            }
+          },
+          {
+            "__float__": "10.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.2"
+              },
+              "resetsAt": 100,
+              "status": "rejected",
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": {
+                    "__float__": "0.41"
+                  },
+                  "resetsAt": 802
+                },
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "0.12"
+                  },
+                  "resetsAt": {
+                    "__float__": "105.0"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "__float__": "10.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "other",
+              "utilization": {
+                "__float__": "0.41"
+              },
+              "resetsAt": 500,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "-4.9e-09"
+                  },
+                  "resetsAt": 0
+                },
+                "seven_day": {
+                  "utilization": 1,
+                  "resetsAt": 253402300799
+                }
+              }
+            }
+          },
+          {
+            "__float__": "10.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "seven_day",
+              "utilization": null,
+              "resetsAt": 901,
+              "status": "rejected",
+              "unifiedWindows": {
+                "seven_day": {
+                  "utilization": {},
+                  "resetsAt": 2
+                }
+              }
+            }
+          },
+          {
+            "__float__": "10.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 0,
+              "resetsAt": 121,
+              "unifiedWindows": {
+                "five_hour": null,
+                "seven_day": {
+                  "utilization": {
+                    "__float__": "10000.0"
+                  },
+                  "resetsAt": -253402300799
+                }
+              }
+            }
+          },
+          {
+            "__float__": "10.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": -253402300800,
+              "utilization": -253402300800,
+              "resetsAt": -253402300800,
+              "status": -253402300800,
+              "unifiedWindows": -253402300800
+            }
+          },
+          -253402300800,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": -253402300799,
+              "utilization": -253402300799,
+              "resetsAt": -253402300799,
+              "status": -253402300799,
+              "unifiedWindows": -253402300799
+            }
+          },
+          -253402300799,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "-253402300799.0"
+              },
+              "utilization": {
+                "__float__": "-253402300799.0"
+              },
+              "resetsAt": {
+                "__float__": "-253402300799.0"
+              },
+              "status": {
+                "__float__": "-253402300799.0"
+              },
+              "unifiedWindows": {
+                "__float__": "-253402300799.0"
+              }
+            }
+          },
+          {
+            "__float__": "-253402300799.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": -1,
+              "utilization": -1,
+              "resetsAt": -1,
+              "status": -1,
+              "unifiedWindows": -1
+            }
+          },
+          -1,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "-0.0"
+              },
+              "utilization": {
+                "__float__": "-0.0"
+              },
+              "resetsAt": {
+                "__float__": "-0.0"
+              },
+              "status": {
+                "__float__": "-0.0"
+              },
+              "unifiedWindows": {
+                "__float__": "-0.0"
+              }
+            }
+          },
+          {
+            "__float__": "-0.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": 0,
+              "utilization": 0,
+              "resetsAt": 0,
+              "status": 0,
+              "unifiedWindows": 0
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "0.0"
+              },
+              "utilization": {
+                "__float__": "0.0"
+              },
+              "resetsAt": {
+                "__float__": "0.0"
+              },
+              "status": {
+                "__float__": "0.0"
+              },
+              "unifiedWindows": {
+                "__float__": "0.0"
+              }
+            }
+          },
+          {
+            "__float__": "0.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": 1,
+              "utilization": 1,
+              "resetsAt": 1,
+              "status": 1,
+              "unifiedWindows": 1
+            }
+          },
+          1,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "1.0"
+              },
+              "utilization": {
+                "__float__": "1.0"
+              },
+              "resetsAt": {
+                "__float__": "1.0"
+              },
+              "status": {
+                "__float__": "1.0"
+              },
+              "unifiedWindows": {
+                "__float__": "1.0"
+              }
+            }
+          },
+          {
+            "__float__": "1.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": 10000,
+              "utilization": 10000,
+              "resetsAt": 10000,
+              "status": 10000,
+              "unifiedWindows": 10000
+            }
+          },
+          10000,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": 10001,
+              "utilization": 10001,
+              "resetsAt": 10001,
+              "status": 10001,
+              "unifiedWindows": 10001
+            }
+          },
+          10001,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": 1000000,
+              "utilization": 1000000,
+              "resetsAt": 1000000,
+              "status": 1000000,
+              "unifiedWindows": 1000000
+            }
+          },
+          1000000,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "1000000.0"
+              },
+              "utilization": {
+                "__float__": "1000000.0"
+              },
+              "resetsAt": {
+                "__float__": "1000000.0"
+              },
+              "status": {
+                "__float__": "1000000.0"
+              },
+              "unifiedWindows": {
+                "__float__": "1000000.0"
+              }
+            }
+          },
+          {
+            "__float__": "1000000.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "1000000.0000000001"
+              },
+              "utilization": {
+                "__float__": "1000000.0000000001"
+              },
+              "resetsAt": {
+                "__float__": "1000000.0000000001"
+              },
+              "status": {
+                "__float__": "1000000.0000000001"
+              },
+              "unifiedWindows": {
+                "__float__": "1000000.0000000001"
+              }
+            }
+          },
+          {
+            "__float__": "1000000.0000000001"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "253402300799.0"
+              },
+              "utilization": {
+                "__float__": "253402300799.0"
+              },
+              "resetsAt": {
+                "__float__": "253402300799.0"
+              },
+              "status": {
+                "__float__": "253402300799.0"
+              },
+              "unifiedWindows": {
+                "__float__": "253402300799.0"
+              }
+            }
+          },
+          {
+            "__float__": "253402300799.0"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": 253402300799,
+              "utilization": 253402300799,
+              "resetsAt": 253402300799,
+              "status": 253402300799,
+              "unifiedWindows": 253402300799
+            }
+          },
+          253402300799,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": 253402300800,
+              "utilization": 253402300800,
+              "resetsAt": 253402300800,
+              "status": 253402300800,
+              "unifiedWindows": 253402300800
+            }
+          },
+          253402300800,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": null,
+              "utilization": null,
+              "resetsAt": null,
+              "status": null,
+              "unifiedWindows": null
+            }
+          },
+          null,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": true,
+              "utilization": true,
+              "resetsAt": true,
+              "status": true,
+              "unifiedWindows": true
+            }
+          },
+          true,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": false,
+              "utilization": false,
+              "resetsAt": false,
+              "status": false,
+              "unifiedWindows": false
+            }
+          },
+          false,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "2",
+              "utilization": "2",
+              "resetsAt": "2",
+              "status": "2",
+              "unifiedWindows": "2"
+            }
+          },
+          "2",
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": [],
+              "utilization": [],
+              "resetsAt": [],
+              "status": [],
+              "unifiedWindows": []
+            }
+          },
+          [],
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {},
+              "utilization": {},
+              "resetsAt": {},
+              "status": {},
+              "unifiedWindows": {}
+            }
+          },
+          {},
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "-inf"
+              },
+              "utilization": {
+                "__float__": "-inf"
+              },
+              "resetsAt": {
+                "__float__": "-inf"
+              },
+              "status": {
+                "__float__": "-inf"
+              },
+              "unifiedWindows": {
+                "__float__": "-inf"
+              }
+            }
+          },
+          {
+            "__float__": "-inf"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "inf"
+              },
+              "utilization": {
+                "__float__": "inf"
+              },
+              "resetsAt": {
+                "__float__": "inf"
+              },
+              "status": {
+                "__float__": "inf"
+              },
+              "unifiedWindows": {
+                "__float__": "inf"
+              }
+            }
+          },
+          {
+            "__float__": "inf"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": {
+                "__float__": "nan"
+              },
+              "utilization": {
+                "__float__": "nan"
+              },
+              "resetsAt": {
+                "__float__": "nan"
+              },
+              "status": {
+                "__float__": "nan"
+              },
+              "unifiedWindows": {
+                "__float__": "nan"
+              }
+            }
+          },
+          {
+            "__float__": "nan"
+          },
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "utilization": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "resetsAt": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "status": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "unifiedWindows": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            }
+          },
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "utilization": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "resetsAt": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "status": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "unifiedWindows": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            }
+          },
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": -253402300800,
+              "resetsAt": 30,
+              "status": -253402300800,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": -253402300800,
+                  "resetsAt": -253402300800
+                },
+                "seven_day": -253402300800
+              }
+            }
+          },
+          0,
+          -253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": -253402300799,
+              "resetsAt": 30,
+              "status": -253402300799,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": -253402300799,
+                  "resetsAt": -253402300799
+                },
+                "seven_day": -253402300799
+              }
+            }
+          },
+          0,
+          -253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "-253402300799.0"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "-253402300799.0"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "-253402300799.0"
+                  },
+                  "resetsAt": {
+                    "__float__": "-253402300799.0"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "-253402300799.0"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "-253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": -1,
+              "resetsAt": 30,
+              "status": -1,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": -1,
+                  "resetsAt": -1
+                },
+                "seven_day": -1
+              }
+            }
+          },
+          0,
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "-0.0"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "-0.0"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "-0.0"
+                  },
+                  "resetsAt": {
+                    "__float__": "-0.0"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "-0.0"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "-0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 0,
+              "resetsAt": 30,
+              "status": 0,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": 0,
+                  "resetsAt": 0
+                },
+                "seven_day": 0
+              }
+            }
+          },
+          0,
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.0"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "0.0"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "0.0"
+                  },
+                  "resetsAt": {
+                    "__float__": "0.0"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "0.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 1,
+              "resetsAt": 30,
+              "status": 1,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": 1,
+                  "resetsAt": 1
+                },
+                "seven_day": 1
+              }
+            }
+          },
+          0,
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "1.0"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "1.0"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "1.0"
+                  },
+                  "resetsAt": {
+                    "__float__": "1.0"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "1.0"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 10000,
+              "resetsAt": 30,
+              "status": 10000,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": 10000,
+                  "resetsAt": 10000
+                },
+                "seven_day": 10000
+              }
+            }
+          },
+          0,
+          10000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 10001,
+              "resetsAt": 30,
+              "status": 10001,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": 10001,
+                  "resetsAt": 10001
+                },
+                "seven_day": 10001
+              }
+            }
+          },
+          0,
+          10001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 1000000,
+              "resetsAt": 30,
+              "status": 1000000,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": 1000000,
+                  "resetsAt": 1000000
+                },
+                "seven_day": 1000000
+              }
+            }
+          },
+          0,
+          1000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "1000000.0"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "1000000.0"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "1000000.0"
+                  },
+                  "resetsAt": {
+                    "__float__": "1000000.0"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "1000000.0"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "1000000.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "1000000.0000000001"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "1000000.0000000001"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "1000000.0000000001"
+                  },
+                  "resetsAt": {
+                    "__float__": "1000000.0000000001"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "1000000.0000000001"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "1000000.0000000001"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "253402300799.0"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "253402300799.0"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "253402300799.0"
+                  },
+                  "resetsAt": {
+                    "__float__": "253402300799.0"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "253402300799.0"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "253402300799.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 253402300799,
+              "resetsAt": 30,
+              "status": 253402300799,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": 253402300799,
+                  "resetsAt": 253402300799
+                },
+                "seven_day": 253402300799
+              }
+            }
+          },
+          0,
+          253402300799
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 253402300800,
+              "resetsAt": 30,
+              "status": 253402300800,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": 253402300800,
+                  "resetsAt": 253402300800
+                },
+                "seven_day": 253402300800
+              }
+            }
+          },
+          0,
+          253402300800
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": null,
+              "resetsAt": 30,
+              "status": null,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": null,
+                  "resetsAt": null
+                },
+                "seven_day": null
+              }
+            }
+          },
+          0,
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": true,
+              "resetsAt": 30,
+              "status": true,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": true,
+                  "resetsAt": true
+                },
+                "seven_day": true
+              }
+            }
+          },
+          0,
+          true
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": false,
+              "resetsAt": 30,
+              "status": false,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": false,
+                  "resetsAt": false
+                },
+                "seven_day": false
+              }
+            }
+          },
+          0,
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": "2",
+              "resetsAt": 30,
+              "status": "2",
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": "2",
+                  "resetsAt": "2"
+                },
+                "seven_day": "2"
+              }
+            }
+          },
+          0,
+          "2"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": [],
+              "resetsAt": 30,
+              "status": [],
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": [],
+                  "resetsAt": []
+                },
+                "seven_day": []
+              }
+            }
+          },
+          0,
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {},
+              "resetsAt": 30,
+              "status": {},
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {},
+                  "resetsAt": {}
+                },
+                "seven_day": {}
+              }
+            }
+          },
+          0,
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "-inf"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "-inf"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "-inf"
+                  },
+                  "resetsAt": {
+                    "__float__": "-inf"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "-inf"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "-inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "inf"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "inf"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "inf"
+                  },
+                  "resetsAt": {
+                    "__float__": "inf"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "inf"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "nan"
+              },
+              "resetsAt": 30,
+              "status": {
+                "__float__": "nan"
+              },
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": {
+                    "__float__": "nan"
+                  },
+                  "resetsAt": {
+                    "__float__": "nan"
+                  }
+                },
+                "seven_day": {
+                  "__float__": "nan"
+                }
+              }
+            }
+          },
+          0,
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "resetsAt": 30,
+              "status": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                  "resetsAt": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+                },
+                "seven_day": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+              }
+            }
+          },
+          0,
+          1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "resetsAt": 30,
+              "status": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "unifiedWindows": {
+                "five_hour": {
+                  "utilization": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                  "resetsAt": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+                },
+                "seven_day": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+              }
+            }
+          },
+          0,
+          -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": -253402300800,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": -253402300799,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "-253402300799.0"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": -1,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "-0.0"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": 0,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "0.0"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": 1,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "1.0"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": 10000,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": 10001,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": 1000000,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "1000000.0"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "1000000.0000000001"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "253402300799.0"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": 253402300799,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": 253402300800,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": null,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": true,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": false,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": "2",
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": [],
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {},
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "-inf"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "inf"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": {
+                "__float__": "nan"
+              },
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "type": "rate_limit_event",
+            "rate_limit_info": {
+              "rateLimitType": "five_hour",
+              "utilization": {
+                "__float__": "0.9"
+              },
+              "resetsAt": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "status": "rejected"
+            }
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          {
+            "rate_limit_info": []
+          },
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_event_readings",
+        "args": [
+          [],
+          0,
+          "stream"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

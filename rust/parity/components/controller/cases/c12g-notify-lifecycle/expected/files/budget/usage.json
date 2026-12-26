@@ -1,0 +1,60 @@
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 4,
+      "delta": "measured",
+      "end_window_resets_at": 2000,
+      "finished_at": 192,
+      "five_hour": 4,
+      "five_hour_after_reset": null,
+      "id": "00000000000000000000000000000001",
+      "model": "opus",
+      "provider": "claude",
+      "repository": "parent/repo",
+      "reserved_five_hour": 8.0,
+      "reserved_weekly": 1.0,
+      "role": "implement",
+      "run_id": "run-a",
+      "start_window_resets_at": 2000,
+      "started_at": 100,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {
+    "claude": {
+      "five_hour": {
+        "observed_at": 191,
+        "percent": 24,
+        "provider": "claude",
+        "resets_at": 2000,
+        "source": "fixture",
+        "window": "five_hour"
+      }
+    }
+  },
+  "reservations": {},
+  "settled": {
+    "00000000000000000000000000000001": 192
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "parent/repo": {
+          "charged": 4,
+          "window_resets_at": 2000
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "run-a": {
+          "charged": 4.0,
+          "updated_at": 192
+        }
+      }
+    }
+  },
+  "version": 2
+}

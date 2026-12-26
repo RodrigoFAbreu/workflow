@@ -1,0 +1,74 @@
+{
+  "id": "c12a-telemetry-projection",
+  "kind": "function",
+  "note": "A missing model field differs from null and repeated null fields can still signal unchanged cumulative usage.",
+  "function": {
+    "python": "controller.worker_stream.session_telemetry",
+    "rust_op": "worker_stream.session_telemetry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "num_turns": 1,
+        "duration_ms": 40,
+        "duration_api_ms": 1,
+        "total_cost_usd": 1,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 4,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2,
+          "output_tokens_details": {
+            "thinking_tokens": 1
+          }
+        },
+        "modelUsage": {
+          "m": {}
+        }
+      },
+      {
+        "num_turns": 1,
+        "duration_ms": 40,
+        "duration_api_ms": 1,
+        "total_cost_usd": 1,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 4,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2,
+          "output_tokens_details": {
+            "thinking_tokens": 1
+          }
+        },
+        "modelUsage": {
+          "m": {
+            "costUSD": null
+          }
+        }
+      },
+      {
+        "num_turns": 1,
+        "duration_ms": 40,
+        "duration_api_ms": 1,
+        "total_cost_usd": 1,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 4,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2,
+          "output_tokens_details": {
+            "thinking_tokens": 1
+          }
+        },
+        "modelUsage": {
+          "m": {
+            "costUSD": null
+          }
+        }
+      }
+    ]
+  ]
+}

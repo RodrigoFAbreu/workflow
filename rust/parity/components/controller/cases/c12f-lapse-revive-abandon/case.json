@@ -1,0 +1,193 @@
+{
+  "id": "c12f-lapse-revive-abandon",
+  "kind": "function",
+  "note": "Revival moves a token to the end of the live section, while an abandoned token stays settled.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 100,
+          "fixed_token": "00000000000000000000000000000001",
+          "limits": {
+            "reservation_seconds": 10
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 20,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 10,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 101,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 9
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 102,
+          "fixed_token": "00000000000000000000000000000003",
+          "limits": {
+            "reservation_seconds": 60
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 110
+        }
+      },
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 110
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000001",
+          "late-job"
+        ],
+        "kwargs": {
+          "now": 110
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 111,
+          "reservation_seconds": 2000
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 112,
+          "reservation_seconds": 2000
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000002"
+        ],
+        "kwargs": {
+          "now": 113,
+          "reservation_seconds": 2000
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000002",
+          ""
+        ],
+        "kwargs": {
+          "now": 114
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000003"
+        ],
+        "kwargs": {
+          "now": 604963,
+          "reservation_seconds": 1000
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000003"
+        ],
+        "kwargs": {
+          "now": 604964
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000003",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 604965
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000002",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 604966
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

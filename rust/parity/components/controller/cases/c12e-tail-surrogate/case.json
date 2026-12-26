@@ -1,0 +1,30 @@
+{
+  "id": "c12e-tail-surrogate",
+  "kind": "function",
+  "note": "The history reader repairs a lone surrogate and preserves a complete surrogate pair.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.tail_probe",
+        "args": [
+          "tail.tmp",
+          "",
+          0,
+          "7b2268616c66223a225c7564383364222c2270616972223a225c75643833645c7564653030227d0a"
+        ],
+        "kwargs": {
+          "ascii_result": true
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "defect": "DIV-USAGE-HISTORY-SURROGATE"
+}

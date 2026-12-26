@@ -1,0 +1,58 @@
+{
+  "id": "c12b-invalid-mode",
+  "kind": "function",
+  "note": "Classification rejects every mode outside the two accepted strings.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          ""
+        ],
+        "kwargs": {
+          "mode": "Print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          ""
+        ],
+        "kwargs": {
+          "mode": "",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          ""
+        ],
+        "kwargs": {
+          "mode": null,
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          ""
+        ],
+        "kwargs": {
+          "mode": [
+            "print"
+          ],
+          "returncode": 0
+        }
+      }
+    ]
+  ]
+}

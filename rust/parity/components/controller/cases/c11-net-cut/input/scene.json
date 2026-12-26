@@ -1,0 +1,556 @@
+{
+ "credentials": {
+  "url": "https://127.0.0.1:@hub@",
+  "url_source": "notifications.url",
+  "key": "made-up-key",
+  "key_source": "$SIGNALHUB_API_KEY"
+ },
+ "config": {
+  "attempts": 2
+ },
+ "servers": {
+  "hub": [
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nok",
+    {
+     "ragged": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nok"
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nok",
+    {
+     "ragged": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\n\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\n\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\n\r\nok",
+    {
+     "ragged": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\n\r\nok"
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 503 Busy\r\n\r\nok",
+    {
+     "ragged": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 503 Busy\r\n\r\nok",
+    {
+     "ragged": true
+    }
+   ],
+   [
+    {
+     "tls": "server"
+    },
+    "HTTP/1.1 200 OK\r\n\r\n",
+    {
+     "ragged": true
+    }
+   ]
+  ],
+  "plain": [
+   [
+    "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nok",
+    {
+     "ragged": true
+    }
+   ],
+   [
+    "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    "HTTP/1.1 200 OK\r\n\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    "HTTP/1.1 200 OK\r\n\r\nok",
+    {
+     "reset": true
+    }
+   ],
+   [
+    "HTTP/1.1 200 OK\r\n\r\nok",
+    {
+     "ragged": true
+    }
+   ]
+  ]
+ },
+ "env": {
+  "SSL_CERT_FILE": "@certificates@/ca.pem",
+  "SSL_CERT_DIR": "none"
+ },
+ "actions": [
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "length reset"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "length ragged"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "length end"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "chunk reset"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "chunk ragged"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "open reset"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "open ragged"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "open end"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "refused ragged"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {}
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "empty ragged"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {
+    "credentials": {
+     "url": "http://127.0.0.1:@plain@"
+    }
+   }
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "length reset plain"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {
+    "credentials": {
+     "url": "http://127.0.0.1:@plain@"
+    }
+   }
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "length ragged plain"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {
+    "credentials": {
+     "url": "http://127.0.0.1:@plain@"
+    }
+   }
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "chunk reset plain"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {
+    "credentials": {
+     "url": "http://127.0.0.1:@plain@"
+    }
+   }
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "open reset plain"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ],
+  [
+   "new",
+   {
+    "credentials": {
+     "url": "http://127.0.0.1:@plain@"
+    }
+   }
+  ],
+  [
+   "emit",
+   {
+    "event": [
+     "step_done",
+     {
+      "ident": "open ragged plain"
+     }
+    ]
+   }
+  ],
+  [
+   "flush",
+   {
+    "timeout": {
+     "__float__": "60.0"
+    }
+   }
+  ]
+ ]
+}

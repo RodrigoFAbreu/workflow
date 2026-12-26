@@ -1,0 +1,27 @@
+{
+  "id": "c12a-cost-models-wrong-type",
+  "kind": "function",
+  "note": "A truthy list of models raises the missing get attribute error.",
+  "function": {
+    "python": "controller.usage_record.cost_of",
+    "rust_op": "usage_record.cost_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "input": 3,
+      "cache_read": 5,
+      "cache_write": 2,
+      "output": 7,
+      "reasoning": 1000
+    },
+    "m",
+    {
+      "models": [
+        "m"
+      ]
+    }
+  ]
+}

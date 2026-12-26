@@ -1,0 +1,25 @@
+{
+  "id": "c12b-chunk-recovery-after-error",
+  "kind": "function",
+  "note": "A feed that raises leaves every later line buffered for the next feed or EOF.",
+  "function": {
+    "python": "usage_wrappers.read_stream_chunks",
+    "rust_op": "worker_stream.read_stream_chunks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "hex": "7b2274797065223a22c3a9227d0a7b2274797065223a5b5d7d0a7b2274797065223a22726573756c74222c2273657373696f6e5f6964223a2273222c2269735f6572726f72223a66616c73657d0a7b2274797065223a2273797374656d222c2273756274797065223a7b7d7d0a7b2274797065223a22726573756c74222c2273657373696f6e5f6964223a22726573756d6564222c2269735f6572726f72223a66616c73657d0a7b2274797065223a22454f46227d"
+    }
+  ],
+  "kwargs": {
+    "cuts": [
+      2,
+      179,
+      181
+    ],
+    "recover": true
+  }
+}

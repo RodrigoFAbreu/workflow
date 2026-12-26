@@ -1,0 +1,238 @@
+{
+  "credentials": {
+    "url": "http://127.0.0.1:9",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 1,
+    "timeout_seconds": 3
+  },
+  "tick": {
+    "__float__": "1.0"
+  },
+  "script": [
+    {
+      "hold": 200
+    },
+    {
+      "hold": 200
+    },
+    {
+      "hold": 200
+    },
+    {
+      "hold": 200
+    },
+    {
+      "hold": 200
+    },
+    {
+      "hold": 200
+    }
+  ],
+  "actions": [
+    [
+      "flush",
+      {}
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "default"
+          }
+        ]
+      }
+    ],
+    [
+      "held",
+      {}
+    ],
+    [
+      "flush",
+      {}
+    ],
+    [
+      "flush",
+      {}
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "50.0"
+        }
+      }
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "own"
+          }
+        ]
+      }
+    ],
+    [
+      "held",
+      {}
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "3.5"
+        }
+      }
+    ],
+    [
+      "flush",
+      {}
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "zero"
+          }
+        ]
+      }
+    ],
+    [
+      "held",
+      {}
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "0.0"
+        }
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "9.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "interrupted"
+          }
+        ]
+      }
+    ],
+    [
+      "held",
+      {}
+    ],
+    [
+      "flush",
+      {
+        "interrupted": true
+      }
+    ],
+    [
+      "flush",
+      {}
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "ctrl-c"
+          }
+        ]
+      }
+    ],
+    [
+      "held",
+      {}
+    ],
+    [
+      "flush",
+      {
+        "fire": [
+          3
+        ]
+      }
+    ],
+    [
+      "flush",
+      {}
+    ],
+    [
+      "counts",
+      {}
+    ],
+    [
+      "new",
+      {}
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "second ctrl-c"
+          }
+        ]
+      }
+    ],
+    [
+      "held",
+      {}
+    ],
+    [
+      "flush",
+      {
+        "interrupted": true,
+        "fire": [
+          1
+        ]
+      }
+    ]
+  ]
+}

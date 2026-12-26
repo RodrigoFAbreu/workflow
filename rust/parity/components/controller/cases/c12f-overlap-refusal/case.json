@@ -1,0 +1,55 @@
+{
+  "id": "c12f-overlap-refusal",
+  "kind": "function",
+  "note": "A disk record that lists the same token as lapsed and settled is refused before renewal.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 110
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 110,
+          "reservation_seconds": 1000
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 111
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 112
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

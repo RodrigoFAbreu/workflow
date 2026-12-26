@@ -1,0 +1,254 @@
+{
+  "id": "c12f-reset",
+  "kind": "function",
+  "note": "Completions around reset distinguish measured, later and expired windows and track repository charges in their own window.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 900,
+          "fixed_token": "00000000000000000000000000000001",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 20,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 10,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 901,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 902,
+          "fixed_token": "00000000000000000000000000000003",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 903,
+          "fixed_token": "00000000000000000000000000000004",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 28,
+              "resets_at": 1000,
+              "observed_at": 998,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 999
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000002",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 30,
+              "resets_at": 1000,
+              "observed_at": 999,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 1000
+        }
+      },
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 1000
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000003",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 29,
+              "resets_at": 700,
+              "observed_at": 1001,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 1001
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 1002,
+          "fixed_token": "00000000000000000000000000000005",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000005",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 11,
+              "resets_at": 19000,
+              "observed_at": 1010,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 1010,
+          "stream_start": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 7,
+              "resets_at": 19000,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ]
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000004",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 2,
+              "resets_at": 19000,
+              "observed_at": null,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 1011,
+          "stream_start": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 1,
+              "resets_at": 19000,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ]
+        }
+      },
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 1012
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

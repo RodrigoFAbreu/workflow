@@ -1,0 +1,90 @@
+{
+  "credentials": {
+    "url": "http://hub.invalid",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 1
+  },
+  "servers": {
+    "hub": [
+      [
+        "HTTP/1.1 407 X\r\n\r\n"
+      ],
+      []
+    ]
+  },
+  "env": {
+    "http_proxy": "http://127.0.0.1:@hub@",
+    "https_proxy": "socks5://127.0.0.1:1"
+  },
+  "actions": [
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "407"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "dropped"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "credentials": {
+          "url": "https://hub.invalid"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "socks"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ]
+  ]
+}

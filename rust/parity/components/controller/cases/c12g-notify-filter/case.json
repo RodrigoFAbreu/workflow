@@ -1,0 +1,91 @@
+{
+  "id": "c12g-notify-filter",
+  "kind": "function",
+  "note": "Unlisted events and truthy non-string repositories are dropped. Falsy repositories use the default.",
+  "function": {
+    "python": "usage_budget_wrappers.notifications",
+    "rust_op": "usage.notifications",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [],
+    [
+      {},
+      null,
+      {
+        "event": [
+          "usage_paused"
+        ]
+      },
+      {
+        "event": {
+          "usage_paused": true
+        }
+      },
+      {
+        "event": "usage_admitted"
+      },
+      {
+        "event": "usage_complete_unknown_token"
+      },
+      {
+        "event": "usage_paused",
+        "repository": 1
+      },
+      {
+        "event": "usage_paused",
+        "repository": true
+      },
+      {
+        "event": "usage_paused",
+        "repository": [
+          "repo"
+        ]
+      },
+      {
+        "event": "usage_paused",
+        "repository": {
+          "repo": "x"
+        }
+      },
+      {
+        "event": "usage_paused",
+        "repository": ""
+      },
+      {
+        "event": "usage_paused",
+        "repository": null
+      },
+      {
+        "event": "usage_paused",
+        "repository": false
+      },
+      {
+        "event": "usage_paused",
+        "repository": 0
+      },
+      {
+        "event": "usage_paused",
+        "repository": []
+      },
+      {
+        "event": "usage_paused",
+        "repository": {}
+      },
+      {
+        "event": "usage_paused"
+      },
+      {
+        "event": "usage_released"
+      },
+      {
+        "event": "usage_resumed",
+        "repository": "../.."
+      }
+    ],
+    true
+  ]
+}

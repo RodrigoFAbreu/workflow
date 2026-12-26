@@ -1,0 +1,76 @@
+{
+  "credentials": {
+    "url": "http://127.0.0.1:@hub@",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 1,
+    "timeout_seconds": 1
+  },
+  "servers": {
+    "hub": [
+      [
+        {
+          "wait": true
+        }
+      ],
+      [
+        "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nok",
+        {
+          "wait": true
+        }
+      ],
+      "hub"
+    ]
+  },
+  "actions": [
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "head"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "config": {
+          "attempts": 2
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "body"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ]
+  ]
+}

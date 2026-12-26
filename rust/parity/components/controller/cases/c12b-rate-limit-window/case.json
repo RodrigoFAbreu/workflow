@@ -1,0 +1,86 @@
+{
+  "id": "c12b-rate-limit-window",
+  "kind": "function",
+  "note": "Mapped reset slots take priority and missing or unmapped slots fall back to the event reset.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123,\"unifiedWindows\":{\"five_hour\":{\"resetsAt\":99}}}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"seven_day\",\"resetsAt\":123,\"unifiedWindows\":{\"seven_day\":{\"resetsAt\":0}}}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123,\"unifiedWindows\":{\"five_hour\":{}}}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"five_hour\",\"resetsAt\":123,\"unifiedWindows\":{\"five_hour\":[]}}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"daily\",\"resetsAt\":123,\"unifiedWindows\":{\"daily\":{\"resetsAt\":99}}}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":{},\"resetsAt\":123,\"unifiedWindows\":{\"five_hour\":{\"resetsAt\":99}}}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"rateLimitType\":\"seven_day\",\"resetsAt\":123,\"unifiedWindows\":false}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":true,\"api_error_status\":429}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      }
+    ]
+  ]
+}

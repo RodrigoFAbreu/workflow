@@ -1,0 +1,119 @@
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require, technical_approval.require"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require", "technical_approval.require"], "label_clause": false, "other": false, "holds_plan": true, "holds_implementation": true, "key_plan": ["warn", true, false, false], "key_implementation": ["warn", true, false, false]}}
+== ["review.read_signal", "warn", "docs/ai-workflow/GATE_POLICY.json (9be5c10431aa) is not adopted and tightens the policy; it takes effect now and stays in effect once observed; a stricter setting is observed but not yet recorded in a committed floor (a /satisfy-gate run records it, or adopt it); gate-lowering event: the adoption 3fa86993e05f (commit e3a06b66dc61) lowers plan_approval.require, technical_approval.require"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require", "technical_approval.require"], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", true, false, true], "key_implementation": ["warn", true, false, true]}}
+== ["review.read_signal", "warn", "docs/ai-workflow/GATE_POLICY.json loosens plan_approval.human; the loosening is ignored (only /adopt-gate-policy loosens); gate-lowering event: the adoption 3fa86993e05f (commit 4c3eab92fb02) lowers plan_approval.require, technical_approval.require"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require", "technical_approval.require"], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", true, false, true], "key_implementation": ["warn", true, false, true]}}
+== ["review.read_signal", "fail", "docs/ai-workflow/GATE_POLICY.json is invalid (docs/ai-workflow/GATE_POLICY.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)); the adopted policy and the recorded floor stay in effect; gate-lowering event: the adoption 3fa86993e05f (commit 6d6ef93f3493) lowers plan_approval.require, technical_approval.require"]
+   {"ok": {"status": "fail", "lowered": ["plan_approval.require", "technical_approval.require"], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["fail", true, false, true], "key_implementation": ["fail", true, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit ce50f5b18b3c) lowers plan_approval.require, technical_approval.require; 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a/LOCAL_MODEL_PLAN_REVIEW)"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require", "technical_approval.require"], "label_clause": false, "other": false, "holds_plan": true, "holds_implementation": true, "key_plan": ["warn", true, false, false], "key_implementation": ["warn", true, false, false]}}
+== ["review.read_signal", "pass", "no gate policy file; the default applies"]
+   {"ok": {"status": "pass", "lowered": [], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["pass", false, false, false], "key_implementation": ["pass", false, false, false]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require"], "label_clause": false, "other": false, "holds_plan": true, "holds_implementation": false, "key_plan": ["warn", true, false, false], "key_implementation": ["warn", false, false, false]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers technical_approval.require"]
+   {"ok": {"status": "warn", "lowered": ["technical_approval.require"], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": true, "key_plan": ["warn", false, false, false], "key_implementation": ["warn", true, false, false]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require, technical_approval.require"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require", "technical_approval.require"], "label_clause": false, "other": false, "holds_plan": true, "holds_implementation": true, "key_plan": ["warn", true, false, false], "key_implementation": ["warn", true, false, false]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require,technical_approval.require"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require, "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers a.b.c"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers _._"]
+   {"ok": {"status": "warn", "lowered": ["_._"], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, false], "key_implementation": ["warn", false, false, false]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers A.b"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require\n"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require."]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3FA (commit 2) lowers a.b"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption  (commit 2) lowers a.b"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 1 (commit ) lowers a.b"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption g (commit 2) lowers a.b"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "x gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers a.b"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label [x] disagrees with the recomputed lowering [y]"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": true, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, true, false], "key_implementation": ["warn", false, true, false]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label  disagrees with the recomputed lowering y"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label x disagrees with the recomputed lowering "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label  disagrees with the recomputed lowering  disagrees with the recomputed lowering y"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": true, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, true, false], "key_implementation": ["warn", false, true, false]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label  disagrees with the recomputed lowering  disagrees with the recomputed lowering "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label x\n disagrees with the recomputed lowering y"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label x disagrees with the recomputed lowering y\n"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label x disagrees with the recomputed lowering y\r "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": true, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, true, false], "key_implementation": ["warn", false, true, false]}}
+== ["review.read_signal", "warn", "the adoption's recorded lowered label x disagrees with the recomputed lowering y disagrees with the recomputed lowering "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": true, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, true, false], "key_implementation": ["warn", false, true, false]}}
+== ["review.read_signal", "warn", "1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a)"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, false], "key_implementation": ["warn", false, false, false]}}
+== ["review.read_signal", "warn", "12 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced ()"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, false], "key_implementation": ["warn", false, false, false]}}
+== ["review.read_signal", "warn", "٣１ review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a)"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, false], "key_implementation": ["warn", false, false, false]}}
+== ["review.read_signal", "warn", "² review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a)"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", " review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a)"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a\n)"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a)\n"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a) b)"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, false], "key_implementation": ["warn", false, false, false]}}
+== ["review.read_signal", "warn", "1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (a; b)"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", ""]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", " "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "; "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require; "]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require"], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", true, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require;the adoption's recorded lowered label "]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require; floor"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require"], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", true, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require; gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require", "plan_approval.require"], "label_clause": false, "other": false, "holds_plan": true, "holds_implementation": false, "key_plan": ["warn", true, false, false], "key_implementation": ["warn", false, false, false]}}
+== ["review.read_signal", "warn", "1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (x); gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require"]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require"], "label_clause": false, "other": false, "holds_plan": true, "holds_implementation": false, "key_plan": ["warn", true, false, false], "key_implementation": ["warn", false, false, false]}}
+== ["review.read_signal", "warn", "file_loosening_ignored"]
+   {"ok": {"status": "warn", "lowered": [], "label_clause": false, "other": true, "holds_plan": false, "holds_implementation": false, "key_plan": ["warn", false, false, true], "key_implementation": ["warn", false, false, true]}}
+== ["review.read_signal", "pass", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require"]
+   {"ok": {"status": "pass", "lowered": [], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["pass", false, false, false], "key_implementation": ["pass", false, false, false]}}
+== ["review.read_signal", "fail", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require"]
+   {"ok": {"status": "fail", "lowered": ["plan_approval.require"], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["fail", true, false, false], "key_implementation": ["fail", false, false, false]}}
+== ["review.read_signal", "skip", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require"]
+   {"ok": {"status": "skip", "lowered": ["plan_approval.require"], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["skip", true, false, false], "key_implementation": ["skip", false, false, false]}}
+== ["review.read_signal", "", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require"]
+   {"ok": {"status": "", "lowered": ["plan_approval.require"], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["", true, false, false], "key_implementation": ["", false, false, false]}}
+== ["review.read_signal", "WARN", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require"]
+   {"ok": {"status": "WARN", "lowered": ["plan_approval.require"], "label_clause": false, "other": false, "holds_plan": false, "holds_implementation": false, "key_plan": ["WARN", true, false, false], "key_implementation": ["WARN", false, false, false]}}
+== ["review.signal_of_checks", []]
+   {"ok": null}
+== ["review.signal_of_checks", [["state_valid", "pass", "ok"]]]
+   {"ok": null}
+== ["review.signal_of_checks", [["state_valid", "pass", "ok"], ["gate_policy", "warn", "gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require, technical_approval.require"], ["gate_policy", "pass", "x"]]]
+   {"ok": {"status": "warn", "lowered": ["plan_approval.require", "technical_approval.require"], "label_clause": false, "other": false, "holds_plan": true, "holds_implementation": true, "key_plan": ["warn", true, false, false], "key_implementation": ["warn", true, false, false]}}
+== standard error

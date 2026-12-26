@@ -1,0 +1,1202 @@
+{
+  "id": "c12c-token-totals",
+  "kind": "function",
+  "note": "Token totals check all four types, preserve exact integers and use Python compensated summation.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50,
+            "failed": [
+              0
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": 1234,
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": {
+                "__float__": "1e+16"
+              },
+              "output": 1,
+              "cache_creation": {
+                "__float__": "-1e+16"
+              },
+              "cache_read": {
+                "__float__": "-0.0"
+              }
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 9223372036854775808,
+              "output": {
+                "__float__": "1.0"
+              },
+              "cache_creation": -9223372036854775808,
+              "cache_read": {
+                "__float__": "0.0"
+              }
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "output": -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": {
+                "__float__": "0.0"
+              },
+              "output": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "cache_creation": 0,
+              "cache_read": 0
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": {
+                "__float__": "inf"
+              },
+              "output": {
+                "__float__": "-inf"
+              },
+              "cache_creation": 0,
+              "cache_read": 0
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": {
+                "__float__": "-0.0"
+              },
+              "output": {
+                "__float__": "-0.0"
+              },
+              "cache_creation": {
+                "__float__": "-0.0"
+              },
+              "cache_read": {
+                "__float__": "-0.0"
+              }
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": false,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": [],
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": "1",
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": null,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": false,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": [],
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": "1",
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": null,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": false,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": [],
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": "1",
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": null,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": false
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": []
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": "1"
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.token_total",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": null
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50,
+            "failed": [
+              0
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": 1234,
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": {
+                "__float__": "1e+16"
+              },
+              "output": 1,
+              "cache_creation": {
+                "__float__": "-1e+16"
+              },
+              "cache_read": {
+                "__float__": "-0.0"
+              }
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 9223372036854775808,
+              "output": {
+                "__float__": "1.0"
+              },
+              "cache_creation": -9223372036854775808,
+              "cache_read": {
+                "__float__": "0.0"
+              }
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "output": -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": {
+                "__float__": "0.0"
+              },
+              "output": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "cache_creation": 0,
+              "cache_read": 0
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": {
+                "__float__": "inf"
+              },
+              "output": {
+                "__float__": "-inf"
+              },
+              "cache_creation": 0,
+              "cache_read": 0
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": {
+                "__float__": "-0.0"
+              },
+              "output": {
+                "__float__": "-0.0"
+              },
+              "cache_creation": {
+                "__float__": "-0.0"
+              },
+              "cache_read": {
+                "__float__": "-0.0"
+              }
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": false,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": [],
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": "1",
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": null,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": false,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": [],
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": "1",
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": null,
+              "cache_creation": 3,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": false,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": [],
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": "1",
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": null,
+              "cache_read": 4
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": false
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": []
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": "1"
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.completed_summary",
+        "args": [
+          {
+            "results": 1,
+            "turns": 5,
+            "tokens": {
+              "input": 1,
+              "output": 2,
+              "cache_creation": 3,
+              "cache_read": null
+            },
+            "cost_usd": {
+              "__float__": "1.125"
+            },
+            "duration_api_ms": 2500,
+            "job_seconds": 360,
+            "worker_seconds": 50
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

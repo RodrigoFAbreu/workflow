@@ -1,0 +1,63 @@
+{
+  "id": "c12a-rollout-last-usage",
+  "kind": "function",
+  "note": "The last valid token-count usage wins and retains its own insertion order.",
+  "function": {
+    "python": "controller.usage_record.parse_rollout",
+    "rust_op": "usage_record.parse_rollout",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      17,
+      {
+        "type": "event_msg",
+        "payload": {
+          "type": "token_count",
+          "info": {
+            "total_token_usage": {
+              "old": 1
+            }
+          }
+        }
+      },
+      {
+        "type": "session_meta",
+        "payload": {
+          "source": {
+            "subagent": {
+              "thread_spawn": {
+                "ready": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "event_msg",
+        "payload": {
+          "type": "token_count",
+          "info": {
+            "total_token_usage": {
+              "z": 7,
+              "a": {
+                "__float__": "-0.0"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "event_msg",
+        "payload": {
+          "type": "token_count",
+          "info": {
+            "total_token_usage": []
+          }
+        }
+      }
+    ]
+  ]
+}

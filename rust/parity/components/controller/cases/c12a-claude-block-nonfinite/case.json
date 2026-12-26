@@ -1,0 +1,27 @@
+{
+  "id": "c12a-claude-block-nonfinite",
+  "kind": "function",
+  "note": "A falsy nonobject tokens field is empty and an infinite reported cost is preserved.",
+  "function": {
+    "python": "usage_wrappers.from_claude_block",
+    "rust_op": "usage_record.from_claude_block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "tokens": "",
+      "cost_usd": {
+        "__float__": "-inf"
+      },
+      "models": {
+        "z": {},
+        "a": {}
+      }
+    }
+  ],
+  "kwargs": {
+    "reasoning": null
+  }
+}

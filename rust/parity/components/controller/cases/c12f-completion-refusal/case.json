@@ -1,0 +1,156 @@
+{
+  "id": "c12f-completion-refusal",
+  "kind": "function",
+  "note": "A null lower reset raises before the save, including when maintenance would have expired another lease.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 100,
+          "fixed_token": "00000000000000000000000000000001",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 20,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 10,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 101,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 8
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 30,
+              "resets_at": 1000,
+              "observed_at": 110,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 110,
+          "stream_start": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 12,
+              "resets_at": null,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ]
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000002"
+        ],
+        "kwargs": {
+          "now": 110
+        }
+      },
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 110
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 30,
+              "resets_at": 1000,
+              "observed_at": 111,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 111,
+          "stream_start": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 12,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ]
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000002",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 112
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

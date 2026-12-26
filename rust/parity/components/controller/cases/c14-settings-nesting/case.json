@@ -1,0 +1,29 @@
+{
+  "id": "c14-settings-nesting",
+  "kind": "cli",
+  "note": "D-011: Python loads a settings file with 1001 nested arrays; its fill ends in a RecursionError. Rust refuses both. Neither side writes the file.",
+  "defect": "DIV-CONTROLLER-SETTINGS-JSON",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/settings_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "settings_wrappers.calls"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/settings_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

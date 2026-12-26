@@ -1,0 +1,38 @@
+{
+  "id": "c12g-notify-uninstalled",
+  "kind": "function",
+  "note": "Without an installed notifier even a notification event has no effect.",
+  "function": {
+    "python": "usage_budget_wrappers.notifications",
+    "rust_op": "usage.notifications",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [],
+    [
+      {
+        "event": "usage_paused",
+        "window": "weekly",
+        "occurrence": 1
+      },
+      {
+        "event": "usage_released"
+      },
+      {
+        "event": "usage_paused",
+        "window": "five_hour",
+        "occurrence": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      },
+      {
+        "event": "usage_paused",
+        "repository": [
+          "repo"
+        ]
+      }
+    ],
+    false
+  ]
+}

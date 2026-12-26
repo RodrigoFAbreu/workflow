@@ -1,0 +1,1310 @@
+{
+  "id": "c12c-last-job",
+  "kind": "function",
+  "note": "Last-job selection uses string keys and the first tie, and renders Python texts for arbitrary JSON.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.last_finished",
+        "args": [
+          [
+            {
+              "job_id": "first",
+              "created_at": {
+                "z": {
+                  "__float__": "1.0"
+                },
+                "a": null
+              },
+              "target_repo": "other",
+              "telemetry": {
+                "z": 0,
+                "a": 7
+              }
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "status": [
+                1,
+                null
+              ],
+              "work_item_id": {}
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "failed": true
+              },
+              "status": false,
+              "work_item_id": "w"
+            },
+            {
+              "job_id": 8,
+              "created_at": {
+                "__float__": "-inf"
+              },
+              "worker": {},
+              "target_repo": "here"
+            },
+            {
+              "job_id": "z",
+              "created_at": null,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": true
+            },
+            {
+              "job_id": "a",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": "here"
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": null
+        }
+      },
+      {
+        "op": "telemetry.last_finished",
+        "args": [
+          [
+            {
+              "job_id": "first",
+              "created_at": {
+                "z": {
+                  "__float__": "1.0"
+                },
+                "a": null
+              },
+              "target_repo": "other",
+              "telemetry": {
+                "z": 0,
+                "a": 7
+              }
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "status": [
+                1,
+                null
+              ],
+              "work_item_id": {}
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "failed": true
+              },
+              "status": false,
+              "work_item_id": "w"
+            },
+            {
+              "job_id": 8,
+              "created_at": {
+                "__float__": "-inf"
+              },
+              "worker": {},
+              "target_repo": "here"
+            },
+            {
+              "job_id": "z",
+              "created_at": null,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": true
+            },
+            {
+              "job_id": "a",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": "here"
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "here"
+        }
+      },
+      {
+        "op": "telemetry.last_finished",
+        "args": [
+          [
+            {
+              "job_id": "first",
+              "created_at": {
+                "z": {
+                  "__float__": "1.0"
+                },
+                "a": null
+              },
+              "target_repo": "other",
+              "telemetry": {
+                "z": 0,
+                "a": 7
+              }
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "status": [
+                1,
+                null
+              ],
+              "work_item_id": {}
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "failed": true
+              },
+              "status": false,
+              "work_item_id": "w"
+            },
+            {
+              "job_id": 8,
+              "created_at": {
+                "__float__": "-inf"
+              },
+              "worker": {},
+              "target_repo": "here"
+            },
+            {
+              "job_id": "z",
+              "created_at": null,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": true
+            },
+            {
+              "job_id": "a",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": "here"
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "other"
+        }
+      },
+      {
+        "op": "telemetry.last_finished",
+        "args": [
+          [
+            {
+              "job_id": "first",
+              "created_at": {
+                "z": {
+                  "__float__": "1.0"
+                },
+                "a": null
+              },
+              "target_repo": "other",
+              "telemetry": {
+                "z": 0,
+                "a": 7
+              }
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "status": [
+                1,
+                null
+              ],
+              "work_item_id": {}
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "failed": true
+              },
+              "status": false,
+              "work_item_id": "w"
+            },
+            {
+              "job_id": 8,
+              "created_at": {
+                "__float__": "-inf"
+              },
+              "worker": {},
+              "target_repo": "here"
+            },
+            {
+              "job_id": "z",
+              "created_at": null,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": true
+            },
+            {
+              "job_id": "a",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": "here"
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": 1
+        }
+      },
+      {
+        "op": "telemetry.last_finished",
+        "args": [
+          [
+            {
+              "job_id": "first",
+              "created_at": {
+                "z": {
+                  "__float__": "1.0"
+                },
+                "a": null
+              },
+              "target_repo": "other",
+              "telemetry": {
+                "z": 0,
+                "a": 7
+              }
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "status": [
+                1,
+                null
+              ],
+              "work_item_id": {}
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "failed": true
+              },
+              "status": false,
+              "work_item_id": "w"
+            },
+            {
+              "job_id": 8,
+              "created_at": {
+                "__float__": "-inf"
+              },
+              "worker": {},
+              "target_repo": "here"
+            },
+            {
+              "job_id": "z",
+              "created_at": null,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": true
+            },
+            {
+              "job_id": "a",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": "here"
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": []
+        }
+      },
+      {
+        "op": "telemetry.last_finished",
+        "args": [
+          [
+            {
+              "job_id": "first",
+              "created_at": {
+                "z": {
+                  "__float__": "1.0"
+                },
+                "a": null
+              },
+              "target_repo": "other",
+              "telemetry": {
+                "z": 0,
+                "a": 7
+              }
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "status": [
+                1,
+                null
+              ],
+              "work_item_id": {}
+            },
+            {
+              "job_id": {
+                "id": true
+              },
+              "created_at": [
+                "later",
+                {
+                  "__float__": "-0.0"
+                }
+              ],
+              "target_repo": "here",
+              "telemetry": {
+                "failed": true
+              },
+              "status": false,
+              "work_item_id": "w"
+            },
+            {
+              "job_id": 8,
+              "created_at": {
+                "__float__": "-inf"
+              },
+              "worker": {},
+              "target_repo": "here"
+            },
+            {
+              "job_id": "z",
+              "created_at": null,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": true
+            },
+            {
+              "job_id": "a",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "target_repo": "here"
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "missing"
+        }
+      },
+      {
+        "op": "telemetry.last_finished",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_finished",
+        "args": [
+          [
+            {
+              "job_id": "first",
+              "created_at": {
+                "z": {
+                  "__float__": "1.0"
+                },
+                "a": null
+              },
+              "target_repo": "other",
+              "telemetry": {
+                "z": 0,
+                "a": 7
+              }
+            },
+            null
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": "first",
+            "created_at": {
+              "z": {
+                "__float__": "1.0"
+              },
+              "a": null
+            },
+            "target_repo": "other",
+            "telemetry": {
+              "z": 0,
+              "a": 7
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": {
+              "results": 1,
+              "turns": 5,
+              "tokens": {
+                "input": 1,
+                "output": 2,
+                "cache_creation": 3,
+                "cache_read": 4
+              },
+              "cost_usd": {
+                "__float__": "1.125"
+              },
+              "duration_api_ms": 2500,
+              "job_seconds": 360,
+              "worker_seconds": 50
+            },
+            "status": [
+              1,
+              null
+            ],
+            "work_item_id": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": {
+              "failed": true
+            },
+            "status": false,
+            "work_item_id": "w"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": 8,
+            "created_at": {
+              "__float__": "-inf"
+            },
+            "worker": {},
+            "target_repo": "here"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": "z",
+            "created_at": null,
+            "telemetry": {
+              "results": 1,
+              "turns": 5,
+              "tokens": {
+                "input": 1,
+                "output": 2,
+                "cache_creation": 3,
+                "cache_read": 4
+              },
+              "cost_usd": {
+                "__float__": "1.125"
+              },
+              "duration_api_ms": 2500,
+              "job_seconds": 360,
+              "worker_seconds": 50
+            },
+            "target_repo": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": "a",
+            "telemetry": {
+              "results": 1,
+              "turns": 5,
+              "tokens": {
+                "input": 1,
+                "output": 2,
+                "cache_creation": 3,
+                "cache_read": 4
+              },
+              "cost_usd": {
+                "__float__": "1.125"
+              },
+              "duration_api_ms": 2500,
+              "job_seconds": 360,
+              "worker_seconds": 50
+            },
+            "target_repo": "here"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": {
+              "results": 1,
+              "turns": 5,
+              "tokens": {
+                "input": 1,
+                "output": 2,
+                "cache_creation": 3,
+                "cache_read": 4
+              },
+              "cost_usd": {
+                "__float__": "1.125"
+              },
+              "duration_api_ms": 2500,
+              "job_seconds": 360,
+              "worker_seconds": 50
+            },
+            "status": [
+              1,
+              null
+            ],
+            "work_item_id": [
+              false,
+              {
+                "z": null,
+                "a": {
+                  "__float__": "1.0"
+                }
+              }
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": [],
+            "status": [
+              1,
+              null
+            ],
+            "work_item_id": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_entry",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": {
+              "results": 1,
+              "duration_api_ms": {
+                "__float__": "nan"
+              }
+            },
+            "status": [
+              1,
+              null
+            ],
+            "work_item_id": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": "first",
+            "created_at": {
+              "z": {
+                "__float__": "1.0"
+              },
+              "a": null
+            },
+            "target_repo": "other",
+            "telemetry": {
+              "z": 0,
+              "a": 7
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": {
+              "results": 1,
+              "turns": 5,
+              "tokens": {
+                "input": 1,
+                "output": 2,
+                "cache_creation": 3,
+                "cache_read": 4
+              },
+              "cost_usd": {
+                "__float__": "1.125"
+              },
+              "duration_api_ms": 2500,
+              "job_seconds": 360,
+              "worker_seconds": 50
+            },
+            "status": [
+              1,
+              null
+            ],
+            "work_item_id": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": {
+              "failed": true
+            },
+            "status": false,
+            "work_item_id": "w"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": 8,
+            "created_at": {
+              "__float__": "-inf"
+            },
+            "worker": {},
+            "target_repo": "here"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": "z",
+            "created_at": null,
+            "telemetry": {
+              "results": 1,
+              "turns": 5,
+              "tokens": {
+                "input": 1,
+                "output": 2,
+                "cache_creation": 3,
+                "cache_read": 4
+              },
+              "cost_usd": {
+                "__float__": "1.125"
+              },
+              "duration_api_ms": 2500,
+              "job_seconds": 360,
+              "worker_seconds": 50
+            },
+            "target_repo": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": "a",
+            "telemetry": {
+              "results": 1,
+              "turns": 5,
+              "tokens": {
+                "input": 1,
+                "output": 2,
+                "cache_creation": 3,
+                "cache_read": 4
+              },
+              "cost_usd": {
+                "__float__": "1.125"
+              },
+              "duration_api_ms": 2500,
+              "job_seconds": 360,
+              "worker_seconds": 50
+            },
+            "target_repo": "here"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": {
+              "results": 1,
+              "turns": 5,
+              "tokens": {
+                "input": 1,
+                "output": 2,
+                "cache_creation": 3,
+                "cache_read": 4
+              },
+              "cost_usd": {
+                "__float__": "1.125"
+              },
+              "duration_api_ms": 2500,
+              "job_seconds": 360,
+              "worker_seconds": 50
+            },
+            "status": [
+              1,
+              null
+            ],
+            "work_item_id": [
+              false,
+              {
+                "z": null,
+                "a": {
+                  "__float__": "1.0"
+                }
+              }
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": [],
+            "status": [
+              1,
+              null
+            ],
+            "work_item_id": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.last_job_text",
+        "args": [
+          {
+            "job_id": {
+              "id": true
+            },
+            "created_at": [
+              "later",
+              {
+                "__float__": "-0.0"
+              }
+            ],
+            "target_repo": "here",
+            "telemetry": {
+              "results": 1,
+              "duration_api_ms": {
+                "__float__": "nan"
+              }
+            },
+            "status": [
+              1,
+              null
+            ],
+            "work_item_id": {}
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

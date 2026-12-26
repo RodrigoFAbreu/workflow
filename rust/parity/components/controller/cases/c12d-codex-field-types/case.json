@@ -1,0 +1,3556 @@
+{
+  "id": "c12d-codex-field-types",
+  "kind": "function",
+  "note": "Odd values in each field, numeric lookup equality, and sorted observations.",
+  "function": {
+    "python": "usage_budget_wrappers.codex_lines",
+    "rust_op": "usage.codex_lines",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "home/sessions/.a/b/c/rollout-sample.jsonl",
+    [
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": -253402300800,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": -253402300799,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "-253402300799.0"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": -1,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "-0.0"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 0,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "0.0"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 1,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "1.0"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10000,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10001,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 1000000,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "1000000.0"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "1000000.0000000001"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "253402300799.0"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 253402300799,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 253402300800,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": null,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": true,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": false,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": "2",
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {},
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "-inf"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "inf"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "nan"
+                },
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "used_percent": 30,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": {
+                  "__float__": "10080.0"
+                },
+                "used_percent": 25,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": -253402300800,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": -253402300800,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": -253402300799,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": -253402300799,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "-253402300799.0"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "-253402300799.0"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": -1,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": -1,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "-0.0"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "-0.0"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 0,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 0,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "0.0"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "0.0"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 1,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 1,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "1.0"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "1.0"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 10000,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 10000,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 10001,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 10001,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 1000000,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 1000000,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "1000000.0"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "1000000.0"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "1000000.0000000001"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "1000000.0000000001"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "253402300799.0"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "253402300799.0"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 253402300799,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 253402300799,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 253402300800,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 253402300800,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": null,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": null,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": true,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": true,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": false,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": false,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": "2",
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": "2",
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": [],
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": [],
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {},
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {},
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "-inf"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "-inf"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "inf"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "inf"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": {
+                  "__float__": "nan"
+                },
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": {
+                  "__float__": "nan"
+                },
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "resets_at": 120
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": -253402300800
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": -253402300800
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": -253402300799
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": -253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "-253402300799.0"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "-253402300799.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": -1
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": -1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "-0.0"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "-0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 0
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "0.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "1.0"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "1.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 10000
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 10000
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 10001
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 10001
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1000000
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1000000
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "1000000.0"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "1000000.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "1000000.0000000001"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "1000000.0000000001"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "253402300799.0"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "253402300799.0"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 253402300799
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 253402300799
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 253402300800
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 253402300800
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": null
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": null
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": true
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": true
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": false
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": false
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": "2"
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": "2"
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": []
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": []
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {}
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {}
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "-inf"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "-inf"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "inf"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "inf"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": {
+                  "__float__": "nan"
+                }
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "nan"
+                }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+              },
+              "secondary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": null,
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": false,
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": 5,
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": {},
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": [],
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "20240229",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-W09",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024W09",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-W09-4",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024W094",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-060",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "20240229T12",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "20240229T1234",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "20240229T123456",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12:34",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12:34:56",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12.5",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12:34,5",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12:34:56,1",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12:34:56.123456789",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T123456123456789",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T24",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T24:00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T240000.0000001",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T24:00:00.1",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12+03",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12+0315",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12+03:15:43,5",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12+00:00:00.5",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12+00:99",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12+24:00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29X12",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29\ud83d\ude0012",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29\u000012",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29XX12",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "0001-01-01",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "0001-01-01T00:00:00+23:59",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "9999-12-31T23:59:59.999999-23:59",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "9999-12-31T24:00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-00T24:00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "0000-12-31T24:00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12:34:56x",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T12\u0000tail",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-02-29T123456.123456x+00:00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "1969-12-31T23:59:59.999999",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "1970-01-01T00:00:00.000001",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "19700101T000000-00:00:00.000001",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "1970-01-01T00:00:00-00:99:99.000001",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "0100-01-02T03:04:05.123456+05:00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": [],
+                "used_percent": 30,
+                "resets_at": 120
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": -253402300800,
+              "secondary": -253402300800
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": -253402300799,
+              "secondary": -253402300799
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "-253402300799.0"
+              },
+              "secondary": {
+                "__float__": "-253402300799.0"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": -1,
+              "secondary": -1
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "-0.0"
+              },
+              "secondary": {
+                "__float__": "-0.0"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": 0,
+              "secondary": 0
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "0.0"
+              },
+              "secondary": {
+                "__float__": "0.0"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": 1,
+              "secondary": 1
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "1.0"
+              },
+              "secondary": {
+                "__float__": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": 10000,
+              "secondary": 10000
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": 10001,
+              "secondary": 10001
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": 1000000,
+              "secondary": 1000000
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "1000000.0"
+              },
+              "secondary": {
+                "__float__": "1000000.0"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "1000000.0000000001"
+              },
+              "secondary": {
+                "__float__": "1000000.0000000001"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "253402300799.0"
+              },
+              "secondary": {
+                "__float__": "253402300799.0"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": 253402300799,
+              "secondary": 253402300799
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": 253402300800,
+              "secondary": 253402300800
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": null,
+              "secondary": null
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": true,
+              "secondary": true
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": false,
+              "secondary": false
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": "2",
+              "secondary": "2"
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": [],
+              "secondary": []
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {},
+              "secondary": {}
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "-inf"
+              },
+              "secondary": {
+                "__float__": "-inf"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "inf"
+              },
+              "secondary": {
+                "__float__": "inf"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "__float__": "nan"
+              },
+              "secondary": {
+                "__float__": "nan"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "secondary": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+              "secondary": -1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+            }
+          }
+        },
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 10080,
+                "used_percent": 20,
+                "resets_at": 1
+              },
+              "secondary": {
+                "window_minutes": 300,
+                "used_percent": 30,
+                "resets_at": 1
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-01-01T01:00+00:00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 20,
+                "resets_at": {
+                  "__float__": "500.0"
+                }
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-01-01",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": {
+                  "__float__": "300.0"
+                },
+                "used_percent": 35,
+                "resets_at": 500
+              }
+            }
+          }
+        },
+        {
+          "timestamp": "2024-01-02",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 34,
+                "resets_at": 400
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "timestamp": "2024-06-01T10:00:00Z",
+          "rate_limits": {
+            "primary": null,
+            "secondary": {
+              "window_minutes": 300,
+              "used_percent": 2,
+              "resets_at": 3
+            }
+          }
+        },
+        {
+          "timestamp": "2024-W01T00",
+          "payload": {
+            "rate_limits": {
+              "primary": {
+                "window_minutes": 300,
+                "used_percent": 3,
+                "resets_at": 3
+              }
+            }
+          }
+        }
+      ]
+    ]
+  ]
+}

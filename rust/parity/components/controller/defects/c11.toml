@@ -1,0 +1,31 @@
+[[defect]]
+id = "DIV-NOTIFY-HTTPS-CLIENT"
+kind = "divergence"
+description = """
+D-031: notifications go through the shared HTTPS client. It is stricter than Python's and does not tell
+every reason, so `detail` in the outcome line, and here and there the outcome, differ for these inputs only.
+Requests that the client refuses, as Python -> Rust:
+- any other control character in the key: sent -> internal error: ValueError;
+- a key with a character from U+0080 to U+00FF: sent -> internal error: UnicodeEncodeError;
+- port 0, a port above 65535, a port written with a sign, a blank or an underscore, percent-encoding in the
+  host: what the connection gives -> unreachable: gaierror;
+- an empty or too long label in the host: internal error: UnicodeEncodeError -> unreachable: gaierror;
+- a file:, data: or ftp: URL: what opening it gives -> unreachable: str, or internal error: ValueError;
+- a host name with a character from U+0080 to U+00FF: what the connection gives -> unreachable: gaierror;
+- the characters " < > ` in the path: sent as they are -> sent escaped.
+Answers:
+- the connection ends in the head: a success, the status, IncompleteRead or BadStatusLine -> unreachable:
+  RemoteDisconnected, which is tried again;
+- a malformed header line, HTTP/0.9, HTTP/2.0, a Content-Length that is no number or is given twice, a head
+  that is too large: a success, UnknownProtocol or LineTooLong -> internal error: BadStatusLine;
+- more than 100 header lines: internal error: HTTPException -> a success, or BadStatusLine;
+- a status from 102 to 199: rejected -> the answer that follows it, or the lack of one;
+- status 204 with a chunked body that is cut: internal error: IncompleteRead -> a success.
+Connections:
+- a name lookup that takes longer than `timeout_seconds` -> unreachable: TimeoutError when that time is up;
+- a TLS connection that closes in the handshake: SSLEOFError or another subclass of SSLError -> SSLError;
+- an http: URL behind a proxy: a plain request to the proxy -> a tunnel, as for https:;
+- any failure of a proxy: its own reason or InvalidURL -> unreachable: OSError.
+"""
+link = "rust/crates/workflow-platform/docs/HTTPS.md"
+cases = ["c11-net-client", "c11-net-client-refuses", "c11-net-client-proxy", "c11-net-tls-broken"]

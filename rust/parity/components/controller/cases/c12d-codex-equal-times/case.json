@@ -1,0 +1,32 @@
+{
+  "id": "c12d-codex-equal-times",
+  "kind": "function",
+  "note": "Equal mtimes retain filesystem enumeration order, including selection and merge ties.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.codex_ties",
+        "args": [
+          "home",
+          [
+            "home/sessions/.a/b/c/rollout-z-first.jsonl",
+            "home/sessions/.a/b/c/rollout-a-second.jsonl"
+          ],
+          [
+            "{\"timestamp\":\"2024-01-01\",\"payload\":{\"rate_limits\":{\"primary\":{\"window_minutes\":300,\"used_percent\":20.0,\"resets_at\":501}}}}\n",
+            "{\"timestamp\":\"2024-01-01\",\"payload\":{\"rate_limits\":{\"primary\":{\"window_minutes\":300,\"used_percent\":20,\"resets_at\":501.0}}}}\n"
+          ]
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

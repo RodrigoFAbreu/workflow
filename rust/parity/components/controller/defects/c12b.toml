@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-STREAM-SURROGATE"
+kind = "divergence"
+description = "Both readers classify the stream as SUCCESS. Python preserves the lone surrogate in the final result text and the parity adapter shows it as an escape. Rust returns U+FFFD in its place (D-006)."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12b-lone-surrogate-result"]
+
+[[defect]]
+id = "DIV-STREAM-NESTING"
+kind = "divergence"
+description = "Python accepts an ignored event with more than 1000 nested containers and classifies the stream as SUCCESS. The shared Rust JSON reader refuses the line (D-011), so Rust classifies it as AMBIGUOUS with reason malformed_line."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12b-nesting-limit"]

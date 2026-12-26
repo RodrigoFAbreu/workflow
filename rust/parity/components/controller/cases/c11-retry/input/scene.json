@@ -1,0 +1,188 @@
+{
+  "credentials": {
+    "url": "http://127.0.0.1:9",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 4,
+    "retry_seconds": 3
+  },
+  "script": [
+    503,
+    {
+      "unreachable": "TimeoutError"
+    },
+    {
+      "unreachable": "gaierror"
+    },
+    {
+      "unreachable": "ConnectionResetError"
+    },
+    {
+      "unreachable": "ConnectionResetError"
+    },
+    {
+      "unreachable": "ConnectionResetError",
+      "status": 200
+    },
+    502,
+    {
+      "unreachable": "TimeoutError"
+    },
+    503,
+    {
+      "raise": "RuntimeError"
+    },
+    {
+      "raise": "BadStatusLine"
+    },
+    {
+      "unreachable": "TimeoutError",
+      "status": 200
+    },
+    200,
+    500,
+    500
+  ],
+  "actions": [
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "last answer 503"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "last answer 502"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "exception after 503"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "exception"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "body lost once"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "config": {
+          "attempts": 0
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "no attempts"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "new",
+      {
+        "config": {
+          "attempts": 1,
+          "timeout_seconds": 60
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "one"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "sent"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ]
+  ]
+}

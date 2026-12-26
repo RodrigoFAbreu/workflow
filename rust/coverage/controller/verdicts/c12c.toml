@@ -1,0 +1,22 @@
+# Job telemetry and harness dimensions.
+#
+# Left without a verdict:
+# - test_telemetry.py::GroupingTest: command output, help and errors are pending.
+# - test_telemetry.py::RoundsTest: some assertions require the telemetry command.
+# - test_telemetry.py::PresentationTest: status and follow are pending.
+# - test_telemetry.py::InspectLastJobTest: inspect is pending.
+# - test_telemetry_harness.py::HarnessGroupingTest: command output and help are pending.
+
+["test_telemetry.py::DerivationTest"]
+verdict = "mirrored"
+reason = "older records derive figures and wall times from their files without a write-back, including missing streams and aggregation failures"
+evidence = [
+    "rust/crates/workflow-controller/tests/telemetry.rs",
+]
+
+["test_telemetry_harness.py::HarnessRowTest"]
+verdict = "mirrored"
+reason = "worker, functional and external review rows use the recorded harness, route or default worker adapter"
+evidence = [
+    "rust/crates/workflow-controller/tests/telemetry.rs",
+]
