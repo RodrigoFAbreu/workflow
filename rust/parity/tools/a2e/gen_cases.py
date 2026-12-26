@@ -51,6 +51,16 @@ NO_FORGE = (
     'git remote add origin https://github.com/o/n.git && PATH="$PWD/.git/a2e-bin" '
 )
 
+#: The step alone gets a limit of 1024 bytes on the size of a file it writes.
+SIZE_LIMIT = """sh -c 'ulimit -f 2; exec "$@"' sh "$@" """
+#: A hook that writes down what a file size limit does to a program Git starts.
+SIZE_HOOK = (
+    "mkdir -p .git/hooks && printf '%s\\n' '#!/bin/sh' "
+    "'ignored=$(sed -n \"s/^SigIgn:[[:space:]]*//p\" /proc/self/status)' "
+    "'[ $((0x$ignored & 0x1000000)) -eq 0 ] && echo default > size-signal || echo ignored > size-signal' "
+    "> .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit && "
+)
+
 
 def j(obj):
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
@@ -124,6 +134,16 @@ def backlog_repo(cases, repo, status="in-progress"):
     data = path.read_text().replace("alpha", "wi").replace("in-progress", status)
     return put(put(repo, CONFIG, config(backlog={"file": "docs/backlog.yaml"})),
                "docs/backlog.yaml", data)
+
+
+def sized_backlog(cases, repo, size):
+    """`backlog_repo` whose backlog file has `size` bytes; its page is longer than the file."""
+    out = backlog_repo(cases, repo)
+    path = "docs/backlog.yaml"
+    text = a2a.working(out, path)
+    for number in range(2, 7):
+        text += f"  - id: item-{number}\n    title: {'b' * 100}\n    order: {number}\n    status: next\n"
+    return put(out, path, text.replace("Alpha", "Alpha" + "a" * (size - len(text))))
 
 
 def forge_repo(cases, name, *, human=None):
@@ -377,6 +397,16 @@ def acceptance(g, cases, repo):
     failed = ('"$@" >/dev/null 2>&1; [ "$?" = 1 ] && rm .git/hooks/pre-commit && ')
     c("finish-reentry", "Reentry commits the same scoped completion after hook failure",
       FINISH, detailed, hook=True, pre=failed)
+    limited = "set -- " + SIZE_LIMIT + "; "
+    c("finish-page-over-size-limit", "The page exceeds the file size limit: the backlog file is restored",
+      FINISH, sized_backlog(cases, terminal, 1000), pre=limited)
+    c("finish-backlog-over-size-limit", "Both the page and the old backlog file exceed the file size limit",
+      FINISH, sized_backlog(cases, terminal, 1027), pre=limited)
+    c("finish-after-size-limit", "Finish completes without the limit; its hook has the default signal action",
+      FINISH, sized_backlog(cases, terminal, 1000),
+      pre=SIZE_HOOK + SIZE_LIMIT + '> /dev/null 2>&1; echo "$?" > limited-status; ')
+    c("finish-answer-not-written", "The commit stands when the answer cannot be written: exit 120",
+      FINISH, terminal, pre="set -- sh -c 'exec \"$@\" > /dev/full 2> /dev/null' sh \"$@\"; ")
 
 
 def main():

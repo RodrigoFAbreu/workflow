@@ -15,17 +15,19 @@
 //! wrong-typed values follow Python's exact behaviour, its `TypeError`s included (D-011).
 
 use std::ffi::OsString;
-use std::io::Read;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::{ChildStderr, ChildStdout, Command, Stdio};
 use std::time::{Duration, Instant};
 
 use serde_json::{json, Map, Value};
 
 use crate::errors::WorkflowError;
-use crate::git::{self, CwdRepr, GitEnv, GitError, GitRunner, SubprocessCall, Timeout};
+use crate::git::{
+    self, read_all, start_thread, CwdRepr, GitEnv, GitError, GitRunner, PipeThread, SubprocessCall,
+    Timeout,
+};
 use crate::pyfmt::datetime::{fromisoformat, Parsed, FIRST_INSTANT, LAST_INSTANT};
 use crate::pyfmt::ops::{py_gt, py_sorted, PySet};
 use crate::pyfmt::os::{oserror_class, path_text, py_realpath, strerror};
@@ -601,6 +603,10 @@ impl DefaultRun {
             }
             list
         };
+        let readers = match Readers::new() {
+            Ok(readers) => readers,
+            Err(e) => return Ok(Err(os_error_text(e.raw_os_error().unwrap_or(11), exe))),
+        };
         let mut saved: Option<i32> = None;
         let mut last = 2;
         let mut child = None;
@@ -629,7 +635,7 @@ impl DefaultRun {
         let Some(mut child) = child else {
             return Ok(Err(os_error_text(saved.unwrap_or(last), exe)));
         };
-        Ok(Ok(communicate(&mut child, timeout)))
+        Ok(Ok(communicate(&mut child, readers, timeout)))
     }
 
     /// `_default_run` with the process environment.
@@ -666,31 +672,31 @@ impl GhRunner for DefaultRun {
     }
 }
 
+/// The threads that read a child's pipes, made before it starts.
+struct Readers {
+    stdout: PipeThread<ChildStdout, Vec<u8>>,
+    stderr: PipeThread<ChildStderr, Vec<u8>>,
+}
+
+impl Readers {
+    fn new() -> std::io::Result<Self> {
+        Ok(Readers {
+            stdout: PipeThread::new(&start_thread, read_all)?,
+            stderr: PipeThread::new(&start_thread, read_all)?,
+        })
+    }
+}
+
 /// `communicate(timeout=...)` then the return code: both pipes read to their end and the
 /// process reaped, all within the timeout; on a timeout the process is killed and reaped
 /// (not the pipes, which a grandchild may still hold: their readers finish on their own).
-fn communicate(child: &mut std::process::Child, timeout: Timeout) -> Ran {
-    let drain = |pipe: Option<Box<dyn Read + Send>>| {
-        std::thread::spawn(move || {
-            let mut buf = Vec::new();
-            if let Some(mut p) = pipe {
-                let _ = p.read_to_end(&mut buf);
-            }
-            buf
-        })
-    };
-    let out_t = drain(
-        child
-            .stdout
-            .take()
-            .map(|p| Box::new(p) as Box<dyn Read + Send>),
-    );
-    let err_t = drain(
-        child
-            .stderr
-            .take()
-            .map(|p| Box::new(p) as Box<dyn Read + Send>),
-    );
+fn communicate(child: &mut std::process::Child, readers: Readers, timeout: Timeout) -> Ran {
+    let Readers {
+        stdout: out_t,
+        stderr: err_t,
+    } = readers;
+    out_t.send(child.stdout.take().expect("piped stdout"));
+    err_t.send(child.stderr.take().expect("piped stderr"));
     let deadline = Instant::now() + timeout_duration(timeout);
     let mut status = None;
     loop {

@@ -1,0 +1,30 @@
+{
+  "id": "wcli-state-help-full-stdout",
+  "kind": "cli",
+  "description": "state -h into a device that takes nothing: exit 120",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "\"$@\" > /dev/full",
+      "sh",
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nimport __main__\nscript = sys.argv[1]\nsys.argv = ['workflow state'] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\nexec(code, __main__.__dict__)\n",
+      "{WF}/scripts/workflow_state.py",
+      "-h"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "\"$@\" > /dev/full",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "state",
+      "-h"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

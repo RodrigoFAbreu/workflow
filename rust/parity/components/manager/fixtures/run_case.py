@@ -16,7 +16,8 @@ directory it makes:
 NAME=VALUE adds to the command's environment, where {CWD} is the case's working directory; --discard
 PATH deletes it after the command, to keep a recording small; --full-stdout and --full-stderr give the
 command a stream that takes nothing; --no-room lets it write no byte to any file, so that no folder of any
-machine is usable for temporary files; --file-limit BYTES lets no file grow beyond that; --without-stderr starts
+machine is usable for temporary files; --file-limit BYTES lets no file grow beyond that; --limited-stdout BYTES
+does so too, with stdout as a file and the default action for the signal of that limit; --without-stderr starts
 the command with its stderr closed. An argument of COMMAND or --env that starts with `b:` holds
 `\\xNN` escapes of bytes.
 
@@ -283,6 +284,11 @@ def limit_files(size):
     resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
 
 
+def limit_files_by_signal(size):
+    signal.signal(signal.SIGXFSZ, signal.SIG_DFL)
+    resource.setrlimit(resource.RLIMIT_FSIZE, (size, size))
+
+
 def read_until_closed(command, place, cwd, name):
     """The run with a reader of its stdout or stderr that stops when it is told."""
     other = "stderr" if name == "stdout" else "stdout"
@@ -324,6 +330,12 @@ def invoke(args, command, env, cwd, still):
     if args.full_stdout:
         with open("/dev/full", "wb") as stdout:
             done = subprocess.run(command, **place, stdout=stdout, stderr=subprocess.PIPE)
+    elif args.limited_stdout is not None:
+        with tempfile.TemporaryFile() as stdout:
+            done = subprocess.run(command, **place, stdout=stdout, stderr=subprocess.PIPE,
+                                  preexec_fn=lambda: limit_files_by_signal(args.limited_stdout))
+            stdout.seek(0)
+            done.stdout = stdout.read()
     elif args.closed_stdout:
         reader, writer = os.pipe()
         os.close(reader)
@@ -486,6 +498,7 @@ def main(argv=None):
     parser.add_argument("--full-stderr", action="store_true")
     parser.add_argument("--no-room", action="store_true")
     parser.add_argument("--file-limit", type=int, metavar="BYTES")
+    parser.add_argument("--limited-stdout", type=int, metavar="BYTES")
     parser.add_argument("--without-stderr", action="store_true")
     parser.add_argument("command", nargs="+")
     args = parser.parse_args(argv)
