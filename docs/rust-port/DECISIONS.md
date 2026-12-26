@@ -204,6 +204,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Added for the Controller's live display (slice C22): `localtime_r`, because the time zone rules are the C library's and Python shows local times with it; `fcntl(F_GETPIPE_SZ)` and `ioctl(FIONREAD)`, which tell how full a pipe is, so that a slow reader never blocks the Controller.
   - Added for both programs: `getuid` and `geteuid`, which cannot fail and which `std` does not have.
 - Amendment (both lanes, 2026-12-24): `outlive_file_size_limit` gives SIGXFSZ a handler that does nothing, so that a write beyond the limit on file sizes fails with `EFBIG` as in Python, which ignores the signal. It is a handler because a program started later then gets the default action back, as Python's `subprocess` gives it. The Manager's and the Workflow's `main` call it once, before any command runs.
+- Amendment (both lanes, 2026-12-26): `keep_exit_codes` gives SIGCHLD its default action. A caller can hand on that the signal is ignored; the system then forgets how a program ended, and every wait for one fails with `ECHILD`. It is the first act of the Manager's and the Workflow's `main`.
 
 ## D-021: step 6 to the Manager lane, AGREED (joint)
 

@@ -42,7 +42,7 @@ use std::process::ExitCode;
 use dispatch::Command;
 use workflow_core::generator_g1;
 use workflow_core::pyfmt::os::{oserror_class, oserror_text};
-use workflow_core::sys_access::{keep_open_files, outlive_file_size_limit};
+use workflow_core::sys_access::{keep_exit_codes, keep_open_files, outlive_file_size_limit};
 
 /// What the process writes and exits with. Built whole before anything is written.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -162,6 +162,10 @@ fn emit(out: &generator_g1::Output) -> ExitCode {
 }
 
 fn main() -> ExitCode {
+    if let Err(error) = keep_exit_codes() {
+        eprintln!("error: the end of other programs cannot be seen: {error}");
+        return ExitCode::from(1);
+    }
     if let Err(error) = outlive_file_size_limit() {
         eprintln!("error: the signal of the limit on file sizes cannot be handled: {error}");
         return ExitCode::from(1);
