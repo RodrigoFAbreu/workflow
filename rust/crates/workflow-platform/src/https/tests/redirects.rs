@@ -146,6 +146,22 @@ fn what_python_does_not_follow_is_the_answer() {
     assert_eq!(got, (302, b"no location".to_vec()));
 }
 
+/// `urllib` asks for `Location` first, whatever comes first in the answer.
+#[test]
+fn the_header_uri_counts_without_a_location() {
+    for (headers, landed) in [
+        ("URI: /uri\r\n", "/uri"),
+        ("URI: /uri\r\nLocation: /location\r\n", "/location"),
+    ] {
+        let server = Server::http(move |got, peer| match got.path() {
+            "/" => say(peer, &reply("302 Found", headers, "")),
+            _ => say(peer, &ok("landed")),
+        });
+        fetch(&client(), &Request::get(server.url("/")), &options()).unwrap();
+        assert_eq!(server.got()[1].path(), landed);
+    }
+}
+
 #[test]
 fn a_loop_ends() {
     let server = Server::fixed(moved(302, "/again"));

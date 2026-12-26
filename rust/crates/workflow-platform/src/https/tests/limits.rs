@@ -180,6 +180,40 @@ fn a_server_that_does_not_read_the_request_is_bounded() {
     assert_eq!(e.kind(), ErrorKind::Deadline, "{e}");
 }
 
+/// As in Python: the timeout is one for the whole handshake, not for each of its bytes.
+#[test]
+fn a_slow_handshake_has_one_limit() {
+    let (listener, url) = mute_listener();
+    thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        // The head of a record of 16 KiB, then a byte every 20 ms, for longer than the limit.
+        say(&mut stream, &[0x16, 3, 3, 0x40, 0]);
+        drip(&mut stream, [2; 200]);
+    });
+    let (e, took) = timed(|| failure(&client(), &url, &Options::new(SHORT, 1)));
+    assert_eq!(e.kind(), ErrorKind::Timeout, "{e}");
+    assert!(took < Duration::from_secs(3), "{took:?}");
+}
+
+/// Each step inside TLS has its own limit, and is named when it takes too long.
+#[test]
+fn a_step_inside_tls_has_its_own_limit() {
+    let short = Options::new(SHORT, 1);
+    let silent = Server::https("server.pem", |_, peer| wait(peer));
+    let deaf = format!("https://localhost:{}/", Server::deaf());
+    for (request, words) in [
+        (
+            Request::get(silent.url("/")),
+            "while waiting for the server",
+        ),
+        (Request::post(deaf, vec![0; 64 << 20]), "while sending"),
+    ] {
+        let e = client().send(&request, &short).unwrap_err();
+        assert_eq!(e.kind(), ErrorKind::Timeout, "{e}");
+        assert!(e.to_string().contains(words), "{e}");
+    }
+}
+
 #[test]
 fn the_cap_stops_endless_and_lying_bodies() {
     let endless = |head: &'static str, chunk: &'static str| {
@@ -448,6 +482,36 @@ fn an_interrupt_ends_a_handshake_and_a_name_lookup() {
     interrupted(&client, "http://slow.test/", move || lookup.recv().unwrap());
 }
 
+/// An answer that comes at the same moment does not hide the interrupt.
+#[test]
+fn an_interrupt_counts_before_an_answer() {
+    let ((asked, was_asked), (answer, may_answer)) = (mpsc::channel(), mpsc::channel::<()>());
+    let ends = std::sync::Mutex::new((asked, may_answer));
+    let server = Server::http(move |_, peer| {
+        let ends = ends.lock().unwrap();
+        ends.0.send(()).unwrap();
+        ends.1.recv().unwrap();
+        say(peer, &ok("late"));
+    });
+    let switch = Interrupt::new();
+    // It comes first, and holds up the word to the request until that has its answer.
+    let (go_on, hold) = mpsc::channel::<()>();
+    let _first = switch.on_interrupt(move || {
+        answer.send(()).unwrap();
+        let _ = hold.recv();
+    });
+    let options = options().interrupt(switch.clone());
+    let turn = thread::spawn(move || {
+        was_asked.recv().unwrap();
+        switch.interrupt();
+    });
+    let request = Request::get(server.url("/"));
+    let e = client().send(&request, &options).unwrap_err();
+    assert_eq!(e.kind(), ErrorKind::Interrupted, "{e}");
+    drop(go_on);
+    turn.join().unwrap();
+}
+
 /// A listener whose queue is full leaves the next connect waiting for an answer.
 fn full_listener() -> (SocketAddr, (TcpListener, Vec<TcpStream>)) {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -530,6 +594,22 @@ fn an_interrupt_is_final_and_reaches_every_request() {
     let e = failure(&client(), &server.url("/"), &options);
     assert_eq!(e.kind(), ErrorKind::Interrupted);
     assert_eq!(server.got().len(), 5, "nothing is sent after an interrupt");
+}
+
+/// A request that has ended gives back its own place only.
+#[test]
+fn an_interrupt_reaches_who_still_waits() {
+    let switch = Interrupt::new();
+    let (tell, told) = mpsc::channel();
+    let mut waiting = ["first", "second", "third"].map(|name| {
+        let tell = tell.clone();
+        switch.on_interrupt(move || tell.send(name).unwrap())
+    });
+    waiting[1] = None;
+    switch.interrupt();
+    let mut told: Vec<_> = told.try_iter().collect();
+    told.sort_unstable();
+    assert_eq!(told, ["first", "third"]);
 }
 
 /// Also with a switch that nobody turns, and no deadline.

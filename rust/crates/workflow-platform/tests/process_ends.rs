@@ -38,6 +38,10 @@ const TESTS: &[(&str, fn())] = tests![
     a_program_in_its_own_session_ends_at_the_file_size_limit,
     a_ctrl_c_explains_a_launcher_that_failed,
     only_the_program_itself_ends_in_the_terminals_group,
+    what_a_program_leaves_goes_on_unless_asked_for,
+    helpers_are_told_to_end_too,
+    a_program_that_ended_before_we_looked_was_in_time,
+    an_answer_at_the_last_moment_counts,
     after_a_timeout_nobody_gets_more_input,
     others_are_killed_again_after_an_interrupted_drain,
     a_ctrl_c_before_a_request_ends_it,
@@ -378,6 +382,73 @@ fn only_the_program_itself_ends_in_the_terminals_group() {
     let other = text(&done.stdout).parse().unwrap();
     std::thread::sleep(Duration::from_millis(100));
     assert!(runs(other));
+}
+
+fn what_a_program_leaves_goes_on_unless_asked_for() {
+    let grace = Duration::from_secs(1);
+    for place in [KILL, Place::OwnSession(Stop::Terminate { grace })] {
+        let command = sh("sleep 30 >/dev/null 2>&1 & echo $!").place(place);
+        let done = command.run(&Interrupts::never()).unwrap();
+        let left = text(&done.stdout).parse().unwrap();
+        // A kill needs a moment.
+        std::thread::sleep(Duration::from_millis(200));
+        assert!(runs(left));
+    }
+}
+
+fn helpers_are_told_to_end_too() {
+    let dir = Dir::new();
+    let ready = dir.file("ready");
+    let turn = "while :; do sleep 0.02; done";
+    // The program ends only after its helper.
+    let helper = format!("trap exit TERM; echo ready >{ready}; {turn}");
+    let script = format!("trap 'wait; exit 5' TERM; sh -c '{helper}' & {turn}");
+    let grace = Duration::from_secs(10);
+    let place = Place::OwnSession(Stop::Terminate { grace });
+    let child = sh(&script).place(place).spawn(&Interrupts::never());
+    line_of(&ready);
+    let status = child.unwrap().stop(&Interrupts::never()).unwrap();
+    assert_eq!(status.code(), Some(5), "{status}");
+}
+
+/// As in Python, which looks at the program before it looks at the clock.
+fn a_program_that_ended_before_we_looked_was_in_time() {
+    // It stops us, and ends; somebody else wakes us when the time is over.
+    let wake = "sleep 2.5; kill -CONT $PPID";
+    let script = format!("exec >&- 2>&-; sleep 0.2; ({wake}) & kill -STOP $PPID");
+    let command = sh(&script).timeout(Duration::from_secs(1));
+    let started = Instant::now();
+    let done = command.run(&Interrupts::never()).unwrap();
+    assert!(started.elapsed() > Duration::from_secs(2));
+    assert!(done.success() && !done.timed_out);
+}
+
+/// A program that answered and ended is looked at once more, also when the time is over.
+fn an_answer_at_the_last_moment_counts() {
+    let time = Duration::from_millis(300);
+    let command = sh("echo answer; exit 3").input(Input::Bytes(b"q".to_vec()));
+    let never = Interrupts::never();
+    let in_time = || {
+        let mut accepts = |output: &[u8]| {
+            let answered = output == b"answer\n";
+            if answered {
+                std::thread::sleep(time);
+            }
+            answered
+        };
+        let child = command.spawn(&never).unwrap();
+        let done = child.finish_conversation(&never, Some(time), &mut accepts);
+        let done = done.unwrap();
+        !done.timed_out && done.status.code() == Some(3)
+    };
+    // The look is short: a busy computer may miss one.
+    assert!((0..5).any(|_| in_time()));
+    // Before that the program has the rest of its time.
+    let command = sh("echo answer; cat; sleep 0.5; exit 3").input(Input::Bytes(b"q".to_vec()));
+    let child = command.spawn(&never).unwrap();
+    let mut accepts = |output: &[u8]| output == b"answer\n";
+    let done = child.finish_conversation(&never, Some(LONG), &mut accepts);
+    assert_eq!(done.unwrap().status.code(), Some(3));
 }
 
 fn after_a_timeout_nobody_gets_more_input() {

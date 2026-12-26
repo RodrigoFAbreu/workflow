@@ -146,6 +146,7 @@ fn bad_input_is_refused_before_anything_is_sent() {
         "http://evil%2e/",
         "http://[evil]/",
         "http://[::1/evil",
+        "http://[::1]evil/",
         "http://[::1%25lo]/evil",
     ] {
         refuse(Request::get(url));
@@ -336,6 +337,7 @@ fn a_url_knows_loopback_as_the_manager_does() {
         "0.0.0.0",
         "[::]",
         "[::2]",
+        "[::ffff:128.0.0.1]",
     ] {
         assert!(!loopback(host), "{host}");
     }

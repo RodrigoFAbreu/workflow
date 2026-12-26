@@ -1426,6 +1426,45 @@ mod tests {
     }
 
     #[test]
+    fn the_environment_of_a_call_decides_what_runs() {
+        let dir = crate::testdir::TestDir::new("git-environment");
+        for name in ["folder/tool", "loop", "shell"] {
+            std::fs::create_dir_all(dir.join(name)).unwrap();
+        }
+        // Permission denied, too many links, and one that runs.
+        std::os::unix::fs::symlink("tool", dir.join("loop/tool")).unwrap();
+        std::os::unix::fs::symlink("/bin/sh", dir.join("shell/tool")).unwrap();
+        let path = |names: &[&str]| {
+            let dirs = names.iter().map(|name| dir.join(name));
+            let path = std::env::join_paths(dirs).unwrap();
+            ("PATH".to_string(), path.into_string().unwrap())
+        };
+        let mut cmd = GitCommand {
+            args: vec!["-c".into(), "echo $WF_TEST_A".into()],
+            cwd: None,
+            cwd_repr: CwdRepr::Str,
+            env_remove: vec!["WF_TEST_A".into()],
+            // The last of two counts, and what is set counts although it is removed.
+            env_set: vec![
+                path(&["folder"]),
+                path(&["folder", "loop", "shell"]),
+                ("WF_TEST_A".into(), "set".into()),
+            ],
+            stdin: None,
+            timeout: None,
+        };
+        let git = SystemGit::with_program("tool");
+        assert_eq!(git.run(&cmd).unwrap().stdout, b"set\n");
+        for (names, errno) in [(["folder", "loop"], 13), (["loop", "folder"], 40)] {
+            cmd.env_set = vec![path(&names)];
+            match git.run(&cmd) {
+                Err(RunFailure::Spawn(e)) => assert_eq!(e.errno, errno),
+                other => panic!("{other:?}"),
+            }
+        }
+    }
+
+    #[test]
     fn subprocess_run_supports_optional_cwd_and_timeout_text() {
         let g = FakeGit::new();
         g.push(Err(RunFailure::TimedOut));

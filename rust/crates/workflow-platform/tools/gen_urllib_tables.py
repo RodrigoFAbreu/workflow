@@ -128,7 +128,8 @@ BASES = [("http://localhost/x", b"n"), ("http://localhost", b"n"), ("http://loca
          ("http://localhost/a/", b".."), ("http://localhost/a//b", b"n"),
          ("http://localhost/a#f", b""), ("http://localhost/a#f", b"?r"),
          ("http://localhost/a/b;p?q#f", b"#g"), ("http://localhost/a", b"https://b.example/n"),
-         ("http://localhost/a", b"http://b.example/n"), ("http://localhost/a", b"http:n")]
+         ("http://localhost/a", b"http://b.example/n"), ("http://localhost/a", b"http:n"),
+         ("http://localhost/a", b"http://[::ffff:8.8.8.8]/n")]
 
 
 def redirects():
@@ -142,6 +143,8 @@ def redirects():
             for status in (300, 301, 302, 303, 304, 305, 306, 307, 308, 399, 200, 401):
                 for location in (b"/n", b"http://b.example/n", b"file:///n"):
                     cases.append((rules, method, BASE, status, b"Location: " + location + b"\r\n"))
+        # Python reads the target before it asks whether a POST is followed.
+        cases.append((rules, "POST", BASE, 307, b"Location: https://[::1]x/n\r\n"))
         for headers in (b"", b"URI: /u\r\n", b"URI: /u\r\nLocation: /l\r\n",
                         b"Location: /1\r\nLocation: /2\r\n", b"LOCATION: /n\r\n"):
             cases.append((rules, "GET", BASE, 302, headers))
@@ -258,6 +261,8 @@ def proxies():
     for no_proxy in ("127.0.0.1", "127.0.0.0/8", "::1", "[::1]", "localhost", "1"):
         for url in HOSTS[4:]:
             cases.append(({"http_proxy": P, "no_proxy": no_proxy}, url))
+    for no_proxy in (",", "b.example,", "example.", "example"):
+        cases.append(({"http_proxy": P, "no_proxy": no_proxy}, "http://a.example./"))
     names = ["http_proxy", "HTTP_PROXY", "Http_Proxy", "http_PROXY", "https_proxy", "HTTPS_PROXY",
              "ALL_PROXY", "all_proxy", "ftp_proxy", "xhttp_proxy", "httpproxy", "_proxy", "PROXY"]
     for name in names:

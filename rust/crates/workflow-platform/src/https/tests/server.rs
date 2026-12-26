@@ -91,6 +91,34 @@ impl Server {
         versions: &[&'static SupportedProtocolVersion],
         handler: impl Fn(&Got, &mut dyn Peer) + Send + Sync + 'static,
     ) -> Server {
+        let config = Server::config(chain, key, versions);
+        Server::start(Some(config), Arc::new(handler))
+    }
+
+    /// Shakes hands, and takes nothing after that. The answer is its port.
+    pub fn deaf() -> u16 {
+        let file = |name: &str| testdata("tls").join(name);
+        let chain = vec![CertificateDer::from_pem_file(file("server.pem")).unwrap()];
+        let key = PrivateKeyDer::from_pem_file(file("test-only-server.key.pem")).unwrap();
+        let config = Server::config(chain, key, rustls::DEFAULT_VERSIONS);
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        thread::spawn(move || {
+            let mut held = Vec::new();
+            for mut stream in listener.incoming().flatten() {
+                let mut session = ServerConnection::new(Arc::clone(&config)).unwrap();
+                let _ = session.complete_io(&mut stream);
+                held.push(stream);
+            }
+        });
+        port
+    }
+
+    fn config(
+        chain: Vec<CertificateDer<'static>>,
+        key: PrivateKeyDer<'static>,
+        versions: &[&'static SupportedProtocolVersion],
+    ) -> Arc<ServerConfig> {
         let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
         let key = provider.key_provider.load_private_key(key).unwrap();
         let config = ServerConfig::builder_with_provider(provider)
@@ -98,7 +126,7 @@ impl Server {
             .unwrap()
             .with_no_client_auth()
             .with_cert_resolver(Arc::new(Always(Arc::new(CertifiedKey::new(chain, key)))));
-        Server::start(Some(Arc::new(config)), Arc::new(handler))
+        Arc::new(config)
     }
 
     /// Always the same answer.

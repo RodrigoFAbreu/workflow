@@ -95,7 +95,8 @@ at the time of the handshake:
   self-signed or not. A self-signed server certificate can be in the store itself; its host name, dates
   and purpose are checked as ever. Such a certificate, which the user put in the store, is trusted by
   itself: what else the server sends does not count, where Python can also judge a sent certificate of
-  the same name.
+  the same name. When it is refused, the error can name an unknown authority where Python names the host,
+  or an expired authority that the server sent.
 - Every authority needs critical basic constraints with `CA:TRUE`, a key usage with `keyCertSign`, a
   subject key identifier, and an extended key usage, if any, for TLS servers. Every certificate but the
   anchor needs an authority key identifier.
@@ -181,8 +182,9 @@ sign a test server each, both gave the same answer for every one.
   shortest form.
 - **The store.** Files that hold keys, revocation lists or the PEM labels `TRUSTED CERTIFICATE` and
   `X509 CERTIFICATE`, headers or empty lines inside a block, a byte order mark, or bytes after a
-  certificate; certificates without the `=` at their end; a certificate in the file of another name's
-  hash, if the server's chain has its name; a directory that can be entered but not listed.
+  certificate; certificates without the `=` at their end; a file that stops inside a certificate; a
+  certificate in the file of another name's hash, if the server's chain has its name; a directory that can
+  be entered but not listed.
 
 Heads of answers are limited to 100 headers and 64 KB.
 

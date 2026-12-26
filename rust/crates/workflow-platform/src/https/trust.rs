@@ -280,4 +280,72 @@ mod tests {
         assert_eq!(place([testdata, &tls], "tls"), first);
         assert_eq!(place([testdata, &tls], "none"), None);
     }
+
+    /// With a system store of its own: the test runs itself again where one is mounted.
+    #[test]
+    fn each_variable_replaces_its_own_default_only() {
+        const INNER: &str = "WFP_TEST_SYSTEM_STORE";
+        let tls = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/tls");
+        if std::env::var_os(INNER).is_none() {
+            let dir = std::env::temp_dir().join(format!("wfp-{}-system", std::process::id()));
+            std::fs::create_dir_all(dir.join("certs")).unwrap();
+            std::fs::copy(tls.join("self-signed.pem"), dir.join("cert.pem")).unwrap();
+            // `openssl x509 -subject_hash`
+            std::fs::copy(tls.join("ca.pem"), dir.join("certs/17d31575.0")).unwrap();
+            let name = "https::trust::tests::each_variable_replaces_its_own_default_only";
+            let script =
+                format!("mount --bind \"$1\" /etc/ssl && {INNER}=1 exec \"$2\" --exact {name}");
+            let user = ["unshare", "--user", "--map-root-user", "--mount"];
+            let sudo = ["sudo", "-n", "unshare", "--mount"];
+            let start = |unshare: &[&str; 4], args: &[&std::ffi::OsStr]| {
+                let mut command = std::process::Command::new(unshare[0]);
+                command.args(&unshare[1..]).args(args).output().unwrap()
+            };
+            let works = |unshare: &&[&str; 4]| {
+                std::process::Command::new(unshare[0])
+                    .args(&unshare[1..])
+                    .arg("true")
+                    .output()
+                    .is_ok_and(|out| out.status.success())
+            };
+            // `sudo` in CI only, where an ordinary user may not.
+            let in_ci = std::env::var_os("CI").is_some();
+            let ways = [Some(&user), in_ci.then_some(&sudo)];
+            let ran = ways.into_iter().flatten().find(works).map(|unshare| {
+                let own = std::env::current_exe().unwrap();
+                let words = ["sh", "-c", &script, "sh"].map(std::ffi::OsStr::new);
+                start(
+                    unshare,
+                    &[&words[..], &[dir.as_ref(), own.as_ref()]].concat(),
+                )
+            });
+            std::fs::remove_dir_all(&dir).unwrap();
+            match ran {
+                None if in_ci => panic!("no mount namespace can be made here"),
+                None => eprintln!("skipped: no mount namespace can be made here"),
+                Some(out) => {
+                    let text = String::from_utf8_lossy(&out.stdout);
+                    assert!(text.contains(" 1 passed"), "{text}");
+                }
+            }
+            return;
+        }
+        let found = |file: Option<&str>, dir: Option<&str>| {
+            let file = file.map(|file| match file {
+                "" => OsString::new(),
+                name => tls.join(name).into(),
+            });
+            let dir = dir.map(OsString::from);
+            let store = TrustSettings { file, dir }.load().unwrap();
+            ["self-signed.pem", "ca.pem", "unknown-ca.pem"].map(|name| {
+                let der = CertificateDer::from_pem_file(tls.join(name)).unwrap();
+                let subject = Certificate::read(&der).unwrap().subject;
+                store.named(&subject).is_some_and(|found| !found.is_empty())
+            })
+        };
+        assert_eq!(found(None, None), [true, true, false]);
+        assert_eq!(found(Some("unknown-ca.pem"), None), [false, true, true]);
+        assert_eq!(found(Some(""), None), [false, true, false]);
+        assert_eq!(found(None, Some("")), [true, false, false]);
+    }
 }

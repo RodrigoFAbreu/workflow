@@ -79,6 +79,19 @@ fn no_error_shows_a_secret() {
     }
 }
 
+/// A library may quote the request or the server in its text; the system does not.
+#[test]
+fn only_the_systems_own_text_is_told() {
+    let library = std::io::Error::new(std::io::ErrorKind::InvalidData, SECRET);
+    show(
+        "library",
+        &Error::from_os(ErrorKind::Connection, "failed", &library),
+    );
+    let system = std::io::Error::from_raw_os_error(111);
+    let shown = Error::from_os(ErrorKind::Connection, "failed", &system).to_string();
+    assert!(shown.contains("refused"), "{shown}");
+}
+
 #[test]
 fn no_proxy_error_shows_the_password() {
     let refusing = Server::fixed(reply("407 s3cret", "X: s3cret\r\n", ""));

@@ -728,6 +728,15 @@ mod tests {
     use super::*;
     use std::os::unix::fs::PermissionsExt;
 
+    /// The system counts whole milliseconds.
+    #[test]
+    fn a_wait_is_not_shorter_than_asked_for() {
+        let (read, _write) = std::io::pipe().unwrap();
+        let (asked, start) = (Duration::from_micros(900), std::time::Instant::now());
+        poll(&mut [PollFd::readable(&read)], Some(asked)).unwrap();
+        assert!(start.elapsed() >= asked);
+    }
+
     #[test]
     fn answers_like_os_access() {
         let dir = crate::testdir::TestDir::new("sys-access");
