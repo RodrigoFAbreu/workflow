@@ -16,6 +16,13 @@ cases = [
 ]
 
 [[defect]]
+id = "DIV-HOME-NOT-ABSOLUTE"
+kind = "divergence"
+description = "`retention-cleanup` refuses a HOME that is set, not empty and not an absolute path, with status 2 and a next step, before the retention script starts. The preview does so too, and an unattended run writes its line to the audit file. Python starts the script with such a HOME (D-009)."
+link = ""
+cases = ["m12-cleanup-home-relative", "m12-cleanup-home-relative-confirmed"]
+
+[[defect]]
 id = "DIV-INTERRUPT-TRACEBACK"
 kind = "divergence"
 description = "A Ctrl-C that no code handles ends both programs by SIGINT. Python prints its traceback first, the port prints nothing (D-034)."

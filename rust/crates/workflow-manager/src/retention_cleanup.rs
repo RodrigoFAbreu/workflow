@@ -365,6 +365,16 @@ pub fn preflight<R, E: From<Failure>>(
     if flag != ScriptState::Ok {
         return refuse(format!("retention cleanup: {cause}"), step);
     }
+    // Not in Python. The script finds the archive store by HOME alone: no argument of the
+    // Manager's names one. An empty HOME is the root folder there.
+    let home = std::env::var_os("HOME").filter(|home| !home.is_empty());
+    if home.is_some_and(|home| !Path::new(&home).is_absolute()) {
+        return refuse(
+            "retention cleanup: HOME is not an absolute path".to_owned(),
+            "set HOME to the absolute path of your home folder, then run the command again"
+                .to_owned(),
+        );
+    }
     // 7. The report.
     let script = match open_script() {
         Ok(script) => script,
