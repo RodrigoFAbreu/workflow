@@ -1,0 +1,28 @@
+{
+  "id": "c16-log-excerpts",
+  "kind": "cli",
+  "note": "The end of a log: its limit, bytes that are no UTF-8, a log larger than what is read.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/functional_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "functional_wrappers.calls"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/functional_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

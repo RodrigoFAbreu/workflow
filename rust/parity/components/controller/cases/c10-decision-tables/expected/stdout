@@ -1,0 +1,92 @@
+== {"call": "pdecision.constants", "args": [], "record": false}
+#json {"DISPOSITIONS":["automatic","blocked","complete","external_gate","human_gate","validation"],"AUTOMATIC_WORKER_ROLES":["applier","implementer","independent_reviewer","planner","self_reviewer"],"VALIDATOR_WORKER_ROLE":"validator","COMMITTED_STATE_PHASES":["IMPLEMENTING","SELF_REVIEWING_IMPLEMENTATION"],"UNKNOWN_DISPOSITION":"workflow_unknown_disposition","UNKNOWN_ACTION":"workflow_unknown_action","UNKNOWN_WORKER_ROLE":"workflow_unknown_worker_role","USER_ONLY_ACTION":"workflow_user_only_action","INVOCATION_MISMATCH":"workflow_invocation_mismatch","UNCOMMITTED_STATE":"uncommitted_implementation_state","WORKFLOW_UNHEALTHY":"workflow_unhealthy","PROTOCOL_ACTIONS":{"plan.start":{"command":"milestone-plan","route":"milestone-plan","leading":[],"disposition":"automatic"},"plan.author":{"command":"milestone-plan","route":"milestone-plan","leading":[],"disposition":"automatic"},"plan.apply_review":{"command":"apply-plan-review","route":"apply-plan-review","leading":[],"disposition":"automatic"},"plan.review.local":{"command":"review-plan","route":"review-plan","leading":[],"disposition":"automatic"},"plan.record_external":{"command":"record-manual-plan-review","route":"record-manual-plan-review","leading":[],"disposition":"automatic"},"implementation.checkpoint":{"command":"milestone-implement","route":"milestone-implement","leading":[],"disposition":"automatic"},"implementation.self_review":{"command":"milestone-implement","route":"milestone-implement-self-review","leading":[],"disposition":"automatic"},"implementation.review.local":{"command":"review-implementation","route":"review-implementation","leading":[],"disposition":"automatic"},"implementation.record_external":{"command":"record-manual-implementation-review","route":"record-manual-implementation-review","leading":[],"disposition":"automatic"},"implementation.apply_review":{"command":"apply-implementation-review","route":"apply-implementation-review","leading":[],"disposition":"automatic"},"functional.prepare":{"command":"prepare-functional-review","route":"prepare-functional-review","leading":[],"disposition":"automatic"},"functional.apply_findings":{"command":"apply-functional-review","route":"apply-functional-review","leading":[],"disposition":"automatic"},"pr.apply_review":{"command":"apply-pr-review","route":"apply-pr-review","leading":[],"disposition":"automatic"},"plan.satisfy":{"command":"satisfy-gate","route":"satisfy-gate","leading":["plan"],"disposition":"validation"},"implementation.satisfy":{"command":"satisfy-gate","route":"satisfy-gate","leading":["implementation"],"disposition":"validation"},"acceptance.satisfy":{"command":"satisfy-gate","route":"satisfy-gate-acceptance","leading":["acceptance"],"disposition":"validation"}},"REQUIRED_WORKER_ROLES":{"pr.apply_review":"applier"},"PLAN_START":"plan.start","UNLAUNCHED_AUTOMATIC_ACTION_IDS":[],"DECISION_UNSTABLE":"decision_unstable","NO_PROGRESS_REPEATED":"no_progress_repeated","REVIEW_ROUND_CAP_REACHED":"review_round_cap_reached","MAX_DECISIONS_PER_STEP":3,"DECISION_STALE_AT_LAUNCH":"decision_stale_at_launch"}
+== {"call": "pdecision.sandbox_limits_note", "args": [], "record": false}
+#str The Controller's functional tester runs each flow in a sandbox with these limits: no network access and no connection to a host socket; no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run; no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs; a `PATH` of the sandbox's `bin/` and the system directories, with no other tool; the product clone is read-only: no flow may write inside it, except the writable locations listed; the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted. Prefer flows that run offline against the fake `gh` and a scratch origin. Put the commands a flow needs on the host in a fenced block opened with ```host-rerun, one command per line, and the commands every flow needs first in one ```host-setup block of the section; a command written only in prose is never run by the Controller on the host, and a flow shown as a table row cannot hold a block, so write it as a paragraph, heading or numbered item. Write a fence at three spaces of indentation or less (a two-digit numbered item or a nested list item conventionally indents four, which the reader refuses).
+== {"call": "pdecision.unknown_action_ids", "args": [null], "record": false}
+#json []
+== {"call": "pdecision.unknown_action_ids", "args": [[]], "record": false}
+#json []
+== {"call": "pdecision.unknown_action_ids", "args": [["plan.start", "plan.approve", "forge.open_pr", "gate.policy", "forge.open_pr"]], "record": false}
+#json ["forge.open_pr","gate.policy"]
+== {"call": "pdecision.unknown_action_ids", "args": [[1, true, null, 7, ["a"], {"b": 2}, "Z", "a", "é", ""]], "record": false}
+#json ["","1","7","None","True","Z","['a']","a","{'b': 2}","é"]
+== {"call": "pdecision.unknown_action_ids", "args": [["plan.start", "plan.author", "plan.apply_review", "plan.review.local", "plan.record_external", "implementation.checkpoint", "implementation.self_review", "implementation.review.local", "implementation.record_external", "implementation.apply_review", "functional.prepare", "functional.apply_findings", "pr.apply_review", "plan.satisfy", "implementation.satisfy", "acceptance.satisfy", "plan.approve", "plan.withdraw", "implementation.approve", "milestone.accept", "functional.review.advisory"]], "record": false}
+#json []
+== {"call": "pdecision.bare_invocation", "args": ["plan.start", "wi-1"], "record": false}
+#str /milestone-plan wi-1
+== {"call": "pdecision.rendered_command", "args": ["plan.start", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /milestone-plan wi-1 cccccccccccccccccccccccccccccccccccccccc
+== {"call": "pdecision.bare_invocation", "args": ["plan.author", "wi-1"], "record": false}
+#str /milestone-plan wi-1
+== {"call": "pdecision.rendered_command", "args": ["plan.author", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /milestone-plan wi-1
+== {"call": "pdecision.bare_invocation", "args": ["plan.apply_review", "wi-1"], "record": false}
+#str /apply-plan-review wi-1
+== {"call": "pdecision.rendered_command", "args": ["plan.apply_review", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /apply-plan-review wi-1
+== {"call": "pdecision.bare_invocation", "args": ["plan.review.local", "wi-1"], "record": false}
+#str /review-plan wi-1
+== {"call": "pdecision.rendered_command", "args": ["plan.review.local", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /review-plan wi-1
+== {"call": "pdecision.bare_invocation", "args": ["plan.record_external", "wi-1"], "record": false}
+#str /record-manual-plan-review wi-1
+== {"call": "pdecision.rendered_command", "args": ["plan.record_external", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /record-manual-plan-review wi-1
+== {"call": "pdecision.bare_invocation", "args": ["implementation.checkpoint", "wi-1"], "record": false}
+#str /milestone-implement wi-1
+== {"call": "pdecision.rendered_command", "args": ["implementation.checkpoint", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /milestone-implement wi-1
+== {"call": "pdecision.bare_invocation", "args": ["implementation.self_review", "wi-1"], "record": false}
+#str /milestone-implement wi-1
+== {"call": "pdecision.rendered_command", "args": ["implementation.self_review", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /milestone-implement wi-1
+== {"call": "pdecision.bare_invocation", "args": ["implementation.review.local", "wi-1"], "record": false}
+#str /review-implementation wi-1
+== {"call": "pdecision.rendered_command", "args": ["implementation.review.local", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /review-implementation wi-1
+== {"call": "pdecision.bare_invocation", "args": ["implementation.record_external", "wi-1"], "record": false}
+#str /record-manual-implementation-review wi-1
+== {"call": "pdecision.rendered_command", "args": ["implementation.record_external", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /record-manual-implementation-review wi-1
+== {"call": "pdecision.bare_invocation", "args": ["implementation.apply_review", "wi-1"], "record": false}
+#str /apply-implementation-review wi-1
+== {"call": "pdecision.rendered_command", "args": ["implementation.apply_review", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /apply-implementation-review wi-1
+== {"call": "pdecision.bare_invocation", "args": ["functional.prepare", "wi-1"], "record": false}
+#str /prepare-functional-review wi-1
+== {"call": "pdecision.rendered_command", "args": ["functional.prepare", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /prepare-functional-review wi-1
+== {"call": "pdecision.bare_invocation", "args": ["functional.apply_findings", "wi-1"], "record": false}
+#str /apply-functional-review wi-1
+== {"call": "pdecision.rendered_command", "args": ["functional.apply_findings", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /apply-functional-review wi-1
+== {"call": "pdecision.bare_invocation", "args": ["pr.apply_review", "wi-1"], "record": false}
+#str /apply-pr-review wi-1
+== {"call": "pdecision.rendered_command", "args": ["pr.apply_review", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /apply-pr-review wi-1
+== {"call": "pdecision.bare_invocation", "args": ["plan.satisfy", "wi-1"], "record": false}
+#str /satisfy-gate plan wi-1
+== {"call": "pdecision.rendered_command", "args": ["plan.satisfy", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /satisfy-gate plan wi-1
+== {"call": "pdecision.bare_invocation", "args": ["implementation.satisfy", "wi-1"], "record": false}
+#str /satisfy-gate implementation wi-1
+== {"call": "pdecision.rendered_command", "args": ["implementation.satisfy", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /satisfy-gate implementation wi-1
+== {"call": "pdecision.bare_invocation", "args": ["acceptance.satisfy", "wi-1"], "record": false}
+#str /satisfy-gate acceptance wi-1
+== {"call": "pdecision.rendered_command", "args": ["acceptance.satisfy", "wi-1"], "record": false, "options": {"base": "cccccccccccccccccccccccccccccccccccccccc"}}
+#str /satisfy-gate acceptance wi-1
+== {"call": "pdecision.bare_invocation", "args": ["plan.start", null], "record": false}
+#str /milestone-plan
+== {"call": "pdecision.bare_invocation", "args": ["plan.author", ""], "record": false}
+#str b'/milestone-plan '
+== {"call": "pdecision.bare_invocation", "args": ["nope", "wi-1"], "record": false}
+#exception KeyError: 'nope'
+== {"call": "pdecision.bare_invocation", "args": ["it's", null], "record": false}
+#exception KeyError: "it's"
+== {"call": "pdecision.rendered_command", "args": ["plan.start", null], "record": false}
+#str /milestone-plan
+== {"call": "pdecision.rendered_command", "args": ["plan.start", null], "record": false, "options": {"base": ""}}
+#str b'/milestone-plan '
+== {"call": "pdecision.rendered_command", "args": ["nope", null], "record": false, "options": {"base": "x"}}
+#exception KeyError: 'nope'

@@ -1,0 +1,4 @@
+== ["tester_settings", {"clone_dir": "/work/clone", "output_dir": "/work/out", "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["build", ".venv"], "deny_read": [{"hex": "2f61ff"}]}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox cannot name the path /a\\udcff, which is not UTF-8", "evidence": {"cause": "enforcement"}}
+== ["tester_settings", {"clone_dir": "/work/clone", "output_dir": {"hex": "2f6fff"}, "scratch_dirs": ["/work/home", "/work/tmp"], "writable_dir": "/work/writable", "writable": ["build", ".venv"], "deny_read": ["/operator/.claude", "/operator/.claude.json"]}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox cannot name the path /o\\udcff, which is not UTF-8", "evidence": {"cause": "enforcement"}}

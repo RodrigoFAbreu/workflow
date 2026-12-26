@@ -1,0 +1,24 @@
+{
+  "env": {"GIT_DIR": "/none", "GIT_WORK_TREE": "/none", "GIT_INDEX_FILE": "/none", "GIT_CONFIG_COUNT": "x", "GIT_CONFIG_PARAMETERS": "broken", "LC_ALL": "xx"},
+  "files": [
+    {"dir": "at"},
+    {"dir": "o"}
+  ],
+  "calls": [
+    ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "$root/repo", "HEAD", "main"],
+    ["clone_candidate", "c", "$root/at/work", "$root/o/scratch"],
+    ["sh", "cd at/work; git config --file .git/config --list; git status -sb; git -C ../../o/scratch config --file config --list; git -C ../../o/scratch for-each-ref"],
+    ["clone_candidate", "c", "$root/at/work", "$root/o/scratch"],
+    ["clone_candidate", "c", "$root/at/new", "$root/o/scratch"],
+    ["clone_candidate", "c", "$root/none/new", "$root/o/two"],
+    ["clone_candidate", "c", "$root/at/three", "$root/none/two"],
+    ["sh", "ls at o"],
+    ["capture_candidate", "d", "$root/repo", "HEAD", "topic"],
+    ["clone_candidate", "d", "at/./rel", "o/rel"],
+    ["sh", "rm -rf at/rel"],
+    ["clone_candidate", "d", "$root/at/../at/rel", "$root/o/../o/rel2"],
+    ["sh", "ls at o; git -C at/rel config --file .git/config --list; true"],
+    ["clone_candidate", "c", {"hex": "61742fff"}, {"hex": "6f2ffe"}]
+  ]
+}

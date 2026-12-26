@@ -1,0 +1,95 @@
+== ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "repo", "HEAD"]
+ok {"head": "HEAD", "branch": "functional-test", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["sh", "git clone -q --no-hardlinks repo clone; git init -q --bare check.git; rm clone/.git/hooks/*.sample; cp -a clone kept"]
+ok ""
+== ["keep_git_dir", "before", "<ROOT>/clone/.git"]
+ok null
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok []
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; "]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok []
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo >> src/app.py; echo x > .git/config; echo x > .git/HEAD"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref HEAD changed", ".git/config: changed", "differs: src/app.py"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; git commit -q --allow-empty -m moved"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/heads/main changed", ".git/COMMIT_EDITMSG: added"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; git checkout -q -b other"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref HEAD changed", "clone ref refs/heads/other changed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; git tag v1"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/tags/v1 changed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; git pack-refs --all"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref packed-refs changed", "clone ref refs/heads/main changed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; git status --porcelain; git update-index --refresh; echo x > .git/FETCH_HEAD; echo x | git hash-object -w --stdin"]
+ok "587be6b4c3f93f93c489c0111bba5596147a26cb"
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok []
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo x > '.git/refs/heads/a b'"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/heads/a b changed", ".git/refs/heads/a b: added"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo x > '.git/refs/a b'; echo x > .git/refs/a; echo x > '.git/refs/a:b'"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/a changed", "clone ref refs/a b changed", "clone ref refs/a:b changed", ".git/refs/a b: added"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo x > \"$(printf '.git/refs/n\\377')\"; echo x > \"$(printf '.git/refs/n\\376')\""]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/n\\udcfe changed", "clone ref refs/n\\udcff changed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; mkfifo .git/refs/heads/pipe; mkfifo .git/pipe; ln -s x .git/refs/heads/l"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/heads/l changed", "clone ref refs/heads/pipe changed", ".git/pipe: added"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -r .git"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref HEAD changed", "clone ref packed-refs changed", "clone ref refs/. changed", "clone ref refs/heads/main changed", "clone ref refs/remotes/origin/HEAD changed", ".git/.: added", ".git/config: removed", ".git/description: removed", ".git/info/exclude: removed", ".git/objects/15/78f2a7768a678f1d62c42e4241cb892241eab8: removed", ".git/objects/1a/2485251c33a70432394c93fb89330ef214bfc9: removed", ".git/objects/27/8d33f0240800d3bac22e00cb4b584c7cd9abdc: removed", ".git/objects/56/06aab729cfbee2b945bc191e93bb080784c3e7: removed", ".git/objects/56/26abf0f72e58d7a153368ba57db4c673c0e171: removed", ".git/objects/66/ab5cd419217ca7c94a6b8c4b4f35aa1d00e1bc: removed", ".git/objects/b9/17a726c93f902e43291d9009d6488385133b67: removed", ".git/objects/b9/2d66299da73b0469424fb704da6e59b27e038c: removed", ".git/objects/d3/9ec93efd04bc8e06c9537eab1ccd1b65892839: removed", ".git/objects/e8/310385c56dc4bbe379f43400f3181f6a59f260: removed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -r .git; echo x > .git"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref HEAD changed", "clone ref packed-refs changed", "clone ref refs/. changed", "clone ref refs/heads/main changed", "clone ref refs/remotes/origin/HEAD changed", ".git/.: added", ".git/config: removed", ".git/description: removed", ".git/info/exclude: removed", ".git/objects/15/78f2a7768a678f1d62c42e4241cb892241eab8: removed", ".git/objects/1a/2485251c33a70432394c93fb89330ef214bfc9: removed", ".git/objects/27/8d33f0240800d3bac22e00cb4b584c7cd9abdc: removed", ".git/objects/56/06aab729cfbee2b945bc191e93bb080784c3e7: removed", ".git/objects/56/26abf0f72e58d7a153368ba57db4c673c0e171: removed", ".git/objects/66/ab5cd419217ca7c94a6b8c4b4f35aa1d00e1bc: removed", ".git/objects/b9/17a726c93f902e43291d9009d6488385133b67: removed", ".git/objects/b9/2d66299da73b0469424fb704da6e59b27e038c: removed", ".git/objects/d3/9ec93efd04bc8e06c9537eab1ccd1b65892839: removed", ".git/objects/e8/310385c56dc4bbe379f43400f3181f6a59f260: removed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -r .git; ln -s ../kept/.git .git"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok [".git/.: added", ".git/HEAD: removed", ".git/config: removed", ".git/description: removed", ".git/info/exclude: removed", ".git/objects/15/78f2a7768a678f1d62c42e4241cb892241eab8: removed", ".git/objects/1a/2485251c33a70432394c93fb89330ef214bfc9: removed", ".git/objects/27/8d33f0240800d3bac22e00cb4b584c7cd9abdc: removed", ".git/objects/56/06aab729cfbee2b945bc191e93bb080784c3e7: removed", ".git/objects/56/26abf0f72e58d7a153368ba57db4c673c0e171: removed", ".git/objects/66/ab5cd419217ca7c94a6b8c4b4f35aa1d00e1bc: removed", ".git/objects/b9/17a726c93f902e43291d9009d6488385133b67: removed", ".git/objects/b9/2d66299da73b0469424fb704da6e59b27e038c: removed", ".git/objects/d3/9ec93efd04bc8e06c9537eab1ccd1b65892839: removed", ".git/objects/e8/310385c56dc4bbe379f43400f3181f6a59f260: removed", ".git/packed-refs: removed", ".git/refs/heads/main: removed", ".git/refs/remotes/origin/HEAD: removed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; rm -r .git/refs"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/. changed", "clone ref refs/heads/main changed", "clone ref refs/remotes/origin/HEAD changed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 000 .git/refs"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/. changed", "clone ref refs/heads/main changed", "clone ref refs/remotes/origin/HEAD changed", ".git/refs: added"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; chmod 000 .git"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref HEAD changed", "clone ref packed-refs changed", "clone ref refs/. changed", "clone ref refs/heads/main changed", "clone ref refs/remotes/origin/HEAD changed", ".git/.: added", ".git/config: removed", ".git/description: removed", ".git/info/exclude: removed", ".git/objects/15/78f2a7768a678f1d62c42e4241cb892241eab8: removed", ".git/objects/1a/2485251c33a70432394c93fb89330ef214bfc9: removed", ".git/objects/27/8d33f0240800d3bac22e00cb4b584c7cd9abdc: removed", ".git/objects/56/06aab729cfbee2b945bc191e93bb080784c3e7: removed", ".git/objects/56/26abf0f72e58d7a153368ba57db4c673c0e171: removed", ".git/objects/66/ab5cd419217ca7c94a6b8c4b4f35aa1d00e1bc: removed", ".git/objects/b9/17a726c93f902e43291d9009d6488385133b67: removed", ".git/objects/b9/2d66299da73b0469424fb704da6e59b27e038c: removed", ".git/objects/d3/9ec93efd04bc8e06c9537eab1ccd1b65892839: removed", ".git/objects/e8/310385c56dc4bbe379f43400f3181f6a59f260: removed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; for i in $(seq 100 170); do echo > .git/refs/tags/$i; done"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["clone ref refs/tags/100 changed", "clone ref refs/tags/101 changed", "clone ref refs/tags/102 changed", "clone ref refs/tags/103 changed", "clone ref refs/tags/104 changed", "clone ref refs/tags/105 changed", "clone ref refs/tags/106 changed", "clone ref refs/tags/107 changed", "clone ref refs/tags/108 changed", "clone ref refs/tags/109 changed", "clone ref refs/tags/110 changed", "clone ref refs/tags/111 changed", "clone ref refs/tags/112 changed", "clone ref refs/tags/113 changed", "clone ref refs/tags/114 changed", "clone ref refs/tags/115 changed", "clone ref refs/tags/116 changed", "clone ref refs/tags/117 changed", "clone ref refs/tags/118 changed", "clone ref refs/tags/119 changed", "clone ref refs/tags/120 changed", "clone ref refs/tags/121 changed", "clone ref refs/tags/122 changed", "clone ref refs/tags/123 changed", "clone ref refs/tags/124 changed", "clone ref refs/tags/125 changed", "clone ref refs/tags/126 changed", "clone ref refs/tags/127 changed", "clone ref refs/tags/128 changed", "clone ref refs/tags/129 changed", "clone ref refs/tags/130 changed", "clone ref refs/tags/131 changed", "clone ref refs/tags/132 changed", "clone ref refs/tags/133 changed", "clone ref refs/tags/134 changed", "clone ref refs/tags/135 changed", "clone ref refs/tags/136 changed", "clone ref refs/tags/137 changed", "clone ref refs/tags/138 changed", "clone ref refs/tags/139 changed", "clone ref refs/tags/140 changed", "clone ref refs/tags/141 changed", "clone ref refs/tags/142 changed", "clone ref refs/tags/143 changed", "clone ref refs/tags/144 changed", "clone ref refs/tags/145 changed", "clone ref refs/tags/146 changed", "clone ref refs/tags/147 changed", "clone ref refs/tags/148 changed", "clone ref refs/tags/149 changed"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; for i in $(seq 100 170); do echo > .git/x$i; echo > new$i; done"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok [".git/x100: added", ".git/x101: added", ".git/x102: added", ".git/x103: added", ".git/x104: added", ".git/x105: added", ".git/x106: added", ".git/x107: added", ".git/x108: added", ".git/x109: added", ".git/x110: added", ".git/x111: added", ".git/x112: added", ".git/x113: added", ".git/x114: added", ".git/x115: added", ".git/x116: added", ".git/x117: added", ".git/x118: added", ".git/x119: added", ".git/x120: added", ".git/x121: added", ".git/x122: added", ".git/x123: added", ".git/x124: added", ".git/x125: added", ".git/x126: added", ".git/x127: added", ".git/x128: added", ".git/x129: added", ".git/x130: added", ".git/x131: added", ".git/x132: added", ".git/x133: added", ".git/x134: added", ".git/x135: added", ".git/x136: added", ".git/x137: added", ".git/x138: added", ".git/x139: added", ".git/x140: added", ".git/x141: added", ".git/x142: added", ".git/x143: added", ".git/x144: added", ".git/x145: added", ".git/x146: added", ".git/x147: added", ".git/x148: added", ".git/x149: added"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; echo hidden >> .git/info/exclude; echo x > hidden"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok [".git/info/exclude: changed", "extra file: hidden"]
+== ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; git update-index --skip-worktree src/app.py; echo >> src/app.py"]
+ok ""
+== ["bound_differences", "c", "before", "<ROOT>/clone", "<ROOT>/check.git"]
+ok ["differs: src/app.py"]

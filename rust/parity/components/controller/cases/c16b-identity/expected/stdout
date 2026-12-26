@@ -1,0 +1,60 @@
+== ["is_native", "native", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok true
+== ["is_native", "other", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "script", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "short", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "magic", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "link", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok true
+== ["is_native", "gone", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "folder", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "closed", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "absent", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "<ROOT>/native", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok true
+== ["is_native", {"hex": "ff"}, ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+ok false
+== ["is_native", "native\u0000", ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5", "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"], []]
+raised "ValueError: lstat: embedded null character in path"
+== ["is_native", "native", [], ["d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"]]
+ok true
+== ["is_native", "native", [], []]
+ok false
+== ["is_native", "script", ["a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf"], []]
+ok false
+== ["sh", "printf '\\177ELF' > big; head -c 9000000 /dev/zero | tr '\\0' x >> big"]
+ok ""
+== ["is_native", "big", ["0a5082c190821b2618b75bf66fd3b2e4316de2f8ac000f58c8b8cf583f2fd81f"], []]
+ok true
+== ["identity_check", "<ROOT>/native", {}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/native (sha256 d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e) is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "<ROOT>/native", "sha256": "d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"}}
+== ["identity_check", "<ROOT>/native", {"recorded": ["d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"]}]
+ok null
+== ["identity_check", "<ROOT>/script", {"recorded": ["3c9b6e6a0c6e0a4ab3a0d8a9d1a4e8e33ad1d6b1a3a8c0a4c7d5e9f1a2b3c4d5"], "record_note": "the record is not private"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/script (sha256 a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf) is not one. Run `workflow-controller verify-claude` to check this build and admit it. Note: the record is not private", "evidence": {"claude": "<ROOT>/script", "sha256": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf"}}
+== ["identity_check", "<ROOT>/script", {"record_note": ""}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/script (sha256 a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf) is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "<ROOT>/script", "sha256": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf"}}
+== ["identity_check", null, {}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); claude is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": null, "sha256": null}}
+== ["identity_check", "", {}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); claude is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "", "sha256": null}}
+== ["identity_check", "<ROOT>/absent", {}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/absent is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "<ROOT>/absent", "sha256": null}}
+== ["identity_check", "<ROOT>/closed", {"recorded": ["d380ef636ae475a8bf10cfd1a8dc93429b21eadfb0d2db1c95f2a6d5e1b1347e"]}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/closed is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "<ROOT>/closed", "sha256": null}}
+== ["identity_check", "<ROOT>/folder", {}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/folder is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "<ROOT>/folder", "sha256": null}}
+== ["identity_check", "<ROOT>/gone", {"record_note": "n"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/gone is not one. Run `workflow-controller verify-claude` to check this build and admit it. Note: n", "evidence": {"claude": "<ROOT>/gone", "sha256": null}}
+== ["identity_check", {"hex": "61ff"}, {}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); a\\udcff is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "a\\udcff", "sha256": null}}

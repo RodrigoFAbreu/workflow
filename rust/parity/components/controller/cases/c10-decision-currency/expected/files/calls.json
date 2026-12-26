@@ -1,0 +1,2799 @@
+{
+ "setup": [
+  {
+   "write": "repo/scripts/workflow_protocol.py",
+   "text": "import json, os, sys\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+  },
+  {
+   "write": "repo/.workflow-manager/installation.json",
+   "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+  }
+ ],
+ "calls": [
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"b\\\": \\\"2\\\", \\\"work_item_id\\\": \\\"wi-1\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"8\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"blocked\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.review.local\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/review-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"3\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": null, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"IMPLEMENTING\\\", \\\"state_identity\\\": \\\"3333333333333333333333333333333333333333333333333333333333333333\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"other\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [{\\\"id\\\": \\\"functional.review.advisory\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\"}, \\\"invocation\\\": \\\"/review-functional wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}], \\\"reason\\\": {\\\"code\\\": \\\"c\\\", \\\"text\\\": \\\"t\\\", \\\"remedy\\\": null}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "blocked",
+      "action": null,
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "blocked",
+      "action": null,
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"blocked\\\", \\\"action\\\": null, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"stale_decision\\\", \\\"message\\\": \\\"no\\\", \\\"retryable\\\": false, \\\"native\\\": null}}\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"unknown_work_item\\\", \\\"message\\\": \\\"no\\\", \\\"retryable\\\": false, \\\"native\\\": null}}\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"a_future_code\\\", \\\"message\\\": \\\"no\\\", \\\"retryable\\\": false, \\\"native\\\": null}}\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"no\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"verify\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"healthy\\\": true, \\\"checks\\\": []}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": null
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     }
+    }
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {}
+   ],
+   "record": false
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     },
+     "stored_document": {
+      "basis": {}
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     },
+     "stored_document": {
+      "basis": {
+       "work_item_id": null
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "PLANNING",
+     "checkpoints": {}
+    },
+    {
+     "answer": {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.author",
+       "arguments": {
+        "work_item_id": "wi-1",
+        "b": "2"
+       },
+       "invocation": "/milestone-plan wi-1",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "governing_workflow_version": "2.2"
+      },
+      "basis": {
+       "checkpoints": {},
+       "head": "1111111111111111111111111111111111111111",
+       "phase": "PLANNING",
+       "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+       "state_revision": 1,
+       "work_item_id": "wi-1"
+      }
+     },
+     "stored_document": {
+      "basis": {
+       "work_item_id": 5
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\", \\\"b\\\": \\\"2\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"b\\\", \\\"a\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": []}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1a\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"blocked\\\", \\\"action\\\": null, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"2\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"c\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"7\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.author\\\", \\\"arguments\\\": {\\\"work_item_id\\\": \\\"wi-1\\\"}, \\\"invocation\\\": \\\"/milestone-plan wi-1\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"governing_workflow_version\\\": \\\"2.2\\\"}, \\\"basis\\\": {\\\"checkpoints\\\": {}, \\\"head\\\": \\\"1111111111111111111111111111111111111111\\\", \\\"phase\\\": \\\"PLANNING\\\", \\\"state_identity\\\": \\\"2222222222222222222222222222222222222222222222222222222222222222\\\", \\\"state_revision\\\": 1, \\\"work_item_id\\\": \\\"wi-1\\\"}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"stale_decision\\\", \\\"message\\\": \\\"no\\\", \\\"retryable\\\": false, \\\"native\\\": null}}\", \"exit\": 3}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"no\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {}
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": []}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "basis": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "basis": "x",
+      "snapshot": {
+       "work_item_ids": "ab"
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "snapshot": {
+       "work_item_ids": {
+        "a": 1,
+        "b": 2
+       }
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "snapshot": {
+       "work_item_ids": 5
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "snapshot": {
+       "work_item_ids": 0
+      }
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "snapshot": "text"
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "snapshot": ""
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "snapshot": null
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {
+      "snapshot": [
+       1
+      ]
+     }
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.check_currency",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "answer": {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+       "id": "plan.start",
+       "arguments": {},
+       "invocation": "/milestone-plan",
+       "worker": {
+        "role": "planner",
+        "fresh_session": false,
+        "independent_of": [],
+        "user_only": false
+       },
+       "allowed_results": [
+        "progress",
+        "no_progress"
+       ]
+      },
+      "alternatives": [],
+      "reason": {
+       "code": "some_reason",
+       "remedy": null,
+       "text": "the reason"
+      },
+      "satisfied_by": null,
+      "snapshot": {
+       "work_item_ids": [
+        "a",
+        "b"
+       ]
+      }
+     },
+     "stored_document": {}
+    }
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "answers.json",
+     "text": "{\"next-action\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"next-action\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"row\\\": \\\"1\\\", \\\"disposition\\\": \\\"automatic\\\", \\\"action\\\": {\\\"id\\\": \\\"plan.start\\\", \\\"arguments\\\": {}, \\\"invocation\\\": \\\"/milestone-plan\\\", \\\"worker\\\": {\\\"role\\\": \\\"planner\\\", \\\"fresh_session\\\": false, \\\"independent_of\\\": [], \\\"user_only\\\": false}, \\\"allowed_results\\\": [\\\"progress\\\", \\\"no_progress\\\"]}, \\\"alternatives\\\": [], \\\"reason\\\": {\\\"code\\\": \\\"some_reason\\\", \\\"remedy\\\": null, \\\"text\\\": \\\"the reason\\\"}, \\\"satisfied_by\\\": null, \\\"snapshot\\\": {\\\"work_item_ids\\\": [\\\"a\\\", \\\"b\\\"]}}}\", \"exit\": 0}}"
+    }
+   ]
+  }
+ ]
+}

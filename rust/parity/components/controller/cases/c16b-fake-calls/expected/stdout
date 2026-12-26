@@ -1,0 +1,18 @@
+== ["read_fake_calls", "<ROOT>/logs"]
+ok []
+== ["sh", "mkdir logs; printf '{\"argv\": [\"pr\", \"list\"], \"n\": 1.50}\\n\\nnot json\\n[1]\\n3\\nnull\\n{\"argv\": \\n{\"a\": \"\\377\"}\\r\\n {\"b\": 1, \"b\": 2} \\n{\"c\": NaN}\\n{\"d\": \"x\\302\\205y\"}\\n{\"e\": \"\\\\u00e9\"}\\013{\"f\": 1}\\n\\357\\273\\277{\"g\": 1}\\n{\"h\": 1}' > logs/gh.jsonl; echo '{\"x\": {}}' > logs/ssh.jsonl; echo '{}' > logs/other.jsonl; : > logs/codex.jsonl; echo '[]' > logs/claude.jsonl"]
+ok ""
+== ["read_fake_calls", "<ROOT>/logs"]
+ok [["gh", [{"argv": ["pr", "list"], "n": {"__float__": "1.5"}}, {"a": "\ufffd"}, {"b": 2}, {"c": {"__float__": "nan"}}, {"e": "\u00e9"}, {"f": 1}, {"h": 1}]], ["ssh", [{"x": {}}]]]
+== ["sh", "cd logs; rm *; echo '{\"a\": 1}' > ../real; ln -s ../real gh.jsonl; mkfifo claude.jsonl; mkdir codex.jsonl; echo '{\"a\": 1}' > ssh.jsonl; chmod 000 ssh.jsonl"]
+ok ""
+== ["read_fake_calls", "<ROOT>/logs"]
+ok []
+== ["sh", "rm -rf logs; mkdir real2; echo '{\"a\": 1}' > real2/gh.jsonl; ln -s real2 logs"]
+ok ""
+== ["read_fake_calls", "<ROOT>/logs"]
+ok [["gh", [{"a": 1}]]]
+== ["sh", "head -c 2097152 /dev/zero | tr '\\0' ' ' > pad; { echo '{\"first\": 1}'; cat pad pad pad pad; echo; echo '{\"late\": 1}'; } > logs/gh.jsonl; rm pad"]
+ok ""
+== ["read_fake_calls", "<ROOT>/logs"]
+ok [["gh", [{"first": 1}]]]

@@ -5,7 +5,8 @@
 # Left without a verdict:
 # - test_evidence.py::UncommittedImplementationStateGateTest: its tests ask `evidence.decide`, which is not
 #   ported. tests/evidence.rs has the facts of each scene but the one of
-#   `test_it_replaces_only_a_launching_selection`, which tests only that decision.
+#   `test_it_replaces_only_a_launching_selection`, which tests only that decision. The gate that shows them
+#   for a protocol target is in `protocol_decision.py`.
 #
 # Left without a verdict, because they test only the dropped part of the module: every other class of
 # test_evidence.py.

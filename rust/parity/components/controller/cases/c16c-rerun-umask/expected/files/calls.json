@@ -1,0 +1,10 @@
+{
+  "env": {"PATH": "$root/bin:/usr/bin:/bin"}, "files": [{"fake": "unshare"}], "umask": "002",
+  "calls": [
+    ["sh", "git init -q -b main repo; cd repo; echo hello > a.txt; mkdir -p docs; printf '## Functional review checklist\\n\\n**A. one.** x\\n' > docs/ACTIVE_MILESTONE.md; git add -A; git commit -q -m one; mkdir ../rt"],
+    ["capture_candidate", "c", "$root/repo", "HEAD", "main"],
+    ["host_rerun", "c", {"flows": [["flow-1", "1", "Do.\n\n```host-rerun\none\n```"]], "entries": [{"flow_id": "flow-1", "status": "failed", "summary": "said", "reason": "environment", "log_path": "/l/1", "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"}], "setup": [], "runtime_root": "$root/rt", "job_id": "j", "timeout_seconds": 600, "runs": [{"exit": 0}, {"exit": 0, "out": "out\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0\n", "do": "find rt -maxdepth 5 -path '*/clone/*' -prune -o -path '*/origin.git/*' -prune -o -printf '%y %m %p\\n' | sort > seen"}], "snapshots": [{"head": "h", "status": "", "refs": "r", "config": "c", "feedback": null, "state_identity": null, "files": {"a.txt": [1, "d1"], "gone": null}}], "clock": [0], "nonces": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "cccccccccccccccccccccccccccccccc", "dddddddddddddddddddddddddddddddd"]}],
+    ["sh", "cat seen"],
+    ["sh", "find rt -printf '%y %m %p\\n' | sort"]
+  ]
+}

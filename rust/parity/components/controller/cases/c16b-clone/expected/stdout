@@ -1,0 +1,70 @@
+== ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "<ROOT>/repo", "HEAD", "main"]
+ok {"head": "HEAD", "branch": "main", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["clone_candidate", "c", "<ROOT>/at/work", "<ROOT>/o/scratch"]
+ok "cloned"
+== ["sh", "cd at/work; git config --file .git/config --list; git status -sb; git -C ../../o/scratch config --file config --list; git -C ../../o/scratch for-each-ref"]
+ok "core.repositoryformatversion=0"
+ok "core.filemode=true"
+ok "core.bare=false"
+ok "core.logallrefupdates=true"
+ok "core.autocrlf=false"
+ok "remote.origin.url=<ROOT>/o/scratch"
+ok "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*"
+ok "branch.main.remote=origin"
+ok "branch.main.merge=refs/heads/main"
+ok "## main...origin/main"
+ok "core.repositoryformatversion=0"
+ok "core.filemode=true"
+ok "core.bare=true"
+ok "5606aab729cfbee2b945bc191e93bb080784c3e7 commit\trefs/heads/main"
+ok ""
+== ["clone_candidate", "c", "<ROOT>/at/work", "<ROOT>/o/scratch"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git clone -q --no-hardlinks` failed for the sandbox: fatal: destination path 'work' already exists and is not an empty directory.", "evidence": {"cause": "enforcement"}}
+== ["clone_candidate", "c", "<ROOT>/at/new", "<ROOT>/o/scratch"]
+ok "cloned"
+== ["clone_candidate", "c", "<ROOT>/none/new", "<ROOT>/o/two"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "git could not be run for the sandbox: [Errno 2] No such file or directory: PosixPath('<ROOT>/none')", "evidence": {"cause": "enforcement"}}
+== ["clone_candidate", "c", "<ROOT>/at/three", "<ROOT>/none/two"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "git could not be run for the sandbox: [Errno 2] No such file or directory: PosixPath('<ROOT>/none')", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls at o"]
+ok "at:"
+ok "new"
+ok "work"
+ok ""
+ok "o:"
+ok "scratch"
+ok "two"
+ok ""
+== ["capture_candidate", "d", "<ROOT>/repo", "HEAD", "topic"]
+ok {"head": "HEAD", "branch": "topic", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["clone_candidate", "d", "at/./rel", "o/rel"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git push -q -u` failed for the sandbox: fatal: 'o/rel' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.", "evidence": {"cause": "enforcement"}}
+== ["sh", "rm -rf at/rel"]
+ok ""
+== ["clone_candidate", "d", "<ROOT>/at/../at/rel", "<ROOT>/o/../o/rel2"]
+ok "cloned"
+== ["sh", "ls at o; git -C at/rel config --file .git/config --list; true"]
+ok "at:"
+ok "new"
+ok "rel"
+ok "work"
+ok ""
+ok "o:"
+ok "rel"
+ok "rel2"
+ok "scratch"
+ok "two"
+ok "core.repositoryformatversion=0"
+ok "core.filemode=true"
+ok "core.bare=false"
+ok "core.logallrefupdates=true"
+ok "core.autocrlf=false"
+ok "remote.origin.url=<ROOT>/o/../o/rel2"
+ok "remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*"
+ok "branch.topic.remote=origin"
+ok "branch.topic.merge=refs/heads/topic"
+ok ""
+== ["clone_candidate", "c", {"hex": "61742fff"}, {"hex": "6f2ffe"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git push -q -u` failed for the sandbox: fatal: 'o/\ufffd' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.", "evidence": {"cause": "enforcement"}}

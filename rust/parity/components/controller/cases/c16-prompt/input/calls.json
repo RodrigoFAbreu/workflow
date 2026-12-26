@@ -1,0 +1,9 @@
+{
+  "calls": [
+    ["tester_prompt", [["flow-1", "A", "Run it."]], {"clone_dir": "/c", "output_dir": "/o", "head": "h", "checklist_blob": "b", "writable": ["build"], "refused": [["*.pyc", "a glob"]], "timeout_seconds": 60}],
+    ["tester_prompt", [["flow-1", "A", "Run it."], ["flow-2", "6.1", "**6.1. x.**\n\n{y} %s"]], {"clone_dir": "/c//d/./", "output_dir": ".", "head": "h", "checklist_blob": "b", "writable": ["a", "b"], "refused": [["x", "y"], ["z", "w"]], "timeout_seconds": 0}],
+    ["tester_prompt", [], {"clone_dir": "/c", "output_dir": "/o", "head": "h", "checklist_blob": "b", "writable": [], "refused": [], "timeout_seconds": 60, "limits": ["one", "two"]}],
+    ["tester_prompt", [["flow-1", "A", "Run it."]], {"clone_dir": "/c", "output_dir": "/o", "head": "h", "checklist_blob": "b", "writable": ["build"], "refused": [["*.pyc", "a glob"]], "timeout_seconds": 60, "limits": []}],
+    ["sandbox_limits_note"]
+  ]
+}

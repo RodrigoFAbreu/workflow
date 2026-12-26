@@ -1,0 +1,8 @@
+== ["sh", "rm -rf rt/verified-claude-builds.json; cat > rt/verified-claude-builds.json <<'END'\n{\"schema_version\": 1, \"builds\": {\"abababababababababababababababababababababababababababababababab\": {\"x\": <1001 times [><1001 times ]>}}}\nEND\nchmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["recorded_digests", "<ROOT>/rt"]
+ok [[], "verified-claude-builds.json was ignored: it is not valid JSON (the document nests deeper than 1000 levels, outside the parity domain (D-011), refused)"]
+== ["record_verified", "<ROOT>/rt", "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd", {}]
+ok "<ROOT>/rt/verified-claude-builds.json"
+== ["recorded_digests", "<ROOT>/rt"]
+ok [["cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"], null]
