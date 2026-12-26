@@ -468,15 +468,24 @@ fn a_conditionally_included_filter_is_named_and_does_not_run() {
         ),
     )
     .unwrap();
-    // A new file with the same content: Git has to look, and so to run the filter.
-    fs::remove_file(repo.join("a.txt")).unwrap();
-    fs::write(repo.join("a.txt"), "a\n").unwrap();
+    // Another write time each time: Git has to look, and so to run the filter. The call before may have
+    // refreshed the index.
+    let touched = |seconds| {
+        let file = fs::File::options()
+            .write(true)
+            .open(repo.join("a.txt"))
+            .unwrap();
+        file.set_modified(std::time::UNIX_EPOCH + std::time::Duration::from_secs(seconds))
+            .unwrap();
+    };
+    touched(1_000_000_000);
     let off = gitrepo::filter_disabling_config(&repo, Some(&runner)).unwrap();
     assert_eq!(off.len(), 8);
     assert!(off.iter().any(|option| option == "filter.plant.clean="));
     let counts = gitrepo::status_counts(&repo, &off, Some(&runner)).unwrap();
     assert_eq!(counts, (0, 0));
     assert!(!marker.exists());
+    touched(1_000_000_001);
     gitrepo::status_counts(&repo, &[], Some(&runner)).unwrap();
     assert!(marker.exists());
 }
