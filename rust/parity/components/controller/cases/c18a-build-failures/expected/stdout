@@ -1,0 +1,180 @@
+== ["sh", "echo x > layers/config.toml"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/layers/config.toml"}}
+== ["sh", "ls -A rt 2>&1 | sed 's/.*No such.*/no folder/'"]
+ok "no folder"
+ok ""
+== ["sh", "rm layers/config.toml; mkdir layers/managed_config.toml"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/managed_config.toml cannot be read: [Errno 21] Is a directory: '<ROOT>/layers/managed_config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/layers/managed_config.toml"}}
+== ["sh", "rmdir layers/managed_config.toml; echo ' ' > layers/config.toml"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/rt contains the job folder (<ROOT>/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/rt"}}
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/rt/functional/job1/scratch/tmp lies inside the scratch area", "evidence": {"check": "roots", "entry": "<ROOT>/rt/functional/job1/scratch/tmp"}}
+== ["build", {"root": "<ROOT>/a\"b", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherit
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '<ROOT>/a\"b/functional/job1/bin' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "<ROOT>/a\"b/functional/job1/bin"}}
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+ok {"base": "<ROOT>/rt/functional/job1"}
+ok {"config": ["# Written by the Controller for one tester job; never edited.", "# Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.", "model_provider = \"openai\"", "project_root_markers = [\".git\"]", "default_permissions = \"tester\"", "[permissions.tester.filesystem]", "\":minimal\" = \"read\"", "\"<ROOT>/opt/controller\" = \"read\"", "\"<ROOT>/p/bin\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex/bin\" = \"read\"", "\"<ROOT>/py/3\" = \"read\"", "\"<ROOT>/py/3/bin\" = \"read\"", "\"<ROOT>/rt/functional/job1/bin\" = \"read\"", "\"<ROOT>/rt/functional/job1/scratch\" = \"write\"", "\"<ROOT>/rt/functional/job1/tree\" = \"read\"", "\"<ROOT>/sys/bin\" = \"read\"", "\"<ROOT>/sys/usr\" = \"read\"", "[permissions.tester.network]", "enabled = false", ""]}
+ok {"roots": ["<ROOT>/opt/controller", "<ROOT>/p/bin", "<ROOT>/p/lib/node_modules/@openai/codex", "<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/py/3", "<ROOT>/py/3/bin", "<ROOT>/rt/functional/job1/bin", "<ROOT>/sys/bin", "<ROOT>/sys/usr"]}
+ok {"argv": ["<ROOT>/p/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"gpt-6.1-sol\"", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt/functional/job1/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"tester\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt/functional/job1/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/functional/job1/home\", TMPDIR=\"<ROOT>/rt/functional/job1/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\"}", "-C", "<ROOT>/rt/functional/job1/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt/functional/job1/verdict.md", "-"]}
+ok {"environment": [["CODEX_HOME", "<ROOT>/rt/functional/job1/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/job1"], ["HOME", "<ROOT>/rt/functional/job1/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/job1/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "t1"]]}
+ok {"digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"}
+ok {"model": "gpt-6.1-sol"}
+ok {"effort": "high"}
+ok {"binary": "<ROOT>/p/bin/codex"}
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the value '<ROOT>/a\"b' cannot be written into the sandbox profile", "evidence": {"check": "path", "entry": "<ROOT>/a\"b"}}
+== ["build", {"root": "<ROOT>/rt", "job": "q", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {"model": "a\"b"}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt"
+ok {"base": "<ROOT>/rt/functional/q"}
+ok {"config": ["# Written by the Controller for one tester job; never edited.", "# Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.", "model_provider = \"openai\"", "project_root_markers = [\".git\"]", "default_permissions = \"tester\"", "[permissions.tester.filesystem]", "\":minimal\" = \"read\"", "\"<ROOT>/opt/controller\" = \"read\"", "\"<ROOT>/p/bin\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex/bin\" = \"read\"", "\"<ROOT>/py/3\" = \"read\"", "\"<ROOT>/py/3/bin\" = \"read\"", "\"<ROOT>/rt/functional/q/bin\" = \"read\"", "\"<ROOT>/rt/functional/q/scratch\" = \"write\"", "\"<ROOT>/rt/functional/q/tree\" = \"read\"", "\"<ROOT>/sys/bin\" = \"read\"", "\"<ROOT>/sys/usr\" = \"read\"", "[permissions.tester.network]", "enabled = false", ""]}
+ok {"roots": ["<ROOT>/opt/controller", "<ROOT>/p/bin", "<ROOT>/p/lib/node_modules/@openai/codex", "<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/py/3", "<ROOT>/py/3/bin", "<ROOT>/rt/functional/q/bin", "<ROOT>/sys/bin", "<ROOT>/sys/usr"]}
+ok {"argv": ["<ROOT>/p/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"a\"b\"", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt/functional/q/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"tester\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt/functional/q/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/functional/q/home\", TMPDIR=\"<ROOT>/rt/functional/q/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\"}", "-C", "<ROOT>/rt/functional/q/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt/functional/q/verdict.md", "-"]}
+ok {"environment": [["CODEX_HOME", "<ROOT>/rt/functional/q/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/q"], ["HOME", "<ROOT>/rt/functional/q/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/q/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "t1"]]}
+ok {"digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"}
+ok {"model": "a\"b"}
+ok {"effort": "high"}
+ok {"binary": "<ROOT>/p/bin/codex"}
+== ["build", {"root": "<ROOT>/rt", "job": "q2", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited":
+ok {"base": "<ROOT>/rt/functional/q2"}
+ok {"config": ["# Written by the Controller for one tester job; never edited.", "# Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.", "model_provider = \"openai\"", "project_root_markers = [\".git\"]", "default_permissions = \"tester\"", "[permissions.tester.filesystem]", "\":minimal\" = \"read\"", "\"<ROOT>/opt/controller\" = \"read\"", "\"<ROOT>/p/bin\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex/bin\" = \"read\"", "\"<ROOT>/py/3\" = \"read\"", "\"<ROOT>/py/3/bin\" = \"read\"", "\"<ROOT>/rt/functional/q2/bin\" = \"read\"", "\"<ROOT>/rt/functional/q2/scratch\" = \"write\"", "\"<ROOT>/rt/functional/q2/tree\" = \"read\"", "\"<ROOT>/sys/bin\" = \"read\"", "\"<ROOT>/sys/usr\" = \"read\"", "[permissions.tester.network]", "enabled = false", ""]}
+ok {"roots": ["<ROOT>/opt/controller", "<ROOT>/p/bin", "<ROOT>/p/lib/node_modules/@openai/codex", "<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/py/3", "<ROOT>/py/3/bin", "<ROOT>/rt/functional/q2/bin", "<ROOT>/sys/bin", "<ROOT>/sys/usr"]}
+ok {"argv": ["<ROOT>/p/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"gpt-6.1-sol\"", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt/functional/q2/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"tester\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt/functional/q2/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/functional/q2/home\", TMPDIR=\"<ROOT>/rt/functional/q2/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\"}", "-C", "<ROOT>/rt/functional/q2/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt/functional/q2/verdict.md", "--config=x"]}
+ok {"environment": [["CODEX_HOME", "<ROOT>/rt/functional/q2/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/q2"], ["HOME", "<ROOT>/rt/functional/q2/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/q2/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "t1"]]}
+ok {"digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"}
+ok {"model": "gpt-6.1-sol"}
+ok {"effort": "high"}
+ok {"binary": "<ROOT>/p/bin/codex"}
+== ["build", {"root": "<ROOT>/rt", "job": "q3", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited":
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--sandbox'", "evidence": {"check": "argv", "entry": "--sandbox"}}
+== ["sh", "ls -A rt 2>&1 | sed 's/.*No such.*/no folder/'"]
+ok "functional"
+ok ""
+== ["sh", "rm -r rt; mv op/codex/auth.json op/a"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the operator's Codex home has no credential file", "evidence": {"check": "credentials", "source": "<ROOT>/op/codex/auth.json"}}
+== ["sh", "ls -A rt 2>&1 | sed 's/.*No such.*/no folder/'"]
+ok "no folder"
+ok ""
+== ["sh", "mv op/a op/codex/auth.json; mkdir -p rt/functional/job1; echo x > rt/functional/job1/scratch"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/rt/functional/job1/scratch/tmp'"
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "functional d 755 "
+ok "functional/job1 d 755 "
+ok "functional/job1/codex-home d 755 "
+ok "functional/job1/codex-home/auth.json f 600 "
+ok "functional/job1/codex-home/config.toml f 600 "
+ok "functional/job1/codex-home/sessions d 755 "
+ok "functional/job1/home d 755 "
+ok "functional/job1/scratch f 644 "
+ok "functional/job1/tmp d 755 "
+ok ""
+== ["sh", "rm -r rt; mkdir -p rt/functional/job1; echo x > rt/functional/job1/bin"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/rt/functional/job1/bin'"
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "functional d 755 "
+ok "functional/job1 d 755 "
+ok "functional/job1/bin f 644 "
+ok "functional/job1/codex-home d 755 "
+ok "functional/job1/codex-home/auth.json f 600 "
+ok "functional/job1/codex-home/config.toml f 600 "
+ok "functional/job1/codex-home/sessions d 755 "
+ok "functional/job1/home d 755 "
+ok "functional/job1/scratch d 755 "
+ok "functional/job1/scratch/fake-logs d 755 "
+ok "functional/job1/scratch/tmp d 755 "
+ok "functional/job1/tmp d 755 "
+ok ""
+== ["sh", "rm -r rt; mkdir -p rt/functional/job1/codex-home; echo x > rt/functional/job1/codex-home/hooks.json"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home holds the startup-loaded entry 'hooks.json'", "evidence": {"check": "home", "entry": "hooks.json"}}
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "functional d 755 "
+ok "functional/job1 d 755 "
+ok "functional/job1/bin d 755 "
+ok "functional/job1/bin/claude f 755 "
+ok "functional/job1/bin/codex f 755 "
+ok "functional/job1/bin/gh f 755 "
+ok "functional/job1/bin/ssh f 755 "
+ok "functional/job1/codex-home d 755 "
+ok "functional/job1/codex-home/auth.json f 600 "
+ok "functional/job1/codex-home/config.toml f 600 "
+ok "functional/job1/codex-home/hooks.json f 644 "
+ok "functional/job1/codex-home/sessions d 755 "
+ok "functional/job1/home d 755 "
+ok "functional/job1/scratch d 755 "
+ok "functional/job1/scratch/fake-logs d 755 "
+ok "functional/job1/scratch/tmp d 755 "
+ok "functional/job1/tmp d 755 "
+ok ""
+== ["sh", "rm -r rt; mkdir -p rt/functional/job1/bin/gh"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+raised "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/functional/job1/bin/.gh.<RANDOM>.tmp' -> '<ROOT>/rt/functional/job1/bin/gh'"
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "functional d 755 "
+ok "functional/job1 d 755 "
+ok "functional/job1/bin d 755 "
+ok "functional/job1/bin/gh d 755 "
+ok "functional/job1/codex-home d 755 "
+ok "functional/job1/codex-home/auth.json f 600 "
+ok "functional/job1/codex-home/config.toml f 600 "
+ok "functional/job1/codex-home/sessions d 755 "
+ok "functional/job1/home d 755 "
+ok "functional/job1/scratch d 755 "
+ok "functional/job1/scratch/fake-logs d 755 "
+ok "functional/job1/scratch/tmp d 755 "
+ok "functional/job1/tmp d 755 "
+ok ""
+== ["sh", "rm -r rt; mkdir -p rt/functional out; ln -s ../../out rt/functional/job1"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/functional/job1/codex-home/config.toml -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/functional/job1/codex-home/config.toml", "root": "<ROOT>/rt"}}
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "functional d 755 "
+ok "functional/job1 l 777 ../../out"
+ok ""
+== ["sh", "find out -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok ""
+== ["sh", "rm -r rt; mkdir -p rt/functional/job1; ln -s ../../../out rt/functional/job1/scratch"]
+ok ""
+== ["build", {"root": "<ROOT>/rt", "job": "job1", "operator": "<ROOT>/op/codex", "binary": "<ROOT>/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "<ROOT>/layers", "python": "<ROOT>/venv/bin/python", "prefixes": ["<ROOT>/opt/controller", "<ROOT>/py/3"], "package_parent": "<ROOT>/opt", "inherited
+ok {"base": "<ROOT>/rt/functional/job1"}
+ok {"config": ["# Written by the Controller for one tester job; never edited.", "# Known limit: the composed configuration is read by the app-server just before the launch, so a layer that changes in that window, or a setting only exec composes differently, is not seen.", "model_provider = \"openai\"", "project_root_markers = [\".git\"]", "default_permissions = \"tester\"", "[permissions.tester.filesystem]", "\":minimal\" = \"read\"", "\"<ROOT>/opt/controller\" = \"read\"", "\"<ROOT>/p/bin\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex\" = \"read\"", "\"<ROOT>/p/lib/node_modules/@openai/codex/bin\" = \"read\"", "\"<ROOT>/py/3\" = \"read\"", "\"<ROOT>/py/3/bin\" = \"read\"", "\"<ROOT>/rt/functional/job1/bin\" = \"read\"", "\"<ROOT>/rt/functional/job1/scratch\" = \"write\"", "\"<ROOT>/rt/functional/job1/tree\" = \"read\"", "\"<ROOT>/sys/bin\" = \"read\"", "\"<ROOT>/sys/usr\" = \"read\"", "[permissions.tester.network]", "enabled = false", ""]}
+ok {"roots": ["<ROOT>/opt/controller", "<ROOT>/p/bin", "<ROOT>/p/lib/node_modules/@openai/codex", "<ROOT>/p/lib/node_modules/@openai/codex/bin", "<ROOT>/py/3", "<ROOT>/py/3/bin", "<ROOT>/rt/functional/job1/bin", "<ROOT>/sys/bin", "<ROOT>/sys/usr"]}
+ok {"argv": ["<ROOT>/p/bin/codex", "exec", "--strict-config", "--disable", "api_key_cyber_access_programs", "--disable", "apps", "--disable", "browser_annotation_api", "--disable", "browser_use", "--disable", "browser_use_external", "--disable", "browser_use_full_cdp_access", "--disable", "cli_daybreak", "--disable", "code_mode_interrupt", "--disable", "computer_use", "--disable", "daemon_auto_start", "--disable", "fast_mode", "--disable", "goals", "--disable", "guardian_approval", "--disable", "guardian_reuse_parent_compaction", "--disable", "hooks", "--disable", "image_generation", "--disable", "in_app_browser", "--disable", "in_app_chat", "--disable", "in_app_dictation", "--disable", "in_app_local_automation", "--disable", "in_app_updates", "--disable", "in_app_voice", "--disable", "instant_interrupt", "--disable", "multi_agent", "--disable", "plugin_sharing", "--disable", "plugins", "--disable", "realtime_conversation", "--disable", "remote_plugin", "--disable", "shell_snapshot", "--disable", "skill_mcp_dependency_install", "--disable", "skill_search", "--disable", "sleep_tool", "--disable", "system_proxy_fallback", "--disable", "tool_call_mcp_elicitation", "--disable", "tool_suggest", "--disable", "ultrafast_mode", "--disable", "unbounded_connection_retries", "--disable", "workspace_dependencies", "--disable", "worktrees", "--disable", "write_stdin_approval", "-c", "model_provider=\"openai\"", "-c", "notify=[]", "-c", "web_search=\"disabled\"", "-c", "project_root_markers=[\".git\"]", "-c", "model=\"gpt-6.1-sol\"", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\"", "-c", "approval_policy=\"never\"", "-c", "projects={\"<ROOT>/rt/functional/job1/tree\"={trust_level=\"untrusted\"}}", "-c", "skills.bundled.enabled=false", "-c", "default_permissions=\"tester\"", "-c", "shell_environment_policy.inherit=\"none\"", "-c", "shell_environment_policy.set={PATH=\"<ROOT>/rt/functional/job1/bin:/usr/local/bin:/usr/bin:/bin\", HOME=\"<ROOT>/rt/functional/job1/home\", TMPDIR=\"<ROOT>/rt/functional/job1/scratch/tmp\", LANG=\"C.UTF-8\", LC_ALL=\"C.UTF-8\"}", "-C", "<ROOT>/rt/functional/job1/tree", "--ignore-rules", "--color", "never", "-o", "<ROOT>/rt/functional/job1/verdict.md", "-"]}
+ok {"environment": [["CODEX_HOME", "<ROOT>/rt/functional/job1/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/functional/job1"], ["HOME", "<ROOT>/rt/functional/job1/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "<ROOT>/p/bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/functional/job1/scratch/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "t1"]]}
+ok {"digest": "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"}
+ok {"model": "gpt-6.1-sol"}
+ok {"effort": "high"}
+ok {"binary": "<ROOT>/p/bin/codex"}
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "functional d 755 "
+ok "functional/job1 d 755 "
+ok "functional/job1/bin d 755 "
+ok "functional/job1/bin/claude f 755 "
+ok "functional/job1/bin/codex f 755 "
+ok "functional/job1/bin/gh f 755 "
+ok "functional/job1/bin/ssh f 755 "
+ok "functional/job1/codex-home d 755 "
+ok "functional/job1/codex-home/auth.json f 600 "
+ok "functional/job1/codex-home/config.toml f 600 "
+ok "functional/job1/codex-home/sessions d 755 "
+ok "functional/job1/home d 755 "
+ok "functional/job1/scratch l 777 ../../../out"
+ok "functional/job1/tmp d 755 "
+ok ""
+== ["sh", "find out -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "fake-logs d 755 "
+ok "tmp d 755 "
+ok ""

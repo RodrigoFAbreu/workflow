@@ -1,0 +1,9 @@
+{"umask": "077", "calls": [
+    ["sh", "mkdir -p rt/reviews/j0/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j0/codex-home/auth.json; "],
+    ["copy_back_credentials", "$root/rt", "j0", "$root/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"],
+    ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"],
+    ["sh", "mkdir -p rt/reviews/j3/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j3/codex-home/auth.json; chmod 600 op/auth.json"],
+    ["copy_back_credentials", "$root/rt", "j3", "$root/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"],
+    ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"],
+    ["sh", "stat -c %a rt/reviews/*.lock"]
+]}

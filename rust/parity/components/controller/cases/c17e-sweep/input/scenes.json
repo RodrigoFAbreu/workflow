@@ -1,0 +1,65 @@
+[
+  {
+    "id": "absent",
+    "sweep": true
+  },
+  {
+    "id": "not-a-directory",
+    "sweep": true,
+    "setup": {
+      "runtime/usage-probe": "a file"
+    }
+  },
+  {
+    "id": "ages",
+    "sweep": true,
+    "setup": {
+      "runtime/usage-probe/z-old": {
+        "mtime": 1699999599
+      },
+      "runtime/usage-probe/z-old/codex-home/auth.json": "old credential",
+      "runtime/usage-probe/a-old": {
+        "mtime": 1699999699
+      },
+      "runtime/usage-probe/at-cutoff": {
+        "mtime": 1699999700
+      },
+      "runtime/usage-probe/young": {
+        "mtime": 1699999701
+      },
+      "runtime/usage-probe/future": {
+        "mtime": 1700000001
+      }
+    }
+  },
+  {
+    "id": "sweep-first",
+    "providers": [
+      "claude"
+    ],
+    "setup": {
+      "runtime/usage-probe/old-job": {
+        "mtime": 1699999500
+      },
+      "runtime/usage-probe/old-job/codex-home/auth.json": "old credential"
+    }
+  },
+  {
+    "id": "stale-outside-symlink",
+    "providers": [
+      "claude"
+    ],
+    "setup": {
+      "runtime/usage-probe/a-old": {
+        "mtime": 1699999500
+      },
+      "runtime/usage-probe/escape": {
+        "link": "../../system",
+        "mtime": 1699999500
+      },
+      "runtime/usage-probe/z-old": {
+        "mtime": 1699999500
+      }
+    }
+  }
+]

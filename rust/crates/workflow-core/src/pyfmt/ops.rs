@@ -369,21 +369,29 @@ pub fn py_lt(a: &Value, b: &Value) -> Result<bool, WorkflowError> {
 /// in, which gives the same order for orderable keys and may name different types in the error
 /// of an unorderable pair (register entry `DIV-LIST-SORT-GALLOP`).
 pub fn py_sort_by_key<T: Clone>(items: Vec<(Value, T)>) -> Result<Vec<(Value, T)>, WorkflowError> {
+    py_sort_with(items, &py_lt)
+}
+
+/// The same with `lt` as the `<` of the keys, for another type of value.
+pub fn py_sort_with<K: Clone, T: Clone, E>(
+    items: Vec<(K, T)>,
+    lt: &impl Fn(&K, &K) -> Result<bool, E>,
+) -> Result<Vec<(K, T)>, E> {
     let n = items.len();
     if n < 2 {
         return Ok(items);
     }
     if n >= 64 {
-        return merge_sort(items);
+        return merge_sort(items, lt);
     }
     let mut v = items;
-    let run = count_run(&mut v)?;
+    let run = count_run(&mut v, lt)?;
     for start in run..n {
         let pivot = v[start].clone();
         let (mut lo, mut hi) = (0, start);
         while lo < hi {
             let mid = lo + ((hi - lo) >> 1);
-            if py_lt(&pivot.0, &v[mid].0)? {
+            if lt(&pivot.0, &v[mid].0)? {
                 hi = mid;
             } else {
                 lo = mid + 1;
@@ -400,11 +408,14 @@ pub fn py_sort_by_key<T: Clone>(items: Vec<(Value, T)>) -> Result<Vec<(Value, T)
 /// CPython 3.14's `count_run`: the length of the leading run, ascending or strictly descending
 /// (reversed in place, runs of equal elements reversed twice so they keep their order), extended
 /// by a naturally increasing suffix.
-fn count_run<T>(v: &mut [(Value, T)]) -> Result<usize, WorkflowError> {
+fn count_run<K, T, E>(
+    v: &mut [(K, T)],
+    lt: &impl Fn(&K, &K) -> Result<bool, E>,
+) -> Result<usize, E> {
     let nrem = v.len();
     let mut n = 1;
     while n < nrem {
-        if py_lt(&v[n].0, &v[n - 1].0)? {
+        if lt(&v[n].0, &v[n - 1].0)? {
             break;
         }
         n += 1;
@@ -414,7 +425,7 @@ fn count_run<T>(v: &mut [(Value, T)]) -> Result<usize, WorkflowError> {
     }
     // v[n] is strictly smaller than v[n - 1]
     let mut neq = 0;
-    let reverse_last_neq = |v: &mut [(Value, T)], n: usize, neq: &mut usize| {
+    let reverse_last_neq = |v: &mut [(K, T)], n: usize, neq: &mut usize| {
         if *neq > 0 {
             *neq += 1;
             v[n - *neq..n].reverse();
@@ -422,7 +433,7 @@ fn count_run<T>(v: &mut [(Value, T)]) -> Result<usize, WorkflowError> {
         }
     };
     if n > 1 {
-        if py_lt(&v[0].0, &v[n - 1].0)? {
+        if lt(&v[0].0, &v[n - 1].0)? {
             return Ok(n);
         }
         neq = n - 1; // the prefix is all equal: it belongs to a descending run
@@ -430,9 +441,9 @@ fn count_run<T>(v: &mut [(Value, T)]) -> Result<usize, WorkflowError> {
     }
     n += 1;
     while n < nrem {
-        if py_lt(&v[n].0, &v[n - 1].0)? {
+        if lt(&v[n].0, &v[n - 1].0)? {
             reverse_last_neq(v, n, &mut neq);
-        } else if py_lt(&v[n - 1].0, &v[n].0)? {
+        } else if lt(&v[n - 1].0, &v[n].0)? {
             break;
         } else {
             neq += 1;
@@ -442,7 +453,7 @@ fn count_run<T>(v: &mut [(Value, T)]) -> Result<usize, WorkflowError> {
     reverse_last_neq(v, n, &mut neq);
     v[..n].reverse();
     while n < nrem {
-        if py_lt(&v[n].0, &v[n - 1].0)? {
+        if lt(&v[n].0, &v[n - 1].0)? {
             break;
         }
         n += 1;
@@ -450,17 +461,20 @@ fn count_run<T>(v: &mut [(Value, T)]) -> Result<usize, WorkflowError> {
     Ok(n)
 }
 
-fn merge_sort<T: Clone>(v: Vec<(Value, T)>) -> Result<Vec<(Value, T)>, WorkflowError> {
+fn merge_sort<K: Clone, T: Clone, E>(
+    v: Vec<(K, T)>,
+    lt: &impl Fn(&K, &K) -> Result<bool, E>,
+) -> Result<Vec<(K, T)>, E> {
     if v.len() < 2 {
         return Ok(v);
     }
     let mid = v.len() / 2;
-    let right = merge_sort(v[mid..].to_vec())?;
-    let left = merge_sort(v[..mid].to_vec())?;
+    let right = merge_sort(v[mid..].to_vec(), lt)?;
+    let left = merge_sort(v[..mid].to_vec(), lt)?;
     let mut out = Vec::with_capacity(left.len() + right.len());
     let (mut i, mut j) = (0, 0);
     while i < left.len() && j < right.len() {
-        if py_lt(&right[j].0, &left[i].0)? {
+        if lt(&right[j].0, &left[i].0)? {
             out.push(right[j].clone());
             j += 1;
         } else {

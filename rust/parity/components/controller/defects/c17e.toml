@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-USAGE-PROBE-SURROGATE"
+kind = "divergence"
+description = "D-006: Python reads a composition answer containing a lone surrogate. Rust refuses the probe by name, as the review does. In the message of an error answer, which both sides show, Rust has U+FFFD in its place."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c17e-json-surrogates"]
+
+[[defect]]
+id = "DIV-CONTROLLER-USAGE-PROBE-NESTING"
+kind = "divergence"
+description = "D-011: Rust skips composition and usage stream lines beyond the shared JSON reader's 1000-level limit. Python reads them up to its own stack limit."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c17e-json-nesting"]

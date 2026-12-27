@@ -1,0 +1,192 @@
+== ["check_outside_layers", "<ROOT>/none"]
+ok null
+== ["check_outside_layers", "<ROOT>/file"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/file/config.toml cannot be read: [Errno 20] Not a directory: '<ROOT>/file/config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/file/config.toml"}}
+== ["sh", "cd etc; : > config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; printf ' \\t\\r\\n\\013\\014' > config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; printf '\\034' > config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/config.toml"}}
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; printf '\\302\\240' > config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/config.toml"}}
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; echo a > config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/config.toml"}}
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; echo a > config.toml; chmod 000 config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/config.toml cannot be read: [Errno 13] Permission denied: '<ROOT>/etc/config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/config.toml"}}
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; mkdir config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/config.toml cannot be read: [Errno 21] Is a directory: '<ROOT>/etc/config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/config.toml"}}
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; ln -s none config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; ln -s config.toml config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/config.toml cannot be read: [Errno 40] Too many levels of symbolic links: '<ROOT>/etc/config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/config.toml"}}
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; ln -s ../some config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/config.toml"}}
+== ["sh", "rm -rf etc/config.toml"]
+ok ""
+== ["sh", "cd etc; : > managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; printf ' \\t\\r\\n\\013\\014' > managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; printf '\\034' > managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/managed_config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/managed_config.toml"}}
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; printf '\\302\\240' > managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/managed_config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/managed_config.toml"}}
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; echo a > managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/managed_config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/managed_config.toml"}}
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; echo a > managed_config.toml; chmod 000 managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/managed_config.toml cannot be read: [Errno 13] Permission denied: '<ROOT>/etc/managed_config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/managed_config.toml"}}
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; mkdir managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/managed_config.toml cannot be read: [Errno 21] Is a directory: '<ROOT>/etc/managed_config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/managed_config.toml"}}
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; ln -s none managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; ln -s managed_config.toml managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/managed_config.toml cannot be read: [Errno 40] Too many levels of symbolic links: '<ROOT>/etc/managed_config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/managed_config.toml"}}
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; ln -s ../some managed_config.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/managed_config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/managed_config.toml"}}
+== ["sh", "rm -rf etc/managed_config.toml"]
+ok ""
+== ["sh", "cd etc; : > requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; printf ' \\t\\r\\n\\013\\014' > requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; printf '\\034' > requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/requirements.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/requirements.toml"}}
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; printf '\\302\\240' > requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/requirements.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/requirements.toml"}}
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; echo a > requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/requirements.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/requirements.toml"}}
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; echo a > requirements.toml; chmod 000 requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/requirements.toml cannot be read: [Errno 13] Permission denied: '<ROOT>/etc/requirements.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/requirements.toml"}}
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; mkdir requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/requirements.toml cannot be read: [Errno 21] Is a directory: '<ROOT>/etc/requirements.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/requirements.toml"}}
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; ln -s none requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+ok null
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; ln -s requirements.toml requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/requirements.toml cannot be read: [Errno 40] Too many levels of symbolic links: '<ROOT>/etc/requirements.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/requirements.toml"}}
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "cd etc; ln -s ../some requirements.toml"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/requirements.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/etc/requirements.toml"}}
+== ["sh", "rm -rf etc/requirements.toml"]
+ok ""
+== ["sh", "echo a > etc/requirements.toml; echo a > etc/managed_config.toml"]
+ok ""
+== ["check_outside_layers", "etc/"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer etc/managed_config.toml carries content", "evidence": {"check": "layer", "source": "etc/managed_config.toml"}}
+== ["sh", "chmod 000 etc"]
+ok ""
+== ["check_outside_layers", "<ROOT>/etc"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/etc/config.toml cannot be read: [Errno 13] Permission denied: '<ROOT>/etc/config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/etc/config.toml"}}

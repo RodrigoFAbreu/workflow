@@ -1,0 +1,168 @@
+# The run of the functional tester as Codex, `controller/codex_tester.py`, and the commands `verify-claude` and
+# `verify-codex` of `controller/cli.py`. The `c18c-*` parity cases run a fake Codex and scripted probes on both sides.
+#
+# Left without a verdict:
+# - test_codex_tester_launch.py::SettleRolloutsTest: its second test makes the scan of the rollouts fail, which nothing in
+#   a job makes the port's scan do. The first is c18c-launch; that each step runs after one that failed is c18c-run,
+#   c18c-control-refused and every_step_runs_and_the_first_failure_wins in src/review/outcome.rs.
+# - test_codex_verify_command.py::VerifyCodexCommandTests and test_claude_build.py::VerifyClaudeCommandTests: the tests of
+#   the settings file, of the help and of the kind of the command need the command line, which is not part of this slice. The
+#   others are proven, see below; the exit code 20 is the refusal that the command gives (`refusal`).
+# - test_codex_tester_live.py::LiveTesterRunTest: it starts the real Codex with its credential, so it is for a run by hand.
+#
+# Test method | Parity case or Rust test
+#
+# OutcomeTest (tests/codex_tester.rs)
+# test_a_normal_run_is_ran_with_the_scripted_message | c18c-launch and c18c-run
+# test_a_non_zero_exit_is_failed_with_the_output_tail | c18c-launch-ends
+# test_the_detail_is_bounded | c18c-launch-ends and c18c-classify
+# test_a_hang_past_the_deadline_is_timeout_and_leaves_no_process_of_the_tag | c18c-launch-ends and a_deadline_ends_the_descendants
+# test_a_limit_rollout_is_limit | c18c-launch-ends
+# test_a_zero_exit_with_no_message_is_failed_with_the_stated_detail | c18c-launch-ends
+# test_precedence_is_timeout_then_limit_then_exit_then_message | c18c-launch-ends and c18c-classify
+#
+# LaunchTest
+# test_the_prompt_on_standard_input_is_the_bridges_prompt | c18c-launch (the prompt whole)
+# test_a_routed_model_and_effort_run_and_reach_the_exec | c18c-launch (the arguments)
+# test_a_built_whose_model_or_effort_does_not_reproduce_its_argv_is_refused_before_any_exec | c18c-run
+# test_a_binary_other_than_the_one_the_bridge_was_built_with_is_refused_before_any_control | c18c-run
+# test_a_built_with_no_recorded_binary_is_not_constrained | c18c-run
+# test_each_refused_control_starts_no_exec_and_propagates | c18c-run (the log of the program)
+# test_the_controls_run_in_order | c18c-run and c18c-control-refused (the log of the program)
+#
+# SettleTest (tests/codex_tester.rs)
+# test_a_rotated_credential_is_copied_back_and_one_not_rotated_is_unchanged | c18c-launch and c18c-run
+# test_an_operator_file_changed_meanwhile_is_reported_and_not_written | c18c-launch
+# test_the_credential_copy_is_gone_after_a_run_a_refusal_and_a_deadline | c18c-run and a_deadline_ends_the_descendants
+# test_a_copy_back_failure_is_raised_only_when_nothing_else_is_in_flight | c18c-run (the lock is a folder)
+# test_a_failed_copy_back_does_not_skip_the_removal_of_the_copy | c18c-run
+# test_the_readings_and_a_subagents_tokens_are_in_the_result | c18c-launch
+# test_the_result_holds_every_key_of_the_claude_launch | c18c-run (every key in its order)
+#
+# GateTest
+# the 5 tests | c18c-launch-refused (nothing made, nothing started)
+#
+# RunTest
+# test_a_clean_run_returns_every_key_and_leaves_the_sandbox_for_settle | c18c-launch
+# test_a_symlinked_launcher_runs_the_node_next_to_the_symlink | c18c-launch (the PATH of the run and the name it is run by)
+# test_the_fake_call_log_of_a_stand_in_the_tester_used_appears | c18c-launch and c18c-unbound
+#
+# BreachTest
+# test_a_changed_worktree_is_a_breach_and_keeps_the_sandbox | c18c-breach
+# test_a_new_head_or_ref_is_a_breach | c18c-breach
+# test_a_new_commit_moving_head_is_a_breach | c18c-breach
+# test_a_changed_local_origin_is_an_origin_refs_breach | c18c-breach
+# test_a_record_removed_during_the_run_is_a_codex_build_breach | c18c-breach-build
+# test_a_digest_that_changes_to_another_recorded_digest_is_a_breach | c18c-breach-build
+# test_a_launcher_re_pointed_to_another_target_is_a_breach | c18c-breach-build
+# test_a_clone_altered_during_the_run_is_unbound | c18c-unbound
+#
+# SelectionErrorTest
+# the 5 tests | c18c-selection
+#
+# RefusalTest (tests/codex_tester.rs)
+# test_a_pre_existing_sandbox_refuses_and_is_left_alone | c18c-launch-refused
+# test_a_refused_control_is_unavailable_with_no_sandbox_and_no_credential_copy | c18c-control-refused
+# test_an_altered_argv_is_unavailable_and_starts_nothing | c18c-run for the refusal; its cause and that the sandbox goes, as for every refusal of a control, c18c-control-refused
+# test_a_clone_mismatch_passes_through_and_leaves_no_sandbox | c18c-clone-mismatch
+# test_any_other_exception_propagates_and_removes_the_sandbox | c18c-control-refused, a_panic_leaves_no_sandbox_and_returns_the_credentials and an_error_or_a_ctrl_c_in_the_run_returns_the_credentials
+# test_a_failing_sandbox_removal_does_not_replace_the_launchs_own_exception | c18c-control-refused (the folder became a link)
+#
+# VerifyCodexCommandTests (tests/verify_command.rs), without a verdict
+# test_a_first_run_probes_records_and_prints | c18c-verify-codex
+# test_a_second_run_does_not_probe_and_force_does | c18c-verify-codex
+# test_an_edited_build_is_probed_again | c18c-verify-codex
+# test_an_ignored_record_prints_its_reason_and_the_build_is_probed | c18c-verify-codex
+# test_each_refusal_exits_20_names_the_probe_and_records_nothing | c18c-verify-codex-refused and an_error_and_a_ctrl_c_in_the_probes_record_nothing
+# test_a_build_changed_during_the_run_records_nothing | c18c-verify-codex-refused
+# test_a_build_with_no_digest_is_an_identity_refusal | c18c-verify-codex-binary
+# test_an_unwritable_record_exits_20_without_a_traceback | c18c-verify-codex-refused
+# test_codex_binary_verifies_the_named_build_and_the_note_names_the_one_on_path | c18c-verify-codex-binary
+# test_codex_binary_needs_no_codex_on_path | c18c-verify-codex-binary
+# test_without_codex_on_path_and_without_a_binary_the_command_refuses | c18c-verify-codex-binary
+#
+# VerifyClaudeCommandTests (tests/verify_command.rs), without a verdict
+# test_a_clean_pass_records_the_digest_that_a_following_launch_check_admits | c18c-verify-claude; the check of a launch, c17d-tester-selection
+# test_each_broken_stub_exits_20_naming_the_probe_and_leaves_no_record_or_scratch | c18c-verify-claude-refused
+# test_a_rewritten_build_is_refused_and_a_re_pointed_symlink_records_the_original | c18c-verify-claude-refused
+# test_a_symlinked_record_exits_20_and_leaves_the_link_target_untouched | c18c-verify-claude-refused
+# test_an_admitted_build_is_reported_without_a_probe_unless_forced | c18c-verify-claude
+# test_a_built_in_build_is_reported_without_a_probe | c18c-verify-claude
+# test_a_different_claude_binary_is_verified_with_the_launch_differs_note | c18c-verify-claude-binary
+# test_claude_binary_needs_no_claude_on_path_and_the_note_does_not_offer_it_for_the_tester | c18c-verify-claude-binary
+# test_without_claude_binary_and_without_claude_on_path_the_command_still_refuses | c18c-verify-claude-binary
+# test_a_setup_oserror_exits_20_without_a_traceback_and_records_nothing | c18c-verify-claude-refused
+
+["test_codex_tester.py::OutcomeTest"]
+verdict = "mirrored"
+reason = "all 7 tests, with each pair of ends that can meet"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-launch",
+    "rust/parity/components/controller/cases/c18c-launch-ends",
+    "rust/parity/components/controller/cases/c18c-classify",
+    "rust/crates/workflow-controller/tests/codex_tester.rs",
+]
+
+["test_codex_tester.py::LaunchTest"]
+verdict = "mirrored"
+reason = "all 7 tests: the controls in their order, and what the program gets"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-launch",
+    "rust/parity/components/controller/cases/c18c-run",
+    "rust/parity/components/controller/cases/c18c-control-refused",
+]
+
+["test_codex_tester.py::SettleTest"]
+verdict = "mirrored"
+reason = "all 7 tests, also with a Ctrl-C at each check and a panic"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-launch",
+    "rust/parity/components/controller/cases/c18c-run",
+    "rust/parity/components/controller/cases/c18c-control-refused",
+    "rust/crates/workflow-controller/tests/codex_tester.rs",
+]
+
+["test_codex_tester_launch.py::GateTest"]
+verdict = "mirrored"
+reason = "all 5 tests, with the words of each refusal"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-launch-refused",
+    "rust/parity/components/controller/cases/c18c-launch-path",
+]
+
+["test_codex_tester_launch.py::RunTest"]
+verdict = "mirrored"
+reason = "all 3 tests, with every fact in its order"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-launch",
+    "rust/parity/components/controller/cases/c18c-launch-path",
+    "rust/parity/components/controller/cases/c18c-unbound",
+]
+
+["test_codex_tester_launch.py::BreachTest"]
+verdict = "mirrored"
+reason = "all 8 tests, and an origin that is gone, damaged or new"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-breach",
+    "rust/parity/components/controller/cases/c18c-breach-build",
+    "rust/parity/components/controller/cases/c18c-unbound",
+]
+
+["test_codex_tester_launch.py::SelectionErrorTest"]
+verdict = "mirrored"
+reason = "all 5 tests"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-selection",
+    "rust/parity/components/controller/cases/c18c-verify-codex-record-domain",
+]
+
+["test_codex_tester_launch.py::RefusalTest"]
+verdict = "mirrored"
+reason = "all 6 tests, also with a Ctrl-C at each check and a panic"
+evidence = [
+    "rust/parity/components/controller/cases/c18c-launch-refused",
+    "rust/parity/components/controller/cases/c18c-control-refused",
+    "rust/parity/components/controller/cases/c18c-clone-mismatch",
+    "rust/parity/components/controller/cases/c18c-run",
+    "rust/crates/workflow-controller/tests/codex_tester.rs",
+]

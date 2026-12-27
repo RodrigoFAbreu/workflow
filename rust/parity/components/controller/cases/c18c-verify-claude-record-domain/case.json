@@ -1,0 +1,29 @@
+{
+  "id": "c18c-verify-claude-record-domain",
+  "kind": "cli",
+  "note": "A record of the build with a lone surrogate or more than 1000 levels: the port ignores it, so the build is not admitted.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_tester_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "codex_tester_wrappers.run"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_tester_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "defect": "DIV-CONTROLLER-VERIFY-RECORD"
+}

@@ -1,0 +1,194 @@
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+ok null
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok "- 90 arguments: features list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "echo 'x = 1' > layers/config.toml"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/layers/config.toml"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok ""
+== ["sh", "printf ' \\n' > layers/config.toml"]
+ok ""
+== ["sh", "echo 'x = 1' > layers/managed_config.toml"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/managed_config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/layers/managed_config.toml"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok ""
+== ["sh", "printf ' \\n' > layers/managed_config.toml"]
+ok ""
+== ["sh", "echo 'x = 1' > layers/requirements.toml"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/requirements.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/layers/requirements.toml"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok ""
+== ["sh", "printf ' \\n' > layers/requirements.toml"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+ok null
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok "- 90 arguments: features list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "mkdir layers/x; rm layers/config.toml; mkdir layers/config.toml"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/config.toml cannot be read: [Errno 21] Is a directory: '<ROOT>/layers/config.toml'", "evidence": {"check": "layer", "source": "<ROOT>/layers/config.toml"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok ""
+== ["sh", "rmdir layers/config.toml"]
+ok ""
+== ["sh", "printf 'zz   enabled   stdio\\n' > bin/mcp.txt"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` reports configured servers", "evidence": {"check": "mcp", "value": "zz   enabled   stdio"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "printf 'No MCP servers configured yet.\\n' > bin/mcp.txt"]
+ok ""
+== ["sh", "printf 'browser_use  stable  true\\n' > bin/features.txt"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the feature 'browser_use' is enabled and is not allowlisted", "evidence": {"check": "features", "entry": "browser_use"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok "- 90 arguments: features list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "printf 'browser_use  stable  false\\n' > bin/features.txt"]
+ok ""
+== ["sh", "printf 'bad \\377 \\303\\251\\n' > bin/mcp.txt"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` reports configured servers", "evidence": {"check": "mcp", "value": "bad \ufffd \u00e9"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "printf 'No MCP servers configured yet.\\n' > bin/mcp.txt"]
+ok ""
+== ["sh", "cp bin/mcp.sh bin/m; echo 'cat \"$here/mcp.txt\"; echo \"  boom\" >&2; exit 3' > bin/mcp.sh"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` did not run", "evidence": {"check": "mcp", "value": "  boom\n"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "printf 'printf \"a\\\\377b\\\\303\\\\251\" >&2; kill -9 $$' > bin/mcp.sh"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` did not run", "evidence": {"check": "mcp", "value": "a\ufffdb\u00e9"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "echo 'head -c 401 /dev/zero | tr \"\\\\0\" x >&2; exit 1' > bin/mcp.sh"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` did not run", "evidence": {"check": "mcp", "value": "<400 times x>"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "mv bin/m bin/mcp.sh; echo 'echo no >&2; exit 1' > bin/features.sh"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`features list` did not run", "evidence": {"check": "features", "value": "no\n"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok "- 90 arguments: features list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "echo 'cat \"$here/features.txt\"; sleep 60' > bin/features.sh"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 3]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`features list` did not run", "evidence": {"check": "features", "value": ""}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok "- 90 arguments: features list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "echo 'cat \"$here/features.txt\"' > bin/features.sh; echo 'cat \"$here/mcp.txt\"; echo > \"$CODEX_HOME/hooks.json\"' > bin/mcp.sh"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home holds the startup-loaded entry 'hooks.json'", "evidence": {"check": "home", "entry": "hooks.json"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "rm rt/functional/job1/codex-home/hooks.json"]
+ok ""
+== ["sh", "echo 'cat \"$here/mcp.txt\"; echo > \"$CODEX_HOME/models_cache.json\"' > bin/mcp.sh; echo 'cat \"$here/features.txt\"; echo > \"$CODEX_HOME/skills\"' > bin/features.sh"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/rt/functional/job1/codex-home/skills'"
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok "- 90 arguments: features list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "rm rt/functional/job1/codex-home/skills"]
+ok ""
+== ["sh", "echo 'cat \"$here/features.txt\"; echo > \"$CODEX_HOME/mystery\"' > bin/features.sh"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home holds the unexpected entry 'mystery'", "evidence": {"check": "home", "entry": "mystery"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok "- 90 arguments: mcp list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok "- 90 arguments: features list"
+ok "  in <ROOT>/rt/functional/job1/tree"
+ok "  PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin HOME=<ROOT>/rt/functional/job1/home TMPDIR=<ROOT>/rt/functional/job1/scratch/tmp CODEX_HOME=<ROOT>/rt/functional/job1/codex-home CANARY="
+ok ""
+== ["sh", "rm rt/functional/job1/codex-home/mystery"]
+ok ""
+== ["sh", "echo x >> rt/functional/job1/codex-home/config.toml"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/functional/job1/codex-home/config.toml"}}
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\nx\n", "<ROOT>/bin/none", "<ROOT>/layers", 60]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/bin/none'"
+== ["check_launch", ["<ROOT>/rt", "job2"], "text\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/functional/job2/codex-home/config.toml"}}
+== ["sh", "rmdir rt/functional/job1/tree"]
+ok ""
+== ["check_launch", ["<ROOT>/rt", "job1"], "text\nx\n", "<ROOT>/bin/codex", "<ROOT>/layers", 60]
+raised "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<ROOT>/rt/functional/job1/tree')"
+== ["sh", "cat bin/log 2>/dev/null; rm -f bin/log"]
+ok ""

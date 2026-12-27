@@ -1,0 +1,28 @@
+{
+  "id": "c17c-json-nesting",
+  "kind": "cli",
+  "note": "Python's JSON recursion detail and the shared Rust reader's depth limit.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-json-nesting/input/scenes.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "model_discovery_wrappers.lookups"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/model_discovery_wrappers.py",
+      "{COMPONENT}/cases/c17c-json-nesting/input/scenes.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "defect": "DIV-CONTROLLER-MODEL-DISCOVERY-NESTING"
+}

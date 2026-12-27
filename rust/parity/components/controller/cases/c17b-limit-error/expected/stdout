@@ -1,0 +1,444 @@
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", true]
+ok false
+== ["is_limit_error", 429]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", "rate_limit_exceeded"]
+ok true
+== ["is_limit_error", "usageLimitExceeded"]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", "Usage_limit_exceeded"]
+ok false
+== ["is_limit_error", ""]
+ok false
+== ["is_limit_error", ["usage_limit_exceeded"]]
+ok false
+== ["is_limit_error", {"usage_limit_exceeded": null}]
+ok true
+== ["is_limit_error", {"a": 1, "rateLimitExceeded": false}]
+ok true
+== ["is_limit_error", {}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 429}}]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"httpStatusCode": {"__float__": "429.0"}}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": "429"}}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 430}}]
+ok false
+== ["is_limit_error", {"http_connection_failed": 429}]
+ok false
+== ["is_limit_error", {"http_connection_failed": [429]}]
+ok false
+== ["is_limit_error", {"http_connection_failed": null, "httpConnectionFailed": {"http_status_code": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": true}}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 429}}]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", 1180591620717411303424]
+ok false
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", "a"]
+ok false
+== ["is_limit_error", 429]
+ok false
+== ["is_limit_error", []]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": true}]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": [[], {"__float__": "nan"}]}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": null}}]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": {"__float__": "nan"}}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": false}]
+ok true
+== ["is_limit_error", {"auto": null}]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": false}]
+ok true
+== ["is_limit_error", 1180591620717411303424]
+ok false
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": true}]
+ok true
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "Read"]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": null}]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", 1180591620717411303424]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": [1180591620717411303424, {}, []]}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": null}}]
+ok false
+== ["is_limit_error", false]
+ok false
+== ["is_limit_error", ["Glob"]]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": {"__float__": "429.0"}}}]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": [-5, "rejected"]}]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"__float__": "100.0"}]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": 0}]
+ok false
+== ["is_limit_error", ["Read", {"__float__": "429.0"}, 429]]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": null}}]
+ok false
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "Glob"]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": "a"}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", ""]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": 100}]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": 1180591620717411303424}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": {"b": [null, "a"], "auto": [{"__float__": "nan"}, false]}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": 1}]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": {"__float__": "429.0"}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": null}}]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", true]
+ok false
+== ["is_limit_error", ["a"]]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 429}}]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": ["Glob", {"__float__": "1.5"}]}]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": 1180591620717411303424}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 500}}]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": {"__float__": "429.0"}}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": ""}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": ""}]
+ok true
+== ["is_limit_error", []]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": {"__float__": "429.0"}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": 1}]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": [1180591620717411303424, 429, {}]}]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": ""}]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": null}]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": ["\u00e9'"]}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": null}]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": "\u00e9'"}]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": null}}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 500}}]
+ok false
+== ["is_limit_error", [1, true, []]]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": [{}, "claude-opus-5-5", false]}]
+ok true
+== ["is_limit_error", {"__float__": "inf"}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": [1]}]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": "rejected"}]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": [[]]}]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": []}]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": {"__float__": "429.0"}}}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": false}]
+ok true
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": {"__float__": "100.0"}}]
+ok true
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": {"__float__": "429.0"}}}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": {"__float__": "inf"}}]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": {"x": -5}}]
+ok false
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"auto": {"__float__": "100.0"}}]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": {"b": {"auto": true}}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": {"__float__": "429.0"}}}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": true}]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": null}}]
+ok false
+== ["is_limit_error", "claude-opus-5-5"]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": {"__float__": "429.0"}}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": {"x": "Read"}}]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "\u00e9'"]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 429}}]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": []}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 500}}]
+ok false
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": 429}}]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": [{"__float__": "1.5"}, {"__float__": "1.5"}]}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": null}}]
+ok false
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"http_connection_failed": {"http_status_code": {"__float__": "429.0"}}}]
+ok true
+== ["is_limit_error", "rateLimitExceeded"]
+ok true
+== ["is_limit_error", {"httpConnectionFailed": true}]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", {"usageLimitExceeded": true}]
+ok true
+== ["is_limit_error", {"http_connection_failed": {}, "httpConnectionFailed": {"httpStatusCode": 429}}]
+ok true
+== ["is_limit_error", "other"]
+ok false
+== ["is_limit_error", {"httpConnectionFailed": "claude-opus-5-5"}]
+ok false
+== ["is_limit_error", "usage_limit_exceeded"]
+ok true
+== ["is_limit_error", null]
+ok false
+== ["is_limit_error", {"usageLimitExceeded": 1}]
+ok true
+== ["is_limit_error", null]
+ok false

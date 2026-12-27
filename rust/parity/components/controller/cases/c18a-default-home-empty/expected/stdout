@@ -1,0 +1,4 @@
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/op"], null]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["/"], null]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root / is the filesystem root", "evidence": {"check": "roots", "entry": "/"}}

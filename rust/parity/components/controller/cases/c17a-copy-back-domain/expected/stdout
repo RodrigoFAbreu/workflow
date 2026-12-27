@@ -1,0 +1,34 @@
+== ["sh", "mkdir -p rt/reviews/j0/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":\"\\ud800\"}' > rt/reviews/j0/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j0", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"a\":\"\\ud800\"}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j3/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '[\"\\ud800\"]' > rt/reviews/j3/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j3", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "invalid"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j6/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"a\":\"\\udc00\",\"a\":1}' > rt/reviews/j6/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j6", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"a\":\"\\udc00\",\"a\":1}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/n/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; { printf '{\"a\":'; printf '[%.0s' $(seq 1500); printf ']%.0s' $(seq 1500); printf '}'; } > rt/reviews/n/codex-home/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "n", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "wc -c < op/auth.json"]
+ok "3006"
+ok ""

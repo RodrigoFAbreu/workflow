@@ -1,0 +1,15 @@
+# The Controller's defect register: the launch of a review.
+
+[[defect]]
+id = "DIV-CONTROLLER-LAUNCH-SURROGATE"
+kind = "divergence"
+description = "D-006: a lone surrogate in the error of the composing command, which Python shows, is read as U+FFFD. A composed configuration with one anywhere is refused, also where Python compares nothing and runs the review: two of its names could have become one. A verdict of Claude with one ends the review on both sides: the UnicodeEncodeError has another text."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c17d-surrogate"]
+
+[[defect]]
+id = "DIV-CONTROLLER-LAUNCH-NESTING"
+kind = "divergence"
+description = "D-011: a composed configuration with more than 1000 levels ends in a RecursionError in Python. Here it is no answer, so the launch is refused, at the end of the command or at its deadline. No review runs on either side."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c17d-nesting"]

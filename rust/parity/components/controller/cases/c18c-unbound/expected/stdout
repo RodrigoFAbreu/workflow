@@ -1,0 +1,222 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\necho changed > <ROOT>/rt/functional/job1/tree/src/app.py\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: ["differs: src/app.py"]
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "sed -i 's,/functional/job1,/functional/job2,g' fake/composed.json"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\nEND"]
+ok ""
+== ["launch", {"job": "job2", "item": "item-2"}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job2/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job2"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job2/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job2/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok "job2"
+ok ""
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "sed -i 's,/functional/job2,/functional/job1,g' fake/composed.json"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncd <ROOT>/rt/functional/job1/tree; echo x > new; git add new\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: ["extra file: new"]
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncd <ROOT>/rt/functional/job1/tree; git -c user.name=t -c user.email=t@invalid commit -q --allow-empty -m two; echo x > <ROOT>/repo/new\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: ["status", "file:new"]
+  unbound: ["clone ref refs/heads/main changed", ".git/COMMIT_EDITMSG: added"]
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "rm repo/new"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\nrm <ROOT>/rt/functional/job1/tree/.git/config; echo gone > <ROOT>/rt/functional/job1/tree/.git/HEAD\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: ["clone ref HEAD changed", ".git/config: removed"]
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: true
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job1"
+ok ""
+== ["sh", "sed -i 's,/functional/job1,/functional/job2,g' fake/composed.json"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\nEND"]
+ok ""
+== ["launch", {"job": "job2"}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: "<ROOT>/rt/functional/job2/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job2"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job2/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job2/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok "job2"
+ok ""
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok ""
+== ["sh", "sed -i 's,/functional/job2,/functional/job1,g' fake/composed.json"]
+ok ""
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncd <ROOT>/rt/functional/job1/tree/../scratch; echo '{\"argv\": []}' > fake-logs/codex.jsonl; printf 'x\\n{\"argv\": [1]}\\n' > fake-logs/gh.jsonl; ln -s gh.jsonl fake-logs/ssh.jsonl\nEND"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "ran"
+  breach: []
+  unbound: []
+  fake_calls: {"gh": [{"argv": [1]}], "codex": [{"argv": []}]}
+  output_dir: "<ROOT>/rt/functional/job1/scratch/out"
+  sandbox: "<ROOT>/rt/functional/job1"
+  keep: false
+  credentials: "unchanged"
+  detail: ""
+  readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/functional/job1/codex-home/sessions/2026/10/17/rollout-1.jsonl"}]
+  first_readings: []
+  subagents: []
+  usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}]
+  exit_code: 0
+  head: "HEAD"
+  checklist_blob: "faeee056290f54358f543702356832742a1a4353"
+  writable: ["build"]
+  refused: [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}]
+  tester_message: "ok"
+  telemetry: null
+== ["settle"]
+ok "settled"
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
+ok ""

@@ -1,0 +1,11 @@
+{"files": [
+    {"dir": "rt", "mode": "700"},
+    {"write": "solo", "text": "binary", "mode": "755"},
+    {"write": "r/1", "text": "{\"schema_version\": 1, \"builds\": {\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {\"a\": \"\\ud800\"}}}"},
+    {"write": "r/2", "text": {"join": ["{\"schema_version\": 1, \"builds\": {\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\": {\"a\": ", {"repeat": "[", "times": 1100}, {"repeat": "]", "times": 1100}, "}}}"]}}
+], "calls": [
+    ["sh", "cp r/1 rt/verified-codex-builds.json; chmod 600 rt/verified-codex-builds.json"],
+    ["read_verified", "$root/rt"],
+    ["sh", "cat r/2 > rt/verified-codex-builds.json"],
+    ["is_verified", "$root/rt", "$root/solo", ""]
+]}

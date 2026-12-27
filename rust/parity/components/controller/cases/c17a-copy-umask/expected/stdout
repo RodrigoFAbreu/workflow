@@ -1,0 +1,13 @@
+== ["sh", "mkdir r; cd r; echo 1 > a; echo 2 > b; chmod 666 a; chmod 400 b; mkdir d; chmod 755 d"]
+ok ""
+== ["build_copy", "r", "rt", "u"]
+ok "<ROOT>/rt/reviews/u/tree"
+== ["sh", "find rt -path '*/.git' -prune -o -printf '%P %y %m\\n' | LC_ALL=C sort"]
+ok " d 700"
+ok "reviews d 700"
+ok "reviews/u d 700"
+ok "reviews/u/tree d 700"
+ok "reviews/u/tree/a f 666"
+ok "reviews/u/tree/b f 400"
+ok "reviews/u/tree/d d 755"
+ok ""

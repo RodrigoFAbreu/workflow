@@ -1,0 +1,17 @@
+== ["build_home", "<ROOT>/rt", "j", "<ROOT>/op"]
+ok "4cafaec75f7f6d79ad4635e755daf659a7002c27046e91c32a789120b79fb027"
+== ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"]
+ok "reviews d 700 "
+ok "reviews/j d 700 "
+ok "reviews/j/codex-home d 700 "
+ok "reviews/j/codex-home/auth.json f 600 "
+ok "reviews/j/codex-home/config.toml f 600 "
+ok "reviews/j/codex-home/sessions d 700 "
+ok "reviews/j/home d 700 "
+ok "reviews/j/tmp d 700 "
+ok ""
+== ["sh", "cat rt/reviews/j/codex-home/config.toml"]
+ok "# Written by the Controller for one review job; never edited."
+ok "model_provider = \"openai\""
+ok "project_root_markers = [\".git\"]"
+ok ""

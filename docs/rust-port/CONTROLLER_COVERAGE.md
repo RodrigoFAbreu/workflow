@@ -10,12 +10,12 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 225 | 1522 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 292 | 1883 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 0 | 0 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 0 | 0 | it checks something the port does not replace; an exemption is the owner's decision |
-| `exempt` | 2 | 3 | the port does not replace what it checks; the owner exempted it (D-033) |
+| `exempt` | 4 | 7 | the port does not replace what it checks; the owner exempted it (D-033) |
 | `dropped` | 6 | 34 | it tests only Workflow 2.5.1 or 2.6.0, whose support the owner dropped (D-031) |
-| `not-ported` | 1106 | 5435 | open: its slice has not landed, or left it for later |
+| `not-ported` | 1037 | 5070 | open: its slice has not landed, or left it for later |
 | Total | 1339 | 6994 | 151 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -131,14 +131,14 @@ in its own setting, so it needs its own verdict.
 | `test_codex_apply_safety.py` | `PlanOperatorTest` | 2 | 0 | `not-ported` |  |
 | `test_codex_apply_safety.py` | `PlanRefusalsTest` | 12 | 0 | `not-ported` |  |
 | `test_codex_apply_safety.py` | `PlanRoleNoMarkerTest` | 1 | 0 | `not-ported` |  |
-| `test_codex_bridge.py` | `BoundTest` | 3 | 0 | `not-ported` |  |
-| `test_codex_bridge.py` | `KeptTest` | 1 | 0 | `not-ported` |  |
-| `test_codex_bridge.py` | `LayoutTest` | 7 | 0 | `not-ported` |  |
-| `test_codex_bridge.py` | `PromptTest` | 3 | 0 | `not-ported` |  |
-| `test_codex_bridge.py` | `RefusalTest` | 5 | 0 | `not-ported` |  |
-| `test_codex_build.py` | `BuildDigestTests` | 11 | 0 | `not-ported` |  |
-| `test_codex_build.py` | `IsVerifiedTests` | 5 | 0 | `not-ported` |  |
-| `test_codex_build.py` | `RecordTests` | 7 | 0 | `not-ported` |  |
+| `test_codex_bridge.py` | `BoundTest` | 3 | 0 | `mirrored` | all 3 tests, with the words for each change `rust/parity/components/controller/cases/c18b-bridge`, `rust/parity/components/controller/cases/c18b-bridge-bound` |
+| `test_codex_bridge.py` | `KeptTest` | 1 | 0 | `mirrored` | the one test `rust/parity/components/controller/cases/c18b-bridge` |
+| `test_codex_bridge.py` | `LayoutTest` | 7 | 0 | `mirrored` | all 7 tests: every entry of the job, the two repositories, the command and the profile `rust/parity/components/controller/cases/c18b-bridge` |
+| `test_codex_bridge.py` | `PromptTest` | 3 | 0 | `mirrored` | all 3 tests: the prompt, the limits and the profile are compared whole `rust/parity/components/controller/cases/c18b-bridge`, `rust/parity/components/controller/cases/c18b-constants`, `rust/parity/components/controller/cases/c18a-environment` |
+| `test_codex_bridge.py` | `RefusalTest` | 5 | 0 | `mirrored` | all 5 tests; the entry in the Codex home is refused by the check of the home, and any failure removes the folder `rust/parity/components/controller/cases/c18b-bridge-failures`, `rust/parity/components/controller/cases/c18a-check-home`, `rust/crates/workflow-controller/tests/codex_bridge.rs` |
+| `test_codex_build.py` | `BuildDigestTests` | 11 | 0 | `mirrored` | all 11 tests, and 400 installs with names that are not UTF-8, any modes, links and packages `rust/parity/components/controller/cases/c18b-digest-changes`, `rust/parity/components/controller/cases/c18b-digest-layouts`, `rust/parity/components/controller/cases/c18b-digest-refusals`, `rust/parity/components/controller/cases/c18b-digest-manifest`, `rust/parity/components/controller/cases/c18b-digest-manifest-domain`, `rust/parity/components/controller/cases/c18b-digest-entries`, `rust/parity/components/controller/cases/c18b-digest-trees`, `rust/parity/components/controller/cases/c18b-is-verified`, `rust/crates/workflow-controller/tests/codex_build.rs` |
+| `test_codex_build.py` | `IsVerifiedTests` | 5 | 0 | `mirrored` | all 5 tests, with each reason `rust/parity/components/controller/cases/c18b-is-verified` |
+| `test_codex_build.py` | `RecordTests` | 7 | 0 | `mirrored` | all 7 tests, with the bytes and the modes of what is written; the check of the owner is tested on the reader alone `rust/parity/components/controller/cases/c18b-constants`, `rust/parity/components/controller/cases/c18b-record-read`, `rust/parity/components/controller/cases/c18b-record-write`, `rust/parity/components/controller/cases/c18b-record-write-umask-000`, `rust/parity/components/controller/cases/c18b-record-write-umask-077`, `rust/parity/components/controller/cases/c18b-record-domain`, `rust/parity/components/controller/cases/c2-owned-foreign` |
 | `test_codex_carry.py` | `CarryInTest` | 24 | 0 | `not-ported` |  |
 | `test_codex_carry.py` | `CarryOutTest` | 23 | 0 | `not-ported` |  |
 | `test_codex_carry.py` | `CommitPendingTest` | 6 | 0 | `not-ported` |  |
@@ -169,22 +169,22 @@ in its own setting, so it needs its own verdict.
 | `test_codex_review_safety.py` | `CoverageTests` | 1 | 0 | `not-ported` |  |
 | `test_codex_review_safety.py` | `ImplementationSafetyTests` | 0 | 20 | `not-ported` |  |
 | `test_codex_review_safety.py` | `PlanSafetyTests` | 0 | 20 | `not-ported` |  |
-| `test_codex_sandbox.py` | `ArgvTest` | 2 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `BuildTest` | 3 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `CheckComposedTests` | 6 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `CheckEffectiveTests` | 17 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `CheckHomeTest` | 2 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `ComposeArgvTest` | 3 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `EnvironmentTest` | 2 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `JudgeTest` | 3 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `KnownLimitsTest` | 1 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `ListingControlsTest` | 4 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `OutsideLayerTest` | 2 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `ProbeCommandTest` | 2 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `ProfileTest` | 4 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `ReadableRootsTest` | 10 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `ReviewerUnchangedTest` | 1 | 0 | `not-ported` |  |
-| `test_codex_sandbox.py` | `SandboxProbeArgvTest` | 1 | 0 | `not-ported` |  |
+| `test_codex_sandbox.py` | `ArgvTest` | 2 | 0 | `mirrored` | the command line whole, and each deviation `rust/parity/components/controller/cases/c18a-argv`, `rust/parity/components/controller/cases/c18a-check-argv` |
+| `test_codex_sandbox.py` | `BuildTest` | 3 | 0 | `mirrored` | all 3 tests: every file with its mode, and what is recorded. A Rust `Built` has no default values, so none are tested `rust/parity/components/controller/cases/c18a-build`, `rust/parity/components/controller/cases/c18a-build-umask-002`, `rust/parity/components/controller/cases/c18a-build-umask-077`, `rust/parity/components/controller/cases/c18a-build-failures` |
+| `test_codex_sandbox.py` | `CheckComposedTests` | 6 | 0 | `mirrored` | all 6 tests, with a program that is really run and with a fake run `rust/parity/components/controller/cases/c18a-composed`, `rust/parity/components/controller/cases/c18a-launch`, `rust/crates/workflow-controller/tests/codex_sandbox.rs` |
+| `test_codex_sandbox.py` | `CheckEffectiveTests` | 17 | 0 | `mirrored` | all 17 tests: each value, origin and layer of the Python tests, others, and random changes `rust/parity/components/controller/cases/c18a-effective`, `rust/parity/components/controller/cases/c18a-effective-seeded`, `rust/parity/components/controller/cases/c18a-policy`, `rust/crates/workflow-controller/src/codex_sandbox/effective.rs` |
+| `test_codex_sandbox.py` | `CheckHomeTest` | 2 | 0 | `mirrored` | both tests: every entry that is refused or allowed, and the two homes against each other `rust/parity/components/controller/cases/c18a-check-home`, `rust/parity/components/controller/cases/c18a-build`, `rust/crates/workflow-controller/tests/codex_sandbox.rs` |
+| `test_codex_sandbox.py` | `ComposeArgvTest` | 3 | 0 | `mirrored` | the command line whole, and each deviation `rust/parity/components/controller/cases/c18a-argv`, `rust/parity/components/controller/cases/c18a-check-compose-argv` |
+| `test_codex_sandbox.py` | `EnvironmentTest` | 2 | 0 | `mirrored` | both environments whole `rust/parity/components/controller/cases/c18a-environment` |
+| `test_codex_sandbox.py` | `JudgeTest` | 3 | 0 | `mirrored` | each failure mode, and random outputs `rust/parity/components/controller/cases/c18a-judge` |
+| `test_codex_sandbox.py` | `KnownLimitsTest` | 1 | 0 | `mirrored` | the one limit, whole, and its sentence in config.toml `rust/parity/components/controller/cases/c18a-constants`, `rust/parity/components/controller/cases/c18a-profile`, `rust/parity/components/controller/cases/c18a-build` |
+| `test_codex_sandbox.py` | `ListingControlsTest` | 4 | 0 | `mirrored` | all 4 tests, with a program that is really run and with a fake run `rust/parity/components/controller/cases/c18a-launch`, `rust/crates/workflow-controller/tests/codex_sandbox.rs` |
+| `test_codex_sandbox.py` | `OutsideLayerTest` | 2 | 0 | `mirrored` | both tests: each file of the system with content, blank, absent and unreadable, for the build and for the launch `rust/parity/components/controller/cases/c18a-launch`, `rust/parity/components/controller/cases/c18a-build-failures`, `rust/crates/workflow-controller/tests/codex_sandbox.rs` |
+| `test_codex_sandbox.py` | `ProbeCommandTest` | 2 | 0 | `mirrored` | the prompt whole; the lines and the paths of the command, and that a shell reads it for paths that need quotes `rust/parity/components/controller/cases/c18a-probe-command`, `rust/crates/workflow-controller/tests/codex_sandbox.rs` |
+| `test_codex_sandbox.py` | `ProfileTest` | 4 | 0 | `mirrored` | all 4 tests, and each character that is refused `rust/parity/components/controller/cases/c18a-profile`, `rust/parity/components/controller/cases/c18a-build`, `rust/parity/components/controller/cases/c18a-quoting`, `rust/parity/components/controller/cases/c18a-argv`, `rust/parity/components/controller/cases/c18a-policy` |
+| `test_codex_sandbox.py` | `ReadableRootsTest` | 10 | 0 | `mirrored` | all 10 tests; the package folder is the registered divergence DIV-CONTROLLER-SANDBOX-ROOTS, and the program's own folder takes its place `rust/parity/components/controller/cases/c18a-package-folder`, `rust/parity/components/controller/cases/c18a-check-roots`, `rust/parity/components/controller/cases/c18a-readable-roots`, `rust/parity/components/controller/cases/c18a-build-failures`, `rust/parity/components/controller/cases/c18a-default-home`, `rust/parity/components/controller/cases/c18a-default-home-empty`, `rust/parity/components/controller/cases/c18a-install-roots`, `rust/parity/components/controller/cases/c18a-build`, `rust/crates/workflow-controller/tests/codex_sandbox.rs` |
+| `test_codex_sandbox.py` | `ReviewerUnchangedTest` | 1 | 0 | `mirrored` | the reviewer's command line whole `rust/parity/components/controller/cases/c17a-argv` |
+| `test_codex_sandbox.py` | `SandboxProbeArgvTest` | 1 | 0 | `mirrored` | the command line whole `rust/parity/components/controller/cases/c18a-argv` |
 | `test_codex_sandbox_live.py` | `LiveSandboxTest` | 3 | 0 | `not-ported` |  |
 | `test_codex_selfreview_job.py` | `CleanSelfReviewTest` | 3 | 0 | `not-ported` |  |
 | `test_codex_selfreview_job.py` | `RecoveredRoleTest` | 1 | 0 | `not-ported` |  |
@@ -195,17 +195,17 @@ in its own setting, so it needs its own verdict.
 | `test_codex_selfreview_safety.py` | `GeneratorGuardPlantTest` | 1 | 0 | `not-ported` |  |
 | `test_codex_selfreview_safety.py` | `LandingPlantTest` | 2 | 0 | `not-ported` |  |
 | `test_codex_selfreview_safety.py` | `OutMemberPlantTest` | 1 | 0 | `not-ported` |  |
-| `test_codex_tester.py` | `LaunchTest` | 7 | 0 | `not-ported` |  |
-| `test_codex_tester.py` | `OutcomeTest` | 7 | 0 | `not-ported` |  |
-| `test_codex_tester.py` | `SettleTest` | 7 | 0 | `not-ported` |  |
-| `test_codex_tester_launch.py` | `BreachTest` | 8 | 0 | `not-ported` |  |
-| `test_codex_tester_launch.py` | `GateTest` | 5 | 0 | `not-ported` |  |
-| `test_codex_tester_launch.py` | `RefusalTest` | 6 | 0 | `not-ported` |  |
-| `test_codex_tester_launch.py` | `RunTest` | 3 | 0 | `not-ported` |  |
-| `test_codex_tester_launch.py` | `SelectionErrorTest` | 5 | 0 | `not-ported` |  |
+| `test_codex_tester.py` | `LaunchTest` | 7 | 0 | `mirrored` | all 7 tests: the controls in their order, and what the program gets `rust/parity/components/controller/cases/c18c-launch`, `rust/parity/components/controller/cases/c18c-run`, `rust/parity/components/controller/cases/c18c-control-refused` |
+| `test_codex_tester.py` | `OutcomeTest` | 7 | 0 | `mirrored` | all 7 tests, with each pair of ends that can meet `rust/parity/components/controller/cases/c18c-launch`, `rust/parity/components/controller/cases/c18c-launch-ends`, `rust/parity/components/controller/cases/c18c-classify`, `rust/crates/workflow-controller/tests/codex_tester.rs` |
+| `test_codex_tester.py` | `SettleTest` | 7 | 0 | `mirrored` | all 7 tests, also with a Ctrl-C at each check and a panic `rust/parity/components/controller/cases/c18c-launch`, `rust/parity/components/controller/cases/c18c-run`, `rust/parity/components/controller/cases/c18c-control-refused`, `rust/crates/workflow-controller/tests/codex_tester.rs` |
+| `test_codex_tester_launch.py` | `BreachTest` | 8 | 0 | `mirrored` | all 8 tests, and an origin that is gone, damaged or new `rust/parity/components/controller/cases/c18c-breach`, `rust/parity/components/controller/cases/c18c-breach-build`, `rust/parity/components/controller/cases/c18c-unbound` |
+| `test_codex_tester_launch.py` | `GateTest` | 5 | 0 | `mirrored` | all 5 tests, with the words of each refusal `rust/parity/components/controller/cases/c18c-launch-refused`, `rust/parity/components/controller/cases/c18c-launch-path` |
+| `test_codex_tester_launch.py` | `RefusalTest` | 6 | 0 | `mirrored` | all 6 tests, also with a Ctrl-C at each check and a panic `rust/parity/components/controller/cases/c18c-launch-refused`, `rust/parity/components/controller/cases/c18c-control-refused`, `rust/parity/components/controller/cases/c18c-clone-mismatch`, `rust/parity/components/controller/cases/c18c-run`, `rust/crates/workflow-controller/tests/codex_tester.rs` |
+| `test_codex_tester_launch.py` | `RunTest` | 3 | 0 | `mirrored` | all 3 tests, with every fact in its order `rust/parity/components/controller/cases/c18c-launch`, `rust/parity/components/controller/cases/c18c-launch-path`, `rust/parity/components/controller/cases/c18c-unbound` |
+| `test_codex_tester_launch.py` | `SelectionErrorTest` | 5 | 0 | `mirrored` | all 5 tests `rust/parity/components/controller/cases/c18c-selection`, `rust/parity/components/controller/cases/c18c-verify-codex-record-domain` |
 | `test_codex_tester_launch.py` | `SettleRolloutsTest` | 2 | 0 | `not-ported` |  |
 | `test_codex_tester_live.py` | `LiveTesterRunTest` | 2 | 0 | `not-ported` |  |
-| `test_codex_verify.py` | `VerifyBuildTests` | 26 | 0 | `not-ported` |  |
+| `test_codex_verify.py` | `VerifyBuildTests` | 26 | 0 | `mirrored` | all 26 tests, with scripted runs, with a program that is really run, and with a Ctrl-C and a panic in each run `rust/parity/components/controller/cases/c18b-constants`, `rust/parity/components/controller/cases/c18b-verify`, `rust/parity/components/controller/cases/c18b-verify-refusals`, `rust/parity/components/controller/cases/c18b-verify-version`, `rust/parity/components/controller/cases/c18b-verify-sandbox`, `rust/parity/components/controller/cases/c18b-verify-host`, `rust/parity/components/controller/cases/c18b-verify-exec`, `rust/parity/components/controller/cases/c18b-verify-credentials`, `rust/parity/components/controller/cases/c18b-verify-program`, `rust/parity/components/controller/cases/c18b-verify-git`, `rust/parity/components/controller/cases/c18b-verify-no-git`, `rust/parity/components/controller/cases/c18b-verify-no-path`, `rust/parity/components/controller/cases/c18b-verify-snapshot`, `rust/crates/workflow-controller/tests/codex_verify.rs` |
 | `test_codex_verify_command.py` | `VerifyCodexCommandTests` | 14 | 0 | `not-ported` |  |
 | `test_codex_worker.py` | `BreachTest` | 5 | 0 | `not-ported` |  |
 | `test_codex_worker.py` | `CleanRunTest` | 4 | 0 | `not-ported` |  |
@@ -420,13 +420,13 @@ in its own setting, so it needs its own verdict.
 | `test_functional_sandbox.py` | `ArgvAndSettingsTest` | 8 | 0 | `not-ported` |  |
 | `test_functional_sandbox.py` | `BindingTest` | 15 | 0 | `mirrored` | every change to a clone, its links and its Git folder that a run may or may not make `rust/parity/components/controller/cases/c16b-bound`, `rust/parity/components/controller/cases/c16b-git-dir`, `rust/parity/components/controller/cases/c16b-walk`, `rust/parity/components/controller/cases/c16b-walk-links`, `rust/parity/components/controller/cases/c16b-walk-unsearchable`, `rust/crates/workflow-controller/tests/functional_sandbox.rs` |
 | `test_functional_sandbox.py` | `CandidateTest` | 4 | 0 | `mirrored` | the manifest, the checklist and its flows of a committed tree, and a submodule `rust/parity/components/controller/cases/c16b-candidate`, `rust/parity/components/controller/cases/c16b-candidate-refusals`, `rust/crates/workflow-controller/tests/functional_sandbox.rs` |
-| `test_functional_sandbox.py` | `LayoutTest` | 3 | 0 | `not-ported` |  |
-| `test_functional_sandbox.py` | `OriginTest` | 7 | 0 | `not-ported` |  |
+| `test_functional_sandbox.py` | `LayoutTest` | 3 | 0 | `mirrored` | the folders of both kinds of job, the role of the functional tester, and the tools that its session must report `rust/crates/workflow-controller/tests/review_claude.rs`, `rust/parity/components/controller/cases/c17b-init` |
+| `test_functional_sandbox.py` | `OriginTest` | 7 | 0 | `mirrored` | local paths and file URLs in every form, the origins that are not read, where a call of git would fail, and an origin that changes or is gone `rust/parity/components/controller/cases/c17d-origin`, `rust/parity/components/controller/cases/c17d-tester-breach` |
 | `test_functional_sandbox.py` | `RunTest` | 22 | 0 | `not-ported` |  |
 | `test_functional_sandbox.py` | `SandboxBuildTest` | 21 | 0 | `not-ported` |  |
 | `test_functional_sandbox.py` | `SandboxPathTest` | 3 | 0 | `not-ported` |  |
-| `test_functional_sandbox.py` | `SelectionErrorTest` | 6 | 0 | `not-ported` |  |
-| `test_functional_sandbox.py` | `UnavailableTest` | 5 | 0 | `not-ported` |  |
+| `test_functional_sandbox.py` | `SelectionErrorTest` | 6 | 0 | `mirrored` | an admitted host, a missing binary, program and build, and the same refusal from a launch; the causes are also a test of src/review/tester.rs `rust/parity/components/controller/cases/c17d-tester-selection`, `rust/parity/components/controller/cases/c17d-tester-refused` |
+| `test_functional_sandbox.py` | `UnavailableTest` | 5 | 0 | `mirrored` | each cause with nothing left of a sandbox; the refused role, which no caller can have, is a test of src/review/tester.rs `rust/parity/components/controller/cases/c17d-tester-refused`, `rust/parity/components/controller/cases/c17d-tester-ends` |
 | `test_functional_select.py` | `IndependenceTest` | 2 | 0 | `not-ported` |  |
 | `test_functional_select.py` | `SelectionTest` | 18 | 0 | `not-ported` |  |
 | `test_generator_run.py` | `CausesCoveredTest` | 1 | 0 | `not-ported` |  |
@@ -653,7 +653,7 @@ in its own setting, so it needs its own verdict.
 | `test_milestone_branch.py` | `StateModelTest` | 5 | 0 | `mirrored` | the classes of the states, every pair of states against the table, malformed records, and an interrupted rename aside `rust/parity/components/controller/cases/c15b-constants`, `rust/parity/components/controller/cases/c15b-transitions`, `rust/parity/components/controller/cases/c15b-records`, `rust/crates/workflow-controller/tests/milestone_branch.rs` |
 | `test_milestone_branch.py` | `TrunkBlockTest` | 3 | 0 | `mirrored` | every state that blocks the trunk with its exits, and a branch that went away; covered by parity cases only `rust/parity/components/controller/cases/c15c-trunk-block`, `rust/parity/components/controller/cases/c15c-matrix-trunk`, `rust/parity/components/controller/cases/c15c-matrix-gone` |
 | `test_milestone_branch.py` | `TrunkStartTest` | 4 | 0 | `mirrored` | a trunk that is equal, behind, ahead, diverged, unrelated, dirty and detached; covered by parity cases only `rust/parity/components/controller/cases/c15c-trunk` |
-| `test_model_discovery.py` | `LookupTest` | 15 | 0 | `not-ported` |  |
+| `test_model_discovery.py` | `LookupTest` | 15 | 0 | `mirrored` | all 15 tests, including the stale fallback, the ownership tags and the observable result of a failed cache write `rust/parity/components/controller/cases/c17c-answers`, `rust/parity/components/controller/cases/c17c-blocked-cache`, `rust/parity/components/controller/cases/c17c-cache`, `rust/parity/components/controller/cases/c17c-directory-cache`, `rust/parity/components/controller/cases/c17c-environment`, `rust/parity/components/controller/cases/c17c-failures`, `rust/parity/components/controller/cases/c17c-files`, `rust/parity/components/controller/cases/c17c-json-nesting`, `rust/parity/components/controller/cases/c17c-lookup`, `rust/parity/components/controller/cases/c17c-outside-cache` |
 | `test_no_rewrite_invariants.py` | `ControllerScanTest` | 4 | 0 | `not-ported` |  |
 | `test_no_rewrite_invariants.py` | `LandingDeleteTest` | 4 | 0 | `not-ported` |  |
 | `test_no_rewrite_invariants.py` | `MergeShapeTest` | 7 | 0 | `not-ported` |  |
@@ -906,19 +906,19 @@ in its own setting, so it needs its own verdict.
 | `test_resume.py` | `UnreconcilableOrphanTest` | 1 | 0 | `not-ported` |  |
 | `test_resume.py` | `VerificationWorkflowFailureTest` | 11 | 0 | `not-ported` |  |
 | `test_resume.py` | `ZombieWorkerResumeTest` | 1 | 0 | `not-ported` |  |
-| `test_review.py` | `BriefPromptTest` | 5 | 0 | `not-ported` |  |
-| `test_review.py` | `BuildDirTest` | 1 | 0 | `not-ported` |  |
-| `test_review.py` | `ChangesFileTest` | 3 | 0 | `not-ported` |  |
-| `test_review.py` | `CopyTest` | 5 | 0 | `not-ported` |  |
-| `test_review.py` | `CredentialTest` | 4 | 0 | `not-ported` |  |
-| `test_review.py` | `EnvironmentAndHomeTest` | 22 | 0 | `not-ported` |  |
+| `test_review.py` | `BriefPromptTest` | 5 | 0 | `mirrored` | the default brief, an operator's brief, hostile briefs and the note, byte by byte, with the pinned paragraphs `rust/parity/components/controller/cases/c17a-prompts`, `rust/parity/components/controller/cases/c17a-constants` |
+| `test_review.py` | `BuildDirTest` | 1 | 0 | `exempt` | it checks the build folder of the Python tests' own fixtures |
+| `test_review.py` | `ChangesFileTest` | 3 | 0 | `mirrored` | the verified file, every problem that leaves it out, fences and seeded texts `rust/parity/components/controller/cases/c17a-changes-file`, `rust/parity/components/controller/cases/c17a-section` |
+| `test_review.py` | `CopyTest` | 5 | 0 | `mirrored` | the bytes, links, modes and exclusions of the copy, its private repository, a linked worktree and the settling `rust/parity/components/controller/cases/c17a-copy`, `rust/parity/components/controller/cases/c17a-copy-errors`, `rust/parity/components/controller/cases/c17a-copy-umask`, `rust/parity/components/controller/cases/c17a-settle`, `rust/crates/workflow-controller/tests/review.rs` |
+| `test_review.py` | `CredentialTest` | 4 | 0 | `mirrored` | each outcome of the way back, modes, links, and a change by another review under the lock `rust/parity/components/controller/cases/c17a-copy-back`, `rust/parity/components/controller/cases/c17a-copy-back-domain`, `rust/parity/components/controller/cases/c17a-copy-back-umask-000`, `rust/parity/components/controller/cases/c17a-copy-back-umask-077`, `rust/crates/workflow-controller/tests/review.rs` |
+| `test_review.py` | `EnvironmentAndHomeTest` | 22 | 0 | `mirrored` | the environment, the program and its interpreter, the private home and each entry of it, the system's files, the composed configuration and its layers `rust/parity/components/controller/cases/c17a-binary`, `rust/parity/components/controller/cases/c17a-binary-no-path`, `rust/parity/components/controller/cases/c17a-build-home`, `rust/parity/components/controller/cases/c17a-build-home-umask`, `rust/parity/components/controller/cases/c17a-check-home`, `rust/parity/components/controller/cases/c17a-transient-entry`, `rust/parity/components/controller/cases/c17a-outside-layers`, `rust/parity/components/controller/cases/c17a-effective`, `rust/parity/components/controller/cases/c17a-effective-seeded`, `rust/parity/components/controller/cases/c17a-layers`, `rust/parity/components/controller/cases/c17a-leaves`, `rust/parity/components/controller/cases/c17a-constants` |
 | `test_review.py` | `FakeLaunchTest` | 56 | 0 | `not-ported` |  |
-| `test_review.py` | `GuardTest` | 4 | 0 | `not-ported` |  |
-| `test_review.py` | `RegistryAndContractTest` | 18 | 0 | `not-ported` |  |
-| `test_review.py` | `RoundPromptTest` | 8 | 0 | `not-ported` |  |
-| `test_review.py` | `RunnerTest` | 3 | 0 | `not-ported` |  |
-| `test_review.py` | `VerifyVerdictTest` | 10 | 0 | `not-ported` |  |
-| `test_review_claude.py` | `ArgvAndBoundaryTest` | 8 | 0 | `not-ported` |  |
+| `test_review.py` | `GuardTest` | 4 | 0 | `mirrored` | every kind of change between two snapshots, the excluded folder, and an index that is not written `rust/parity/components/controller/cases/c17a-snapshot`, `rust/parity/components/controller/cases/c17a-snapshot-exclude`, `rust/parity/components/controller/cases/c17a-snapshot-errors`, `rust/crates/workflow-controller/tests/review.rs` |
+| `test_review.py` | `RegistryAndContractTest` | 18 | 0 | `mirrored` | the registry, the features of both captured versions, the pinned command line and every item that it may not lack `rust/parity/components/controller/cases/c17d-verdicts`, `rust/parity/components/controller/cases/c17a-argv`, `rust/parity/components/controller/cases/c17a-check-argv`, `rust/parity/components/controller/cases/c17a-features`, `rust/parity/components/controller/cases/c17a-constants` |
+| `test_review.py` | `RoundPromptTest` | 8 | 0 | `mirrored` | both prompts for every round, role and changes path, byte by byte, with the pinned paragraphs `rust/parity/components/controller/cases/c17a-prompts`, `rust/parity/components/controller/cases/c17a-constants`, `rust/parity/components/controller/cases/c17a-changes-file` |
+| `test_review.py` | `RunnerTest` | 3 | 0 | `mirrored` | the kill before an interrupt propagates, a detached descendant with and without the pipes, the session and the exact environment `rust/crates/workflow-controller/tests/review_run.rs`, `rust/parity/components/controller/cases/c17b-run`, `rust/parity/components/controller/cases/c17b-conversation` |
+| `test_review.py` | `VerifyVerdictTest` | 10 | 0 | `mirrored` | the exact header, every label wrong, missing or repeated, the statuses, the manifest and seeded texts `rust/parity/components/controller/cases/c17a-verdict`, `rust/parity/components/controller/cases/c17a-headers`, `rust/parity/components/controller/cases/c17a-manifest`, `rust/parity/components/controller/cases/c17a-prompts` |
+| `test_review_claude.py` | `ArgvAndBoundaryTest` | 8 | 0 | `mirrored` | the command line, models and efforts, the header's family, the registry, the private home and the managed files; the families are a test of src/review/harness.rs `rust/parity/components/controller/cases/c17b-argv`, `rust/parity/components/controller/cases/c17a-headers`, `rust/parity/components/controller/cases/c17a-verdict`, `rust/parity/components/controller/cases/c17b-home-check`, `rust/parity/components/controller/cases/c17b-layers`, `rust/parity/components/controller/cases/c17d-verdicts` |
 | `test_review_claude.py` | `CaptureContractTest` | 6 | 0 | `not-ported` |  |
 | `test_review_claude.py` | `FakeContractTest` | 2 | 0 | `not-ported` |  |
 | `test_review_claude.py` | `FakeLaunchTest` | 23 | 0 | `not-ported` |  |
@@ -1219,7 +1219,7 @@ in its own setting, so it needs its own verdict.
 | `test_trunk_preflight.py` | `PolicyStepTest` | 9 | 0 | `not-ported` |  |
 | `test_trunk_preflight.py` | `ProbeTest` | 5 | 0 | `not-ported` |  |
 | `test_trunk_preflight.py` | `RunWaitTest` | 5 | 0 | `not-ported` |  |
-| `test_unsafe_process_group.py` | `SignalableGroupTest` | 1 | 0 | `not-ported` |  |
+| `test_unsafe_process_group.py` | `SignalableGroupTest` | 1 | 0 | `mirrored` | every value that is no worker group, our own group, and ids that are `rust/crates/workflow-controller/tests/worker.rs` |
 | `test_unsafe_process_group.py` | `TestProcessSignalGuardTest` | 3 | 0 | `not-ported` |  |
 | `test_unsafe_process_group.py` | `UnsafeGroupNeverReachesTheOsTest` | 8 | 0 | `not-ported` |  |
 | `test_usage.py` | `AdmissionTest` | 8 | 0 | `mirrored` | atomic competition for shared headroom, hold and reservation fields, missing readings, and provider separation `rust/crates/workflow-controller/src/usage/tests/admission.rs`, `rust/parity/components/controller/cases/c12f-holds`, `rust/parity/components/controller/cases/c12f-lifecycle` |
@@ -1258,21 +1258,21 @@ in its own setting, so it needs its own verdict.
 | `test_usage_gate.py` | `RunLoopTest` | 9 | 0 | `not-ported` |  |
 | `test_usage_limit_mid_job.py` | `InterruptedJobMappingTest` | 4 | 0 | `not-ported` |  |
 | `test_usage_limit_mid_job.py` | `MidJobHoldTest` | 1 | 0 | `not-ported` |  |
-| `test_usage_probe.py` | `BoundaryTest` | 5 | 0 | `not-ported` |  |
-| `test_usage_probe.py` | `FailureTest` | 8 | 0 | `not-ported` |  |
-| `test_usage_probe.py` | `ModelAndArgvTest` | 5 | 0 | `not-ported` |  |
-| `test_usage_probe.py` | `RecordingTest` | 9 | 0 | `not-ported` |  |
-| `test_usage_probe.py` | `SweepTest` | 1 | 0 | `not-ported` |  |
+| `test_usage_probe.py` | `BoundaryTest` | 5 | 0 | `mirrored` | all five tests, including the initial and repeated boundary checks and the composition refusal evidence `rust/parity/components/controller/cases/c17e-composed`, `rust/parity/components/controller/cases/c17e-composition`, `rust/parity/components/controller/cases/c17e-preflight`, `rust/parity/components/controller/cases/c17e-timeouts` |
+| `test_usage_probe.py` | `FailureTest` | 8 | 0 | `mirrored` | all eight tests, including the deadline, startup failures and the absence of readings from the operator's home `rust/parity/components/controller/cases/c17e-failures`, `rust/parity/components/controller/cases/c17e-timeouts` |
+| `test_usage_probe.py` | `ModelAndArgvTest` | 5 | 0 | `mirrored` | all five tests for the declared models, efforts and pinned commands `rust/crates/workflow-controller/tests/usage_probe.rs` |
+| `test_usage_probe.py` | `RecordingTest` | 9 | 0 | `mirrored` | all nine tests, including private environments, credential copy-back, cleanup and record merging `rust/parity/components/controller/cases/c17e-credentials`, `rust/parity/components/controller/cases/c17e-failures`, `rust/parity/components/controller/cases/c17e-interrupt`, `rust/parity/components/controller/cases/c17e-recording` |
+| `test_usage_probe.py` | `SweepTest` | 1 | 0 | `mirrored` | stale layouts are swept before probing and younger layouts survive `rust/parity/components/controller/cases/c17e-sweep` |
 | `test_usage_record.py` | `ClaudeConverterTest` | 7 | 0 | `mirrored` | the record agrees with session telemetry across the captured streams, including missing reasoning, model inference, empty input, and repeatability `rust/crates/workflow-controller/tests/usage_record.rs`, `rust/parity/components/controller/cases/c12a-claude-results`, `rust/parity/components/controller/cases/c12a-claude-results-empty`, `rust/parity/components/controller/cases/c12a-reasoning-missing` |
 | `test_usage_record.py` | `CodexConverterTest` | 7 | 0 | `mirrored` | the captured excerpt and grouped rollouts, skipped or missing usage, and the cache and model rules for derived cost `rust/crates/workflow-controller/tests/usage_record.rs`, `rust/parity/components/controller/cases/c12a-codex-root-and-subagent`, `rust/parity/components/controller/cases/c12a-codex-no-root`, `rust/parity/components/controller/cases/c12a-codex-unavailable-input` |
 | `test_usage_record.py` | `PriceTableTest` | 9 | 0 | `not-ported` |  |
 | `test_usage_record_job.py` | `ClaudeReviewRecordTest` | 4 | 0 | `not-ported` |  |
 | `test_usage_record_job.py` | `CodexReviewRecordTest` | 8 | 0 | `not-ported` |  |
 | `test_usage_record_job.py` | `FailureBoundaryTest` | 2 | 0 | `not-ported` |  |
-| `test_usage_record_job.py` | `ReasoningFailureBoundaryTest` | 1 | 0 | `not-ported` |  |
+| `test_usage_record_job.py` | `ReasoningFailureBoundaryTest` | 1 | 0 | `mirrored` | the same review with and without the failure, and the failure as a fact; the failed reading is a test of src/review/claude.rs `rust/crates/workflow-controller/tests/review_launch.rs` |
 | `test_usage_record_job.py` | `ReattachRecordTest` | 2 | 3 | `not-ported` |  |
 | `test_usage_record_job.py` | `ResumeJsonTest` | 1 | 0 | `not-ported` |  |
-| `test_usage_record_job.py` | `RetriedCodexReviewRolloutsTest` | 1 | 0 | `not-ported` |  |
+| `test_usage_record_job.py` | `RetriedCodexReviewRolloutsTest` | 1 | 0 | `mirrored` | the two roots and the two sub-agents of a retried review, each once, and the record that is made of such rollouts `rust/parity/components/controller/cases/c17d-codex-ends`, `rust/parity/components/controller/cases/c12a-codex-root-and-subagent` |
 | `test_usage_record_job.py` | `ScanKeepsRolloutFiguresTest` | 5 | 0 | `not-ported` |  |
 | `test_usage_record_job.py` | `WorkerRecordTest` | 6 | 0 | `not-ported` |  |
 | `test_verify_codex_live.py` | `LiveVerifyCodexTest` | 1 | 0 | `not-ported` |  |
@@ -1284,18 +1284,18 @@ in its own setting, so it needs its own verdict.
 | `test_version_authority.py` | `SingleAuthorityTest` | 3 | 0 | `not-ported` |  |
 | `test_version_authority.py` | `SourceRuntimeTest` | 5 | 0 | `not-ported` |  |
 | `test_version_authority.py` | `TagVersionTest` | 10 | 0 | `mirrored` | The highest reachable release tag of either kind, the ignored names, an unborn HEAD, the refusals, no git, a foreign GIT_DIR, and the version of a local build. `rust/parity/components/controller/cases/c3-tag-version`, `rust/parity/components/controller/cases/c3-tag-version-roots`, `rust/parity/components/controller/cases/c3-tag-version-git-env`, `rust/parity/components/controller/cases/c3-git-missing`, `rust/parity/components/controller/cases/c3-resolve-untracked` |
-| `test_worker.py` | `AmbiguousTest` | 4 | 0 | `not-ported` |  |
+| `test_worker.py` | `AmbiguousTest` | 4 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `AnchorTest` | 5 | 0 | `not-ported` |  |
-| `test_worker.py` | `ChildReapingTest` | 3 | 0 | `not-ported` |  |
+| `test_worker.py` | `ChildReapingTest` | 3 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_supervision.rs` |
 | `test_worker.py` | `CmdlineFillTest` | 4 | 0 | `not-ported` |  |
-| `test_worker.py` | `FailureTest` | 2 | 0 | `not-ported` |  |
+| `test_worker.py` | `FailureTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `FollowerStartsNoProcessTest` | 1 | 0 | `not-ported` |  |
 | `test_worker.py` | `ForeignBornTest` | 6 | 0 | `not-ported` |  |
 | `test_worker.py` | `GoldenTranscriptTest` | 1 | 0 | `not-ported` |  |
 | `test_worker.py` | `GroupDrainTest` | 7 | 0 | `not-ported` |  |
-| `test_worker.py` | `IdleReaperTest` | 3 | 0 | `not-ported` |  |
-| `test_worker.py` | `InterruptedTest` | 2 | 0 | `not-ported` |  |
-| `test_worker.py` | `LaunchMechanicsTest` | 3 | 0 | `not-ported` |  |
+| `test_worker.py` | `IdleReaperTest` | 3 | 0 | `mirrored` | every test by its name, the stop, and a real orphan that ends after its launch `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/crates/workflow-controller/tests/worker_children.rs` |
+| `test_worker.py` | `InterruptedTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
+| `test_worker.py` | `LaunchMechanicsTest` | 3 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `LaunchOnSpawnTest` | 7 | 0 | `not-ported` |  |
 | `test_worker.py` | `LifecycleBracketSupervisionTest` | 6 | 0 | `not-ported` |  |
 | `test_worker.py` | `LivenessBootKeyedVerdictTest` | 10 | 0 | `not-ported` |  |
@@ -1306,17 +1306,17 @@ in its own setting, so it needs its own verdict.
 | `test_worker.py` | `QuiescenceConfirmationTest` | 2 | 0 | `not-ported` |  |
 | `test_worker.py` | `ReapingLaunchTest` | 13 | 0 | `not-ported` |  |
 | `test_worker.py` | `ReapingPredicateTest` | 5 | 0 | `not-ported` |  |
-| `test_worker.py` | `ReapingResetTest` | 3 | 0 | `not-ported` |  |
+| `test_worker.py` | `ReapingResetTest` | 3 | 0 | `exempt` | it tests a helper of the Python tests that empties the module's tables; in Rust each test has tables or a process of its own |
 | `test_worker.py` | `ReapingSweepTest` | 7 | 0 | `not-ported` |  |
 | `test_worker.py` | `RouteArgvTest` | 8 | 0 | `not-ported` |  |
-| `test_worker.py` | `StreamFilesTest` | 4 | 0 | `not-ported` |  |
+| `test_worker.py` | `StreamFilesTest` | 4 | 0 | `mirrored` | three tests by their name with a real launch; the fourth tests the fake worker of the Python tests `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `StreamParseTest` | 10 | 0 | `not-ported` |  |
-| `test_worker.py` | `SuccessTest` | 1 | 0 | `not-ported` |  |
+| `test_worker.py` | `SuccessTest` | 1 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `SupervisionTest` | 9 | 0 | `not-ported` |  |
-| `test_worker.py` | `TimeoutNoneTest` | 2 | 0 | `not-ported` |  |
+| `test_worker.py` | `TimeoutNoneTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `UserOnlyCommandTest` | 5 | 0 | `not-ported` |  |
 | `test_worker.py` | `UserOnlySpellingTest` | 5 | 0 | `not-ported` |  |
-| `test_worker.py` | `WorkerLaunchErrorTest` | 1 | 0 | `not-ported` |  |
+| `test_worker.py` | `WorkerLaunchErrorTest` | 1 | 0 | `mirrored` | the test by its name, and what Popen says about each start that fails `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `WrongMatchTest` | 5 | 0 | `not-ported` |  |
 | `test_worker_launch.py` | `ClaudeCodeLauncherTest` | 3 | 0 | `not-ported` |  |
 | `test_worker_launch.py` | `ImportDisciplineTest` | 2 | 0 | `not-ported` |  |

@@ -1,0 +1,20 @@
+[[defect]]
+id = "DIV-CONTROLLER-SANDBOX-ROOTS"
+kind = "divergence"
+description = "D-032: the stand-ins of the Codex tester's sandbox run the Controller itself. Python makes the folder of its interpreter, `sys.prefix`, `sys.base_prefix` and the folder of its `controller` package readable. The Rust Controller is one program without a package, so it makes readable the folder of the program that the caller names, links resolved, and the prefixes that the caller names, none for the program itself. The folder of a package is never listed."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c18a-package-folder"]
+
+[[defect]]
+id = "DIV-CONTROLLER-SANDBOX-SURROGATES"
+kind = "divergence"
+description = "D-006: a Rust text holds no lone surrogate. A composed configuration with one anywhere is refused, also where Python compares nothing. An interpreter of the stand-ins whose path is not UTF-8 is a launch refusal, where Python raises a UnicodeEncodeError; the same files are left."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c18a-json-surrogates", "c18a-launcher-text"]
+
+[[defect]]
+id = "DIV-CONTROLLER-SANDBOX-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. A deeper composed configuration counts as no answer, so the command ends at its time limit and the launch is refused, where Python reads and compares it, which can end with a RecursionError."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c18a-json-nesting"]

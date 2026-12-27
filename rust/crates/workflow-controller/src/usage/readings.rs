@@ -509,6 +509,15 @@ fn repaired(text: &str) -> Line {
     }
 }
 
+/// `json.loads(text)` of a line of text.
+pub(crate) fn read_text_line(text: &str) -> Line {
+    match value::loads(text) {
+        Ok(value) => Line::Json(value),
+        Err(LoadsError::OutOfDomain(_)) => repaired(text),
+        Err(_) => Line::NotJson,
+    }
+}
+
 // The shared reader detects the encoding but does not expose the decoded text.
 // Decode only lines it has already checked and refused for a lone surrogate.
 fn decode_line_for_repair(raw: &[u8]) -> Option<String> {

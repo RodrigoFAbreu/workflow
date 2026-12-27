@@ -1,0 +1,1062 @@
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {}, [], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "features", {}, [], {}]
+ok null
+== ["check_argv", "mcp", {}, [], {}]
+ok null
+== ["check_argv", "app-server", {}, [], {}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "api_key_cyber_access_programs", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "apps", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'apps' feature", "evidence": {"check": "argv", "entry": "apps"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "browser_annotation_api", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'browser_annotation_api' feature", "evidence": {"check": "argv", "entry": "browser_annotation_api"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "browser_use", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'browser_use' feature", "evidence": {"check": "argv", "entry": "browser_use"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "browser_use_external", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'browser_use_external' feature", "evidence": {"check": "argv", "entry": "browser_use_external"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "browser_use_full_cdp_access", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'browser_use_full_cdp_access' feature", "evidence": {"check": "argv", "entry": "browser_use_full_cdp_access"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "cli_daybreak", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'cli_daybreak' feature", "evidence": {"check": "argv", "entry": "cli_daybreak"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "code_mode_interrupt", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'code_mode_interrupt' feature", "evidence": {"check": "argv", "entry": "code_mode_interrupt"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "computer_use", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'computer_use' feature", "evidence": {"check": "argv", "entry": "computer_use"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "daemon_auto_start", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'daemon_auto_start' feature", "evidence": {"check": "argv", "entry": "daemon_auto_start"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "fast_mode", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'fast_mode' feature", "evidence": {"check": "argv", "entry": "fast_mode"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "goals", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'goals' feature", "evidence": {"check": "argv", "entry": "goals"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "guardian_approval", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'guardian_approval' feature", "evidence": {"check": "argv", "entry": "guardian_approval"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "guardian_reuse_parent_compaction", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'guardian_reuse_parent_compaction' feature", "evidence": {"check": "argv", "entry": "guardian_reuse_parent_compaction"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "hooks", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'hooks' feature", "evidence": {"check": "argv", "entry": "hooks"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "image_generation", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'image_generation' feature", "evidence": {"check": "argv", "entry": "image_generation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "in_app_browser", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_browser' feature", "evidence": {"check": "argv", "entry": "in_app_browser"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "in_app_chat", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_chat' feature", "evidence": {"check": "argv", "entry": "in_app_chat"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "in_app_dictation", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_dictation' feature", "evidence": {"check": "argv", "entry": "in_app_dictation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "in_app_local_automation", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_local_automation' feature", "evidence": {"check": "argv", "entry": "in_app_local_automation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "in_app_updates", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_updates' feature", "evidence": {"check": "argv", "entry": "in_app_updates"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "in_app_voice", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_voice' feature", "evidence": {"check": "argv", "entry": "in_app_voice"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "instant_interrupt", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'instant_interrupt' feature", "evidence": {"check": "argv", "entry": "instant_interrupt"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "multi_agent", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'multi_agent' feature", "evidence": {"check": "argv", "entry": "multi_agent"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "plugin_sharing", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'plugin_sharing' feature", "evidence": {"check": "argv", "entry": "plugin_sharing"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "plugins", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'plugins' feature", "evidence": {"check": "argv", "entry": "plugins"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "realtime_conversation", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'realtime_conversation' feature", "evidence": {"check": "argv", "entry": "realtime_conversation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "remote_plugin", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'remote_plugin' feature", "evidence": {"check": "argv", "entry": "remote_plugin"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "shell_snapshot", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'shell_snapshot' feature", "evidence": {"check": "argv", "entry": "shell_snapshot"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "skill_mcp_dependency_install", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'skill_mcp_dependency_install' feature", "evidence": {"check": "argv", "entry": "skill_mcp_dependency_install"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "skill_search", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'skill_search' feature", "evidence": {"check": "argv", "entry": "skill_search"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sleep_tool", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'sleep_tool' feature", "evidence": {"check": "argv", "entry": "sleep_tool"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "system_proxy_fallback", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'system_proxy_fallback' feature", "evidence": {"check": "argv", "entry": "system_proxy_fallback"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "tool_call_mcp_elicitation", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'tool_call_mcp_elicitation' feature", "evidence": {"check": "argv", "entry": "tool_call_mcp_elicitation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "tool_suggest", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'tool_suggest' feature", "evidence": {"check": "argv", "entry": "tool_suggest"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "ultrafast_mode", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'ultrafast_mode' feature", "evidence": {"check": "argv", "entry": "ultrafast_mode"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "unbounded_connection_retries", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'unbounded_connection_retries' feature", "evidence": {"check": "argv", "entry": "unbounded_connection_retries"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "workspace_dependencies", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'workspace_dependencies' feature", "evidence": {"check": "argv", "entry": "workspace_dependencies"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "worktrees", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'worktrees' feature", "evidence": {"check": "argv", "entry": "worktrees"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "write_stdin_approval", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'write_stdin_approval' feature", "evidence": {"check": "argv", "entry": "write_stdin_approval"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "api_key_cyber_access_programs", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "model_provider=\"openai\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_provider=\"openai\"'", "evidence": {"check": "argv", "entry": "model_provider=\"openai\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "model_provider=\"openai\"", 0, "model_provider=\"openai\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_provider=\"openai\"'", "evidence": {"check": "argv", "entry": "model_provider=\"openai\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "notify=[]", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "notify=[]", 0, "notify=[] "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "web_search=\"disabled\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'web_search=\"disabled\"'", "evidence": {"check": "argv", "entry": "web_search=\"disabled\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "web_search=\"disabled\"", 0, "web_search=\"disabled\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'web_search=\"disabled\"'", "evidence": {"check": "argv", "entry": "web_search=\"disabled\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "project_root_markers=[\".git\"]", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'project_root_markers=[\".git\"]'", "evidence": {"check": "argv", "entry": "project_root_markers=[\".git\"]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "project_root_markers=[\".git\"]", 0, "project_root_markers=[\".git\"] "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'project_root_markers=[\".git\"]'", "evidence": {"check": "argv", "entry": "project_root_markers=[\".git\"]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "model=\"gpt-6.1-sol\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model=\"gpt-6.1-sol\"'", "evidence": {"check": "argv", "entry": "model=\"gpt-6.1-sol\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "model=\"gpt-6.1-sol\"", 0, "model=\"gpt-6.1-sol\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model=\"gpt-6.1-sol\"'", "evidence": {"check": "argv", "entry": "model=\"gpt-6.1-sol\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "model_reasoning_effort=\"high\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_reasoning_effort=\"high\"'", "evidence": {"check": "argv", "entry": "model_reasoning_effort=\"high\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "model_reasoning_effort=\"high\"", 0, "model_reasoning_effort=\"high\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_reasoning_effort=\"high\"'", "evidence": {"check": "argv", "entry": "model_reasoning_effort=\"high\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "service_tier=\"default\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'service_tier=\"default\"'", "evidence": {"check": "argv", "entry": "service_tier=\"default\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "service_tier=\"default\"", 0, "service_tier=\"default\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'service_tier=\"default\"'", "evidence": {"check": "argv", "entry": "service_tier=\"default\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "approval_policy=\"never\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'approval_policy=\"never\"'", "evidence": {"check": "argv", "entry": "approval_policy=\"never\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "approval_policy=\"never\"", 0, "approval_policy=\"never\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'approval_policy=\"never\"'", "evidence": {"check": "argv", "entry": "approval_policy=\"never\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_mode=\"workspace-write\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_mode=\"workspace-write\"'", "evidence": {"check": "argv", "entry": "sandbox_mode=\"workspace-write\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_mode=\"workspace-write\"", 0, "sandbox_mode=\"workspace-write\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_mode=\"workspace-write\"'", "evidence": {"check": "argv", "entry": "sandbox_mode=\"workspace-write\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_workspace_write.network_access=false", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.network_access=false'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.network_access=false"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_workspace_write.network_access=false", 0, "sandbox_workspace_write.network_access=false "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.network_access=false'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.network_access=false"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_workspace_write.exclude_slash_tmp=true", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_slash_tmp=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_slash_tmp=true"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_workspace_write.exclude_slash_tmp=true", 0, "sandbox_workspace_write.exclude_slash_tmp=true "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_slash_tmp=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_slash_tmp=true"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_workspace_write.exclude_tmpdir_env_var=true", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_tmpdir_env_var=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_tmpdir_env_var=true"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_workspace_write.exclude_tmpdir_env_var=true", 0, "sandbox_workspace_write.exclude_tmpdir_env_var=true "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_tmpdir_env_var=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_tmpdir_env_var=true"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_workspace_write.writable_roots=[\"/m\"]", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.writable_roots=[\"/m\"]'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.writable_roots=[\"/m\"]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_workspace_write.writable_roots=[\"/m\"]", 0, "sandbox_workspace_write.writable_roots=[\"/m\"] "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.writable_roots=[\"/m\"]'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.writable_roots=[\"/m\"]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "projects={\"/t\"={trust_level=\"untrusted\"}}", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"/t\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"/t\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "projects={\"/t\"={trust_level=\"untrusted\"}}", 0, "projects={\"/t\"={trust_level=\"untrusted\"}} "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"/t\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"/t\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "skills.bundled.enabled=false", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'skills.bundled.enabled=false'", "evidence": {"check": "argv", "entry": "skills.bundled.enabled=false"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "skills.bundled.enabled=false", 0, "skills.bundled.enabled=false "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'skills.bundled.enabled=false'", "evidence": {"check": "argv", "entry": "skills.bundled.enabled=false"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "model_provider=\"openai\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_provider=\"openai\"'", "evidence": {"check": "argv", "entry": "model_provider=\"openai\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "model_provider=\"openai\"", 0, "model_provider=\"openai\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_provider=\"openai\"'", "evidence": {"check": "argv", "entry": "model_provider=\"openai\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "notify=[]", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "notify=[]", 0, "notify=[] "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "web_search=\"disabled\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'web_search=\"disabled\"'", "evidence": {"check": "argv", "entry": "web_search=\"disabled\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "web_search=\"disabled\"", 0, "web_search=\"disabled\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'web_search=\"disabled\"'", "evidence": {"check": "argv", "entry": "web_search=\"disabled\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "project_root_markers=[\".git\"]", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'project_root_markers=[\".git\"]'", "evidence": {"check": "argv", "entry": "project_root_markers=[\".git\"]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "project_root_markers=[\".git\"]", 0, "project_root_markers=[\".git\"] "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'project_root_markers=[\".git\"]'", "evidence": {"check": "argv", "entry": "project_root_markers=[\".git\"]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "model=\"gpt-6.1-sol\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model=\"gpt-6.1-sol\"'", "evidence": {"check": "argv", "entry": "model=\"gpt-6.1-sol\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "model=\"gpt-6.1-sol\"", 0, "model=\"gpt-6.1-sol\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model=\"gpt-6.1-sol\"'", "evidence": {"check": "argv", "entry": "model=\"gpt-6.1-sol\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "model_reasoning_effort=\"high\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_reasoning_effort=\"high\"'", "evidence": {"check": "argv", "entry": "model_reasoning_effort=\"high\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "model_reasoning_effort=\"high\"", 0, "model_reasoning_effort=\"high\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_reasoning_effort=\"high\"'", "evidence": {"check": "argv", "entry": "model_reasoning_effort=\"high\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "service_tier=\"default\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'service_tier=\"default\"'", "evidence": {"check": "argv", "entry": "service_tier=\"default\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "service_tier=\"default\"", 0, "service_tier=\"default\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'service_tier=\"default\"'", "evidence": {"check": "argv", "entry": "service_tier=\"default\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "approval_policy=\"never\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'approval_policy=\"never\"'", "evidence": {"check": "argv", "entry": "approval_policy=\"never\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "approval_policy=\"never\"", 0, "approval_policy=\"never\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'approval_policy=\"never\"'", "evidence": {"check": "argv", "entry": "approval_policy=\"never\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_mode=\"workspace-write\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_mode=\"workspace-write\"'", "evidence": {"check": "argv", "entry": "sandbox_mode=\"workspace-write\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_mode=\"workspace-write\"", 0, "sandbox_mode=\"workspace-write\" "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_mode=\"workspace-write\"'", "evidence": {"check": "argv", "entry": "sandbox_mode=\"workspace-write\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_workspace_write.network_access=false", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.network_access=false'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.network_access=false"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_workspace_write.network_access=false", 0, "sandbox_workspace_write.network_access=false "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.network_access=false'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.network_access=false"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_workspace_write.exclude_slash_tmp=true", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_slash_tmp=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_slash_tmp=true"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_workspace_write.exclude_slash_tmp=true", 0, "sandbox_workspace_write.exclude_slash_tmp=true "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_slash_tmp=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_slash_tmp=true"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_workspace_write.exclude_tmpdir_env_var=true", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_tmpdir_env_var=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_tmpdir_env_var=true"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_workspace_write.exclude_tmpdir_env_var=true", 0, "sandbox_workspace_write.exclude_tmpdir_env_var=true "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_tmpdir_env_var=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_tmpdir_env_var=true"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "sandbox_workspace_write.writable_roots=[\"/m\"]", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.writable_roots=[\"/m\"]'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.writable_roots=[\"/m\"]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "sandbox_workspace_write.writable_roots=[\"/m\"]", 0, "sandbox_workspace_write.writable_roots=[\"/m\"] "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.writable_roots=[\"/m\"]'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.writable_roots=[\"/m\"]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "projects={\"/t\"={trust_level=\"untrusted\"}}", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"/t\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"/t\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "projects={\"/t\"={trust_level=\"untrusted\"}}", 0, "projects={\"/t\"={trust_level=\"untrusted\"}} "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"/t\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"/t\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "skills.bundled.enabled=false", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'skills.bundled.enabled=false'", "evidence": {"check": "argv", "entry": "skills.bundled.enabled=false"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "skills.bundled.enabled=false", 0, "skills.bundled.enabled=false "]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'skills.bundled.enabled=false'", "evidence": {"check": "argv", "entry": "skills.bundled.enabled=false"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "model_provider=\"openai\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_provider=\"openai\"'", "evidence": {"check": "argv", "entry": "model_provider=\"openai\""}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "notify=[]", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "web_search=\"disabled\"", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'web_search=\"disabled\"'", "evidence": {"check": "argv", "entry": "web_search=\"disabled\""}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "project_root_markers=[\".git\"]", -1, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'project_root_markers=[\".git\"]'", "evidence": {"check": "argv", "entry": "project_root_markers=[\".git\"]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m", "model": "other"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model=\"other\"'", "evidence": {"check": "argv", "entry": "model=\"other\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m", "model": "other"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model=\"other\"'", "evidence": {"check": "argv", "entry": "model=\"other\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m", "effort": "low"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_reasoning_effort=\"low\"'", "evidence": {"check": "argv", "entry": "model_reasoning_effort=\"low\""}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m", "effort": "low"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model_reasoning_effort=\"low\"'", "evidence": {"check": "argv", "entry": "model_reasoning_effort=\"low\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/other"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.writable_roots=[\"/other\"]'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.writable_roots=[\"/other\"]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/other"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.writable_roots=[\"/other\"]'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.writable_roots=[\"/other\"]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/elsewhere", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"/elsewhere\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"/elsewhere\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/elsewhere", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"/elsewhere\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"/elsewhere\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/w", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/w", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": null, "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={}'", "evidence": {"check": "argv", "entry": "projects={}"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": null, "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={}'", "evidence": {"check": "argv", "entry": "projects={}"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": null}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.writable_roots=[]'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.writable_roots=[]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": "/v.md", "tmpdir": null}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.writable_roots=[]'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.writable_roots=[]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": null, "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t", "verdict": null, "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t/", "verdict": "//v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/t/", "verdict": "//v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "//t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"//t\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"//t\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "//t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"//t\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"//t\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "exec", {"tree": "/t/../u", "verdict": "/v.md", "tmpdir": "/m"}, [], {"tree": "/u", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"/u\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"/u\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c", "approval_policy=\"on-request\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'approval_policy=\"on-request\"'", "evidence": {"check": "argv", "entry": "approval_policy=\"on-request\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", "approval_policy=\"on-request\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'approval_policy=\"on-request\"'", "evidence": {"check": "argv", "entry": "approval_policy=\"on-request\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c", "mcp_servers={}"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'mcp_servers={}'", "evidence": {"check": "argv", "entry": "mcp_servers={}"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", "mcp_servers={}"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'mcp_servers={}'", "evidence": {"check": "argv", "entry": "mcp_servers={}"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c", "model=\"other\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'model=\"other\"'", "evidence": {"check": "argv", "entry": "model=\"other\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", "model=\"other\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'model=\"other\"'", "evidence": {"check": "argv", "entry": "model=\"other\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c", ""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override ''", "evidence": {"check": "argv", "entry": ""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", ""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override ''", "evidence": {"check": "argv", "entry": ""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c", "it's \"x\"\n"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'it\\'s \"x\"\\n'", "evidence": {"check": "argv", "entry": "it's \"x\"\n"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", "it's \"x\"\n"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'it\\'s \"x\"\\n'", "evidence": {"check": "argv", "entry": "it's \"x\"\n"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c", {"hex": "61ff"}]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'a\\udcff'", "evidence": {"check": "argv", "entry": "a\\udcff"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", {"hex": "61ff"}]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'a\\udcff'", "evidence": {"check": "argv", "entry": "a\\udcff"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 2, ["-c", "model=\"gpt-6.1-sol\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 2, ["--disable", "code_mode_host"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line disables the 'code_mode_host' tool", "evidence": {"check": "argv", "entry": "code_mode_host"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 2, ["--disable", "other"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable", "-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--profile", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--profile'", "evidence": {"check": "argv", "entry": "--profile"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--profile"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--profile", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--profile'", "evidence": {"check": "argv", "entry": "--profile"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--profile"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--approve-for-me", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--approve-for-me'", "evidence": {"check": "argv", "entry": "--approve-for-me"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--approve-for-me"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--approve-for-me", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--approve-for-me'", "evidence": {"check": "argv", "entry": "--approve-for-me"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--approve-for-me"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--dangerously-bypass-approvals-and-sandbox", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--dangerously-bypass-approvals-and-sandbox'", "evidence": {"check": "argv", "entry": "--dangerously-bypass-approvals-and-sandbox"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--dangerously-bypass-approvals-and-sandbox"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--dangerously-bypass-approvals-and-sandbox", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--dangerously-bypass-approvals-and-sandbox'", "evidence": {"check": "argv", "entry": "--dangerously-bypass-approvals-and-sandbox"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--dangerously-bypass-approvals-and-sandbox"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--dangerously-bypass-hook-trust", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--dangerously-bypass-hook-trust'", "evidence": {"check": "argv", "entry": "--dangerously-bypass-hook-trust"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--dangerously-bypass-hook-trust"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--dangerously-bypass-hook-trust", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--dangerously-bypass-hook-trust'", "evidence": {"check": "argv", "entry": "--dangerously-bypass-hook-trust"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--dangerously-bypass-hook-trust"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--add-dir", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--add-dir'", "evidence": {"check": "argv", "entry": "--add-dir"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--add-dir"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--add-dir", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--add-dir'", "evidence": {"check": "argv", "entry": "--add-dir"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--add-dir"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--oss", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--oss'", "evidence": {"check": "argv", "entry": "--oss"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--oss"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--oss", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--oss'", "evidence": {"check": "argv", "entry": "--oss"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--oss"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--ephemeral", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--ephemeral'", "evidence": {"check": "argv", "entry": "--ephemeral"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--ephemeral"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--ephemeral", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--ephemeral'", "evidence": {"check": "argv", "entry": "--ephemeral"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--ephemeral"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--enable", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--enable'", "evidence": {"check": "argv", "entry": "--enable"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--enable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--enable", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--enable'", "evidence": {"check": "argv", "entry": "--enable"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--enable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--enable=x", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--enable=x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--enable=x", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["--enable=x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-P", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["-P"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-P", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["-P"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--ignore-rules", 0, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits --ignore-rules", "evidence": {"check": "argv", "entry": "--ignore-rules"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-C", 0, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-C", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-o", 0, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-o", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--strict-config", 0, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-s", 0, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-s", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--color", 0, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--color", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "-C", 1, "/elsewhere"]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "-C", 1, "/t/"]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "-C", 1, {"hex": "2f74ff"}]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "-o", 1, "/elsewhere.md"]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "--color", 1, "always"]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "-s", 1, "danger-full-access"]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--strict-config", 0, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--listen", 0, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--listen", "stdio://"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["set", "--listen", 1, "ws://x"]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--listen", 1, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "'features' does not accept --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "'mcp' does not accept --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-s", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "/x/codex", 0, 500]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_argv", "mcp", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "/x/codex", 0, 500]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 33, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_browser' feature", "evidence": {"check": "argv", "entry": "in_app_browser"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--color", "--strict-config"]], ["append", ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["notify=[]", "notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config", "--color"]], ["append", ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "'features' does not accept --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 40, 1], ["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-s", "/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["x"]], ["insert", 1, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'x'", "evidence": {"check": "argv", "entry": "x"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable", "never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 31, ["-p"]], ["drop", "-c", 39, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable", "-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 48, ["--disable"]], ["insert", 1, ["model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 5, ["x"]], ["drop", "-c", 69, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 27, ["-p", "model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 69, 1], ["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'tool_suggest' feature", "evidence": {"check": "argv", "entry": "tool_suggest"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 33, ["-o", "never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 13, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'cli_daybreak' feature", "evidence": {"check": "argv", "entry": "cli_daybreak"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 33, ["--strict-config", "workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 3, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--disable'", "evidence": {"check": "argv", "entry": "--disable"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 54, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'remote_plugin' feature", "evidence": {"check": "argv", "entry": "remote_plugin"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 29, ["x", "--ignore-rules"]], ["append", ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 63, 1], ["insert", 43, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p", "-C"]], ["append", ["-s", "-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 30, ["--color"]], ["drop", "--disable", 19, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'daemon_auto_start' feature", "evidence": {"check": "argv", "entry": "daemon_auto_start"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-C", "-o"]], ["insert", 1, ["/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p", "notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 13, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--ignore-rules"]], ["insert", 15, ["-p", "-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'browser_use_full_cdp_access' feature", "evidence": {"check": "argv", "entry": "browser_use_full_cdp_access"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 44, 1], ["insert", 1, ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["apps"]], ["insert", 35, ["--ignore-rules", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'image_generation' feature", "evidence": {"check": "argv", "entry": "image_generation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 72, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 60, 1], ["insert", 1, ["notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'skill_search' feature", "evidence": {"check": "argv", "entry": "skill_search"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 42, 2], ["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_voice' feature", "evidence": {"check": "argv", "entry": "in_app_voice"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 48, 2], ["insert", 1, ["model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 45, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'instant_interrupt' feature", "evidence": {"check": "argv", "entry": "instant_interrupt"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["x"]], ["insert", 37, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_browser' feature", "evidence": {"check": "argv", "entry": "in_app_browser"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 13, ["apps", "model_provider=\"openai\""]], ["insert", 25, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--disable'", "evidence": {"check": "argv", "entry": "--disable"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 27, ["-p", "model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config", "-o"]], ["insert", 48, ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'instant_interrupt' feature", "evidence": {"check": "argv", "entry": "instant_interrupt"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["never", "-s"]], ["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--color"]], ["drop", "-c", 70, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 59, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 47, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'multi_agent' feature", "evidence": {"check": "argv", "entry": "multi_agent"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 19, ["-c", "-o"]], ["insert", 1, ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '-o'", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["/t", "-C"]], ["insert", 1, ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-o", "-s"]], ["append", ["x", "apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-C"]], ["append", ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 36, ["/t", "/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_browser' feature", "evidence": {"check": "argv", "entry": "in_app_browser"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 71, 2], ["insert", 1, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'ultrafast_mode' feature", "evidence": {"check": "argv", "entry": "ultrafast_mode"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 33, 2], ["insert", 1, ["--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_browser' feature", "evidence": {"check": "argv", "entry": "in_app_browser"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["model_provider=\"openai\"", "never"]], ["insert", 1, ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["/v.md", "/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 42, ["--ignore-rules"]], ["drop", "-c", 8, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_local_automation' feature", "evidence": {"check": "argv", "entry": "in_app_local_automation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--ignore-rules"]], ["insert", 20, ["notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["workspace-write"]], ["append", ["x", "-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 14, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'approval_policy=\"never\"'", "evidence": {"check": "argv", "entry": "approval_policy=\"never\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 29, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'hooks' feature", "evidence": {"check": "argv", "entry": "hooks"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["model_provider=\"openai\""]], ["drop", "--disable", 21, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'fast_mode' feature", "evidence": {"check": "argv", "entry": "fast_mode"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--disable"]], ["insert", 38, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--disable'", "evidence": {"check": "argv", "entry": "--disable"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 44, ["/t", "--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_updates' feature", "evidence": {"check": "argv", "entry": "in_app_updates"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 57, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--disable'", "evidence": {"check": "argv", "entry": "--disable"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 37, ["-p", "-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["/v.md", "-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["notify=[]", "x"]], ["insert", 52, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'plugin_sharing' feature", "evidence": {"check": "argv", "entry": "plugin_sharing"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-s"]], ["insert", 52, ["model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["model_provider=\"openai\""]], ["drop", "--disable", 36, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_dictation' feature", "evidence": {"check": "argv", "entry": "in_app_dictation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/t"]], ["insert", 28, ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config", "--disable"]], ["drop", "--disable", 33, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_browser' feature", "evidence": {"check": "argv", "entry": "in_app_browser"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 76, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'worktrees' feature", "evidence": {"check": "argv", "entry": "worktrees"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 23, ["-o", "--ignore-rules"]], ["insert", 1, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 5, ["/v.md"]], ["drop", "--disable", 63, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'sleep_tool' feature", "evidence": {"check": "argv", "entry": "sleep_tool"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 38, 2], ["append", ["model_provider=\"openai\"", "--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 37, ["workspace-write", "-C"]], ["insert", 8, ["x", "--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'browser_annotation_api' feature", "evidence": {"check": "argv", "entry": "browser_annotation_api"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 5, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 7, ["model_provider=\"openai\""]], ["insert", 1, ["--disable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 55, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c"]], ["append", ["workspace-write", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'features'", "evidence": {"check": "argv", "entry": "features"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 42, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_voice' feature", "evidence": {"check": "argv", "entry": "in_app_voice"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 10, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 46, ["notify=[]", "workspace-write"]], ["insert", 1, ["--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_voice' feature", "evidence": {"check": "argv", "entry": "in_app_voice"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 49, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'plugin_sharing' feature", "evidence": {"check": "argv", "entry": "plugin_sharing"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config", "--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "'features' does not accept --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/v.md"]], ["insert", 1, ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 27, 1], ["insert", 1, ["/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'guardian_reuse_parent_compaction' feature", "evidence": {"check": "argv", "entry": "guardian_reuse_parent_compaction"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 11, ["--disable"]], ["append", ["/v.md", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 50, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'plugins' feature", "evidence": {"check": "argv", "entry": "plugins"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["apps"]], ["insert", 0, ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 20, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_slash_tmp=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_slash_tmp=true"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 42, ["/v.md", "workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_local_automation' feature", "evidence": {"check": "argv", "entry": "in_app_local_automation"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 46, ["apps", "workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_voice' feature", "evidence": {"check": "argv", "entry": "in_app_voice"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 27, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c"]], ["insert", 7, ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'apps' feature", "evidence": {"check": "argv", "entry": "apps"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 29, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'skills.bundled.enabled=false'", "evidence": {"check": "argv", "entry": "skills.bundled.enabled=false"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 16, ["--strict-config", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'cli_daybreak' feature", "evidence": {"check": "argv", "entry": "cli_daybreak"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 21, ["apps"]], ["append", ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 28, 1], ["insert", 48, ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'instant_interrupt' feature", "evidence": {"check": "argv", "entry": "instant_interrupt"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--disable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 41, 2], ["insert", 53, ["workspace-write", "-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_updates' feature", "evidence": {"check": "argv", "entry": "in_app_updates"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 72, 1], ["insert", 53, ["workspace-write", "-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 52, ["x"]], ["append", ["apps", "-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'plugin_sharing' feature", "evidence": {"check": "argv", "entry": "plugin_sharing"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 3, ["/t", "notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 15, ["-c"]], ["append", ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--disable'", "evidence": {"check": "argv", "entry": "--disable"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 15, ["-c", "notify=[]"]], ["append", ["-c", "--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--strict-config'", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--disable"]], ["insert", 31, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'guardian_reuse_parent_compaction' feature", "evidence": {"check": "argv", "entry": "guardian_reuse_parent_compaction"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 39, ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-C", "notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 13, ["never"]], ["drop", "--disable", 64, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'sleep_tool' feature", "evidence": {"check": "argv", "entry": "sleep_tool"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--disable", "notify=[]"]], ["append", ["model_provider=\"openai\"", "model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 19, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--disable'", "evidence": {"check": "argv", "entry": "--disable"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 17, ["-o", "-o"]], ["drop", "--disable", 63, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'skill_search' feature", "evidence": {"check": "argv", "entry": "skill_search"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 57, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'shell_snapshot' feature", "evidence": {"check": "argv", "entry": "shell_snapshot"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 19, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'daemon_auto_start' feature", "evidence": {"check": "argv", "entry": "daemon_auto_start"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 14, ["/v.md", "--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'browser_use_full_cdp_access' feature", "evidence": {"check": "argv", "entry": "browser_use_full_cdp_access"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["never"]], ["insert", 41, ["--strict-config", "-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 7, ["-p"]], ["append", ["--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 47, ["never", "-p"]], ["drop", "--disable", 88, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'project_root_markers=[\".git\"]'", "evidence": {"check": "argv", "entry": "project_root_markers=[\".git\"]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 81, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 50, ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'multi_agent' feature", "evidence": {"check": "argv", "entry": "multi_agent"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/v.md"]], ["append", ["x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-p"]], ["append", ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 75, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 83, 1], ["insert", 23, ["--ignore-rules", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable"]], ["insert", 1, ["--disable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config"]], ["insert", 1, ["model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 86, 1], ["insert", 1, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-o"]], ["drop", "--disable", 54, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'remote_plugin' feature", "evidence": {"check": "argv", "entry": "remote_plugin"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 30, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'image_generation' feature", "evidence": {"check": "argv", "entry": "image_generation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 3, 1], ["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'apps' feature", "evidence": {"check": "argv", "entry": "apps"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 58, ["never", "never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'remote_plugin' feature", "evidence": {"check": "argv", "entry": "remote_plugin"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 35, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 57, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'shell_snapshot' feature", "evidence": {"check": "argv", "entry": "shell_snapshot"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 67, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 11, ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 35, ["--disable", "workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 51, ["/t", "--disable"]], ["drop", "-c", 28, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 38, ["notify=[]", "/v.md"]], ["drop", "--disable", 77, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_chat' feature", "evidence": {"check": "argv", "entry": "in_app_chat"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 81, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config", "/v.md"]], ["append", ["--strict-config", "-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p"]], ["insert", 1, ["--disable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["notify=[]", "/t"]], ["insert", 1, ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 45, ["workspace-write", "-C"]], ["insert", 1, ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 13, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'cli_daybreak' feature", "evidence": {"check": "argv", "entry": "cli_daybreak"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 13, 1], ["insert", 20, ["-p", "/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'computer_use' feature", "evidence": {"check": "argv", "entry": "computer_use"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/t"]], ["insert", 10, ["model_provider=\"openai\"", "/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--color", "-s"]], ["drop", "-c", 8, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model=\"gpt-6.1-sol\"'", "evidence": {"check": "argv", "entry": "model=\"gpt-6.1-sol\""}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 34, ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'image_generation' feature", "evidence": {"check": "argv", "entry": "image_generation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 33, ["model_provider=\"openai\""]], ["drop", "-c", 58, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 60, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'skill_search' feature", "evidence": {"check": "argv", "entry": "skill_search"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 39, 1], ["insert", 1, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_local_automation' feature", "evidence": {"check": "argv", "entry": "in_app_local_automation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 27, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'projects={\"/t\"={trust_level=\"untrusted\"}}'", "evidence": {"check": "argv", "entry": "projects={\"/t\"={trust_level=\"untrusted\"}}"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 42, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_local_automation' feature", "evidence": {"check": "argv", "entry": "in_app_local_automation"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 27, ["notify=[]", "model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 14, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'code_mode_interrupt' feature", "evidence": {"check": "argv", "entry": "code_mode_interrupt"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/t"]], ["insert", 17, ["-p", "-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'cli_daybreak' feature", "evidence": {"check": "argv", "entry": "cli_daybreak"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 22, 2], ["insert", 1, ["/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'sandbox_workspace_write.exclude_tmpdir_env_var=true'", "evidence": {"check": "argv", "entry": "sandbox_workspace_write.exclude_tmpdir_env_var=true"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 83, 1], ["insert", 1, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--strict-config", "/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 30, ["--disable", "apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'guardian_reuse_parent_compaction' feature", "evidence": {"check": "argv", "entry": "guardian_reuse_parent_compaction"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", "--ignore-rules"]], ["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--ignore-rules'", "evidence": {"check": "argv", "entry": "--ignore-rules"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 25, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'guardian_approval' feature", "evidence": {"check": "argv", "entry": "guardian_approval"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 45, ["model_provider=\"openai\"", "model_provider=\"openai\""]], ["drop", "--disable", 84, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 75, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-C", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 57, ["notify=[]", "-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 28, 1], ["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'hooks' feature", "evidence": {"check": "argv", "entry": "hooks"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c"]], ["insert", 1, ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'exec'", "evidence": {"check": "argv", "entry": "exec"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["x"]], ["insert", 17, ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'cli_daybreak' feature", "evidence": {"check": "argv", "entry": "cli_daybreak"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["notify=[]", "workspace-write"]], ["drop", "--disable", 76, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'worktrees' feature", "evidence": {"check": "argv", "entry": "worktrees"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 34, ["/t"]], ["drop", "--disable", 45, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'image_generation' feature", "evidence": {"check": "argv", "entry": "image_generation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 47, ["--ignore-rules"]], ["drop", "--disable", 70, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'tool_suggest' feature", "evidence": {"check": "argv", "entry": "tool_suggest"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 36, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_dictation' feature", "evidence": {"check": "argv", "entry": "in_app_dictation"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 77, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 51, ["--color"]], ["insert", 50, ["-s", "--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'multi_agent' feature", "evidence": {"check": "argv", "entry": "multi_agent"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-o"]], ["drop", "--disable", 68, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'tool_suggest' feature", "evidence": {"check": "argv", "entry": "tool_suggest"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["model_provider=\"openai\"", "/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 3, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--disable"]], ["drop", "--disable", 33, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'image_generation' feature", "evidence": {"check": "argv", "entry": "image_generation"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 32, ["--strict-config"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'hooks' feature", "evidence": {"check": "argv", "entry": "hooks"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 87, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'project_root_markers=[\".git\"]'", "evidence": {"check": "argv", "entry": "project_root_markers=[\".git\"]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 4, ["model_provider=\"openai\"", "-s"]], ["drop", "--disable", 25, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable"]], ["insert", 11, ["notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 75, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'workspace_dependencies' feature", "evidence": {"check": "argv", "entry": "workspace_dependencies"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["/t", "--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 19, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'daemon_auto_start' feature", "evidence": {"check": "argv", "entry": "daemon_auto_start"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["model_provider=\"openai\""]], ["drop", "-c", 61, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 57, 2], ["insert", 1, ["x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 18, 2], ["insert", 26, ["/v.md", "apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'goals' feature", "evidence": {"check": "argv", "entry": "goals"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 5, ["x"]], ["insert", 0, ["--color", "/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 28, ["-p", "workspace-write"]], ["drop", "-c", 1, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'guardian_approval' feature", "evidence": {"check": "argv", "entry": "guardian_approval"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["apps"]], ["insert", 1, ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 53, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 51, ["model_provider=\"openai\""]], ["append", ["/t"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-s", "/t"]], ["insert", 39, ["/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 2, ["notify=[]", "x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 37, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not write the verdict to the job's file (-o)", "evidence": {"check": "argv", "entry": "-o"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", "/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '/v.md'", "evidence": {"check": "argv", "entry": "/v.md"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 23, ["-s", "/t"]], ["append", ["notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 64, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'system_proxy_fallback' feature", "evidence": {"check": "argv", "entry": "system_proxy_fallback"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["model_provider=\"openai\"", "workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 74, 1], ["insert", 1, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'workspace_dependencies' feature", "evidence": {"check": "argv", "entry": "workspace_dependencies"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 45, ["model_provider=\"openai\"", "notify=[]"]], ["append", ["/v.md", "/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 11, 2], ["append", ["--strict-config", "-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "'features' does not accept --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 20, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'fast_mode' feature", "evidence": {"check": "argv", "entry": "fast_mode"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 3, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'apps' feature", "evidence": {"check": "argv", "entry": "apps"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-c"]], ["insert", 35, ["apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'image_generation' feature", "evidence": {"check": "argv", "entry": "image_generation"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--disable", "-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-o", "-o"]], ["drop", "--disable", 70, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'ultrafast_mode' feature", "evidence": {"check": "argv", "entry": "ultrafast_mode"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 22, ["model_provider=\"openai\"", "-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'daemon_auto_start' feature", "evidence": {"check": "argv", "entry": "daemon_auto_start"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["--color"]], ["insert", 26, ["--strict-config", "workspace-write"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'goals' feature", "evidence": {"check": "argv", "entry": "goals"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 8, ["x"]], ["insert", 4, ["-c", "--ignore-rules"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 60, 2], ["append", ["/v.md", "-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 44, ["never"]], ["append", ["-o", "-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_updates' feature", "evidence": {"check": "argv", "entry": "in_app_updates"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-s"]], ["append", ["-c", "-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '-s'", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--disable"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 41, 2], ["insert", 41, ["/t", "never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["apps"]], ["drop", "--disable", 57, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'shell_snapshot' feature", "evidence": {"check": "argv", "entry": "shell_snapshot"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 24, ["apps", "-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'fast_mode' feature", "evidence": {"check": "argv", "entry": "fast_mode"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", "-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '-c'", "evidence": {"check": "argv", "entry": "-c"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 68, 1], ["insert", 1, ["--color"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not pin --color never", "evidence": {"check": "argv", "entry": "--color"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 68, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'tool_suggest' feature", "evidence": {"check": "argv", "entry": "tool_suggest"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 0, ["-C", "-s"]], ["append", ["model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 44, ["notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_updates' feature", "evidence": {"check": "argv", "entry": "in_app_updates"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 4, 1], ["insert", 1, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'browser_annotation_api' feature", "evidence": {"check": "argv", "entry": "browser_annotation_api"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 52, ["-s", "-p"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'plugin_sharing' feature", "evidence": {"check": "argv", "entry": "plugin_sharing"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["workspace-write"]], ["insert", 0, ["-C"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not run in the review copy (-C)", "evidence": {"check": "argv", "entry": "-C"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 41, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_updates' feature", "evidence": {"check": "argv", "entry": "in_app_updates"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 40, 2]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'in_app_updates' feature", "evidence": {"check": "argv", "entry": "in_app_updates"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["--ignore-rules"]], ["append", ["workspace-write", "model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-c", "notify=[]"]], ["insert", 1, ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not select the workspace-write sandbox", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["/t", "/v.md"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["/v.md", "never"]], ["insert", 1, ["x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 82, 2], ["append", ["/t", "apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["-s"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "app-server", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "-c", 64, 2], ["append", ["model_provider=\"openai\"", "apps"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 4, ["-C", "model_provider=\"openai\""]], ["append", ["never"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 57, ["x", "--ignore-rules"]], ["drop", "-c", 7, 1]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'project_root_markers=[\".git\"]'", "evidence": {"check": "argv", "entry": "project_root_markers=[\".git\"]"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["drop", "--disable", 0, 2], ["insert", 1, ["notify=[]"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["-p", "apps"]], ["insert", 41, ["-c"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override '--disable'", "evidence": {"check": "argv", "entry": "--disable"}}
+== ["check_argv", "features", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["append", ["model_provider=\"openai\""]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 1, ["x"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+ok null
+== ["check_argv", "exec", {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}, [["insert", 50, ["-o"]]], {"tree": "/t", "verdict": "/v.md", "tmpdir": "/m"}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'multi_agent' feature", "evidence": {"check": "argv", "entry": "multi_agent"}}

@@ -1,0 +1,52 @@
+== ["retained_codex_homes", "<ROOT>/rt"]
+ok []
+== ["sweep_retained", "<ROOT>/rt", 1000]
+ok []
+== ["sh", "mkdir -p rt/reviews; cd rt/reviews; touch file; for j in a b c d e .f g h; do mkdir -p $j/codex-home/sessions/2026/10/15; done; mkdir empty k k/tree m m/codex-home n; touch n/codex-home; echo x > d/codex-home/auth.json; mkdir e/tree; ln -s a link; rm -r g/codex-home/sessions; touch g/codex-h
+ok ".f"
+ok "a"
+ok "b"
+ok "c"
+ok "d"
+ok "e"
+ok "empty"
+ok "file"
+ok "g"
+ok "h"
+ok "k"
+ok "link"
+ok "m"
+ok "n"
+ok ""
+== ["retained_codex_homes", "<ROOT>/rt"]
+ok ["<ROOT>/rt/reviews/.f/codex-home", "<ROOT>/rt/reviews/a/codex-home", "<ROOT>/rt/reviews/b/codex-home", "<ROOT>/rt/reviews/d/codex-home", "<ROOT>/rt/reviews/e/codex-home", "<ROOT>/rt/reviews/h/codex-home", "<ROOT>/rt/reviews/link/codex-home"]
+== ["sweep_retained", "<ROOT>/rt", 2000]
+ok [".f", "a", "empty", "g", "h", "m", "n"]
+== ["sh", "chmod 700 rt/reviews/c/codex-home; ls -A rt/reviews"]
+ok "b"
+ok "c"
+ok "d"
+ok "e"
+ok "file"
+ok "k"
+ok "link"
+ok ""
+== ["sweep_retained", "<ROOT>/rt", {"__float__": "2000.5"}]
+ok ["c"]
+== ["sweep_retained", "<ROOT>/rt", 2001]
+ok ["b"]
+== ["retained_codex_homes", "<ROOT>/rt"]
+ok ["<ROOT>/rt/reviews/d/codex-home", "<ROOT>/rt/reviews/e/codex-home"]
+== ["sh", "ls -A rt/reviews"]
+ok "d"
+ok "e"
+ok "file"
+ok "k"
+ok "link"
+ok ""
+== ["sh", "rm -r rt/reviews; touch rt/reviews"]
+ok ""
+== ["retained_codex_homes", "<ROOT>/rt"]
+ok []
+== ["sweep_retained", "<ROOT>/rt", 1000]
+ok []

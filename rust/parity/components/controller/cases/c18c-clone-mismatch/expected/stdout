@@ -1,0 +1,22 @@
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["launch", {}]
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the fresh clone does not match the manifest (a checkout conversion?): differs: a.txt", "evidence": {"cause": "clone_mismatch", "differences": ["differs: a.txt"]}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+  subagents: []
+  usage_rollouts: []
+  exit_code: null
+== ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok ""

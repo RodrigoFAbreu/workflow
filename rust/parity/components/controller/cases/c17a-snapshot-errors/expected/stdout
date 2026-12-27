@@ -1,0 +1,43 @@
+== ["snapshot", "0", "<ROOT>/none", {}]
+refused {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git --no-optional-locks failed (exit 128): fatal: cannot change to '<ROOT>/none': No such file or directory", "evidence": {"argv": ["git", "-C", "<ROOT>/none", "--no-optional-locks", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: cannot change to '<ROOT>/none': No such file or directory"}}
+== ["snapshot", "0", "<ROOT>", {}]
+refused {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git --no-optional-locks failed (exit 128): fatal: not a git repository (or any of the parent directories): .git", "evidence": {"argv": ["git", "-C", "<ROOT>", "--no-optional-locks", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: not a git repository (or any of the parent directories): .git"}}
+== ["sh", "mkdir e; cd e; git init -q -b main"]
+ok ""
+== ["snapshot", "0", "<ROOT>/e", {}]
+refused {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git --no-optional-locks failed (exit 128): fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'", "evidence": {"argv": ["git", "-C", "<ROOT>/e", "--no-optional-locks", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'"}}
+== ["sh", "mkdir repo; cd repo; git init -q -b main; echo a > a; git add -A; git commit -q -m init; mkdir fb; : > \"$(printf 'fb/x\\377')\"; : > fb/a; mkdir fb2; : > \"$(printf 'fb2/x\\377\\376')\"; git worktree add -q ../linked; git init -q ../sub"]
+ok ""
+== ["snapshot", "0", "<ROOT>/repo", {"feedback": "repo/fb"}]
+raised "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udcff' in position 68: surrogates not allowed"
+== ["snapshot", "0", "<ROOT>/repo", {"feedback": "repo/fb2"}]
+raised "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 1-2: surrogates not allowed"
+== ["snapshot", "0", "<ROOT>/linked", {}]
+ok {"head": "abf4b82a5a118072cff7c7c9798b3801f8161683", "status": "", "refs": "refs/heads/linked abf4b82a5a118072cff7c7c9798b3801f8161683\nrefs/heads/main abf4b82a5a118072cff7c7c9798b3801f8161683\n", "files": {"a": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"]}, "state_identity": null, "config": true, "feedback": null}
+== ["sh", "git -C linked config z.z 1"]
+ok ""
+== ["snapshot", "1", "<ROOT>/linked", {}]
+ok {"head": "abf4b82a5a118072cff7c7c9798b3801f8161683", "status": "", "refs": "refs/heads/linked abf4b82a5a118072cff7c7c9798b3801f8161683\nrefs/heads/main abf4b82a5a118072cff7c7c9798b3801f8161683\n", "files": {"a": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "0", "1"]
+ok ["config"]
+== ["sh", "echo b > linked/b"]
+ok ""
+== ["snapshot", "2", "<ROOT>/linked/", {}]
+ok {"head": "abf4b82a5a118072cff7c7c9798b3801f8161683", "status": "?? b\u0000", "refs": "refs/heads/linked abf4b82a5a118072cff7c7c9798b3801f8161683\nrefs/heads/main abf4b82a5a118072cff7c7c9798b3801f8161683\n", "files": {"a": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "b": [2, "0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "1", "2"]
+ok ["status", "file:b"]
+== ["sh", "cd repo; echo '#!/bin/sh' > ../mon; echo 'echo ran >> $0.ran' >> ../mon; chmod 755 ../mon; git config core.fsmonitor \"$PWD/../mon\"; chmod 000 .git/config"]
+ok ""
+== ["snapshot", "0", "<ROOT>/repo", {}]
+refused {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git --no-optional-locks failed (exit 128): warning: unable to access '.git/config': Permission denied\nfatal: unable to access '.git/config': Permission denied", "evidence": {"argv": ["git", "-C", "<ROOT>/repo", "--no-optional-locks", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "warning: unable to access '.git/config': Permission denied\nfatal: unable to access '.git/config': Permission denied"}}
+== ["sh", "chmod 644 repo/.git/config"]
+ok ""
+== ["snapshot", "0", "<ROOT>/repo", {}]
+ok {"head": "abf4b82a5a118072cff7c7c9798b3801f8161683", "status": "?? fb/\u0000?? fb2/\u0000", "refs": "refs/heads/linked abf4b82a5a118072cff7c7c9798b3801f8161683\nrefs/heads/main abf4b82a5a118072cff7c7c9798b3801f8161683\n", "files": {"a": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "fb/a": [0, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], "fb/x\ufffd": null, "fb2/x\ufffd\ufffd": null}, "state_identity": null, "config": true, "feedback": null}
+== ["sh", "ls -A . | grep ran || echo 'not run'"]
+ok "not run"
+ok ""
+== ["sh", "mkdir repo/dir; echo 1 > repo/dir/x; git -C repo add dir; chmod 000 repo/dir"]
+ok ""
+== ["snapshot", "3", "<ROOT>/repo", {}]
+ok {"head": "abf4b82a5a118072cff7c7c9798b3801f8161683", "status": "A  dir/x\u0000?? fb/\u0000?? fb2/\u0000", "refs": "refs/heads/linked abf4b82a5a118072cff7c7c9798b3801f8161683\nrefs/heads/main abf4b82a5a118072cff7c7c9798b3801f8161683\n", "files": {"a": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "dir/x": null, "fb/a": [0, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], "fb/x\ufffd": null, "fb2/x\ufffd\ufffd": null}, "state_identity": null, "config": true, "feedback": null}

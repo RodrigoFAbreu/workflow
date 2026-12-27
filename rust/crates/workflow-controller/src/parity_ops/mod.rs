@@ -4,6 +4,10 @@
 
 mod build;
 mod client;
+mod codex_build;
+mod codex_sandbox;
+mod codex_tester;
+mod codex_verify;
 mod contract;
 mod decision;
 mod evidence;
@@ -15,11 +19,15 @@ mod host;
 mod identity;
 mod managed;
 mod milestone_branch;
+mod model_discovery;
 mod notify;
 mod pdecision;
 mod policy;
 mod release_txn;
+mod review;
+mod review_launch;
 mod review_recorder;
+mod review_run;
 mod rounds;
 mod routing;
 mod runtime;
@@ -30,6 +38,8 @@ mod target;
 mod telemetry;
 mod titles;
 mod usage;
+mod usage_probe;
+mod verify_command;
 
 use serde_json::Value as Json;
 
@@ -52,6 +62,7 @@ const GROUPS: &[&[(&str, Op)]] = &[
     milestone_branch::OPS,
     policy::OPS,
     release_txn::OPS,
+    review::OPS,
     review_recorder::OPS,
     schema::OPS,
     routing::OPS,
@@ -59,6 +70,7 @@ const GROUPS: &[&[(&str, Op)]] = &[
     usage::BUDGET_OPS,
     usage::ACCOUNTING_OPS,
     usage::CALL_OPS,
+    usage_probe::OPS,
     stream::OPS,
     telemetry::OPS,
     decision::OPS,
@@ -66,12 +78,18 @@ const GROUPS: &[&[(&str, Op)]] = &[
     client::OPS,
     evidence::OPS,
     managed::OPS,
+    model_discovery::OPS,
     target::OPS,
     pdecision::OPS,
     functional::OPS,
     functional_run::OPS,
     notify::OPS,
     settings::OPS,
+    review_run::OPS,
+    review_launch::OPS,
+    codex_sandbox::OPS,
+    codex_build::OPS,
+    codex_tester::OPS,
 ];
 
 fn ops() -> impl Iterator<Item = &'static (&'static str, Op)> {

@@ -1,0 +1,21 @@
+{
+  "digest": false,
+  "scenes": [
+    {"id": "discovered-then-cache", "calls": [{}, {}]},
+    {"id": "fresh", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"resolve": {"error": {"class": "RuntimeError", "message": "must not resolve"}}}]},
+    {"id": "stale-refresh", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{}]},
+    {"id": "stale-failure", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"run": {"exit_code": 1}}]},
+    {"id": "future-refresh", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-16T13:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{}]},
+    {"id": "future-failure", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-16T13:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"run": {"exit_code": 1}}]},
+    {"id": "allow-false-missing", "calls": [{"allow_run": false}]},
+    {"id": "allow-false-fresh", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"allow_run": false}]},
+    {"id": "allow-false-stale", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-14T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"allow_run": false}]},
+    {"id": "allow-false-bad", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "junk"}], "calls": [{"allow_run": false}]},
+    {"id": "unsupported", "setup": [{"path": "runtime/model-catalog/codex.json", "data": "{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"cached-model\"]}"}], "calls": [{"harness": "claude-code", "resolve": {"error": {"class": "RuntimeError", "message": ""}}}]},
+    {"id": "unsupported-readonly", "calls": [{"allow_run": false, "harness": "Codex"}], "root_exists": false},
+    {"id": "no-runtime", "calls": [{}], "root_exists": false},
+    {"id": "absent-cwd", "calls": [{"run": {"error": {"class": "FileNotFoundError", "message": "no dir"}}}], "root_exists": false},
+    {"id": "offset-clock", "calls": [{"now": "2026-11-16T14:15:00.765432+02:15"}]},
+    {"id": "late-year-stamp", "calls": [{"now": "9999-12-31T23:59:59.999999Z"}]}
+  ]
+}

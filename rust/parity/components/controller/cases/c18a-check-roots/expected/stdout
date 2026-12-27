@@ -1,0 +1,104 @@
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1 contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1 contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/../job1"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/../job1 contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/../job1"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/run"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT> contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["/"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root / is the filesystem root", "evidence": {"check": "roots", "entry": "/"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["//"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root // is the filesystem root", "evidence": {"check": "roots", "entry": "//"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["/usr/.."], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root /usr/.. is the filesystem root", "evidence": {"check": "roots", "entry": "/usr/.."}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/codex-home"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/codex-home contains the Codex home (<ROOT>/run/rt/functional/job1/codex-home)", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/codex-home"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/codex-home/sessions"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/codex-home/sessions lies inside the Codex home", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/codex-home/sessions"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/codex-home-2"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/scratch"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/scratch lies inside the scratch area", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/scratch"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/scratch/tmp"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/scratch/tmp lies inside the scratch area", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/scratch/tmp"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/scratch/new/x"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/scratch/new/x lies inside the scratch area", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/scratch/new/x"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/scratch-2"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/scratch/out"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/scratch/out lies inside the scratch area", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/scratch/out"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/bin"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/tree"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job1/home"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/op"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/op contains the operator's home (<ROOT>/op)", "evidence": {"check": "roots", "entry": "<ROOT>/op"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/op/tools"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/usr"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-run"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-run contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/to-run"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-rt"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-rt contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/to-rt"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-base"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-base contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/to-base"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-scratch"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-scratch lies inside the scratch area", "evidence": {"check": "roots", "entry": "<ROOT>/to-scratch"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-home"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-home lies inside the Codex home", "evidence": {"check": "roots", "entry": "<ROOT>/to-home"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-op"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-op contains the operator's home (<ROOT>/op)", "evidence": {"check": "roots", "entry": "<ROOT>/to-op"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-top"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-top is the filesystem root", "evidence": {"check": "roots", "entry": "<ROOT>/to-top"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-tools"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/none"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["run"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root run contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "run"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["usr"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["."], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root . contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "."}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], [""], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root . contains the job folder (<ROOT>/run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "."}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job2"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/run/rt/functional/job11"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], [{"hex": "2f61ff"}], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], [], "<ROOT>/op"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/usr", "<ROOT>/run/rt/functional/job1/scratch", "/"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/scratch lies inside the scratch area", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/scratch"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["/usr", "/bin"], "<ROOT>/op"]
+ok null
+== ["check_roots", ["run/rt", "job1"], ["<ROOT>/run"], "op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run contains the job folder (run/rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/run"}}
+== ["check_roots", ["run/rt", "job1"], ["<ROOT>/usr"], "op"]
+ok null
+== ["check_roots", ["<ROOT>/to-rt", "job1"], ["<ROOT>/run"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run contains the job folder (<ROOT>/to-rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/run"}}
+== ["check_roots", ["<ROOT>/to-rt", "job1"], ["<ROOT>/to-rt"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-rt contains the job folder (<ROOT>/to-rt/functional/job1)", "evidence": {"check": "roots", "entry": "<ROOT>/to-rt"}}
+== ["check_roots", ["<ROOT>/to-rt", "job1"], ["<ROOT>/run/rt/functional/job1/scratch/tmp"], "<ROOT>/op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/run/rt/functional/job1/scratch/tmp lies inside the scratch area", "evidence": {"check": "roots", "entry": "<ROOT>/run/rt/functional/job1/scratch/tmp"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/op"], "<ROOT>/to-op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/op contains the operator's home (<ROOT>/to-op)", "evidence": {"check": "roots", "entry": "<ROOT>/op"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/to-op"], "<ROOT>/to-op"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/to-op contains the operator's home (<ROOT>/to-op)", "evidence": {"check": "roots", "entry": "<ROOT>/to-op"}}
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["<ROOT>/usr"], "/"]
+ok null
+== ["check_roots", ["<ROOT>/run/rt", "job1"], ["/"], "/"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root / is the filesystem root", "evidence": {"check": "roots", "entry": "/"}}

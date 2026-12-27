@@ -1,0 +1,21 @@
+== ["sh", "mkdir -p rt/reviews/j0/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j0/codex-home/auth.json; "]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j0", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-rw-r----- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "mkdir -p rt/reviews/j3/codex-home op; printf '%s' '{\"tokens\": {\"refresh_token\": \"orig\"}}' > op/auth.json; chmod 640 op/auth.json; printf '%s' '{\"tokens\": {\"refresh_token\": \"rotated\"}}' > rt/reviews/j3/codex-home/auth.json; chmod 600 op/auth.json"]
+ok ""
+== ["copy_back_credentials", "<ROOT>/rt", "j3", "<ROOT>/op", "{\"tokens\": {\"refresh_token\": \"orig\"}}", "codex"]
+ok "copied"
+== ["sh", "cat op/auth.json 2>/dev/null; echo; stat -c '%A %F' op/auth.json 2>/dev/null; ls -A op; chmod 700 op; rm -rf op"]
+ok "{\"tokens\": {\"refresh_token\": \"rotated\"}}"
+ok "-rw------- regular file"
+ok "auth.json"
+ok ""
+== ["sh", "stat -c %a rt/reviews/*.lock"]
+ok "600"
+ok ""

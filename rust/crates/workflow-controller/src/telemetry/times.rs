@@ -15,6 +15,10 @@ const UNIX_EPOCH: i64 = 719_162 * DAY;
 pub struct UtcTime(i64);
 
 impl UtcTime {
+    pub(crate) fn unix_seconds(self) -> i64 {
+        self.0 - UNIX_EPOCH
+    }
+
     /// Formats the time with a four-digit year.
     pub fn isoformat(self) -> String {
         self.format(4)

@@ -1,0 +1,33 @@
+{"files": [
+    {"write": "p/lib/node_modules/@openai/codex/package.json", "text": "{\"name\": \"@openai/codex\", \"optionalDependencies\": {\"@openai/codex-linux-x64\": \"1\"}}"},
+    {"write": "p/lib/node_modules/@openai/codex/bin/codex.js", "text": "#!/usr/bin/env node\n// launcher\n", "mode": "755"},
+    {"link": "p/bin/codex", "to": "../lib/node_modules/@openai/codex/bin/codex.js"},
+    {"dir": "sys"},
+    {"dir": "sys/usr"},
+    {"write": "py/bin/python3", "text": "", "mode": "755"},
+    {"dir": "opt"},
+    {"dir": "opt/controller"},
+    {"dir": "layers"},
+    {"write": "op/codex/auth.json", "text": "{\"token\": \"secret\"}", "mode": "600"}
+], "given": {"operator": "$root/op/codex", "binary": "$root/p/bin/codex", "tag": "t1", "launch": {}, "system_dir": "$root/layers", "python": "$root/py/bin/python3", "prefixes": ["$root/py", "$root/py"], "package_parent": "$root/opt", "inherited": {}, "real_home": "$root/op", "system_dirs": ["$root/sys/usr", "$root/opt/controller"], "root": "$root/rt"}, "calls": [
+    ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf '%s' 'build/\n*.pyc\n!keep\nnotes.log\n' > .gitignore; echo 'print(1)' > src/app.py; echo '#!/bin/sh' > tool.sh; chmod 755 tool.sh; ln -s src link;  git add -A -f; git commit -q -m one; git rev-parse HEAD"],
+    ["capture_candidate", "c", "$root/repo", "HEAD"],
+    ["build_bridge", "b", "c", "item-1", {"job": "job1"}],
+    ["sh", "cd rt/functional/job1; find . -path ./tree/.git -prune -o -path ./scratch/origin.git -prune -o -path ./check.git -prune -o -printf '%P %y %m %l\\n' | LC_ALL=C sort"],
+    ["sh", "cat rt/functional/job1/ITEM; cat rt/functional/job1/tree/src/app.py; cd rt/functional/job1; git -C tree remote get-url origin; git -C tree status --porcelain; git -C tree rev-parse HEAD; git -C tree branch; git -C scratch/origin.git for-each-ref; git -C check.git rev-parse --is-bare-repository; tail -n 2 tree/.git/info/exclude"],
+    ["bridge_bound", "b"],
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["kept_sandboxes", "$root/rt", "other"],
+    ["bridge_prompt", "b", [["flow-1", "A", "Run the version command."], ["flow-2", "B", "Run the build."]], 900],
+    ["build_bridge", "b2", "c", "item \u00e9", {"job": "job2", "launch": {"model": "m", "effort": "low"}, "root": "$root/rt2", "extra": ["$root/opt"]}],
+    ["sh", "cat rt2/functional/job2/ITEM || true"],
+    ["bridge_bound", "b2"],
+    ["sh", "mkdir -p plain/src plain/docs; cd plain; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf '%s' '' > .gitignore; echo 'print(1)' > src/app.py; echo '#!/bin/sh' > tool.sh; chmod 755 tool.sh; ln -s src link;  git add -A -f; git commit -q -m one; git rev-parse HEAD"],
+    ["capture_candidate", "p", "$root/plain", "HEAD"],
+    ["build_bridge", "b3", "p", "item-1", {"job": "job3"}],
+    ["bridge_prompt", "b3", [["flow-1", "A", "Run."]], 5],
+    ["bridge_bound", "b3"],
+    ["remove_sandbox", "$root/rt", "job1"],
+    ["kept_sandboxes", "$root/rt", "item-1"],
+    ["sh", "ls rt/functional"]
+]}

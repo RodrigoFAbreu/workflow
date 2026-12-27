@@ -1,0 +1,106 @@
+== ["sh", "mkdir repo; cd repo; git init -q -b main; echo a > a.txt; git add -A; git commit -q -m init"]
+ok ""
+== ["snapshot", "0", "repo", {"exclude": ["run/review-x"]}]
+ok {"head": "97b99df035c71905ce057a595d1666d8d07ad82b", "status": "", "refs": "refs/heads/main 97b99df035c71905ce057a595d1666d8d07ad82b\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"]}, "state_identity": null, "config": true, "feedback": null}
+== ["sh", "cd repo; mkdir -p run/review-x; echo c > run/review-x/copy"]
+ok ""
+== ["snapshot", "1", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "97b99df035c71905ce057a595d1666d8d07ad82b", "status": "", "refs": "refs/heads/main 97b99df035c71905ce057a595d1666d8d07ad82b\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "0", "1"]
+ok []
+== ["sh", "cd repo; rm -r run; echo r > r"]
+ok ""
+== ["snapshot", "2", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "97b99df035c71905ce057a595d1666d8d07ad82b", "status": "?? r\u0000", "refs": "refs/heads/main 97b99df035c71905ce057a595d1666d8d07ad82b\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "r": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "1", "2"]
+ok ["status", "file:r"]
+== ["sh", "cd repo; rm r; mkdir run; echo r > run/review-xy"]
+ok ""
+== ["snapshot", "3", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "97b99df035c71905ce057a595d1666d8d07ad82b", "status": "", "refs": "refs/heads/main 97b99df035c71905ce057a595d1666d8d07ad82b\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "2", "3"]
+ok ["status", "file:r", "file:run/review-xy"]
+== ["sh", "cd repo; mkdir run/review-x; echo c > run/review-x/copy"]
+ok ""
+== ["snapshot", "4", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "97b99df035c71905ce057a595d1666d8d07ad82b", "status": "", "refs": "refs/heads/main 97b99df035c71905ce057a595d1666d8d07ad82b\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "3", "4"]
+ok []
+== ["sh", "cd repo; rm -r run/review-x; echo c > run/review-x"]
+ok ""
+== ["snapshot", "5", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "97b99df035c71905ce057a595d1666d8d07ad82b", "status": "", "refs": "refs/heads/main 97b99df035c71905ce057a595d1666d8d07ad82b\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "4", "5"]
+ok []
+== ["sh", "cd repo; git add -A; git commit -q -m x"]
+ok ""
+== ["snapshot", "6", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "5", "6"]
+ok ["head", "refs"]
+== ["sh", "cd repo; echo d > run/review-x"]
+ok ""
+== ["snapshot", "7", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "6", "7"]
+ok []
+== ["sh", "cd repo; git mv run/review-x moved"]
+ok ""
+== ["snapshot", "8", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "RM moved\u0000run/review-x\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"a.txt": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "7", "8"]
+ok ["status", "file:moved"]
+== ["sh", "cd repo; git mv a.txt 'run/review-x'"]
+ok ""
+== ["snapshot", "9", "<ROOT>/repo", {"exclude": ["run/review-x"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000AM moved\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "8", "9"]
+ok ["status", "file:a.txt"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "10", "<ROOT>/repo", {"exclude": [""]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000AM moved\u0000M  run/review-x\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"], "run/review-x": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "9", "10"]
+ok ["status", "file:run/review-x"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "11", "<ROOT>/repo", {"exclude": ["."]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000AM moved\u0000M  run/review-x\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"], "run/review-x": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "10", "11"]
+ok []
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "12", "<ROOT>/repo", {"exclude": ["run"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000AM moved\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "11", "12"]
+ok ["status", "file:run/review-x", "file:run/review-xy"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "13", "<ROOT>/repo", {"exclude": ["run/"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000AM moved\u0000M  run/review-x\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"], "run/review-x": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "12", "13"]
+ok ["status", "file:run/review-x", "file:run/review-xy"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "14", "<ROOT>/repo", {"exclude": ["moved", "run"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "13", "14"]
+ok ["status", "file:moved", "file:run/review-x", "file:run/review-xy"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "15", "<ROOT>/repo", {"exclude": ["/"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000AM moved\u0000M  run/review-x\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"], "run/review-x": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "14", "15"]
+ok ["status", "file:moved", "file:run/review-x", "file:run/review-xy"]
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "16", "<ROOT>/repo", {"exclude": ["mov"]}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000AM moved\u0000M  run/review-x\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"], "run/review-x": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "15", "16"]
+ok []
+== ["sh", "cd repo; true"]
+ok ""
+== ["snapshot", "17", "<ROOT>/repo", {"exclude": []}]
+ok {"head": "0696a76bf5f68d1a06245990358daebd88a4e95e", "status": "D  a.txt\u0000AM moved\u0000M  run/review-x\u0000", "refs": "refs/heads/main 0696a76bf5f68d1a06245990358daebd88a4e95e\n", "files": {"moved": [2, "8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be"], "run/review-x": [2, "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"], "run/review-xy": [2, "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd"]}, "state_identity": null, "config": true, "feedback": null}
+== ["compare", "16", "17"]
+ok []

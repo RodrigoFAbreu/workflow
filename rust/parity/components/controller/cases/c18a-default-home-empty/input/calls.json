@@ -1,0 +1,18 @@
+{"env": {"HOME": ""}, "files": [
+    {"dir": "op/tools"},
+    {"dir": "run/rt/functional/job1/scratch/tmp"},
+    {"dir": "run/rt/functional/job1/codex-home/sessions"},
+    {"link": "to-run", "to": "run"},
+    {"link": "to-rt", "to": "run/rt"},
+    {"link": "to-base", "to": "run/rt/functional/job1"},
+    {"link": "to-scratch", "to": "run/rt/functional/job1/scratch/tmp"},
+    {"link": "to-home", "to": "run/rt/functional/job1/codex-home/sessions"},
+    {"link": "to-op", "to": "op"},
+    {"link": "to-top", "to": "/"},
+    {"link": "to-tools", "to": "op/tools"},
+    {"dir": "usr"},
+    {"link": "run/rt/functional/job1/scratch/out", "to": "../../../../../usr"}
+], "calls": [
+    ["check_roots", ["$root/run/rt", "job1"], ["$root/op"], null],
+    ["check_roots", ["$root/run/rt", "job1"], ["/"], null]
+]}

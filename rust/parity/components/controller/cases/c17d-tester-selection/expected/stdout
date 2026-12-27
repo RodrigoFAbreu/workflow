@@ -1,0 +1,55 @@
+== ["sh", "PATH=/usr/local/bin:/usr/bin:/bin; export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n#
+ok ""
+== ["sh", "PATH=/usr/local/bin:/usr/bin:/bin; mkdir rt"]
+ok ""
+== ["claude_selection_error", "<ROOT>/none", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the reviewer binary '<ROOT>/none' cannot be resolved", "evidence": {"cause": "no_binary"}}
+== ["claude_selection_error", "<ROOT>/cbin/claude", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/cbin/claude (sha256 f44935b2bfb4e62c063105228641e22d092d4acbc632a0924eca3255f51947fb) is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"cause": "enforcement", "claude": "<ROOT>/cbin/claude", "sha256": "f44935b2bfb4e62c063105228641e22d092d4acbc632a0924eca3255f51947fb"}}
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/cbin/claude (sha256 f44935b2bfb4e62c063105228641e22d092d4acbc632a0924eca3255f51947fb) is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"cause": "enforcement", "claude": "<ROOT>/cbin/claude", "sha256": "f44935b2bfb4e62c063105228641e22d092d4acbc632a0924eca3255f51947fb"}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["claude_selection_error", "native", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/tbin/native (sha256 f79b7207574b07fb75117b6e7ea48288772cbc51407a31c08d4908369fd4eee4) is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"cause": "enforcement", "claude": "<ROOT>/tbin/native", "sha256": "f79b7207574b07fb75117b6e7ea48288772cbc51407a31c08d4908369fd4eee4"}}
+== ["sh", "PATH=/usr/local/bin:/usr/bin:/bin; printf '%s' '{\"schema_version\": 1, \"builds\": {\"f79b7207574b07fb75117b6e7ea48288772cbc51407a31c08d4908369fd4eee4\": {\"version\": \"2.1.296 (Claude Code)\"}}}' > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json; ln -s native tbin
+ok ""
+== ["claude_selection_error", "native", "<ROOT>/rt"]
+ok null
+== ["claude_selection_error", "link", "<ROOT>/rt"]
+ok null
+== ["sh", "PATH=/usr/local/bin:/usr/bin:/bin; echo x > rt/verified-claude-builds.json"]
+ok ""
+== ["claude_selection_error", "native", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/tbin/native (sha256 f79b7207574b07fb75117b6e7ea48288772cbc51407a31c08d4908369fd4eee4) is not one. Run `workflow-controller verify-claude` to check this build and admit it. Note: verified-claude-builds.json was ignored: it is not valid JSON (Expecting value: line 1 column 1 (char 0))", "evidence": {"cause": "enforcement", "claude": "<ROOT>/tbin/native", "sha256": "f79b7207574b07fb75117b6e7ea48288772cbc51407a31c08d4908369fd4eee4"}}
+== ["sh", "PATH=/usr/local/bin:/usr/bin:/bin; mv tbin/bwrap ."]
+ok ""
+== ["claude_selection_error", "<ROOT>/cbin/claude", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox needs bwrap on PATH, which is not installed", "evidence": {"cause": "enforcement", "missing": ["bwrap"]}}
+== ["launch_functional", {"job_id": "x", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-1", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<ROOT>/etc", "inheri
+ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox needs bwrap on PATH, which is not installed", "evidence": {"cause": "enforcement", "missing": ["bwrap"]}}}, called back 0
+  outcome: "failed"
+  breach: []
+  unbound: []
+  fake_calls: {}
+  output_dir: null
+  sandbox: null
+  keep: false
+  credentials: null
+  detail: null
+  readings: []
+  first_readings: []
+== ["sh", "PATH=/usr/local/bin:/usr/bin:/bin; mv bwrap tbin; mv tbin/socat .; ls rt"]
+ok "verified-claude-builds.json"
+ok ""
+== ["claude_selection_error", "native", "<ROOT>/rt"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox needs socat on PATH, which is not installed", "evidence": {"cause": "enforcement", "missing": ["socat"]}}

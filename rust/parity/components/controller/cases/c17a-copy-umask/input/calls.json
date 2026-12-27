@@ -1,0 +1,5 @@
+{"umask": "077", "calls": [
+    ["sh", "mkdir r; cd r; echo 1 > a; echo 2 > b; chmod 666 a; chmod 400 b; mkdir d; chmod 755 d"],
+    ["build_copy", "r", "rt", "u"],
+    ["sh", "find rt -path '*/.git' -prune -o -printf '%P %y %m\\n' | LC_ALL=C sort"]
+]}

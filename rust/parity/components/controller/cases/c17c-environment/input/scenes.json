@@ -1,0 +1,20 @@
+{
+  "digest": false,
+  "scenes": [
+    {"id":"allowlist","calls":[{"environ":{"HOME":"/h","CODEX_HOME":"/c","SECRET":"x","OPENAI_API_KEY":"k","PATH":"/bad","TMPDIR":"/t","LC_ALL":"bad","WORKFLOW_CONTROLLER_OWNERSHIP":"outer"}}]},
+    {"id":"empty-env","calls":[{"environ":{}}]},
+    {"id":"empty-values","calls":[{"environ":{"HOME":"","CODEX_HOME":"","WORKFLOW_CONTROLLER_OWNERSHIP":""}}]},
+    {"id":"from-process","calls":[{"environ":null}]},
+    {"id":"unique-tags","calls":[{"environ":{"WORKFLOW_CONTROLLER_OWNERSHIP":"first:second"}},{"environ":{"WORKFLOW_CONTROLLER_OWNERSHIP":"first:second"},"now":"2026-11-17T12:00:00Z"}]},
+    {"id":"interpreter","setup":[{"path":"bin/codex","data":"#!/fake interpreter\n"}],"calls":[{}]},
+    {"id":"interpreter-other-dir","setup":[{"path":"bin/codex","data":"#!/some/interpreter/node --flag\n"}],"calls":[{}]},
+    {"id":"interpreter-env","setup":[{"path":"bin/codex","data":"#!/usr/bin/env node\n"}],"calls":[{}]},
+    {"id":"interpreter-bare-env","setup":[{"path":"bin/codex","data":"#!/usr/bin/env\n"}],"calls":[{}]},
+    {"id":"interpreter-dedup","setup":[{"path":"bin/codex","data":"#!scenes/interpreter-dedup/bin/node\n"}],"calls":[{"resolve":{"binary":"scenes/interpreter-dedup/bin/codex"}}]},
+    {"id":"interpreter-symlink","setup":[{"path":"bin/codex","link":"../real/launcher"},{"path":"real/launcher","data":"#!/some/interpreter/node\n"}],"calls":[{}]},
+    {"id":"interpreter-resolved-first","setup":[{"path":"bin/codex","data":"#!/some/interpreter/node\n"}],"calls":[{"resolve":{"binary":"scenes/interpreter-resolved-first/absent/../bin/codex"}}]},
+    {"id":"interpreter-relative","calls":[{"resolve":{"binary":"codex"}}]},
+    {"id":"no-interpreter","setup":[{"path":"bin/codex","data":"#!\n"}],"calls":[{}]},
+    {"id":"binary-no-shebang","setup":[{"path":"bin/codex","data":{"hex":"7fff00"}}],"calls":[{}]}
+  ]
+}

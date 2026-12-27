@@ -1,0 +1,95 @@
+[
+  {
+    "id": "first-matching-answer",
+    "compose_only": true,
+    "script": {
+      "app-server": {
+        "stdout": "invalid\n[]\n{\"id\":1,\"result\":{}}\n{\"id\":\"2\",\"result\":{}}\n{\"id\":2.0,\"result\":{\"config\":{},\"origins\":{},\"layers\":[]}}\n{\"id\":2,\"error\":\"second\"}"
+      }
+    }
+  },
+  {
+    "id": "stderr-tail-on-exit",
+    "compose_only": true,
+    "script": {
+      "app-server": {
+        "exit": 2,
+        "stderr": " \u001céééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé끝🎯 \r\n",
+        "stdout": "{\"id\":2,\"result\":{\"config\":{},\"origins\":{},\"layers\":[]}}\n"
+      }
+    }
+  },
+  {
+    "id": "missing-answer",
+    "compose_only": true,
+    "script": {
+      "app-server": {
+        "stdout": "{\"id\":1,\"result\":{}}\n",
+        "stderr": {
+          "hex": "20626164ff2020"
+        }
+      }
+    }
+  },
+  {
+    "id": "error-answer",
+    "compose_only": true,
+    "script": {
+      "app-server": {
+        "stdout": "{\"id\":2,\"error\":{\"message\":\"no\"}}\n"
+      }
+    }
+  },
+  {
+    "id": "error-value-tail",
+    "compose_only": true,
+    "script": {
+      "app-server": {
+        "stdout": "{\"id\":2,\"error\":{\"message\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"}}\n"
+      }
+    }
+  },
+  {
+    "id": "non-object-result",
+    "compose_only": true,
+    "script": {
+      "app-server": {
+        "stdout": "{\"id\":2,\"result\":[]}\n"
+      }
+    }
+  },
+  {
+    "id": "exit-before-inference",
+    "providers": [
+      "codex"
+    ],
+    "fake": {
+      "app-server": {
+        "exit": 2,
+        "stderr": "boom"
+      }
+    }
+  },
+  {
+    "id": "no-answer-before-inference",
+    "providers": [
+      "codex"
+    ],
+    "script": {
+      "app-server": {
+        "stdout": "{\"id\":1,\"result\":{}}\n"
+      }
+    }
+  },
+  {
+    "id": "error-before-inference",
+    "providers": [
+      "codex"
+    ],
+    "script": {
+      "app-server": {
+        "stdout": "{\"id\":2,\"error\":{\"message\":\"no\"}}\n"
+      }
+    }
+  }
+]

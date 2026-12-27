@@ -1,0 +1,10 @@
+{
+  "digest": false,
+  "scenes": [
+    {"id":"listed-surrogate","calls":[{"run":{"stdout":"{\"models\":[{\"slug\":\"\\ud800\",\"visibility\":\"list\"}]}"}}]},
+    {"id":"rejected-surrogate-slug","calls":[{"run":{"stdout":"{\"models\":[{\"slug\":\"-\\udfff\",\"visibility\":\"list\"}]}"}}]},
+    {"id":"ignored-surrogate","calls":[{"run":{"stdout":"{\"models\":[{\"slug\":\"kept\",\"visibility\":\"list\"},{\"slug\":\"\\udbff\",\"visibility\":\"hide\"}]}"}}]},
+    {"id":"cached-surrogate","setup":[{"path":"runtime/model-catalog/codex.json","data":"{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"\\ud800\"]}"}],"calls":[{"allow_run":false}]},
+    {"id":"ignored-cache-field","setup":[{"path":"runtime/model-catalog/codex.json","data":"{\"schema_version\":1,\"fetched_at\":\"2026-11-16T11:00:00Z\",\"models\":[\"cached-model\"],\"extra\":\"\\ud800\"}"}],"calls":[{"allow_run":false}]}
+  ]
+}

@@ -1,0 +1,668 @@
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file:///"]
+ok "/"
+== ["file_url_path", "file:///a/b"]
+ok "/a/b"
+== ["file_url_path", "file://host/a"]
+ok "/a"
+== ["file_url_path", "file://host"]
+raised "OSError: the origin file://host names no absolute path"
+== ["file_url_path", "file:///a%20b"]
+ok "/a b"
+== ["file_url_path", "file:///a%2Fb"]
+ok "/a/b"
+== ["file_url_path", "file:///%2e%2e/x"]
+ok "/../x"
+== ["file_url_path", "file:///a%00b"]
+raised "OSError: the origin file:///a%00b names a path with a NUL byte"
+== ["file_url_path", "file:///a%"]
+ok "/a%"
+== ["file_url_path", "file:///a%zz%4"]
+ok "/a%zz%4"
+== ["file_url_path", "file:///%ff%fe"]
+ok "/\ufffd\ufffd"
+== ["file_url_path", "file:///%C3%A9"]
+ok "/\u00e9"
+== ["file_url_path", "file:///\u00e9%C3"]
+ok "/\u00e9\ufffd"
+== ["file_url_path", "file:////a//b/./c/"]
+ok "//a/b/c"
+== ["file_url_path", "file://%2Fx"]
+ok "/x"
+== ["file_url_path", "file:///a?b#c"]
+ok "/a?b#c"
+== ["file_url_path", "file:///a+b"]
+ok "/a+b"
+== ["file_url_path", "file://user@h:1/p"]
+ok "/p"
+== ["file_url_path", "file:/"]
+raised "OSError: the origin file:/ names no absolute path"
+== ["file_url_path", ""]
+raised "OSError: the origin  names no absolute path"
+== ["file_url_path", "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9/x"]
+ok "/x"
+== ["file_url_path", "file:///%E2%82"]
+ok "/\ufffd"
+== ["file_url_path", "file:///%f0%9f%98%80%"]
+ok "/\ud83d\ude00%"
+== ["file_url_path", "file:///a/../b"]
+ok "/a/../b"
+== ["file_url_path", "file:///%C3x%A9"]
+ok "/\ufffdx\ufffd"
+== ["file_url_path", "file://.%e2%82%ac+b"]
+raised "OSError: the origin file://.%e2%82%ac+b names no absolute path"
+== ["file_url_path", "file://%C3/h+"]
+ok "/h+"
+== ["file_url_path", "file://aa%2F  %e2%82%ac"]
+ok "/  \u20ac"
+== ["file_url_path", "file://hh%F0%9F%2F%2F"]
+ok "//"
+== ["file_url_path", "file://+%//%A9%A9\u00e9%e2%82%ac%F0%9F"]
+ok "//\ufffd\ufffd\u00e9\u20ac\ufffd"
+== ["file_url_path", "file://%2%h%41%%2Fa//"]
+ok "/a"
+== ["file_url_path", "file://%C3%C3a%F0%9F .."]
+raised "OSError: the origin file://%C3%C3a%F0%9F .. names no absolute path"
+== ["file_url_path", "file://.%41%F0%9Fb%41%2F%41"]
+ok "/A"
+== ["file_url_path", "file://///\u00e9"]
+ok "/\u00e9"
+== ["file_url_path", "file:////%C3//%41a%"]
+ok "//\ufffd/Aa%"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%41//"]
+ok "//"
+== ["file_url_path", "file://.%41%41"]
+raised "OSError: the origin file://.%41%41 names no absolute path"
+== ["file_url_path", "file://%A9..%2../%F0%9F."]
+ok "/\ufffd."
+== ["file_url_path", "file://h%41%2F%e2%82%ac.a"]
+ok "/\u20ac.a"
+== ["file_url_path", "file://///\u00e9%e2%82%ac\u00e9ah"]
+ok "/\u00e9\u20ac\u00e9ah"
+== ["file_url_path", "file://%41.%A9%2%%%F0%9Fa"]
+raised "OSError: the origin file://%41.%A9%2%%%F0%9Fa names no absolute path"
+== ["file_url_path", "file://%h. "]
+raised "OSError: the origin file://%h.  names no absolute path"
+== ["file_url_path", "file://.+"]
+raised "OSError: the origin file://.+ names no absolute path"
+== ["file_url_path", "file:// .%2F%%2F%2"]
+ok "/%/%2"
+== ["file_url_path", "file://%e2%82%ac%e2%82%ac"]
+raised "OSError: the origin file://%e2%82%ac%e2%82%ac names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%2"]
+raised "OSError: the origin file://%2 names no absolute path"
+== ["file_url_path", "file://%00//%C3//%41"]
+raised "OSError: the origin file://%00//%C3//%41 names a path with a NUL byte"
+== ["file_url_path", "file://%e2%82%ac%2%e2%82%ac"]
+raised "OSError: the origin file://%e2%82%ac%2%e2%82%ac names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://b%41\u00e9a//%2F//"]
+ok "/"
+== ["file_url_path", "file://\u00e9%e2%82%ac%2F /"]
+ok "/ "
+== ["file_url_path", "file:////%2Fb//%F0%9F..%A9a"]
+ok "/b/\ufffd..\ufffda"
+== ["file_url_path", "file://%A9%2.+%//"]
+ok "//"
+== ["file_url_path", "file://%e2%82%ac/bb%e2%82%ac%e2%82%ac%41"]
+ok "/bb\u20ac\u20acA"
+== ["file_url_path", "file:///%41%2%%e2%82%ac%.a"]
+ok "/A%2%\u20ac%.a"
+== ["file_url_path", "file://a%A9///b.%2"]
+ok "/b.%2"
+== ["file_url_path", "file://h%2"]
+raised "OSError: the origin file://h%2 names no absolute path"
+== ["file_url_path", "file:///..///"]
+ok "/.."
+== ["file_url_path", "file:///+"]
+ok "/+"
+== ["file_url_path", "file:////h\u00e9ab%%2%"]
+ok "//h\u00e9ab%%2%"
+== ["file_url_path", "file://b+b%A9%%2"]
+raised "OSError: the origin file://b+b%A9%%2 names no absolute path"
+== ["file_url_path", "file:// "]
+raised "OSError: the origin file://  names no absolute path"
+== ["file_url_path", "file://+"]
+raised "OSError: the origin file://+ names no absolute path"
+== ["file_url_path", "file://%%2//%2F%C3%"]
+ok "/\ufffd%"
+== ["file_url_path", "file://%2 "]
+raised "OSError: the origin file://%2  names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%2F%A9b\u00e9//%.."]
+ok "/\ufffdb\u00e9/%.."
+== ["file_url_path", "file:///.\u00e9%\u00e9%2"]
+ok "/.\u00e9%\u00e9%2"
+== ["file_url_path", "file://+%41+%2F..%2"]
+ok "/..%2"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%41ha.%"]
+raised "OSError: the origin file://%41ha.% names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file:// %C3+"]
+raised "OSError: the origin file:// %C3+ names no absolute path"
+== ["file_url_path", "file://b%2F%2\u00e9"]
+ok "/%2\u00e9"
+== ["file_url_path", "file://%41//a\u00e9%%2"]
+ok "//a\u00e9%%2"
+== ["file_url_path", "file:////"]
+ok "//"
+== ["file_url_path", "file://  %F0%9Fb"]
+raised "OSError: the origin file://  %F0%9Fb names no absolute path"
+== ["file_url_path", "file://%e2%82%aca%2Fa%41a"]
+ok "/aAa"
+== ["file_url_path", "file:// %F0%9F"]
+raised "OSError: the origin file:// %F0%9F names no absolute path"
+== ["file_url_path", "file://%2b%A9"]
+raised "OSError: the origin file://%2b%A9 names no absolute path"
+== ["file_url_path", "file://h/%A9"]
+ok "/\ufffd"
+== ["file_url_path", "file://%2F//b%00/%%A9"]
+raised "OSError: the origin file://%2F//b%00/%%A9 names a path with a NUL byte"
+== ["file_url_path", "file://%C3/"]
+ok "/"
+== ["file_url_path", "file:////%2Fba"]
+ok "/ba"
+== ["file_url_path", "file://./a/\u00e9.%C3%2"]
+ok "/a/\u00e9.\ufffd%2"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%"]
+raised "OSError: the origin file://% names no absolute path"
+== ["file_url_path", "file://%2"]
+raised "OSError: the origin file://%2 names no absolute path"
+== ["file_url_path", "file://%F0%9F"]
+raised "OSError: the origin file://%F0%9F names no absolute path"
+== ["file_url_path", "file://ha%41/h/%C3a"]
+ok "/h/\ufffda"
+== ["file_url_path", "file://++%2F.%e2%82%ac"]
+ok "/.\u20ac"
+== ["file_url_path", "file://%e2%82%ac%C3a\u00e9.."]
+raised "OSError: the origin file://%e2%82%ac%C3a\u00e9.. names no absolute path"
+== ["file_url_path", "file://%C3+%00%%F0%9Fa"]
+raised "OSError: the origin file://%C3+%00%%F0%9Fa names a path with a NUL byte"
+== ["file_url_path", "file://..+%C3%2F..+%2F"]
+ok "/..+"
+== ["file_url_path", "file://%2%2F "]
+ok "/ "
+== ["file_url_path", "file://..%00//b%2/%41"]
+raised "OSError: the origin file://..%00//b%2/%41 names a path with a NUL byte"
+== ["file_url_path", "file://%41%F0%9F%F0%9F%F0%9F%41\u00e9%C3"]
+raised "OSError: the origin file://%41%F0%9F%F0%9F%F0%9F%41\u00e9%C3 names no absolute path"
+== ["file_url_path", "file://%e2%82%acb%F0%9F%C3%2F"]
+ok "/"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://.b%\u00e9%"]
+raised "OSError: the origin file://.b%\u00e9% names no absolute path"
+== ["file_url_path", "file://%2%F0%9F%e2%82%ac"]
+raised "OSError: the origin file://%2%F0%9F%e2%82%ac names no absolute path"
+== ["file_url_path", "file://h%C3//%A9"]
+ok "//\ufffd"
+== ["file_url_path", "file://%2F....//%2Fh.."]
+ok "/..../h.."
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%2F//h.."]
+ok "/h.."
+== ["file_url_path", "file:// %A9b%2"]
+raised "OSError: the origin file:// %A9b%2 names no absolute path"
+== ["file_url_path", "file://..%// ..+"]
+ok "// ..+"
+== ["file_url_path", "file://%2F"]
+ok "/"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%C3%2%e2%82%ac%C3%///"]
+ok "/"
+== ["file_url_path", "file:// .//"]
+ok "//"
+== ["file_url_path", "file:// a"]
+raised "OSError: the origin file:// a names no absolute path"
+== ["file_url_path", "file:///"]
+ok "/"
+== ["file_url_path", "file://%00 %41\u00e9%C3 /.."]
+raised "OSError: the origin file://%00 %41\u00e9%C3 /.. names a path with a NUL byte"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://+/+%F0%9F%41%2.."]
+ok "/+\ufffdA%2.."
+== ["file_url_path", "file://%F0%9F\u00e9a%41..b"]
+raised "OSError: the origin file://%F0%9F\u00e9a%41..b names no absolute path"
+== ["file_url_path", "file://%2F%e2%82%ac%A9"]
+ok "/\u20ac\ufffd"
+== ["file_url_path", "file://a%F0%9Fh %C3a%41"]
+raised "OSError: the origin file://a%F0%9Fh %C3a%41 names no absolute path"
+== ["file_url_path", "file://.//.%F0%9F%2h"]
+ok "//.\ufffd%2h"
+== ["file_url_path", "file://\u00e9"]
+raised "OSError: the origin file://\u00e9 names no absolute path"
+== ["file_url_path", "file://h %F0%9F%C3"]
+raised "OSError: the origin file://h %F0%9F%C3 names no absolute path"
+== ["file_url_path", "file://..%C3%C3%A9%F0%9Fa%"]
+raised "OSError: the origin file://..%C3%C3%A9%F0%9Fa% names no absolute path"
+== ["file_url_path", "file://%e2%82%ac."]
+raised "OSError: the origin file://%e2%82%ac. names no absolute path"
+== ["file_url_path", "file://%F0%9F%2 %C3//"]
+ok "//"
+== ["file_url_path", "file://.//%e2%82%ac+"]
+ok "//\u20ac+"
+== ["file_url_path", "file://a\u00e9\u00e9/"]
+ok "/"
+== ["file_url_path", "file://a%C3%2F"]
+ok "/"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%F0%9F%2F%e2%82%ac// h..\u00e9"]
+ok "/\u20ac/ h..\u00e9"
+== ["file_url_path", "file://..a% "]
+raised "OSError: the origin file://..a%  names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%41%F0%9F%A9+%41"]
+raised "OSError: the origin file://%41%F0%9F%A9+%41 names no absolute path"
+== ["file_url_path", "file:////%e2%82%ac"]
+ok "//\u20ac"
+== ["file_url_path", "file://%2F +//b %41"]
+ok "/ +/b A"
+== ["file_url_path", "file://%2%%F0%9F%2F%F0%9F..%41%C3"]
+ok "/\ufffd..A\ufffd"
+== ["file_url_path", "file://%"]
+raised "OSError: the origin file://% names no absolute path"
+== ["file_url_path", "file:///+%A9%A9%e2%82%ac.."]
+ok "/+\ufffd\ufffd\u20ac.."
+== ["file_url_path", "file://%A9%2F"]
+ok "/"
+== ["file_url_path", "file:// %e2%82%ac/%e2%82%ac%A9/%%"]
+ok "/\u20ac\ufffd/%%"
+== ["file_url_path", "file://..%e2%82%ac\u00e9%C3%00"]
+raised "OSError: the origin file://..%e2%82%ac\u00e9%C3%00 names a path with a NUL byte"
+== ["file_url_path", "file:// /%%C3//%%2."]
+ok "/%\ufffd/%%2."
+== ["file_url_path", "file://..%41%2/%2F"]
+ok "//"
+== ["file_url_path", "file://%2F%F0%9F"]
+ok "/\ufffd"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%A9"]
+raised "OSError: the origin file://%A9 names no absolute path"
+== ["file_url_path", "file:////.."]
+ok "//.."
+== ["file_url_path", "file://.%..%2Fh"]
+ok "/h"
+== ["file_url_path", "file://\u00e9\u00e9%C3++"]
+raised "OSError: the origin file://\u00e9\u00e9%C3++ names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%41%2"]
+raised "OSError: the origin file://%41%2 names no absolute path"
+== ["file_url_path", "file://%2F%F0%9F"]
+ok "/\ufffd"
+== ["file_url_path", "file://%"]
+raised "OSError: the origin file://% names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://+%2%2"]
+raised "OSError: the origin file://+%2%2 names no absolute path"
+== ["file_url_path", "file://%2F%e2%82%aca\u00e9h//"]
+ok "/\u20aca\u00e9h"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://hhh%2.."]
+raised "OSError: the origin file://hhh%2.. names no absolute path"
+== ["file_url_path", "file://\u00e9%e2%82%ac....//"]
+ok "//"
+== ["file_url_path", "file:///%/"]
+ok "/%"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file:// "]
+raised "OSError: the origin file://  names no absolute path"
+== ["file_url_path", "file://%41%A9"]
+raised "OSError: the origin file://%41%A9 names no absolute path"
+== ["file_url_path", "file://+%41%C3%C3/%e2%82%ac/"]
+ok "/\u20ac"
+== ["file_url_path", "file://a%2F%A9+a+.. "]
+ok "/\ufffd+a+.. "
+== ["file_url_path", "file://%41h %"]
+raised "OSError: the origin file://%41h % names no absolute path"
+== ["file_url_path", "file://hh/%2F"]
+ok "//"
+== ["file_url_path", "file://.%2"]
+raised "OSError: the origin file://.%2 names no absolute path"
+== ["file_url_path", "file://+%e2%82%ac%41%C3%41a"]
+raised "OSError: the origin file://+%e2%82%ac%41%C3%41a names no absolute path"
+== ["file_url_path", "file://b%C3\u00e9/%F0%9F"]
+ok "/\ufffd"
+== ["file_url_path", "file:////+/ .."]
+ok "//+/ .."
+== ["file_url_path", "file://// %F0%9F..%e2%82%ac."]
+ok "// \ufffd..\u20ac."
+== ["file_url_path", "file://.%2.h%2/\u00e9"]
+ok "/\u00e9"
+== ["file_url_path", "file://%2+h."]
+raised "OSError: the origin file://%2+h. names no absolute path"
+== ["file_url_path", "file:///%C3%41%A9//+"]
+ok "/\ufffdA\ufffd/+"
+== ["file_url_path", "file:// %41%"]
+raised "OSError: the origin file:// %41% names no absolute path"
+== ["file_url_path", "file://%A9"]
+raised "OSError: the origin file://%A9 names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%F0%9F%C3%+%e2%82%ac"]
+raised "OSError: the origin file://%F0%9F%C3%+%e2%82%ac names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://..%C3\u00e9\u00e9%A9h%C3"]
+raised "OSError: the origin file://..%C3\u00e9\u00e9%A9h%C3 names no absolute path"
+== ["file_url_path", "file:///%2F..%41"]
+ok "//..A"
+== ["file_url_path", "file://%A9"]
+raised "OSError: the origin file://%A9 names no absolute path"
+== ["file_url_path", "file://%2F/%e2%82%ac%e2%82%ac"]
+ok "//\u20ac\u20ac"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%2Fh"]
+ok "/h"
+== ["file_url_path", "file://\u00e9../%2"]
+ok "/%2"
+== ["file_url_path", "file:////%C3%00"]
+raised "OSError: the origin file:////%C3%00 names a path with a NUL byte"
+== ["file_url_path", "file://%2%F0%9F%e2%82%ac%++%F0%9F%"]
+raised "OSError: the origin file://%2%F0%9F%e2%82%ac%++%F0%9F% names no absolute path"
+== ["file_url_path", "file://  h"]
+raised "OSError: the origin file://  h names no absolute path"
+== ["file_url_path", "file://.%2%./%2"]
+ok "/%2"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://% %C3%a//"]
+ok "//"
+== ["file_url_path", "file://\u00e9%A9....\u00e9\u00e9\u00e9+"]
+raised "OSError: the origin file://\u00e9%A9....\u00e9\u00e9\u00e9+ names no absolute path"
+== ["file_url_path", "file://%F0%9F%A9%2F%e2%82%ac.  .."]
+ok "/\u20ac.  .."
+== ["file_url_path", "file://..+%2.+"]
+raised "OSError: the origin file://..+%2.+ names no absolute path"
+== ["file_url_path", "file:/// \u00e9a"]
+ok "/ \u00e9a"
+== ["file_url_path", "file:///."]
+ok "/"
+== ["file_url_path", "file://%2F%F0%9F%2F+%41"]
+ok "/\ufffd/+A"
+== ["file_url_path", "file:// %41%2%2F%2"]
+ok "/%2"
+== ["file_url_path", "file://%e2%82%ac/"]
+ok "/"
+== ["file_url_path", "file://\u00e9%F0%9Fh\u00e9%2%e2%82%ac//"]
+ok "//"
+== ["file_url_path", "file://%41/+/h"]
+ok "/+/h"
+== ["file_url_path", "file://.. "]
+raised "OSError: the origin file://..  names no absolute path"
+== ["file_url_path", "file://%F0%9F%F0%9F//"]
+ok "//"
+== ["file_url_path", "file:// //%2Fa%2"]
+ok "/a%2"
+== ["file_url_path", "file://// %%2%2%"]
+ok "// %%2%2%"
+== ["file_url_path", "file://b"]
+raised "OSError: the origin file://b names no absolute path"
+== ["file_url_path", "file://%2F%2F%41%2F%C3a"]
+ok "//A/\ufffda"
+== ["file_url_path", "file://%41"]
+raised "OSError: the origin file://%41 names no absolute path"
+== ["file_url_path", "file://+"]
+raised "OSError: the origin file://+ names no absolute path"
+== ["file_url_path", "file://%e2%82%ac/%F0%9Fh//a/"]
+ok "/\ufffdh/a"
+== ["file_url_path", "file://////  "]
+ok "/  "
+== ["file_url_path", "file://%F0%9F%A9\u00e9%2%e2%82%ac"]
+raised "OSError: the origin file://%F0%9F%A9\u00e9%2%e2%82%ac names no absolute path"
+== ["file_url_path", "file:///.%F0%9F"]
+ok "/.\ufffd"
+== ["file_url_path", "file://%2F%A9%41///\u00e9%2F%C3"]
+ok "/\ufffdA/\u00e9/\ufffd"
+== ["file_url_path", "file://."]
+raised "OSError: the origin file://. names no absolute path"
+== ["file_url_path", "file://%2F ////"]
+ok "/ "
+== ["file_url_path", "file://.%00%A9.a.."]
+raised "OSError: the origin file://.%00%A9.a.. names a path with a NUL byte"
+== ["file_url_path", "file://%F0%9Fh//\u00e9\u00e9"]
+ok "//\u00e9\u00e9"
+== ["file_url_path", "file://%2F.%41%2%C3"]
+ok "/.A%2\ufffd"
+== ["file_url_path", "file://   //"]
+ok "//"
+== ["file_url_path", "file:///%41%41\u00e9"]
+ok "/AA\u00e9"
+== ["file_url_path", "file://\u00e9%A9%F0%9Fb%2a"]
+raised "OSError: the origin file://\u00e9%A9%F0%9Fb%2a names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://a%2%2%e2%82%ac %41\u00e9%A9"]
+raised "OSError: the origin file://a%2%2%e2%82%ac %41\u00e9%A9 names no absolute path"
+== ["file_url_path", "file://.. \u00e9.."]
+raised "OSError: the origin file://.. \u00e9.. names no absolute path"
+== ["file_url_path", "file://.+"]
+raised "OSError: the origin file://.+ names no absolute path"
+== ["file_url_path", "file://%A9"]
+raised "OSError: the origin file://%A9 names no absolute path"
+== ["file_url_path", "file://+%2b%A9/"]
+ok "/"
+== ["file_url_path", "file://%2F/h%A9%2%e2%82%ac/"]
+ok "//h\ufffd%2\u20ac"
+== ["file_url_path", "file://%e2%82%acb%41%e2%82%ac"]
+raised "OSError: the origin file://%e2%82%acb%41%e2%82%ac names no absolute path"
+== ["file_url_path", "file://%%2..%F0%9F "]
+raised "OSError: the origin file://%%2..%F0%9F  names no absolute path"
+== ["file_url_path", "file://\u00e9%F0%9Fb.%F0%9F %"]
+raised "OSError: the origin file://\u00e9%F0%9Fb.%F0%9F % names no absolute path"
+== ["file_url_path", "file://+"]
+raised "OSError: the origin file://+ names no absolute path"
+== ["file_url_path", "file://\u00e9.+/+hh"]
+ok "/+hh"
+== ["file_url_path", "file://+%2Fab\u00e9%e2%82%ac"]
+ok "/ab\u00e9\u20ac"
+== ["file_url_path", "file://%2.////"]
+ok "/"
+== ["file_url_path", "file://%F0%9F.%2F\u00e9//%F0%9F"]
+ok "/\u00e9/\ufffd"
+== ["file_url_path", "file:////%F0%9F.a%41"]
+ok "//\ufffd.aA"
+== ["file_url_path", "file://\u00e9+"]
+raised "OSError: the origin file://\u00e9+ names no absolute path"
+== ["file_url_path", "file://\u00e9"]
+raised "OSError: the origin file://\u00e9 names no absolute path"
+== ["file_url_path", "file://%A9"]
+raised "OSError: the origin file://%A9 names no absolute path"
+== ["file_url_path", "file://+h\u00e9%F0%9F\u00e9%F0%9F%2h"]
+raised "OSError: the origin file://+h\u00e9%F0%9F\u00e9%F0%9F%2h names no absolute path"
+== ["file_url_path", "file://a%F0%9F%F0%9F%2Fb%F0%9F%/"]
+ok "/b\ufffd%"
+== ["file_url_path", "file://..%F0%9F%00%00%C3"]
+raised "OSError: the origin file://..%F0%9F%00%00%C3 names a path with a NUL byte"
+== ["file_url_path", "file://b %C3\u00e9"]
+raised "OSError: the origin file://b %C3\u00e9 names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://..\u00e9%%e2%82%ac...%"]
+raised "OSError: the origin file://..\u00e9%%e2%82%ac...% names no absolute path"
+== ["file_url_path", "file:////\u00e9"]
+ok "//\u00e9"
+== ["file_url_path", "file:// //+"]
+ok "//+"
+== ["file_url_path", "file://%A9//"]
+ok "//"
+== ["file_url_path", "file://."]
+raised "OSError: the origin file://. names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://+%2..%2b"]
+raised "OSError: the origin file://+%2..%2b names no absolute path"
+== ["file_url_path", "file://%2%2F/%41%e2%82%ac//h//"]
+ok "//A\u20ac/h"
+== ["file_url_path", "file://%e2%82%ac%+."]
+raised "OSError: the origin file://%e2%82%ac%+. names no absolute path"
+== ["file_url_path", "file://%2Fa"]
+ok "/a"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://hh//a"]
+ok "//a"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%C3/%C3%"]
+ok "/\ufffd%"
+== ["file_url_path", "file://%..%C3a"]
+raised "OSError: the origin file://%..%C3a names no absolute path"
+== ["file_url_path", "file://%41/%/%41"]
+ok "/%/A"
+== ["file_url_path", "file://..h%%"]
+raised "OSError: the origin file://..h%% names no absolute path"
+== ["file_url_path", "file:///b"]
+ok "/b"
+== ["file_url_path", "file://\u00e9"]
+raised "OSError: the origin file://\u00e9 names no absolute path"
+== ["file_url_path", "file:// %e2%82%ac/"]
+ok "/"
+== ["file_url_path", "file://%2F %C3"]
+ok "/ \ufffd"
+== ["file_url_path", "file://%41."]
+raised "OSError: the origin file://%41. names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%2.\u00e9h%2F"]
+ok "/"
+== ["file_url_path", "file://./%41%2F%F0%9F%..h"]
+ok "/A/\ufffd%..h"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%A9a//a%%C3b"]
+ok "//a%\ufffdb"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%C3h"]
+raised "OSError: the origin file://%C3h names no absolute path"
+== ["file_url_path", "file://+%2"]
+raised "OSError: the origin file://+%2 names no absolute path"
+== ["file_url_path", "file://aah"]
+raised "OSError: the origin file://aah names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%e2%82%ach "]
+raised "OSError: the origin file://%e2%82%ach  names no absolute path"
+== ["file_url_path", "file://b%F0%9F//..%C3h"]
+ok "//..\ufffdh"
+== ["file_url_path", "file://%2F"]
+ok "/"
+== ["file_url_path", "file:///%41\u00e9.."]
+ok "/A\u00e9.."
+== ["file_url_path", "file://%C3"]
+raised "OSError: the origin file://%C3 names no absolute path"
+== ["file_url_path", "file://%41a.%2h%e2%82%ac%2F"]
+ok "/"
+== ["file_url_path", "file://ah// \u00e9%41.."]
+ok "// \u00e9A.."
+== ["file_url_path", "file://.bh+//\u00e9%A9"]
+ok "//\u00e9\ufffd"
+== ["file_url_path", "file://%F0%9F/%F0%9F/%C3"]
+ok "/\ufffd/\ufffd"
+== ["file_url_path", "file:// %e2%82%acb"]
+raised "OSError: the origin file:// %e2%82%acb names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://\u00e9%C3\u00e9"]
+raised "OSError: the origin file://\u00e9%C3\u00e9 names no absolute path"
+== ["file_url_path", "file://bh%A9%%2+%41"]
+raised "OSError: the origin file://bh%A9%%2+%41 names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%A9%e2%82%ac\u00e9"]
+raised "OSError: the origin file://%A9%e2%82%ac\u00e9 names no absolute path"
+== ["file_url_path", "file:////%F0%9F%2h"]
+ok "//\ufffd%2h"
+== ["file_url_path", "file://%C3/"]
+ok "/"
+== ["file_url_path", "file://h.h"]
+raised "OSError: the origin file://h.h names no absolute path"
+== ["file_url_path", "file://%e2%82%ac+..// %%e2%82%ac//"]
+ok "// %\u20ac"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%C3%41%e2%82%ac"]
+raised "OSError: the origin file://%C3%41%e2%82%ac names no absolute path"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://%e2%82%ac%///%e2%82%ac%2F"]
+ok "/\u20ac"
+== ["file_url_path", "file://\u00e9a%C3hh"]
+raised "OSError: the origin file://\u00e9a%C3hh names no absolute path"
+== ["file_url_path", "file://. +%F0%9F"]
+raised "OSError: the origin file://. +%F0%9F names no absolute path"
+== ["file_url_path", "file://+%%e2%82%ac%"]
+raised "OSError: the origin file://+%%e2%82%ac% names no absolute path"
+== ["file_url_path", "file://%C3a/"]
+ok "/"
+== ["file_url_path", "file://b%e2%82%ac//"]
+ok "//"
+== ["file_url_path", "file:///%A9"]
+ok "/\ufffd"
+== ["file_url_path", "file://%F0%9F%F0%9Fhb"]
+raised "OSError: the origin file://%F0%9F%F0%9Fhb names no absolute path"
+== ["file_url_path", "file://%F0%9F//%00/"]
+raised "OSError: the origin file://%F0%9F//%00/ names a path with a NUL byte"
+== ["file_url_path", "file://b"]
+raised "OSError: the origin file://b names no absolute path"
+== ["file_url_path", "file://%41%e2%82%acb"]
+raised "OSError: the origin file://%41%e2%82%acb names no absolute path"
+== ["file_url_path", "file://+%2F%2"]
+ok "/%2"
+== ["file_url_path", "file://bh.%41//%e2%82%ac"]
+ok "//\u20ac"
+== ["file_url_path", "file://"]
+raised "OSError: the origin file:// names no absolute path"
+== ["file_url_path", "file://..ba\u00e9."]
+raised "OSError: the origin file://..ba\u00e9. names no absolute path"
+== ["file_url_path", "file://%C3"]
+raised "OSError: the origin file://%C3 names no absolute path"
+== ["file_url_path", "file://. %F0%9F%2%C3%A9 ."]
+raised "OSError: the origin file://. %F0%9F%2%C3%A9 . names no absolute path"
+== ["sh", "cd <ROOT>/<HOME>/projects && touch \"$(printf 'q\\377.jsonl')\""]
+ok ""
+== ["sessions_in", "<ROOT>/home"]
+ok ["projects/.h/i.jsonl", "projects/a-b/c.jsonl", "projects/a/.jsonl", "projects/a/b/c/d.jsonl", "projects/a/z.jsonl", "projects/a/\u00e9.jsonl", "projects/a/\uffff.jsonl", "projects/a/\ud83d\ude00.jsonl", "projects/b.jsonl", "projects/e.jsonl", "projects/e.jsonl/f.jsonl", "projects/l.jsonl", "projects/q\\udcff.jsonl"]
+== ["sessions_in", "<ROOT>/<HOME>/"]
+ok ["projects/.h/i.jsonl", "projects/a-b/c.jsonl", "projects/a/.jsonl", "projects/a/b/c/d.jsonl", "projects/a/z.jsonl", "projects/a/\u00e9.jsonl", "projects/a/\uffff.jsonl", "projects/a/\ud83d\ude00.jsonl", "projects/b.jsonl", "projects/e.jsonl", "projects/e.jsonl/f.jsonl", "projects/l.jsonl", "projects/q\\udcff.jsonl"]
+== ["sessions_in", "<ROOT>/h2"]
+ok ["projects/o.jsonl"]
+== ["sessions_in", "<ROOT>/h3"]
+ok []
+== ["sessions_in", "<ROOT>/h4"]
+ok []
+== ["sessions_in", "<ROOT>/h5"]
+ok []
+== ["sessions_in", "<ROOT>/none"]
+ok []

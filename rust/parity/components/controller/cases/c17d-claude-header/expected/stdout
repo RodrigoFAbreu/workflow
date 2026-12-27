@@ -1,0 +1,297 @@
+== ["sh", "export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='2026-01-01T00:00:00Z' GIT_COMMITTER_DATE='2026-01-01T00:00:00Z'\ngit init -q -b main repo && cd repo && printf 'a\\n' > a.txt && printf '.controller/\\n' > .gitignore && gi
+ok ""
+== ["sh", "cat > cbin/run.1 <<'END'\ninit; window five_hour allowed 1900000000 0.25; window seven_day allowed 1900500000 0.5; result \"$(verdict APPROVE /Reviewed bundle ID/d)\" \"$thought\"\n\nEND"]
+ok ""
+== ["sh", "cat > cbin/run.2 <<'END'\ninit; window five_hour allowed 1900009999 0.75; result \"$(verdict APPROVE)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "again", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "75.0"}, "resets_at": 1900009999, "observed_at": "<TIME>", "source": "claude-stream"}, {"provider": "claude", "window": "weekly", "percent": {"__float__": "50.0"}, "resets_at": 1900500000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}, {"provider": "claude", "window": "weekly", "percent": {"__float__": "50.0"}, "resets_at": 1900500000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  verdicts: [{"attempt": 1, "sha256": "337d13c31e57e3a7f045984bca9f4b297956b88915e69ff8adea55f42b4c71a6", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/again-verdict-1.md"}, {"attempt": 2, "sha256": "ee96e88b7ea62e5e9c60ce174ec288439da28113ed4de1d77db630d8242b1ecd", "status": "APPROVE", "disposition": "returned", "path": "reviews/again-verdict-2.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 2, "cost_usd": {"__float__": "1.0"}, "tokens": {"input": 6, "output": 8, "cache_creation": 12, "cache_read": 10}}
+  usage_reasoning: 14
+== ["sh", "cat cbin/count; tail -n 25 cbin/prompt.2"]
+ok "2"
+ok "Write the verdict as Markdown whose first lines are exactly this header, then the sections `## Blocking findings`, `## Important findings`, `## Optional findings`, `## Missing tests` and `## Required acceptance criteria`:"
+ok ""
+ok "# Review Decision"
+ok ""
+ok "Status: APPROVE or REVISE or BLOCK (exactly one)"
+ok "Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+ok "Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc"
+ok "Work item: item-1"
+ok "Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+ok "Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+ok "Plan revision reviewed: 3"
+ok "Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW"
+ok "Reviewer model: anthropic/claude-opus-5-5"
+ok ""
+ok "Write each finding as a Markdown list item (`- `) inside its section. Write `None.` alone in a section that has no finding. Use `Status: APPROVE` only when the Blocking and Important sections hold no finding; a Blocking finding on an APPROVE is refused. Use `Status: REVISE` only when at least one Blocking or Important finding is listed; a REVISE with only Optional findings is refused, so send an APPROVE with the Optional findings listed. An Optional finding never changes the status."
+ok ""
+ok "Your previous verdict's header lines did not equal the required values. Rewrite the verdict with these header lines exactly, character for character:"
+ok "- Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+ok "- Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc"
+ok "- Work item: item-1"
+ok "- Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+ok "- Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+ok "- Plan revision reviewed: 3"
+ok "- Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW"
+ok "- Reviewer model: anthropic/claude-opus-5-5"
+ok ""
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./again"
+ok "./again-verdict-1.md"
+ok "./again-verdict-2.md"
+ok "./claude-auth.lock"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run <<'END'\ninit; window five_hour allowed 1900000000 0.25; result \"$(verdict APPROVE /Reviewed bundle ID/d)\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "twice", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": [{"label": "Reviewed bundle ID:", "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "found": []}, {"label": "Reviewed base commit:", "expected": "cccccccccccccccccccccccccccccccccccccccc", "found": []}, {"label": "Work item:", "expected": "item-1", "found": []}, {"label": "Reviewed review content ID:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Reviewed review_content_id:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Plan revision reviewed:", "expected": "3", "found": []}, {"label": "Reviewer role:", "expected": "MANUAL_EXTERNAL_PLAN_REVIEW", "found": []}, {"label": "Reviewer model:", "expected": "anthropic/claude-opus-5-5", "found": []}]}
+  outcome: "mismatch"
+  credentials: "unchanged"
+  detail: "Your previous verdict's header lines did not equal the required values. Rewrite the verdict with these header lines exactly, character for character:\n- Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n- Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc\n- Work item: item-1\n- Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n- Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n- Plan revision reviewed: 3\n- Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\n- Reviewer model: anthropic/claude-opus-5-5"
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  verdicts: [{"attempt": 1, "sha256": "337d13c31e57e3a7f045984bca9f4b297956b88915e69ff8adea55f42b4c71a6", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/twice-verdict-1.md"}, {"attempt": 2, "sha256": "337d13c31e57e3a7f045984bca9f4b297956b88915e69ff8adea55f42b4c71a6", "status": "APPROVE", "disposition": "not-ingested: header mismatch", "path": "reviews/twice-verdict-2.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 2, "cost_usd": {"__float__": "1.0"}, "tokens": {"input": 6, "output": 8, "cache_creation": 12, "cache_read": 10}}
+  usage_reasoning_unknown: true
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./again"
+ok "./again-verdict-1.md"
+ok "./again-verdict-2.md"
+ok "./claude-auth.lock"
+ok "./twice"
+ok "./twice-verdict-1.md"
+ok "./twice-verdict-2.md"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run.1 <<'END'\ninit; result \"$(verdict REVISE /Reviewed bundle ID/d)\" \"$thought\"\n\nEND"]
+ok ""
+== ["sh", "cat > cbin/run.2 <<'END'\ninit; result \"$(verdict APPROVE)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "other", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "status_changed"
+  credentials: "unchanged"
+  detail: "the two attempts disagreed: the first verdict said REVISE, the retry APPROVE; both verdicts are in the record"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "c53592eceff0a1df11ff30ff23a1645813fe97d0c65b9854053c088ed035d521", "status": "REVISE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/other-verdict-1.md"}, {"attempt": 2, "sha256": "ee96e88b7ea62e5e9c60ce174ec288439da28113ed4de1d77db630d8242b1ecd", "status": "APPROVE", "disposition": "not-ingested: status changed on the header retry", "path": "reviews/other-verdict-2.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 2, "cost_usd": {"__float__": "1.0"}, "tokens": {"input": 6, "output": 8, "cache_creation": 12, "cache_read": 10}}
+  usage_reasoning: 14
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./again"
+ok "./again-verdict-1.md"
+ok "./again-verdict-2.md"
+ok "./claude-auth.lock"
+ok "./other"
+ok "./other-verdict-1.md"
+ok "./other-verdict-2.md"
+ok "./twice"
+ok "./twice-verdict-1.md"
+ok "./twice-verdict-2.md"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run.1 <<'END'\ninit; result \"$(verdict APPROVE /Reviewed bundle ID/d)\" \"$thought\"\n\nEND"]
+ok ""
+== ["sh", "cat > cbin/run.2 <<'END'\ninit; result \"$(verdict APPROVE)\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "reasoning-unknown", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nReviewed base commit: cccccccccccccccccccccccccccccccccccccccc\nWork item: item-1\nReviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nReviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\nPlan revision reviewed: 3\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewer model: anthropic/claude-opus-5-5\n\n## Blocking findings\n\nNone.\n"
+  check: {"status": "APPROVE", "mismatches": []}
+  outcome: "verdict"
+  credentials: "unchanged"
+  detail: null
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "337d13c31e57e3a7f045984bca9f4b297956b88915e69ff8adea55f42b4c71a6", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/reasoning-unknown-verdict-1.md"}, {"attempt": 2, "sha256": "ee96e88b7ea62e5e9c60ce174ec288439da28113ed4de1d77db630d8242b1ecd", "status": "APPROVE", "disposition": "returned", "path": "reviews/reasoning-unknown-verdict-2.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 2, "cost_usd": {"__float__": "1.0"}, "tokens": {"input": 6, "output": 8, "cache_creation": 12, "cache_read": 10}}
+  usage_reasoning_unknown: true
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./again"
+ok "./again-verdict-1.md"
+ok "./again-verdict-2.md"
+ok "./claude-auth.lock"
+ok "./other"
+ok "./other-verdict-1.md"
+ok "./other-verdict-2.md"
+ok "./reasoning-unknown"
+ok "./reasoning-unknown-verdict-1.md"
+ok "./reasoning-unknown-verdict-2.md"
+ok "./twice"
+ok "./twice-verdict-1.md"
+ok "./twice-verdict-2.md"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run.1 <<'END'\ninit; result \"$(verdict APPROVE /Reviewed bundle ID/d)\" \"$thought\"\n\nEND"]
+ok ""
+== ["sh", "cat > cbin/run.2 <<'END'\ninit; exit 6\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "retry-no-result", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"ok": null}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": [{"label": "Reviewed bundle ID:", "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "found": []}, {"label": "Reviewed base commit:", "expected": "cccccccccccccccccccccccccccccccccccccccc", "found": []}, {"label": "Work item:", "expected": "item-1", "found": []}, {"label": "Reviewed review content ID:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Reviewed review_content_id:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Plan revision reviewed:", "expected": "3", "found": []}, {"label": "Reviewer role:", "expected": "MANUAL_EXTERNAL_PLAN_REVIEW", "found": []}, {"label": "Reviewer model:", "expected": "anthropic/claude-opus-5-5", "found": []}]}
+  outcome: "failed"
+  credentials: "unchanged"
+  detail: "{\"type\": \"system\", \"subtype\": \"init\", \"session_id\": \"s\", \"tools\": [\"Glob\", \"Grep\", \"Read\"], \"mcp_servers\": [], \"model\": \"claude-opus-5-5\", \"permissionMode\": \"dontAsk\", \"slash_commands\": [], \"apiKeySource\": \"none\", \"skills\": [], \"plugins\": []}"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "337d13c31e57e3a7f045984bca9f4b297956b88915e69ff8adea55f42b4c71a6", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/retry-no-result-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./again"
+ok "./again-verdict-1.md"
+ok "./again-verdict-2.md"
+ok "./claude-auth.lock"
+ok "./other"
+ok "./other-verdict-1.md"
+ok "./other-verdict-2.md"
+ok "./reasoning-unknown"
+ok "./reasoning-unknown-verdict-1.md"
+ok "./reasoning-unknown-verdict-2.md"
+ok "./retry-no-result"
+ok "./retry-no-result-verdict-1.md"
+ok "./twice"
+ok "./twice-verdict-1.md"
+ok "./twice-verdict-2.md"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run.1 <<'END'\ninit; window five_hour allowed 1900000000 0.25; result \"$(verdict APPROVE /Reviewed bundle ID/d)\" \"$thought\"\n\nEND"]
+ok ""
+== ["sh", "cat > cbin/run.2 <<'END'\ninit \"\\\"Bash\\\"\"; window seven_day allowed 1900500000 0.5; result \"$(verdict APPROVE)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "retry-refused", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "Claude's init event reports tools = ['Bash'], expected ['Glob', 'Grep', 'Read']", "evidence": {"check": "init", "entry": "tools"}}}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": [{"label": "Reviewed bundle ID:", "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "found": []}, {"label": "Reviewed base commit:", "expected": "cccccccccccccccccccccccccccccccccccccccc", "found": []}, {"label": "Work item:", "expected": "item-1", "found": []}, {"label": "Reviewed review content ID:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Reviewed review_content_id:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Plan revision reviewed:", "expected": "3", "found": []}, {"label": "Reviewer role:", "expected": "MANUAL_EXTERNAL_PLAN_REVIEW", "found": []}, {"label": "Reviewer model:", "expected": "anthropic/claude-opus-5-5", "found": []}]}
+  outcome: "mismatch"
+  credentials: "unchanged"
+  detail: "Your previous verdict's header lines did not equal the required values. Rewrite the verdict with these header lines exactly, character for character:\n- Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n- Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc\n- Work item: item-1\n- Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n- Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n- Plan revision reviewed: 3\n- Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\n- Reviewer model: anthropic/claude-opus-5-5"
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  verdicts: [{"attempt": 1, "sha256": "337d13c31e57e3a7f045984bca9f4b297956b88915e69ff8adea55f42b4c71a6", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/retry-refused-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 2, "cost_usd": {"__float__": "1.0"}, "tokens": {"input": 6, "output": 8, "cache_creation": 12, "cache_read": 10}}
+  usage_reasoning: 14
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./again"
+ok "./again-verdict-1.md"
+ok "./again-verdict-2.md"
+ok "./claude-auth.lock"
+ok "./other"
+ok "./other-verdict-1.md"
+ok "./other-verdict-2.md"
+ok "./reasoning-unknown"
+ok "./reasoning-unknown-verdict-1.md"
+ok "./reasoning-unknown-verdict-2.md"
+ok "./retry-no-result"
+ok "./retry-no-result-verdict-1.md"
+ok "./retry-refused"
+ok "./retry-refused-verdict-1.md"
+ok "./twice"
+ok "./twice-verdict-1.md"
+ok "./twice-verdict-2.md"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run.1 <<'END'\ninit; window five_hour allowed 1900000000 0.25; result \"$(verdict APPROVE /Reviewed bundle ID/d)\" \"$thought\"; mkdir $CLAUDE_CONFIG_DIR/skills\n\nEND"]
+ok ""
+== ["sh", "cat > cbin/run.2 <<'END'\ninit; result \"$(verdict APPROVE)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-refused", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the startup-loaded entry 'skills'", "evidence": {"check": "home", "entry": "skills"}}}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": [{"label": "Reviewed bundle ID:", "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "found": []}, {"label": "Reviewed base commit:", "expected": "cccccccccccccccccccccccccccccccccccccccc", "found": []}, {"label": "Work item:", "expected": "item-1", "found": []}, {"label": "Reviewed review content ID:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Reviewed review_content_id:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Plan revision reviewed:", "expected": "3", "found": []}, {"label": "Reviewer role:", "expected": "MANUAL_EXTERNAL_PLAN_REVIEW", "found": []}, {"label": "Reviewer model:", "expected": "anthropic/claude-opus-5-5", "found": []}]}
+  outcome: "mismatch"
+  credentials: "unchanged"
+  detail: "Your previous verdict's header lines did not equal the required values. Rewrite the verdict with these header lines exactly, character for character:\n- Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n- Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc\n- Work item: item-1\n- Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n- Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n- Plan revision reviewed: 3\n- Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\n- Reviewer model: anthropic/claude-opus-5-5"
+  readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  first_readings: [{"provider": "claude", "window": "five_hour", "percent": {"__float__": "25.0"}, "resets_at": 1900000000, "observed_at": "<TIME>", "source": "claude-stream"}]
+  verdicts: [{"attempt": 1, "sha256": "337d13c31e57e3a7f045984bca9f4b297956b88915e69ff8adea55f42b4c71a6", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/home-refused-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./again"
+ok "./again-verdict-1.md"
+ok "./again-verdict-2.md"
+ok "./claude-auth.lock"
+ok "./home-refused"
+ok "./home-refused-verdict-1.md"
+ok "./other"
+ok "./other-verdict-1.md"
+ok "./other-verdict-2.md"
+ok "./reasoning-unknown"
+ok "./reasoning-unknown-verdict-1.md"
+ok "./reasoning-unknown-verdict-2.md"
+ok "./retry-no-result"
+ok "./retry-no-result-verdict-1.md"
+ok "./retry-refused"
+ok "./retry-refused-verdict-1.md"
+ok "./twice"
+ok "./twice-verdict-1.md"
+ok "./twice-verdict-2.md"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"
+== ["sh", "cat > cbin/run.1 <<'END'\ninit; result \"$(verdict APPROVE /Reviewed bundle ID/d)\" \"$thought\"; touch $CLAUDE_CONFIG_DIR/odd\n\nEND"]
+ok ""
+== ["sh", "cat > cbin/run.2 <<'END'\ninit; result \"$(verdict APPROVE)\" \"$thought\"\n\nEND"]
+ok ""
+== ["launch_review", {"job_id": "home-file", "harness": "claude", "binary": "<ROOT>/cbin/claude", "worktree": "<ROOT>/repo", "runtime_root": "<ROOT>/repo/.controller/runtime", "operator_home": "<ROOT>/operator", "stage": "plan", "manifest": {"bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the job's Claude home holds the unexpected entry 'odd'", "evidence": {"check": "home", "entry": "odd"}}}, called back 1
+  status: "APPROVE"
+  verdict: null
+  check: {"status": "APPROVE", "mismatches": [{"label": "Reviewed bundle ID:", "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "found": []}, {"label": "Reviewed base commit:", "expected": "cccccccccccccccccccccccccccccccccccccccc", "found": []}, {"label": "Work item:", "expected": "item-1", "found": []}, {"label": "Reviewed review content ID:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Reviewed review_content_id:", "expected": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "found": []}, {"label": "Plan revision reviewed:", "expected": "3", "found": []}, {"label": "Reviewer role:", "expected": "MANUAL_EXTERNAL_PLAN_REVIEW", "found": []}, {"label": "Reviewer model:", "expected": "anthropic/claude-opus-5-5", "found": []}]}
+  outcome: "mismatch"
+  credentials: "unchanged"
+  detail: "Your previous verdict's header lines did not equal the required values. Rewrite the verdict with these header lines exactly, character for character:\n- Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n- Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc\n- Work item: item-1\n- Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n- Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n- Plan revision reviewed: 3\n- Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\n- Reviewer model: anthropic/claude-opus-5-5"
+  readings: []
+  first_readings: []
+  verdicts: [{"attempt": 1, "sha256": "337d13c31e57e3a7f045984bca9f4b297956b88915e69ff8adea55f42b4c71a6", "status": "APPROVE", "disposition": "not-ingested: header mismatch, retried once", "path": "reviews/home-file-verdict-1.md"}]
+  subagents: []
+  telemetry: {"version": 1, "results": 1, "cost_usd": {"__float__": "0.5"}, "tokens": {"input": 3, "output": 4, "cache_creation": 6, "cache_read": 5}}
+  usage_reasoning: 7
+== ["sh", "cat cbin/count"]
+ok "1"
+ok ""
+== ["sh", "cd repo/.controller/runtime/reviews 2>/dev/null && find . -mindepth 1 | sort; cd <ROOT>; cat operator/auth.json operator/.credentials.json; rm -f */count */run.* */kinds */log */prompt.* */rest"]
+ok "./again"
+ok "./again-verdict-1.md"
+ok "./again-verdict-2.md"
+ok "./claude-auth.lock"
+ok "./home-file"
+ok "./home-file-verdict-1.md"
+ok "./home-refused"
+ok "./home-refused-verdict-1.md"
+ok "./other"
+ok "./other-verdict-1.md"
+ok "./other-verdict-2.md"
+ok "./reasoning-unknown"
+ok "./reasoning-unknown-verdict-1.md"
+ok "./reasoning-unknown-verdict-2.md"
+ok "./retry-no-result"
+ok "./retry-no-result-verdict-1.md"
+ok "./retry-refused"
+ok "./retry-refused-verdict-1.md"
+ok "./twice"
+ok "./twice-verdict-1.md"
+ok "./twice-verdict-2.md"
+ok "{\"tokens\": {\"refresh_token\": \"orig\"}}{\"claudeAiOauth\": {\"accessToken\": \"orig\"}}"

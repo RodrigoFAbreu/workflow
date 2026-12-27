@@ -1,0 +1,5 @@
+{"umask": "077", "files": [{"write": "op/auth.json", "text": "{\"tokens\": {\"refresh_token\": \"orig\"}}", "mode": "644"}, {"dir": "empty"}, {"dir": "dir/auth.json"}, {"write": "no/auth.json", "text": "x", "mode": "000"}, {"link": "ln/auth.json", "to": "../op/auth.json"}, {"write": "file", "text": ""}, {"write": "bin/auth.json", "hex": "00ff"}], "calls": [
+    ["build_home", "$root/rt", "j", "$root/op"],
+    ["sh", "find rt -mindepth 1 -printf '%P %y %m %l\\n' | LC_ALL=C sort"],
+    ["sh", "cat rt/reviews/j/codex-home/config.toml"]
+]}

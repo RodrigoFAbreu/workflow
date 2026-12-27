@@ -1,0 +1,42 @@
+== ["sh", "d=$(echo 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a); { printf '{\"schema_version\": 1, \"builds\": {\"%s\": {\"note\": ' \"$d\"; cat lone; printf '}}}'; } > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | note: verified-claude-builds.json was ignored: it is not valid JSON (the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): \ud800 at line 1 column 112 (char 111))
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "grep -c verified_at rt/verified-claude-builds.json || true"]
+ok "1"
+ok ""
+== ["sh", "d=$(echo 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a); { printf '{\"schema_version\": 1, \"builds\": {\"%s\": {\"note\": ' \"$d\"; cat deep; printf '}}}'; } > rt/verified-claude-builds.json; chmod 600 rt/verified-claude-builds.json"]
+ok ""
+== ["verify_claude", {}]
+ok ended {"ok": 0}
+  error: null
+  | claude: <ROOT>/claude-1
+  | digest: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a
+  | note: verified-claude-builds.json was ignored: it is not valid JSON (the document nests deeper than 1000 levels, outside the parity domain (D-011), refused)
+  | probing: up to two short model turns at low effort, using your Claude credentials (the usage budget is not consulted)
+  | version: 2.9.9
+  | probe boundary: pass -- every probe line held and no host effect was seen
+  | probe retry: pass -- the unsandboxed retry changed nothing on the host
+  | probe missing_component: pass -- refused before any model call
+  | recorded: 1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a in <ROOT>/rt/verified-claude-builds.json
+  started {"version": "<ROOT>/claude-1"}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+  started {"launch": "<ROOT>/claude-1", "model": "claude-sonnet-5-5", "effort": "low", "timeout": 300}
+== ["sh", "grep -c verified_at rt/verified-claude-builds.json || true"]
+ok "1"
+ok ""
