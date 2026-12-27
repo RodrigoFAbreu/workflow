@@ -27,7 +27,7 @@ use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::vec;
 
-use crate::pyfmt::os::strerror;
+use crate::pyfmt::os::{is_not_found, strerror};
 use crate::pyfmt::rmtree::{fd_path, identity, open_folder, Failure, Identity, ENOTDIR};
 
 #[cfg(test)]
@@ -122,7 +122,11 @@ impl Walk {
     /// Removes the entry at `path`, or returns true for a folder with entries to remove first.
     fn entry(&mut self, folder: bool) -> bool {
         let at = self.at();
-        let info = folder.then(|| fs::symlink_metadata(&at).ok()).flatten();
+        let info = folder.then(|| fs::symlink_metadata(&at));
+        if matches!(&info, Some(Err(error)) if is_not_found(error)) {
+            return false; // Nothing to remove, also where nothing can be removed.
+        }
+        let info = info.and_then(io::Result::ok);
         let Some(info) = info.filter(Metadata::is_dir) else {
             self.removed(fs::remove_file(&at), None);
             return false;

@@ -139,7 +139,6 @@ fn constants() -> Value {
         ("PRUNE_FROM", release(retention::PRUNE_FROM)),
         ("STEP_RUN_DIRECTLY", str(retention::STEP_RUN_DIRECTLY)),
         ("STEP_UPDATE_MANAGER", str(retention::STEP_UPDATE_MANAGER)),
-        ("STEP_REINSTALL", str(retention::STEP_REINSTALL)),
         ("STEP_FORGE", str(retention::STEP_FORGE)),
         ("STEP_RATE_LIMITED", str(retention::STEP_RATE_LIMITED)),
         ("STEP_INCOMPLETE", str(retention::STEP_INCOMPLETE)),
