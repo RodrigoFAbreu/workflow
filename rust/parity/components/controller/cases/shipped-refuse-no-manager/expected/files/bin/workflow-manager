@@ -1,5 +1,5 @@
 #!/bin/sh
-echo "$1 $2" >> "${0%/bin/*}/manager.log"
+echo "$1 $2" >> "$(dirname "$0")/../manager.log"
 if [ "$1" = verify ] && [ "$(cat "$2/installed.md")" != shipped ]; then
   echo "modified: installed.md"
   exit 1

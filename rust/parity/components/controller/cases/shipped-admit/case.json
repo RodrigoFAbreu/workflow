@@ -1,0 +1,52 @@
+{
+  "id": "shipped-admit",
+  "kind": "cli",
+  "note": "The scripts of Workflow 2.29.22 are installed: the release is admitted. The Manager is a stand-in. Text form only: `--json` shows the identity of the program, which each build has its own.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/installed_workflow.py",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "2.29.22",
+      "--step",
+      "[\"write\", \"bin/workflow-manager\", \"#!/bin/sh\\necho \\\"$1 $2\\\" >> \\\"$(dirname \\\"$0\\\")/../manager.log\\\"\\nif [ \\\"$1\\\" = verify ] && [ \\\"$(cat \\\"$2/installed.md\\\")\\\" != shipped ]; then\\n  echo \\\"modified: installed.md\\\"\\n  exit 1\\nfi\\necho \\\"$1: ok\\\"\\n\", \"755\"]",
+      "--discard",
+      "rt/identity.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--workflow-manager",
+      "bin/workflow-manager",
+      "--runtime-dir",
+      "rt",
+      "inspect",
+      "repo"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/installed_workflow.py",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "2.29.22",
+      "--step",
+      "[\"write\", \"bin/workflow-manager\", \"#!/bin/sh\\necho \\\"$1 $2\\\" >> \\\"$(dirname \\\"$0\\\")/../manager.log\\\"\\nif [ \\\"$1\\\" = verify ] && [ \\\"$(cat \\\"$2/installed.md\\\")\\\" != shipped ]; then\\n  echo \\\"modified: installed.md\\\"\\n  exit 1\\nfi\\necho \\\"$1: ok\\\"\\n\", \"755\"]",
+      "--discard",
+      "rt/identity.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller",
+      "--workflow-manager",
+      "bin/workflow-manager",
+      "--runtime-dir",
+      "rt",
+      "inspect",
+      "repo"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -18,6 +18,10 @@ from pathlib import Path
 COMPONENT = Path(__file__).resolve().parent.parent
 CASES = COMPONENT / "cases"
 START = ["{PYTHON}", "{COMPONENT}/fixtures/run_command.py"]
+#: The release that the admission case installs, and its real scripts.
+ADMITTED = "2.29.22"
+SCRIPTS = f"{{COMPONENT}}/fixtures/workflow-{ADMITTED}-scripts.tar.gz"
+INSTALLED = ["{PYTHON}", "{COMPONENT}/fixtures/installed_workflow.py", SCRIPTS, ADMITTED]
 PYTHON = ["{PYTHON}", "-s", "-S", "-B", "-P", "-m", "controller"]
 RUST = ["{RUST_TARGET}/workflow-controller"]
 SELF_COPY = "DIV-CONTROLLER-SELF-COPY"
@@ -27,7 +31,7 @@ FOUND = {}
 INSTALLATION = {"schema_version": 1, "workflow_version": "2.29.22", "profile": "full"}
 #: A stand-in for the Manager. It notes each call, and its `verify` fails when the installed file is not the shipped one.
 MANAGER = """#!/bin/sh
-echo "$1 $2" >> "${0%/bin/*}/manager.log"
+echo "$1 $2" >> "$(dirname "$0")/../manager.log"
 if [ "$1" = verify ] && [ "$(cat "$2/installed.md")" != shipped ]; then
   echo "modified: installed.md"
   exit 1
@@ -38,14 +42,14 @@ echo "$1: ok"
 NO_IDENTITY = ["--discard", "rt/identity.json"]
 
 
-def case(label, command, setup=(), then=(), defect=None, note=None):
+def case(label, command, setup=(), then=(), defect=None, note=None, start=START):
     name = f"shipped-{label}"
     assert name not in FOUND, name
 
     def side(program, extra=()):
         more = [part for words in then for part in ("--then", json.dumps(words))]
         more += ["--program", str(len(program))] if then or "--identity" in setup else []
-        return [*START, *setup, *more, *extra, "--", *program, *command]
+        return [*start, *setup, *more, *extra, "--", *program, *command]
 
     spec = {"id": name, "kind": "cli", "note": note,
             "argv": {"python": side(PYTHON, ["--pythonpath", "{ORACLE}"]), "rust": side(RUST)}, "cwd_tree": True}
@@ -87,6 +91,7 @@ def cases():
     installed = [*repo, *step("write", "repo/.workflow-manager/installation.json", json.dumps(INSTALLATION)),
                  *step("write", "bin/workflow-manager", MANAGER, "755")]
 
+    # The Manager is named from the working folder: `run_command.py` replaces `{CWD}` only in the first run of a case.
     def refusal(label, target, manager, setup, note):
         words = [*(["--workflow-manager", manager] if manager else []), *root]
         case(f"refuse-{label}", [*words, "inspect", target], [*setup, *NO_IDENTITY],
@@ -94,11 +99,18 @@ def cases():
 
     refusal("no-repo", "plain", None, step("mkdir", "plain"), "A folder that is in no repository.")
     refusal("not-installed", "repo", None, repo, "A repository without the Workflow.")
-    refusal("changed", "repo", "{CWD}/bin/workflow-manager",
+    refusal("changed", "repo", "bin/workflow-manager",
             [*installed, *step("write", "repo/installed.md", "edited\n")],
             "An installed file changed: the `verify` of the Manager refuses the repository.")
-    refusal("no-manager", "repo", "{CWD}/nowhere/workflow-manager", installed,
+    refusal("no-manager", "repo", "nowhere/workflow-manager", installed,
             "--workflow-manager names nothing. No other Manager is looked for.")
+
+
+    words = ["--workflow-manager", "bin/workflow-manager", *root]
+    case("admit", [*words, "inspect", "repo"], [*step("write", "bin/workflow-manager", MANAGER, "755"), *NO_IDENTITY],
+         start=INSTALLED,
+         note=f"The scripts of Workflow {ADMITTED} are installed: the release is admitted. The Manager is a stand-in. Text form only:"
+              " `--json` shows the identity of the program, which each build has its own.")
 
 
 def main(argv=None):

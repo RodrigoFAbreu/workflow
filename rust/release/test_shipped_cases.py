@@ -142,6 +142,17 @@ class ShippedCases(unittest.TestCase):
             ids, _ = shipped.classify(repo / shipped.CASES[component], component, list(wanted["versioned"]))
             self.assertGreaterEqual(len(ids), wanted["minimum"])
 
+    def test_the_set_of_the_controller_is_its_shipped_cases_and_every_other_one_has_a_reason(self):
+        repo = Path(__file__).resolve().parents[2]
+        cases = repo / shipped.CASES["workflow-controller"]
+        ids, left = shipped.classify(cases, "workflow-controller", [])
+        self.assertEqual(ids, sorted(path.parent.name for path in cases.glob("shipped-*/case.json")))
+        self.assertIn("shipped-admit", ids)
+        for why in left:
+            self.assertRegex(why, r"^(runs no program of the build|needs workflow-controller-parity-\w+( and \S+)*)$")
+        total = len(ids) + sum(map(len, left.values()))
+        self.assertEqual(total, len(list(cases.rglob("case.json"))))
+
     def test_a_stale_name_in_the_data_file_fails(self):
         self.case("a")
         code, out = self.run_it(versioned={"gone": "x"})

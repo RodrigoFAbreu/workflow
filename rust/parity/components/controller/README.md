@@ -108,6 +108,8 @@ GitHub until a file of the scene is there.
 
 `tools/gen_shipped_cases.py` writes the `shipped-*` cases: the installed `workflow-controller` itself, so that the packed
 program of a release can be run against the same recordings. They must not depend on the build: no `--version`, and the
-identity of the program is masked as a whole.
+identity of the program is masked as a whole. `shipped-admit` installs the real scripts of Workflow 2.29.22
+(`fixtures/installed_workflow.py`) and expects the release to be admitted; the other `shipped-*` cases about a
+repository expect a refusal. All use a stand-in for the Manager.
 
 `verify-self-copy` and `version-no-self-copy` differ from Python on purpose (DIV-CONTROLLER-SELF-COPY).
