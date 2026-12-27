@@ -1,0 +1,913 @@
+== the change is made, and the milestone is accepted
+said AWAITING_FUNCTIONAL_REVIEW, row 38h: validation /satisfy-gate acceptance wi-1 automatic
+
+the record
+   '<JOB>-01' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-01", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /satisfy-gate (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said AWAITING_FUNCTIONAL_REVIEW, row 38f: external_gate None automatic
+
+said
+the record
+   '<JOB>-02' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-02", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: pr.report (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"pr.report finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said AWAITING_FUNCTIONAL_REVIEW, row 38d: automatic /apply-pr-review wi-1 automatic
+
+the record
+   '<JOB>-03' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-03", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /apply-pr-review (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/apply-pr-review finished; the work item is now at AWAITING_LOCAL_IMPLEMENTATION_REVIEW.\"}"}
+said AWAITING_LOCAL_IMPLEMENTATION_REVIEW, row 26: automatic /review-implementation wi-1 None
+
+the record
+   '<JOB>-04' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-04", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /review-implementation (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/review-implementation finished; the work item is now at AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW.\"}"}
+said
+the record
+   '<JOB>-05' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-05", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /satisfy-gate (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+notified {"key": "wc-approval_recorded-repo-<JOB>-05", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Approval recorded: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"approval_recorded\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate recorded the approval; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said AWAITING_FUNCTIONAL_REVIEW, row 37: automatic /prepare-functional-review wi-1 None
+
+the record
+   '<JOB>-06' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-06", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /prepare-functional-review (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/prepare-functional-review finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said
+said AWAITING_FUNCTIONAL_REVIEW, row 38f: external_gate None automatic
+
+the record
+   '<JOB>-07' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-07", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: pr.report (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"pr.report finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said AWAITING_FUNCTIONAL_REVIEW, row 38d: automatic /apply-pr-review wi-1 automatic
+
+the record
+   '<JOB>-08' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-08", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /apply-pr-review (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/apply-pr-review finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said AWAITING_FUNCTIONAL_REVIEW, row 38h: validation /satisfy-gate acceptance wi-1 automatic
+
+the record
+   '<JOB>-09' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-09", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /satisfy-gate (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate finished; the work item is now at MILESTONE_COMPLETE.\"}"}
+notified {"key": "wc-approval_recorded-repo-<JOB>-09", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Approval recorded: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"approval_recorded\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate recorded the approval; the work item is now at MILESTONE_COMPLETE.\"}"}
+notified {"key": "wc-milestone_accepted-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone accepted: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_accepted\", \"work_item\": \"wi-1\"}, \"message\": \"The milestone is complete.\"}"}
+said MILESTONE_COMPLETE, row 40: complete None None
+
+gone jobs
+file 644 jobs/<JOB>-01.json
+   controller_generation: 5
+   controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_FUNCTIONAL_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-01"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<JOB>-01"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"start_commit": "14dcbe94fc20259d56638874ca7622f9fd3f0778", "status": "COMPLETE"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 7, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "<OF THE STATE>", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 d9057149dd0e603ec7eece414ba9df3300b97df6"}}}
+   protocol: {"action_id": "acceptance.satisfy", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "acceptance.satisfy", "invocation": "/satisfy-gate acceptance wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "validator", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "validation", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "acceptance", "mode": "automatic", "source": "default"}, "reason": {"code": "policy_satisfiable", "remedy": null, "text": "the automatic acceptance gate is satisfiable on the evidence now; the act queries GitHub itself first"}, "row": "38h", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": {"class": "gate_reached", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "pr.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "acceptance", "mode": "automatic", "source": "default"}, "reason": {"code": "pr_evidence_needed", "remedy": "open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate", "text": "the automatic acceptance gate awaits a pull-request fact: ci_green: checks are 'pending'"}, "row": "38f", "satisfied_by": "pr_review_result", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "to": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/satisfy-gate acceptance wi-1", "declined": false, "evidence": ["protocol row 38h: policy_satisfiable (validation)", "protocol action: acceptance.satisfy", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "the automatic acceptance gate is satisfiable on the evidence now; the act queries GitHub itself first", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "medium", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-sonnet-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate-acceptance", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": null, "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "reported", "output": "reported", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": 1, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-01/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-01/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_outcome: "SUCCESS"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "none", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "satisfy-gate-acceptance", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: {"excluded_processes": [], "owned_processes": [], "owned_processes_seen_count": 0, "scan": "verified", "since": "<TIME>", "state": "ENDED", "turns": 1, "waiting_on": {"command_lifecycles": [], "tasks": [], "wakeups": []}}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-01/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-01/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-01/worker.stdout"}
+file 600 jobs/<JOB>-01/events.jsonl
+   {"at": "<TIME>", "command": "/satisfy-gate acceptance wi-1", "event": "planned", "job_id": "<JOB>-01", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-01", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-01", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-01", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-01", "observed_phase_after": "AWAITING_FUNCTIONAL_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-01/worker.stderr
+file 600 jobs/<JOB>-01/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 jobs/<JOB>-02.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-02"
+   kind: "pr_report"
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "reported", "outcome": "reported", "pull_request": 7, "queried_commit": "76fdfb922ce1a09276f2e131b749368b54aa01df", "raw_sha256": "9ea3cb81f379a2f6f5ec88c6f5455b7e9b0dfe02d9d3694551c03c9161687291", "refusal": null, "repository": "owner/repo", "result": {"fact_id": "<OF THE STATE>", "pr_review": "pr_review", "slot": "pr_reported"}, "row": "38f", "wait": null}
+   pre_state: as before
+   protocol: {"action_id": "pr.review.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "pr.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "acceptance", "mode": "automatic", "source": "default"}, "reason": {"code": "pr_evidence_needed", "remedy": "open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate", "text": "the automatic acceptance gate awaits a pull-request fact: ci_green: checks are 'pending'"}, "row": "38f", "satisfied_by": "pr_review_result", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": "pr.report", "declined": false, "evidence": ["protocol row 38f: pr_evidence_needed (external_gate)", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "pr_report", "reason": "AWAITING_FUNCTIONAL_REVIEW: pr_evidence_needed: the automatic acceptance gate awaits a pull-request fact: ci_green: checks are 'pending'", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   transition_verified: true
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-02/events.jsonl
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-02", "pr_report": {"outcome": "reported", "raw_sha256": "9ea3cb81f379a2f6f5ec88c6f5455b7e9b0dfe02d9d3694551c03c9161687291"}, "seq": <N>, "v": 1}
+file 644 jobs/<JOB>-02/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "<TIME>",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "76fdfb922ce1a09276f2e131b749368b54aa01df",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 7, \"url\": \"https://github.com/owner/repo/pull/7\", \"state\": \"OPEN\", \"headRefOid\": \"76fdfb922ce1a09276f2e131b749368b54aa01df\", \"reviewDecision\": \"CHANGES_REQUESTED\", \"reviews\": [{\"id\": \"review-1\", \"state\": \"CHANGES_REQUESTED\", \"body\": \"Please look at the failing path.\", \"author\": {\"login\": \"owner\"}, \"authorAssociation\": \"OWNER\", \"commit\": {\"oid\": \"76fdfb922ce1a09276f2e131b749368b54aa01df\"}}], \"statusCheckRollup\": [{\"name\": \"ci\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\"}]}]",
+       "raw_sha256": "9ea3cb81f379a2f6f5ec88c6f5455b7e9b0dfe02d9d3694551c03c9161687291",
+       "repository": "owner/repo",
+       "source": "github"
+     },
+     "run_ref": "controller:<JOB>-02"
+   }
+   (no end of line)
+file 644 jobs/<JOB>-03.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_FUNCTIONAL_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-03"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<JOB>-03"
+   pre_state: as before
+   protocol: {"action_id": "pr.apply_review", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "pr.apply_review", "invocation": "/apply-pr-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "automatic", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "pr_review", "mode": "automatic", "source": "default"}, "reason": {"code": "pr_query_due", "remedy": null, "text": "a reported pull-request fact differs from the stored workflow_gh fact; the Workflow queries GitHub itself before anything is reopened or applied"}, "row": "38d", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.review.local", "invocation": "/review-implementation wi-1", "worker": {"fresh_session": true, "independent_of": ["implementer", "self_reviewer"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "887a5cd2d418c2934881b10f151f9bc6ccab8ed8", "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 11, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the implementation bundle awaits its local model review"}, "row": "26", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": "implementation_local", "implementation": 2, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "STALE", "work_item_type": "product"}}, "to": {"phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-pr-review wi-1", "declined": false, "evidence": ["protocol row 38d: pr_query_due (automatic)", "protocol action: pr.apply_review", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "a reported pull-request fact differs from the stored workflow_gh fact; the Workflow queries GitHub itself before anything is reopened or applied", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "apply-pr-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-03/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-03/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "apply-pr-review", "single_agent": false, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-03/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-03/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-03/worker.stdout"}
+file 600 jobs/<JOB>-03/events.jsonl
+   {"at": "<TIME>", "command": "/apply-pr-review wi-1", "event": "planned", "job_id": "<JOB>-03", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-03", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-03", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-03", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-03", "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-03/worker.stderr
+file 600 jobs/<JOB>-03/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 jobs/<JOB>-04.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-04"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+   observed_phase_before: "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+   ownership_tag: "<JOB>-04"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"start_commit": "14dcbe94fc20259d56638874ca7622f9fd3f0778", "status": "COMPLETE"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "last_completed_checkpoint_id": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 11, "target_head": "887a5cd2d418c2934881b10f151f9bc6ccab8ed8", "tracked_changes": {}}
+   protocol: {"action_id": "implementation.review.local", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.review.local", "invocation": "/review-implementation wi-1", "worker": {"fresh_session": true, "independent_of": ["implementer", "self_reviewer"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "887a5cd2d418c2934881b10f151f9bc6ccab8ed8", "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 11, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the implementation bundle awaits its local model review"}, "row": "26", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": "implementation_local", "implementation": 2, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "STALE", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": {"class": "gate_reached", "evidence": {"completed_checkpoints": [], "recorded_stage": "LOCAL_MODEL_IMPLEMENTATION_REVIEW", "started_checkpoints": []}, "from": {"phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "887a5cd2d418c2934881b10f151f9bc6ccab8ed8", "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 12, "work_item_id": "wi-1"}, "disposition": "external_gate", "reason": {"code": "awaiting_external_review", "remedy": null, "text": "awaiting the manual external implementation-review verdict"}, "row": "28", "satisfied_by": "implementation_review_verdict", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": "implementation_external", "implementation": 2, "implementation_external": 1, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "STALE", "work_item_type": "product"}}, "to": {"phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/review-implementation wi-1", "declined": false, "evidence": ["protocol row 26: local_review_due (automatic)", "protocol action: implementation.review.local", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "the implementation bundle awaits its local model review", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-implementation", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-04/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-04/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "review-implementation", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-04/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-04/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-04/worker.stdout"}
+file 600 jobs/<JOB>-04/events.jsonl
+   {"at": "<TIME>", "command": "/review-implementation wi-1", "event": "planned", "job_id": "<JOB>-04", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-04", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-04", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-04", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-04", "observed_phase_after": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-04/worker.stderr
+file 600 jobs/<JOB>-04/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 jobs/<JOB>-05.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-05"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"
+   ownership_tag: "<JOB>-05"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"start_commit": "14dcbe94fc20259d56638874ca7622f9fd3f0778", "status": "COMPLETE"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "last_completed_checkpoint_id": null, "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 13, "target_head": "887a5cd2d418c2934881b10f151f9bc6ccab8ed8", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "<OF THE STATE>", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 fe8d66e37a563ee3f9e4074e13b6ee97ce482892"}}}
+   protocol: {"action_id": "implementation.satisfy", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.satisfy", "invocation": "/satisfy-gate implementation wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "validator", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "887a5cd2d418c2934881b10f151f9bc6ccab8ed8", "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 13, "work_item_id": "wi-1"}, "disposition": "validation", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "technical_approval", "mode": "automatic", "source": "default"}, "reason": {"code": "policy_satisfiable", "remedy": null, "text": "the technical approval gate is automatic and every requirement is met"}, "row": "28a", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "STALE", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": {"allowed_results": ["gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.prepare", "invocation": "/prepare-functional-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "ad7cdebe4290fac4e9e2eb253094f4e5d70864c0", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 14, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "functional_checklist_due", "remedy": null, "text": "no committed checklist evidence matches the current checklist"}, "row": "37", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "to": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/satisfy-gate implementation wi-1", "declined": false, "evidence": ["protocol row 28a: policy_satisfiable (validation)", "protocol action: implementation.satisfy", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "the technical approval gate is automatic and every requirement is met", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "high", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-haiku-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-05/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-05/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "high", "fresh_session": true, "harness": "claude-code", "model": "claude-haiku-5-5", "role": "satisfy-gate", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-05/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-05/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-05/worker.stdout"}
+file 600 jobs/<JOB>-05/events.jsonl
+   {"at": "<TIME>", "command": "/satisfy-gate implementation wi-1", "event": "planned", "job_id": "<JOB>-05", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-05", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-05", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-05", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-05", "observed_phase_after": "AWAITING_FUNCTIONAL_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-05/worker.stderr
+file 600 jobs/<JOB>-05/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 jobs/<JOB>-06.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_FUNCTIONAL_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-06"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<JOB>-06"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"start_commit": "14dcbe94fc20259d56638874ca7622f9fd3f0778", "status": "COMPLETE"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 14, "target_head": "ad7cdebe4290fac4e9e2eb253094f4e5d70864c0", "tracked_changes": {}}
+   protocol: {"action_id": "functional.prepare", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.prepare", "invocation": "/prepare-functional-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "implementer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "ad7cdebe4290fac4e9e2eb253094f4e5d70864c0", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 14, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "functional_checklist_due", "remedy": null, "text": "no committed checklist evidence matches the current checklist"}, "row": "37", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": {"class": "gate_reached", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "fd5e163e0b38a65c5048133a63a6794bd3af277f", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 14, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "acceptance", "mode": "automatic", "source": "default"}, "reason": {"code": "functional_evidence_needed", "remedy": "have the orchestrator report one functional_evidence result per required flow at the approved head (record-external-result --kind functional_evidence)", "text": "the automatic acceptance gate awaits functional evidence: every recorded flow ['flow-1'] is stale (recorded at other protected content)"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "to": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/prepare-functional-review wi-1", "declined": false, "evidence": ["protocol row 37: functional_checklist_due (automatic)", "protocol action: functional.prepare", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "no committed checklist evidence matches the current checklist", "task_addendum": "The Controller's functional tester runs each flow in a sandbox with these limits: no network access and no connection to a host socket; no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run; no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs; a `PATH` of the sandbox's `bin/` and the system directories, with no other tool; the product clone is read-only: no flow may write inside it, except the writable locations listed; the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted. Prefer flows that run offline against the fake `gh` and a scratch origin. Put the commands a flow needs on the host in a fenced block opened with ```host-rerun, one command per line, and the commands every flow needs first in one ```host-setup block of the section; a command written only in prose is never run by the Controller on the host, and a flow shown as a table row cannot hold a block, so write it as a paragraph, heading or numbered item. Write a fence at three spaces of indentation or less (a two-digit numbered item or a nested list item conventionally indents four, which the reader refuses)."}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "prepare-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-06/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-06/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": null, "fresh_session": true, "harness": "claude-code", "model": null, "role": "prepare-functional-review", "single_agent": false, "sources": {"effort": "inherit", "harness": "default", "model": "inherit"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-06/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-06/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-06/worker.stdout"}
+file 600 jobs/<JOB>-06/events.jsonl
+   {"at": "<TIME>", "command": "/prepare-functional-review wi-1", "event": "planned", "job_id": "<JOB>-06", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-06", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-06", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-06", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-06", "observed_phase_after": "AWAITING_FUNCTIONAL_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-06/worker.stderr
+file 600 jobs/<JOB>-06/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 jobs/<JOB>-07.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-07"
+   kind: "pr_report"
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "reported", "outcome": "reported", "pull_request": 7, "queried_commit": "eb0068566b75c551dea1f0f1351a01115cd1742a", "raw_sha256": "3cdc978560a843da15daaf32023cdeb1a3fa9fb264c4ab13f4cb0d2262b8c82d", "refusal": null, "repository": "owner/repo", "result": {"fact_id": "<OF THE STATE>", "pr_review": "pr_review", "slot": "pr_reported"}, "row": "38f", "wait": null}
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"start_commit": "14dcbe94fc20259d56638874ca7622f9fd3f0778", "status": "COMPLETE"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 14, "target_head": "fd5e163e0b38a65c5048133a63a6794bd3af277f", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "<OF THE STATE>", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 95ddb44b028a9537b4e2ee6bb11555da13545cd4"}}}
+   protocol: {"action_id": "pr.review.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "pr.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "fd5e163e0b38a65c5048133a63a6794bd3af277f", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 14, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "acceptance", "mode": "automatic", "source": "default"}, "reason": {"code": "pr_evidence_needed", "remedy": "open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate", "text": "the automatic acceptance gate awaits a pull-request fact: pr_fact_current: the fact is for an older head 76fdfb922ce1a09276f2e131b749368b54aa01df, behind the approved implementation; push the approved head and re-run /satisfy-gate acceptance"}, "row": "38f", "satisfied_by": "pr_review_result", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": "pr.report", "declined": false, "evidence": ["protocol row 38f: pr_evidence_needed (external_gate)", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "pr_report", "reason": "AWAITING_FUNCTIONAL_REVIEW: pr_evidence_needed: the automatic acceptance gate awaits a pull-request fact: pr_fact_current: the fact is for an older head 76fdfb922ce1a09276f2e131b749368b54aa01df, behind the approved implementation; push the approved head and re-run /satisfy-gate acceptance", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   transition_verified: true
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-07/events.jsonl
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-07", "pr_report": {"outcome": "reported", "raw_sha256": "3cdc978560a843da15daaf32023cdeb1a3fa9fb264c4ab13f4cb0d2262b8c82d"}, "seq": <N>, "v": 1}
+file 644 jobs/<JOB>-07/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "<TIME>",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "eb0068566b75c551dea1f0f1351a01115cd1742a",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 7, \"url\": \"https://github.com/owner/repo/pull/7\", \"state\": \"OPEN\", \"headRefOid\": \"eb0068566b75c551dea1f0f1351a01115cd1742a\", \"reviewDecision\": \"\", \"reviews\": [], \"statusCheckRollup\": [{\"name\": \"ci\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\"}]}]",
+       "raw_sha256": "3cdc978560a843da15daaf32023cdeb1a3fa9fb264c4ab13f4cb0d2262b8c82d",
+       "repository": "owner/repo",
+       "source": "github"
+     },
+     "run_ref": "controller:<JOB>-07"
+   }
+   (no end of line)
+file 644 jobs/<JOB>-08.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_FUNCTIONAL_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-08"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<JOB>-08"
+   pre_state: as before
+   protocol: {"action_id": "pr.apply_review", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "pr.apply_review", "invocation": "/apply-pr-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "fd5e163e0b38a65c5048133a63a6794bd3af277f", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 14, "work_item_id": "wi-1"}, "disposition": "automatic", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "pr_review", "mode": "automatic", "source": "default"}, "reason": {"code": "pr_query_due", "remedy": null, "text": "a reported pull-request fact differs from the stored workflow_gh fact; the Workflow queries GitHub itself before anything is reopened or applied"}, "row": "38d", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "progress": "none", "protocol_version": "1.0", "reconcile": {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "acceptance.satisfy", "invocation": "/satisfy-gate acceptance wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "validator", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "fd5e163e0b38a65c5048133a63a6794bd3af277f", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 14, "work_item_id": "wi-1"}, "disposition": "validation", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "acceptance", "mode": "automatic", "source": "default"}, "reason": {"code": "policy_satisfiable", "remedy": null, "text": "the automatic acceptance gate is satisfiable on the evidence now"}, "row": "38h", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "to": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-pr-review wi-1", "declined": false, "evidence": ["protocol row 38d: pr_query_due (automatic)", "protocol action: pr.apply_review", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "a reported pull-request fact differs from the stored workflow_gh fact; the Workflow queries GitHub itself before anything is reopened or applied", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "apply-pr-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-08/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-08/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "apply-pr-review", "single_agent": false, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-08/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-08/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-08/worker.stdout"}
+file 600 jobs/<JOB>-08/events.jsonl
+   {"at": "<TIME>", "command": "/apply-pr-review wi-1", "event": "planned", "job_id": "<JOB>-08", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-08", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-08", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-08", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-08", "observed_phase_after": "AWAITING_FUNCTIONAL_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-08/worker.stderr
+file 600 jobs/<JOB>-08/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 jobs/<JOB>-09.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_FUNCTIONAL_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-09"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "MILESTONE_COMPLETE"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<JOB>-09"
+   pre_state: as before
+   protocol: {"action_id": "acceptance.satisfy", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "acceptance.satisfy", "invocation": "/satisfy-gate acceptance wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "validator", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "fd5e163e0b38a65c5048133a63a6794bd3af277f", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 14, "work_item_id": "wi-1"}, "disposition": "validation", "policy": {"digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3", "gate": "acceptance", "mode": "automatic", "source": "default"}, "reason": {"code": "policy_satisfiable", "remedy": null, "text": "the automatic acceptance gate is satisfiable on the evidence now"}, "row": "38h", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": null, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "fd5e163e0b38a65c5048133a63a6794bd3af277f", "phase": "MILESTONE_COMPLETE", "state_identity": "<OF THE STATE>", "state_revision": 15, "work_item_id": "wi-1"}, "disposition": "complete", "reason": {"code": "milestone_complete", "remedy": null, "text": "wi-1 is MILESTONE_COMPLETE"}, "row": "40", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 2, "next_checkpoint_id": null, "phase": "MILESTONE_COMPLETE", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 2, "implementation_external": 2, "implementation_local": 2, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "to": {"phase": "MILESTONE_COMPLETE", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/satisfy-gate acceptance wi-1", "declined": false, "evidence": ["protocol row 38h: policy_satisfiable (validation)", "protocol action: acceptance.satisfy", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "the automatic acceptance gate is satisfiable on the evidence now", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "medium", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-sonnet-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate-acceptance", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-09/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-09/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "satisfy-gate-acceptance", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-09/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-09/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-09/worker.stdout"}
+file 600 jobs/<JOB>-09/events.jsonl
+   {"at": "<TIME>", "command": "/satisfy-gate acceptance wi-1", "event": "planned", "job_id": "<JOB>-09", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-09", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-09", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-09", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-09", "observed_phase_after": "MILESTONE_COMPLETE", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-09/worker.stderr
+file 600 jobs/<JOB>-09/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 600 notifications.jsonl
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-01", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-02", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-03", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-04", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-05", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "approval_recorded", "http_status": 200, "idempotency_key": "wc-approval_recorded-repo-<JOB>-05", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-06", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-07", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-08", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-09", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "approval_recorded", "http_status": 200, "idempotency_key": "wc-approval_recorded-repo-<JOB>-09", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_accepted", "http_status": 200, "idempotency_key": "wc-milestone_accepted-repo-wi-1", "status": "sent"}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-sonnet-5-5]
+work/log [--effort]
+work/log [medium]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.]
+work/log [--disallowedTools]
+work/log [Agent,Workflow,Skill,CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-01
+work/log task {"type": "user", "message": {"role": "user", "content": "/satisfy-gate acceptance wi-1"}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-opus-5-5]
+work/log [--effort]
+work/log [xhigh]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: as before
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-03
+work/log task {"type": "user", "message": {"role": "user", "content": "/apply-pr-review wi-1"}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-opus-5-5]
+work/log [--effort]
+work/log [xhigh]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: as before
+work/log [--disallowedTools]
+work/log [Agent,Workflow,Skill,CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-04
+work/log task {"type": "user", "message": {"role": "user", "content": "/review-implementation wi-1"}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-haiku-5-5]
+work/log [--effort]
+work/log [high]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: as before
+work/log [--disallowedTools]
+work/log [Agent,Workflow,Skill,CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-05
+work/log task {"type": "user", "message": {"role": "user", "content": "/satisfy-gate implementation wi-1"}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: as before
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-06
+work/log task {"type": "user", "message": {"role": "user", "content": "/prepare-functional-review wi-1
+work/log
+work/log The Controller's functional tester runs each flow in a sandbox with these limits: no network access and no connection to a host socket; no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run; no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs; a `PATH` of the sandbox's `bin/` and the system directories, with no other tool; the product clone is read-only: no flow may write inside it, except the writable locations listed; the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted. Prefer flows that run offline against the fake `gh` and a scratch origin. Put the commands a flow needs on the host in a fenced block opened with ```host-rerun, one command per line, and the commands every flow needs first in one ```host-setup block of the section; a command written only in prose is never run by the Controller on the host, and a flow shown as a table row cannot hold a block, so write it as a paragraph, heading or numbered item. Write a fence at three spaces of indentation or less (a two-digit numbered item or a nested list item conventionally indents four, which the reader refuses)."}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-opus-5-5]
+work/log [--effort]
+work/log [xhigh]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: as before
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-08
+work/log task {"type": "user", "message": {"role": "user", "content": "/apply-pr-review wi-1"}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-sonnet-5-5]
+work/log [--effort]
+work/log [medium]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: as before
+work/log [--disallowedTools]
+work/log [Agent,Workflow,Skill,CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-09
+work/log task {"type": "user", "message": {"role": "user", "content": "/satisfy-gate acceptance wi-1"}}
+gh ["pr", "list", "--repo", "owner/repo", "--state", "all", "--search", "76fdfb922ce1a09276f2e131b749368b54aa01df", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+gh ["pr", "list", "--repo", "owner/repo", "--state", "all", "--search", "eb0068566b75c551dea1f0f1351a01115cd1742a", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+ops /review-implementation wi-1: done
+ops /satisfy-gate implementation wi-1: done
+ops /prepare-functional-review wi-1: done
+ops /satisfy-gate acceptance wi-1: refused: wi-1/acceptance: the gate is not satisfiable by policy (mode 'automatic'); unmet: ["ci_green: checks are 'pending'"]. Only the pull-request fact the query read was stored
+ops /apply-pr-review wi-1: {"cause": "changes_requested", "key": "[7,\"changes_requested\",\"76fdfb922ce1a09276f2e131b749368b54aa01df\",\"76fdfb922ce1a09276f2e131b749368b54aa01df\",\"review-1\"]", "phase": "AWAITING_FUNCTIONAL_REVIEW", "reopened": true, "result": "reopened"}
+ops /review-implementation wi-1: done
+ops /satisfy-gate implementation wi-1: done
+ops /prepare-functional-review wi-1: done
+ops /apply-pr-review wi-1: {"cause": null, "key": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "reopened": false, "result": "pr_fact_refreshed"}
+ops /satisfy-gate acceptance wi-1: satisfied
+Functional review checklist
+Approve the implementation by policy
+Record implementation bundle generation
+Apply the review fix
+Commit the pending state write
+Functional review checklist
+Approve the plan
+Approve the implementation by policy
+generation record
+implemented
+seed state
+seed
+ M docs/ai-workflow/WORKFLOW_STATE.json
+== what changes nothing is not reported again
+said AWAITING_FUNCTIONAL_REVIEW, row 38h: validation /satisfy-gate acceptance wi-1 automatic
+
+the record
+   '<JOB>-01' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-01", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /satisfy-gate (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said AWAITING_FUNCTIONAL_REVIEW, row 38f: external_gate None automatic
+
+said
+the record
+   '<JOB>-02' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-02", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: pr.report (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"pr.report finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said AWAITING_FUNCTIONAL_REVIEW, row 38d: automatic /apply-pr-review wi-1 automatic
+
+the record
+   '<JOB>-03' 'FINISHED' None {}
+notified {"key": "wc-step_done-repo-<JOB>-03", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /apply-pr-review (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/apply-pr-review finished; the work item is now at AWAITING_FUNCTIONAL_REVIEW.\"}"}
+said AWAITING_FUNCTIONAL_REVIEW, row 38g: external_gate None automatic
+
+the record
+   '<JOB>-04' 'GATE_BLOCKED' None {}
+notified {"key": "wc-user_gate-repo-<DIGEST>", "body": "{\"category\": \"ACTION_REQUIRED\", \"severity\": \"HIGH\", \"title\": \"Your decision is needed: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"gate\", \"event_type\": \"user_gate\", \"work_item\": \"wi-1\"}, \"message\": \"pr_report_unchanged: reported; the report changed nothing -- the pull request's state is as the Workflow already holds it. The Workflow's gate: the automatic acceptance gate awaits an approved pull request: review_decision is None (reviewed head None) on a open pull request; remedy: open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate; action: pr.review.external; satisfied by: pr_review_result Next: workflow-controller --work-item wi-1 explain <ROOT>/repo\"}"}
+the record
+   '<JOB>-05' 'GATE_BLOCKED' None {}
+said AWAITING_FUNCTIONAL_REVIEW, row 38g: external_gate None automatic
+
+said reason: AWAITING_FUNCTIONAL_REVIEW: pr_approval_needed: the automatic acceptance gate awaits an approved pull request: review_decision is None (reviewed head None) on a open pull request
+pull request report: the next step queries pull request #7 for commit 76fdfb922ce1 and reports it to the Workflow (row 38g). A report was already sent: if GitHub's answer is the same, the step stops (reported; the report changed nothing -- pr_report_unchanged).
+human gate -- what is required: the automatic acceptance gate awaits an approved pull request: review_decision is None (reviewed head None) on a open pull request; remedy: open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate; action: pr.review.external; satisfied by: pr_review_result
+
+said pr_report {"row": "38g", "queried_commit": "76fdfb922ce1a09276f2e131b749368b54aa01df", "pull_request": 7, "waits": false, "last_report": "323065cdb26786b4bef9b4eca183f65bffc66af536331be0ae9e32ebbaaecb37"}
+
+gone jobs
+file 644 jobs/<JOB>-01.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_FUNCTIONAL_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-01"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<JOB>-01"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"start_commit": "14dcbe94fc20259d56638874ca7622f9fd3f0778", "status": "COMPLETE"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": 1, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 7, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "<OF THE STATE>", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 981eecff35a274b41236cbc50a201e28bec3e0ce"}}}
+   protocol: {"action_id": "acceptance.satisfy", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "acceptance.satisfy", "invocation": "/satisfy-gate acceptance wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "validator", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "validation", "policy": {"digest": "b8a97dcb5aef4bcbeec5bb1019df343a6fd7e85256339fefda5ec8a767c81a88", "gate": "acceptance", "mode": "automatic", "source": "adopted"}, "reason": {"code": "policy_satisfiable", "remedy": null, "text": "the automatic acceptance gate is satisfiable on the evidence now; the act queries GitHub itself first"}, "row": "38h", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": {"class": "gate_reached", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "pr.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "b8a97dcb5aef4bcbeec5bb1019df343a6fd7e85256339fefda5ec8a767c81a88", "gate": "acceptance", "mode": "automatic", "source": "adopted"}, "reason": {"code": "pr_evidence_needed", "remedy": "open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate", "text": "the automatic acceptance gate awaits a pull-request fact: ci_green: checks are 'pending'"}, "row": "38f", "satisfied_by": "pr_review_result", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "to": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/satisfy-gate acceptance wi-1", "declined": false, "evidence": ["protocol row 38h: policy_satisfiable (validation)", "protocol action: acceptance.satisfy", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "the automatic acceptance gate is satisfiable on the evidence now; the act queries GitHub itself first", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: as before
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-01/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-01/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: as before
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-01/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-01/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-01/worker.stdout"}
+file 600 jobs/<JOB>-01/events.jsonl
+   {"at": "<TIME>", "command": "/satisfy-gate acceptance wi-1", "event": "planned", "job_id": "<JOB>-01", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-01", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-01", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-01", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-01", "observed_phase_after": "AWAITING_FUNCTIONAL_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-01/worker.stderr
+file 600 jobs/<JOB>-01/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 jobs/<JOB>-02.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-02"
+   kind: "pr_report"
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "reported", "outcome": "reported", "pull_request": 7, "queried_commit": "76fdfb922ce1a09276f2e131b749368b54aa01df", "raw_sha256": "323065cdb26786b4bef9b4eca183f65bffc66af536331be0ae9e32ebbaaecb37", "refusal": null, "repository": "owner/repo", "result": {"fact_id": "<OF THE STATE>", "pr_review": "pr_review", "slot": "pr_reported"}, "row": "38f", "wait": null}
+   pre_state: as before
+   protocol: {"action_id": "pr.review.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "pr.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "b8a97dcb5aef4bcbeec5bb1019df343a6fd7e85256339fefda5ec8a767c81a88", "gate": "acceptance", "mode": "automatic", "source": "adopted"}, "reason": {"code": "pr_evidence_needed", "remedy": "open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate", "text": "the automatic acceptance gate awaits a pull-request fact: ci_green: checks are 'pending'"}, "row": "38f", "satisfied_by": "pr_review_result", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": "pr.report", "declined": false, "evidence": ["protocol row 38f: pr_evidence_needed (external_gate)", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "pr_report", "reason": "AWAITING_FUNCTIONAL_REVIEW: pr_evidence_needed: the automatic acceptance gate awaits a pull-request fact: ci_green: checks are 'pending'", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   transition_verified: true
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-02/events.jsonl
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-02", "pr_report": {"outcome": "reported", "raw_sha256": "323065cdb26786b4bef9b4eca183f65bffc66af536331be0ae9e32ebbaaecb37"}, "seq": <N>, "v": 1}
+file 644 jobs/<JOB>-02/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "<TIME>",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "76fdfb922ce1a09276f2e131b749368b54aa01df",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 7, \"url\": \"https://github.com/owner/repo/pull/7\", \"state\": \"OPEN\", \"headRefOid\": \"76fdfb922ce1a09276f2e131b749368b54aa01df\", \"reviewDecision\": \"\", \"reviews\": [], \"statusCheckRollup\": [{\"name\": \"ci\", \"status\": \"COMPLETED\", \"conclusion\": \"SUCCESS\"}]}]",
+       "raw_sha256": "323065cdb26786b4bef9b4eca183f65bffc66af536331be0ae9e32ebbaaecb37",
+       "repository": "owner/repo",
+       "source": "github"
+     },
+     "run_ref": "controller:<JOB>-02"
+   }
+   (no end of line)
+file 644 jobs/<JOB>-03.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "AWAITING_FUNCTIONAL_REVIEW", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>-03"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_REVIEW"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<JOB>-03"
+   pre_state: as before
+   protocol: {"action_id": "pr.apply_review", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "pr.apply_review", "invocation": "/apply-pr-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "automatic", "policy": {"digest": "b8a97dcb5aef4bcbeec5bb1019df343a6fd7e85256339fefda5ec8a767c81a88", "gate": "pr_review", "mode": "automatic", "source": "adopted"}, "reason": {"code": "pr_query_due", "remedy": null, "text": "a reported pull-request fact differs from the stored workflow_gh fact; the Workflow queries GitHub itself before anything is reopened or applied"}, "row": "38d", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": {"class": "gate_reached", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}, "invalid_reasons": [], "next": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "pr.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "b8a97dcb5aef4bcbeec5bb1019df343a6fd7e85256339fefda5ec8a767c81a88", "gate": "acceptance", "mode": "automatic", "source": "adopted"}, "reason": {"code": "pr_approval_needed", "remedy": "open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate", "text": "the automatic acceptance gate awaits an approved pull request: review_decision is None (reviewed head None) on a open pull request"}, "row": "38g", "satisfied_by": "pr_review_result", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "to": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>"}}, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-pr-review wi-1", "declined": false, "evidence": ["protocol row 38d: pr_query_due (automatic)", "protocol action: pr.apply_review", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "slash_command", "reason": "a reported pull-request fact differs from the stored workflow_gh fact; the Workflow queries GitHub itself before anything is reopened or applied", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "apply-pr-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   transition_verified: true
+   updated_at: "<TIME>"
+   usage_record: as before
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<JOB>-03/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-03/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "none", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "apply-pr-review", "single_agent": false, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-03/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-03/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-03/worker.stdout"}
+file 600 jobs/<JOB>-03/events.jsonl
+   {"at": "<TIME>", "command": "/apply-pr-review wi-1", "event": "planned", "job_id": "<JOB>-03", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-03", "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-03", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
+   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-03", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-03", "observed_phase_after": "AWAITING_FUNCTIONAL_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+file 600 jobs/<JOB>-03/worker.stderr
+file 600 jobs/<JOB>-03/worker.stdout
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+file 644 jobs/<JOB>-04.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "pr_report_unchanged: reported; the report changed nothing -- the pull request's state is as the Workflow already holds it. The Workflow's gate: the automatic acceptance gate awaits an approved pull request: review_decision is None (reviewed head None) on a open pull request; remedy: open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate; action: pr.review.external; satisfied by: pr_review_result", "work_item_id": "wi-1"}
+   job_id: "<JOB>-04"
+   kind: "pr_report"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: {"detail": "the query output equals what the last report sent", "outcome": "unchanged", "pull_request": 7, "queried_commit": "76fdfb922ce1a09276f2e131b749368b54aa01df", "raw_sha256": "323065cdb26786b4bef9b4eca183f65bffc66af536331be0ae9e32ebbaaecb37", "refusal": null, "repository": "owner/repo", "result": null, "row": "38g", "wait": null}
+   pre_state: as before
+   protocol: {"action_id": "pr.review.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "pr.review.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "COMPLETE"}, "head": "<HEAD>", "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "<OF THE STATE>", "state_revision": 7, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "b8a97dcb5aef4bcbeec5bb1019df343a6fd7e85256339fefda5ec8a767c81a88", "gate": "acceptance", "mode": "automatic", "source": "adopted"}, "reason": {"code": "pr_approval_needed", "remedy": "open or push the pull request, wait for its checks, then have the orchestrator report a fresh pr_review_result, or run /satisfy-gate acceptance wi-1, which queries GitHub itself; a reported fact only triggers that query and never satisfies the gate", "text": "the automatic acceptance gate awaits an approved pull request: review_decision is None (reviewed head None) on a open pull request"}, "row": "38g", "satisfied_by": "pr_review_result", "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "next_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_approval": "CURRENT", "plan_review_publication_status": null, "plan_revision": 1, "registry_complete": null, "review_round": {"current": null, "implementation": 1, "implementation_external": 1, "implementation_local": 1, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": "CURRENT", "work_item_type": "product"}}, "envelope_digest": "<OF THE STATE>", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_backlog.py": "39ca0886c7fa1292d1c5ad4575ae6b78486034d220a1a79a7085e8491f48e5f4", "scripts/workflow_fingerprint.py": "c22626a856cd651cb4083469e343a2660cf05b7421a8b3ce5fe2bb575eb898a5", "scripts/workflow_forge.py": "65652ecac4114f045707a201af4cfe4493ee6e6875f26cb998baf9bed617d560", "scripts/workflow_gate_policy.py": "248ad2a7212db18e3037a25a3a51a76d317f52acb9033b673144d380045d0325", "scripts/workflow_protocol.py": "f14104f7d49ae1af51f26252b52e30884ac7fb6bd3e92d4b1baf85662dc43534", "scripts/workflow_retention.py": "505da8fb1774f619101da9ac462c2ebcffe424ce3a6cc1c107f60aebbcda36ea", "scripts/workflow_state.py": "a42401e6af9d2173e73abd7a703f8ade4049d042fdb0a693229d0f7a00f32efe", "scripts/workflow_test_harness.py": "d258faf2948eebaef3bd1537cccd88a9822c25fd3463c3510b2f6ea10551a18b"}, "state_identity": "<OF THE STATE>", "workflow_release": "2.29.22"}
+   protocol_gate: {"action_id": "pr.review.external", "code": "pr_report_unchanged", "disposition": "external_gate", "reason_code": "pr_approval_needed", "row": "38g"}
+   schema_version: 1
+   selected_action: {"automatic": false, "command": "pr.report", "declined": false, "evidence": ["protocol row 38g: pr_approval_needed (external_gate)", "verify gate_policy: warn: 1 review verdict(s) were recorded without a run_ref, so the producing run cannot be traced (wi-1/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW)"], "kind": "pr_report", "reason": "AWAITING_FUNCTIONAL_REVIEW: pr_approval_needed: the automatic acceptance gate awaits an approved pull request: review_decision is None (reviewed head None) on a open pull request", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-04/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>-04", "pr_report": {"outcome": "unchanged", "raw_sha256": "323065cdb26786b4bef9b4eca183f65bffc66af536331be0ae9e32ebbaaecb37"}, "seq": <N>, "v": 1}
+file 644 jobs/<JOB>-05.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: as before
+   job_id: "<JOB>-05"
+   kind: "pr_report"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pr_report: as before
+   pre_state: as before
+   protocol: as before
+   protocol_gate: as before
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.29.22"
+   updated_at: "<TIME>"
+   work_item_id: "wi-1"
+file 600 jobs/<JOB>-05/events.jsonl
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>-05", "pr_report": {"outcome": "unchanged", "raw_sha256": "323065cdb26786b4bef9b4eca183f65bffc66af536331be0ae9e32ebbaaecb37"}, "seq": <N>, "v": 1}
+file 600 notifications.jsonl
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-01", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-02", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-03", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "user_gate", "http_status": 200, "idempotency_key": "wc-user_gate-repo-<DIGEST>", "status": "sent"}
+   {"at": "2026-10-12T00:00:00Z", "event_type": "user_gate", "idempotency_key": "wc-user_gate-repo-<DIGEST>", "source": "process", "status": "duplicate"}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-sonnet-5-5]
+work/log [--effort]
+work/log [medium]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: as before
+work/log [--disallowedTools]
+work/log [Agent,Workflow,Skill,CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-01
+work/log task {"type": "user", "message": {"role": "user", "content": "/satisfy-gate acceptance wi-1"}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-opus-5-5]
+work/log [--effort]
+work/log [xhigh]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: as before
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ROOT>:<JOB>-03
+work/log task {"type": "user", "message": {"role": "user", "content": "/apply-pr-review wi-1"}}
+gh ["pr", "list", "--repo", "owner/repo", "--state", "all", "--search", "76fdfb922ce1a09276f2e131b749368b54aa01df", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+gh ["pr", "list", "--repo", "owner/repo", "--state", "all", "--search", "76fdfb922ce1a09276f2e131b749368b54aa01df", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+gh ["pr", "list", "--repo", "owner/repo", "--state", "all", "--search", "76fdfb922ce1a09276f2e131b749368b54aa01df", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+ops /review-implementation wi-1: done
+ops /satisfy-gate implementation wi-1: done
+ops /prepare-functional-review wi-1: done
+ops /satisfy-gate acceptance wi-1: refused: wi-1/acceptance: the gate is not satisfiable by policy (mode 'automatic'); unmet: ["ci_green: checks are 'pending'", 'pr_approved: review_decision is None (reviewed head None) on a open pull request']. Only the pull-request fact the query read was stored
+ops /apply-pr-review wi-1: {"cause": null, "key": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "reopened": false, "result": "pr_fact_refreshed"}
+chore: adopt gate policy 5b3a2b3d7bc4
+gate policy
+Functional review checklist
+Approve the plan
+Approve the implementation by policy
+generation record
+implemented
+seed state
+seed
+ M docs/ai-workflow/WORKFLOW_STATE.json

@@ -1,0 +1,11 @@
+{
+ "common": {"claude": "turn; eof\n", "calls": [["step", "repo"], ["--json", "step", "repo"]]},
+ "runs": [
+  {"note": "it finishes"},
+  {"note": "no progress", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+  {"note": "it fails", "claude": "turn; eof; echo no >&2; exit 3\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+  {"note": "it says nothing", "claude": "exit 0\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+  {"note": "the state is not valid", "flow": {"reconcile": [{"result": {"class": "invalid", "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}]}}]}},
+  {"note": "it was asked for a permission", "claude": "init; words; result ',\"permission_denials\":[{\"tool_name\":\"Bash\"}]'; eof\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}}
+ ]
+}

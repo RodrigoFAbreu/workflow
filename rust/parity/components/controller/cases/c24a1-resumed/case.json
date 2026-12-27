@@ -1,0 +1,30 @@
+{
+  "id": "c24a1-resumed",
+  "kind": "cli",
+  "note": "A job whose Controller was lost and whose worker moved nothing: 40, once.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_scenario_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_scenario_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

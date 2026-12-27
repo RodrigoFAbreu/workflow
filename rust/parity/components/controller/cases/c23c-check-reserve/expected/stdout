@@ -1,0 +1,249 @@
+== text
+$ usage --check --reserve --role r --model m --repo repo --run-id r1
+<TOKEN 1>
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap evaluated for run r1
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": "m", "provider": "claude", "renewed_at": 1767323045.0, "repository": "<ROOT>/repo", "role": "r", "rolled_over": 0, "run_id": "r1", "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+   spend.run: {"claude": {"r1": {"charged": 0.0, "updated_at": 1767323045.0}}}
+$ usage
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 1 live, 0 lapsed
+    <TOKEN 1..> live r/m 8% five-hour, 1% weekly, repository <ROOT>/repo, run r1
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+== JSON
+$ --json usage --check --reserve
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": "<TOKEN 1>", "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+$ --json usage --provider claude
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [{"expires_at": 1767330245.0, "five_hour": 8.0, "job_id": null, "model": null, "repository": null, "role": null, "run_id": null, "state": "live", "token": "<TOKEN 1>", "weekly": 1.0}], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}}}
+exit 0
+== codex
+$ usage --check --reserve --provider codex
+<TOKEN 1>
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {"codex": {"five_hour": {"observed_at": 1767322800.0, "percent": 10.0, "provider": "codex", "resets_at": 1767326645, "source": "<HOME>/.codex/sessions/2026/01/02/rollout-a.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1767322800.0, "percent": 4.0, "provider": "codex", "resets_at": 1767582245, "source": "<HOME>/.codex/sessions/2026/01/02/rollout-a.jsonl", "window": "weekly"}}}
+   reservations: {"<TOKEN 1>": {"baseline": {"five_hour": {"start": 10.0, "window_resets_at": 1767326645}, "weekly": {"start": 4.0, "window_resets_at": 1767582245}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10.0, "window_resets_at": 1767326645}, "job_id": null, "model": null, "provider": "codex", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 4.0, "window_resets_at": 1767582245}}}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+== nothing is known
+$ usage --check --reserve
+<TOKEN 1>
+stderr workflow-controller: usage: no reading: claude five_hour
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {"<TOKEN 1>": {"baseline": {"five_hour": {"start": null, "window_resets_at": null}, "weekly": {"start": null, "window_resets_at": null}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": null, "window_resets_at": null}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": null, "window_resets_at": null}}}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+== other lengths
+$ usage --check --reserve
+<TOKEN 1>
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767323105.0, "five_hour": {"amount": 20.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+== no room
+$ usage --check --reserve
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 80
+   provider: "claude"
+   reason: "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: null
+   resume_at: 1767326645.0
+   run_id: null
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+$ --json usage --check --reserve
+{"decision": "hold", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": {"forecast": 8.0, "outstanding": false, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "resets_at": null, "resume_at": 1767326645.0, "waitable": true, "window": "five_hour"}, "message": "workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)", "notes": ["repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 80, "provider": "claude", "reason": "claude five-hour usage 80% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+changed rt/usage.json 644
+== room for one
+$ usage --check --reserve
+<TOKEN 1>
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 70, "window_resets_at": 1767326645.0}, "weekly": {"start": null, "window_resets_at": null}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 70, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": null, "window_resets_at": null}}
+$ usage --check --reserve
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 70% + reserved 8% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 70
+   provider: "claude"
+   reason: "claude five-hour usage 70% + reserved 8% + forecast 8% reaches the 85% threshold"
+   repository: null
+   resume_at: 1767326645.0
+   run_id: null
+   token: null
+   window: "five_hour"
+changed rt/usage.json 644
+$ --json usage --check --reserve
+{"decision": "hold", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": {"forecast": 8.0, "outstanding": false, "percent": 70, "provider": "claude", "reason": "claude five-hour usage 70% + reserved 8% + forecast 8% reaches the 85% threshold", "resets_at": null, "resume_at": 1767326645.0, "waitable": true, "window": "five_hour"}, "message": "workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 70% + reserved 8% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)", "notes": ["no reading: claude weekly", "repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 70, "provider": "claude", "reason": "claude five-hour usage 70% + reserved 8% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 70, "provider": "claude", "reason": "claude five-hour usage 70% + reserved 8% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645.0, "run_id": null, "token": null, "window": "five_hour"}
+changed rt/usage.json 644
+== three at once
+$ for n in 1 2 3; do (./controller usage --check --reserve > out$n 2> err$n; echo $? >> codes) & done; wait; sort codes; cat out? | wc -w; grep -h stopped err?; grep -c expires_at rt/usage.json
+0
+17
+17
+1
+workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 70% + reserved 8% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+workflow-controller: stopped for the usage budget, nothing was started: claude five-hour usage 70% + reserved 8% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645)
+1
+== it lapses and is given up
+$ usage --check --reserve --run-id r1
+<TOKEN 1>
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r1
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767323105.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": "r1", "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+   spend.run: {"claude": {"r1": {"charged": 0.0, "updated_at": 1767323045.0}}}
+$ 600 seconds later
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:14:05+00:00"
+   event: "usage_reservation_expired"
+   forecast: null
+   percent: null
+   provider: "claude"
+   reason: "expired"
+   repository: null
+   resume_at: null
+   run_id: "r1"
+   token: "<TOKEN 1>"
+   window: null
+changed rt/usage.json 644
+   lapsed.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767323105.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "lapsed_at": 1767323105.0, "model": null, "provider": "claude", "reason": "expired", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": "r1", "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+   reservations.without <TOKEN 1>
+$ 691200 seconds later
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:14:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": null, "resume_at": null, "run_id": "r1", "token": "<TOKEN 1>", "window": null}
+   {"at": "2026-01-10T03:14:05+00:00", "event": "usage_reservation_abandoned", "forecast": null, "percent": null, "provider": "claude", "reason": "abandoned", "repository": null, "resume_at": null, "run_id": "r1", "token": "<TOKEN 1>", "window": null}
+changed rt/usage.json 644
+   lapsed.without <TOKEN 1>
+   ledger: [{"charged": 8.0, "delta": "abandoned", "end_window_resets_at": null, "finished_at": 1768014845.0, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN 1>", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767323045.0, "weekly": null, "weekly_after_reset": null}]
+   settled.<TOKEN 1>: 1768014845.0
+   spend.run: {"claude": {"r1": {"charged": 8.0, "updated_at": 1768014845.0}}}
+$ usage --release $token1
+already accounted; nothing changed
+exit 0
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:14:05+00:00", "event": "usage_reservation_expired", "forecast": null, "percent": null, "provider": "claude", "reason": "expired", "repository": null, "resume_at": null, "run_id": "r1", "token": "<TOKEN 1>", "window": null}
+   {"at": "2026-01-10T03:14:05+00:00", "event": "usage_reservation_abandoned", "forecast": null, "percent": null, "provider": "claude", "reason": "abandoned", "repository": null, "resume_at": null, "run_id": "r1", "token": "<TOKEN 1>", "window": null}
+   {"at": "2026-01-10T03:14:05+00:00", "event": "usage_complete_already_settled", "forecast": null, "percent": null, "provider": null, "reason": null, "repository": null, "resume_at": null, "run_id": null, "token": "<TOKEN 1>", "window": null}
+changed rt/usage.json 644
+$ usage --run-id r1
+claude:
+  five-hour: 0% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 691800 s ago from test
+  weekly: 0% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 691800 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    -/-: 8.0% five-hour, 1.0% weekly from 0 measured jobs
+  run cap none: spent 8%, outstanding 0%
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap none: spent 0%, outstanding 0%
+  repository cap: not evaluated (no --repo)
+exit 0
+== nobody reads the token
+$ usage --check --reserve (stdout full)
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+$ usage --check --reserve (stdout closed)
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr Exception ignored while flushing sys.stdout:
+stderr BrokenPipeError: [Errno 32] Broken pipe
+exit 120
+changed rt/usage.json 644
+   reservations.<TOKEN 2>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}

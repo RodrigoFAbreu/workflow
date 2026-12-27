@@ -1,0 +1,50 @@
+== an odd final record
+$ resume repo
+stderr error: job 'c23b-b' has status 'ODD', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon c23b-b <ROOT>/repo` marks it FAILED
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ --json resume repo
+stderr error: job 'c23b-b' has status 'ODD', which is outside the closed job-status enumeration this generation recognises -- `workflow-controller resume --abandon c23b-b <ROOT>/repo` marks it FAILED
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== a mark on disk
+$ resume repo
+c23b-a: FINISHED (resume_marked=worker_active: said on disk)
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "resume_marked": {"outcome": "worker_active", "reason": "said on disk"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+== a mark of another type
+$ resume repo
+stderr TypeError: string indices must be integers, not 'str'
+exit 1
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "resume_marked": "words", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+stderr AttributeError: 'str' object has no attribute 'get'
+exit 1
+== a mark without a reason
+$ resume repo
+stderr KeyError: 'reason'
+exit 1
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "resume_marked": {"outcome": "x"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 0
+== a mark of this call on disk
+$ resume repo
+c23b-a: INTERRUPTED
+exit 40
+made home/.config/workflow-controller/settings.json 644
+$ --json resume repo
+[{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 5, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "INTERRUPTED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "updated_at": "2026-01-02T03:00:00Z", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
+exit 40

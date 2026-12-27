@@ -1,0 +1,35 @@
+{
+  "id": "c23a-settings-show-empty-object",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

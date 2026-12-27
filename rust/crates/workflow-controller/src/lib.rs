@@ -7,10 +7,12 @@
 #![deny(clippy::undocumented_unsafe_blocks)]
 
 pub mod anchor;
+pub mod binary_info;
 mod build_record;
 pub mod buildinfo;
 pub mod checkpoint_claims;
 pub mod claude_build;
+pub mod cli;
 pub mod codex_bridge;
 pub mod codex_build;
 pub mod codex_carry;
@@ -60,6 +62,7 @@ pub mod route_select;
 pub mod routing;
 pub mod runtime;
 mod sandbox_probe;
+pub mod self_copy;
 pub mod settings;
 pub mod stand_in;
 pub mod target_state;

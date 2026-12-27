@@ -1,0 +1,30 @@
+{
+  "id": "c24c2-branch-adopted",
+  "kind": "cli",
+  "note": "A step on the branch of the milestone adopts it: what it saw of the branch is kept, with the gate that it found, and the status shows the first without the second. A bind on the trunk keeps nothing.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

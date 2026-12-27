@@ -1,0 +1,9 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "open, before its turn", "claude": "clock; turn wakeup w1 0; bracket c1 started; held; turn stop w2 0; bracket c1 completed; eof\n", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && tail -n 1 rt/jobs/*/worker.stdout | grep -q 'command_lifecycle' && [ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"args": ["resume", "repo"], "when": "python3 lost.py attached", "then": "python3 lost.py go"}, {"sh": "python3 lost.py seen"}]},
+  {"note": "open, after its turn", "claude": "clock; turn wakeup w1 0; bracket c1 started; turn stop w2 0; held; bracket c1 completed; eof\n", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && tail -n 1 rt/jobs/*/worker.stdout | grep -q '\"type\":\"result\"' && [ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"args": ["resume", "repo"], "when": "python3 lost.py attached", "then": "python3 lost.py go"}, {"sh": "python3 lost.py seen"}]},
+  {"note": "opened and closed while nobody watched", "claude": "clock; turn wakeup w1 0; held; fire c1 stop w2 0; echo > \"$here/fired\"; eof\n", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py go; until [ -e work/fired ]; do sleep 0.05; done"}, ["resume", "repo"], {"sh": "python3 lost.py seen"}]},
+  {"note": "started twice while nobody watched", "claude": "clock; turn wakeup w1 0; held; bracket c1 started; fire c1 stop w2 0; echo > \"$here/fired\"; eof\n", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py go; until [ -e work/fired ]; do sleep 0.05; done"}, ["resume", "repo"], {"sh": "python3 lost.py seen"}]}
+ ]
+}

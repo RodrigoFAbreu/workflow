@@ -1,0 +1,10 @@
+{
+ "common": {"flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+ "runs": [
+  {"note": "one", "records": {"c23b-a": {"base": "completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+  {"note": "as JSON", "records": {"c23b-a": {"base": "completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "calls": [["--json", "resume", "repo"]]},
+  {"note": "two in another zone", "records": {"c23b-a": {"base": "completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}, "c23b-b": {"base": "completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "calls": [{"args": ["resume", "repo"], "env": {"TZ": "EST5EDT,M3.2.0,M11.1.0"}}]},
+  {"note": "a time beyond the calendar", "records": {"c23b-a": {"base": "completed", "set": {"worker_outcome": "FAILURE", "worker.stream_diagnosis": {"usage_limit": {"resets_at": 100000000000000000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+  {"note": "it was told before", "records": {"c23b-a": {"base": "completed", "set": {"status": "INTERRUPTED", "usage_limit": {"json": {"resets_at": 1767330000, "rate_limit_type": "five_hour", "window": "5h"}}}}}, "calls": [["resume", "repo"], ["--json", "resume", "repo"]]}
+ ]
+}

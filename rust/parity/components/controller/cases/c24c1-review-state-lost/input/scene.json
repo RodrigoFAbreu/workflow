@@ -1,0 +1,6 @@
+{
+ "common": {"reserved": {"provider": "claude", "model": "claude-opus-5-5"}, "given": {"reviewer": {"harness": "claude", "model": "claude-opus-5-5", "binary": "$root/cbin/claude"}, "job_id": "c24c1-review-state-lost", "watch": true}, "files": {"cbin/run": "init; window five_hour allowed 1900000000 0.25; window seven_day allowed 1900500000 0.5; result \"$(verdict APPROVE)\" \"$thought\"\n"}},
+ "runs": [
+  {"note": "the state cannot be asked after the run", "flow": {"next-action": [{}, {}, {"error": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}, {}]}}
+ ]
+}

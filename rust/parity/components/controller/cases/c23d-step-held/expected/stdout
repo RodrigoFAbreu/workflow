@@ -1,0 +1,203 @@
+== the lock is held
+$ step repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made home/.config/workflow-controller/settings.json 644
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 45
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 45, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ --json step repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made rt/runs/<ID 2>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 45
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 2>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 45, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+made rt/runs/<ID 2>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: as before
+   status: "not_configured"
+$ run repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made rt/runs/<ID 3>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 45
+   job_ids: []
+   max_steps: 20
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 45, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: as before
+   status: "not_configured"
+process h runs
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+== a worker runs
+$ step repo
+stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c23d-a (LAUNCHED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+$ --json step repo
+stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c23d-a (LAUNCHED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+made rt/runs/<ID 2>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 2>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+$ run repo
+stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c23d-a (LAUNCHED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+made rt/runs/<ID 3>.json 644
+   command: "run"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: 20
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+$ resume repo
+c23d-a: LAUNCHED (resume_marked=worker_active: Job c23d-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`.)
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+process w runs
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+== a tool still runs
+$ step repo
+stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c23d-a (COMPLETED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+process w runs
+process t runs
+flow {"held": [], "asked": "describe", "args": []}

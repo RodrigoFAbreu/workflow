@@ -1,0 +1,177 @@
+== the next step, held at its first look
+$ step repo (then kill -KILL $(cat work/side))
+exit -9
+changed home/.config/workflow-controller/settings.json 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   last_observation: {"behind": 0, "fresh": true, "observed_at": "<NOW>", "remote_branch": "$accepted", "remote_trunk": "$policy", "tip": "$accepted"}
+   merge: {"attempts": 1, "head": "$accepted", "last_attempt_at": "<NOW>", "state": "accepted"}
+   merge_commit: "2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd"
+   merged_head: "$accepted"
+   state: "MERGED_SQUASHED"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   {"at": "<NOW>", "binding_generation": 1, "event": "merge_sent", "head": "$accepted", "pr": 1, "state": "READY"}
+   {"at": "<NOW>", "binding_generation": 1, "event": "merge_accepted", "head": "$accepted", "pr": 1, "state": "READY"}
+   {"at": "<NOW>", "binding_generation": 1, "event": "merged_squashed", "head": "$accepted", "merge_commit": "2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd", "pr": 1, "state": "MERGED_SQUASHED"}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   key_source: "<HOME>/.config/signalhub/api-key"
+   status: "notifier_active"
+   url: "http://127.0.0.1:@hub@"
+   url_source: "<HOME>/.config/signalhub/url"
+$ cat rt/notifications.jsonl rt/runs/*/notifications.jsonl 2> /dev/null | grep '"attempts"' | sed 's/.*"event_type": "\([a-z_]*\)".*"status": "\([a-z]*\)".*/\1 \2/' | sort | uniq -c | sed 's/^ *//'
+$ step repo (then touch go)
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-pr_merged-repo-<DIGEST> (notice 1)
+hub pr_merged NORMAL in repo/wi-1: {"category": "INFO", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/1", "message": "Pull request #1 of wi-1 was merged.", "metadata": {"event_type": "pr_merged", "kind": "info", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "NORMAL", "title": "Pull request #1 merged: wi-1"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 2> (notice 2)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+made rt/jobs/<ID 3>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "MILESTONE_BRANCH", "repository": "<ROOT>/repo", "safe_resume_command": "re-run the step once the publishing workflow has finished", "what_is_required": "the merged milestone's release is not published yet; wait for the publishing workflow, or publish it by hand (release_pending): pull request #1 was squash-merged as 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd; its release is not settled yet: v1.0.0 is not published yet (RELEASE_DUE), and the main.yml run(s) for 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd are not reported yet. The Controller builds, tags and publishes nothing, and closes out once the release is published. If no run of `main.yml` appears, publish by hand with `tools/release.py` (`docs/guide/ci-and-releases.md`, \"Checking a release by hand\"); the next step classifies the commit again and settles", "work_item_id": "wi-1"}
+   job_id: "<ID 3>"
+   observed_phase_before: "MILESTONE_COMPLETE"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "MILESTONE_COMPLETE", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "$accepted", "tracked_changes": {}}
+   run_id: "<ID 2>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["repository preflight: release_pending (milestone/wi-1)", "exit: re-run the step once the publishing workflow has finished", "exit: publish by hand with `tools/release.py` (`docs/guide/ci-and-releases.md`, \"Checking a release by hand\"); the next step classifies the commit again and settles"], "kind": "slash_command", "reason": "pull request #1 was squash-merged as 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd; its release is not settled yet: v1.0.0 is not published yet (RELEASE_DUE), and the main.yml run(s) for 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd are not reported yet. The Controller builds, tags and publishes nothing, and closes out once the release is published. If no run of `main.yml` appears, publish by hand with `tools/release.py` (`docs/guide/ci-and-releases.md`, \"Checking a release by hand\"); the next step classifies the commit again and settles", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 3>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 3>"
+   reason: "pull request #1 was squash-merged as 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd; its release is not settled yet: v1.0.0 is not published yet (RELEASE_DUE), and the main.yml run(s) for 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd are not reported yet. The Controller builds, tags and publishes nothing, and closes out once the release is published. If no run of `main.yml` appears, publish by hand with `tools/release.py` (`docs/guide/ci-and-releases.md`, \"Checking a release by hand\"); the next step classifies the commit again and settles"
+   seq: <N>
+   v: 1
+   what_is_required: "the merged milestone's release is not published yet; wait for the publishing workflow, or publish it by hand (release_pending): pull request #1 was squash-merged as 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd; its release is not settled yet: v1.0.0 is not published yet (RELEASE_DUE), and the main.yml run(s) for 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd are not reported yet. The Controller builds, tags and publishes nothing, and closes out once the release is published. If no run of `main.yml` appears, publish by hand with `tools/release.py` (`docs/guide/ci-and-releases.md`, \"Checking a release by hand\"); the next step classifies the commit again and settles"
+made rt/runs/<ID 2>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 3>"]
+   max_steps: null
+   run_id: "<ID 2>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 3>", "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 3>", "run_id": "<ID 2>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 2>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 2>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "pr_merged", "http_status": 201, "idempotency_key": "wc-pr_merged-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 2>", "status": "sent"}
+$ step repo
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-pr_merged-repo-<DIGEST> (notice 1)
+hub pr_merged NORMAL in repo/wi-1: {"category": "INFO", "context": "repo/wi-1", "link": "https://github.com/owner/name/pull/1", "message": "Pull request #1 of wi-1 was merged.", "metadata": {"event_type": "pr_merged", "kind": "info", "lane": "workflow-controller", "repository": "repo", "work_item": "wi-1"}, "severity": "NORMAL", "title": "Pull request #1 merged: wi-1"}
+
+hub POST /api/v1/events HTTP/1.1 with the key wc-run_finished-repo-<ID 4> (notice 3)
+hub run_finished LOW in repo: {"category": "INFO", "context": "repo", "message": "The step run ended with exit code 10: stopped at a gate.", "metadata": {"event_type": "run_finished", "kind": "state", "lane": "workflow-controller", "repository": "repo"}, "severity": "LOW", "title": "Run finished: stopped at a gate"}
+exit 10
+made rt/jobs/<ID 5>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: as before
+   job_id: "<ID 5>"
+   observed_phase_before: "MILESTONE_COMPLETE"
+   pre_state: as before
+   run_id: "<ID 4>"
+   schema_version: 1
+   selected_action: as before
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 5>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 5>"
+   reason: as before
+   seq: <N>
+   v: 1
+   what_is_required: as before
+made rt/runs/<ID 4>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 5>"]
+   max_steps: null
+   run_id: "<ID 4>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 4>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 5>", "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 5>", "run_id": "<ID 4>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 4>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 4>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://127.0.0.1:@hub@", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 4>", "status": "sent"}
+$ cat rt/notifications.jsonl rt/runs/*/notifications.jsonl 2> /dev/null | grep '"attempts"' | sed 's/.*"event_type": "\([a-z_]*\)".*"status": "\([a-z]*\)".*/\1 \2/' | sort | uniq -c | sed 's/^ *//'
+2 pr_merged sent
+2 run_finished sent
+origin.git: HEAD refs/heads/main
+origin.git: ref refs/heads/main 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd
+origin.git: ref refs/heads/milestone/wi-1 $accepted
+repo: HEAD refs/heads/milestone/wi-1
+repo: ref refs/heads/main $policy
+repo: ref refs/heads/milestone/wi-1 $accepted
+repo: ref refs/remotes/origin/main 2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd
+repo: ref refs/remotes/origin/milestone/wi-1 $accepted
+repo: status '!! .workflow-manager/installation.json'
+repo: has .git/FETCH_HEAD
+pull request {"baseRefName": "main", "body": "", "checks": [["ci", "pass"]], "headRefName": "milestone/wi-1", "headRefOid": "$accepted", "isCrossRepository": false, "isDraft": false, "mergeCommit": {"oid": "2b8eb25948dc6f1a5559b540bc90983a7ccf9fdd"}, "mergedAt": "2026-01-02T00:00:00Z", "number": 1, "state": "MERGED", "title": "feat: add the thing", "url": "https://github.com/owner/name/pull/1"}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}

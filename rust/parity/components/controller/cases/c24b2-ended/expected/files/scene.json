@@ -1,0 +1,265 @@
+{
+ "common": {
+  "asks": "checkpoint",
+  "given": {
+   "routes": {
+    "schema_version": 1,
+    "roles": {
+     "milestone-implement": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+     }
+    }
+   },
+   "admit": "$root/p/bin/codex"
+  },
+  "sh": "cd repo && git add -A && git commit -q -m commands",
+  "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../work/seen ../op/codex/auth.json",
+  "files": {
+   "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+  },
+  "flow": {
+   "reconcile": [
+    {
+     "result": {
+      "class": "no_progress",
+      "to": {
+       "phase": "PLANNING",
+       "state_identity": "sha256:aa"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "note": "Ctrl-C",
+   "codex": "n=0; until grep -q worker_process \"$here/../rt/jobs/\"c21m-*.json; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the process in the record' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; setsid sleep 300 & nested=$!; n=0; until [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" = \"$nested\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the session of the child' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" != \"$(cut -d\" \" -f6 /proc/$$/stat)\" ] && echo \"the child has a session of its own\" >> \"$here/../work/seen\"; kill -INT \"$(cat \"$here/../work/side\")\"; sleep 300\n",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; n=0; until [ -z \"$(grep -lsa \"$id\" /proc/[0-9]*/environ)\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the end of every process of the job' >> ./work/gave-up; exit 1; fi; sleep 0.01; done; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after Ctrl-C: no process has the tag, $copy\" >> work/seen"
+     ],
+     [
+      "resume"
+     ],
+     [
+      "sh",
+      "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; n=0; until [ -z \"$(grep -lsa \"$id\" /proc/[0-9]*/environ)\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the end of every process of the job' >> ./work/gave-up; exit 1; fi; sleep 0.01; done; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the resume: no process has the tag, $copy\" >> work/seen"
+     ]
+    ]
+   },
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../work/seen ../op/codex/auth.json"
+  },
+  {
+   "note": "lost",
+   "codex": "echo '{\"token\": \"rotated\"}' > \"$CODEX_HOME/auth.json\"; setsid sleep 300 & nested=$!; n=0; until [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" = \"$nested\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the session of the child' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" != \"$(cut -d\" \" -f6 /proc/$$/stat)\" ] && echo \"the child has a session of its own\" >> \"$here/../work/seen\"; touch \"$here/../work/at\"; sleep 300\n",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "wait": "work/at",
+   "then": [
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; grep -lsa \"$id\" /proc/[0-9]*/environ | sort > work/tagged; [ \"$(wc -l < work/tagged)\" -ge 2 ] || exit 1; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the loss: the worker and its child have the tag, $copy\" >> work/seen"
+    ],
+    [
+     "resume"
+    ],
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; n=0; until [ -z \"$(grep -lsa \"$id\" /proc/[0-9]*/environ)\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the end of every process of the job' >> ./work/gave-up; exit 1; fi; sleep 0.01; done; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the resume: no process has the tag, $copy\" >> work/seen"
+    ]
+   ],
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\n[ -e work/at ] || exit 1\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../work/seen ../op/codex/auth.json"
+  },
+  {
+   "note": "lost, and the record says another namespace",
+   "codex": "echo '{\"token\": \"rotated\"}' > \"$CODEX_HOME/auth.json\"; setsid sleep 300 & nested=$!; n=0; until [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" = \"$nested\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the session of the child' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" != \"$(cut -d\" \" -f6 /proc/$$/stat)\" ] && echo \"the child has a session of its own\" >> \"$here/../work/seen\"; touch \"$here/../work/at\"; sleep 300\n",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "wait": "work/at",
+   "then": [
+    [
+     "sh",
+     "python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); r['worker_process']['pid_namespace'] = 'pid:[4026539999]'; json.dump(r, open(sys.argv[1], 'w'))\" rt/jobs/c21m-*.json"
+    ],
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; grep -lsa \"$id\" /proc/[0-9]*/environ | sort > work/tagged; [ \"$(wc -l < work/tagged)\" -ge 2 ] || exit 1; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"before the resume: the worker and its child have the tag, $copy\" >> work/seen"
+    ],
+    [
+     "resume"
+    ],
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; sleep 0.5; grep -lsa \"$id\" /proc/[0-9]*/environ | sort > work/later; cmp work/tagged work/later >&2 || exit 1; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the resume: each of them still runs, $copy\" >> work/seen"
+    ],
+    [
+     "step"
+    ],
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; sleep 0.5; grep -lsa \"$id\" /proc/[0-9]*/environ | sort > work/later; cmp work/tagged work/later >&2 || exit 1; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the step: each of them still runs, $copy\" >> work/seen"
+    ]
+   ],
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\n[ -e work/at ] || exit 1\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../work/seen ../op/codex/auth.json"
+  },
+  {
+   "note": "lost, and the record does not say its process",
+   "codex": "echo '{\"token\": \"rotated\"}' > \"$CODEX_HOME/auth.json\"; setsid sleep 300 & nested=$!; n=0; until [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" = \"$nested\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the session of the child' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" != \"$(cut -d\" \" -f6 /proc/$$/stat)\" ] && echo \"the child has a session of its own\" >> \"$here/../work/seen\"; touch \"$here/../work/at\"; sleep 300\n",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "wait": "work/at",
+   "then": [
+    [
+     "sh",
+     "python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); del r['worker_process']; json.dump(r, open(sys.argv[1], 'w'))\" rt/jobs/c21m-*.json"
+    ],
+    [
+     "resume"
+    ],
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; n=0; until [ -z \"$(grep -lsa \"$id\" /proc/[0-9]*/environ)\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the end of every process of the job' >> ./work/gave-up; exit 1; fi; sleep 0.01; done; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the resume: no process has the tag, $copy\" >> work/seen"
+    ]
+   ],
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\n[ -e work/at ] || exit 1\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../work/seen ../op/codex/auth.json"
+  },
+  {
+   "note": "lost, and its processes ended",
+   "codex": "echo '{\"token\": \"rotated\"}' > \"$CODEX_HOME/auth.json\"; setsid sleep 300 & nested=$!; n=0; until [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" = \"$nested\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the session of the child' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" != \"$(cut -d\" \" -f6 /proc/$$/stat)\" ] && echo \"the child has a session of its own\" >> \"$here/../work/seen\"; touch \"$here/../work/at\"; sleep 300\n",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "wait": "work/at",
+   "then": [
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; for one in $(grep -lsa \"$id\" /proc/[0-9]*/environ | cut -d/ -f3); do kill -9 $one; done; n=0; until [ -z \"$(grep -lsa \"$id\" /proc/[0-9]*/environ)\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the end of what was killed' >> ./work/gave-up; exit 1; fi; sleep 0.01; done; "
+    ],
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; n=0; until [ -z \"$(grep -lsa \"$id\" /proc/[0-9]*/environ)\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the end of every process of the job' >> ./work/gave-up; exit 1; fi; sleep 0.01; done; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after their end: no process has the tag, $copy\" >> work/seen"
+    ],
+    [
+     "resume"
+    ],
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; n=0; until [ -z \"$(grep -lsa \"$id\" /proc/[0-9]*/environ)\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the end of every process of the job' >> ./work/gave-up; exit 1; fi; sleep 0.01; done; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the resume: no process has the tag, $copy\" >> work/seen"
+    ]
+   ],
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\n[ -e work/at ] || exit 1\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../work/seen ../op/codex/auth.json"
+  },
+  {
+   "note": "lost, and the operator signed in again",
+   "codex": "echo '{\"token\": \"rotated\"}' > \"$CODEX_HOME/auth.json\"; setsid sleep 300 & nested=$!; n=0; until [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" = \"$nested\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the session of the child' >> \"$here/..\"/work/gave-up; exit 1; fi; sleep 0.01; done; [ \"$(cut -d\" \" -f6 /proc/$nested/stat)\" != \"$(cut -d\" \" -f6 /proc/$$/stat)\" ] && echo \"the child has a session of its own\" >> \"$here/../work/seen\"; touch \"$here/../work/at\"; sleep 300\n",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "lost": {
+     "worker_process": "there"
+    }
+   },
+   "wait": "work/at",
+   "then": [
+    [
+     "sh",
+     "echo '{\"token\": \"of the operator\"}' > op/codex/auth.json"
+    ],
+    [
+     "resume"
+    ],
+    [
+     "sh",
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; n=0; until [ -z \"$(grep -lsa \"$id\" /proc/[0-9]*/environ)\" ]; do n=$((n + 1)); if [ $n -ge 1500 ]; then echo 'never seen: the end of every process of the job' >> ./work/gave-up; exit 1; fi; sleep 0.01; done; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the resume: no process has the tag, $copy\" >> work/seen"
+    ]
+   ],
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\n[ -e work/at ] || exit 1\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../work/seen ../op/codex/auth.json"
+  }
+ ]
+}

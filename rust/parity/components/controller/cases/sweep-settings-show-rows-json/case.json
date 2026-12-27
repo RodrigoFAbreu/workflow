@@ -1,0 +1,37 @@
+{
+  "id": "sweep-settings-show-rows-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"merge\\\": {\\\"auto\\\": false}, \\\"usage\\\": {\\\"run_cap_percent\\\": 30}, \\\"notifications\\\": {\\\"timeout_seconds\\\": 9}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"merge\\\": {\\\"auto\\\": false}, \\\"usage\\\": {\\\"run_cap_percent\\\": 30}, \\\"notifications\\\": {\\\"timeout_seconds\\\": 9}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

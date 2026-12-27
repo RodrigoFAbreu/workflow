@@ -121,6 +121,15 @@ fn a_step_gives_its_worker_the_time_limit_that_it_was_given_and_no_other() {
         .iter()
         .map(|(name, place, value)| (*name, *place, value.as_str()));
     assert_eq!(found.collect::<Vec<_>>(), known);
+
+    let command = file("cli/step.rs");
+    let bound = (1..command.tokens.len()).filter(|at| {
+        command.tokens[*at].name() == Some("timeout")
+            && command.tokens[at - 1].name() == Some("let")
+    });
+    let bound: Vec<_> = bound.map(|at| words(command, at + 2)).collect();
+    let read = "limit worker.timeout_seconds and_then limit limit to_f64 ok";
+    assert_eq!(bound, [read.split(' ').collect::<Vec<_>>()]);
 }
 
 #[test]

@@ -1,0 +1,1214 @@
+== the applier changes nothing
+$ step repo
+exit 0
+changed home/.config/workflow-controller/settings.json 644
+made repo/docs/FUNCTIONAL_REVIEW.md 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "0546d6ebd65b8a62"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "1f399e9cb626723e10db86ee58dfe8f3601c29c1832ce54884d840970dd42f41", "checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "credentials": "unchanged", "detail": null, "fake_calls": {}, "findings_path": "docs/FUNCTIONAL_REVIEW.md", "flows": ["flow-1"], "harness": "claude", "head": "<HEAD>", "host_rerun": {"enabled": true}, "kept": false, "launched": true, "launched_at": "<NOW>", "operator_home": "<HOME>/.claude", "outcome": "findings", "recorded": ["flow-1"], "refused": [], "row": "38e", "sandbox": "<ROOT>/rt/functional/<ID 2>", "state_identity": "sha256:aa", "tester_message": "All flows ran.", "timeout_seconds": 3600, "writable": [".workflow-manager", ".ai-review"]}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "0f1b54040da6304acbe0c4b38f468cd26fbde83abcd7abf2579e8f5174008945", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "functional_evidence_needed", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "6b08ad1cdca73ee38464e04b76a563feb83c3b627af8d43ed25932bdcee0ac01", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: functional_evidence_needed (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": <NOW>, "end_window_resets_at": 1900000000, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": null, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "settings", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "functional.test", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "findings"}, "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 2>/functional-evidence-flow-1.json 644
+   flow_id: "flow-1"
+   head: "<HEAD>"
+   log_digest: "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa"
+   ran_at: "<NOW>"
+   reporter: "workflow-controller 1.35.1"
+   run_ref: "controller:<ID 2>"
+   status: "failed"
+   summary: {"checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "reason": "defect", "text": "failed of flow-1"}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 2>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+made rt/usage.json 644
+   lapsed: {}
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"<TOKEN>": <NOW>}
+   spend: {"repository": {"claude": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}}
+   version: 2
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.1.json flow.json
+$ step repo
+exit 0
+made rt/jobs/<ID 4>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 4>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<ID 4>"
+   pre_state: as before
+   protocol: {"action_id": "functional.apply_findings", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.apply_findings", "invocation": "/apply-functional-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}, "row": "38", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "6732cbe4fe1a7ba3e06fea475327741ebfe3fe85237810ef8bff99618d4ab1a2", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 3>"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-functional-review wi-1", "declined": false, "evidence": ["protocol row 38: plan_needed (automatic)", "protocol action: functional.apply_findings"], "kind": "slash_command", "reason": "the item needs a plan", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "apply-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.12.0"}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 25.0, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 3>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": 1900000000}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": null, "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "reported", "output": "reported", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": 1, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<ID 4>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 4>/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "settings", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "apply-functional-review", "single_agent": false, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: {"excluded_processes": [], "owned_processes": [], "owned_processes_seen_count": 0, "scan": "verified", "since": "<NOW>", "state": "ENDED", "turns": 1, "waiting_on": {"command_lifecycles": [], "tasks": [], "wakeups": []}}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<ID 4>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<ID 4>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 4>/worker.stdout"}
+made rt/jobs/<ID 4>/decision.json 644
+   action: {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.apply_findings", "invocation": "/apply-functional-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}
+   alternatives: []
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+   disposition: "automatic"
+   reason: {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}
+   row: "38"
+   satisfied_by: null
+   snapshot: {"governing_workflow_version": "2.2"}
+made rt/jobs/<ID 4>/events.jsonl 600
+   {"at": "<NOW>", "command": "/apply-functional-review wi-1", "event": "planned", "job_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 4>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "completed", "exit_code": 0, "job_id": "<ID 4>", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<NOW>", "event": "finished", "job_id": "<ID 4>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 4>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 4>/worker.stderr 600
+made rt/jobs/<ID 4>/worker.stdout 600
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+made rt/runs/<ID 3>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 4>"]
+   max_steps: null
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 3>", "sent": 3, "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 4>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "milestone_planned", "http_status": 201, "idempotency_key": "wc-milestone_planned-repo-<ID 4>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 3>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 3>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 16.0, "window_resets_at": 1900000000}}}
+   spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 8.0, "updated_at": <NOW>}}}
+$ echo workers: $(cat work/n 2>/dev/null || echo 0), testers: $(cat tester/count 2>/dev/null || echo 0)
+workers: 1, testers: 1
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.2.json flow.json
+$ step repo
+exit 10
+made rt/jobs/<ID 6>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "PLANNING", "repository": "<ROOT>/repo", "safe_resume_command": "/accept-milestone wi-1", "what_is_required": "the flow failed and nothing changed; remedy: decide; action: acceptance.approve (/accept-milestone wi-1); satisfied by: approval", "work_item_id": "wi-1"}
+   job_id: "<ID 6>"
+   observed_phase_before: "PLANNING"
+   pre_state: as before
+   protocol_gate: {"action_id": "acceptance.approve", "code": null, "disposition": "human_gate", "reason_code": "findings_unresolved", "row": "38i"}
+   run_id: "<ID 5>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38i: findings_unresolved (human_gate)"], "kind": "slash_command", "reason": "PLANNING: findings_unresolved: the flow failed and nothing changed", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 6>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 6>"
+   reason: "PLANNING: findings_unresolved: the flow failed and nothing changed"
+   seq: <N>
+   v: 1
+   what_is_required: "the flow failed and nothing changed; remedy: decide; action: acceptance.approve (/accept-milestone wi-1); satisfied by: approval"
+made rt/runs/<ID 5>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 6>"]
+   max_steps: null
+   run_id: "<ID 5>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 5>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 6>", "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 6>", "run_id": "<ID 5>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 5>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 5>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "user_gate", "http_status": 201, "idempotency_key": "wc-user_gate-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 5>", "status": "sent"}
+$ git -C repo log --format=%s
+Checklist
+init
+$ echo workers: $(cat work/n 2>/dev/null || echo 0), testers: $(cat tester/count 2>/dev/null || echo 0)
+workers: 1, testers: 1
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-1.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"102983581a50118ca0a7508be39ad9ea7323285e\",\n    \"reason\": \"defect\",\n    \"text\": \"failed of flow-1\"\n  }\n}"}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 4>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 4>/supervisor.lock"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git", "rt/jobs/<ID 4>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<ID 4>/decision.json", "--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-opus-5-5]
+work/log [--effort]
+work/log [xhigh]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.]
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ID 4>
+work/log task {"type": "user", "message": {"role": "user", "content": "/apply-functional-review wi-1"}}
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: milestone_planned
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: user_gate
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub 7 requests, 7 different keys of them
+the key is in 0 files and 0 lines
+== the Workflow still wants evidence
+$ step repo
+exit 0
+changed home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "0546d6ebd65b8a62"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "1f399e9cb626723e10db86ee58dfe8f3601c29c1832ce54884d840970dd42f41", "checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "credentials": "unchanged", "detail": null, "fake_calls": {}, "flows": ["flow-1"], "harness": "claude", "head": "<HEAD>", "host_rerun": {"enabled": true}, "kept": false, "launched": true, "launched_at": "<NOW>", "operator_home": "<HOME>/.claude", "outcome": "recorded", "recorded": ["flow-1"], "refused": [], "row": "38e", "sandbox": "<ROOT>/rt/functional/<ID 2>", "state_identity": "sha256:aa", "tester_message": "All flows ran.", "timeout_seconds": 3600, "writable": [".workflow-manager", ".ai-review"]}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "0f1b54040da6304acbe0c4b38f468cd26fbde83abcd7abf2579e8f5174008945", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "functional_evidence_needed", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "6b08ad1cdca73ee38464e04b76a563feb83c3b627af8d43ed25932bdcee0ac01", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: functional_evidence_needed (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": <NOW>, "end_window_resets_at": 1900000000, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": null, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "settings", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "functional.test", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "recorded"}, "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 2>/functional-evidence-flow-1.json 644
+   flow_id: "flow-1"
+   head: "<HEAD>"
+   log_digest: "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa"
+   ran_at: "<NOW>"
+   reporter: "workflow-controller 1.35.1"
+   run_ref: "controller:<ID 2>"
+   status: "passed"
+   summary: {"checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "text": "passed of flow-1"}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 2>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+made rt/usage.json 644
+   lapsed: {}
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"<TOKEN>": <NOW>}
+   spend: {"repository": {"claude": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}}
+   version: 2
+$ step repo
+exit 10
+made rt/jobs/<ID 4>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"gate": "functional_unchanged", "head": "<HEAD>"}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated", "work_item_id": "wi-1"}
+   job_id: "<ID 4>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: as before
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "functional_unchanged", "disposition": "external_gate", "reason_code": "functional_evidence_needed", "row": "38e"}
+   run_id: "<ID 3>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38e: functional_evidence_needed (functional_unchanged)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 4>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 4>"
+   reason: "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence"
+   seq: <N>
+   v: 1
+   what_is_required: "functional_unchanged: the tester already ran at this head and recorded every flow, yet the Workflow still needs functional evidence (the gate awaits functional evidence). That is a requirement the checklist cannot satisfy (for example required flows this release does not read); no tester run is repeated"
+made rt/runs/<ID 3>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 4>"]
+   max_steps: null
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 3>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 3>", "status": "sent"}
+$ echo workers: $(cat work/n 2>/dev/null || echo 0), testers: $(cat tester/count 2>/dev/null || echo 0)
+workers: 0, testers: 1
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-1.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"102983581a50118ca0a7508be39ad9ea7323285e\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: lane_blocked
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub 4 requests, 4 different keys of them
+the key is in 0 files and 0 lines
+== three rounds fail
+$ step repo
+exit 0
+changed home/.config/workflow-controller/settings.json 644
+made repo/docs/FUNCTIONAL_REVIEW.md 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "0546d6ebd65b8a62"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "1f399e9cb626723e10db86ee58dfe8f3601c29c1832ce54884d840970dd42f41", "checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "credentials": "unchanged", "detail": null, "fake_calls": {}, "findings_path": "docs/FUNCTIONAL_REVIEW.md", "flows": ["flow-1"], "harness": "claude", "head": "<HEAD>", "host_rerun": {"enabled": true}, "kept": false, "launched": true, "launched_at": "<NOW>", "operator_home": "<HOME>/.claude", "outcome": "findings", "recorded": ["flow-1"], "refused": [], "row": "38e", "sandbox": "<ROOT>/rt/functional/<ID 2>", "state_identity": "sha256:aa", "tester_message": "All flows ran.", "timeout_seconds": 3600, "writable": [".workflow-manager", ".ai-review"]}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "0f1b54040da6304acbe0c4b38f468cd26fbde83abcd7abf2579e8f5174008945", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "functional_evidence_needed", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "6b08ad1cdca73ee38464e04b76a563feb83c3b627af8d43ed25932bdcee0ac01", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 1>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: functional_evidence_needed (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": <NOW>, "end_window_resets_at": 1900000000, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": null, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "settings", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "functional.test", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "findings"}, "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 2>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 2>/functional-evidence-flow-1.json 644
+   flow_id: "flow-1"
+   head: "<HEAD>"
+   log_digest: "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa"
+   ran_at: "<NOW>"
+   reporter: "workflow-controller 1.35.1"
+   run_ref: "controller:<ID 2>"
+   status: "failed"
+   summary: {"checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "reason": "defect", "text": "failed of flow-1"}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 1>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 2>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 1>", "status": "sent"}
+made rt/usage.json 644
+   lapsed: {}
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <NOW>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}}
+   reservations: {}
+   settled: {"<TOKEN>": <NOW>}
+   spend: {"repository": {"claude": {"<ROOT>/repo": {"charged": 8.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}}}}
+   version: 2
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.1.json flow.json
+$ step repo
+exit 0
+changed repo/.git/COMMIT_EDITMSG 644
+changed repo/.git/index 644
+changed repo/.git/logs/HEAD 644
+changed repo/.git/logs/refs/heads/main 644
+made repo/.git/objects/04/5bab9ed168231477277fde2d93bdae615d926f 444
+made repo/.git/objects/05/f3314f9ae0f8b5322f8cecf2ac0b31a9d8b839 444
+made repo/.git/objects/9a/806c0c260472d404a8e7115001a2c0d7afb3a7 444
+changed repo/.git/refs/heads/main 644
+changed repo/src.txt 644
+made rt/jobs/<ID 4>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 4>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<ID 4>"
+   pre_state: as before
+   protocol: {"action_id": "functional.apply_findings", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.apply_findings", "invocation": "/apply-functional-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}, "row": "38", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "6732cbe4fe1a7ba3e06fea475327741ebfe3fe85237810ef8bff99618d4ab1a2", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 3>"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-functional-review wi-1", "declined": false, "evidence": ["protocol row 38: plan_needed (automatic)", "protocol action: functional.apply_findings"], "kind": "slash_command", "reason": "the item needs a plan", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "apply-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.12.0"}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 25.0, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 3>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": 1900000000}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": null, "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "reported", "output": "reported", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": 1, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<ID 4>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 4>/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "settings", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "apply-functional-review", "single_agent": false, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: {"excluded_processes": [], "owned_processes": [], "owned_processes_seen_count": 0, "scan": "verified", "since": "<NOW>", "state": "ENDED", "turns": 1, "waiting_on": {"command_lifecycles": [], "tasks": [], "wakeups": []}}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<ID 4>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<ID 4>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 4>/worker.stdout"}
+made rt/jobs/<ID 4>/decision.json 644
+   action: {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.apply_findings", "invocation": "/apply-functional-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}
+   alternatives: []
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+   disposition: "automatic"
+   reason: {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}
+   row: "38"
+   satisfied_by: null
+   snapshot: {"governing_workflow_version": "2.2"}
+made rt/jobs/<ID 4>/events.jsonl 600
+   {"at": "<NOW>", "command": "/apply-functional-review wi-1", "event": "planned", "job_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 4>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 4>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "completed", "exit_code": 0, "job_id": "<ID 4>", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<NOW>", "event": "finished", "job_id": "<ID 4>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 4>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 4>/worker.stderr 600
+made rt/jobs/<ID 4>/worker.stdout 600
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+made rt/runs/<ID 3>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 4>"]
+   max_steps: null
+   run_id: "<ID 3>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 3>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 4>", "run_id": "<ID 3>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 3>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 3>", "sent": 3, "seq": <N>, "v": 1}
+made rt/runs/<ID 3>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 4>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "milestone_planned", "http_status": 201, "idempotency_key": "wc-milestone_planned-repo-<ID 4>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 3>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 3>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 16.0, "window_resets_at": 1900000000}}}
+   spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 8.0, "updated_at": <NOW>}}}
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.2.json flow.json
+$ step repo
+exit 0
+changed repo/docs/FUNCTIONAL_REVIEW.md 644
+made rt/jobs/<ID 6>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "1f399e9cb626723e10db86ee58dfe8f3601c29c1832ce54884d840970dd42f41", "checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "credentials": "unchanged", "detail": null, "fake_calls": {}, "findings_path": "docs/FUNCTIONAL_REVIEW.md", "flows": ["flow-1"], "harness": "claude", "head": "05f3314f9ae0f8b5322f8cecf2ac0b31a9d8b839", "host_rerun": {"enabled": true}, "kept": false, "launched": true, "launched_at": "<NOW>", "operator_home": "<HOME>/.claude", "outcome": "findings", "recorded": ["flow-1"], "refused": [], "row": "38e", "sandbox": "<ROOT>/rt/functional/<ID 6>", "state_identity": "sha256:aa", "tester_message": "All flows ran.", "timeout_seconds": 3600, "writable": [".workflow-manager", ".ai-review"]}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 6>"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<ID 6>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "05f3314f9ae0f8b5322f8cecf2ac0b31a9d8b839", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "0f1b54040da6304acbe0c4b38f468cd26fbde83abcd7abf2579e8f5174008945", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "functional_evidence_needed", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "6b08ad1cdca73ee38464e04b76a563feb83c3b627af8d43ed25932bdcee0ac01", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 5>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: functional_evidence_needed (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 0.0, "delta": "measured", "end_observed_at": <NOW>, "end_window_resets_at": 1900000000, "five_hour": 0.0, "five_hour_after_reset": null, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 25.0, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 5>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": 1900000000}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: {"config_source": "settings", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+made rt/jobs/<ID 6>/events.jsonl 600
+   {"at": "<NOW>", "command": "functional.test", "event": "planned", "job_id": "<ID 6>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 6>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 6>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "findings"}, "job_id": "<ID 6>", "seq": <N>, "v": 1}
+   {"action": "charged", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 6>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 6>/functional-evidence-flow-1.json 644
+   flow_id: "flow-1"
+   head: "05f3314f9ae0f8b5322f8cecf2ac0b31a9d8b839"
+   log_digest: "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa"
+   ran_at: "<NOW>"
+   reporter: "workflow-controller 1.35.1"
+   run_ref: "controller:<ID 6>"
+   status: "failed"
+   summary: {"checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "reason": "defect", "text": "failed of flow-1"}
+made rt/runs/<ID 5>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 6>"]
+   max_steps: null
+   run_id: "<ID 5>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 5>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 6>", "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 6>", "run_id": "<ID 5>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 5>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 5>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 5>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 6>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 5>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 3>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 0.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": 0.0, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 5>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings.claude: {"five_hour": {"observed_at": <NOW>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}
+   settled.<TOKEN>: <NOW>
+   spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 5>": {"charged": 0.0, "updated_at": <NOW>}}}
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.3.json flow.json
+$ step repo
+exit 0
+changed repo/.git/COMMIT_EDITMSG 644
+changed repo/.git/index 644
+changed repo/.git/logs/HEAD 644
+changed repo/.git/logs/refs/heads/main 644
+made repo/.git/objects/5d/ac7013474081f3dc44b827c629465e0fd639ff 444
+made repo/.git/objects/8a/fdb4512d10cf7bcd42c26525ba93c6863e1d93 444
+made repo/.git/objects/d2/c89c966d739727405150c304b3c701afe6874b 444
+changed repo/.git/refs/heads/main 644
+changed repo/src.txt 644
+made rt/jobs/<ID 8>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 8>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<ID 8>"
+   pre_state: as before
+   protocol: {"action_id": "functional.apply_findings", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.apply_findings", "invocation": "/apply-functional-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}, "row": "38", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "6732cbe4fe1a7ba3e06fea475327741ebfe3fe85237810ef8bff99618d4ab1a2", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 7>"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-functional-review wi-1", "declined": false, "evidence": ["protocol row 38: plan_needed (automatic)", "protocol action: functional.apply_findings"], "kind": "slash_command", "reason": "the item needs a plan", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "apply-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.12.0"}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 25.0, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 7>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": 1900000000}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": null, "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "reported", "output": "reported", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": 1, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<ID 8>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 8>/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "settings", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "apply-functional-review", "single_agent": false, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<ID 8>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<ID 8>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 8>/worker.stdout"}
+made rt/jobs/<ID 8>/decision.json 644
+   action: as before
+   alternatives: []
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+   disposition: "automatic"
+   reason: {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}
+   row: "38"
+   satisfied_by: null
+   snapshot: {"governing_workflow_version": "2.2"}
+made rt/jobs/<ID 8>/events.jsonl 600
+   {"at": "<NOW>", "command": "/apply-functional-review wi-1", "event": "planned", "job_id": "<ID 8>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 8>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 8>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "completed", "exit_code": 0, "job_id": "<ID 8>", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<NOW>", "event": "finished", "job_id": "<ID 8>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 8>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 8>/worker.stderr 600
+made rt/jobs/<ID 8>/worker.stdout 600
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+made rt/runs/<ID 7>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 8>"]
+   max_steps: null
+   run_id: "<ID 7>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 7>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 7>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 7>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 8>", "run_id": "<ID 7>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 8>", "run_id": "<ID 7>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 7>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 7>", "sent": 3, "seq": <N>, "v": 1}
+made rt/runs/<ID 7>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 8>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "milestone_planned", "http_status": 201, "idempotency_key": "wc-milestone_planned-repo-<ID 8>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 7>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 3>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 0.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": 0.0, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 5>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 7>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 24.0, "window_resets_at": 1900000000}}}
+   spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 5>": {"charged": 0.0, "updated_at": <NOW>}, "<ID 7>": {"charged": 8.0, "updated_at": <NOW>}}}
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.4.json flow.json
+$ step repo
+exit 0
+changed repo/docs/FUNCTIONAL_REVIEW.md 644
+made rt/jobs/<ID 10>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "1f399e9cb626723e10db86ee58dfe8f3601c29c1832ce54884d840970dd42f41", "checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "credentials": "unchanged", "detail": null, "fake_calls": {}, "findings_path": "docs/FUNCTIONAL_REVIEW.md", "flows": ["flow-1"], "harness": "claude", "head": "5dac7013474081f3dc44b827c629465e0fd639ff", "host_rerun": {"enabled": true}, "kept": false, "launched": true, "launched_at": "<NOW>", "operator_home": "<HOME>/.claude", "outcome": "findings", "recorded": ["flow-1"], "refused": [], "row": "38e", "sandbox": "<ROOT>/rt/functional/<ID 10>", "state_identity": "sha256:aa", "tester_message": "All flows ran.", "timeout_seconds": 3600, "writable": [".workflow-manager", ".ai-review"]}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 10>"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   ownership_tag: "<ID 10>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "5dac7013474081f3dc44b827c629465e0fd639ff", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "0f1b54040da6304acbe0c4b38f468cd26fbde83abcd7abf2579e8f5174008945", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "functional_evidence_needed", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "6b08ad1cdca73ee38464e04b76a563feb83c3b627af8d43ed25932bdcee0ac01", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 9>"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: functional_evidence_needed (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 0.0, "delta": "measured", "end_observed_at": <NOW>, "end_window_resets_at": 1900000000, "five_hour": 0.0, "five_hour_after_reset": null, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 25.0, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 0.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 9>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": 1900000000}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-sonnet-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker_process: as before
+   worker_route: {"config_source": "settings", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+made rt/jobs/<ID 10>/events.jsonl 600
+   {"at": "<NOW>", "command": "functional.test", "event": "planned", "job_id": "<ID 10>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 10>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 10>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "finished", "functional": {"detail": null, "gate": null, "outcome": "findings"}, "job_id": "<ID 10>", "seq": <N>, "v": 1}
+   {"action": "charged", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 10>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 10>/functional-evidence-flow-1.json 644
+   flow_id: "flow-1"
+   head: "5dac7013474081f3dc44b827c629465e0fd639ff"
+   log_digest: "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa"
+   ran_at: "<NOW>"
+   reporter: "workflow-controller 1.35.1"
+   run_ref: "controller:<ID 10>"
+   status: "failed"
+   summary: {"checklist_blob": "102983581a50118ca0a7508be39ad9ea7323285e", "reason": "defect", "text": "failed of flow-1"}
+made rt/runs/<ID 9>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 10>"]
+   max_steps: null
+   run_id: "<ID 9>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 9>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 9>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 9>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 10>", "run_id": "<ID 9>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 10>", "run_id": "<ID 9>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 9>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 9>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 9>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 10>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 9>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 3>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 0.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": 0.0, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 5>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 7>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 0.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": 0.0, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 0.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 9>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   readings.claude: {"five_hour": {"observed_at": <NOW>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}}
+   settled.<TOKEN>: <NOW>
+   spend.run: {"claude": {"<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 5>": {"charged": 0.0, "updated_at": <NOW>}, "<ID 7>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 9>": {"charged": 0.0, "updated_at": <NOW>}}}
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.5.json flow.json
+$ step repo
+exit 0
+changed repo/.git/COMMIT_EDITMSG 644
+changed repo/.git/index 644
+changed repo/.git/logs/HEAD 644
+changed repo/.git/logs/refs/heads/main 644
+made repo/.git/objects/b3/521c5155be2436eee347588f2f59fb276bfaaa 444
+made repo/.git/objects/b7/2ec650087ac9c98e14be5a15a41f0062291f06 444
+made repo/.git/objects/d6/f3a5d4ab1f45475c9641e50615a838c78cf5fc 444
+changed repo/.git/refs/heads/main 644
+changed repo/src.txt 644
+made rt/jobs/<ID 12>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_settings: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   ending_offset: 558
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 12>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<ID 12>"
+   pre_state: as before
+   protocol: {"action_id": "functional.apply_findings", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "functional.apply_findings", "invocation": "/apply-functional-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}, "row": "38", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "6732cbe4fe1a7ba3e06fea475327741ebfe3fe85237810ef8bff99618d4ab1a2", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 11>"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/apply-functional-review wi-1", "declined": false, "evidence": ["protocol row 38: plan_needed (automatic)", "protocol action: functional.apply_findings"], "kind": "slash_command", "reason": "the item needs a plan", "task_addendum": null}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "apply-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.12.0"}
+   transition_verified: true
+   updated_at: "<NOW>"
+   usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": 25.0, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 11>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": 1900000000}
+   usage_record: {"cache_read": null, "cache_write": null, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": null, "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "reported", "output": "reported", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": 1, "version": 1, "wall_ms": <TIME>}
+   work_item_id: "wi-1"
+   worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/rt/jobs/<ID 12>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 12>/worker.stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 558, "exit_status": 0, "exit_status_known": true, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "quiescent_terminal_turn", "result_count": 1, "results": [{"offset": 273, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": 558, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.5}
+   worker_anchor: as before
+   worker_outcome: "SUCCESS"
+   worker_process: as before
+   worker_route: {"config_source": "settings", "effort": "xhigh", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "apply-functional-review", "single_agent": false, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   worker_state: as before
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<ID 12>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<ID 12>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 12>/worker.stdout"}
+made rt/jobs/<ID 12>/decision.json 644
+   action: as before
+   alternatives: []
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+   disposition: "automatic"
+   reason: {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}
+   row: "38"
+   satisfied_by: null
+   snapshot: {"governing_workflow_version": "2.2"}
+made rt/jobs/<ID 12>/events.jsonl 600
+   {"at": "<NOW>", "command": "/apply-functional-review wi-1", "event": "planned", "job_id": "<ID 12>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 12>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 12>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "completed", "exit_code": 0, "job_id": "<ID 12>", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
+   {"at": "<NOW>", "event": "finished", "job_id": "<ID 12>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": <N>, "transition_verified": true, "v": 1}
+   {"action": "unknown", "at": "<NOW>", "event": "usage_accounted", "job_id": "<ID 12>", "seq": <N>, "token": "<TOKEN>", "v": 1}
+made rt/jobs/<ID 12>/worker.stderr 600
+made rt/jobs/<ID 12>/worker.stdout 600
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+made rt/runs/<ID 11>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 0
+   job_ids: ["<ID 12>"]
+   max_steps: null
+   run_id: "<ID 11>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 11>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 11>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 11>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 12>", "run_id": "<ID 11>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 12>", "run_id": "<ID 11>", "seq": <N>, "status": "FINISHED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 0, "run_id": "<ID 11>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 11>", "sent": 3, "seq": <N>, "v": 1}
+made rt/runs/<ID 11>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "step_done", "http_status": 201, "idempotency_key": "wc-step_done-repo-<ID 12>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "milestone_planned", "http_status": 201, "idempotency_key": "wc-milestone_planned-repo-<ID 12>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 11>", "status": "sent"}
+changed rt/usage.json 644
+   ledger: [{"charged": 8.0, "delta": "unknown", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 1>", "start_window_resets_at": null, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 3>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 0.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": 0.0, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 5>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 7>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 0.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": <NOW>, "five_hour": 0.0, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 0.0, "reserved_weekly": 1.0, "role": "functional-tester", "run_id": "<ID 9>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}, {"charged": 8.0, "delta": "unknown", "end_window_resets_at": null, "finished_at": <NOW>, "five_hour": null, "five_hour_after_reset": null, "id": "<TOKEN>", "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "apply-functional-review", "run_id": "<ID 11>", "start_window_resets_at": 1900000000, "started_at": <NOW>, "weekly": null, "weekly_after_reset": null}]
+   settled.<TOKEN>: <NOW>
+   spend.repository: {"claude": {"<ROOT>/repo": {"charged": 32.0, "window_resets_at": 1900000000}}}
+   spend.run: {"claude": {"<ID 11>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 1>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 3>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 5>": {"charged": 0.0, "updated_at": <NOW>}, "<ID 7>": {"charged": 8.0, "updated_at": <NOW>}, "<ID 9>": {"charged": 0.0, "updated_at": <NOW>}}}
+$ cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.6.json flow.json
+$ step repo
+exit 10
+made rt/jobs/<ID 14>.json 644
+   controller_generation: 1
+   controller_runtime: as before
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   functional: {"gate": "functional_rounds_exhausted", "head": "b72ec650087ac9c98e14be5a15a41f0062291f06"}
+   handoff_pending: false
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "functional_rounds_exhausted: the tester has failed 3 times for this work item (the bound is 3): no further tester run is started. To go on, test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "work_item_id": "wi-1"}
+   job_id: "<ID 14>"
+   observed_phase_before: "AWAITING_FUNCTIONAL_REVIEW"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_REVIEW", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "b72ec650087ac9c98e14be5a15a41f0062291f06", "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"comparable": true, "digest": "0f1b54040da6304acbe0c4b38f468cd26fbde83abcd7abf2579e8f5174008945", "entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "executable": false, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d"}}}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "functional_rounds_exhausted", "disposition": "external_gate", "reason_code": "functional_evidence_needed", "row": "38e"}
+   run_id: "<ID 13>"
+   schema_version: 1
+   selected_action: {"automatic": false, "command": null, "declined": false, "evidence": ["protocol row 38e: functional_evidence_needed (functional_rounds_exhausted)"], "kind": "slash_command", "reason": "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence", "task_addendum": null}
+   status: "GATE_BLOCKED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<NOW>"
+   work_item_id: "wi-1"
+made rt/jobs/<ID 14>/events.jsonl 600
+   at: "<NOW>"
+   event: "gate_blocked"
+   job_id: "<ID 14>"
+   reason: "AWAITING_FUNCTIONAL_REVIEW: functional_evidence_needed: the gate awaits functional evidence"
+   seq: <N>
+   v: 1
+   what_is_required: "functional_rounds_exhausted: the tester has failed 3 times for this work item (the bound is 3): no further tester run is started. To go on, test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"
+made rt/runs/<ID 13>.json 644
+   command: "step"
+   controller_process: as before
+   controller_runtime: as before
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 10
+   job_ids: ["<ID 14>"]
+   max_steps: null
+   run_id: "<ID 13>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 13>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 13>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 13>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 14>", "run_id": "<ID 13>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_ended", "job_id": "<ID 14>", "run_id": "<ID 13>", "seq": <N>, "status": "GATE_BLOCKED", "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 10, "run_id": "<ID 13>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "notifications_summary", "run_id": "<ID 13>", "sent": 2, "seq": <N>, "v": 1}
+made rt/runs/<ID 13>/notifications.jsonl 600
+   {"at": "<NOW>", "key_source": "<HOME>/.config/signalhub/api-key", "status": "notifier_active", "url": "http://<HUB>", "url_source": "<HOME>/.config/signalhub/url"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "lane_blocked", "http_status": 201, "idempotency_key": "wc-lane_blocked-repo-<DIGEST>", "status": "sent"}
+   {"at": "<NOW>", "attempts": 1, "detail": "HTTP 201", "event_type": "run_finished", "http_status": 201, "idempotency_key": "wc-run_finished-repo-<ID 13>", "status": "sent"}
+$ git -C repo log --format=%s
+Repair 3
+Repair 2
+Repair 1
+Checklist
+init
+$ echo workers: $(cat work/n 2>/dev/null || echo 0), testers: $(cat tester/count 2>/dev/null || echo 0)
+workers: 3, testers: 3
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-1.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"102983581a50118ca0a7508be39ad9ea7323285e\",\n    \"reason\": \"defect\",\n    \"text\": \"failed of flow-1\"\n  }\n}"}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 4>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 4>/supervisor.lock"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git", "rt/jobs/<ID 4>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<ID 4>/decision.json", "--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 6>/functional-evidence-flow-1.json", "--run-ref", "controller:<ID 6>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"05f3314f9ae0f8b5322f8cecf2ac0b31a9d8b839\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<ID 6>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"102983581a50118ca0a7508be39ad9ea7323285e\",\n    \"reason\": \"defect\",\n    \"text\": \"failed of flow-1\"\n  }\n}"}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 8>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 8>/supervisor.lock"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git", "rt/jobs/<ID 8>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<ID 8>/decision.json", "--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 10>/functional-evidence-flow-1.json", "--run-ref", "controller:<ID 10>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"5dac7013474081f3dc44b827c629465e0fd639ff\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<ID 10>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"102983581a50118ca0a7508be39ad9ea7323285e\",\n    \"reason\": \"defect\",\n    \"text\": \"failed of flow-1\"\n  }\n}"}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 12>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 12>/supervisor.lock"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git", "rt/jobs/<ID 12>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<ID 12>/decision.json", "--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-opus-5-5]
+work/log [--effort]
+work/log [xhigh]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.]
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ID 4>
+work/log task {"type": "user", "message": {"role": "user", "content": "/apply-functional-review wi-1"}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-opus-5-5]
+work/log [--effort]
+work/log [xhigh]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.]
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ID 8>
+work/log task {"type": "user", "message": {"role": "user", "content": "/apply-functional-review wi-1"}}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--model]
+work/log [claude-opus-5-5]
+work/log [--effort]
+work/log [xhigh]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.]
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ID 12>
+work/log task {"type": "user", "message": {"role": "user", "content": "/apply-functional-review wi-1"}}
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: milestone_planned
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: milestone_planned
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: step_done
+hub POST /api/v1/events HTTP/1.1 with the key: milestone_planned
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub POST /api/v1/events HTTP/1.1 with the key: lane_blocked
+hub POST /api/v1/events HTTP/1.1 with the key: run_finished
+hub 17 requests, 17 different keys of them
+the key is in 0 files and 0 lines

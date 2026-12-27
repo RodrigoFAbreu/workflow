@@ -2,6 +2,7 @@
 //! clone is a real one of a scratch repository. The last tests run harmless commands in a real PID
 //! namespace, where the host has one.
 
+mod namespace;
 mod scratch_repo;
 
 use std::cell::RefCell;
@@ -760,7 +761,8 @@ fn tagged(tag: &str) -> usize {
         .count()
 }
 
-/// Runs the commands of one flow; `None` when this host has no PID namespaces, and then nothing ran.
+/// Runs the commands of one flow; `None` when this host gives an ordinary user no PID namespace, and
+/// then nothing ran. The Controller makes it itself, so `sudo` cannot do it for the test.
 fn in_namespace(
     f: &Fixture,
     body: &[&str],
@@ -774,6 +776,8 @@ fn in_namespace(
     assert_eq!(report.removed, Some(true));
     let done = out.remove(0);
     if let Some(problem) = report.unavailable {
+        let made = namespace::unshare(&["--pid", "--fork", "--mount-proc"], "[ $$ = 1 ]");
+        assert!(made.is_none_or(|made| made[0] == "sudo"), "{problem}");
         eprintln!("skipped: {problem}");
         assert_eq!(done, limited(1));
         return None;

@@ -1,0 +1,11 @@
+{
+ "common": {"calls": [["resume", "repo"]]},
+ "runs": [
+  {"note": "an end", "records": {"c23b-a": {"base": "launched", "set": {"run_id": "c23b-r"}}}},
+  {"note": "a refusal", "records": {"c23b-a": {"base": "launched", "set": {"controller_generation": 9}}}},
+  {"note": "a URL and no key", "files": {"home/.config/signalhub/url": "http://127.0.0.1:9\n"}, "records": {"c23b-a": {"base": "completed", "set": {"worker_outcome": "FAILURE"}}}},
+  {"note": "turned off", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"enabled": false}}}, "records": {"c23b-a": {"base": "launched", "set": {}}}},
+  {"note": "settings that cannot be read", "files": {"home/.config/workflow-controller/settings.json": {"worker": 7}}, "records": {"c23b-a": {"base": "launched", "set": {}}}},
+  {"note": "another settings file", "records": {"c23b-a": {"base": "launched", "set": {}}}, "calls": [["--settings", "mine.json", "resume", "repo"], {"sh": "ls"}]}
+ ]
+}

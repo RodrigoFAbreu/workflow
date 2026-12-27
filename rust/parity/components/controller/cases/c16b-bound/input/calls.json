@@ -1,8 +1,8 @@
 {
   "calls": [
-    ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"],
+    ["sh", "git init -q -b main repo; cd repo; git config maintenance.auto false; git config gc.auto 0; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"],
     ["capture_candidate", "c", "repo", "HEAD"],
-    ["sh", "git clone -q --no-hardlinks repo clone; git init -q --bare check.git; rm clone/.git/hooks/*.sample; cp -a clone kept"],
+    ["sh", "git clone -q --no-hardlinks repo clone; (cd clone; git config maintenance.auto false; git config gc.auto 0); git init -q --bare check.git; rm clone/.git/hooks/*.sample; cp -a clone kept"],
     ["keep_git_dir", "before", "$root/clone/.git"],
     ["bound_differences", "c", "before", "$root/clone", "$root/check.git"],
     ["sh", "chmod -R u+rwX clone; rm -rf clone; cp -a kept clone; cd clone; "],

@@ -1,0 +1,26 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "no repository", "calls": [["inspect", "home"], ["inspect", "nowhere"], ["--json", "inspect", "home"]]},
+  {"note": "no installation", "sh": "rm repo/.workflow-manager/installation.json", "calls": [["inspect", "repo"]]},
+  {"note": "an installation that is no JSON", "files": {"repo/.workflow-manager/installation.json": "{"}, "calls": [["inspect", "repo"]]},
+  {"note": "an installation that is a list", "files": {"repo/.workflow-manager/installation.json": "[]"}, "calls": [["inspect", "repo"]]},
+  {"note": "another format", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 2, "workflow_version": "2.12.0", "profile": "runtime", "managed": {"scripts/workflow_protocol.py": {"sha256": "$digest"}}}}, "calls": [["inspect", "repo"]]},
+  {"note": "no version", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": 7, "profile": "runtime", "managed": {"scripts/workflow_protocol.py": {"sha256": "$digest"}}}}, "calls": [["inspect", "repo"]]},
+  {"note": "no profile", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "2.12.0", "profile": "", "managed": {"scripts/workflow_protocol.py": {"sha256": "$digest"}}}}, "calls": [["inspect", "repo"]]},
+  {"note": "another profile", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "2.12.0", "profile": "odd", "managed": {"scripts/workflow_protocol.py": {"sha256": "$digest"}}}}, "calls": [["inspect", "repo"]]},
+  {"note": "an odd version", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "latest", "profile": "runtime", "managed": {}}}, "calls": [["inspect", "repo"]]},
+  {"note": "a release without the protocol", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "99.1.0", "profile": "runtime", "managed": {}}}, "calls": [["inspect", "repo"]]},
+  {"note": "an unknown release of a known line", "files": {"repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "2.6.1", "profile": "runtime", "managed": {}}}, "calls": [["inspect", "repo"]]},
+  {"note": "another protocol", "flow": {"describe": [{"result": {"supported_protocol_majors": [2]}}]}, "calls": [["inspect", "repo"]]},
+  {"note": "the Workflow fails", "flow": {"describe": [{"raw": "words\n", "exit": 5}]}, "calls": [["inspect", "repo"]]},
+  {"note": "no manager", "sh": "rm bin/workflow-manager", "calls": [["--workflow-manager", "bin/none", "inspect", "repo"], {"args": ["inspect", "repo"], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "none"}}]},
+  {"note": "a manager by its name", "calls": [["--workflow-manager", "$root/bin/workflow-manager", "inspect", "repo"]], "whole": false},
+  {"note": "the manager finds a drift", "sh": "printf '#!/bin/sh\\necho $1; echo why >&2; exit 3\\n' > bin/workflow-manager", "calls": [["inspect", "repo"]]},
+  {"note": "no state", "sh": "rm repo/docs/ai-workflow/WORKFLOW_STATE.json", "calls": [["inspect", "repo"]]},
+  {"note": "a state that is no JSON", "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": "{"}, "calls": [["inspect", "repo"]]},
+  {"note": "a state without items", "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1}}, "calls": [["inspect", "repo"]]},
+  {"note": "an item that is not there", "calls": [["--work-item", "wi-9", "inspect", "repo"]]},
+  {"note": "several items", "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {"work_item_id": "wi-1", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {}}, "wi-2": {"work_item_id": "wi-2", "phase": "PLANNING", "governing_workflow_version": "2.2", "checkpoints": {}}}}}, "calls": [["inspect", "repo"]]}
+ ]
+}

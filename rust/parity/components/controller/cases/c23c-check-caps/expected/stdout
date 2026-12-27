@@ -1,0 +1,339 @@
+== a run
+$ usage --check --run-id r1 --usage-cap 10
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r1
+stderr workflow-controller: stopped for the usage budget, nothing was started: the run's claude spend 5% + outstanding 0% + forecast 8% exceeds the run cap 10% -- no reset will lift this; raise usage.run_cap_percent or start a new run
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: null
+   percent: 5
+   provider: "claude"
+   reason: "the run's claude spend 5% + outstanding 0% + forecast 8% exceeds the run cap 10%"
+   repository: null
+   resume_at: null
+   run_id: "r1"
+   token: null
+   window: "run_cap"
+changed rt/usage.json 644
+$ --json usage --check --run-id r1 --usage-cap 10
+{"decision": "hold", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": {"forecast": 8.0, "outstanding": false, "percent": 5, "provider": "claude", "reason": "the run's claude spend 5% + outstanding 0% + forecast 8% exceeds the run cap 10%", "resets_at": null, "resume_at": null, "waitable": false, "window": "run_cap"}, "message": "workflow-controller: stopped for the usage budget, nothing was started: the run's claude spend 5% + outstanding 0% + forecast 8% exceeds the run cap 10% -- no reset will lift this; raise usage.run_cap_percent or start a new run", "notes": ["repository cap not evaluated (no --repo)", "run cap evaluated for run r1"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": null, "percent": 5, "provider": "claude", "reason": "the run's claude spend 5% + outstanding 0% + forecast 8% exceeds the run cap 10%", "repository": null, "resume_at": null, "run_id": "r1", "token": null, "window": "run_cap"}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": null, "percent": 5, "provider": "claude", "reason": "the run's claude spend 5% + outstanding 0% + forecast 8% exceeds the run cap 10%", "repository": null, "resume_at": null, "run_id": "r1", "token": null, "window": "run_cap"}
+changed rt/usage.json 644
+== a run with open work
+$ usage --check --reserve --run-id r1 --usage-cap 10
+<TOKEN 1>
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r1
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": "r1", "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+   spend.run: {"claude": {"r1": {"charged": 0.0, "updated_at": 1767323045.0}}}
+$ usage --check --run-id r1 --usage-cap 10
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r1
+stderr workflow-controller: stopped for the usage budget, nothing was started: the run's claude spend 0% + outstanding 8% + forecast 8% exceeds the run cap 10% -- no reset will lift this; raise usage.run_cap_percent or start a new run; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: null
+   percent: 8.0
+   provider: "claude"
+   reason: "the run's claude spend 0% + outstanding 8% + forecast 8% exceeds the run cap 10%"
+   repository: null
+   resume_at: null
+   run_id: "r1"
+   token: null
+   window: "run_cap"
+changed rt/usage.json 644
+$ --json usage --check --run-id r1 --usage-cap 10
+{"decision": "hold", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": {"forecast": 8.0, "outstanding": true, "percent": 8.0, "provider": "claude", "reason": "the run's claude spend 0% + outstanding 8% + forecast 8% exceeds the run cap 10%", "resets_at": null, "resume_at": null, "waitable": false, "window": "run_cap"}, "message": "workflow-controller: stopped for the usage budget, nothing was started: the run's claude spend 0% + outstanding 8% + forecast 8% exceeds the run cap 10% -- no reset will lift this; raise usage.run_cap_percent or start a new run; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap", "notes": ["repository cap not evaluated (no --repo)", "run cap evaluated for run r1"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": null, "percent": 8.0, "provider": "claude", "reason": "the run's claude spend 0% + outstanding 8% + forecast 8% exceeds the run cap 10%", "repository": null, "resume_at": null, "run_id": "r1", "token": null, "window": "run_cap"}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": null, "percent": 8.0, "provider": "claude", "reason": "the run's claude spend 0% + outstanding 8% + forecast 8% exceeds the run cap 10%", "repository": null, "resume_at": null, "run_id": "r1", "token": null, "window": "run_cap"}
+changed rt/usage.json 644
+$ usage --check --run-id r2 --usage-cap 10
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r2
+exit 0
+changed rt/usage.json 644
+== a repository, its window known
+$ usage --check --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the window resets at 2026-01-02 04:04:05 UTC (epoch 1767326645) (the spending then falls), or raise usage.repository_cap_percent
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 20.0
+   provider: "claude"
+   reason: "the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20%"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: null
+   token: null
+   window: "repository_cap"
+   window_resets_at: 1767326645.0
+changed rt/usage.json 644
+$ --json usage --check --repo repo
+{"decision": "hold", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": {"forecast": 8.0, "outstanding": false, "percent": 20.0, "provider": "claude", "reason": "the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20%", "resets_at": 1767326645.0, "resume_at": null, "waitable": false, "window": "repository_cap"}, "message": "workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the window resets at 2026-01-02 04:04:05 UTC (epoch 1767326645) (the spending then falls), or raise usage.repository_cap_percent", "notes": ["repository cap evaluated for <ROOT>/repo", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 20.0, "provider": "claude", "reason": "the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap", "window_resets_at": 1767326645.0}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 20.0, "provider": "claude", "reason": "the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap", "window_resets_at": 1767326645.0}
+changed rt/usage.json 644
+== a repository, only its spending known
+$ usage --check --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the window resets at 2026-01-02 05:04:05 UTC (epoch 1767330245) (the spending then falls), or raise usage.repository_cap_percent
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767330245.0
+   percent: 20.0
+   provider: "claude"
+   reason: "the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20%"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: null
+   token: null
+   window: "repository_cap"
+   window_resets_at: 1767330245.0
+changed rt/usage.json 644
+$ --json usage --check --repo repo
+{"decision": "hold", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": {"forecast": 8.0, "outstanding": false, "percent": 20.0, "provider": "claude", "reason": "the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20%", "resets_at": 1767330245.0, "resume_at": null, "waitable": false, "window": "repository_cap"}, "message": "workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the window resets at 2026-01-02 05:04:05 UTC (epoch 1767330245) (the spending then falls), or raise usage.repository_cap_percent", "notes": ["repository cap evaluated for <ROOT>/repo", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767330245.0, "percent": 20.0, "provider": "claude", "reason": "the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap", "window_resets_at": 1767330245.0}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767330245.0, "percent": 20.0, "provider": "claude", "reason": "the repository's claude spend 20% + outstanding 0% + forecast 8% exceeds the repository cap 20%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap", "window_resets_at": 1767330245.0}
+changed rt/usage.json 644
+== a repository, no window known
+$ usage --check --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the five-hour window resets (the spending then falls), or raise usage.repository_cap_percent; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: "2026-01-02T03:04:05+00:00"
+   percent: 8.0
+   provider: "claude"
+   reason: "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: null
+   token: null
+   window: "repository_cap"
+changed rt/usage.json 644
+$ --json usage --check --repo repo
+{"decision": "hold", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": {"forecast": 8.0, "outstanding": true, "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "resets_at": null, "resume_at": null, "waitable": false, "window": "repository_cap"}, "message": "workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the five-hour window resets (the spending then falls), or raise usage.repository_cap_percent; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap", "notes": ["repository cap evaluated for <ROOT>/repo", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": "2026-01-02T03:04:05+00:00", "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 10%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap"}
+changed rt/usage.json 644
+== two reservations of a repository
+$ usage --check --reserve --repo repo
+<TOKEN 1>
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": "<ROOT>/repo", "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+$ usage --check --reserve --repo repo
+<TOKEN 2>
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+   reservations.<TOKEN 2>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": "<ROOT>/repo", "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+$ usage --check --reserve --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 0% + outstanding 16% + forecast 8% exceeds the repository cap 20% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the window resets at 2026-01-02 04:04:05 UTC (epoch 1767326645) (the spending then falls), or raise usage.repository_cap_percent; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 16.0
+   provider: "claude"
+   reason: "the repository's claude spend 0% + outstanding 16% + forecast 8% exceeds the repository cap 20%"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: null
+   token: null
+   window: "repository_cap"
+   window_resets_at: 1767326645.0
+changed rt/usage.json 644
+$ usage --check --repo other
+go
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/other
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+== a repository with lapsed work
+$ usage --check --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 12% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the window resets at 2026-01-02 04:04:05 UTC (epoch 1767326645) (the spending then falls), or raise usage.repository_cap_percent; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 8.0
+   provider: "claude"
+   reason: "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 12%"
+   repository: "<ROOT>/repo"
+   resume_at: null
+   run_id: null
+   token: null
+   window: "repository_cap"
+   window_resets_at: 1767326645.0
+changed rt/usage.json 644
+$ --json usage --check --repo repo
+{"decision": "hold", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": {"forecast": 8.0, "outstanding": true, "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 12%", "resets_at": 1767326645.0, "resume_at": null, "waitable": false, "window": "repository_cap"}, "message": "workflow-controller: stopped for the usage budget, nothing was started: the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 12% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the window resets at 2026-01-02 04:04:05 UTC (epoch 1767326645) (the spending then falls), or raise usage.repository_cap_percent; outstanding work (reservations of jobs not yet accounted) is part of what holds the cap", "notes": ["repository cap evaluated for <ROOT>/repo", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 12%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap", "window_resets_at": 1767326645.0}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 8.0, "provider": "claude", "reason": "the repository's claude spend 0% + outstanding 8% + forecast 8% exceeds the repository cap 12%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap", "window_resets_at": 1767326645.0}
+changed rt/usage.json 644
+== a cap before a full window
+$ usage --check --run-id r1 --usage-cap 5
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r1
+stderr workflow-controller: stopped for the usage budget, nothing was started: the run's claude spend 0% + outstanding 0% + forecast 8% exceeds the run cap 5% -- no reset will lift this; raise usage.run_cap_percent or start a new run
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: null
+   percent: 0.0
+   provider: "claude"
+   reason: "the run's claude spend 0% + outstanding 0% + forecast 8% exceeds the run cap 5%"
+   repository: null
+   resume_at: null
+   run_id: "r1"
+   token: null
+   window: "run_cap"
+changed rt/usage.json 644
+== codex
+$ usage --check --provider codex --run-id r1 --usage-codex-cap 5
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r1
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: the run's codex spend 0% + outstanding 0% + forecast 8% exceeds the run cap 5% -- no reset will lift this; raise usage.codex_run_cap_percent or start a new run (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: null
+   percent: 0.0
+   provider: "codex"
+   reason: "the run's codex spend 0% + outstanding 0% + forecast 8% exceeds the run cap 5%"
+   repository: null
+   resume_at: null
+   run_id: "r1"
+   token: null
+   window: "run_cap"
+changed rt/usage.json 644
+   readings.codex: {"five_hour": {"observed_at": 1767322800.0, "percent": 10.0, "provider": "codex", "resets_at": 1767326645, "source": "<HOME>/.codex/sessions/2026/01/02/rollout-a.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1767322800.0, "percent": 4.0, "provider": "codex", "resets_at": 1767582245, "source": "<HOME>/.codex/sessions/2026/01/02/rollout-a.jsonl", "window": "weekly"}}
+$ usage --check --provider codex --repo repo
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: the repository's codex spend 0% + outstanding 0% + forecast 8% exceeds the repository cap 3% -- a new run does not clear this repository's spending, which is counted per five-hour window; run again after the window resets at 2026-01-02 04:04:05 UTC (epoch 1767326645) (the spending then falls), or raise usage.codex_repository_cap_percent (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": null, "percent": 0.0, "provider": "codex", "reason": "the run's codex spend 0% + outstanding 0% + forecast 8% exceeds the run cap 5%", "repository": null, "resume_at": null, "run_id": "r1", "token": null, "window": "run_cap"}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 0.0, "provider": "codex", "reason": "the repository's codex spend 0% + outstanding 0% + forecast 8% exceeds the repository cap 3%", "repository": "<ROOT>/repo", "resume_at": null, "run_id": null, "token": null, "window": "repository_cap", "window_resets_at": 1767326645}
+changed rt/usage.json 644
+$ usage --check --provider codex --run-id r1 --usage-cap 10
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap evaluated for run r1
+exit 0
+changed rt/usage.json 644

@@ -1,0 +1,33 @@
+{
+  "id": "c23a-usage-telemetry-since-day",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "telemetry",
+      "--since",
+      "2026-02-30"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "telemetry",
+      "--since",
+      "2026-02-30"
+    ]
+  },
+  "cwd_tree": true
+}

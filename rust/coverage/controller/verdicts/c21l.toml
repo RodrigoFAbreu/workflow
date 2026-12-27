@@ -5,7 +5,7 @@
 # Many scenes of Python's tests start a step and kill the Controller, or write the record of an old Workflow. The cases write
 # the same records themselves, for a target with the orchestration protocol, whose Workflow is a stand-in of the scene.
 #
-# Not proven here: the class also asserts what a later step does, or an exit code or text of the command line. The part of
+# Not proven yet: the class also asserts what a later step does, or an exit code or text of the command line. The part of
 # `resume` and `resume --abandon`:
 #
 # test_job.py::PendingJobReconciliationRefusalTest | one-bad-record, abandon-open, abandon-replaced
@@ -218,9 +218,6 @@
 #   test_the_recovery_bound_examines_at_most_fifty_historical_records | c21d-recover-limit
 #   test_each_examined_run_log_is_read_once | none: how often a log is read cannot be seen from outside; Rust keeps
 #     what it read
-#
-# Of the classes named here, these have their verdict in another file of this folder: UsageLimitLegacyTest,
-# BeforeTheSpawnTest, CurrencyCheckTest (c21m.toml).
 
 ["test_resume.py::Case1UninterpretableTest"]
 verdict = "mirrored"

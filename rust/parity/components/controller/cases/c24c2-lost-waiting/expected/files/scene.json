@@ -1,0 +1,9 @@
+{
+ "common": {"claude": "turn begun a; held; notified a; eof\n"},
+ "runs": [
+  {"note": "watched to its end", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, ["step", "repo"], ["run", "repo"], ["status"], {"sh": "python3 lost.py copy c24c2-other"}, {"args": ["resume", "repo"], "when": "python3 lost.py attached", "during": [["status"], ["resume", "repo"], {"sh": "grep '\"status\"' rt/jobs/c24c2-other.json"}], "then": "python3 lost.py go"}, {"sh": "python3 lost.py anchor"}]},
+  {"note": "the anchor is lost too", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py release"}, ["resume", "repo"]]},
+  {"note": "the anchor is lost too, and the state is not valid", "flow": {"reconcile": [{"result": {"class": "invalid", "invalid_reasons": [{"code": "bundle_missing", "text": "there is no bundle"}]}}]}, "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py release"}, ["resume", "repo"]]},
+  {"note": "a Ctrl-C", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "then": "INT"}, ["status"], ["explain", "repo"], {"sh": "python3 lost.py anchor"}]}
+ ]
+}

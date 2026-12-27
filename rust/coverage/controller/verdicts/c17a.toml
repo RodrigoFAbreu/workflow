@@ -1,10 +1,15 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # Slice C17, first half: `controller/review.py` up to `RunResult`: the verdict, the prompts, the copy
 # of the worktree, the snapshot, the environment, the command line, the private home, the composed
 # configuration and the way back of the credentials. The `c17a-*` parity cases compare every value,
 # refusal and file.
 #
 # Left without a verdict:
-# - test_review.py::FakeLaunchTest: it has no verdict here.
+# - test_review.py::RegistryAndContractTest: its first test looks a harness up in the registry, which
+#   belongs to the runner. Its other tests are covered by `c17a-argv`, `c17a-check-argv`,
+#   `c17a-features` and `c17a-constants`.
+# - test_review.py::FakeLaunchTest and RunnerTest: need the runner.
 
 ["test_review.py::BuildDirTest"]
 verdict = "exempt"

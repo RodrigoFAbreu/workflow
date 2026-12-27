@@ -1,0 +1,6 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "in the pause", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1}}}, "calls": [{"sh": "python3 reading.py 80 600 claude"}, {"args": ["run", "--max-steps", "1", "repo"], "when": "grep -q usage_paused rt/usage-events.jsonl && sleep 1", "then": "INT"}, ["status"]]}
+ ]
+}

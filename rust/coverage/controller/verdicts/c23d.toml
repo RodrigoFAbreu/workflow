@@ -1,0 +1,397 @@
+# The commands `step` and `run` of `controller/cli.py`. The `c23d-*` parity cases run whole commands on both sides, with a
+# stand-in for the Workflow and for the worker, and compare the text, the JSON, the exit code, the end of every process and
+# every file of the runtime root and the target. tests/cli_step.rs has what they cannot: an installed program that is
+# replaced during a run, and a review and a test that `/etc` would change. What Rust does differently on purpose is
+# DIV-CONTROLLER-CLI-TIMEOUT-OVERFLOW and DIV-CONTROLLER-STEP-DROPPED-RELEASES.
+#
+# Left without a verdict:
+#
+# Whole lifecycles with the scripts of a real Workflow. The cases that hold the part of the commands:
+# - test_trunk_preflight.py::ObservationTest, MilestoneBindingTest, PolicyStepTest | branches, branches-closed;
+#   c23b-inspect-branches, c23b-explain-branches, c23b-binding, c21m-step-branch
+# - test_trunk_preflight.py::RunWaitTest | branches-wait, branches-closed. That one run goes from open checks through the
+#   merge to the release is left.
+# - test_notifications_wiring.py::BranchWiringTest | c21m-step-branch, c21d-*; it is the test above with a hub
+# - test_observation_equivalence.py::EquivalenceTest, FinalResultTest | run-follow, step-ends, tests/cli_step.rs
+# - test_protocol_decision.py::JobWiringTest | step-ends, step-stops, step-first; two tests give the decision that a step
+#   recorded back to the real scripts
+# - test_review_job.py::HappyPathTest, FakeCodexEndToEndTest | external and tests/cli_step.rs; c21j-*
+# - test_review_mode.py::JobChoiceTest, test_review_independence.py::MixedLaneJobTest | external; c21m-plan-review
+# - the classes that c21m.toml lists as a lifecycle of many steps
+#
+# The class checks another part, which has its own verdicts file, and runs a step for it:
+# - test_job_codex_worker_limit.py::LimitedJobTest, test_protocol_outcome.py, the other classes of test_notifications_wiring.py and test_review_job.py
+#
+# The installation of Python, which one file has no counterpart for:
+# - test_cli.py::FollowSourceCheckoutTest: the runtime root of a source checkout. That `follow` finds the run of a step is
+#   run-pause-file.
+# - test_packaged_runtime.py::CheckoutAbsentTest, CheckoutModifiedTest, CheckoutRenamedTest, VenvInsideCheckoutTest,
+#   VersionEqualsArtifactTest; TamperedInstallTest is different on purpose, see c23a.toml.
+# - test_cli.py::LockErrorCliTest: a lock that fails for another reason than a holder is a_failing_flock_is_a_lock_error_and_
+#   closes_the_descriptor in src/lock.rs, but no real file system of a test makes a whole command meet it.
+
+["test_cli.py::StepCommandTest"]
+verdict = "mirrored"
+reason = "each end of a step and its exit code; a newer Controller is found before the worker starts"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-step-ends",
+    "rust/parity/components/controller/cases/c23d-step-stops",
+    "rust/parity/components/controller/cases/c23d-handoff-waits",
+    "rust/crates/workflow-controller/src/cli/step.rs",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+]
+
+["test_cli.py::PermissionModePassThroughTest"]
+verdict = "mirrored"
+reason = "the mode of the worker is on its command line, for both commands"
+evidence = ["rust/parity/components/controller/cases/c23d-options"]
+
+["test_cli.py::RoutingOptionsPassThroughTest"]
+verdict = "mirrored"
+reason = "the options and the given configuration reach the worker's command line and its record, and a bad one ends both commands before a record"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-options",
+    "rust/parity/components/controller/cases/c23d-routing-config",
+    "rust/parity/components/controller/cases/c23d-model-lookup",
+    "rust/parity/components/controller/cases/c23d-settings",
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+]
+
+["test_cli.py::ExitCodeTableTest"]
+verdict = "mirrored"
+reason = "45 for a target that something holds, 20 for every other refusal, 130 with one line for a Ctrl-C in a wait, and what resume accepts"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-step-held",
+    "rust/parity/components/controller/cases/c23d-step-pending",
+    "rust/parity/components/controller/cases/c23d-branches-wait",
+    "rust/parity/components/controller/cases/c23d-budget-ctrl-c",
+    "rust/parity/components/controller/cases/c23d-run-ctrl-c",
+    "rust/parity/components/controller/cases/c23b-resume-held",
+    "rust/parity/components/controller/cases/c23b-abandon",
+    "rust/parity/components/controller/cases/c23a-usage-resume-acknowledge",
+    "rust/crates/workflow-controller/src/lock.rs",
+]
+
+["test_cli.py::ExplainPendingJobsTest"]
+verdict = "mirrored"
+reason = "explain tells the open jobs first, and a step is refused until resume ended them; the gate after two applies is Workflow 2.5.1's (D-031)"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-step-pending",
+    "rust/parity/components/controller/cases/c23b-explain-jobs",
+    "rust/parity/components/controller/cases/c23b-explain-branches",
+]
+
+["test_cli.py::FollowAttributeReadTest"]
+verdict = "mirrored"
+reason = "only the option starts the display, and no record tells of it"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-run-follow",
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+]
+
+["test_cli.py::FollowHintTest"]
+verdict = "mirrored"
+reason = "the command that shows the job is in the line of exit code 45"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-step-held",
+    "rust/parity/components/controller/cases/c23b-resume-held",
+]
+
+["test_cli.py::StepFollowTest"]
+verdict = "mirrored"
+reason = "the display goes to stderr and ends with the exit code, which is that of a plain step"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-run-follow",
+    "rust/parity/components/controller/cases/c23d-step-ends",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+]
+
+["test_cli.py::ReleaseChangedDuringRunTest"]
+verdict = "mirrored"
+reason = "another release, no installation and a damaged one, each between two steps of one run"
+evidence = ["rust/parity/components/controller/cases/c23d-run-pause-file"]
+
+["test_cli.py::ChildReapingCliTest"]
+verdict = "mirrored"
+reason = "both commands reap what a worker left; the reaper between two launches has its own cases"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-step-left-process",
+    "rust/parity/components/controller/cases/c13b-reaping-launches",
+    "rust/parity/components/controller/cases/c13b-reaping-session",
+    "rust/parity/components/controller/cases/c13b-reaping-sweep",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+]
+
+["test_cli.py::RunRecordExitPathTest"]
+verdict = "mirrored"
+reason = "each end of both commands, with the record of the run and its log"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-step-ends",
+    "rust/parity/components/controller/cases/c23d-step-stops",
+    "rust/parity/components/controller/cases/c23d-step-held",
+    "rust/parity/components/controller/cases/c23d-step-pending",
+    "rust/parity/components/controller/cases/c23d-run-ends",
+    "rust/parity/components/controller/cases/c23d-handoff-waits",
+    "rust/crates/workflow-controller/src/cli/step.rs",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+]
+
+["test_cli.py::RunRecordJobTrackingTest"]
+verdict = "mirrored"
+reason = "the record while the job runs and afterwards, and the root of the target however it was named"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-run-live",
+    "rust/parity/components/controller/cases/c23d-step-names",
+    "rust/parity/components/controller/cases/c23d-step-ends",
+    "rust/parity/components/controller/cases/c23d-run-follow",
+]
+
+["test_cli.py::RunRecordCtrlCTest"]
+verdict = "mirrored"
+reason = "a Ctrl-C leaves the worker, and the run says that it was interrupted"
+evidence = ["rust/parity/components/controller/cases/c23d-run-ctrl-c"]
+
+["test_cli.py::RunRecordBestEffortTest"]
+verdict = "mirrored"
+reason = "a log and a record of the run that nobody can write change nothing and are told once"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-step-logs",
+    "rust/parity/components/controller/cases/c23d-step-ends",
+    "rust/crates/workflow-controller/tests/job_record.rs",
+]
+
+["test_cli.py::SettingsWiringTest"]
+verdict = "mirrored"
+reason = "the settings and the options that win over them, in the record, on the worker's command line and in what the step does"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-settings",
+    "rust/parity/components/controller/cases/c23d-options",
+    "rust/parity/components/controller/cases/c23d-routing-config",
+    "rust/parity/components/controller/cases/c23d-branches-wait",
+    "rust/parity/components/controller/cases/c23d-limit",
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/parity/components/controller/cases/c23b-follow-live",
+    "rust/parity/components/controller/cases/c23a-usage-step-local-cap",
+    "rust/parity/components/controller/cases/c23a-usage-step-external-cap",
+    "rust/parity/components/controller/cases/c23a-usage-step-round-cap",
+    "rust/parity/components/controller/cases/c23a-usage-step-mode",
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+]
+
+["test_handoff.py::ClassifyJobsTest"]
+verdict = "mirrored"
+reason = "the record of a handoff names the jobs that ended and those that did not"
+evidence = ["rust/crates/workflow-controller/tests/cli_step.rs"]
+
+["test_handoff.py::PauseFileGatingTest"]
+verdict = "mirrored"
+reason = "the option works only with the variable"
+evidence = ["rust/parity/components/controller/cases/c23d-run-pause-file"]
+
+["test_handoff.py::RunLoopExitCodeTest"]
+verdict = "mirrored"
+reason = "each exit code of a run; a newer Controller is found before the worker starts"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-run-ends",
+    "rust/parity/components/controller/cases/c23d-handoff-waits",
+    "rust/crates/workflow-controller/src/cli/step.rs",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+]
+
+["test_handoff.py::EqualGenerationRunLoopContinuesTest"]
+verdict = "mirrored"
+reason = "a program of the same generation changes nothing"
+evidence = ["rust/crates/workflow-controller/tests/cli_step.rs"]
+
+["test_handoff.py::EndToEndHandoffSubprocessTest"]
+verdict = "mirrored"
+reason = "the installed program is replaced while the run waits between two steps"
+evidence = ["rust/crates/workflow-controller/tests/cli_step.rs"]
+
+["test_packaged_runtime.py::UpgradeHandoffTest"]
+verdict = "mirrored"
+reason = "a newer program installed during a run ends it with 50"
+evidence = ["rust/crates/workflow-controller/tests/cli_step.rs"]
+
+["test_packaged_runtime.py::ReproducedDefectTest"]
+verdict = "mirrored"
+reason = "the installed program takes a step"
+evidence = ["rust/parity/components/controller/cases/c23d-step-ends"]
+
+["test_job_codex_worker_limit.py::RunAndStepTest"]
+verdict = "mirrored"
+reason = "a step ends with 17; a run waits, repeats and gives up after the third time; the hold is of the provider of the worker"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-limit",
+    "rust/crates/workflow-controller/src/cli/usage_pause.rs",
+]
+
+["test_job_codex_worker_limit.py::MidJobHoldProviderTest"]
+verdict = "mirrored"
+reason = "the provider of the hold, for each harness and an unknown one"
+evidence = ["rust/crates/workflow-controller/src/cli/usage_pause.rs"]
+
+["test_usage_limit_mid_job.py::InterruptedJobMappingTest"]
+verdict = "mirrored"
+reason = "the lines and the exit codes of both commands and of resume"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-limit",
+    "rust/parity/components/controller/cases/c23b-resume-usage-limit",
+    "rust/crates/workflow-controller/src/cli/usage_pause.rs",
+]
+
+["test_usage_limit_mid_job.py::MidJobHoldTest"]
+verdict = "mirrored"
+reason = "the hold ends with the reset of the window"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-limit",
+    "rust/crates/workflow-controller/src/cli/usage_pause.rs",
+]
+
+["test_usage_gate.py::RunLoopTest"]
+verdict = "mirrored"
+reason = "a run waits, for one budget of time, and then decides again; a newer Controller and a Ctrl-C end the wait"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-budget-run",
+    "rust/parity/components/controller/cases/c23d-budget-step",
+    "rust/parity/components/controller/cases/c23d-budget-ctrl-c",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+]
+
+["test_usage_gate.py::ExitSeventeenTest"]
+verdict = "mirrored"
+reason = "the caps, the work of others, a step that never waits, and a budget that is off"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-budget-run",
+    "rust/parity/components/controller/cases/c23d-budget-step",
+]
+
+["test_usage_gate.py::ReplayTest"]
+verdict = "mirrored"
+reason = "one charge after a crash at each write, a usage record that cannot be read, and a step whose budget is off; c21c.toml has the list by test"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-budget-step",
+    "rust/parity/components/controller/cases/c21c-blocks",
+    "rust/parity/components/controller/cases/c21c-crash-points",
+    "rust/parity/components/controller/cases/c21c-settle",
+    "rust/parity/components/controller/cases/c21c-settle-figures",
+    "rust/parity/components/controller/cases/c21c-unreadable",
+]
+
+["test_usage_gate.py::RenewalTest"]
+verdict = "mirrored"
+reason = "the renewals while a worker runs, a reservation that lapses without them, and a window that ends meanwhile"
+evidence = [
+    "rust/parity/components/controller/cases/c21c-ticker",
+    "rust/parity/components/controller/cases/c21c-account",
+    "rust/parity/components/controller/cases/c12f-reset",
+    "rust/parity/components/controller/cases/c12f-lapse-revive-abandon",
+]
+
+["test_review_job.py::RetainedReadingsTest"]
+verdict = "mirrored"
+reason = "the readings of the user's Codex and of earlier reviews count at each step anew; the sessions that stay and their removal; the text of a hold of Codex"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/parity/components/controller/cases/c17d-retained",
+    "rust/parity/components/controller/cases/c23c-check-hold",
+    "rust/parity/components/controller/cases/c23c-check-caps",
+]
+
+["test_hints_parse.py::HintsParseTest"]
+verdict = "mirrored"
+reason = "the parser accepts every command that a text of the program names"
+evidence = ["rust/crates/workflow-controller/src/cli/tests.rs"]
+
+["test_review_job.py::CliTest"]
+verdict = "mirrored"
+reason = "the settings become the reviewers, whose brief is not taken from a file of the branch; 35 for a limit; the other ends of a review are those of the job"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/parity/components/controller/cases/c23d-brief",
+    "rust/parity/components/controller/cases/c21j-review-codex",
+    "rust/parity/components/controller/cases/c21j-review-claude",
+    "rust/parity/components/controller/cases/c21j-review-outcomes",
+    "rust/parity/components/controller/cases/c21j-review-ctrl-c",
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+    "rust/crates/workflow-controller/src/cli/step.rs",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+]
+
+["test_review_job.py::ExternalCapTest"]
+verdict = "mirrored"
+reason = "the cap stops a review before its budget is asked, and explain says the same"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/parity/components/controller/cases/c21m-plan-review",
+    "rust/parity/components/controller/cases/c21m-step-external",
+    "rust/parity/components/controller/cases/c23b-explain-review-modes",
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+]
+
+["test_review_job.py::UnconfiguredAndRefusalTest"]
+verdict = "mirrored"
+reason = "without a reviewer it is a gate; an unknown one is refused with no record"
+evidence = [
+    "rust/parity/components/controller/cases/c23d-external",
+    "rust/parity/components/controller/cases/c21j-review-nothing",
+]
+
+["test_observation_equivalence.py::AttachDetachTest"]
+verdict = "mirrored"
+reason = "a display in another process, also one that is killed or whose reader is gone, ends without a trace"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-follow-live",
+    "rust/parity/components/controller/cases/c23b-follow-ended",
+    "rust/crates/workflow-controller/tests/cli_views.rs",
+]
+
+["test_observation_equivalence.py::FollowReadOnlyTest"]
+verdict = "mirrored"
+reason = "a display writes nothing, and shows the output of an old job"
+evidence = [
+    "rust/parity/components/controller/cases/c23b-follow-ended",
+    "rust/parity/components/controller/cases/c22a-worker-text",
+    "rust/crates/workflow-controller/tests/cli_views.rs",
+]
+
+["test_observation_equivalence.py::RendererFailureTest"]
+verdict = "mirrored"
+reason = "a stderr that nobody reads, or whose reader is gone, changes neither the exit code nor the jobs; the last bytes of the pipe stay free for the command"
+evidence = [
+    "rust/crates/workflow-controller/src/cli/tests.rs",
+    "rust/crates/workflow-controller/tests/cli_step.rs",
+    "rust/crates/workflow-controller/tests/follow.rs",
+]
+
+["test_cli.py::PartialApplyPlanReviewCliTest"]
+verdict = "dropped"
+reason = "a plan bundle that a worker of Workflow 2.5.1 left behind, and the steps that explain names for it (D-031)"
+
+["test_cli.py::ApplyingReviewFeedbackCliTest"]
+verdict = "dropped"
+reason = "the Controller's own bound on repeated applies, which only a target without the protocol has (D-031)"
+
+["test_cli.py::RunParentGuardTest"]
+verdict = "exempt"
+reason = "it checks that the programs of Python's own test suite end with it"
+
+["test_step_cost.py::CounterTest"]
+verdict = "exempt"
+reason = "it checks a counter of Python's own test suite"
+
+["test_step_cost.py::DecidedRowTest"]
+verdict = "exempt"
+reason = "it checks a helper of Python's own test suite"
+
+["test_step_cost.py::DecidedRowSavingTest"]
+verdict = "exempt"
+reason = "it checks what a helper of Python's own test suite saves"
+
+["test_step_cost.py::InspectCacheTest"]
+verdict = "exempt"
+reason = "it checks a cache of Python's own test suite"
+
+["test_trunk_preflight.py::NoPolicyGoldenMergeRowsTest"]
+verdict = "exempt"
+reason = "it compares two versions of a file of Python's own test suite"

@@ -1,0 +1,114 @@
+== an end
+$ resume repo
+c23b-a: FINISHED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+== a refusal
+$ resume repo
+stderr error: job 'c23b-a' was written by controller_generation=9, which is newer than this generation's own 1 -- possibly-live work belonging to a generation that supersedes this one -- it belongs to Controller generation 9, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 9` clears it
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== a URL and no key
+$ resume repo
+c23b-a: FAILED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: "TransitionNotObservedError"
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 6
+   status: "FAILED"
+   v: 1
+== turned off
+$ resume repo
+c23b-a: FINISHED
+exit 0
+changed home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+== settings that cannot be read
+$ resume repo
+stderr error: the settings file <HOME>/.config/workflow-controller/settings.json cannot be used: worker must be an object, got 7
+exit 20
+== another settings file
+$ --settings mine.json resume repo
+c23b-a: FINISHED
+exit 0
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+$ ls
+bin
+flow.json
+flow.log
+home
+manager.log
+mine.json
+mine.json.lock
+operator
+repo
+rt
+tmp

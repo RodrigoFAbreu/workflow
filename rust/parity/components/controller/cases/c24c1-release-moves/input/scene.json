@@ -1,0 +1,10 @@
+{
+ "common": {"calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "the script of the protocol", "claude": "echo '#' >> scripts/workflow_protocol.py; turn; eof\n"},
+  {"note": "and the worker fails", "claude": "echo '#' >> scripts/workflow_protocol.py; turn; eof; exit 3\n"},
+  {"note": "a script that is not the Workflow's", "claude": "echo x > scripts/extra.py; turn; eof\n"},
+  {"note": "another script of the Workflow", "files": {"repo/scripts/workflow_state.py": "# state\n", "repo/.workflow-manager/installation.json": {"schema_version": 1, "workflow_version": "2.12.0", "profile": "runtime", "managed": {"scripts/workflow_protocol.py": {"sha256": "$digest"}, "scripts/workflow_state.py": {"sha256": "2222222222222222222222222222222222222222222222222222222222222222"}}}}, "claude": "echo '#' >> scripts/workflow_state.py; turn; eof\n"},
+  {"note": "the next step takes the scripts as they are then", "claude": "[ $n = 1 ] && echo '#' >> scripts/workflow_protocol.py; turn; eof\n", "calls": [["step", "repo"], ["step", "repo"]]}
+ ]
+}

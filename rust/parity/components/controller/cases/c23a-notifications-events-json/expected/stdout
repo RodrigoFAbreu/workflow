@@ -1,0 +1,223 @@
+{
+  "enabled": true,
+  "events": [
+    {
+      "category": "COMPLETED",
+      "enabled": true,
+      "event_type": "step_done",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "event",
+        "enabled": "event",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": true,
+      "event_type": "usage_paused",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": true,
+      "event_type": "usage_resumed",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": false,
+      "event_type": "usage_released",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": false,
+      "event_type": "usage_reservation_expired",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": true,
+      "event_type": "run_finished",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": true,
+      "event_type": "review_wait",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": true,
+      "event_type": "checks_wait",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": true,
+      "event_type": "orchestrator_wait",
+      "kind": "state",
+      "severity": "LOW",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": false,
+      "event_type": "milestone_started",
+      "kind": "info",
+      "severity": "NORMAL",
+      "sources": {
+        "category": "default",
+        "enabled": "kind",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": false,
+      "event_type": "milestone_planned",
+      "kind": "info",
+      "severity": "NORMAL",
+      "sources": {
+        "category": "default",
+        "enabled": "kind",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": false,
+      "event_type": "approval_recorded",
+      "kind": "info",
+      "severity": "NORMAL",
+      "sources": {
+        "category": "default",
+        "enabled": "kind",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": false,
+      "event_type": "milestone_accepted",
+      "kind": "info",
+      "severity": "NORMAL",
+      "sources": {
+        "category": "default",
+        "enabled": "kind",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": false,
+      "event_type": "pr_merged",
+      "kind": "info",
+      "severity": "NORMAL",
+      "sources": {
+        "category": "default",
+        "enabled": "kind",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "INFO",
+      "enabled": false,
+      "event_type": "release_published",
+      "kind": "info",
+      "severity": "NORMAL",
+      "sources": {
+        "category": "default",
+        "enabled": "kind",
+        "severity": "default"
+      }
+    },
+    {
+      "category": "ACTION_REQUIRED",
+      "enabled": true,
+      "event_type": "user_gate",
+      "kind": "gate",
+      "severity": "CRITICAL",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "kind"
+      }
+    },
+    {
+      "category": "BLOCKED",
+      "enabled": true,
+      "event_type": "lane_blocked",
+      "kind": "blocker",
+      "severity": "CRITICAL",
+      "sources": {
+        "category": "default",
+        "enabled": "default",
+        "severity": "default"
+      }
+    }
+  ],
+  "inert": null,
+  "key_found": true,
+  "key_source": "/cwd/user/.config/signalhub/api-key",
+  "kill_switch": null,
+  "looked_in": [
+    "$SIGNALHUB_URL",
+    "notifications.url",
+    "/cwd/user/.config/signalhub/url",
+    "$SIGNALHUB_API_KEY",
+    "/cwd/user/.config/signalhub/api-key"
+  ],
+  "url": "http://127.0.0.1:9/",
+  "url_source": "/cwd/user/.config/signalhub/url",
+  "warnings": []
+}

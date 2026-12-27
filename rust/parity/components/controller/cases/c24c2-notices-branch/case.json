@@ -1,0 +1,30 @@
+{
+  "id": "c24c2-notices-branch",
+  "kind": "cli",
+  "note": "What a step at the pull request of a milestone tells the hub: nothing while the checks run, a blocker when they fail, once for each time that they fail, at once when the branch cannot be merged, and once for a refusal. It needs the first PID namespace: in another one `/proc/locks` does not say who has a lock, and the program says so.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

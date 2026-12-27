@@ -1,0 +1,138 @@
+{
+ "common": {
+  "asks": "external-plan",
+  "given": {},
+  "sh": null,
+  "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true",
+  "files": {},
+  "outside": "review"
+ },
+ "runs": [
+  {
+   "note": "the plan",
+   "target": "plan",
+   "files": {
+    "wf.py": "import json, os, subprocess, sys, tarfile\nfrom pathlib import Path\nroot, wid, now = Path.cwd(), \"wi-1\", \"2026-11-07T11:00:00Z\"\nsys.path.insert(0, str(root / \"scripts\"))\nimport workflow_fingerprint as fp\nimport workflow_gate_policy as policies\nimport workflow_state as ws\nstate, item = root / \"docs/ai-workflow/WORKFLOW_STATE.json\", root / \".ai-review\" / wid\nSTAGES = {\"plan\": (\"plan_review_stages\", \"PLAN_REVIEW\"), \"implementation\": (\"implementation_review_stages\", \"IMPLEMENTATION_REVIEW\")}\n\n\ndef entry():\n    return json.loads(state.read_text())[\"work_items\"][wid]\n\n\ndef git(*args):\n    return subprocess.run([\"git\", *args], check=True, capture_output=True, text=True).stdout.strip()\n\n\ndef commit(message, *paths):\n    git(\"add\", \"--\", *paths)\n    git(\"commit\", \"-q\", \"-m\", message)\n\n\ndef generate(stage):\n    done = subprocess.run([\"./scripts/prepare-ai-review.sh\", entry()[\"base_commit\"], stage, wid], capture_output=True, text=True,\n                          stdin=subprocess.DEVNULL, env={**os.environ, \"PYTHONDONTWRITEBYTECODE\": \"1\"})\n    assert done.returncode == 0, done.stdout + done.stderr\n    bundle = item / \"current\"\n    manifest = bundle / \"MANIFEST.md\"\n    lines = [line for line in manifest.read_bytes().splitlines(keepends=True) if not line.startswith(b\"worktree_root: \")]\n    digest, _ = fp.compute_bundle_id(bundle, manifest_content_override=b\"\".join(lines))\n    manifest.write_bytes(b\"\".join(b\"bundle_id: \" + digest.encode() + b\"\\n\" if line.startswith(b\"bundle_id: \") else line\n                                  for line in lines))\n    with tarfile.open(item / \"review-bundle.tar.gz\", \"w:gz\") as archive:\n        archive.add(bundle, arcname=\"current\")\n\n\ndef bind():\n    inputs, head = root / fp.resolve_plan_review_inputs_dir(root, wid), git(\"rev-parse\", \"HEAD\")\n    (inputs / \"TEST_RESULTS.md\").write_text(f\"stage: plan (revision {entry()['plan_revision']})\\nhead: {head}\\n\\nNo checks.\\n\")\n    generate(\"plan\")\n    binding = ws.verify_plan_review_bundle(root, wid)\n    ws.state_transaction(root, lambda s: ws.bind_plan_review_bundle(s, wid, binding=binding, now=now))\n\n\ndef record(stage):\n    head = git(\"rev-parse\", \"HEAD\")\n    outcome = ws.resolve_bundle_generation_outcome(root, entry(), base_commit=entry()[\"base_commit\"], head=head)[0]\n    ws.state_transaction(root, lambda s: ws.record_bundle_generation(s, wid, stage=stage, head=head, now=now, outcome=outcome))\n    revision, current = entry()[\"implementation_revision\"], item / \"current\"\n    commit(f\"generation record\\n\\nWorkflow-Bundle-Generation-Record: {wid}/{revision}\\nWorkflow-Work-Item: {wid}\", str(state))\n    content = ws.approval_review_content_id(root, stage=\"implementation\", base_commit=entry()[\"base_commit\"],\n        work_item_type=\"product\", work_item_id=wid, head=\"HEAD\", artifacts_path=fp.artifacts_path_for_work_item(wid))\n    current.mkdir(parents=True, exist_ok=True)\n    (current / \"REVIEW_REQUEST.md\").write_text(f\"# Review request\\n\\nstage: implementation\\nreview_content_id: {content}\\n\")\n    (current / \"IMPLEMENTATION_SUMMARY.md\").write_text(f\"# Summary\\n\\nimplementation_revision: {revision}\\n\")\n    (current / \"TEST_RESULTS.md\").write_text(\"# Test results\\n\\nall green\\n\")\n    (current / \"CONTEXT_FILES.txt\").write_text(\"README.md\\n\")\n    generate(stage)\n\n\ndef approved(phase, checkpoints):\n    commit(\"seed state\", \".\")\n    document = json.loads(state.read_text())\n    found = document[\"work_items\"][wid]\n    content = found.pop(\"plan_review_binding\")[\"published\"][\"review_content_id\"]\n    found.update(phase=phase, current_bundle_id=None, checkpoints=checkpoints, plan_approval={\n        \"status\": \"CURRENT\", \"basis\": \"EXTERNAL_APPROVE\", \"reviewed_bundle_id\": \"a\" * 64, \"approved_review_content_id\": content,\n        \"review_content_manifest\": [], \"user_confirmation\": \"approved\", \"reviewed_content_commit\": None, \"waived_guarantees\": []})\n    state.write_text(json.dumps(document, indent=2) + \"\\n\")\n    commit(f\"approve plan\\n\\nWorkflow-Plan-Approval: {content}\\nWorkflow-Work-Item: wi-1\\n\", \".\")\n\n\nexec(Path(sys.argv[1]).read_text())\n",
+    "adopt.py": "stage = sys.argv[2]\nif stage == \"implementation\":\n    approved(\"SELF_REVIEWING_IMPLEMENTATION\", {\"CP1\": {\"status\": \"COMPLETE\", \"start_commit\": entry()[\"base_commit\"]}})\n    (root / \"README.md\").write_text(\"recorder fixture\\nCP1 implemented\\n\")\n    commit(\"implemented\\n\\nWorkflow-Checkpoint: CP1\\nWorkflow-Work-Item: wi-1\", \".\")\npolicy = {\"schema_version\": 1, \"gates\": {\"plan_approval\": {\"require\": []}, \"technical_approval\": {\"require\": []}}}\n(root / \"docs/ai-workflow/GATE_POLICY.json\").write_text(json.dumps(policy, indent=2) + \"\\n\")\ncommit(\"gate policy\", \"docs/ai-workflow/GATE_POLICY.json\")\nws.adopt_gate_policy(root, confirmation=\"I adopt gate_policy \" + policies.policy_digest(policy)[:12], now=now)\nbind() if stage == \"plan\" else record(\"implementation\")\n",
+    "local.py": "stage, round_ = sys.argv[2], int(sys.argv[3])\nif stage == \"plan\":\n    bundle_id = entry()[\"current_bundle_id\"]\n    content = fp.compute_review_content_id_plan_stage_for_work_item(root, wid)[0]\n    writer, revision = ws.record_local_plan_review, entry()[\"plan_revision\"]\nelse:\n    found = ws.verify_implementation_review_bundle(root, wid)\n    bundle_id, content = found[\"bundle_id\"], found[\"review_content_id\"]\n    writer, revision = ws.record_local_implementation_review, entry()[\"implementation_revision\"]\nsections = (\"Blocking findings\", \"Important findings\", \"Optional findings\", \"Missing tests\",\n            \"Architecture and maintainability concerns\", \"Migration and data-integrity concerns\", \"Usability concerns\",\n            \"Required acceptance criteria\")\ntext = \"\\n\".join([\"# Review Decision\", \"\", \"Status: APPROVE\", f\"Reviewed bundle ID: {bundle_id}\",\n    f\"Reviewed base commit: {entry()['base_commit']}\", f\"Work item: {wid}\", f\"Reviewed review_content_id: {content}\",\n    f\"{stage.capitalize()} revision reviewed: {revision}\", f\"Reviewer role: LOCAL_MODEL_{stage.upper()}_REVIEW\",\n    \"Reviewer model: anthropic/claude-opus-5-5\", f\"Review round: {round_}\", f\"Completed at: {now}\", \"\",\n    *(line for name in sections for line in (f\"## {name}\", \"\", \"None.\", \"\"))])\nfp.ensure_feedback_dir(root, wid)\nfeedback = root / fp.resolve_feedback_dir(root, wid) / \"REVIEW_FEEDBACK.md\"\nws._write_review_feedback_atomically(feedback, text)\nrelative = feedback.relative_to(root).as_posix()\nws.state_transaction(root, lambda s: writer(s, wid, verdict=\"APPROVE\", bundle_id=bundle_id, review_content_id=content,\n    round=round_, now=now, audit=ws.local_review_audit(root, s, wid, stage, feedback_text=text, feedback_path=relative),\n    verdict_text=text))\n\n\ndef named(s):\n    # The policy asks for no model, so the Workflow leaves it out. It is written down, so that both reviewers are of one family.\n    key, name = STAGES[stage]\n    s[\"work_items\"][wid][key][\"LOCAL_MODEL_\" + name].update(reviewer_model=\"anthropic/claude-opus-5-5\")\n    return s\n\n\nws.state_transaction(root, named)\n",
+    "apply.py": "revision = entry()[\"plan_revision\"] + 1\nplan, registry = root / entry()[\"plan_path\"], root / entry()[\"registry_path\"]\nplan.write_text(plan.read_text().replace(f\"(Revision {revision - 1})\", f\"(Revision {revision})\") + \"\\nRevised for the finding.\\n\")\nregistry.write_text(registry.read_text().replace(f'\"plan_revision\": {revision - 1}', f'\"plan_revision\": {revision}'))\ncontent = fp.compute_review_content_id_plan_stage_for_work_item(root, wid)[0]\nws.state_transaction(root, lambda s: ws.publish_plan_revision(s, wid, revision, now, review_content_id=content))\ninputs = root / fp.resolve_plan_review_inputs_dir(root, wid)\n(inputs / \"REVIEW_REQUEST.md\").write_text(f\"# Review request\\n\\nstage: plan\\nwork item: {wid}\\nreview_content_id: {content}\\n\")\nbind()\n",
+    "recorded.py": "import re\nstate.write_text(re.sub(r\"20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}(\\.[0-9]+)?Z\", now, state.read_text()))\nkey, name = STAGES[sys.argv[2]]\nprint(\"phase:\", entry()[\"phase\"])\nfor who in (\"LOCAL_MODEL_\", \"MANUAL_EXTERNAL_\"):\n    found = (entry().get(key) or {}).get(who + name) or {}\n    print(who + name + \":\", *(f\"{one}={found.get(one)}\" for one in (\"verdict\", \"reviewer_model\", \"run_ref\", \"round\")))\n"
+   },
+   "late": "cd repo && python3 -B ../wf.py ../adopt.py plan && python3 -B ../wf.py ../local.py plan 1",
+   "claude": "case $here in */cbin)\ninit; round=$n; [ $n = 1 ] && status=REVISE || status=APPROVE; [ $n = 1 ] && found='- I1: Add a line.' || found=None.\ntext=$(verdict $status | sed 's/\\\\n## Blocking findings.*//')\nfor name in 'Blocking findings' 'Important findings' 'Optional findings' 'Missing tests' 'Architecture and maintainability concerns' 'Migration and data-integrity concerns' 'Usability concerns' 'Required acceptance criteria'; do [ \"$name\" = 'Important findings' ] && what=$found || what=None.; text=\"$text\\\\n## $name\\\\n\\\\n$what\\\\n\"; done\nresult \"$text\" \"$thought\"\n;;\n*)\npython3 -B \"$here/../wf.py\" \"$here/../apply.py\" > \"$here/applied\" 2>&1 || { cat \"$here/applied\" > \"$here/gave-up\"; exit 9; }\nturn; eof ;;\nesac\n",
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli",
+    "job_ids": [
+     "$job",
+     "$job-2",
+     "$job-3"
+    ],
+    "calls": [
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../recorded.py plan"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../recorded.py plan"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../recorded.py plan"
+     ],
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../local.py plan 2"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../recorded.py plan"
+     ]
+    ]
+   },
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\n[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\ncd repo; git log --format=%s; git status --short; grep -E '^(Reviewer model|Status):' ../rt/reviews/*-verdict-*.md"
+  },
+  {
+   "note": "the implementation",
+   "target": "plan",
+   "files": {
+    "wf.py": "import json, os, subprocess, sys, tarfile\nfrom pathlib import Path\nroot, wid, now = Path.cwd(), \"wi-1\", \"2026-11-07T11:00:00Z\"\nsys.path.insert(0, str(root / \"scripts\"))\nimport workflow_fingerprint as fp\nimport workflow_gate_policy as policies\nimport workflow_state as ws\nstate, item = root / \"docs/ai-workflow/WORKFLOW_STATE.json\", root / \".ai-review\" / wid\nSTAGES = {\"plan\": (\"plan_review_stages\", \"PLAN_REVIEW\"), \"implementation\": (\"implementation_review_stages\", \"IMPLEMENTATION_REVIEW\")}\n\n\ndef entry():\n    return json.loads(state.read_text())[\"work_items\"][wid]\n\n\ndef git(*args):\n    return subprocess.run([\"git\", *args], check=True, capture_output=True, text=True).stdout.strip()\n\n\ndef commit(message, *paths):\n    git(\"add\", \"--\", *paths)\n    git(\"commit\", \"-q\", \"-m\", message)\n\n\ndef generate(stage):\n    done = subprocess.run([\"./scripts/prepare-ai-review.sh\", entry()[\"base_commit\"], stage, wid], capture_output=True, text=True,\n                          stdin=subprocess.DEVNULL, env={**os.environ, \"PYTHONDONTWRITEBYTECODE\": \"1\"})\n    assert done.returncode == 0, done.stdout + done.stderr\n    bundle = item / \"current\"\n    manifest = bundle / \"MANIFEST.md\"\n    lines = [line for line in manifest.read_bytes().splitlines(keepends=True) if not line.startswith(b\"worktree_root: \")]\n    digest, _ = fp.compute_bundle_id(bundle, manifest_content_override=b\"\".join(lines))\n    manifest.write_bytes(b\"\".join(b\"bundle_id: \" + digest.encode() + b\"\\n\" if line.startswith(b\"bundle_id: \") else line\n                                  for line in lines))\n    with tarfile.open(item / \"review-bundle.tar.gz\", \"w:gz\") as archive:\n        archive.add(bundle, arcname=\"current\")\n\n\ndef bind():\n    inputs, head = root / fp.resolve_plan_review_inputs_dir(root, wid), git(\"rev-parse\", \"HEAD\")\n    (inputs / \"TEST_RESULTS.md\").write_text(f\"stage: plan (revision {entry()['plan_revision']})\\nhead: {head}\\n\\nNo checks.\\n\")\n    generate(\"plan\")\n    binding = ws.verify_plan_review_bundle(root, wid)\n    ws.state_transaction(root, lambda s: ws.bind_plan_review_bundle(s, wid, binding=binding, now=now))\n\n\ndef record(stage):\n    head = git(\"rev-parse\", \"HEAD\")\n    outcome = ws.resolve_bundle_generation_outcome(root, entry(), base_commit=entry()[\"base_commit\"], head=head)[0]\n    ws.state_transaction(root, lambda s: ws.record_bundle_generation(s, wid, stage=stage, head=head, now=now, outcome=outcome))\n    revision, current = entry()[\"implementation_revision\"], item / \"current\"\n    commit(f\"generation record\\n\\nWorkflow-Bundle-Generation-Record: {wid}/{revision}\\nWorkflow-Work-Item: {wid}\", str(state))\n    content = ws.approval_review_content_id(root, stage=\"implementation\", base_commit=entry()[\"base_commit\"],\n        work_item_type=\"product\", work_item_id=wid, head=\"HEAD\", artifacts_path=fp.artifacts_path_for_work_item(wid))\n    current.mkdir(parents=True, exist_ok=True)\n    (current / \"REVIEW_REQUEST.md\").write_text(f\"# Review request\\n\\nstage: implementation\\nreview_content_id: {content}\\n\")\n    (current / \"IMPLEMENTATION_SUMMARY.md\").write_text(f\"# Summary\\n\\nimplementation_revision: {revision}\\n\")\n    (current / \"TEST_RESULTS.md\").write_text(\"# Test results\\n\\nall green\\n\")\n    (current / \"CONTEXT_FILES.txt\").write_text(\"README.md\\n\")\n    generate(stage)\n\n\ndef approved(phase, checkpoints):\n    commit(\"seed state\", \".\")\n    document = json.loads(state.read_text())\n    found = document[\"work_items\"][wid]\n    content = found.pop(\"plan_review_binding\")[\"published\"][\"review_content_id\"]\n    found.update(phase=phase, current_bundle_id=None, checkpoints=checkpoints, plan_approval={\n        \"status\": \"CURRENT\", \"basis\": \"EXTERNAL_APPROVE\", \"reviewed_bundle_id\": \"a\" * 64, \"approved_review_content_id\": content,\n        \"review_content_manifest\": [], \"user_confirmation\": \"approved\", \"reviewed_content_commit\": None, \"waived_guarantees\": []})\n    state.write_text(json.dumps(document, indent=2) + \"\\n\")\n    commit(f\"approve plan\\n\\nWorkflow-Plan-Approval: {content}\\nWorkflow-Work-Item: wi-1\\n\", \".\")\n\n\nexec(Path(sys.argv[1]).read_text())\n",
+    "adopt.py": "stage = sys.argv[2]\nif stage == \"implementation\":\n    approved(\"SELF_REVIEWING_IMPLEMENTATION\", {\"CP1\": {\"status\": \"COMPLETE\", \"start_commit\": entry()[\"base_commit\"]}})\n    (root / \"README.md\").write_text(\"recorder fixture\\nCP1 implemented\\n\")\n    commit(\"implemented\\n\\nWorkflow-Checkpoint: CP1\\nWorkflow-Work-Item: wi-1\", \".\")\npolicy = {\"schema_version\": 1, \"gates\": {\"plan_approval\": {\"require\": []}, \"technical_approval\": {\"require\": []}}}\n(root / \"docs/ai-workflow/GATE_POLICY.json\").write_text(json.dumps(policy, indent=2) + \"\\n\")\ncommit(\"gate policy\", \"docs/ai-workflow/GATE_POLICY.json\")\nws.adopt_gate_policy(root, confirmation=\"I adopt gate_policy \" + policies.policy_digest(policy)[:12], now=now)\nbind() if stage == \"plan\" else record(\"implementation\")\n",
+    "local.py": "stage, round_ = sys.argv[2], int(sys.argv[3])\nif stage == \"plan\":\n    bundle_id = entry()[\"current_bundle_id\"]\n    content = fp.compute_review_content_id_plan_stage_for_work_item(root, wid)[0]\n    writer, revision = ws.record_local_plan_review, entry()[\"plan_revision\"]\nelse:\n    found = ws.verify_implementation_review_bundle(root, wid)\n    bundle_id, content = found[\"bundle_id\"], found[\"review_content_id\"]\n    writer, revision = ws.record_local_implementation_review, entry()[\"implementation_revision\"]\nsections = (\"Blocking findings\", \"Important findings\", \"Optional findings\", \"Missing tests\",\n            \"Architecture and maintainability concerns\", \"Migration and data-integrity concerns\", \"Usability concerns\",\n            \"Required acceptance criteria\")\ntext = \"\\n\".join([\"# Review Decision\", \"\", \"Status: APPROVE\", f\"Reviewed bundle ID: {bundle_id}\",\n    f\"Reviewed base commit: {entry()['base_commit']}\", f\"Work item: {wid}\", f\"Reviewed review_content_id: {content}\",\n    f\"{stage.capitalize()} revision reviewed: {revision}\", f\"Reviewer role: LOCAL_MODEL_{stage.upper()}_REVIEW\",\n    \"Reviewer model: anthropic/claude-opus-5-5\", f\"Review round: {round_}\", f\"Completed at: {now}\", \"\",\n    *(line for name in sections for line in (f\"## {name}\", \"\", \"None.\", \"\"))])\nfp.ensure_feedback_dir(root, wid)\nfeedback = root / fp.resolve_feedback_dir(root, wid) / \"REVIEW_FEEDBACK.md\"\nws._write_review_feedback_atomically(feedback, text)\nrelative = feedback.relative_to(root).as_posix()\nws.state_transaction(root, lambda s: writer(s, wid, verdict=\"APPROVE\", bundle_id=bundle_id, review_content_id=content,\n    round=round_, now=now, audit=ws.local_review_audit(root, s, wid, stage, feedback_text=text, feedback_path=relative),\n    verdict_text=text))\n\n\ndef named(s):\n    # The policy asks for no model, so the Workflow leaves it out. It is written down, so that both reviewers are of one family.\n    key, name = STAGES[stage]\n    s[\"work_items\"][wid][key][\"LOCAL_MODEL_\" + name].update(reviewer_model=\"anthropic/claude-opus-5-5\")\n    return s\n\n\nws.state_transaction(root, named)\n",
+    "apply.py": "ws.commit_pending_applying_review_feedback_entry(root, wid, attribution=())\n(root / \"docs/UX_FLOWS.md\").write_text(\"the finding is applied\\n\")\ncommit(\"apply the finding\", \"docs/UX_FLOWS.md\")\nrecord(\"post-fix\")\n",
+    "recorded.py": "import re\nstate.write_text(re.sub(r\"20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}(\\.[0-9]+)?Z\", now, state.read_text()))\nkey, name = STAGES[sys.argv[2]]\nprint(\"phase:\", entry()[\"phase\"])\nfor who in (\"LOCAL_MODEL_\", \"MANUAL_EXTERNAL_\"):\n    found = (entry().get(key) or {}).get(who + name) or {}\n    print(who + name + \":\", *(f\"{one}={found.get(one)}\" for one in (\"verdict\", \"reviewer_model\", \"run_ref\", \"round\")))\n"
+   },
+   "late": "cd repo && python3 -B ../wf.py ../adopt.py implementation && python3 -B ../wf.py ../local.py implementation 1",
+   "claude": "case $here in */cbin)\ninit; round=$n; [ $n = 1 ] && status=REVISE || status=APPROVE; [ $n = 1 ] && found='- I1: Add a line.' || found=None.\ntext=$(verdict $status | sed 's/\\\\n## Blocking findings.*//')\nfor name in 'Blocking findings' 'Important findings' 'Optional findings' 'Missing tests' 'Architecture and maintainability concerns' 'Migration and data-integrity concerns' 'Usability concerns' 'Required acceptance criteria'; do [ \"$name\" = 'Important findings' ] && what=$found || what=None.; text=\"$text\\\\n## $name\\\\n\\\\n$what\\\\n\"; done\nresult \"$text\" \"$thought\"\n;;\n*)\npython3 -B \"$here/../wf.py\" \"$here/../apply.py\" > \"$here/applied\" 2>&1 || { cat \"$here/applied\" > \"$here/gave-up\"; exit 9; }\nturn; eof ;;\nesac\n",
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli",
+    "job_ids": [
+     "$job",
+     "$job-2",
+     "$job-3"
+    ],
+    "calls": [
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../recorded.py implementation"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../recorded.py implementation"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../recorded.py implementation"
+     ],
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../local.py implementation 2"
+     ],
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "cd $root/repo && python3 -B ../wf.py ../recorded.py implementation"
+     ]
+    ]
+   },
+   "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\n[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\ncd repo; git log --format=%s; git status --short; grep -E '^(Reviewer model|Status):' ../rt/reviews/*-verdict-*.md"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "common": {"flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+ "runs": [
+  {"note": "a step", "claude": "init; window five_hour rejected 4102444800 1.0; result ',\"is_error\":true,\"result\":\"limit\",\"api_error_status\":429'; eof; exit 1\n", "calls": [["step", "repo"], ["--json", "step", "repo"]]},
+  {"note": "a run that cannot wait", "claude": "init; window five_hour rejected 4102444800 1.0; result ',\"is_error\":true,\"result\":\"limit\",\"api_error_status\":429'; eof; exit 1\n", "calls": [["run", "--max-steps", "1", "repo"]]},
+  {"note": "a run that waits and repeats it", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1}}}, "claude": "[ $n = 1 ] && { at=$(($(date +%s) + 3)); init; window five_hour rejected $at 1.0; result ',\"is_error\":true,\"result\":\"limit\",\"api_error_status\":429'; eof; exit 1; }; turn; eof\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}, {"result": {}}]}, "calls": [["run", "--max-steps", "1", "repo"]]},
+  {"note": "three times", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1, "enabled": false}}}, "claude": "at=$(($(date +%s) + 1)); init; window five_hour rejected $at 1.0; result ',\"is_error\":true,\"result\":\"limit\",\"api_error_status\":429'; eof; exit 1\n", "calls": [["run", "--max-steps", "1", "repo"]]},
+  {"note": "a Ctrl-C in the wait", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1}}}, "claude": "at=$(($(date +%s) + 600)); init; window five_hour rejected $at 1.0; result ',\"is_error\":true,\"result\":\"limit\",\"api_error_status\":429'; eof; exit 1\n", "calls": [{"args": ["run", "--max-steps", "1", "repo"], "when": "grep -q usage_paused rt/usage-events.jsonl && sleep 1", "then": "INT"}]},
+  {"note": "the budget is off", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"enabled": false}}}, "claude": "init; window five_hour rejected 4102444800 1.0; result ',\"is_error\":true,\"result\":\"limit\",\"api_error_status\":429'; eof; exit 1\n", "calls": [["step", "repo"], ["run", "--max-steps", "1", "repo"]]},
+  {"note": "a job without a limit", "claude": "exit 0\n", "calls": [["run", "--max-steps", "1", "repo"]]}
+ ]
+}

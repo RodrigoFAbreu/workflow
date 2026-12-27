@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n", "calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "the runs", "sh": "mkdir -p rt; echo x > rt/runs"},
+  {"note": "the outbox", "sh": "mkdir -p rt/runs; echo x > rt/usage-events.jsonl; chmod 0400 rt/usage-events.jsonl"}
+ ]
+}

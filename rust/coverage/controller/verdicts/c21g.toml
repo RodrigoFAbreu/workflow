@@ -1,6 +1,8 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # How the job of a Codex implementer ends, and the landing of its commits, in `controller/job.py`.
 #
-# Not proven here: the class starts a whole step, or drives `resume`, `resume --abandon` or the command line, and checks
+# Not proven yet: the class starts a whole step, or drives `resume`, `resume --abandon` or the command line, and checks
 # what those do too. The parity cases that hold the part of the landing (c21g-*); "none" is a test with no such part:
 #
 # test_job_codex_worker_landing.py::LandedTest
@@ -98,11 +100,6 @@
 #   test_a_clean_clone_is_still_removed_by_the_recovery | recover
 #   test_the_recovery_probe_runs_no_program_of_the_clone_whatever_its_config_says,
 #   test_an_unreadable_clone_is_kept_as_unfinished_work_with_the_reason | recover-repository
-#
-# Of the classes named here, these have their verdict in another file of this folder: WindowsTest, RemovedCloneTest,
-# LaunchedLandingTest, AbandonLandingTest, UnreadableTest, AbandonTest, ProtocolCodexTest, ProtocolMergedDriftTest,
-# DriftedTest (c21l.toml); ImplementerRouteTest, ImplementerUnfinishedWorkTest, BeforeTheSpawnTest, NetChangeTest
-# (c21m.toml).
 
 ["test_job_codex_worker_resume.py::ImplementerWindowsTest"]
 verdict = "mirrored"

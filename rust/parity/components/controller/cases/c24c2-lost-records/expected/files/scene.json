@@ -1,0 +1,8 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the worker was never recorded", "processes": {"t": {"tag": "$tag-s"}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "records": {"c24c2-a": {"base": "launched", "set": {"worker_state": {"state": "STARTING", "since": "2026-01-02T03:00:05Z"}, "ownership_tag": "$tag-s"}}}, "calls": [["resume", "repo"], {"sh": "python3 lost.py end $pid:t"}, ["resume", "repo"]]},
+  {"note": "a tool of a job that ended", "processes": {"w": {"sh": "sleep 0.05; echo ready; exec sleep 300"}, "t": {"tag": "$tag-t"}}, "records": {"c24c2-a": {"base": "completed", "set": {"worker_process": {"process": "w", "with": {"start_ticks": 1}}, "ownership_tag": "$tag-t", "worker_state": {"state": "ENDED", "since": "2026-01-02T03:00:05Z"}}}}, "calls": [["resume", "repo"], {"sh": "python3 lost.py end $pid:t"}, ["resume", "repo"], {"sh": "python3 lost.py end $pid:w"}, ["resume", "repo"]]},
+  {"note": "wakeups settled without the end of the stream", "processes": {"w": {"sh": "echo ready"}}, "records": {"c24c2-a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"start_ticks": 1}}, "worker_state": {"state": "WAITING", "since": "2026-01-02T03:00:05Z"}, "settled_wakeups": ["t1"]}}}, "calls": [["resume", "repo"]]}
+ ]
+}

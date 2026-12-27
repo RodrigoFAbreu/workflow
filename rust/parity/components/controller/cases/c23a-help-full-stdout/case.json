@@ -1,0 +1,31 @@
+{
+  "id": "c23a-help-full-stdout",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--full-stdout",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--full-stdout",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--help"
+    ]
+  },
+  "cwd_tree": true
+}

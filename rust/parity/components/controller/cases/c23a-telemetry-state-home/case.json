@@ -1,0 +1,37 @@
+{
+  "id": "c23a-telemetry-state-home",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "XDG_STATE_HOME={CWD}/state",
+      "--step",
+      "[\"mkdir\", \"state/workflow-controller\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "telemetry"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "XDG_STATE_HOME={CWD}/state",
+      "--step",
+      "[\"mkdir\", \"state/workflow-controller\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "telemetry"
+    ]
+  },
+  "cwd_tree": true
+}

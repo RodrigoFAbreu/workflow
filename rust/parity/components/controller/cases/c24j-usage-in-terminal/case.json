@@ -1,0 +1,35 @@
+{
+ "id": "c24j-usage-in-terminal",
+ "kind": "cli",
+ "note": "A wrong command line in a terminal of 132 columns.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_in_terminal.py",
+   "132",
+   "--pythonpath",
+   "{ORACLE}",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "-P",
+   "-m",
+   "controller",
+   "step",
+   "--nothing"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/fixtures/run_in_terminal.py",
+   "132",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-cli",
+   "step",
+   "--nothing"
+  ]
+ },
+ "defect": "DIV-HELP-WIDTH"
+}

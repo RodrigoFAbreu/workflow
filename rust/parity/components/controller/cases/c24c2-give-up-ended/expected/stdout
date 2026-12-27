@@ -1,0 +1,14 @@
+== a job that failed
+$ resume --abandon c24c2-a repo
+stderr error: `resume --abandon 'c24c2-a'` refused: job c24c2-a is already terminal (FAILED) -- it is history, not a pending job
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ resume repo
+c24c2-a: FAILED
+exit 0
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}

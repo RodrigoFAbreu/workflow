@@ -1,0 +1,9 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "no hub", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 2}}}, "calls": [["step", "repo"]]},
+  {"note": "a hub that fails", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 2, "retry_seconds": 1, "timeout_seconds": 2}}}, "hub": [["HTTP/1.1 500 Any\r\nContent-Length: 2\r\n\r\n{}"], ["HTTP/1.1 500 Any\r\nContent-Length: 2\r\n\r\n{}"], ["HTTP/1.1 500 Any\r\nContent-Length: 2\r\n\r\n{}"], ["HTTP/1.1 500 Any\r\nContent-Length: 2\r\n\r\n{}"], ["HTTP/1.1 500 Any\r\nContent-Length: 2\r\n\r\n{}"], ["HTTP/1.1 500 Any\r\nContent-Length: 2\r\n\r\n{}"], ["HTTP/1.1 500 Any\r\nContent-Length: 2\r\n\r\n{}"], ["HTTP/1.1 500 Any\r\nContent-Length: 2\r\n\r\n{}"]], "calls": [["step", "repo"]]},
+  {"note": "nothing listens", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 1}}}, "hub": "closed", "calls": [["step", "repo"]]},
+  {"note": "a hub that never answers", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 1}}}, "hub": [[{"wait": true}], [{"wait": true}], [{"wait": true}], [{"wait": true}], [{"wait": true}], [{"wait": true}], [{"wait": true}], [{"wait": true}]], "calls": [["step", "repo"]]}
+ ]
+}

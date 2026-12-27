@@ -1,0 +1,81 @@
+== the view
+$ chmod 644 home/.config/signalhub/api-key
+$ usage
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== the others
+$ chmod 644 home/.config/signalhub/api-key
+$ usage --check
+go
+stderr workflow-controller: warning: the key file <HOME>/.config/signalhub/api-key is readable by group or others
+stderr workflow-controller: usage: no reading: claude five_hour
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+$ --json usage --check
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["no reading: claude five_hour", "no reading: claude weekly", "repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+stderr workflow-controller: warning: the key file <HOME>/.config/signalhub/api-key is readable by group or others
+exit 0
+changed rt/usage.json 644
+$ usage --wait
+go
+stderr workflow-controller: warning: the key file <HOME>/.config/signalhub/api-key is readable by group or others
+stderr workflow-controller: usage: no reading: claude five_hour
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+$ usage --renew nobody
+stderr workflow-controller: warning: the key file <HOME>/.config/signalhub/api-key is readable by group or others
+stderr error: the token nobody is unknown or already accounted; nothing was renewed, and `usage --release` cannot account an unknown manual token or further work behind an already-settled token
+exit 1
+changed rt/usage.json 644
+$ usage --release nobody
+stderr workflow-controller: warning: the key file <HOME>/.config/signalhub/api-key is readable by group or others
+stderr error: the token nobody is unknown; nothing was accounted
+exit 1
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_complete_unknown_token"
+   forecast: null
+   percent: null
+   provider: null
+   reason: null
+   repository: null
+   resume_at: null
+   run_id: null
+   token: "nobody"
+   window: null
+changed rt/usage.json 644
+== a refused stream
+$ chmod 644 home/.config/signalhub/api-key
+$ usage --release aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --stream absent
+stderr workflow-controller: warning: the key file <HOME>/.config/signalhub/api-key is readable by group or others
+stderr error: --stream absent is not a readable file; nothing was accounted
+exit 2

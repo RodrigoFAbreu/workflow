@@ -1,0 +1,50 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "no Git directory, no repository, and both back",
+   "records": {
+    "c24b2-a": {
+     "base": "completed",
+     "set": {
+      "codex_worker": {
+       "operator_home": "$root/op/codex",
+       "captured_digest": "abababababababababababababababababababababababababababababababab",
+       "lock_inherited": false,
+       "implementer": true
+      }
+     }
+    }
+   },
+   "calls": [
+    {
+     "sh": "mv repo/.git aside"
+    },
+    [
+     "resume",
+     "--abandon",
+     "c24b2-a",
+     "repo"
+    ],
+    {
+     "sh": "mv aside repo/.git; mv repo moved"
+    },
+    [
+     "resume",
+     "--abandon",
+     "c24b2-a",
+     "repo"
+    ],
+    {
+     "sh": "mv moved repo"
+    },
+    [
+     "resume",
+     "--abandon",
+     "c24b2-a",
+     "repo"
+    ]
+   ]
+  }
+ ]
+}

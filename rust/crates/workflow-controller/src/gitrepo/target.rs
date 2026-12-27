@@ -25,13 +25,19 @@ static TARGET: RwLock<Vec<PathBuf>> = RwLock::new(Vec::new());
 
 /// Sets the target of a command: the repository that holds `path`, or `path` itself where there is
 /// none.
-#[cfg(test)]
 pub(crate) fn set_target(path: &Path) {
     let place = py_realpath(path).unwrap_or_else(|_| path.to_owned());
     set(folders_or_itself(&place));
 }
 
-#[cfg(test)]
+/// [`set_target`] for a command that names no repository: the one that holds the working directory, if
+/// there is one.
+pub(crate) fn set_target_of_working_directory() {
+    if let Ok(place) = std::env::current_dir() {
+        set(repository_folders(&place));
+    }
+}
+
 fn set(folders: Vec<PathBuf>) {
     *TARGET.write().unwrap_or_else(PoisonError::into_inner) = folders;
 }

@@ -1,0 +1,30 @@
+{
+ "id": "c24j-codex-home-review",
+ "kind": "cli",
+ "note": "A whole step with the reviewer Codex, when the user's home of Codex has settings, servers, hooks and a program to notify: what reaches Codex.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/cli_step_wrappers.py",
+   "scene.json",
+   "--pythonpath",
+   "{ORACLE}",
+   "--",
+   "{PYTHON}",
+   "-s",
+   "-S",
+   "-B",
+   "-P",
+   "-m",
+   "controller"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/cli_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-cli"
+  ]
+ }
+}

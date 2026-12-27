@@ -1,0 +1,109 @@
+== review: the state cannot be asked after the run
+refused
+   class: "WorkflowProtocolRefusedError"
+   message: "protocol next-action was refused (state_unreadable): no state"
+   evidence: {"reason": "protocol_refused", "operation": "next-action", "refusal": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}
+asked [{"role": "external-review", "model": "claude-opus-5-5", "effort": "high", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "reviewer.same_provider_model", "effort": "reviewer.same_provider_effort", "harness": "review.mode"}}, "claude"]
+seen "- launched=- process=- outcome=- accounting=- reserved=reservations events=0 verdict=false report=false"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=0 verdict=false report=false"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=1 verdict=false report=false"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=1 verdict=false report=false"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=2 verdict=false report=false"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=2 verdict=false report=false"
+seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 verdict=false report=false"
+seen "FAILED launched=true process=there outcome=error accounting=pending reserved=reservations events=3 verdict=false report=false"
+seen "FAILED launched=true process=there outcome=error accounting=done reserved=- events=4 verdict=false report=false"
+seen "FAILED launched=true process=there outcome=error accounting=done reserved=- events=5 verdict=false report=false"
+file 644 jobs/c24c1-review-state-lost.json
+   controller_generation: "gen-1"
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_settings: {"review.mode": "auto"}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "2026-01-02T03:04:08Z"
+   event_seq: 5
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "c24c1-review-state-lost"
+   kind: "review"
+   lifecycle_lock: {"path": "<ROOT>/rt/lifecycle.lock"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+   ownership_tag: "c24c1-review-state-lost"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   reconciliation_evidence: {"code": "WorkflowProtocolRefusedError", "message": "protocol next-action was refused (state_unreadable): no state"}
+   review: {"action_id": "plan.review.external", "bundle": "docs/bundle", "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "credentials": "unchanged", "detail": "protocol next-action was refused (state_unreadable): no state", "external_round": 2, "harness": "claude", "kind": "plan_review_verdict", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "mode": "auto", "mode_source": "default", "not_started": false, "operator_home": "<ROOT>/operator", "outcome": "error", "row": "14", "stage": "plan", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "subagents": [], "telemetry": {"cost_usd": 0.5, "results": 1, "tokens": {"cache_creation": 6, "cache_read": 5, "input": 3, "output": 4}, "version": 1}, "timeout_seconds": 60, "verdicts": [{"attempt": 1, "disposition": "returned", "path": "reviews/c24c1-review-state-lost-verdict-1.md", "sha256": "4fb0cc79fce23a1bd46319b96ac797b80f18d2751295a243719fd816c5432d35", "status": "APPROVE"}]}
+   run_id: "run-1"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "review.plan.external", "declined": false, "evidence": ["protocol row 14: awaiting_external_review (external_gate)"], "kind": "external_review", "reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:17Z"
+   usage: {"accounting": "done", "charged": 15.0, "delta": "measured", "end_observed_at": <TIME>, "end_window_resets_at": 1900000000, "five_hour": 15.0, "five_hour_after_reset": null, "five_hour_end": 25.0, "five_hour_first": 25.0, "five_hour_first_resets_at": 1900000000, "five_hour_start": 10, "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly": 48.0, "weekly_after_reset": null, "weekly_end": 50.0, "weekly_end_resets_at": 1900500000, "weekly_first": 50.0, "weekly_first_resets_at": 1900500000, "weekly_start": 2, "window_resets_at": 1900000000}
+   usage_record: {"cache_read": 5, "cache_write": 6, "cost": 0.5, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": 3, "model": "claude-opus-5-5", "output": 4, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "reported", "cache_write": "reported", "input": "reported", "output": "reported", "reasoning": "reported"}, "reasoning": 7, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": 4000}
+   work_item_id: "wi-1"
+   worker_process: ["a group of its own", "boot_id", "hostname", "machine_id", "pgid", "pid", "pid_namespace", "start_ticks"]
+   worker_route: {"config_source": "defaults", "effort": "high", "fresh_session": true, "harness": "claude-code", "model": "claude-opus-5-5", "role": "external-review", "single_agent": true, "sources": {"effort": "reviewer.same_provider_effort", "harness": "review.mode", "model": "reviewer.same_provider_model"}}
+file 600 jobs/c24c1-review-state-lost/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "review.plan.external", "event": "planned", "job_id": "c24c1-review-state-lost", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c24c1-review-state-lost", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c24c1-review-state-lost", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
+   {"at": "2026-01-02T03:04:18Z", "event": "failed", "job_id": "c24c1-review-state-lost", "review": {"detail": "protocol next-action was refused (state_unreadable): no state", "outcome": "error", "subagents": []}, "seq": 4, "v": 1}
+   {"action": "charged", "at": "2026-01-02T03:04:19Z", "event": "usage_accounted", "job_id": "c24c1-review-state-lost", "seq": 5, "token": "0123456789abcdef", "v": 1}
+file 644 reviews/c24c1-review-state-lost-verdict-1.md
+   # Review Decision
+
+   Status: APPROVE
+
+   Reviewed bundle ID: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   Reviewed base commit: cccccccccccccccccccccccccccccccccccccccc
+   Work item: wi-1
+   Reviewed review content ID: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Reviewed review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+   Plan revision reviewed: 3
+   Reviewer role: MANUAL_EXTERNAL_PLAN_REVIEW
+   Reviewer model: anthropic/claude-opus-5-5
+
+   ## Blocking findings
+
+   None.
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c24c1-review-state-lost"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:20Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c24c1-review-state-lost", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:21Z", "event": "job_ended", "job_id": "c24c1-review-state-lost", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: [{"charged": 15.0, "delta": "measured", "end_window_resets_at": 1900000000, "finished_at": 1767323045.0, "five_hour": 15.0, "five_hour_after_reset": null, "id": "0123456789abcdef", "model": "claude-opus-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "external-review", "run_id": "run-1", "start_window_resets_at": 1900000000, "started_at": 1767323000, "weekly": 48.0, "weekly_after_reset": null}]
+   readings: {"claude": {"five_hour": {"observed_at": <TIME>, "percent": 25.0, "provider": "claude", "resets_at": 1900000000, "source": "claude-stream", "window": "five_hour"}, "weekly": {"observed_at": <TIME>, "percent": 50.0, "provider": "claude", "resets_at": 1900500000, "source": "claude-stream", "window": "weekly"}}}
+   reservations: {}
+   settled: {"0123456789abcdef": 1767323045.0}
+   spend: {"repository": {"claude": {"/r": {"charged": 15.0, "window_resets_at": 1900000000}}}, "run": {"claude": {"run-1": {"charged": 15.0, "updated_at": 1767323045.0}}}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "resolve-artifact review_bundle", "args": ["--work-item", "wi-1", "--kind", "review_bundle"]}
+workflow {"asked": "resolve-artifact review_feedback", "args": ["--work-item", "wi-1", "--kind", "review_feedback"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1"]}
+600 operator/auth.json
+{"tokens": {"refresh_token": "orig"}}
+600 operator/.credentials.json
+{"claudeAiOauth": {"accessToken": "orig"}}

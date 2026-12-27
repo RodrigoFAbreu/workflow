@@ -1,0 +1,12 @@
+{
+ "common": {"calls": [["status"], ["--json", "status"]]},
+ "runs": [
+  {"note": "files", "files": {"rt/jobs/c23b-a.json": "{", "rt/jobs/c23b-b.json": "[]", "rt/jobs/c23b-c.json": "null", "rt/jobs/c23b-d.json": "", "rt/jobs/c23b-e.json": {"hex": "ff"}, "rt/jobs/notes.txt": "x", "rt/jobs/c23b-f/x.json": "{}"}},
+  {"note": "records without fields", "files": {"rt/jobs/c23b-a.json": {}, "rt/jobs/c23b-b.json": {"job_id": "c23b-b"}, "rt/jobs/c23b-c.json": {"job_id": "c23b-other", "status": "FINISHED"}}},
+  {"note": "fields of other types", "files": {"rt/jobs/c23b-a.json": {"job_id": "c23b-a", "status": 5, "created_at": [], "selected_action": [], "target_repo": "/r", "work_item_id": 0}}},
+  {"note": "a list as job_id", "files": {"rt/jobs/c23b-a.json": {"job_id": [1], "status": "FINISHED"}}},
+  {"note": "a status that is a list", "files": {"rt/jobs/c23b-a.json": {"job_id": "c23b-a", "status": [1]}}},
+  {"note": "the folder of the jobs is a file", "calls": [{"sh": "rmdir rt/jobs; echo x > rt/jobs"}, ["status"], ["--json", "status"]]},
+  {"note": "a link", "calls": [{"sh": "echo '{\"job_id\": \"c23b-l\", \"status\": \"FINISHED\"}' > o; ln -s ../../o rt/jobs/c23b-l.json"}, ["status"], ["--json", "status"]]}
+ ]
+}

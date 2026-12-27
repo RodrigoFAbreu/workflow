@@ -1,3 +1,5 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # Slice C16, first part: the checklist's reader, the results' validator, the texts and the host commands of
 # `controller/functional_review.py`. The `c16-*` parity cases compare every value, refusal and text. A results
 # file with a lone surrogate or more than 1000 levels is refused (D-006, D-011).
@@ -18,11 +20,11 @@
 #   tests/functional_sandbox.rs.
 # - SandboxPathTest: a test of the fake sandbox of Python's test suite.
 # - RunTest, UnavailableTest, SelectionErrorTest, OriginTest, ArgvAndSettingsTest and LayoutTest: they need the run
-#   itself (`review`), see c17d.toml.
+#   itself (`review`), see c17d.toml and sweep.toml.
 #
 # Third part: the rerun on the host and the record of verified Claude builds (the `c16c-*` cases). Left without
 # a verdict in test_claude_build.py:
-# - LaunchTests: they need the run itself.
+# - LaunchTests: see sweep.toml.
 # - VerifyClaudeCommandTests: see c18c.toml.
 
 ["test_functional_review.py::SectionTest"]

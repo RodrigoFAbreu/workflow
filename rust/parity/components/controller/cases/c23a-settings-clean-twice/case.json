@@ -1,0 +1,47 @@
+{
+  "id": "c23a-settings-clean-twice",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"table_generation\\\": 1, \\\"run\\\": {\\\"max_steps\\\": 7, \\\"colour\\\": \\\"red\\\"}, \\\"garden\\\": {\\\"trees\\\": 3}}\"]",
+      "--then",
+      "[\"settings\", \"clean\"]",
+      "--then",
+      "[\"settings\", \"show\"]",
+      "--program",
+      "7",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "settings",
+      "clean"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"table_generation\\\": 1, \\\"run\\\": {\\\"max_steps\\\": 7, \\\"colour\\\": \\\"red\\\"}, \\\"garden\\\": {\\\"trees\\\": 3}}\"]",
+      "--then",
+      "[\"settings\", \"clean\"]",
+      "--then",
+      "[\"settings\", \"show\"]",
+      "--program",
+      "1",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "settings",
+      "clean"
+    ]
+  },
+  "cwd_tree": true
+}

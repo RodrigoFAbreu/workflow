@@ -1,0 +1,194 @@
+== one that runs
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (LAUNCHED) -- not yet reconciled, and held: Job c23b-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`.; clear it with: workflow-controller resume <ROOT>/repo
+    activity: worker pid <w> waiting on 1 background task (suite "Run the suite") and 0 wakeups and 1 harness command (command_uuid 6ff491e4, no turn yet; stall time unknown (no Controller attached)); no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [{"job_id": "c23b-a", "status": "LAUNCHED", "clearing_command": "workflow-controller resume <ROOT>/repo", "activity": "unsupervised", "worker_state": "WAITING", "waiting_on": {"command_lifecycles": [{"command_uuid": "6ff491e4-0000-4000-8000-000000000001", "stalled_seconds": 1.0, "turn_seen": false}], "tasks": [{"description": "Run the suite", "task_id": "suite"}], "wakeups": []}, "owned_processes": [], "not_owned": [], "supervisor": {"state": "unattached", "pids": []}, "resume_command": "workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo", "activity_text": "worker pid <w> waiting on 1 background task (suite \"Run the suite\") and 0 wakeups and 1 harness command (command_uuid 6ff491e4, no turn yet; stall time unknown (no Controller attached)); no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches"}], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+process w runs
+== one with a diagnosis
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (COMPLETED) -- not yet reconciled (worker_state ENDED; no worker or owned process is running); clear it with: workflow-controller resume <ROOT>/repo
+    activity: worker ended (AMBIGUOUS); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo
+    worker outcome AMBIGUOUS: command_lifecycle_irregular (also: wakeup_not_delivered)
+    command_lifecycle_irregular: harness command(s) 6ff491e4-0000-4000-8000-000000000001
+    command_lifecycle anomaly: wakeup_count_mismatch, command_uuid 6ff491e4-0000-4000-8000-000000000001, offset 7, cancelledWakeups 2, expected 1
+    wakeup w1: pending, never fired
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [{"job_id": "c23b-a", "status": "COMPLETED", "clearing_command": "workflow-controller resume <ROOT>/repo", "activity": "pending reconciliation", "worker_state": "ENDED", "waiting_on": {}, "owned_processes": [], "not_owned": [], "supervisor": {"state": "unattached", "pids": []}, "resume_command": "workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo", "activity_text": "worker ended (AMBIGUOUS); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo", "stream_diagnosis": {"worker_outcome": "AMBIGUOUS", "reason": "command_lifecycle_irregular", "secondary_reasons": ["wakeup_not_delivered"], "command_lifecycle_anomalies": [{"cancelled_wakeups": 2, "command_uuid": "6ff491e4-0000-4000-8000-000000000001", "expected_count": 1, "kind": "wakeup_count_mismatch", "offset": 7}], "wakeups": [{"state": "pending", "tool_use_id": "w1"}], "command_lifecycle_overdue_command_uuid": null}}], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+process w has ended
+== a launched one with a diagnosis
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (LAUNCHED) -- not yet reconciled (worker_state ENDED; no worker or owned process is running); clear it with: workflow-controller resume <ROOT>/repo
+    activity: worker ended (not classified); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [{"job_id": "c23b-a", "status": "LAUNCHED", "clearing_command": "workflow-controller resume <ROOT>/repo", "activity": "pending reconciliation", "worker_state": "ENDED", "waiting_on": {}, "owned_processes": [], "not_owned": [], "supervisor": {"state": "unattached", "pids": []}, "resume_command": "workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo", "activity_text": "worker ended (not classified); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo"}], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+process w has ended
+== several
+$ explain repo
+pending job files: 9 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (PLANNED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+  pending job: c23b-b (COMPLETED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+  pending job: c23b-c (ODD) -- its status 'ODD' is outside the job-status enumeration; clear it with: workflow-controller resume --abandon c23b-c <ROOT>/repo
+  pending job: c23b-d (LAUNCHED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+  pending job: c23b-f (unreadable) -- its status None is outside the job-status enumeration; clear it with: workflow-controller resume --abandon c23b-f <ROOT>/repo
+  pending job: c23b-g (unreadable) -- its status '' is outside the job-status enumeration; clear it with: workflow-controller resume --abandon c23b-g <ROOT>/repo
+  pending job: c23b-h (unreadable) -- its status 5 is outside the job-status enumeration; clear it with: workflow-controller resume --abandon c23b-h <ROOT>/repo
+  pending job: c23b-x (unreadable) -- it does not parse as a JSON object, so its target cannot be read (it could be this target's record); clear it with: workflow-controller resume --abandon c23b-x <ROOT>/repo
+  pending job: c23b-y (unreadable) -- it does not parse as a JSON object, so its target cannot be read (it could be this target's record); clear it with: workflow-controller resume --abandon c23b-y <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [{"job_id": "c23b-a", "status": "PLANNED", "clearing_command": "workflow-controller resume <ROOT>/repo"}, {"job_id": "c23b-b", "status": "COMPLETED", "clearing_command": "workflow-controller resume <ROOT>/repo"}, {"job_id": "c23b-c", "status": "ODD", "clearing_command": "workflow-controller resume --abandon c23b-c <ROOT>/repo"}, {"job_id": "c23b-d", "status": "LAUNCHED", "clearing_command": "workflow-controller resume <ROOT>/repo"}, {"job_id": "c23b-f", "status": null, "clearing_command": "workflow-controller resume --abandon c23b-f <ROOT>/repo"}, {"job_id": "c23b-g", "status": "", "clearing_command": "workflow-controller resume --abandon c23b-g <ROOT>/repo"}, {"job_id": "c23b-h", "status": null, "clearing_command": "workflow-controller resume --abandon c23b-h <ROOT>/repo"}, {"job_id": "c23b-x", "status": null, "clearing_command": "workflow-controller resume --abandon c23b-x <ROOT>/repo"}, {"job_id": "c23b-y", "status": null, "clearing_command": "workflow-controller resume --abandon c23b-y <ROOT>/repo"}], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+== the last one has a diagnosis
+$ explain repo
+last job: c23b-a (FAILED)
+  worker outcome AMBIGUOUS: command_lifecycle_unterminated (also: wakeup_not_delivered)
+  command_lifecycle_unterminated: harness command 6ff491e4-0000-4000-8000-000000000001 never completed
+  command_lifecycle anomaly: wakeup_count_mismatch, command_uuid 6ff491e4-0000-4000-8000-000000000001, offset 7, cancelledWakeups 2, expected 1
+  wakeup w1: pending, never fired
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "last_job": {"job_id": "c23b-a", "status": "FAILED", "stream_diagnosis": {"worker_outcome": "AMBIGUOUS", "reason": "command_lifecycle_unterminated", "secondary_reasons": ["wakeup_not_delivered"], "command_lifecycle_anomalies": [{"cancelled_wakeups": 2, "command_uuid": "6ff491e4-0000-4000-8000-000000000001", "expected_count": 1, "kind": "wakeup_count_mismatch", "offset": 7}], "wakeups": [{"state": "pending", "tool_use_id": "w1"}], "command_lifecycle_overdue_command_uuid": "6ff491e4-0000-4000-8000-000000000001"}}, "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+== the last one was quiet
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+== an older one has a diagnosis
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+== a file that may not be read
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (unreadable) -- it cannot be read ([Errno 13] Permission denied: '<ROOT>/rt/jobs/c23b-a.json'), and `resume --abandon` cannot set unreadable bytes aside (it could be this target's record); clear it with: make <ROOT>/rt/jobs/c23b-a.json readable again, or remove it by hand
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [{"job_id": "c23b-a", "status": null, "clearing_command": "make <ROOT>/rt/jobs/c23b-a.json readable again, or remove it by hand"}], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+$ resume --abandon c23b-a repo
+stderr error: `resume --abandon 'c23b-a'` refused: <ROOT>/rt/jobs/c23b-a.json cannot be read ([Errno 13] Permission denied: '<ROOT>/rt/jobs/c23b-a.json'), so its bytes cannot be set aside under jobs/abandoned/ -- make <ROOT>/rt/jobs/c23b-a.json readable again, or remove it by hand
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== a broken file and no item
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-x (unreadable) -- it does not parse as a JSON object, so its target cannot be read (it could be this target's record); clear it with: workflow-controller resume --abandon c23b-x <ROOT>/repo
+lifecycle lock: free
+phase: NO_PHASE
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 1: disposition automatic, action plan.start
+  evidence: protocol row 1: no_work_item (automatic)
+  evidence: protocol action: plan.start
+reason: nothing is planned
+next automatic action: /milestone-plan
+exit 0
+$ --json explain repo
+{"observed_phase": "__NO_PHASE__", "evidence": ["protocol row 1: no_work_item (automatic)", "protocol action: plan.start"], "automatic": true, "declined": false, "action": "/milestone-plan", "task_addendum": null, "reason": "nothing is planned", "gate": null, "pending_jobs": [{"job_id": "c23b-x", "status": null, "clearing_command": "workflow-controller resume --abandon c23b-x <ROOT>/repo"}], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "1", "disposition": "automatic", "action_id": "plan.start", "state_identity": null, "route": "milestone-plan", "alternatives": []}}
+exit 0
+== the lock is held
+$ explain repo
+lifecycle lock: held
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "held", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+process h runs
+== the state cannot be read
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23b-a (PLANNED) -- `resume` cannot reconcile it (target_state_unreadable); clear it with: workflow-controller resume --abandon c23b-a <ROOT>/repo
+lifecycle lock: free
+stderr error: <ROOT>/repo/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 20
+$ --json explain repo
+stderr error: <ROOT>/repo/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 20

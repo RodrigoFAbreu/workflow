@@ -1,0 +1,85 @@
+== both
+$ status
+<RUNTIME>
+pinned identity: source_kind=commit source_commit=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa generation=7 tree_digest=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+jobs: none
+handoff: pending ({'from': 3, 'é': [1.5, None, True]})
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": {"from": 3, "\u00e9": [1.5, null, true]}, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": {"generation": 7, "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "source_kind": "commit", "tree_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== little is known
+$ status
+<RUNTIME>
+pinned identity: source_kind=None source_commit=None generation=None tree_digest=None
+jobs: none
+handoff: pending (0)
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": 0, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": {"generation": null}, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== an empty identity
+$ status
+<RUNTIME>
+pinned identity: source_kind=None source_commit=None generation=None tree_digest=None
+jobs: none
+handoff: pending ({})
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": {}, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": {}, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== a list
+$ status
+<RUNTIME>
+stderr AttributeError: 'list' object has no attribute 'get'
+exit 1
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": [1], "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== a text
+$ status
+<RUNTIME>
+stderr AttributeError: 'str' object has no attribute 'get'
+exit 1
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": "words", "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== null
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+== no JSON
+$ status
+stderr JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 1
+$ --json status
+stderr JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 1
+== a handoff that is no JSON
+$ status
+stderr JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 1
+$ --json status
+stderr JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 1
+== no UTF-8
+$ status
+stderr UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 2: invalid start byte
+exit 1
+$ --json status
+stderr UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 2: invalid start byte
+exit 1

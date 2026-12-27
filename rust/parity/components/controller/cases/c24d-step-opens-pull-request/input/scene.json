@@ -1,0 +1,51 @@
+{
+ "runs": [
+  {
+   "note": "the branch is pushed, the pull request is opened, and the worker starts",
+   "asks": "plan",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "bind": "wi-1"
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "IMPLEMENTING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "commit": "repo",
+     "as": "work",
+     "files": {
+      "plans/wi-1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+     },
+     "message": "Plan wi-1\n"
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a; git ls-remote origin"
+  }
+ ]
+}

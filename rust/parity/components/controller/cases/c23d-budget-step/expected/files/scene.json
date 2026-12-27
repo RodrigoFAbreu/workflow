@@ -1,0 +1,17 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "under the limit", "calls": [{"sh": "python3 reading.py 10 4102444800 claude"}, ["step", "repo"]]},
+  {"note": "a window is full", "calls": [{"sh": "python3 reading.py 80 4102444800 claude"}, ["step", "repo"], ["--json", "step", "repo"]]},
+  {"note": "the window ends soon", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1}}}, "calls": [{"sh": "python3 reading.py 80 60 claude"}, ["step", "repo"]]},
+  {"note": "a cap of the run", "calls": [["step", "--usage-cap", "5", "repo"]]},
+  {"note": "a cap of the repository", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"repository_cap_percent": 5}}}, "calls": [["step", "repo"], {"sh": "python3 reading.py 10 4102444800 claude"}, ["step", "repo"]]},
+  {"note": "after other jobs", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"repository_cap_percent": 12}}}, "calls": [["step", "repo"], ["step", "repo"]]},
+  {"note": "work of another run", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"repository_cap_percent": 12}}, "rt/usage.json": {"version": 2, "readings": {}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}, "reservations": {"c23d-other": {"provider": "claude", "role": "external-review", "model": "gpt-6.1-sol", "repository": "$root/repo", "run_id": "c23d-other", "job_id": null, "created_at": 1767323000, "renewed_at": 1767323000, "expires_at": 4102444800, "rolled_over": 0, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1900000000}, "weekly": {"amount": 1, "start": 2, "window_resets_at": 1900500000}, "baseline": {"five_hour": {"start": 10, "window_resets_at": 1900000000}, "weekly": {"start": 2, "window_resets_at": 1900500000}}}}}}, "calls": [["step", "repo"]]},
+  {"note": "it is off", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"enabled": false}}}, "calls": [{"sh": "python3 reading.py 99 4102444800 claude"}, ["step", "repo"]]},
+  {"note": "it is off, and nobody can read its record", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"enabled": false}}, "rt/usage.json": "{not json"}, "calls": [["step", "repo"]]},
+  {"note": "it is off, and its record is newer", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"enabled": false}}, "rt/usage.json": {"version": 3, "readings": {}}}, "calls": [["step", "repo"]]},
+  {"note": "another zone", "calls": [{"sh": "python3 reading.py 80 4102444800 claude"}, {"args": ["step", "repo"], "env": {"TZ": "EST5EDT,M3.2.0,M11.1.0"}}]},
+  {"note": "a record that nobody can read", "files": {"rt/usage.json": "{"}, "calls": [["step", "repo"]]}
+ ]
+}

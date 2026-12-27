@@ -1,0 +1,119 @@
+== a run
+$ follow --run c23b-r repo
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run ended: exit 0
+exit 0
+$ follow --run c23b-r --from-start repo
+03:00:01 run    run c23b-r started
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run ended: exit 0
+exit 0
+$ --json follow --run c23b-r repo
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 11, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 12, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 13, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 14, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 15, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 16, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 17, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 18, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 19, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 20, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 21, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 22, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 23, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 24, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 25, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 26, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 27, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 28, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_selected", "job_id": "c23b-a", "kind": "run_event", "n": 29, "seq": null, "source": "run"}
+{"at": "2026-01-02T03:00:01Z", "event": "run_ended", "exit_code": 0, "kind": "run_event", "seq": null, "source": "run"}
+exit 0
+process c runs
+== a job
+$ follow --job c23b-a repo
+03:00:01 job    job c23b-a job_started
+03:00:01 job    job c23b-a job_finished
+exit 0
+$ --json follow --job c23b-a --from-start repo
+{"at": "2026-01-02T03:00:01Z", "event": "job_started", "job_id": "c23b-a", "kind": "job_event", "seq": null, "source": "job"}
+{"at": "2026-01-02T03:00:01Z", "event": "job_finished", "job_id": "c23b-a", "kind": "job_event", "seq": null, "source": "job"}
+exit 0
+process c runs
+== fewer events by a setting
+$ follow --run c23b-r repo
+03:00:01 run    run job_selected
+03:00:01 run    run job_selected
+03:00:01 run    run ended: exit 0
+exit 0
+process c runs
+== no log
+$ follow --run c23b-r repo
+exit 0
+process c runs
+== a log with other lines
+$ follow --run c23b-r --from-start repo
+<TIME> run    {
+<TIME> run    []
+<TIME> run    7
+<TIME> run    run x
+<TIME> follow run c23b-r was interrupted
+exit 0
+process c runs
+== the outputs
+$ follow --run c23b-r repo (stdout closed)
+exit 0
+$ follow --run c23b-r repo (stdout full)
+stderr OSError: [Errno 28] No space left on device
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120
+process c runs

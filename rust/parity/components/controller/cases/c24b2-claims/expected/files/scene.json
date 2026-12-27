@@ -1,0 +1,62 @@
+{
+ "common": {
+  "asks": "checkpoint",
+  "given": {
+   "routes": {
+    "schema_version": 1,
+    "roles": {
+     "milestone-implement": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+     }
+    }
+   },
+   "admit": "$root/p/bin/codex"
+  },
+  "sh": "cd repo && git add -A && git commit -q -m commands",
+  "look": "cd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; ls -A mine.txt 2>/dev/null; true",
+  "files": {
+   "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+   "claims.py": "import hashlib, json, sys\nENTRY = {\"requested_at\": \"t\", \"resolved_at_plan_revision\": 2, \"reconciliation_outcome\": \"same_content\",\n         \"resolved_review_content_id\": \"abc\"}\nLATER = (\"resolved_at_plan_revision\", \"reconciliation_outcome\", \"resolved_review_content_id\")\n\n\ndef digest(value):\n    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False).encode(\"utf-8\")).hexdigest()\n\n\ndef resolution(entry):\n    asked = digest({key: value for key, value in entry.items() if key not in LATER})\n    return digest({\"request_projection_sha256\": asked, **{key: entry.get(key) for key in LATER}})\n\n\nwhat, root = sys.argv[1], sys.argv[2]\nif what == \"witness\":\n    status = sys.argv[3]\n    witness = {\"schema_version\": 1, \"work_item_id\": \"wi-1\", \"status\": status, \"amendment_seq\": 1,\n               \"request_projection_sha256\": \"r\"}\n    witness.update({\"resolution_projection_sha256\": resolution(ENTRY)} if status == \"RESOLVED\" else {\"previous\": {}})\n    name = hashlib.sha256(b\"wi-1\").hexdigest()\n    with open(f\"{root}/.git/ai-workflow/checkpoint-claims/{name}.amendment.json\", \"w\") as out:\n        json.dump(witness, out)\nelse:\n    path = f\"{root}/docs/ai-workflow/WORKFLOW_STATE.json\"\n    state = json.load(open(path))\n    state[\"work_items\"][\"wi-1\"][\"amendment_history\"] = [{**ENTRY, \"reconciliation_outcome\": sys.argv[3]} if what == \"history\"\n                                                         else {\"requested_at\": \"t\"}]\n    with open(path, \"w\") as out:\n        json.dump(state, out, indent=2)\n"
+  }
+ },
+ "runs": [
+  {
+   "note": "a file that no commit has",
+   "late": "echo mine > repo/mine.txt"
+  },
+  {
+   "note": "the claim is a link to nowhere",
+   "late": "mkdir -p repo/.git/ai-workflow/checkpoint-claims && ln -s ../nowhere repo/.git/ai-workflow/checkpoint-claims/$(printf wi-1 | sha256sum | cut -c1-64).json"
+  },
+  {
+   "note": "an amendment is open",
+   "late": "mkdir -p repo/.git/ai-workflow/checkpoint-claims && python3 claims.py witness repo OPEN"
+  },
+  {
+   "note": "an amendment is being resolved",
+   "late": "mkdir -p repo/.git/ai-workflow/checkpoint-claims && python3 claims.py witness repo RESOLVING"
+  },
+  {
+   "note": "an amendment was resolved, and the branch has not got it",
+   "late": "mkdir -p repo/.git/ai-workflow/checkpoint-claims && python3 claims.py witness repo RESOLVED"
+  },
+  {
+   "note": "an amendment was resolved, and the branch says another outcome",
+   "sh": "python3 claims.py history repo changed && cd repo && git add -A && git commit -q -m commands",
+   "late": "mkdir -p repo/.git/ai-workflow/checkpoint-claims && python3 claims.py witness repo RESOLVED"
+  },
+  {
+   "note": "an amendment was resolved, and the branch has it",
+   "sh": "python3 claims.py history repo same_content && cd repo && git add -A && git commit -q -m commands",
+   "late": "mkdir -p repo/.git/ai-workflow/checkpoint-claims && python3 claims.py witness repo RESOLVED"
+  },
+  {
+   "note": "another worktree of an old release has an amendment",
+   "late": "cd repo && git worktree add -q -b lagging ../lagging && cd ../lagging && mkdir -p .workflow-manager && echo '{\"workflow_version\": \"2.5.1\"}' > .workflow-manager/installation.json && python3 ../claims.py open . && git add -f -A && git commit -q -m amendment"
+  }
+ ]
+}

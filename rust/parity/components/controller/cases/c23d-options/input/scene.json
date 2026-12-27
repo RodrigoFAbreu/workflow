@@ -1,0 +1,10 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "a model", "calls": [["--model", "claude-sonnet-5-5", "--effort", "low", "step", "repo"], ["--model", "claude-sonnet-5-5", "--effort", "low", "run", "--max-steps", "1", "repo"]]},
+  {"note": "one role", "calls": [["--role-model", "milestone-plan=claude-sonnet-5-5", "--role-effort", "milestone-plan=max", "step", "repo"]]},
+  {"note": "a permission mode", "calls": [["--permission-mode", "acceptEdits", "step", "repo"], ["--permission-mode", "acceptEdits", "run", "--max-steps", "1", "repo"], ["--permission-mode", "bypassPermissions", "step", "repo"], ["--permission-mode", "bypassPermissions", "run", "--max-steps", "1", "repo"]]},
+  {"note": "a program", "calls": [{"sh": "mv bin/claude other"}, ["--claude-binary", "$root/other", "step", "repo"], ["--claude-binary", "none", "step", "repo"]]},
+  {"note": "a time limit", "claude": "init; exec sleep 300\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [["--timeout", "4", "step", "repo"]]}
+ ]
+}

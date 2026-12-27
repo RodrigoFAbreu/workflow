@@ -1,6 +1,8 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # How the changes of a routed Codex apply job are carried back, and how such a job ends, in `controller/job.py`.
 #
-# Not proven here: each class starts a whole step, or drives `resume`, `resume --abandon`, `explain` or the scripts of a
+# Not proven yet: each class starts a whole step, or drives `resume`, `resume --abandon`, `explain` or the scripts of a
 # released Workflow, and checks what those do too. The parity cases that hold the part of this file's functions (c21h-*);
 # "none" is a test with no such part:
 #
@@ -123,9 +125,6 @@
 #   test_a_commit_that_touches_more_than_the_state_file_is_not_the_record | handover-ordinary
 #   test_the_recovered_record_leaves_the_revision_unchanged_and_names_the_record_at_the_base,
 #   test_a_recovered_record_that_changes_the_reviewed_head_is_not_handed_over | handover-recovered, handover-no-record-before
-#
-# Of the classes named here, these have their verdict in another file of this folder: RecoveryTest, ImplRecoveryTest
-# (c21l.toml).
 
 ["test_job_codex_apply.py::RouteTest"]
 verdict = "mirrored"

@@ -1,0 +1,12 @@
+{
+ "common": {"processes": {"c": {"tag": "$tag-c"}}, "calls": [["status"], ["--json", "status"]]},
+ "runs": [
+  {"note": "one", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": null}}},
+  {"note": "its Controller is gone", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c", "with": {"start_ticks": 1}}, "exit_code": null}}},
+  {"note": "on another machine", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}, "exit_code": null}}},
+  {"note": "no process", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": null, "exit_code": null}}},
+  {"note": "ended, and a job", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "ended", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": 0}, "rt/runs/c23b-s.json": {"schema_version": 1, "run_id": "c23b-s", "command": "run", "target_repo": "$root/repo", "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": null}}, "records": {"c23b-a": {"base": "launched", "set": {}}}},
+  {"note": "no target", "files": {"rt/runs/c23b-r.json": {"run_id": "c23b-r", "state": "running"}}},
+  {"note": "a target that is no text", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": 7, "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": null}}}
+ ]
+}

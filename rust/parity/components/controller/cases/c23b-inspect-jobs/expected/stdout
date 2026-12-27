@@ -1,0 +1,121 @@
+== one that runs
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+jobs:
+  job c23b-a (LAUNCHED): worker pid <w> running (turn 3), elapsed <AGE>; no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "jobs": [{"job_id": "c23b-a", "status": "LAUNCHED", "text": "worker pid <w> running (turn 3), elapsed <AGE>; no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches", "activity": "unsupervised", "worker_state": "RUNNING", "waiting_on": {}, "owned_processes": [], "not_owned": [], "supervisor": {"state": "unattached", "pids": []}, "resume_command": "workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo"}], "controller": "<RUNTIME>"}
+exit 0
+process w runs
+== one that waits, with its Controller
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+jobs:
+  job c23b-a (LAUNCHED): worker pid <w> waiting on 1 background task (suite "Run the suite") and 0 wakeups and 1 harness command (command_uuid 6ff491e4, no turn yet; stalled 5:00 of 5:00)
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "jobs": [{"job_id": "c23b-a", "status": "LAUNCHED", "text": "worker pid <w> waiting on 1 background task (suite \"Run the suite\") and 0 wakeups and 1 harness command (command_uuid 6ff491e4, no turn yet; stalled 5:00 of 5:00)", "activity": "waiting", "worker_state": "WAITING", "waiting_on": {"command_lifecycles": [{"command_uuid": "6ff491e4-0000-4000-8000-000000000001", "stalled_seconds": 1.0, "turn_seen": false}], "tasks": [{"description": "Run the suite", "task_id": "suite"}], "wakeups": []}, "owned_processes": [], "not_owned": [], "supervisor": {"state": "attached", "pids": [<h>]}, "resume_command": "workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo"}], "controller": "<RUNTIME>"}
+exit 0
+process w runs
+process h runs
+== a tool still runs
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+jobs:
+  job c23b-a (COMPLETED): worker ended; 2 owned processes still running (pids <w>, <t>); no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "jobs": [{"job_id": "c23b-a", "status": "COMPLETED", "text": "worker ended; 2 owned processes still running (pids <w>, <t>); no Controller attached -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches", "activity": "unsupervised", "worker_state": "ENDED", "waiting_on": {}, "owned_processes": [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "group", "cmdline": "sleep 300"}, {"pid": <t>, "start_ticks": <start_ticks of t>, "source": "tag", "cmdline": "sleep 300"}], "not_owned": [], "supervisor": {"state": "unattached", "pids": []}, "resume_command": "workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo"}], "controller": "<RUNTIME>"}
+exit 0
+process w runs
+process t runs
+== without a state of the worker
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+jobs:
+  job c23b-a (LAUNCHED): worker pid <w> active
+  job c23b-b (PLANNED): no worker recorded
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "jobs": [{"job_id": "c23b-a", "status": "LAUNCHED", "text": "worker pid <w> active"}, {"job_id": "c23b-b", "status": "PLANNED", "text": "no worker recorded"}], "controller": "<RUNTIME>"}
+exit 0
+process w runs
+== of another target
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+== figures
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+last job telemetry: c23b-a (FINISHED, wi-1): cost $11.66, 12 turns, 3,356 tokens, API 62 s, job 1400 s, worker 1380 s
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "last_job_telemetry": {"job_id": "c23b-a", "status": "FINISHED", "work_item_id": "wi-1", "telemetry": {"results": 1, "turns": 12, "cost_usd": 11.656, "duration_api_ms": 61500, "job_seconds": 1400, "worker_seconds": 1380, "tokens": 3356}}, "controller": "<RUNTIME>"}
+exit 0
+== no item, and jobs
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+jobs:
+  job c23b-a (LAUNCHED): worker pid <w> active
+last job telemetry: c23b-b (FINISHED, wi-1): cost $11.66, 12 turns, 3,356 tokens, API 62 s, job 1400 s, worker 1380 s
+work item: none -- no non-terminal work item exists and none was explicitly named
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": null, "lifecycle_lock": "free", "jobs": [{"job_id": "c23b-a", "status": "LAUNCHED", "text": "worker pid <w> active"}], "last_job_telemetry": {"job_id": "c23b-b", "status": "FINISHED", "work_item_id": "wi-1", "telemetry": {"results": 1, "turns": 12, "cost_usd": 11.656, "duration_api_ms": 61500, "job_seconds": 1400, "worker_seconds": 1380, "tokens": 3356}}, "controller": "<RUNTIME>"}
+exit 0
+process w runs
+== damaged files
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
