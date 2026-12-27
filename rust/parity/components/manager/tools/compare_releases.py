@@ -2,6 +2,7 @@
 """Run the published Manager and the Rust one over real Workflow releases and compare them.
 
     compare_releases.py --releases DIR [--only TEXT]... [--jobs N] [--work DIR] [--rust-target DIR]
+                        [--program PATH]
     compare_releases.py --releases DIR --list
 
 DIR holds one folder per release, `<version>/`, with `SHA256SUMS`, the manifest and the archive; a
@@ -32,7 +33,9 @@ Evened out before the comparison, and nothing else:
 - the random part of a `.json.XXXXXXXX.tmp` name and the frames of an uncaught Python exception;
 - the run id of an audit line;
 - the program's own version: the Rust side is `workflow-manager-parity-cli`, told to report the
-  published Manager's version, with the pins that are compiled into the Rust Manager;
+  published Manager's version, with the pins that are compiled into the Rust Manager. With
+  `--program PATH` the Rust side is that program, a shipped `workflow-manager`, with its own pins
+  and version;
 - Git's index is compared by what it lists, not by its bytes, which hold file times and inodes.
 
 A commit that the script makes has a fixed date, and the times in the install record and in a
@@ -476,6 +479,7 @@ def main(argv=None):
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--work", type=Path, help="scratch folder; a differing scenario is kept in it")
     parser.add_argument("--rust-target", type=Path, default=RUST / "target/debug")
+    parser.add_argument("--program", type=Path, help="compare this shipped Rust program")
     parser.add_argument("--list", action="store_true")
     args = parser.parse_args(argv)
 
@@ -491,11 +495,16 @@ def main(argv=None):
 
     oracle = subprocess.run([sys.executable, str(RUST / "parity/oracle.py"), "ensure", "--component", "manager"],
                             check=True, capture_output=True, text=True, timeout=600).stdout.split()[-1]
-    rust = args.rust_target.resolve() / "workflow-manager-parity-cli"
-    if not rust.is_file():
-        parser.error(f"{rust} is not built: cargo build -p workflow-manager --bins")
-    programs = ([sys.executable, "-s", "-S", "-B", str(COMPONENT / "adapters/manager_cli.py"), oracle],
-                [str(rust), "--pins", str(PINS), "--manager-version", VERSION])
+    if args.program:
+        shipped = [str(args.program.resolve())]
+        if not os.access(shipped[0], os.X_OK):
+            parser.error(f"{shipped[0]} is not a program")
+    else:
+        rust = args.rust_target.resolve() / "workflow-manager-parity-cli"
+        if not rust.is_file():
+            parser.error(f"{rust} is not built: cargo build -p workflow-manager --bins")
+        shipped = [str(rust), "--pins", str(PINS), "--manager-version", VERSION]
+    programs = ([sys.executable, "-s", "-S", "-B", str(COMPONENT / "adapters/manager_cli.py"), oracle], shipped)
 
     tools = stand_ins(args.rust_target.resolve() / "compare-releases-tools")
     work = (args.work or Path(tempfile.mkdtemp(prefix="compare-releases-"))).resolve()

@@ -1,0 +1,319 @@
+# Active only in .github/workflows/: GitHub runs no workflow from rust/release/.
+#
+# Makes a DRAFT release of the Rust Manager or Controller. It never publishes: the owner reads the
+# draft and publishes it. The `workflow` program is not here: it ships inside the Workflow's own
+# package, through build-and-publish.yml.
+#
+#   gate          main's tip only, with a green CI run and a full live comparison of that commit (D-024);
+#                 the version is new, and the changelog names it.
+#   build         the same commit twice, in two folders, on the oldest C library we support.
+#   check         both builds are equal, and the packed program passes check_package.py and the
+#                 recorded cases. This is the file users get, not a parity program.
+#   supply-chain  cargo-deny and cargo-audit with today's advisories.
+#   attest        waits for the owner (environment `rust-release`), then signs the checked archive.
+#   draft         looks again that the version is new, and creates the draft. It cannot sign, and
+#                 `attest` cannot write to the repository.
+#   read-back     after the owner published: the latest release, tag, signature, files, immutability.
+#
+# README.md has the settings that must exist first, and what the owner does before publishing.
+name: Rust release
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        type: choice
+        options: [workflow-manager, workflow-controller]
+        required: true
+      version:
+        description: "X.Y.Z, as in the component's changelog"
+        type: string
+        required: true
+      older-than:
+        description: "Only for a version that is below the newest published one on purpose: that newest X.Y.Z"
+        type: string
+      dry-run:
+        description: "Build and check, create nothing"
+        type: boolean
+        default: true
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  COMPONENT: ${{ inputs.component }}
+  VERSION: ${{ inputs.version }}
+  OLDER_THAN: ${{ inputs.older-than }}
+  CARGO_DENY_VERSION: "0.22.3"
+  CARGO_AUDIT_VERSION: "0.23.0"
+
+jobs:
+  gate:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # Compared with published releases only: another tag blocks no number but its own.
+      - name: The version is new and in the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 1000 --json tagName --jq '.[].tagName' > "$RUNNER_TEMP/tags"
+          python3 rust/release/check_package.py newer --component "$COMPONENT" --version "$VERSION" --tags "$RUNNER_TEMP/tags" ${OLDER_THAN:+--older-than "$OLDER_THAN"}
+          grep -m1 '^## ' "rust/crates/$COMPONENT/CHANGELOG.md" | grep -qE "^## ${VERSION//./\\.}( |$)"
+          tag="rs-$COMPONENT-v$VERSION"
+          tags="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" | TAG="$tag" jq '[.[] | select(.ref == "refs/tags/" + env.TAG)] | length')"
+          [ "$tags" = 0 ] || { echo "::error::the tag $tag exists, or was not looked up"; exit 1; }
+      - name: This commit is main's tip and was fully tested
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" ]
+          # FILE EVENT JOB STEP: a run of this commit in which that job, and that step, succeeded.
+          passed() {
+            local run count
+            for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$1/runs?head_sha=$GITHUB_SHA&event=$2&per_page=100" --jq '.workflow_runs[].id'); do
+              count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" | JOB="$3" STEP="$4" jq '[.jobs[]
+                | select(.name == env.JOB and .conclusion == "success")
+                | select(env.STEP == "" or any(.steps[]; .name == env.STEP and .conclusion == "success"))] | length')"
+              if [ "$count" -gt 0 ]; then return 0; fi
+            done
+            echo "::error::no $1 run of $GITHUB_SHA passed $3 $4"
+            return 1
+          }
+          passed ci.yml push aggregate ""
+          passed rust.yml workflow_dispatch verdict "Record verified full parity coverage"
+
+  build:
+    needs: gate
+    # glibc 2.35. A newer image can make a program that does not start on Ubuntu 22.04.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        folder: [a, another-folder]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: ${{ matrix.folder }}
+          persist-credentials: false
+      - name: Build and pack, without a cache
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: |
+          (cd "$FOLDER/rust" && rustup toolchain install --profile minimal && cargo fetch --locked)
+          python3 "$FOLDER/rust/release/package_rust.py" --component "$COMPONENT" --version "$VERSION" --repo "$FOLDER" --out "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: package-${{ matrix.folder }}
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: error
+
+  check:
+    needs: build
+    # The oldest system we support: the program must start here.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    outputs:
+      archive_sha256: ${{ steps.checked.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.14.10"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: ${{ runner.temp }}/packages
+      # The digest of the file that the steps below check. `draft` publishes only that file.
+      - name: Note the archive's digest
+        id: digest
+        run: |
+          cd "$RUNNER_TEMP/packages/package-a"
+          echo "sha256=$(sha256sum "$COMPONENT-$VERSION-x86_64-linux.tar.gz" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - name: Two builds are equal, and the package is good
+        run: |
+          python3 -m unittest discover -s rust/release -p 'test_*.py'
+          both="$RUNNER_TEMP/packages"
+          python3 rust/release/check_package.py same "$both/package-a" "$both/package-another-folder"
+          more=()
+          if [ "$COMPONENT" = workflow-manager ]; then more=(--pins rust/crates/workflow-manager/src/published_releases.json); fi
+          python3 rust/release/check_package.py check --dir "$both/package-a" --component "$COMPONENT" \
+            --version "$VERSION" --commit "$GITHUB_SHA" --changelog "rust/crates/$COMPONENT/CHANGELOG.md" \
+            --forbid "$GITHUB_WORKSPACE" --forbid "$HOME" "${more[@]}"
+      # The published Python that some cases need for their setup, by its pinned digest.
+      - name: Ensure the parity oracle
+        run: python3 rust/parity/oracle.py ensure
+      # The cases that name the program itself, run with the packed one.
+      - name: The packed program passes the recorded cases
+        run: |
+          mkdir "$RUNNER_TEMP/shipped"
+          tar -xzf "$RUNNER_TEMP/packages/package-a/$COMPONENT-$VERSION-x86_64-linux.tar.gz" -C "$RUNNER_TEMP/shipped" --strip-components 1
+          python3 rust/release/shipped_cases.py --component "$COMPONENT" --program "$RUNNER_TEMP/shipped/$COMPONENT"
+      - name: The archive is still the one that was checked
+        id: checked
+        env:
+          SHA256: ${{ steps.digest.outputs.sha256 }}
+        run: |
+          cd "$RUNNER_TEMP/packages/package-a"
+          echo "$SHA256  $COMPONENT-$VERSION-x86_64-linux.tar.gz" | sha256sum -c --strict
+          # The owner compares the draft with this line.
+          echo "checked sha256=$SHA256"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+
+  # After `check`, because it builds and runs tools from outside: nothing of them runs before the
+  # digest of the checked archive is fixed.
+  supply-chain:
+    needs: [gate, check]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: cargo deny and cargo audit
+        working-directory: rust
+        env:
+          CARGO_INSTALL_ROOT: ${{ runner.temp }}/tools
+        run: |
+          rustup toolchain install --profile minimal
+          cargo install --locked --version "$CARGO_DENY_VERSION" cargo-deny
+          cargo install --locked --version "$CARGO_AUDIT_VERSION" cargo-audit
+          export PATH="$CARGO_INSTALL_ROOT/bin:$PATH"
+          cargo deny check
+          cargo audit
+
+  attest:
+    needs: [gate, build, check, supply-chain]
+    if: ${{ !inputs.dry-run }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Its required reviewer is the owner (a repository setting). `draft` needs this job, so one
+    # approval lets both run.
+    environment: rust-release
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      # No checkout: this job runs no code of the repository.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: package-a
+          path: ${{ runner.temp }}/package
+      # Any job of this run could have replaced the artifact since.
+      - name: This is the archive that was checked
+        env:
+          SHA256: ${{ needs.check.outputs.archive_sha256 }}
+        run: |
+          cd "$RUNNER_TEMP/package"
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]]
+          name="$COMPONENT-$VERSION-x86_64-linux.tar.gz"
+          echo "$SHA256  $name" > "$RUNNER_TEMP/checked"
+          sha256sum -c --strict "$RUNNER_TEMP/checked"
+          cmp "$RUNNER_TEMP/checked" SHA256SUMS
+      - uses: actions/attest-build-provenance@SHA-TO-FILL-IN
+        with:
+          subject-path: ${{ runner.temp }}/package/${{ inputs.component }}-${{ inputs.version }}-x86_64-linux.tar.gz
+
+  draft:
+    needs: [gate, build, check, supply-chain, attest]
+    if: ${{ !inputs.dry-run }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: rust-release-${{ inputs.component }}
+    permissions:
+      contents: write
+    steps:
+      # No checkout: this job runs no code of the repository.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: package-a
+          path: ${{ runner.temp }}/package
+      # Any job of this run could have replaced the artifact since.
+      - name: This is the archive that was checked
+        env:
+          SHA256: ${{ needs.check.outputs.archive_sha256 }}
+        run: |
+          cd "$RUNNER_TEMP/package"
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]]
+          name="$COMPONENT-$VERSION-x86_64-linux.tar.gz"
+          echo "$SHA256  $name" > "$RUNNER_TEMP/checked"
+          sha256sum -c --strict "$RUNNER_TEMP/checked"
+          cmp "$RUNNER_TEMP/checked" SHA256SUMS
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/package"
+          tag="rs-$COMPONENT-v$VERSION"
+          # A draft, a published release or a tag of this name stops here: a release takes the commit
+          # of a tag that exists, and `--target` only counts for a new one.
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 1000 --json tagName,isDraft > "$RUNNER_TEMP/releases"
+          found="$(TAG="$tag" jq '[.[] | select(.tagName == env.TAG)] | length' "$RUNNER_TEMP/releases")"
+          [ "$found" = 0 ] || { echo "::error::a release $tag exists, or was not looked up"; exit 1; }
+          tags="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" | TAG="$tag" jq '[.[] | select(.ref == "refs/tags/" + env.TAG)] | length')"
+          [ "$tags" = 0 ] || { echo "::error::the tag $tag exists, or was not looked up"; exit 1; }
+          # As in `gate`: a newer version may have been published since.
+          newest="$(START="${tag%"$VERSION"}" jq -r '[.[] | select(.isDraft | not) | .tagName | select(startswith(env.START)) | ltrimstr(env.START)
+            | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))] | max_by(split(".") | map(tonumber)) // "0.0.0"' "$RUNNER_TEMP/releases")"
+          [ "$newest" = "$OLDER_THAN" ] || [ "$(printf '%s\n' "$newest" "$VERSION" | sort -V | tail -n 1)" = "$VERSION" ] \
+            || { echo "::error::$newest is published, and $VERSION is not above it"; exit 1; }
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --latest=false \
+            --target "$GITHUB_SHA" --title "$COMPONENT $VERSION" \
+            --notes "See rust/crates/$COMPONENT/CHANGELOG.md at this tag." \
+            "$COMPONENT-$VERSION-x86_64-linux.tar.gz" SHA256SUMS
+
+  read-back:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'rs-')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      attestations: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      # `gh release download` without a tag takes the latest release: that stays the Workflow's.
+      - name: The latest release is one of the Workflow
+        run: |
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+          [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::the latest release is '$latest'"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name }}
+          fetch-depth: 0
+          persist-credentials: false
+      # Before anything of the checkout runs.
+      - name: The tag is a commit of main
+        run: |
+          [ "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$TAG^{commit}")" ]
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main || { echo "::error::$TAG is not on main"; exit 1; }
+      - name: Read the published release back
+        run: |
+          [[ "$TAG" =~ ^rs-(workflow-manager|workflow-controller)-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
+          component="${BASH_REMATCH[1]}" version="${BASH_REMATCH[2]}"
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .immutable)" = true ]
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/published"
+          # This workflow signed it on main, for the tag's commit: so that commit is the one that was
+          # checked. Only then is the archive unpacked, and the program run.
+          gh attestation verify "$RUNNER_TEMP/published/$component-$version-x86_64-linux.tar.gz" --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/rust-release.yml" \
+            --source-ref refs/heads/main --source-digest "$(git rev-parse HEAD)"
+          python3 rust/release/check_package.py check --dir "$RUNNER_TEMP/published" --component "$component" \
+            --version "$version" --commit "$(git rev-parse HEAD)" --tag "$TAG"

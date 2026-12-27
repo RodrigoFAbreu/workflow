@@ -3454,11 +3454,14 @@ class RustWorkflowTest(unittest.TestCase):
             # A stand-in components.py lister: $NAMES, or failure when it is "fail".
             (bin_dir / "python3").write_text(
                 '#!/bin/bash\n[ "$NAMES" != fail ] || exit 2\nprintf "%s\\n" $NAMES\n')
-            # A stand-in cargo: records its arguments and "builds" each --bin.
+            # A stand-in cargo: records its arguments and "builds" each --bin, a real program
+            # for strip unless its name is "broken".
             (bin_dir / "cargo").write_text(
                 '#!/bin/bash\necho "$*" > "$CARGO_LOG"\nmkdir -p target/debug\n'
                 'while [ $# -gt 0 ]; do\n  if [ "$1" = --bin ]; then shift\n'
-                '    printf x > "target/debug/$1"; chmod +x "target/debug/$1"; fi\n  shift\ndone\n')
+                '    if [ "$1" = broken ]; then printf x > "target/debug/$1"\n'
+                '    else cat "$BASH" > "target/debug/$1"; fi\n'
+                '    chmod +x "target/debug/$1"; fi\n  shift\ndone\n')
             for tool in ("python3", "cargo"):
                 (bin_dir / tool).chmod(0o755)
 
@@ -3476,6 +3479,13 @@ class RustWorkflowTest(unittest.TestCase):
                              "build --locked --bin alpha --bin workflow-core-parity-shim\n")
             self.assertEqual(sorted(p.name for p in (tmp / "runner/parity-binaries").iterdir()),
                              ["alpha", "workflow-core-parity-shim"])
+            for path in (tmp / "runner/parity-binaries").iterdir():
+                self.assertTrue(os.access(path, os.X_OK), path)
+                self.assertEqual(subprocess.run([path], stdin=subprocess.DEVNULL, timeout=60).returncode, 0, path)
+            # A program that strip refuses fails the step, also when a good one follows it.
+            proc = step(build, "alpha broken omega", tmp / "build-broken")
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertFalse((tmp / "runner/parity-binaries/omega").exists())
             # The lister failing (no binary at all) fails the build before cargo runs.
             (tmp / "cargo.log").unlink()
             self.assertNotEqual(step(build, "fail", tmp / "build2").returncode, 0)
