@@ -1296,6 +1296,56 @@ mod tests {
         }
     }
 
+    #[test]
+    fn the_first_refusal_in_the_path_is_told() {
+        let dir = crate::testdir::TestDir::new("forge-path");
+        std::fs::create_dir_all(dir.join("folder/tool")).unwrap();
+        std::fs::create_dir_all(dir.join("loop")).unwrap();
+        std::os::unix::fs::symlink("tool", dir.join("loop/tool")).unwrap();
+        for (names, errno) in [(["folder", "loop"], 13), (["loop", "folder"], 40)] {
+            let path = std::env::join_paths(names.map(|name| dir.join(name))).unwrap();
+            let environ = MapEnviron(vec![("PATH".into(), path)]);
+            let done = DefaultRun.execute(&environ, &["tool".into()], Timeout::Int(10));
+            let Err((_, text)) = done.unwrap() else {
+                panic!("it ran");
+            };
+            assert!(text.starts_with(&format!("[Errno {errno}] ")), "{text}");
+        }
+    }
+
+    /// As in `subprocess.run`: the program itself is ended, and what it left is not waited for.
+    #[test]
+    fn a_time_limit_ends_the_program_and_the_wait_for_its_output() {
+        let dir = crate::testdir::TestDir::new("forge-timeout");
+        for (at, (script, ended)) in [
+            ("echo $$ > \"$0\"; exec sleep 20", true),
+            ("sleep 20 & echo $! > \"$0\"", false),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let file = dir.join(format!("pid{at}"));
+            let argv = ["/bin/sh", "-c", script, file.to_str().unwrap()].map(Value::from);
+            // Longer each time, should the program not have come to its first step.
+            let pid = (1..8).find_map(|n| {
+                let limit = Timeout::Float(0.1 * f64::from(1 << n));
+                let done = DefaultRun.execute(&SystemEnviron, &argv, limit).unwrap();
+                assert!(matches!(done, Ok(Ran::TimedOut)), "{script}");
+                let text = std::fs::read_to_string(&file).unwrap_or_default();
+                text.strip_suffix('\n').map(str::to_owned)
+            });
+            let pid = pid.unwrap();
+            let runs = std::path::Path::new("/proc").join(&pid).exists();
+            if !ended {
+                std::process::Command::new("kill")
+                    .arg(&pid)
+                    .status()
+                    .unwrap();
+            }
+            assert_eq!(runs, !ended, "{script}");
+        }
+    }
+
     /// `(review_decision, reviewed_head, review_id, findings)` of the fact `derive` answers.
     fn fields(
         decision: &str,
