@@ -246,3 +246,28 @@ fn fingerprint_outside_a_repository_is_the_traceback_of_git() {
          'rev-parse', '--show-toplevel']' returned non-zero exit status 128.\n"
     );
 }
+
+#[test]
+fn the_signal_settings_of_the_caller_change_nothing() {
+    let dir = std::env::temp_dir().join(format!("workflow-signals-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let run = |argv: &[&str]| {
+        let out = Command::new("env")
+            .args(argv)
+            .current_dir(&dir)
+            .env("HOME", &dir)
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{argv:?} {out:?}");
+    };
+    run(&["git", "init", "-q"]);
+    let user = ["-c", "user.name=t", "-c", "user.email=t@example.invalid"];
+    let commit = ["commit", "-q", "--allow-empty", "-m", "base"];
+    run(&[&["git"], &user[..], &commit[..]].concat());
+    let program = env!("CARGO_BIN_EXE_workflow");
+    for action in ["--default-signal=CHLD", "--ignore-signal=CHLD"] {
+        run(&[action, program, "prepare-review", "HEAD", "implementation"]);
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}

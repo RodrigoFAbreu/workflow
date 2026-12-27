@@ -23,7 +23,7 @@ use workflow_core::pyargparse::{
     can_colorize_stdout, os_args, ArgValue, FormatEnv, Namespace, ParseError,
 };
 use workflow_core::pyfmt::os;
-use workflow_core::sys_access::{keep_open_files, outlive_file_size_limit};
+use workflow_core::sys_access::{keep_exit_codes, keep_open_files, outlive_file_size_limit};
 use workflow_platform::process::{end_unhandled, Interrupted, Interrupts};
 use workflow_pyvalue::value::Value;
 
@@ -76,6 +76,12 @@ pub enum Ending {
 /// The whole of a `main` after the launcher's start: `pins` are the releases this program
 /// trusts and `version` is its own, `None` in a development build.
 pub fn main_with(argv: Vec<OsString>, pins: &Pins, version: Option<&str>) -> ExitCode {
+    if let Err(error) = keep_exit_codes() {
+        io::error_line(&format!(
+            "error: the end of other programs cannot be seen: {error}"
+        ));
+        return ExitCode::from(1);
+    }
     let interrupts = match Interrupts::install() {
         Ok(interrupts) => interrupts,
         Err(error) => {

@@ -400,6 +400,7 @@ pub enum Signal {
     User1 = 10,
     Pipe = 13,
     Terminate = 15,
+    Child = 17,
     FileSize = 25,
 }
 
@@ -414,6 +415,14 @@ pub fn default_action(signal: Signal) -> io::Result<()> {
     // SAFETY: `action` has the C layout and outlives the call; the default action runs no code
     // of ours.
     checked(unsafe { sigaction(signal as c_int, &action, std::ptr::null_mut()) }).map(drop)
+}
+
+/// Let this process see how its programs end: SIGCHLD gets its default action, here and in the
+/// programs that it starts.
+///
+/// The first act of a `main`, before a program is started.
+pub fn keep_exit_codes() -> io::Result<()> {
+    default_action(Signal::Child)
 }
 
 extern "C" fn on_file_size(_signal: c_int) {}
