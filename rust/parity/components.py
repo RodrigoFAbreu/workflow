@@ -2,6 +2,7 @@
 """The parity components: the Workflow and every folder of rust/parity/components/.
 
     components.py matrix          the parity job's shard matrix, as JSON
+    components.py parallel        how many shards run at once
     components.py binaries [--component NAME]
                                   the {RUST_TARGET}/ binaries the cases run, each built by a
                                   crate its component declares
@@ -33,7 +34,14 @@ CI_INPUTS = (
 WORKFLOW = "workflow"
 NAME = re.compile(r"[a-z][a-z0-9-]*")
 CRATE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
-MAX_SHARDS = 8
+MAX_SHARDS = 16
+#: The most jobs that one CI run may have running at once. After the port: 8 again.
+MAX_CI_JOBS = 16
+#: The other jobs that can run beside the shards: four of `tests`, `freeze-guard`, and
+#: `checks` and `python-checks` of rust.yml. tools/release/release_test.py counts them.
+OTHER_CI_JOBS = 7
+#: The shards that run at once, however many more jobs there may be.
+MAX_PARALLEL_SHARDS = 8
 SPEC = "component.json"
 REQUIRED_FILES = (SPEC, "oracle.json", "recording-env.json")
 #: What the Workflow, whose component folder is rust/parity/ itself, owns there.
@@ -105,8 +113,8 @@ def require(condition, message):
 
 
 def workflow(harness=HERE):
-    # Four, so that a full live run of one shard stays well inside its job's 120 minutes.
-    return Component(WORKFLOW, Path(harness), 4, ("workflow-core", "workflow", "workflow-pyast"))
+    # Ten: a full live run of one shard takes about twenty minutes.
+    return Component(WORKFLOW, Path(harness), 10, ("workflow-core", "workflow", "workflow-pyast"))
 
 
 def load(name, harness=HERE):
@@ -202,6 +210,11 @@ def matrix(found):
         for c in found.values() for i in c.indexes]}
 
 
+def parallel(jobs=MAX_CI_JOBS):
+    """rust.yml's `max-parallel`: at least one shard, whatever is left of `jobs`."""
+    return max(1, min(MAX_PARALLEL_SHARDS, jobs - OTHER_CI_JOBS))
+
+
 # -------------------------------------------------------------------- binaries
 
 def crate_binaries(repo):
@@ -250,6 +263,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("matrix")
+    sub.add_parser("parallel")
     sub.add_parser("binaries").add_argument("--component")
     sub.add_parser("test")
     args = parser.parse_args(argv)
@@ -257,6 +271,8 @@ def main(argv=None):
         found = discover()
         if args.command == "matrix":
             print(json.dumps(matrix(found), separators=(",", ":")))
+        elif args.command == "parallel":
+            print(parallel())
         elif args.command == "binaries":
             built = crate_binaries(REPO)
             chosen = found.values() if args.component is None else [get(args.component)]

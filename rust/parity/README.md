@@ -80,8 +80,9 @@ CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
 
 CI's `parity-shim` job builds exactly the binaries the cases of every component
 run (`components.py binaries`) and hands them to the shards as one artifact, so
-a case that runs a new `[[bin]]` needs no workflow edit. The Workflow's two
-shards, and those of any other component, assign their corpus by LPT before
+a case that runs a new `[[bin]]` needs no workflow edit. The shards of a
+component (ten for the Workflow, for any other the number in its
+`component.json`) assign its corpus by LPT before
 selecting live cases on each shard. Each shard installs the binaries, runs
 its selected `both` cases and its full `check` slice, then uploads both
 reports. Verdict independently verifies coverage and reasons.
@@ -104,15 +105,17 @@ Timing records do not participate in selection or verdict verification.
 `shard-costs.json` records per-case worker milliseconds. For each successful
 full-mode run, the generator adds each case's `both` and `check` timings,
 then takes the median across the runs that measured that case. Use the same
-runner type for the input runs. The seed table uses the four `main` runs below.
+runner type for the input runs. The tables use the two `main` runs below.
 
 ```bash
 reports_dir=/path/to/downloaded-reports
-for run in 48816982759 48747632364 48727251064 48708931303; do
+for run in 52090033898 52079801479; do
   gh run download "$run" -p 'parity-report-*' -D "$reports_dir/$run"
 done
-python3 rust/parity/regenerate_shard_costs.py \
-  "$reports_dir"/{48816982759,48747632364,48727251064,48708931303}
+for component in workflow controller manager; do
+  python3 rust/parity/regenerate_shard_costs.py --component "$component" \
+    "$reports_dir"/{52090033898,52079801479}
+done
 ```
 
 Add `--check` to compare with the committed table and exit 1 if it differs.
@@ -122,25 +125,75 @@ successful full-mode runs with both reports from every shard.
 ## Trusted recordings and live runs
 
 Every Rust parity run checks the whole corpus against the recorded outputs.
-On a PR, live `both` runs for every case that `parity.py changed` selects for
-`HEAD^1..HEAD` of the PR merge ref ("Broad diff selection", below): a changed
-file in its own directory, or a changed adapter, step tool, defect entry or
-stamp that it uses. A deleted case has no live run. When a case is renamed, the
-new case runs. When the selector says `all` for the Workflow (a change to
-`parity.py`, the oracle pin, `rust.yml` or `ci.yml`, for example), the PR runs
-live only the cases whose own directory changed. The verdict then names the
-paths in a warning and in the job summary, and does not fail: a `force_full` run
-on the integrated candidate is needed before the merge. Any other component runs
-its whole corpus live on the PR instead, so it never needs that dispatch.
+Which cases also run live against Python is decided below.
 
-On a main push, a case can skip live `both` when its whole tree matches its
-stamp in `recording-env.json`, the shard fingerprint matches the stamp and
-the same diff selection leaves the case untouched. Unstamped cases,
-changed trees, fingerprint mismatches and touched cases run live. If
-fingerprint collection fails, or the shard's fingerprint matches no stamp,
-the shard runs its entire slice live. An empty manifest selects every case
-live on main. On PRs and main pushes, a diff failure selects the full
-corpus. The main audit override described below applies to both events.
+### What runs live
+
+`live_plan.py` holds the one decision. The shards and the verdict both ask it;
+`rust.yml` only passes its inputs, which its `changes` job reads once
+(`actions_runs.py plan`). The first row that applies decides:
+
+| the run | live `both` | reason in the report |
+|---|---|---|
+| the daily run, a dispatch with `force_full` (or a bytecode proof) | every case | `forced-full` |
+| a push to `main`, or a dispatch on it, whose commit will publish a release | every case | `release` |
+| a push or a pull request while main's newest full live run is not green | every case | `audit-red` |
+| the same, with no green full live run in the last 36 hours | every case | `audit-stale` |
+| the same, when GitHub gives no answer about those runs | every case | `audit-unavailable` |
+| a push without an earlier green commit | every case | `no-green-base` |
+| a push or a pull request whose diff cannot be read | every case | `diff-unavailable` |
+| any other push to `main` | what changed since the last green commit | `own-directory`, `changed-input` |
+| any other pull request | what its diff can affect | `own-directory`, `changed-input` |
+| a pull request that affects every Workflow case | the Workflow cases whose own directory changed | `own-directory` |
+| a dispatch without `force_full` | what the stamps do not cover | `unstamped`, `digest`, `fingerprint` and so on |
+
+"What changed" is what `parity.py changed` selects ("Broad diff selection",
+below): a changed file in the case's directory, or a changed adapter, step tool,
+defect entry or stamp that it uses. A deleted case has no live run. When a case is
+renamed, the new case runs. A pull request's diff is `HEAD^1..HEAD` of its merge ref.
+
+**The last green commit** is the nearest commit before the push, on `main`'s first
+parents, whose newest `CI` run on `main` ended green with its parity coverage
+verified. A commit whose run is red, cancelled, unfinished or missing is passed
+over, so what it changed runs live again in the next push. The shards fetch that
+one commit without its history. A push that is run again as a whole ("Re-run all
+jobs") takes no such commit and runs everything live; "Re-run failed jobs" keeps
+the first answer.
+
+**A full live run is green** for a component when all its shards ran every case
+live and passed, and the verdict verified the coverage. Only full runs count: a
+later small run, green or red, says nothing about them. Each job counts by its
+latest attempt, so a red shard that was run again and passed is green, and a
+run whose jobs are being run again is red until it ends. A full run that was
+cancelled is red. A first attempt that has not ended says nothing yet. A failure
+that is proven to lie outside the comparison (another component's shard,
+`cargo audit`) is neither green nor red; for a forced dispatch it is red, because
+its bytecode proof may not have been compared.
+
+GitHub starts a timed run late, and sometimes drops it. After 36 hours without a green
+full run every push and pull request runs everything live, with a warning that says
+why. The next push to `main` is then itself a full run and ends that state when it is
+green. Anyone with write access can also start one:
+
+```bash
+gh workflow run rust.yml --ref main -f force_full=true
+```
+
+**Pull requests that affect every case.** When the selector says `all` for the
+Workflow (a change to `parity.py`, the oracle pin, `rust.yml` or `ci.yml`, for
+example), the pull request runs live only the cases whose own directory changed.
+The verdict then names the paths in a warning and in the job summary, and does not
+fail: a `force_full` run on the integrated candidate is needed before the merge. Any
+other component runs its whole corpus live on the pull request instead, so it never
+needs that dispatch.
+
+**Stamps** decide only for a dispatch without `force_full`: a case can skip live
+`both` when its whole tree matches its stamp in `recording-env.json` and the shard
+fingerprint matches the stamp. If fingerprint collection fails, or the shard's
+fingerprint matches no stamp, the shard runs its entire slice live. An empty
+manifest selects every case.
+
+### Fingerprints and stamps
 
 The fingerprint includes CPython version, build, resolved executable and
 stdlib directory, site-packages paths and content digest, Git version,
@@ -179,22 +232,22 @@ and `head_sha` equal to the integrated candidate SHA. In the run's jobs, the
 **Record verified full parity coverage** (every component ran in full) both
 report `success` for a green queue dispatch. The `verdict` job must also conclude `success`.
 
-The weekly schedule runs full `both` and `check` on main. A new runner image
-triggers full live parity on main when first observed without matching stamps. Use
-`force_full=true` to dispatch a main audit immediately when an image change
-is announced. R1, cutover and releases require a green full main audit. The
-S1 shadow clock runs independently. The history replay found "no counter-example"
-in 8 days of history (December 4-11), with the weekly full
-`both` as the safety net.
+The daily schedule runs full `both` and `check` on main. It is what finds a new
+runner image or host tool. Use `force_full=true` to dispatch a main audit
+immediately when an image change is announced. R1, cutover and releases require a
+green full main audit. `build-and-publish.yml` checks it for a release
+(`actions_runs.py release`) and logs the run's number: a release that holds a
+compiled program needs the run on exactly its tree. The S1 shadow clock runs
+independently.
 
-The maintainer reviewing the weekly parity audit prepares the stamp refresh
+The maintainer reviewing the daily parity audit prepares the stamp refresh
 PR while the reports are available. The schedule produces the evidence and
-the Rust checks job validates the committed manifest.
+the `python-checks` job validates the committed manifest.
 
 For the first refresh, or after changes to fingerprinted inputs such as the
 shard cost table, use a full run on main that includes those changes. An
 earlier run can have green results for the same cases and still have a
-different fingerprint. Use the next weekly audit or dispatch a run after the
+different fingerprint. Use the next daily audit or dispatch a run after the
 changes land.
 
 1. Choose a completed green run on `refs/heads/main` from a push, schedule or
@@ -218,7 +271,7 @@ changes land.
    when it finds one. Use `--offline-reports` only with test fixtures.
 3. Commit `rust/parity/recording-env.json` in a `ci(rust): ...` PR. CI verifies
    the full source run and recomputes each stamped tree digest and fingerprint ID.
-   Offline `--check` checks self-consistency only. On a main push,
+   Offline `--check` checks self-consistency only. On a push or a pull request,
    added, changed or removed stamp entries and changes to their fingerprint
    entries select the affected cases for live parity. A source change
    selects all cases stamped under either source. Remove an old stamp when
@@ -226,23 +279,9 @@ changes land.
    after the next full green main run. Removing the last stamp also resets
    `source` to null.
 
-CI runs every case of a component live when a scheduled run, an explicit full
-dispatch or a push on main that is newer than the component's stamped source
-fails, or when the Actions audit lookup is unavailable. A red run is ignored for
-a component only when its jobs prove that the component's parity passed; missing
-or unclear evidence counts as red, and another component's shards do not matter:
-
-- a scheduled run: every shard of the component ran its whole corpus and passed,
-  the stamp validation passed, and the verdict failed in "Require every job";
-- a main push: every shard of the component passed, and the verdict verified the
-  coverage, or failed in "Require every job" because of another job;
-- a forced dispatch always counts, because its bytecode proof may not have been
-  compared.
-
-Choosing the source of new stamps is stricter: there every red scheduled run
-counts.
-The override lasts until a newer green full main run is stamped, or until a
-rerun of the failed jobs turns the red run green. Each scheduled
+A red scheduled run, dispatch or full push that is newer than the source of new
+stamps refuses that source. Every red scheduled run counts there, whatever failed.
+Each scheduled
 failure is recorded on the open “Scheduled Rust parity is red” issue with its
 run URL and the failed jobs. If both complete report sets are available from
 a failed run, the stamping tool can also remove the red cases' stamps.
@@ -276,8 +315,8 @@ at the normal report directory. From a checkout of the tested corpus, run
 ### Broad diff selection for PRs, main pushes and `parity.py changed`
 
 The standalone `changed` command (`EVERY_CASE_INPUTS` and `select_changed`
-in `parity.py`) selects the following cases. PR and main-push CI use the same
-selector for `HEAD^1..HEAD`.
+in `parity.py`) selects the following cases. PR CI uses the same selector for
+`HEAD^1..HEAD`, and main-push CI from the last green commit to `HEAD`.
 
 - every case whose directory holds a changed file: `case.json`, `expected/`,
   `expected-rust/`, `input/`, anything. A deleted case is dropped.
@@ -802,7 +841,7 @@ shared file, voids no other component's stamps and selects none of its cases.
 
 ```
 components/<name>/         a name matches [a-z][a-z0-9-]*; `workflow` is reserved
-  component.json           {"shards": N, "crates": ["crate", ...]}, 1 to 8 shards
+  component.json           {"shards": N, "crates": ["crate", ...]}, 1 to 16 shards
   oracle.json              the pin of its published wheel
   recording-env.json       its stamps; start from
                            {"source": null, "fingerprints": {}, "stamps": {}}
@@ -836,7 +875,7 @@ A stray file in `components/`, an unknown key or a missing file is an error.
   still covers the whole corpus.
 - CI jobs are `parity (<name> <i>)` and reports
   `parity-report-<name>-<i>/both-<name>-<i>.json`. The Workflow keeps
-  `parity (1)` to `parity (4)` and `both-<i>.json`. The verdict requires every
+  `parity (<i>)` and `both-<i>.json`. The verdict requires every
   report of every component, and the main audit is judged per component.
 - `stamp_recordings.py` and `regenerate_shard_costs.py` take `--component <name>`
   (default `workflow`); `stamp_recordings.py --check` covers every component.

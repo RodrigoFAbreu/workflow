@@ -17,6 +17,7 @@ import textwrap
 import unittest
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import actions_runs
@@ -33,7 +34,8 @@ from test_changed import git
 from test_fingerprint import example_fingerprint
 
 HERE = Path(__file__).resolve().parent
-WORKFLOW_JOBS = [f"parity ({i})" for i in "1234"]
+WORKFLOW_SHARDS = [str(i) for i in range(1, 11)]
+WORKFLOW_JOBS = [f"parity ({i})" for i in WORKFLOW_SHARDS]
 CRATES = {"workflow": ["workflow-core"], "workflow-core": ["workflow-pyast"], "workflow-pyast": [],
           "alpha-crate": ["workflow-core"], "beta-crate": []}
 #: Both sides print the same line but for the build id, which the component normalizes.
@@ -347,7 +349,7 @@ class EndToEndTest(RepositoryTest):
         shutil.rmtree(self.reports, ignore_errors=True)
         env = self.env(event, ref)
         found = components.discover(self.repo.harness)
-        flags = [*flags, "--audit", json.dumps(dict.fromkeys(found, "0"))]
+        flags = [*flags, "--audit", json.dumps(dict.fromkeys(found, "green"))]
         for job in json.loads(self.repo.run("components.py", "matrix").stdout)["include"]:
             out = self.repo.tmp / f"out-{job['id']}"
             out.unlink(missing_ok=True)
@@ -373,14 +375,15 @@ class EndToEndTest(RepositoryTest):
     def test_every_component_runs_full_live(self):
         verdict = self.pipeline("schedule")
         self.assertEqual(sorted(p.name for p in self.reports.glob("*.json")),
-                         [f"{command}-{shard}.json" for command in ("both", "check") for shard in (*"1234", "alpha-1")])
+                         sorted(f"{command}-{shard}.json" for command in ("both", "check")
+                                for shard in (*WORKFLOW_SHARDS, "alpha-1")))
         both = self.report("both-alpha-1.json")
         self.assertEqual(both["component"], "alpha")
         self.assertEqual(both["live"], dict.fromkeys(("alpha-1", "alpha-2"), "forced-full"))
         self.assertEqual(both["summary"], {"PASS": 2})
         self.assertNotEqual(both["fingerprint"]["id"], self.report("both-1.json")["fingerprint"]["id"])
         self.assertEqual(self.report("both-1.json")["component"], "workflow")
-        self.assertEqual({self.shard_full(s) for s in (*"1234", "alpha-1")}, {"full=true"})
+        self.assertEqual({self.shard_full(s) for s in (*WORKFLOW_SHARDS, "alpha-1")}, {"full=true"})
         self.assertEqual(verdict(), {"full": "true", "proof": "false"})
 
     def test_the_verdict_refuses_missing_repeated_and_unknown_reports(self):
@@ -441,15 +444,17 @@ class EndToEndTest(RepositoryTest):
         self.assertEqual(self.report("both-alpha-1.json")["live"], {"alpha-1": "own-directory"})
         self.assertEqual(self.report("both-1.json")["live"], {})
         self.assertEqual(verdict()["full"], "false")
-        verdict = self.pipeline("push")
-        self.assertEqual(self.report("both-alpha-1.json")["live"], {"alpha-1": "touched", "alpha-2": "unstamped"})
-        self.assertEqual(verdict()["full"], "true")  # nothing is stamped, so everything ran live
+        verdict = self.pipeline("push", "refs/heads/main", "--base", self.repo.base)
+        self.assertEqual(self.report("both-alpha-1.json")["live"], {"alpha-1": "own-directory"})
+        self.assertEqual(self.report("both-1.json")["live"], {})
+        self.assertEqual(verdict()["full"], "false")
+        self.assertEqual(self.pipeline("push")()["full"], "true")  # no green commit before it: everything ran live
 
     def test_a_proof_dispatch_runs_other_components_in_full_only(self):
         # The proof itself compiles the standard library, so only alpha's shard runs here.
         env = self.env("workflow_dispatch", "refs/heads/main")
         self.repo.run("parity_ci.py", "shard", self.reports, "--component", "alpha", "--shard", "1/1",
-                      "--bytecode-proof", "--audit", '{"alpha":"0"}',
+                      "--bytecode-proof", "--audit", '{"alpha":"green"}',
                       **env, PARITY_BYTECODE="1")
         report = self.report("both-alpha-1.json")
         self.assertEqual((report["bytecode"], set(report["live"].values())), (False, {"forced-full"}))
@@ -459,7 +464,7 @@ class EndToEndTest(RepositoryTest):
     def test_a_failing_rust_binary_and_a_foreign_oracle_fail(self):
         write(self.repo.root / "rust/target/debug/alpha-cli", "#!/bin/sh\necho wrong\n", 0o755)
         self.repo.run("parity_ci.py", "shard", self.reports, "--component", "alpha", "--shard", "1/1", "--force-full",
-                      "--audit", '{"alpha":"0"}', code=1, **self.env("workflow_dispatch", "refs/heads/topic"))
+                      "--audit", '{"alpha":"green"}', code=1, **self.env("workflow_dispatch", "refs/heads/topic"))
         self.assertEqual(self.report("check-alpha-1.json")["summary"], {"FAIL": 2})
 
     def test_a_component_case_cannot_read_the_workflows_files(self):
@@ -495,7 +500,7 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual(list(found), ["workflow"])
         workflow = found["workflow"]
         self.assertEqual([workflow.job(i) for i in workflow.indexes], WORKFLOW_JOBS)
-        self.assertEqual([workflow.artifact(i) for i in workflow.indexes], [f"parity-report-{i}" for i in "1234"])
+        self.assertEqual([workflow.artifact(i) for i in workflow.indexes], [f"parity-report-{i}" for i in WORKFLOW_SHARDS])
         self.assertEqual(workflow.rel, "rust/parity")
         self.assertEqual(components.workflow().cases, parity.CASES_DIR)
         self.assertEqual(components.workflow().costs, parity.SHARD_COSTS_FILE)
@@ -515,7 +520,7 @@ class DiscoveryTest(unittest.TestCase):
     def test_invalid_specs(self):
         good = {"shards": 1, "crates": ["a"]}
         for spec in ({**good, "extra": 1}, {"shards": 1}, [], "{", {**good, "shards": 0}, {**good, "shards": True},
-                     {**good, "shards": 9}, {**good, "shards": "1"}, {**good, "crates": []}, {**good, "crates": "a"},
+                     {**good, "shards": 17}, {**good, "shards": "1"}, {**good, "crates": []}, {**good, "crates": "a"},
                      {**good, "crates": ["a", "a"]}, {**good, "crates": ["-p x"]}, {**good, "crates": [1]},
                      '{"shards": 1, "shards": 1, "crates": ["a"]}'):
             with self.subTest(spec=spec):
@@ -598,7 +603,7 @@ class DiscoveryTest(unittest.TestCase):
 
 class AuditOutputTest(unittest.TestCase):
     def test_audit_output_is_read_per_component(self):
-        self.assertEqual(parity_ci.component_audit('{"workflow":"0","alpha":"43"}', "alpha"), "43")
+        self.assertEqual(parity_ci.component_audit('{"workflow":"green","alpha":"red:43"}', "alpha"), "red:43")
         for text in ("", "0", "43", "[]", "{", '{"workflow":"0"}', '{"alpha":0}', '{"alpha":null}',
                      '{"alpha":"0","alpha":"0"}'):
             with self.subTest(text=text):
@@ -653,48 +658,8 @@ class ComponentAuditTest(unittest.TestCase):
             jobs[index]["steps"][step]["conclusion"] = "cancelled"
             self.assertEqual(self.ignored(jobs), (False, False))
 
-    def test_a_red_push_counts_only_for_the_component_that_failed(self):
-        jobs = actions_fixtures.ActionsTest.push_jobs("failure", "skipped")
-        jobs += [{"name": f"rust / parity (alpha {i})", "conclusion": "success"} for i in (1, 2)]
-        run = actions_fixtures.ActionsTest.push_run(44)
-        for red, expected in ((1, {"workflow": 44, "alpha": 0}), (-1, {"workflow": 0, "alpha": 44}),
-                              (None, {"workflow": 0, "alpha": 0})):
-            now = [dict(job, conclusion="failure") if red is not None and job is jobs[red] else job for job in jobs]
-            with (patch.object(self.actions, "api", side_effect=lambda path, **params: {
-                    "workflow_runs": [run] if params["event"] == "push" else []}),
-                  patch.object(self.actions, "jobs", return_value=now)):
-                self.assertEqual({c.name: self.actions.latest_red(42, component=c) for c in (self.workflow, self.alpha)},
-                                 expected)
-
     def test_a_run_before_the_component_existed_is_red_for_it_only(self):
         self.assertEqual(self.ignored(actions_fixtures.ActionsTest.unrelated_failure_jobs()), (True, False))
-
-    def test_audit_reads_each_manifest_and_a_red_dispatch_counts_for_all(self):
-        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        fp = example_fingerprint()
-        found = {}
-        for name, source in (("workflow", "42"), ("alpha", "50"), ("beta", None)):
-            folder = root / name
-            folder.mkdir()
-            found[name] = components.Component(name, folder, self.workflow.shards if name == "workflow" else 2, ("a",))
-            recordings.write_manifest(folder / "recording-env.json", recordings.EMPTY if source is None else {
-                "source": {"run_id": source, "head_sha": "a" * 40, "event": "schedule", "ref": "refs/heads/main"},
-                "fingerprints": {fp["id"]: fp["fields"]},
-                "stamps": {"case": {"fingerprint": fp["id"], "digest": "b" * 40}}})
-
-        def audit(run_id, event):
-            run = actions_fixtures.ActionsTest.run_data(run_id, event=event)
-            with (patch.object(self.actions, "api", side_effect=lambda path, **params: {
-                    "workflow_runs": [run] if params["event"] == event else []}),
-                  patch.object(self.actions, "jobs", return_value=self.jobs())):
-                return actions_runs.audit(self.actions, found)
-
-        self.assertEqual(audit(60, "schedule"), {"workflow": "0", "alpha": "0", "beta": "0"})
-        self.assertEqual(audit(60, "workflow_dispatch"), {"workflow": "60", "alpha": "60", "beta": "0"})
-        self.assertEqual(audit(45, "workflow_dispatch"), {"workflow": "45", "alpha": "0", "beta": "0"})
-        (root / "alpha/recording-env.json").write_text("{")
-        with contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(audit(60, "schedule"), {"workflow": "0", "alpha": "unavailable", "beta": "0"})
 
     def test_reported_full_reads_historical_and_component_reports(self):
         source = {"run_id": "44", "head_sha": "a" * 40, "event": "schedule", "ref": "refs/heads/main"}
@@ -796,6 +761,31 @@ class WorkflowFileTest(unittest.TestCase):
     def setUp(self):
         self.text = (HERE.parents[1] / ".github/workflows/rust.yml").read_text("utf-8")
 
+    def test_every_case_of_the_repository_is_in_one_shard(self):
+        """The real corpora with their real costs; and a Controller that has grown to 3,100 cases,
+        most of them without a measured cost."""
+        for name, component in components.discover().items():
+            ids = sorted(path.name for path in component.cases.iterdir()
+                         if (path / "case.json").is_file())
+            self.assertTrue(ids, name)
+            costs = parity._read_shard_costs(component)
+            grown = [*ids, *(f"new-{i}" for i in range(3100 - len(ids)))]
+            for corpus in (ids, grown):
+                cases = [SimpleNamespace(id=cid, component=component) for cid in corpus]
+                shards = [[case.id for case in parity.select_shard(cases, (i, component.shards), costs)]
+                          for i in component.indexes]
+                with self.subTest(component=name, cases=len(cases)):
+                    self.assertEqual(sorted(cid for shard in shards for cid in shard), sorted(corpus))
+                    usual = sorted(costs.values())[len(costs) // 2]
+                    loads = [sum(costs.get(cid, usual) for cid in shard) for shard in shards]
+                    self.assertLess(max(loads), 1.1 * min(loads))
+                    self.assertLess(max(loads) / 4000, 60 * 60)  # four processes, half of the job's time
+
+    def test_the_shards_take_the_places_that_the_other_jobs_leave(self):
+        self.assertEqual(components.parallel(), 8)
+        for jobs, shards in ((8, 1), (7, 1), (0, 1), (9, 2), (14, 7), (15, 8), (100, 8)):
+            self.assertEqual(components.parallel(jobs), shards, jobs)
+
     def test_no_component_is_named_and_the_shard_names_come_from_the_matrix(self):
         self.assertIn("    name: parity (${{ matrix.label }})\n", self.text)
         self.assertIn("          name: parity-report-${{ matrix.id }}\n", self.text)
@@ -803,10 +793,10 @@ class WorkflowFileTest(unittest.TestCase):
             if name != components.WORKFLOW:
                 self.assertNotRegex(self.text, r"\b%s\b" % name)
         labels = [job["label"] for job in components.matrix({"workflow": components.workflow()})["include"]]
-        self.assertEqual(labels, [*"1234"])
+        self.assertEqual(labels, WORKFLOW_SHARDS)
 
     def test_every_marker_the_tools_read_is_a_step(self):
-        for marker in (actions_runs.FORCE_MARKER, actions_runs.FULL_MARKER, actions_runs.FULL_SHARD_MARKER,
+        for marker in (actions_runs.FORCE_MARKER, actions_runs.PLAN_MARKER, actions_runs.FULL_MARKER, actions_runs.FULL_SHARD_MARKER,
                        actions_runs.PROOF_MARKER, actions_runs.REQUIRE_STEP, actions_runs.COVERAGE_STEP,
                        "Validate recording stamps", "Parity shard"):
             self.assertEqual(self.text.count(f"- name: {marker}\n"), 1, marker)
@@ -814,7 +804,7 @@ class WorkflowFileTest(unittest.TestCase):
     def test_a_cached_build_is_never_newer_than_the_sources(self):
         steps = re.split(r"^      - ", self.text, flags=re.MULTILINE)
         restored = [i for i, step in enumerate(steps) if step.startswith("uses: actions/cache@") and "rust/target" in step]
-        self.assertEqual(len(restored), 2)
+        self.assertEqual(len(restored), 3)  # checks, python-checks, parity-shim
         for i in restored:
             self.assertIn("run: git ls-files -z -- :/ ':!parity' | xargs -0 touch\n", steps[i + 1])
 

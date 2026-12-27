@@ -284,6 +284,27 @@ Reason: Python is frozen, so a live run before the merge mostly repeats known
 results. Accepted risk: a changed host tool or a flaky case may show after the
 merge instead of before it.
 
+Amendment (owner, 2026-12-27): the checks get faster. The owner's words: "yes, go
+ahead with the faster checks. After the port we can go back to 8 jobs instead of 16".
+
+1. A push to `main` checks Rust against all recordings and runs live the cases that
+   changed since the last commit of `main` whose run ended green. Without such a commit,
+   or without a readable diff, everything runs live. Stamps and fingerprints no longer
+   decide on a push.
+2. The full live run on `main` is daily instead of weekly.
+3. The audit looks only at full live runs on `main`. While the newest is red, or none
+   is green within 36 hours, or GitHub gives no answer, pushes and pull requests run
+   everything live. A red small push does not change that; what it changed runs live again in
+   the next push, and nothing else merges until its cause is known, as before.
+4. A commit that will publish a release runs everything live. The publication itself
+   looks for that green full run and logs its number; a release with a compiled program
+   needs it on exactly the released tree.
+5. One CI run may have 16 jobs running at once, and 8 again after the port. The number is
+   `MAX_CI_JOBS` in `rust/parity/components.py`.
+
+Accepted risk: a changed host tool or runner image may show up to a day after a merge,
+in the daily run, instead of in the push. No required check changes its name.
+
 ## Notes
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
@@ -335,7 +356,7 @@ merge instead of before it.
 ## D-031: scope and dependencies of the Manager and Controller ports, DECIDED (owner, 2026-12-23)
 
 - HTTPS: Rust uses a Rust HTTPS library, not `curl`, because the owner chose the more robust option over the cheaper one. It trusts the system's certificate store, as Python does by default. The owner approved `ureq` 3.6.0, `rustls` 0.23.49, `aws-lc-rs` 1.20.0 and `rustls-native-certs` 0.8.5 with their dependencies: 27 new crates in the Linux build. `rustls-native-certs` is not used any more: `workflow-platform` reads the system's store with its own code, because it has to find and read the files as OpenSSL does. Another new crate needs the owner again. A build needs a C compiler, and a security fix in these crates needs a release of ours. The `workflow` binary does not depend on them.
-- Parity runs: each component gets its own corpus. D-024 as amended decides for each corpus whether a full live run is needed. Rust is still checked against every recorded result, in every corpus. The weekly run on `main` covers all of them. This starts when that harness change merges.
+- Parity runs: each component gets its own corpus. D-024 as amended decides for each corpus whether a full live run is needed. Rust is still checked against every recorded result, in every corpus. The full run on `main` (weekly, and daily since 2026-12-27) covers all of them. This starts when that harness change merges.
 - Dropped requirement: the Controller's legacy mode, which serves only Workflow 2.5.1 and 2.6.0, is not ported. The Rust Controller refuses those releases by name. The owner's condition is that no repository in use depends on them: none of the active repositories checked on 2026-12-23 does. The check is repeated before the Controller's cutover.
 - Not decided here: switchovers, releases, Rust acting on a real repository, and whether the Manager's `package build` is ported (decided since, in D-035).
 
