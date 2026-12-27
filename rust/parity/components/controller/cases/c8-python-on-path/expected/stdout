@@ -1,0 +1,24 @@
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": null, "record": false}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_place", "args": ["$root/repo", ["true"]], "python": null, "record": false}
+#refusal {"class":"WorkflowQueryError","code":"WORKFLOW_QUERY_FAILED","message":"the query could not be started: [Errno 2] No such file or directory: 'true'","evidence":{"query":"the query","refused_filters":[],"argv":["true"],"reason":"query_launch_failed","error":"[Errno 2] No such file or directory: 'true'"}}
+== {"call": "protocol.describe", "args": ["$root/repo"], "python": null, "record": false, "answer": {"out": {"document": "describe"}}}
+#json {"workflow_release":"2.12.0","protocol_version":"1.0","supported_protocol_majors":[1],"supported_governing_versions":["2.1","2.2"],"capabilities":{"operations":["operations"],"dispositions":["dispositions"],"action_ids":["action_ids"],"artifact_kinds":["artifact_kinds"],"external_result_kinds":["external_result_kinds"],"reserved_result_kinds":["reserved_result_kinds"],"error_codes":["error_codes"]}}
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/bin/sh\necho 3 11\nprintf /x/python3\n", "record": false}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/bin/sh\necho 2 7\n", "record": false}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/bin/sh\necho broken >&2\nexit 3\n", "record": false}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/bin/sh\necho 3 14\nprintf python3\n", "record": false}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": "#!/no/such/file\n", "record": false}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": null, "record": false, "folders": ["repo/venv"]}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": null, "record": false, "folders": ["elsewhere"]}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_private_copy", "args": ["$root/repo", {"scripts/a.py": "print(1)\n"}, "scripts/a.py", []], "python": null, "record": false, "folders": ["linked"]}
+#json {"returncode":0,"stdout":"1\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["<PYTHON>","-B","-E","-s","<PRIVATE>/scripts/a.py"],"returncode":0,"stdout_tail":"1\n","stderr_tail":""}}
+== {"call": "contract.run_in_place", "args": ["$root/repo", ["ls"]], "record": false}
+#json {"returncode":0,"stdout":"README.md\nscripts\nvenv\n","stderr":"","context":{"query":"the query","refused_filters":[],"argv":["ls"],"returncode":0,"stdout_tail":"README.md\nscripts\nvenv\n","stderr_tail":""}}

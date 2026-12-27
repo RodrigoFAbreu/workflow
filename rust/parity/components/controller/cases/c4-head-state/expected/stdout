@@ -7,12 +7,12 @@ base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
 == head_state ["repo"]
    {"no_optional_locks": true}
 #json {"branch":"main","commit":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","detached":false}
-   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"] stdin=null
    git ["-C", "repo", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
 == head_symref ["repo"]
 #str refs/heads/main
-   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"] stdin=null
 == head_state ["repo"]
 #json {"branch":"topic/é","commit":"4a4e43ab05a2d6712ee75f46a592e617fa85e497","detached":false}
@@ -26,7 +26,7 @@ base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
    git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
 == head_symref ["repo"]
 #json null
-   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"] stdin=null
 == head_state ["unborn"]
 #json {"branch":"trunk","commit":null,"detached":false}
@@ -39,7 +39,7 @@ base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
    git ["-C", "nowhere", "symbolic-ref", "-q", "HEAD"] stdin=null
 == head_symref ["nowhere"]
 #refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git symbolic-ref failed (exit 128): <stderr of git symbolic-ref>","evidence":{"argv":["git","-C","nowhere","-c","core.fsmonitor=false","symbolic-ref","-q","HEAD"],"exit_code":128,"stderr":"<stderr of git symbolic-ref>"}}
-   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "nowhere", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"] stdin=null
 == head_state ["repo"]
 #refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"HEAD points at refs/notes/x, not a branch","evidence":{"symbolic_ref":"refs/notes/x"}}
@@ -72,5 +72,5 @@ base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
    git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
 == head_symref ["repo"]
 #refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git symbolic-ref HEAD returned unexpected output: 'a\\nb\\n'","evidence":{"argv":"git symbolic-ref HEAD","stdout":"a\nb\n"}}
-   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"] stdin=null

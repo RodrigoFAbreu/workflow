@@ -1,0 +1,94 @@
+== uncommitted_implementation_state ["$root/repo", "wi-1", "IMPLEMENTING", {"CP1": {"status": "COMPLETE"}}]
+#json []
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "IMPLEMENTING", {"CP1": {"status": "COMPLETE"}, "CP2": {"status": "IN_PROGRESS"}}]
+#json []
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "IMPLEMENTING", {"CP2": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP2' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is 'IN_PROGRESS'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "IMPLEMENTING", {"CP3": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP3' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is 'it\\'s \"\\n'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "IMPLEMENTING", {"CP8": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP8' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-2", "IMPLEMENTING", {"CP8": {"status": "COMPLETE"}}]
+#json []
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-9", "IMPLEMENTING", {"CP1": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "IMPLEMENTING", {"CP9": {"status": "COMPLETE"}, "it's": {"status": "COMPLETE"}, "a\"b'c": {"status": "COMPLETE"}, "tab\té ​\\": {"status": "COMPLETE"}, "": {"status": "COMPLETE"}, "CP1": {"status": "COMPLETE"}, "CP2": {"status": "IN_PROGRESS"}, "CP3": "COMPLETE", "CP4": {"status": ["COMPLETE"]}, "CP5": {}, "CP6": {"status": "complete"}, "CP7": null}]
+#json ["checkpoint 'CP9' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent","checkpoint \"it's\" is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent","checkpoint 'a\"b\\'c' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent","checkpoint 'tab\\té\\u2028\\u200b\\\\' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent","checkpoint '' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP2": {"status": "COMPLETE"}, "CP1": {"status": "COMPLETE"}, "CP9": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP2' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is 'IN_PROGRESS'","checkpoint 'CP9' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent","the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {}]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-9", "SELF_REVIEWING_IMPLEMENTATION", {}]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is None"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "PLANNING", {"CP2": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP2' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is 'IN_PROGRESS'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "self_reviewing_implementation", {}]
+#json []
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", null]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", []]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", ["CP2"]]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", "COMPLETE"]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", 0]
+#json ["the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is 'IMPLEMENTING'"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/unborn", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}, "CP2": {"status": "PENDING"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is unreadable (WORKFLOW_STATE.json cannot be read at HEAD)","the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is None"]
+   git ["-C", "<ROOT>/unborn", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/unborn", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json []
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent","the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is None"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is absent","the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is None"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is 'é\\u200b'","the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is \"it's\""]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is unreadable (WORKFLOW_STATE.json cannot be read at HEAD)","the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is None"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "SELF_REVIEWING_IMPLEMENTATION", {"CP1": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is unreadable (WORKFLOW_STATE.json cannot be read at HEAD)","the working tree's phase is 'SELF_REVIEWING_IMPLEMENTATION', but the committed phase at HEAD is None"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''

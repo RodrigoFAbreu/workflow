@@ -24,8 +24,8 @@ use workflow_core::wferr;
 
 use crate::conventional_commit;
 use crate::errors::{ControllerError, ErrorKind};
-use crate::gitrepo::environ;
 use crate::gitrepo::subprocess::{run, Call, Input};
+use crate::gitrepo::{git_environ, Work};
 use crate::pytoml::{self, TomlError};
 use crate::value::{loads_with_pairs_hook, HookError, Value};
 use crate::version::{is_semver, value_error};
@@ -289,12 +289,12 @@ pub fn render(template: &str, values: &[(&str, &str)]) -> Result<String, Workflo
 // Git ref-format checks.
 // ---------------------------------------------------------------------------
 
-/// Runs `git` as `subprocess.run(argv, capture_output=True)` does: this process's environment
-/// and standard input, and no time limit. Only `LC_ALL=C` can be added.
+/// Runs `git` as `subprocess.run(argv, capture_output=True)` does: this process's standard input,
+/// and no time limit. The environment is that of a command that reads; `LC_ALL=C` can be added.
 fn call_git(args: Vec<OsString>, c_locale: bool) -> Res<GitOutput> {
     let mut argv: Vec<OsString> = vec!["git".into()];
     argv.extend(args);
-    let mut env = environ();
+    let mut env = git_environ(Work::Read);
     if c_locale {
         env.insert("LC_ALL".into(), "C".into());
     }
@@ -304,6 +304,7 @@ fn call_git(args: Vec<OsString>, c_locale: bool) -> Res<GitOutput> {
         cwd: None,
         input: Input::Inherit,
         timeout: Timeout::Float(f64::INFINITY),
+        is_the_users: false,
     })
     .map_err(|error| PolicyError::Raised(wferr::Error::Git(error)))
 }

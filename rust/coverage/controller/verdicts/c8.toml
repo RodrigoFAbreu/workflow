@@ -1,0 +1,110 @@
+# Slice C8: the private runner of `controller/workflow_contract.py` and the protocol client,
+# `controller/protocol.py`. The `c8-*` parity cases compare the answers, refusals and Git calls. A
+# Workflow 2.5.1 or 2.6.0 is refused by name (D-031), so its contracts and queries
+# are not part of this slice.
+#
+# Left without a verdict, because a part is open:
+# - test_workflow_contract.py::QueryIsolationTest: the comparison of the scripts of 2.6.0 with their
+#   known digests goes with that release. The other tests are in tests/workflow_contract.rs.
+# - test_workflow_contract.py::GitIsolationTest: three tests show with the queries of 2.6.0 why a
+#   program is refused. The refusals themselves are tested.
+# - test_workflow_contract.py::RunnerFailureTest: no test makes the creation of the private
+#   directory fail.
+# - test_workflow_contract.py::RunInPlaceTest: the Controller has no interpreter of its own any more,
+#   so the first python3 on PATH outside the target runs (D-032, `c8-python-on-path`).
+# - test_workflow_contract.py::NativeExecutableHandoffTest: Python makes the creation, the mode change
+#   and the `noexec` check fail with replaced functions; no test here does.
+# - test_workflow_contract.py::OwnershipTagVariableTest: needs `anchor.py`.
+# - test_protocol.py::NoGlobalGitIdentityTest: tests the fixtures of the Python tests.
+# - test_protocol.py::NativeExecutableScriptSetTest: open is a read error in the middle of a file.
+
+["test_workflow_contract.py::RealIndexTest"]
+verdict = "mirrored"
+reason = "the target's own index, and hooks and signing switched off for every commit"
+evidence = [
+    "rust/parity/components/controller/cases/c8-git-programs",
+    "rust/parity/components/controller/cases/c8-run-in-place",
+    "rust/crates/workflow-controller/tests/workflow_contract.rs",
+]
+
+["test_protocol.py::QualifyingKeysTest"]
+verdict = "mirrored"
+reason = "which keys of the record name a script, and a record without any"
+evidence = [
+    "rust/parity/components/controller/cases/c8-protocol-keys",
+    "rust/crates/workflow-controller/tests/protocol.rs",
+]
+
+["test_protocol.py::ScriptSetTest"]
+verdict = "mirrored"
+reason = "which files are read, copied and digested, each refusal, and the expected digests"
+evidence = [
+    "rust/parity/components/controller/cases/c8-protocol-script-set",
+    "rust/parity/components/controller/cases/c8-protocol-run",
+    "rust/crates/workflow-controller/tests/protocol.rs",
+]
+
+["test_protocol.py::EnvelopeHandlingTest"]
+verdict = "mirrored"
+reason = "every answer, exit status, version and start failure that is accepted or refused"
+evidence = [
+    "rust/parity/components/controller/cases/c8-protocol-envelope",
+    "rust/parity/components/controller/cases/c8-protocol-no-document",
+    "rust/crates/workflow-controller/tests/protocol.rs",
+]
+
+["test_protocol.py::TypedOperationsTest"]
+verdict = "mirrored"
+reason = "the arguments of each operation and the refusal that carries the code"
+evidence = [
+    "rust/parity/components/controller/cases/c8-protocol-operations",
+    "rust/crates/workflow-controller/tests/protocol.rs",
+]
+
+["test_protocol.py::RecordExternalResultTest"]
+verdict = "mirrored"
+reason = "the arguments, the three kinds of result, the two refusals that are answers, and the faults"
+evidence = [
+    "rust/parity/components/controller/cases/c8-protocol-external-result",
+    "rust/crates/workflow-controller/tests/protocol.rs",
+]
+
+["test_protocol.py::RealScriptsTest"]
+verdict = "mirrored"
+reason = "the frozen Workflow answers through the client, and the target is not written"
+evidence = [
+    "rust/crates/workflow-controller/tests/protocol.rs",
+]
+
+["test_protocol.py::IsolationTest"]
+verdict = "mirrored"
+reason = "a hook, a planted module, a Python path and a script that never ends"
+evidence = [
+    "rust/parity/components/controller/cases/c8-protocol-operations",
+    "rust/parity/components/controller/cases/c8-run-timeouts",
+    "rust/crates/workflow-controller/tests/protocol.rs",
+]
+
+["test_workflow_contract.py::ContractTableTest"]
+verdict = "dropped"
+reason = "the contracts and queries of the two dropped releases"
+
+["test_workflow_contract.py::ResolveFeedbackPathTest"]
+verdict = "dropped"
+reason = "the contracts and queries of the two dropped releases"
+
+["test_workflow_contract.py::PublicationStatusTest"]
+verdict = "dropped"
+reason = "the contracts and queries of the two dropped releases"
+
+["test_workflow_contract.py::OutputValidationTest"]
+verdict = "dropped"
+reason = "the contracts and queries of the two dropped releases"
+
+["test_workflow_contract.py::LegacyQueryHandoffTest"]
+verdict = "dropped"
+reason = "the contracts and queries of the two dropped releases"
+
+["test_workflow_contract.py::QueryHookCensusTest"]
+verdict = "dropped"
+reason = "the contracts and queries of the two dropped releases"

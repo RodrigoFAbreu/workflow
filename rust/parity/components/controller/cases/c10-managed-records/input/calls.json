@@ -1,0 +1,437 @@
+{
+ "setup": [
+  {
+   "write": "repo/scripts/workflow_protocol.py",
+   "text": "import json, os, sys\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+  },
+  {
+   "write": "repo/.workflow-manager/installation.json",
+   "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+  },
+  {
+   "write": "manager/wm",
+   "text": "#!/bin/sh\necho \"manager $*\" >> \"$root/ops.log\"\nprintf '%s out\\n' \"$1\"\nprintf '%s err\\n' \"$1\" >&2\nif [ -f \"$root/exit-$1\" ]; then exit \"$(/bin/cat \"$root/exit-$1\")\"; fi\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/plain",
+   "text": "#!/bin/sh\necho \"manager $*\" >> \"$root/ops.log\"\nprintf '%s out\\n' \"$1\"\nprintf '%s err\\n' \"$1\" >&2\nif [ -f \"$root/exit-$1\" ]; then exit \"$(/bin/cat \"$root/exit-$1\")\"; fi\n",
+   "mode": "644"
+  },
+  {
+   "write": "manager/bare",
+   "text": "echo no\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/nointerp",
+   "text": "#!/no/such/file\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/killed",
+   "text": "#!/bin/sh\nkill -9 $$\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/crlf",
+   "text": "#!/bin/sh\nprintf 'a\\r\\nb\\rc\\n'\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/latin",
+   "text": "#!/bin/sh\nprintf '\\377'\n",
+   "mode": "755"
+  },
+  {
+   "write": "manager/workflow-manager",
+   "text": "#!/bin/sh\necho \"manager $*\" >> \"$root/ops.log\"\nprintf '%s out\\n' \"$1\"\nprintf '%s err\\n' \"$1\" >&2\nif [ -f \"$root/exit-$1\" ]; then exit \"$(/bin/cat \"$root/exit-$1\")\"; fi\n",
+   "mode": "755"
+  },
+  {
+   "mkdir": "repo/sub/deeper"
+  },
+  {
+   "link": "alias",
+   "to": "repo"
+  },
+  {
+   "mkdir": "outside"
+  },
+  {
+   "write": "answers.json",
+   "text": "{\"describe\": {\"out\": \"{\\\"protocol\\\": {\\\"name\\\": \\\"workflow-orchestration\\\", \\\"version\\\": \\\"1.0\\\"}, \\\"workflow_release\\\": \\\"2.12.0\\\", \\\"operation\\\": \\\"describe\\\", \\\"ok\\\": true, \\\"result\\\": {\\\"workflow_release\\\": \\\"2.12.0\\\", \\\"protocol_version\\\": \\\"1.0\\\", \\\"supported_protocol_majors\\\": [1], \\\"supported_governing_versions\\\": [\\\"2.1\\\", \\\"2.2\\\"], \\\"capabilities\\\": {\\\"operations\\\": [\\\"operations\\\"], \\\"dispositions\\\": [\\\"dispositions\\\"], \\\"action_ids\\\": [\\\"action_ids\\\"], \\\"artifact_kinds\\\": [\\\"artifact_kinds\\\"], \\\"external_result_kinds\\\": [\\\"external_result_kinds\\\"], \\\"reserved_result_kinds\\\": [\\\"reserved_result_kinds\\\"], \\\"error_codes\\\": [\\\"error_codes\\\"]}}}\", \"exit\": 0}}"
+  }
+ ],
+ "calls": [
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "[1]"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "\"x\""
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "null"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "﻿{}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "hex": "7b22ff227d"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": null}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 2}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": \"1\"}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": false}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": [1]}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1.5}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": {\"a\": \"é'\"}}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": 27}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": null}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\"}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"\"}"
+    }
+   ]
+  },
+  {
+   "call": "managed.inspect",
+   "args": [
+    "$root/repo",
+    null
+   ],
+   "env": {},
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": [\"full\"]}"
+    }
+   ]
+  },
+  {
+   "call": "managed.installed_workflow_version",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "call": "managed.installed_workflow_version",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{"
+    }
+   ]
+  },
+  {
+   "call": "managed.installed_workflow_version",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "before": [
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "[1]"
+    }
+   ]
+  }
+ ]
+}

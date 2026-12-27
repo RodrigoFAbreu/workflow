@@ -1,0 +1,13 @@
+{
+  "setup": [
+    {"write": "repo/docs/real.json", "text": "{\"work_items\": {}}"}
+  ],
+  "calls": [
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"mkdir": "repo/docs/ai-workflow"}, {"link": "repo/docs/ai-workflow/WORKFLOW_STATE.json", "to": "../real.json"}, {"commit": "repo", "as": "link"}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [{"remove": "repo/docs/ai-workflow/WORKFLOW_STATE.json"}, {"commit": "repo", "as": "folder", "files": {"docs/ai-workflow/WORKFLOW_STATE.json/a": "{\"work_items\": {}}"}}]},
+    {"call": "_committed_state", "args": ["$root/repo", "HEAD"], "before": [["git", "repo", "rm", "-rq", "docs/ai-workflow"], {"commit": "repo", "as": "below", "files": {"docs/ai-workflow": "text"}}]},
+    {"call": "_committed_state", "args": ["$root/repo", "link"]},
+    {"call": "_committed_state", "args": ["$root/repo", "$folder^"]},
+    {"call": "uncommitted_implementation_state", "args": ["$root/repo", "wi-1", "IMPLEMENTING", {"CP1": {"status": "COMPLETE"}}]}
+  ]
+}

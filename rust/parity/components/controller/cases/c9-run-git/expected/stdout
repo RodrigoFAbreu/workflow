@@ -1,0 +1,26 @@
+== _run_git ["$root/repo", ["log", "--first-parent", "--format=%H"]]
+#json {"returncode":0,"stdout":"<one>\n<base>\n","stderr":""}
+   git ["-C", "<ROOT>/repo", "log", "--first-parent", "--format=%H"] stdin=b''
+== _run_git ["$root/repo", ["log", "--first-parent", "--format=%H", "--grep", "Workflow-Bundle-Generation-Record: wi-1/", "HEAD"]]
+#json {"returncode":0,"stdout":"<one>\n","stderr":""}
+   git ["-C", "<ROOT>/repo", "log", "--first-parent", "--format=%H", "--grep", "Workflow-Bundle-Generation-Record: wi-1/", "HEAD"] stdin=b''
+== _run_git ["$root/repo", ["log", "--first-parent", "--format=%H", "$base..$one"]]
+#json {"returncode":0,"stdout":"<one>\n","stderr":""}
+   git ["-C", "<ROOT>/repo", "log", "--first-parent", "--format=%H", "<base>..<one>"] stdin=b''
+== _run_git ["$root/repo", ["show", "--no-renames", "--name-only", "--format=", "$base"]]
+#json {"returncode":0,"stdout":"README.md\n","stderr":""}
+   git ["-C", "<ROOT>/repo", "show", "--no-renames", "--name-only", "--format=", "<base>"] stdin=b''
+== _run_git ["$root/repo", ["rev-parse", "--verify", "--quiet", "$one^{commit}"]]
+#json {"returncode":0,"stdout":"<one>\n","stderr":""}
+   git ["-C", "<ROOT>/repo", "rev-parse", "--verify", "--quiet", "<one>^{commit}"] stdin=b''
+== _run_git ["$root/repo", ["rev-parse", "--verify", "--quiet", "^{commit}"]]
+#json {"returncode":1,"stdout":"","stderr":""}
+   git ["-C", "<ROOT>/repo", "rev-parse", "--verify", "--quiet", "^{commit}"] stdin=b''
+== _run_git ["$root/repo", ["no-such-command"]]
+#json {"returncode":1,"stdout":"","stderr":"<stderr of git no-such-command>\n"}
+   git ["-C", "<ROOT>/repo", "no-such-command"] stdin=b''
+== _run_git ["$root/repo", ["log", "a\u0000b"]]
+#exception ValueError: embedded null byte
+== _run_git ["$root/repo", ["log"]]
+#json {"returncode":3,"stdout":"a\nb\nc","stderr":"d\n"}
+   git ["-C", "<ROOT>/repo", "log"] stdin=b''

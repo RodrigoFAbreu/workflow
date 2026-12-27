@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 
 use workflow_core::sys_access;
 
-use super::launcher::{first_that_starts, Report};
+use super::launcher::{first_that_starts, own_number, Report};
 use super::*;
 
 const SHORT: Duration = Duration::from_millis(20);
@@ -84,6 +84,25 @@ fn a_program_is_searched_like_popen_does() {
     }
     let direct = first_that_starts(OsStr::new("d/x"), None, |path| Ok(path.to_owned()));
     assert_eq!(direct.unwrap(), Path::new("d/x"));
+}
+
+#[test]
+fn the_own_number_is_the_one_that_proc_shows() {
+    let own = own_number(Path::new("/proc")).unwrap();
+    let name = format!("wp-own-number-{}", std::process::id());
+    let folder = std::env::temp_dir().join(name);
+    std::fs::create_dir(&folder).unwrap();
+    let missing = own_number(&folder).unwrap_err();
+    let shown = ["41", "41/task", "x"].map(|target| {
+        let link = folder.join("self");
+        let _ = std::fs::remove_file(&link);
+        std::os::unix::fs::symlink(target, &link).unwrap();
+        own_number(&folder).ok()
+    });
+    std::fs::remove_dir_all(&folder).unwrap();
+    assert!(Path::new("/proc").join(own.to_string()).exists());
+    assert_eq!(missing.raw_os_error(), None);
+    assert_eq!(shown, [Some(41), None, None]);
 }
 
 #[test]

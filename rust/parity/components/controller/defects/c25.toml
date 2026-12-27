@@ -1,0 +1,6 @@
+[[defect]]
+id = "DIV-CONTROLLER-UNKNOWN-LOCALE"
+kind = "divergence"
+description = "D-009, D-020: a `LANG` or `LC_CTYPE` that names a locale that is not installed. For Python that is the C locale, so it sets LC_CTYPE=C.UTF-8 for itself and its children. The port cannot ask the C library without unsafe code and passes the variables on as they are."
+link = "docs/rust-port/DECISIONS.md"
+cases = []

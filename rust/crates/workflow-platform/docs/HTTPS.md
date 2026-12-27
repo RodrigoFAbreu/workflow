@@ -127,7 +127,7 @@ URL, for callers whose own messages need it: redact before printing.
 
 ## Differences from Python
 
-On purpose, for safety:
+On purpose:
 
 | Python | Here |
 |---|---|

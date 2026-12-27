@@ -1,0 +1,56 @@
+{
+ "setup": [
+  {
+   "install": "repo",
+   "scripts": {
+    "scripts/workflow_protocol.py": "$fake"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "protocol.verify",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "answer": {
+    "out": "{\"protocol\": {\"name\": \"workflow-orchestration\", \"version\": \"1.0\"}, \"workflow_release\": \"2.12.0\", \"operation\": \"x\\ud800\", \"ok\": true, \"result\": {\"healthy\": true, \"checks\": [{\"id\": \"state_readable\", \"status\": \"pass\", \"detail\": \"read\"}, {\"id\": \"gate_policy\", \"status\": \"warn\", \"detail\": \"look\"}]}}",
+    "exit": 0
+   }
+  },
+  {
+   "call": "protocol.verify",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "answer": {
+    "out": "{\"protocol\": {\"name\": \"x\\ud800\", \"version\": \"1.0\"}, \"workflow_release\": \"2.12.0\", \"operation\": \"verify\", \"ok\": true, \"result\": {\"healthy\": true, \"checks\": [{\"id\": \"state_readable\", \"status\": \"pass\", \"detail\": \"read\"}, {\"id\": \"gate_policy\", \"status\": \"warn\", \"detail\": \"look\"}]}}",
+    "exit": 0
+   }
+  },
+  {
+   "call": "protocol.verify",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "answer": {
+    "out": "{\"protocol\": {\"name\": \"workflow-orchestration\", \"version\": \"1.0\"}, \"workflow_release\": \"2.12.0\", \"operation\": \"verify\", \"ok\": true, \"result\": {\"healthy\": true, \"checks\": [{\"id\": \"state_readable\", \"status\": \"pass\", \"detail\": \"read\"}, {\"id\": \"gate_policy\", \"status\": \"warn\", \"detail\": \"look\"}], \"more\": \"x\\ud800\"}}",
+    "exit": 0
+   }
+  },
+  {
+   "call": "protocol.verify",
+   "args": [
+    "$root/repo"
+   ],
+   "record": false,
+   "answer": {
+    "out": "{\"protocol\": {\"name\": \"workflow-orchestration\", \"version\": \"1.0\"}, \"workflow_release\": \"2.12.0\", \"operation\": \"verify\", \"ok\": true, \"result\": {\"healthy\": true, \"checks\": [{\"id\": \"state_readable\", \"status\": \"pass\", \"detail\": \"\\ud83d\\ude00\"}, {\"id\": \"gate_policy\", \"status\": \"warn\", \"detail\": \"look\"}]}}",
+    "exit": 0
+   }
+  }
+ ]
+}

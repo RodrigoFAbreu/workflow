@@ -174,7 +174,7 @@ fn call(args: &Args) -> Result<Outcome, BadRequest> {
     let custom = match option(args, "env") {
         None => None,
         Some(Value::Dict(items)) => {
-            let mut env = gitrepo::environ();
+            let mut env = gitrepo::git_environ(gitrepo::Work::Read);
             for (name, value) in items {
                 env.insert(name.into(), text(value)?.into());
             }

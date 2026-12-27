@@ -62,9 +62,9 @@ import signal
 import subprocess
 import sys
 import time
-import traceback
 from pathlib import Path
 
+import git_settings
 import gitops_wrappers as gitops
 import release_recorder
 
@@ -459,10 +459,13 @@ def start(scene, spec, command, stop=None):
     return done, release_recorder.read_log(log)
 
 
-def processes(entries, root):
+def processes(entries, root, command):
     out, last = [], {}
     for entry in entries:
-        env = " ".join([f"{k}={v}" for k, v in sorted(entry["env"].items())] + [f"-{k}" for k in entry["gone"]])
+        if entry["program"] == "git":
+            env = git_settings.line(entry)
+        else:
+            env = " ".join([f"{k}={v}" for k, v in sorted(entry["env"].items())] + [f"-{k}" for k in entry["gone"]])
         if env != last.get(entry["program"]):
             out.append(f"   env of {entry['program']}: {env or 'unchanged'}")
             last[entry["program"]] = env
@@ -489,7 +492,7 @@ def perform(scene, spec, command, out):
     tag, _, payload = done.stdout.partition(b"\n")
     out.append(tag.decode() + " " + gitops.readable(payload))
     if not spec.get("quiet"):
-        out += processes(entries, scene.root)
+        out += processes(entries, scene.root, command)
     changes = list(difflib.unified_diff(before, scene.state(), n=0, lineterm=""))[2:]
     out += ["   " + line for line in changes if not line.startswith("@@")]
 
@@ -507,7 +510,7 @@ def stopped(scene, spec, command, stop):
     done, entries = start(place, spec, command, stop)
     if done.returncode == 0:
         return place, None, [masked(done.stdout.decode("utf-8", "replace"), place.root)], []
-    last = processes(entries[-1:], place.root)[-1].strip()
+    last = processes(entries[-1:], place.root, command)[-1].strip()
     state = [masked(line, place.root) for line in place.state()]
     return place, last, [line for line in state if not line.startswith("tmp: ")], \
         [line for line in state if line.startswith("tmp: ")]
@@ -594,18 +597,9 @@ def main(argv, kind=Scene):
 
 
 def run_as_script(run, *args):
-    try:
-        sys.exit(run(*args))
-    except SystemExit as stop:
-        if isinstance(stop.code, str):
-            sys.stderr.write(f"SETUP-FAILED: {stop.code}\n")
-            sys.exit(gitops.FAILED)
-        raise
-    except Exception:
-        # A broken scene is no result, also when it breaks in the same way on both sides.
-        traceback.print_exc()
-        sys.stderr.write("SETUP-FAILED\n")
-        sys.exit(gitops.FAILED)
+    import scene_setup
+
+    scene_setup.run(run, *args)
 
 
 if __name__ == "__main__":

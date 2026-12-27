@@ -1,0 +1,28 @@
+{
+  "id": "c8-private-copy",
+  "kind": "cli",
+  "note": "A script run from its private copy: its files, environment, output and exit status, and what stays on a failure.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "contract_wrappers.MODULE"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/contract_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

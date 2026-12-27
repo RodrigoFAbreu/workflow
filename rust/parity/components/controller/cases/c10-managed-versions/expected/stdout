@@ -1,0 +1,116 @@
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.4.0', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.4.0","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.5.0', which is in the Controller's supported line '2.5' but has not been individually validated (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.5.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"unvalidated_release"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.6.1', which is in the Controller's supported line '2.6' but has not been individually validated (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.6.1","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"unvalidated_release"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.5.1\\n', which is in the Controller's supported line '2.5' but has not been individually validated (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.5.1\n","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"unvalidated_release"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.6.0\\n', which is in the Controller's supported line '2.6' but has not been individually validated (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.6.0\n","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"unvalidated_release"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '1.0.0', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"1.0.0","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '02.5.0', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"02.5.0","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow 'latest', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"latest","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.5', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.5","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.5.0.1', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.5.0.1","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow 'v2.5.0', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"v2.5.0","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow ' 2.5.0', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":" 2.5.0","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.5.0\\n\\n', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.5.0\n\n","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.7.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.7.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.7.0\\n', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.7.0\n","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '3.0.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"3.0.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '10.0.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"10.0.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '002.007.000', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"002.007.000","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '٢.٧.٠', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"٢.٧.٠","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '٢.٥.١', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"٢.٥.١","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.²7.0', which is outside the Controller's supported lines ['2.5', '2.6'] (validated releases: ['2.5.1', '2.6.0'])","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.²7.0","supported_workflow_lines":["2.5","2.6"],"reference_workflow_release":"2.5.1","reason":"outside_supported_line"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.999999999999999999999999999999999999999999999999999999999999.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.999999999999999999999999999999999999999999999999999999999999.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#exception ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() to increase the limit
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.7.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.7.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.7.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.7.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.7.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.7.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.7.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.7.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo
+== {"call": "managed.inspect", "args": ["$root/repo", null], "env": {"WORKFLOW_CONTROLLER_WORKFLOW_MANAGER": "$root/manager/wm"}, "record": false}
+#refusal {"class":"UnsupportedWorkflowVersionError","code":"UNSUPPORTED_WORKFLOW_VERSION","message":"<ROOT>/repo runs Workflow '2.7.0', which is newer than the Controller's supported lines ['2.5', '2.6'] and does not list scripts/workflow_protocol.py in its installation record, so it does not ship the orchestration protocol","evidence":{"root":"<ROOT>/repo","observed_workflow_version":"2.7.0","supported_workflow_lines":["2.5","2.6"],"validated_workflow_releases":["2.5.1","2.6.0"],"reference_workflow_release":"2.5.1","reason":"no_protocol"}}
+   ran manager verify <ROOT>/repo
+   ran manager status <ROOT>/repo

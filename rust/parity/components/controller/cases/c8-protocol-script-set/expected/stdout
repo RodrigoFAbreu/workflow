@@ -1,0 +1,76 @@
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json null
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json {"scripts/a.py":{"sha256":"x"}}
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json null
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json null
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json null
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json null
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json null
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record <ROOT>/repo/.workflow-manager/installation.json is not JSON (Expecting value: line 1 column 1 (char 0))","evidence":{"reason":"protocol_installation_unreadable","path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Expecting value: line 1 column 1 (char 0)"}}
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record <ROOT>/repo/.workflow-manager/installation.json is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))","evidence":{"reason":"protocol_installation_unreadable","path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}}
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record <ROOT>/repo/.workflow-manager/installation.json is not JSON (Extra data: line 1 column 17 (char 16))","evidence":{"reason":"protocol_installation_unreadable","path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Extra data: line 1 column 17 (char 16)"}}
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record <ROOT>/repo/.workflow-manager/installation.json is not JSON (Illegal trailing comma before end of object: line 2 column 2 (char 7))","evidence":{"reason":"protocol_installation_unreadable","path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Illegal trailing comma before end of object: line 2 column 2 (char 7)"}}
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record <ROOT>/repo/.workflow-manager/installation.json is not JSON (Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0))","evidence":{"reason":"protocol_installation_unreadable","path":"<ROOT>/repo/.workflow-manager/installation.json","error":"Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"}}
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json {"a":{"__float__":"nan"}}
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#json {"a":2}
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record <ROOT>/repo/.workflow-manager/installation.json cannot be read ('utf-8' codec can't decode byte 0xff in position 1: invalid start byte)","evidence":{"reason":"protocol_installation_unreadable","path":"<ROOT>/repo/.workflow-manager/installation.json","error":"'utf-8' codec can't decode byte 0xff in position 1: invalid start byte"}}
+== {"call": "protocol.managed_digests", "args": ["$root/repo"]}
+#json null
+== {"call": "protocol.read_managed", "args": ["$root/repo"]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record <ROOT>/repo/.workflow-manager/installation.json cannot be read ([Errno 21] Is a directory: '<ROOT>/repo/.workflow-manager/installation.json')","evidence":{"reason":"protocol_installation_unreadable","path":"<ROOT>/repo/.workflow-manager/installation.json","error":"[Errno 21] Is a directory: '<ROOT>/repo/.workflow-manager/installation.json'"}}
+== {"call": "protocol.read_managed", "args": ["$root/none"]}
+#json null
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/b.py": {}, "scripts/a.py": {"sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"}, "scripts/empty.py": 0}]}
+#json {"sources":{"scripts/a.py":"87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7","scripts/b.py":"0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f","scripts/empty.py":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"digests":{"scripts/a.py":"87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7","scripts/b.py":"0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f","scripts/empty.py":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/a.py": 0, "scripts/gone.py": 0}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/gone.py cannot be opened (No such file or directory); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/gone.py"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/link.py": 0}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/link.py cannot be opened (Too many levels of symbolic links); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/link.py"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/folder.py": 0}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/folder.py is not a regular file; nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/folder.py"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/locked.py": 0}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/locked.py cannot be opened (Permission denied); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/locked.py"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/b.py": 0, "scripts/a.py/x.py": 0}]}
+#json {"sources":{"scripts/b.py":"0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f"},"digests":{"scripts/b.py":"0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", null]}
+#json {"sources":{},"digests":{}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/workflow": {"sha256": "c54b6fd77bc699a17876ed9b46dcf770b66d0bd01380e25cd620ec82adf9c736"}}]}
+#json {"sources":{"scripts/workflow":"c54b6fd77bc699a17876ed9b46dcf770b66d0bd01380e25cd620ec82adf9c736"},"digests":{"scripts/workflow":"c54b6fd77bc699a17876ed9b46dcf770b66d0bd01380e25cd620ec82adf9c736"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/workflow": {"sha256": "0000000000000000000000000000000000000000000000000000000000000000"}}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/workflow differs from the installation record (record 0000000000000000000000000000000000000000000000000000000000000000, file c54b6fd77bc699a17876ed9b46dcf770b66d0bd01380e25cd620ec82adf9c736); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/workflow","recorded_sha256":"0000000000000000000000000000000000000000000000000000000000000000","observed_sha256":"c54b6fd77bc699a17876ed9b46dcf770b66d0bd01380e25cd620ec82adf9c736"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/workflow": {"sha256": "C54B6FD77BC699A17876ED9B46DCF770B66D0BD01380E25CD620EC82ADF9C736"}}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record has no valid sha256 for scripts/workflow; nothing was run","evidence":{"reason":"protocol_executable_record_invalid","path":"scripts/workflow"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/workflow": {"sha256": "c54b6fd77bc699a17876ed9b46dcf770b66d0bd01380e25cd620ec82adf9c736\n"}}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record has no valid sha256 for scripts/workflow; nothing was run","evidence":{"reason":"protocol_executable_record_invalid","path":"scripts/workflow"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/workflow": {"sha256": 5}}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record has no valid sha256 for scripts/workflow; nothing was run","evidence":{"reason":"protocol_executable_record_invalid","path":"scripts/workflow"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/workflow": {}}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record has no valid sha256 for scripts/workflow; nothing was run","evidence":{"reason":"protocol_executable_record_invalid","path":"scripts/workflow"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/workflow": null}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the installation record has no valid sha256 for scripts/workflow; nothing was run","evidence":{"reason":"protocol_executable_record_invalid","path":"scripts/workflow"}}
+== {"call": "protocol.script_set", "args": ["$root/repo", {"scripts/workflow": {"sha256": "0000000000000000000000000000000000000000000000000000000000000000"}, "scripts/a.py": 0}], "options": {"verify_record": false}}
+#json {"sources":{"scripts/a.py":"87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7","scripts/workflow":"c54b6fd77bc699a17876ed9b46dcf770b66d0bd01380e25cd620ec82adf9c736"},"digests":{"scripts/a.py":"87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7","scripts/workflow":"c54b6fd77bc699a17876ed9b46dcf770b66d0bd01380e25cd620ec82adf9c736"}}
+== {"call": "protocol.script_set", "args": ["$root/gone", {"scripts/a.py": 0}]}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/a.py cannot be opened (No such file or directory); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/a.py"}}
+== {"call": "protocol.managed_digests", "args": ["$root/repo"]}
+#json null
+== {"call": "protocol.managed_digests", "args": ["$root/other"]}
+#json {"scripts/a.py":"2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806"}
+== {"call": "protocol.managed_digests", "args": ["$root/other"]}
+#json null
+== {"call": "protocol.managed_digests", "args": ["$root/none"]}
+#json {}

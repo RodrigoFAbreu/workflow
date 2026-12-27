@@ -42,6 +42,8 @@ MEANING = {
     "mirrored": (True, "Rust tests or parity cases cover the class's scenarios (cited)"),
     "function-covered": (True, "every ported function the class uses has a parity case (cited)"),
     "exempt-candidate": (False, "it checks something the port does not replace; an exemption is the owner's decision"),
+    "exempt": (False, "the port does not replace what it checks; the owner exempted it (D-033)"),
+    "dropped": (False, "it tests only Workflow 2.5.1 or 2.6.0, whose support the owner dropped (D-031)"),
     NOT_PORTED: (False, "open: its slice has not landed, or left it for later"),
 }
 

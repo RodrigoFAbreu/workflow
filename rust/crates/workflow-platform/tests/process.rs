@@ -54,6 +54,8 @@ const TESTS: &[(&str, fn())] = tests![
     group_ids_that_are_refused,
     programs_that_cannot_start,
     a_session_without_a_free_descriptor,
+    a_session_where_proc_shows_other_process_numbers,
+    a_session_where_proc_does_not_show_the_process,
     a_program_found_in_the_path,
     a_session_exists_when_spawn_returns,
     nothing_of_the_launcher_leaks,
@@ -409,6 +411,22 @@ fn act(name: &str, args: &[&str]) -> ExitCode {
             assert_eq!(get().unwrap().unwrap(), b"hi");
             get().map(|_| ())
         }
+        ("sessions", [lock]) => {
+            let shown = fs::read_link("/proc/self").ok();
+            let shown = shown.map(|link| link.to_str() == Some(&*std_process::id().to_string()));
+            say(format!("own number: {shown:?}"));
+            match Command::new("echo").arg("ran").place(KILL).run(&interrupts) {
+                Ok(done) => say(text(&done.stdout)),
+                Err(e) => say(format!("{e}")),
+            }
+            let (lock, (read, write)) = (locked(lock), std::io::pipe().unwrap());
+            drop(write);
+            match handed(&Command::new("cat"), &read, Some(&lock)) {
+                Ok(mut child) => say(format!("{}", child.wait().unwrap())),
+                Err(e) => say(format!("{e}")),
+            }
+            Ok(())
+        }
         ("no-descriptor", []) => {
             let open: Vec<File> = std::iter::from_fn(|| File::open("/dev/null").ok()).collect();
             let started = Command::new("true").place(KILL).spawn(&interrupts);
@@ -734,6 +752,30 @@ fn programs_that_cannot_start() {
 fn a_session_without_a_free_descriptor() {
     let done = run(&sh("ulimit -n 64; exec \"$0\" act no-descriptor").arg(exe()));
     assert_eq!(text(&done.stdout), "Launcher Some(24)");
+}
+
+/// `act sessions` in a namespace of `kind`, where `script` starts it.
+fn sessions(kind: &str, script: &str) -> String {
+    let dir = Dir::new();
+    let words = [kind, "--fork", "sh", "-c", script];
+    let command = Command::new("unshare").args(words).arg(exe());
+    let done = run(&command.arg(dir.file("lock")));
+    assert_eq!(text(&done.stderr), "");
+    text(&done.stdout).to_owned()
+}
+
+/// A new PID namespace that still has the old `/proc`.
+fn a_session_where_proc_shows_other_process_numbers() {
+    let shown = sessions("--pid", "\"$0\" act sessions \"$1\"; exit $?");
+    assert_eq!(shown, "own number: Some(false)\nran\nexit status: 0");
+}
+
+fn a_session_where_proc_does_not_show_the_process() {
+    let script = "mount -t tmpfs none /proc && \"$0\" act sessions \"$1\"";
+    let refused = "the launcher: /proc does not show this process, and a program cannot get a \
+                   session of its own without that";
+    let shown = sessions("--mount", script);
+    assert_eq!(shown, format!("own number: None\n{refused}\n{refused}"));
 }
 
 fn a_program_found_in_the_path() {

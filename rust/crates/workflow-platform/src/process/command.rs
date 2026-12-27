@@ -184,9 +184,8 @@ impl Command {
             }
             Place::OwnSession(_) => {
                 let report = Report::new().map_err(of_the_launcher)?;
-                let child = self
-                    .start(report.command(&self.program))
-                    .map_err(|e| self.blame(e))?;
+                let command = report.command(&self.program).map_err(of_the_launcher)?;
+                let child = self.start(command).map_err(|e| self.blame(e))?;
                 match report.wait(child.pid())? {
                     Ok(()) => Ok(child),
                     Err(e) => {
@@ -214,7 +213,8 @@ impl Command {
         let pipe = streams.lock.and(Some(streams.input));
         let slot = streams.lock.unwrap_or(streams.input);
         let slot = slot.try_clone_to_owned().map_err(of_the_launcher)?;
-        let mut command = report.handover(&self.program, pipe);
+        let command = report.handover(&self.program, pipe);
+        let mut command = command.map_err(of_the_launcher)?;
         self.configure(&mut command);
         command
             .stdin(slot)

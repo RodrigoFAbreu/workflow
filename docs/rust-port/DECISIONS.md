@@ -106,6 +106,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
     - `DIV-UNWRITABLE-STDOUT` of the Manager: its fixture gives no such stdout. The Workflow's entry has a case.
     - `DIV-NO-PROC`: the harness cannot take `/proc` away.
     - `DIV-NO-RANDOM`: it needs a kernel or a filter that refuses `getrandom`.
+- Amendment (owner, 2026-12-27): The register does not yet name every difference; the rest is added after the switch.
 
 ## D-010: the state reader on a corrupt or non-UTF-8 state file, SUPERSEDED by D-011
 

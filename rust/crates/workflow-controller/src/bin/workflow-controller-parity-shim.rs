@@ -11,6 +11,7 @@ use std::process::ExitCode;
 use workflow_controller::parity_ops::respond;
 
 fn main() -> ExitCode {
+    workflow_platform::process::start_launcher_if_asked();
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {

@@ -1,0 +1,18 @@
+== _committed_state ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "HEAD"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "link"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "link:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== _committed_state ["$root/repo", "$folder^"]
+#json null
+   git ["-C", "<ROOT>/repo", "show", "<folder>^:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
+== uncommitted_implementation_state ["$root/repo", "wi-1", "IMPLEMENTING", {"CP1": {"status": "COMPLETE"}}]
+#json ["checkpoint 'CP1' is COMPLETE in the working tree's WORKFLOW_STATE.json, but its status in the state committed at HEAD is unreadable (WORKFLOW_STATE.json cannot be read at HEAD)"]
+   git ["-C", "<ROOT>/repo", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''

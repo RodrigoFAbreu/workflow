@@ -319,10 +319,11 @@ def perform(scene, spec, command, out):
     if spec.get("options"):
         out.append(f"   {json.dumps(spec['options'], ensure_ascii=False)}")
     out.append(tag.decode() + " " + readable(payload))
+    import git_settings  # the recording `git` runs this file alone
     last = None
     for line in log.read_text("utf-8").splitlines() if log.exists() else []:
         entry = json.loads(line)
-        env_line = " ".join([f"{k}={v}" for k, v in sorted(entry["env"].items())] + [f"-{k}" for k in entry["gone"]])
+        env_line = git_settings.line(entry)
         if env_line != last:
             out.append(f"   env {env_line}")
             last = env_line
@@ -356,10 +357,8 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main(sys.argv[1:]))
-    except SystemExit as stop:
-        if isinstance(stop.code, str):
-            sys.stderr.write(f"SETUP-FAILED: {stop.code}\n")
-            sys.exit(FAILED)
-        raise
+    if sys.argv[1:2] == ["--shim"]:
+        sys.exit(main(sys.argv[1:]))     # it stands for Git, whose exit code it gives
+    import scene_setup
+
+    scene_setup.run(main, sys.argv[1:])

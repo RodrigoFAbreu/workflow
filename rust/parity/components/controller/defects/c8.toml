@@ -1,0 +1,8 @@
+[[defect]]
+id = "DIV-CONTROLLER-PYTHON"
+kind = "divergence"
+description = "D-032: the scripts of a target, and the host check of the functional review, run with the python3 on PATH, not with the Controller's own interpreter. A run is refused when it is missing, older than 3.12, broken or part of the target repository or its worktrees."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c8-python-on-path"]
+
+# Not pinned by a case: a FIFO as the installation record is refused as "not a regular file" (tests/protocol.rs).
