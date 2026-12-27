@@ -2,12 +2,12 @@
 //! is not ported.
 
 use std::collections::{BTreeMap, HashSet};
-use std::fs::{self, DirBuilder, File};
-use std::io::Read;
+use std::fs::{self, DirBuilder};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
+use workflow_core::entropy::random_bytes;
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::conv::refuse_nul_path;
 use workflow_core::pyfmt::os::{self, str_units};
@@ -182,12 +182,9 @@ fn record_mode(record: &Value) -> u32 {
     }
 }
 
-/// `tempfile.gettempdir()`. When no folder is usable, the error has no number of the system.
+/// `tempfile.gettempdir()`
 pub(crate) fn gettempdir() -> std::result::Result<PathBuf, WorkflowError> {
-    temp::gettempdir().map_err(|error| match error.raw_os_error() {
-        Some(_) => os::oserror(&error, None, None),
-        None => WorkflowError::builtin("FileNotFoundError", format!("[Errno 2] {error}")),
-    })
+    temp::gettempdir().map_err(|error| os::oserror(&error, None, None))
 }
 
 /// `tempfile.mkdtemp(prefix=prefix, dir=dir)`
@@ -196,8 +193,7 @@ pub(crate) fn mkdtemp(prefix: &[u8], dir: &Path) -> std::result::Result<PathBuf,
     let failed = |error: &std::io::Error| os::oserror(error, None, None);
     for _ in 0..10_000 {
         let mut random = [0; 8];
-        let mut source = File::open("/dev/urandom").map_err(|e| failed(&e))?;
-        source.read_exact(&mut random).map_err(|e| failed(&e))?;
+        random_bytes(&mut random).map_err(|e| failed(&e))?;
         let random = random.map(|byte| CHARACTERS[usize::from(byte) % CHARACTERS.len()]);
         let name = std::ffi::OsString::from_vec([prefix, &random].concat());
         let path = dir.join(name);

@@ -412,10 +412,22 @@ fn without_proc_nothing_is_removed() {
     fs::create_dir_all(top.join("folder")).unwrap();
     fs::write(top.join("file"), "").unwrap();
     let before = snapshot(&top, false);
+    let (link, empty) = (base.join("link"), base.join("empty"));
+    symlink(&top, &link).unwrap();
+    fs::create_dir(&empty).unwrap();
+    rmtree_ignore_errors(&link);
     let error = with_no_proc(|| {
         rmtree_ignore_errors(&top);
+        rmtree_ignore_errors(&empty);
+        rmtree_ignore_errors(&base.join("absent"));
         rmtree(&top, Argument::PathObject).unwrap_err()
     });
+    let note = format!(
+        "temporary folders were left, because /proc/self/fd is not available: '{}'",
+        top.display()
+    );
+    assert_eq!((left_note(), left_note()), (Some(note), None));
+    assert!(!empty.exists());
     assert_eq!(
         (error.class(), error.message()),
         (
