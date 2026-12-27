@@ -1,0 +1,57 @@
+{
+  "id": "c22a-worker-text",
+  "kind": "function",
+  "note": "Worker messages, whitespace-preserving wrapping, hidden assistant blocks, raw lines and the presentation prefix.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"init","session_id":"s-1","model":"m-1","permissionMode":"auto"}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"init","permission_mode":"manual"}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"init","permissionMode":null,"permission_mode":"manual","model":{"b":1,"a":2}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"text","text":"Working on it."}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"text","text":"word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"text","text":" a\tb\r\n    🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖🤖 after--word  ends   "}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"text","text":"a\nb"}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"text","text":""},{"type":"text"},{"type":"text","text":null},{"type":"text","text":{"k":[1,true]}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"thinking","thinking":"secret plan","signature":"sig"}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"redacted_thinking","data":"opaque"}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"thinking","thinking":"secret plan"},{"type":"text","text":"visible"}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":"legacy text"}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":5}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":{}}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[4,{"type":3},{"type":"image"}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[7]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":"fallback"}}},
+      {"op":"line","source":"worker","object":{"type":"result","subtype":"success","is_error":false,"num_turns":3,"total_cost_usd":{"__float__":"0.25"},"duration_ms":1200}},
+      {"op":"line","source":"worker","object":{"session_id":"s","is_error":false,"total_cost_usd":{"__float__":"0.1"},"num_turns":2,"duration_ms":50,"subtype":"success"}},
+      {"op":"line","source":"worker","object":{"type":null,"session_id":null,"is_error":null}},
+      {"op":"line","source":"worker","object":{"type":"rate_limit_event"}},
+      {"op":"line","source":"worker","object":{"type":[]}},
+      {"op":"line","source":"worker","object":{"session_id":"s"}},
+      {"op":"line","source":"worker","object":{"type":"system","subtype":"obsolete"}},
+      {"op":"line","source":"stderr","line":"something went wrong"},
+      {"op":"line","source":"stderr","line":"oops"},
+      {"op":"line","source":"stderr","line":"{\"type\":\"result\"}"},
+      {"op":"line","source":"worker","line":"not json at all"},
+      {"op":"line","source":"worker","line":"[1, 2]"},
+      {"op":"line","source":"worker","line":"{\"unterminated\": "},
+      {"op":"line","source":"worker","line":"null"},
+      {"op":"line","source":"worker","line":"﻿{}"},
+      {"op":"line","source":"foreign","object":{"type":"test"}},
+      {"op":"notice","value":"heartbeat\nnext"},
+      {"op":"event","value":{"kind":"raw","line":"a\r\nb\n","source":"超長🐈source"}},
+      {"op":"event","value":{"kind":"raw","line":"no source"}},
+      {"op":"event","value":{"kind":"raw","line":"null source","source":null}},
+      {"op":"event","value":{"kind":"text"}},
+      {"op":"event","value":{"kind":[],"type":["non-string"]}}
+    ]
+  ]
+}

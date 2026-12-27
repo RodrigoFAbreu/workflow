@@ -10,12 +10,12 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 464 | 2894 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 482 | 2987 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 5 | 29 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 0 | 0 | it checks something the port does not replace; an exemption is the owner's decision |
 | `exempt` | 4 | 7 | the port does not replace what it checks; the owner exempted it (D-033) |
 | `dropped` | 63 | 381 | it tests only Workflow 2.5.1 or 2.6.0, whose support the owner dropped (D-031) |
-| `not-ported` | 803 | 3683 | open: its slice has not landed, or left it for later |
+| `not-ported` | 785 | 3590 | open: its slice has not landed, or left it for later |
 | Total | 1339 | 6994 | 151 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -695,21 +695,21 @@ in its own setting, so it needs its own verdict.
 | `test_observation_equivalence.py` | `RendererFailureTest` | 3 | 0 | `not-ported` |  |
 | `test_observe.py` | `AppendJsonlTest` | 4 | 0 | `mirrored` | the lines and the mode of an event log, a path that leads out, and a value that is no JSON `rust/parity/components/controller/cases/c21b-persist`, `rust/parity/components/controller/cases/c2-append-escape`, `rust/crates/workflow-controller/tests/job_record.rs` |
 | `test_observe.py` | `BestEffortTest` | 5 | 0 | `not-ported` |  |
-| `test_observe.py` | `ControllerLivenessTest` | 6 | 0 | `not-ported` |  |
-| `test_observe.py` | `FdSinkTest` | 3 | 0 | `not-ported` |  |
-| `test_observe.py` | `FollowJobTest` | 3 | 0 | `not-ported` |  |
-| `test_observe.py` | `FollowRunTest` | 9 | 0 | `not-ported` |  |
-| `test_observe.py` | `FollowSettingsTest` | 2 | 0 | `not-ported` |  |
-| `test_observe.py` | `HeartbeatTest` | 2 | 0 | `not-ported` |  |
-| `test_observe.py` | `JobActivityTest` | 15 | 0 | `not-ported` |  |
-| `test_observe.py` | `NormaliseRenderTest` | 15 | 0 | `not-ported` |  |
-| `test_observe.py` | `ParseAtTest` | 3 | 0 | `not-ported` |  |
-| `test_observe.py` | `PluralTest` | 1 | 0 | `not-ported` |  |
-| `test_observe.py` | `StatusJobSummaryTest` | 7 | 0 | `not-ported` |  |
-| `test_observe.py` | `StreamDiagnosisPresentationTest` | 3 | 0 | `not-ported` |  |
-| `test_observe.py` | `TailTest` | 3 | 0 | `not-ported` |  |
-| `test_observe.py` | `TrackedFollowTest` | 6 | 0 | `not-ported` |  |
-| `test_observe.py` | `TrackedRenderingTest` | 3 | 0 | `not-ported` |  |
+| `test_observe.py` | `ControllerLivenessTest` | 6 | 0 | `mirrored` | all six tests for Controller PID identity and liveness across process and host contexts `rust/parity/components/controller/cases/c22b-controller-liveness`, `rust/parity/components/controller/cases/c22b-missing-context` |
+| `test_observe.py` | `FdSinkTest` | 3 | 0 | `mirrored` | whole lines, a stalled pipe that keeps its reserve free, and a closed reader `rust/crates/workflow-controller/tests/observe.rs` |
+| `test_observe.py` | `FollowJobTest` | 3 | 0 | `mirrored` | a late last event, an old stream without a line end, and a job that its running Controller still owns `rust/parity/components/controller/cases/c22c-job-end` |
+| `test_observe.py` | `FollowRunTest` | 9 | 0 | `mirrored` | ended, live, interrupted and abandoned runs, the bound of the replay, a late last event, a stop, and the output as JSON `rust/crates/workflow-controller/tests/follow.rs`, `rust/parity/components/controller/cases/c22c-run-replay`, `rust/parity/components/controller/cases/c22c-run-live`, `rust/parity/components/controller/cases/c22c-run-records`, `rust/parity/components/controller/cases/c22c-run-interrupted` |
+| `test_observe.py` | `FollowSettingsTest` | 2 | 0 | `mirrored` | the interval of the heartbeat and the bound of the replay as parameters, with their defaults `rust/parity/components/controller/cases/c22c-heartbeat`, `rust/parity/components/controller/cases/c22c-run-replay` |
+| `test_observe.py` | `HeartbeatTest` | 2 | 0 | `mirrored` | the line about a silent worker and the one about its process group `rust/parity/components/controller/cases/c22c-heartbeat` |
+| `test_observe.py` | `JobActivityTest` | 15 | 0 | `mirrored` | what a job is doing in each state of its worker, with and without a Controller, and that asking changes nothing `rust/crates/workflow-controller/tests/follow.rs`, `rust/parity/components/controller/cases/c22c-activity-active`, `rust/parity/components/controller/cases/c22c-activity-waiting`, `rust/parity/components/controller/cases/c22c-activity-ending`, `rust/parity/components/controller/cases/c22c-activity-damaged`, `rust/parity/components/controller/cases/c22c-heartbeat` |
+| `test_observe.py` | `NormaliseRenderTest` | 15 | 0 | `mirrored` | all fifteen tests for normalized worker, job and run lines and their text and JSON rendering `rust/parity/components/controller/cases/c22a-job-events`, `rust/parity/components/controller/cases/c22a-malformed`, `rust/parity/components/controller/cases/c22a-run-clock`, `rust/parity/components/controller/cases/c22a-tools`, `rust/parity/components/controller/cases/c22a-worker-text` |
+| `test_observe.py` | `ParseAtTest` | 3 | 0 | `mirrored` | whole and fractional UTC timestamps, a worker stream timestamp and malformed forms `rust/parity/components/controller/cases/c22a-parse-time` |
+| `test_observe.py` | `PluralTest` | 1 | 0 | `mirrored` | singular and plural counts, including nouns ending in s `rust/parity/components/controller/cases/c22a-waiting` |
+| `test_observe.py` | `StatusJobSummaryTest` | 7 | 0 | `mirrored` | all seven tests for active and finished status summaries, protocol reconciliation, unknown times and recent job order `rust/parity/components/controller/cases/c22a-waiting`, `rust/parity/components/controller/cases/c22b-recent-jobs`, `rust/parity/components/controller/cases/c22b-summary` |
+| `test_observe.py` | `StreamDiagnosisPresentationTest` | 3 | 0 | `mirrored` | all three tests for the diagnosis selection and the text of anomalies and wakeups `rust/parity/components/controller/cases/c22a-diagnosis` |
+| `test_observe.py` | `TailTest` | 3 | 0 | `mirrored` | late creation, an incomplete trailing line and read-only access `rust/crates/workflow-controller/tests/observe.rs`, `rust/parity/components/controller/cases/c22a-tail` |
+| `test_observe.py` | `TrackedFollowTest` | 6 | 0 | `mirrored` | a job with a worker_state is followed over the end of its worker, with its own heartbeats, and the choice of a live one `rust/parity/components/controller/cases/c22c-job-tracked`, `rust/parity/components/controller/cases/c22c-heartbeat`, `rust/parity/components/controller/cases/c22b-discovery` |
+| `test_observe.py` | `TrackedRenderingTest` | 3 | 0 | `mirrored` | background task, command lifecycle, worker state and detached drain lines `rust/parity/components/controller/cases/c22a-job-events` |
 | `test_package_structure.py` | `DependencyGraphTest` | 2 | 0 | `not-ported` |  |
 | `test_package_structure.py` | `EagerLoadTest` | 2 | 0 | `not-ported` |  |
 | `test_package_structure.py` | `NoHotReloadOrUserOverrideTest` | 2 | 0 | `not-ported` |  |
@@ -1289,9 +1289,9 @@ in its own setting, so it needs its own verdict.
 | `test_worker.py` | `ChildReapingTest` | 3 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_supervision.rs` |
 | `test_worker.py` | `CmdlineFillTest` | 4 | 0 | `mirrored` | every test by its name over a made /proc `rust/crates/workflow-controller/src/worker/ownership/tests.rs`, `rust/crates/workflow-controller/src/worker/supervision/tests.rs`, `rust/parity/components/controller/cases/c13b-ownership-cmdline`, `rust/parity/components/controller/cases/c13c-supervise-owned` |
 | `test_worker.py` | `FailureTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
-| `test_worker.py` | `FollowerStartsNoProcessTest` | 1 | 0 | `not-ported` |  |
+| `test_worker.py` | `FollowerStartsNoProcessTest` | 1 | 0 | `mirrored` | a follow in a thread leaves no child and no trace of one `rust/crates/workflow-controller/tests/follow.rs`, `rust/parity/components/controller/cases/c22c-run-replay` |
 | `test_worker.py` | `ForeignBornTest` | 6 | 0 | `mirrored` | every test by its name, the walk and the pruning against Python, and a real orphan of our own session `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/crates/workflow-controller/tests/worker_children.rs`, `rust/parity/components/controller/cases/c13b-reaping-session` |
-| `test_worker.py` | `GoldenTranscriptTest` | 1 | 0 | `not-ported` |  |
+| `test_worker.py` | `GoldenTranscriptTest` | 1 | 0 | `mirrored` | the captured stream of the real program and the fields of its last event `rust/parity/components/controller/cases/c22c-stream-table`, `rust/parity/components/controller/cases/c22c-stream-fields` |
 | `test_worker.py` | `GroupDrainTest` | 7 | 0 | `mirrored` | six tests by their name with real launches; the drain by killpg and scripted drains against Python `rust/crates/workflow-controller/tests/worker_launch.rs`, `rust/parity/components/controller/cases/c13-killpg-form`, `rust/parity/components/controller/cases/c13c-supervise-drain` |
 | `test_worker.py` | `IdleReaperTest` | 3 | 0 | `mirrored` | every test by its name, the stop, and a real orphan that ends after its launch `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/crates/workflow-controller/tests/worker_children.rs` |
 | `test_worker.py` | `InterruptedTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
@@ -1310,7 +1310,7 @@ in its own setting, so it needs its own verdict.
 | `test_worker.py` | `ReapingSweepTest` | 7 | 0 | `mirrored` | every test by its name over a made /proc, sequences of sweeps against Python, and real orphans `rust/crates/workflow-controller/src/worker/reaping/tests.rs`, `rust/crates/workflow-controller/tests/worker_children.rs`, `rust/parity/components/controller/cases/c13b-reaping-sweep`, `rust/parity/components/controller/cases/c13b-reaping-identity`, `rust/parity/components/controller/cases/c13b-reaping-full-scan`, `rust/parity/components/controller/cases/c13b-reaping-launches` |
 | `test_worker.py` | `RouteArgvTest` | 8 | 0 | `not-ported` |  |
 | `test_worker.py` | `StreamFilesTest` | 4 | 0 | `mirrored` | three tests by their name with a real launch; the fourth tests the fake worker of the Python tests `rust/crates/workflow-controller/tests/worker_launch.rs` |
-| `test_worker.py` | `StreamParseTest` | 10 | 0 | `not-ported` |  |
+| `test_worker.py` | `StreamParseTest` | 10 | 0 | `mirrored` | every row of the table for a stream in print mode, and the fields of its last event `rust/parity/components/controller/cases/c22c-stream-table`, `rust/parity/components/controller/cases/c22c-stream-fields`, `rust/parity/components/controller/cases/c21b-blocks` |
 | `test_worker.py` | `SuccessTest` | 1 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |
 | `test_worker.py` | `SupervisionTest` | 9 | 0 | `mirrored` | every test by its name with a real launch; scripted streams, clocks and wakeups against Python `rust/crates/workflow-controller/tests/worker_supervision.rs`, `rust/parity/components/controller/cases/c13c-supervise-tasks`, `rust/parity/components/controller/cases/c13c-supervise-wakeups`, `rust/parity/components/controller/cases/c13c-supervise-anchor`, `rust/parity/components/controller/cases/c13c-supervise-times` |
 | `test_worker.py` | `TimeoutNoneTest` | 2 | 0 | `mirrored` | every test by its name with a real launch of a fake worker `rust/crates/workflow-controller/tests/worker_launch.rs` |

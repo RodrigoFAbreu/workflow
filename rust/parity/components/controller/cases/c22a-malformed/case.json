@@ -1,0 +1,41 @@
+{
+  "id": "c22a-malformed",
+  "kind": "function",
+  "note": "Malformed worker fields fall back to raw while retaining previous tool map updates. Spoofed event fields and invalid render inputs keep Python exceptions.",
+  "function": {
+    "python": "observe_wrappers.script",
+    "rust_op": "observe.script",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    1790386810,
+    "UTC0",
+    [
+      {"op":"line","source":"worker","object":{"type":"system","subtype":[]}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"text","text":"first"},{"type":{}}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","name":["bad"],"id":"bad","input":{}}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"bad","content":"retained","is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"t","content":[{"type":"text","text":42}],"is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":[],"content":"bad id","is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":{},"content":"bad id","is_error":false}]}}},
+      {"op":"line","source":"worker","object":{"type":"assistant","message":{"content":[{"type":"tool_use","input":{}}]}}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":[]}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":null,"event":{}}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_exited","remaining_pids":3}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_ended","tasks":true}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_ended","wakeups":5}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_ended","command_lifecycles":5}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"worker_drain_detached","remaining":5}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"completed","telemetry":{"results":1,"duration_api_ms":{"__float__":"nan"}}}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"completed","telemetry":{"results":1,"duration_api_ms":{"__float__":"inf"}}}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"finished","kind":"tool_result","source":["spoof"],"lines":[42,{"bad":true}],"more":[]}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"finished","kind":"tool_result","lines":true}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"finished","kind":"tool_result","lines":[42],"more":[1],"is_error":[1]}},
+      {"op":"line","source":"job","object":{"v":1,"seq":9,"at":"2026-01-01T00:00:00Z","job_id":"j1","event":"listed","kind":"background_task","task_ids":42}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":{"__float__":"nan"}}},
+      {"op":"line","source":"run","object":{"run_id":"r1","event":"usage_paused","waiting_until":{"__float__":"inf"}}}
+    ]
+  ]
+}

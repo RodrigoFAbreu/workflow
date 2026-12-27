@@ -1,0 +1,350 @@
+{
+  "id": "c22b-worker-liveness",
+  "kind": "function",
+  "note": "Worker verdicts use the recorded group and only fall back when proc cannot answer.",
+  "function": {
+    "python": "observe_records_wrappers.script",
+    "rust_op": "observe.records",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "epoch": 1767232800,
+      "now": "2026-01-01T02:00:00Z",
+      "context": {
+        "boot_id": "boot",
+        "pid_namespace": "namespace",
+        "hostname": "host",
+        "machine_id": "machine"
+      },
+      "own_namespace": [
+        "proc-fixture",
+        "proc-bad"
+      ]
+    },
+    [
+      {
+        "op": "worker_liveness",
+        "value": {}
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": null
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": []
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": false
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": true,
+            "pgid": true,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 1,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": true,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 99,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200103,
+            "pgid": 4200103,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200103,
+            "pgid": 4200103,
+            "start_ticks": null,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200106,
+            "pgid": 4200106,
+            "start_ticks": null,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200104,
+            "pgid": 4200104,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200110,
+            "pgid": 4200110,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": "old",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": "old",
+            "pid_namespace": "namespace",
+            "hostname": "elsewhere",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": null,
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "elsewhere",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": null,
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200110,
+            "pgid": 4200110,
+            "start_ticks": 90,
+            "boot_id": null,
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": null,
+            "pid_namespace": "namespace",
+            "hostname": null,
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200101,
+            "pgid": 4200101,
+            "start_ticks": 90,
+            "boot_id": null,
+            "pid_namespace": "elsewhere",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        }
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200107,
+            "pgid": 2147483647,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        },
+        "proc": "proc-bad"
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200107,
+            "pgid": 2147483648,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        },
+        "proc": "proc-bad"
+      },
+      {
+        "op": "worker_liveness",
+        "value": {
+          "worker_process": {
+            "pid": 4200107,
+            "pgid": 2147483647,
+            "start_ticks": 90,
+            "boot_id": "boot",
+            "pid_namespace": "namespace",
+            "hostname": "host",
+            "machine_id": "machine"
+          }
+        },
+        "proc": "proc-wrong"
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

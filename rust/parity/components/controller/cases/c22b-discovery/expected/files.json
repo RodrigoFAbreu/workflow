@@ -1,0 +1,217 @@
+{
+  "deleted": [],
+  "entries": {
+    "bad": {
+      "type": "dir"
+    },
+    "bad/jobs": {
+      "type": "dir"
+    },
+    "bad/jobs/a.json": {
+      "exec": false,
+      "sha256": "62179321926373a8180f43968c8b9d74de33e1637beb7bea2aa75bfd6221c503",
+      "type": "file"
+    },
+    "bad/jobs/z.json": {
+      "exec": false,
+      "sha256": "206978d93ca9bcfca4ad355265ca5246fffffdf7260f033b8ae97ea12b5ddc03",
+      "type": "file"
+    },
+    "orphan": {
+      "type": "dir"
+    },
+    "orphan/jobs": {
+      "target": "../runtime/jobs",
+      "type": "symlink"
+    },
+    "pending": {
+      "type": "dir"
+    },
+    "pending/jobs": {
+      "type": "dir"
+    },
+    "pending/jobs/j1.json": {
+      "exec": false,
+      "sha256": "375e063e71aec1e6dc5c7bef4edb3ebf04c41bda7cab613a955ef9c8ff8bd9b9",
+      "type": "file"
+    },
+    "precedence": {
+      "type": "dir"
+    },
+    "precedence/jobs": {
+      "target": "../bad/jobs",
+      "type": "symlink"
+    },
+    "precedence/runs": {
+      "target": "../runtime/runs",
+      "type": "symlink"
+    },
+    "proc-bad": {
+      "type": "dir"
+    },
+    "proc-bad/4200107": {
+      "type": "dir"
+    },
+    "proc-bad/4200107/stat": {
+      "type": "dir"
+    },
+    "proc-bad/4200107/stat/placeholder": {
+      "exec": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file"
+    },
+    "proc-empty": {
+      "type": "dir"
+    },
+    "proc-empty/placeholder": {
+      "exec": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file"
+    },
+    "proc-fixture": {
+      "type": "dir"
+    },
+    "proc-fixture/4200101": {
+      "type": "dir"
+    },
+    "proc-fixture/4200101/stat": {
+      "exec": false,
+      "sha256": "fb2adbe3b7373c5dd970fa3b2a01c6c6cc96d0b788c619540ea2e33aa8d63954",
+      "type": "file"
+    },
+    "proc-fixture/4200102": {
+      "type": "dir"
+    },
+    "proc-fixture/4200102/stat": {
+      "exec": false,
+      "sha256": "30ad9e0cd4db55076d5c290906008d484c22f17f97a9cbf0d2aa73df6d492a92",
+      "type": "file"
+    },
+    "proc-fixture/4200103": {
+      "type": "dir"
+    },
+    "proc-fixture/4200103/stat": {
+      "exec": false,
+      "sha256": "1373fb8ca306bb0df9d7385c4586b4560c59f10a64c5948f663e420683478221",
+      "type": "file"
+    },
+    "proc-fixture/4200104": {
+      "type": "dir"
+    },
+    "proc-fixture/4200104/stat": {
+      "exec": false,
+      "sha256": "92dbb62619b40c5f729afd77bc1130ca7cf1216954d9c9892dcefdab7cb24cdc",
+      "type": "file"
+    },
+    "proc-fixture/4200105": {
+      "type": "dir"
+    },
+    "proc-fixture/4200105/environ": {
+      "exec": false,
+      "sha256": "969850fb70918c7f82738b9b67758bf323f53efe440b71f52692d96a4a85f84d",
+      "type": "file"
+    },
+    "proc-fixture/4200105/stat": {
+      "exec": false,
+      "sha256": "a729546c8aa072da9797ec69cd2f2535a64a846aa173f77d37cac07a9b3844aa",
+      "type": "file"
+    },
+    "proc-unreadable": {
+      "exec": false,
+      "sha256": "3b2a43e3a5b13459006960eac2534b6a71bf7170ea998dc49b1990f23508a6d6",
+      "type": "file"
+    },
+    "proc-wrong": {
+      "type": "dir"
+    },
+    "proc-wrong/self": {
+      "target": "0",
+      "type": "symlink"
+    },
+    "runtime": {
+      "type": "dir"
+    },
+    "runtime/jobs": {
+      "type": "dir"
+    },
+    "runtime/jobs/01.json": {
+      "exec": false,
+      "sha256": "995d3c33a001d645ba81dfe618ec3b9fedf1a34d3d9720c6ce63e0d274243539",
+      "type": "file"
+    },
+    "runtime/jobs/02.json": {
+      "exec": false,
+      "sha256": "448cfb54bb11b03f6d8981a31d614945ea3b6ad645da21678950ff15c27d56a7",
+      "type": "file"
+    },
+    "runtime/jobs/03.json": {
+      "exec": false,
+      "sha256": "383406924ad5f72c68079174aa4a92a92b2b6305dac160335431d506592ea9a9",
+      "type": "file"
+    },
+    "runtime/jobs/04.json": {
+      "exec": false,
+      "sha256": "5e725a802d1472ab66249af2e1978f57d4c7ef6a29e5e8593b41f21c87328e27",
+      "type": "file"
+    },
+    "runtime/jobs/05.json": {
+      "exec": false,
+      "sha256": "68ab423051c14cc76f9dc99fccca57229a964299841a46d8c6bb1416a6435d50",
+      "type": "file"
+    },
+    "runtime/jobs/06.json": {
+      "exec": false,
+      "sha256": "0ab2edb66af507bde3b39ba09317478498daf8545afa58ed9b6d838e7beec38c",
+      "type": "file"
+    },
+    "runtime/runs": {
+      "type": "dir"
+    },
+    "runtime/runs/01.json": {
+      "exec": false,
+      "sha256": "90877b658c41f4f9d839baf5e876d95504c448200a2ec1a1e52b893c5bdc7efa",
+      "type": "file"
+    },
+    "runtime/runs/02.json": {
+      "exec": false,
+      "sha256": "9505f00c19ee1fa20e1993d897be61054a3b822c6b9f5562598bcc1617c9e17b",
+      "type": "file"
+    },
+    "runtime/runs/03.json": {
+      "exec": false,
+      "sha256": "375ca62c37673c108451a8c06293fd6fc91680fee96d7556745a3bb7774da19f",
+      "type": "file"
+    },
+    "runtime/runs/04.json": {
+      "exec": false,
+      "sha256": "b86076bc4a9e4889ed50059a22adfb1d2293194281b533f6f3b0c25752d12a8f",
+      "type": "file"
+    },
+    "runtime/runs/05.json": {
+      "exec": false,
+      "sha256": "7e064d7604e7f2c1647e37096a9dc19fea3d8692815ab6d437be183b209ce885",
+      "type": "file"
+    },
+    "runtime/runs/06.json": {
+      "exec": false,
+      "sha256": "6d4f601fbad29591ce028438d3bc89a3e6bbd18923588c1cb462215caa93c0e7",
+      "type": "file"
+    },
+    "runtime/runs/empty.json": {
+      "exec": false,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "type": "file"
+    },
+    "tracked": {
+      "type": "dir"
+    },
+    "tracked/jobs": {
+      "type": "dir"
+    },
+    "tracked/jobs/j1.json": {
+      "exec": false,
+      "sha256": "6d17d11668d3f6630c28f493a4336f5edd25d4c10891c1b060f198a56e98dff2",
+      "type": "file"
+    }
+  }
+}
