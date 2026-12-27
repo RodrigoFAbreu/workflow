@@ -1,0 +1,98 @@
+== jobnotify.scene: the process ends before the send
+#json, a list
+   ["note_run"]
+   ["job_record"]
+   ["end"]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+== jobnotify.scene: the recovery sends it
+#json, a list
+   ["recover_jobs", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      @@ -1,0 +2 @@
+      +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+== jobnotify.scene: a second recovery sends nothing
+#json, a list
+   ["recover_jobs"]
+== jobnotify.scene: the server has it, and the process ends before the outcome line
+#json, a list
+   ["note_run"]
+   ["job_record"]
+   ["end", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+== jobnotify.scene: the recovery sends the same key and body, and the server knows it
+#json, a list
+   ["recover_jobs", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      @@ -1,0 +2 @@
+      +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
+== jobnotify.scene: a second recovery sends nothing
+#json, a list
+   ["recover_jobs"]
+== jobnotify.scene: the same, and the server answers that the body differs
+#json, a list
+   ["note_run"]
+   ["job_record"]
+   ["end", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+== jobnotify.scene: the recovery takes the answer as known
+#json, a list
+   ["recover_jobs", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      @@ -1,0 +2 @@
+      +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 422", "event_type": "step_done", "http_status": 422, "idempotency_key": "wc-step_done-repo-job-1", "source": "server", "status": "duplicate"}
+== jobnotify.scene: a second recovery sends nothing
+#json, a list
+   ["recover_jobs"]
+== jobnotify.scene: the end comes between two notices
+#json, a list
+   ["note_run"]
+   ["job_record", {"key": "wc-step_done-repo-one", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
+   ["job_record"]
+   ["end", {"key": "wc-step_done-repo-two", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at MILESTONE_COMPLETE.\"}"}, {"key": "wc-milestone_accepted-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone accepted: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_accepted\", \"work_item\": \"wi-1\"}, \"message\": \"The milestone is complete.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-one", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-two", "status": "sent"}
+== jobnotify.scene: the recovery sends the one that has no outcome
+#json, a list
+   ["recover_jobs", {"key": "wc-milestone_accepted-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone accepted: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_accepted\", \"work_item\": \"wi-1\"}, \"message\": \"The milestone is complete.\"}"}]
+   600 runs/run-1/notifications.jsonl
+      @@ -3,0 +4 @@
+      +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_accepted", "http_status": 200, "idempotency_key": "wc-milestone_accepted-repo-wi-1", "status": "sent"}
+== jobnotify.scene: a second recovery sends nothing
+#json, a list
+   ["recover_jobs"]
+== jobnotify.scene: the end comes before the merge is told
+#json, a list
+   ["end"]
+== jobnotify.scene: the recovery of the merges sends it
+#json, a list
+   ["recover_merges", {"key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Pull request #5 merged: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-1\"}, \"message\": \"Pull request #5 of wi-1 was merged.\", \"link\": \"https://example.test/5\"}"}, {"key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone branch merged: wi-2\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-2\"}, \"message\": \"The milestone branch of wi-2 was merged.\"}"}]
+   600 runs/run-2/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "status": "sent"}
+== jobnotify.scene: as long as the binding is not closed out, it sends it again
+#json, a list
+   ["recover_merges", {"key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Pull request #5 merged: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-1\"}, \"message\": \"Pull request #5 of wi-1 was merged.\", \"link\": \"https://example.test/5\"}"}, {"key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone branch merged: wi-2\", \"context\": \"repo/wi-2\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"pr_merged\", \"work_item\": \"wi-2\"}, \"message\": \"The milestone branch of wi-2 was merged.\"}"}]
+   600 runs/run-3/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "pr_merged", "http_status": 200, "idempotency_key": "wc-pr_merged-repo-6424c2b3ae66952f2ae5de1c3e2485314097218761ab53899eb73c5afb102a7f", "status": "sent"}
+      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 422", "event_type": "pr_merged", "http_status": 422, "idempotency_key": "wc-pr_merged-repo-632d219eb590a04faeee7fb1ea7e74487a243313f0ed370f7d23383c82f017a0", "source": "server", "status": "duplicate"}
+== jobnotify.scene: an orchestrator's wait is lost
+#json, a list
+   ["note_run"]
+   ["job_record"]
+   ["end", {"key": "wc-orchestrator_wait-repo-31b6af207100399ab3e6dbb1a38268f901bce01b879835ca19326e3c02c1f646", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Waiting: no_progress_repeated (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"orchestrator_wait\", \"work_item\": \"wi-1\"}, \"message\": \"Record the review. Next: wc resume\"}"}]
+   600 runs/run-1/notifications.jsonl
+      {"at": "2026-10-12T00:00:00Z", "key_source": "made up", "status": "notifier_active", "url": "http://hub.invalid:1", "url_source": "made up"}
+== jobnotify.scene: and recovered
+#json, a list
+   ["recover_jobs", {"key": "wc-orchestrator_wait-repo-31b6af207100399ab3e6dbb1a38268f901bce01b879835ca19326e3c02c1f646", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Waiting: no_progress_repeated (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"orchestrator_wait\", \"work_item\": \"wi-1\"}, \"message\": \"Record the review. Next: wc resume\"}"}]
+   600 runs/run-1/notifications.jsonl
+      @@ -1,0 +2 @@
+      +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "orchestrator_wait", "http_status": 200, "idempotency_key": "wc-orchestrator_wait-repo-31b6af207100399ab3e6dbb1a38268f901bce01b879835ca19326e3c02c1f646", "status": "sent"}
+== jobnotify.scene: once
+#json, a list
+   ["recover_jobs"]

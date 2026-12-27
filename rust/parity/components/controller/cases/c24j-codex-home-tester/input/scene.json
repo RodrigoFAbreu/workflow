@@ -1,0 +1,52 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a tester",
+   "asks": "functional",
+   "outside": "test",
+   "role": "tester",
+   "look": "here=$PWD; cd op/codex; find . -type f | LC_ALL=C sort | while read -r one; do echo \"$(sed \"s|$here|ROOT|g\" \"$one\" | sha256sum) $one\"; done",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "functional-tester": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "automated": true
+   },
+   "codex": "{ echo \"given $PWD\"; env | LC_ALL=C sort | grep -v '^PWD=\\|^_=\\|^SHLVL=\\|^OLDPWD=\\|^GIT_\\|^WORKFLOW_' | sed 's/^/given /'; } >> \"$here/../work/log\"\n(cd \"$CODEX_HOME\" && find . -not -type d | LC_ALL=C sort | while read -r one; do\n  echo \"got $(stat -c %a \"$one\") $one\"; sed 's/^/got | /' \"$one\"; done; echo \"got the end\") >> \"$here/../work/log\"\nresults 'entry flow-1 passed; entry flow-2 passed'\necho \"All flows ran.\" > \"$say\"\n",
+   "files": {
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+     "schema_version": 1,
+     "active_work_item_id": null,
+     "work_items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       }
+      }
+     }
+    },
+    "op/codex/config.toml": "model = \"users-model\"\napproval_policy = \"on-request\"\nsandbox_mode = \"danger-full-access\"\nnotify = [\"$root/users-program\", \"notify\"]\ndeveloper_instructions = \"words of the user\"\n\n[mcp_servers.users]\ncommand = \"$root/users-program\"\nargs = [\"mcp\"]\n\n[[hooks.SessionStart]]\n[[hooks.SessionStart.hooks]]\ntype = \"command\"\ncommand = \"$root/users-program hook\"\n\n[features]\nhooks = true\n\n[shell_environment_policy.set]\nUSERS = \"variable\"\n\n[projects.\"$root/repo\"]\ntrust_level = \"trusted\"\n",
+    "op/codex/hooks.json": "{\"hooks\": {\"Stop\": [{\"hooks\": [{\"type\": \"command\", \"command\": \"$root/users-program stop\"}]}]}}\n",
+    "op/codex/AGENTS.md": "Words of the user.\n",
+    "op/codex/prompts/users.md": "A prompt of the user.\n",
+    "op/codex/rules/users.rules": "prefix_rule(pattern = [\"rm\"], decision = \"allow\")\n",
+    "op/codex/skills/users/SKILL.md": "---\nname: users\ndescription: of the user\n---\nA skill.\n",
+    "op/codex/history.jsonl": "{\"text\": \"of the user\"}\n"
+   }
+  }
+ ]
+}

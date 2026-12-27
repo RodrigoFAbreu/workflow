@@ -1,0 +1,15 @@
+{"common": {"job": "c21k-forecast", "call": "forecast"},
+ "runs": [
+{"note": "a run"},
+{"note": "the setting is off", "given": {"automated": false}},
+{"note": "the last test has no block", "history": [{"functional": "words"}]},
+{"note": "another gate", "given": {"answer": {"row": "38f"}}},
+{"note": "an unreadable checklist", "checklist": "# M\n"},
+{"note": "unchanged", "history": [{}]},
+{"note": "the bound", "history": [{"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}, {"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}, {"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}, {"functional": {"outcome": "findings", "head": "0000000000000000000000000000000000000000"}}]},
+{"note": "the last test has little", "history": [{"functional": {"head": null, "outcome": 7}}]},
+{"note": "kept sandboxes and refused lines", "files": {"repo/.gitignore": ".workflow-manager/\nbuild/\n*.pyc\n!keep\n", "rt/functional/b/ITEM": "wi-1", "rt/functional/a/ITEM": "wi-1", "rt/functional/c/ITEM": "wi-2", "rt/functional/d/other": "x"}},
+{"note": "no commit", "sh": "rm -rf repo/.git; git init -q -b main repo"},
+{"note": "no repository", "sh": "rm -rf repo/.git"},
+{"note": "records that nobody can read", "files": {"rt/jobs/a.json": "{", "rt/jobs/b.json": "[]", "rt/jobs/c.json": {"kind": "functional_test"}}}
+]}

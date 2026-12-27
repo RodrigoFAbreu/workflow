@@ -1,0 +1,26 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place live self"
+  ],
+  [
+   "start",
+   "$root/live",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked live self"
+  ],
+  [
+   "stops",
+   [
+    "reconcile",
+    "$root/live",
+    {}
+   ],
+   {}
+  ]
+ ]
+}

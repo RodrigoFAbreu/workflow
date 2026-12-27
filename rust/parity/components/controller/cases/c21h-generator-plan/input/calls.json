@@ -1,0 +1,276 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true)"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\necho out; echo err >&2; exit 3\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\nexit 1\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\necho only out; exit 9\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\necho '# x' >> scripts/workflow_state.py\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\necho x > scripts/late.py\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\necho done, but there is no new bundle\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\nrm .ai-review/wi-1/current/MANIFEST.md\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\npublish current; echo '{\"class\": \"no_progress\"}' > $top/answer.json\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\npublish current; echo '{\"class\": \"later\"}' > $top/answer.json\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); cat > s/do.sh <<'END'\npublish current; git checkout -q -b side\nEND\n"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); (cd s/m && echo x > scripts/foreign.py)"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); (cd s/m && echo '# x' >> scripts/prepare-ai-review.sh)"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); (cd s/m && rm scripts/prepare-ai-review.sh)"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); (cd s/m && chmod 644 scripts/prepare-ai-review.sh)"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); (cd s/m && echo x > ../outside.txt; ln -s ../outside.txt link.txt)"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); (cd s/m && sed 's/prepare-ai-review.sh/another.sh/' .workflow-manager/installation.json > ../new; cat ../new > .workflow-manager/installation.json)"
+  ],
+  [
+   "resolution",
+   "$root/s",
+   {
+    "outcome": "SUCCESS"
+   }
+  ],
+  [
+   "sh",
+   "cat s/ops.log; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"
+  ]
+ ]
+}

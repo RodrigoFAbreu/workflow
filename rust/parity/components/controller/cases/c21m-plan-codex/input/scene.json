@@ -1,0 +1,131 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a checkpoint",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the last review of the implementer",
+   "asks": "self-review",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement-self-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "a review",
+   "asks": "review-plan",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-plan": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "an apply",
+   "asks": "apply-implementation",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "apply-implementation-review": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "a chain",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "a branch is bound: only the entry of Claude has other tools",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high",
+       "fallback": [
+        {
+         "harness": "claude-code",
+         "model": "opus",
+         "effort": "high"
+        }
+       ]
+      }
+     }
+    },
+    "preflight": {
+     "proceed": {
+      "binding": {
+       "schema_version": 1,
+       "state": "BRANCH_BOUND",
+       "work_item_id": "wi-1",
+       "branch": "milestone/wi-1",
+       "trunk": "main",
+       "binding_generation": 1,
+       "repository": {
+        "forge_repository": "owner/name"
+       },
+       "bound_at": "2026-01-01T00:00:00Z"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

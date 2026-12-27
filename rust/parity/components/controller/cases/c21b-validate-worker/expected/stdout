@@ -1,0 +1,757 @@
+== jobrecord.validate: status
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')"}
+   {"raised": "TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')"}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome None is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": null}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": true, "case": 4, "reason": "declined_status_without_flag", "message": "job 'job-1' is DECLINED but selected_action.declined is False, not True", "evidence": {"job_id": "job-1", "status": "DECLINED", "declined": false}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: worker_outcome, planned
+#json, a list
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (None) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": null}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (True) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": true}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (False) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": false}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (0) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": 0}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (1) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": 1}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (2) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": 2}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (-1) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": -1}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (1.0) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (2.0) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (nan) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (1000000000000000000000000000000) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ('') -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": ""}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ('text') -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": "text"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ([]) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": []}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome (['x']) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ([[]]) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": [[]]}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ({}) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": {}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ({'a': 1}) -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": {"a": 1}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ('SUCCESS') -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": "SUCCESS"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ('FAILURE') -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": "FAILURE"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ('AMBIGUOUS') -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": "AMBIGUOUS"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ('INTERRUPTED') -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": "INTERRUPTED"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'PLANNED' but carries a worker_outcome ('success') -- PLANNED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "PLANNED", "worker_outcome": "success"}}
+   "valid"
+== jobrecord.validate: worker_outcome, launched
+#json, a list
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (None) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": null}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (True) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": true}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (False) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": false}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (0) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": 0}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (1) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": 1}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (2) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": 2}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (-1) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": -1}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (1.0) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (2.0) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (nan) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (1000000000000000000000000000000) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ('') -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": ""}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ('text') -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": "text"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ([]) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": []}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome (['x']) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ([[]]) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": [[]]}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ({}) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": {}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ({'a': 1}) -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": {"a": 1}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ('SUCCESS') -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": "SUCCESS"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ('FAILURE') -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": "FAILURE"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ('AMBIGUOUS') -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": "AMBIGUOUS"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ('INTERRUPTED') -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": "INTERRUPTED"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_present", "message": "job 'job-1' is 'LAUNCHED' but carries a worker_outcome ('success') -- LAUNCHED is written before the worker exists and never carries one", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_outcome": "success"}}
+   "valid"
+== jobrecord.validate: worker_outcome, completed
+#json, a list
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome None is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": null}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome True is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": true}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome False is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": false}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome 0 is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": 0}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome 1 is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": 1}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome 2 is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": 2}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome -1 is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": -1}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome 1.0 is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome 2.0 is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome nan is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome 1000000000000000000000000000000 is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome '' is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": ""}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome 'text' is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": "text"}}
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')"}
+   {"raised": "TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')"}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome 'success' is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": "success"}}
+   {"terminal": false, "case": 3, "reason": "worker_outcome_invalid", "message": "job 'job-1' is COMPLETED but its worker_outcome None is absent or outside ['AMBIGUOUS', 'FAILURE', 'INTERRUPTED', 'SUCCESS']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_outcome": null}}
+== jobrecord.validate: worker_outcome, finished
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: worker_state, planned
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: worker_state, launched
+#json, a list
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state True is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": true}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state True is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": true}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state False is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": false}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state False is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": false}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": 0}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": 0}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": 1}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": 1}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 2 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": 2}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 2 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": 2}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state -1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": -1}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state -1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": -1}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 1.0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 1.0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 2.0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 2.0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state nan is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state nan is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 1000000000000000000000000000000 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 1000000000000000000000000000000 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state '' is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": ""}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state '' is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": ""}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 'text' is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "text"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state 'text' is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "text"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state [] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": []}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state [] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": []}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state ['x'] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state ['x'] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state [[]] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": [[]]}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state [[]] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": [[]]}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state {} is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state {} is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state {'a': 1} is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {"a": 1}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'LAUNCHED' but its worker_state {'a': 1} is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": {"a": 1}}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'STARTING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "STARTING", "ending_offset": 3}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": 3}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'WAITING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "WAITING", "ending_offset": 3}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: worker_state, completed
+#json, a list
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state None is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state True is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": true}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state True is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": true}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state False is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": false}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state False is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": false}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": 0}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": 0}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": 1}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": 1}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 2 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": 2}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 2 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": 2}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state -1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": -1}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state -1 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": -1}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 1.0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 1.0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 2.0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 2.0 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state nan is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state nan is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 1000000000000000000000000000000 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 1000000000000000000000000000000 is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state '' is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": ""}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state '' is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": ""}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 'text' is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "text"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state 'text' is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "text"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state [] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": []}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state [] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": []}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state ['x'] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state ['x'] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state [[]] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": [[]]}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state [[]] is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": [[]]}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state {} is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state {} is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state {'a': 1} is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {"a": 1}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_invalid", "message": "job 'job-1' is 'COMPLETED' but its worker_state {'a': 1} is not one of ['STARTING', 'RUNNING', 'WAITING', 'ENDING', 'DRAINING', 'ENDED']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": {"a": 1}}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'STARTING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "STARTING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'STARTING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "STARTING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'RUNNING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "RUNNING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'RUNNING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "RUNNING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'WAITING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "WAITING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'WAITING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "WAITING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'ENDING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "ENDING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'ENDING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "ENDING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'DRAINING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "DRAINING"}}
+   {"terminal": false, "case": 3, "reason": "worker_state_not_ended", "message": "job 'job-1' is 'COMPLETED' but its worker_state is 'DRAINING' -- COMPLETED is written only after the worker ENDED", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": "DRAINING"}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'COMPLETED' but it carries ending_offset with worker_state None, not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "COMPLETED", "worker_state": null, "ending_offset": 10}}
+   "valid"
+== jobrecord.validate: worker_state, finished
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: ending_offset
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": true}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": false}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": 0}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": 1}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": 2}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": -1}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": ""}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": "text"}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": []}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": [[]]}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": {}}}
+   {"terminal": false, "case": 3, "reason": "ending_offset_before_ending", "message": "job 'job-1' is 'LAUNCHED' but it carries ending_offset with worker_state 'RUNNING', not one of ['DRAINING', 'ENDED', 'ENDING']", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "worker_state": "RUNNING", "ending_offset": {"a": 1}}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: wakeup_overdue_declared_at
+#json, a list
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at"]}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: command_lifecycle_overdue_declared_at
+#json, a list
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries command_lifecycle_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["command_lifecycle_overdue_declared_at"]}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+== jobrecord.validate: settled_wakeups
+#json, a list
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups None is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": null}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups None is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": null}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups True is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": true}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups False is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": false}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups 0 is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": 0}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups 1 is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": 1}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups 2 is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": 2}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups -1 is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": -1}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups 1.0 is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups 2.0 is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups nan is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups 1000000000000000000000000000000 is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups '' is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": ""}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups 'text' is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": "text"}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups [[]] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": [[]]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups {} is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": {}}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups {'a': 1} is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": {"a": 1}}}
+== jobrecord.validate: several facts
+#json, a list
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'COMPLETED' but it carries wakeup_overdue_declared_at, command_lifecycle_overdue_declared_at, settled_wakeups without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "COMPLETED", "facts": ["wakeup_overdue_declared_at", "command_lifecycle_overdue_declared_at", "settled_wakeups"]}}
+   {"terminal": false, "case": 3, "reason": "ending_fact_without_ending_offset", "message": "job 'job-1' is 'LAUNCHED' but it carries wakeup_overdue_declared_at without ending_offset -- they are flushed with ENDING", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "facts": ["wakeup_overdue_declared_at"]}}
+   "valid"
+== jobrecord.validate: command_uuid
+#json, a list
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (True)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": true}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (False)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": false}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (0)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": 0}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (1)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": 1}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (2)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": 2}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (-1)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": -1}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (1.0)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (2.0)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (nan)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (1000000000000000000000000000000)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid ('')", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": ""}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid ([])", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": []}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (['x'])", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid ([[]])", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": [[]]}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid ({})", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": {}}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid ({'a': 1})", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": {"a": 1}}}
+   {"terminal": false, "case": 3, "reason": "command_lifecycle_overdue_without_command_uuid", "message": "job 'job-1' is 'COMPLETED' but its command_lifecycle_overdue_declared_at names no command_uuid (None)", "evidence": {"job_id": "job-1", "status": "COMPLETED", "command_lifecycle_overdue_command_uuid": null}}
+   "valid"
+== jobrecord.validate: settled_wakeups
+#json, a list
+   "valid"
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups ['a', 'a'] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": ["a", "a"]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups ['a', ''] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": ["a", ""]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups ['a', 1] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": ["a", 1]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups [1, 1] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": [1, 1]}}
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups ['a', ['a']] is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": ["a", ["a"]]}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "settled_wakeups_invalid", "message": "job 'job-1' is 'COMPLETED' but its settled_wakeups 'ab' is not a list of distinct non-empty strings", "evidence": {"job_id": "job-1", "status": "COMPLETED", "settled_wakeups": "ab"}}
+== jobrecord.validate: usage_limit
+#json, a list
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": null}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": true}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": false}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": 0}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": 1}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": 2}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": -1}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": ""}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": "text"}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": []}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": [[]]}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"a": 1}}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": null}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": true}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": false}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": 0}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": 1}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": 2}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": -1}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": ""}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": "text"}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": []}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": [[]]}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": {}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'LAUNCHED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "LAUNCHED", "usage_limit": {"a": 1}}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": null}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": true}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": false}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": 0}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": 1}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": 2}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": -1}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": {"__float__": "nan"}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": ""}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": "text"}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": []}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": ["x"]}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": [[]]}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": {}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'COMPLETED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "COMPLETED", "usage_limit": {"a": 1}}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": null, "rate_limit_type": "five_hour", "window": null}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": true, "rate_limit_type": "five_hour", "window": null}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": false, "rate_limit_type": "five_hour", "window": null}}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": {"__float__": "nan"}, "rate_limit_type": "five_hour", "window": null}}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": "", "rate_limit_type": "five_hour", "window": null}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": "text", "rate_limit_type": "five_hour", "window": null}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": [], "rate_limit_type": "five_hour", "window": null}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": ["x"], "rate_limit_type": "five_hour", "window": null}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": [[]], "rate_limit_type": "five_hour", "window": null}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": {}, "rate_limit_type": "five_hour", "window": null}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": {"a": 1}, "rate_limit_type": "five_hour", "window": null}}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": true}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": false}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": 0}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": 1}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": 2}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": -1}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": {"__float__": "1.0"}}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": {"__float__": "2.0"}}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": {"__float__": "nan"}}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": 1000000000000000000000000000000}}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": []}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": ["x"]}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": [[]]}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": {}}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "rate_limit_type": {"a": 1}}}}
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": true}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": false}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": 0}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": 1}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": 2}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": -1}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": {"__float__": "1.0"}}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": {"__float__": "2.0"}}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": {"__float__": "nan"}}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": 1000000000000000000000000000000}}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": []}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": ["x"]}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": [[]]}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": {}}}}
+   {"terminal": false, "case": 3, "reason": "usage_limit_malformed", "message": "job 'job-1' is 'PLANNED' and carries a malformed usage_limit block", "evidence": {"job_id": "job-1", "status": "PLANNED", "usage_limit": {"resets_at": 1, "window": {"a": 1}}}}

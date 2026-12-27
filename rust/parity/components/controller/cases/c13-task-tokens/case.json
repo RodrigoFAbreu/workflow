@@ -1,0 +1,154 @@
+{
+  "id": "c13-task-tokens",
+  "kind": "function",
+  "note": "The pieces of a text: Unicode words, blanks, separators and what is taken off the ends.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "task_tokens",
+        [
+          "[work-item-id]"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "<work_item_id> [--stage plan|implementation]"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "/milestone-implement wi-1"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "please pre-approve-review-notes for later"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "an approve-reviewer and an accept-milestones list"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "see docs/ai-workflow/approve-review.md and ../approve-review for details"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          ""
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "   "
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "..."
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "Approve-Review /APPROVE-REVIEW"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "approve_review approve review approve‐review"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "... -- = ./a ../b name."
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "it's \"fine\" (really); done: yes, no! ok? [x] {y} <z> a|b c&d *e* #f @g $h"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "= = ="
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "a=b=c"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "x—y “quoted”"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "été 中文 ١٢ x² Ⅰ ª éa क्ष ‍ a‍b ‿ a‿b"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "a b c　de\u001cf\u001fg​h᠎i﻿j"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "😀a 𝐀b 𠀀c"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "/-_/-_a-/._ _._ .-/. /./a/./ -._a_.-"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "a\tb\u000bc\fd\re"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "_a_ __b__ -c- .d. /e/ .-f-. -.g.-"
+        ]
+      ],
+      [
+        "task_tokens",
+        [
+          "\u0000a\u0000"
+        ]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,99 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mv $item/plan-inputs ../out && ln -s ../../../out $item/plan-inputs)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; for one in s/out s/out.md s/hard.md; do test ! -e $one || find $one -type f | LC_ALL=C sort | xargs head -c 60; done"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mv $docs/PLAN.md ../out.md && ln -s ../../../out.md $docs/PLAN.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; for one in s/out s/out.md s/hard.md; do test ! -e $one || find $one -type f | LC_ALL=C sort | xargs head -c 60; done"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mv .ai-review ../out && ln -s ../out .ai-review)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; for one in s/out s/out.md s/hard.md; do test ! -e $one || find $one -type f | LC_ALL=C sort | xargs head -c 60; done"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && ln $docs/PLAN.md ../hard.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; for one in s/out s/out.md s/hard.md; do test ! -e $one || find $one -type f | LC_ALL=C sort | xargs head -c 60; done"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mv $item/current ../out && ln -s ../../../out $item/current)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; for one in s/out s/out.md s/hard.md; do test ! -e $one || find $one -type f | LC_ALL=C sort | xargs head -c 60; done"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && mv $docs ../out && ln -s ../../out $docs)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; for one in s/out s/out.md s/hard.md; do test ! -e $one || find $one -type f | LC_ALL=C sort | xargs head -c 60; done"
+  ]
+ ]
+}

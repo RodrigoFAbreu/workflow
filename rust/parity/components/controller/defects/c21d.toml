@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-NOTICE-LOG-SURROGATES"
+kind = "divergence"
+description = "D-006: a Rust text holds no lone surrogate. A line of an outcome log or of a binding's event log that has one is passed over like a torn line, where Python reads it. Python writes one into `notifier_active` when the path of the key file is not UTF-8: after a crash of that run its lost notices are not sent again. An outcome with one is not seen, so the notice is sent again, and the server drops the repeated key."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21d-log-surrogates"]
+
+[[defect]]
+id = "DIV-CONTROLLER-NOTICE-LOG-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. A deeper line of an outcome log or of a binding's event log is passed over like a torn line, where Python reads it. The Controller writes no such line."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21d-log-nesting"]

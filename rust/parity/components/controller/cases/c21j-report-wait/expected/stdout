@@ -1,0 +1,633 @@
+== report: no time to wait
+record
+   schema_version: 1
+   job_id: "job-1"
+   controller_generation: "gen-1"
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   controller_runtime: {"runtime_kind": "release", "version": "1.35.1", "source_kind": "snapshot", "source_commit": null, "tree_digest": null, "package_digest": null, "build_origin": null, "release_tag": null, "generation": "gen-1"}
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   kind: "pr_report"
+   pre_state: {"phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "governing_workflow_version": "2.2", "target_head": "1111111111111111111111111111111111111111", "state_revision": 4, "plan_revision": 3, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {}, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": null}
+   selected_action: {"kind": "pr_report", "command": "pr.report", "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"]}
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "pr_checks_pending: the pull request has checks pending and the Workflow's gate awaits ci_green; nothing is reported until they finish. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   handoff_pending: false
+   protocol: {"decision": {"row": "38f", "disposition": "external_gate", "action": {"id": "pr.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "alternatives": [], "satisfied_by": "pr_review_result", "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "head": "1111111111111111111111111111111111111111", "checkpoints": {}}, "reason": {"code": "awaiting_pr_fact", "remedy": null, "text": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet"}, "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_local": 1, "plan_external": 1}}, "policy": {"source": "policy.json", "digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic"}}, "envelope_digest": "8c050cde66e5340c01ac0d46d6f526eb9e243709ec00bc091af1e9ecf3ce2606", "action_id": "pr.review.external", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "decided_ns": 1767323045123456789, "reconcile": null}
+   pr_report: {"outcome": "pending", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854", "detail": "the pull request has checks pending and the Workflow's gate awaits ci_green; nothing is reported until they finish", "wait": {"checks_empty": false, "waited": false, "pending_seconds": null}, "result": null, "refusal": null}
+   created_at: "2026-01-02T03:04:09Z"
+   updated_at: "2026-01-02T03:04:09Z"
+   protocol_gate: {"row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "reason_code": "awaiting_pr_fact", "code": "pr_checks_pending"}
+   run_id: "run-1"
+   event_seq: 1
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+valid true
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "pending", "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854"}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: no checks yet, and the binding's last event
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "pr_checks_pending: the pull request has no checks reported and the Workflow's gate awaits ci_green; nothing is reported until they finish. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   pr_report: {"outcome": "pending", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294", "detail": "the pull request has no checks reported and the Workflow's gate awaits ci_green; nothing is reported until they finish", "wait": {"checks_empty": true, "waited": false, "pending_seconds": 68}, "result": null, "refusal": null}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, handoff_pending, protocol, created_at, updated_at, protocol_gate, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+valid true
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "pending", "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294"}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: an event from the future
+record
+   status: "GATE_BLOCKED"
+   pr_report: {"outcome": "pending", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294", "detail": "the pull request has no checks reported and the Workflow's gate awaits ci_green; nothing is reported until they finish", "wait": {"checks_empty": true, "waited": false, "pending_seconds": 0}, "result": null, "refusal": null}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, human_gate_pending, handoff_pending, protocol, created_at, updated_at, protocol_gate, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+valid true
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "pending", "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294"}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: an event without a time
+record
+   status: "GATE_BLOCKED"
+   pr_report: {"outcome": "pending", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294", "detail": "the pull request has no checks reported and the Workflow's gate awaits ci_green; nothing is reported until they finish", "wait": {"checks_empty": true, "waited": false, "pending_seconds": null}, "result": null, "refusal": null}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, human_gate_pending, handoff_pending, protocol, created_at, updated_at, protocol_gate, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+valid true
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "pending", "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294"}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: green after two waits
+record
+   status: "FINISHED"
+   human_gate_pending: null
+   pr_report: {"outcome": "reported", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "63224cce4158a0ab528ce9ada218c7b671b090596e93d301c4d01eb336190eb4", "detail": "reported", "wait": null, "result": {"pr_review": "pr_review", "slot": "pr_reported", "fact_id": "fact-1"}, "refusal": null}
+   created_at: "2026-01-02T03:04:10Z"
+   updated_at: "2026-01-02T03:04:10Z"
+   transition_verified: true
+   observed_phase_after: "ACCEPTED"
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, handoff_pending, protocol, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:05:48Z"]
+sleeps 10.0
+sleeps 10.0
+valid true
+notices ["step_done", null]
+seen "- launched=- process=- outcome=- accounting=- reserved=- events=0 verdict=false report=false"
+seen "- launched=- process=- outcome=- accounting=- reserved=- events=0 verdict=false report=true"
+seen "FINISHED launched=- process=- outcome=- accounting=- reserved=- events=0 verdict=false report=true"
+seen "FINISHED launched=- process=- outcome=- accounting=- reserved=- events=1 verdict=false report=true"
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:13Z", "event": "finished", "job_id": "job-1", "pr_report": {"outcome": "reported", "raw_sha256": "63224cce4158a0ab528ce9ada218c7b671b090596e93d301c4d01eb336190eb4"}, "seq": 1, "v": 1}
+file 644 jobs/job-1/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "2026-01-02T03:04:09Z",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "1111111111111111111111111111111111111111",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}]}]",
+       "raw_sha256": "63224cce4158a0ab528ce9ada218c7b671b090596e93d301c4d01eb336190eb4",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:job-1"
+   }
+   (no end of line)
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:14Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:12Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:15Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/job-1/pr-review-result.json", "--run-ref", "controller:job-1"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"2026-01-02T03:04:09Z\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"1111111111111111111111111111111111111111\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"[{\\\"number\\\": 12, \\\"state\\\": \\\"OPEN\\\", \\\"reviewDecision\\\": null, \\\"statusCheckRollup\\\": [{\\\"conclusion\\\": \\\"SUCCESS\\\", \\\"status\\\": \\\"COMPLETED\\\"}]}]\",\n    \"raw_sha256\": \"63224cce4158a0ab528ce9ada218c7b671b090596e93d301c4d01eb336190eb4\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:job-1\"\n}"}
+== report: the time is over
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "pr_checks_pending: the pull request has checks pending and the Workflow's gate awaits ci_green; nothing is reported until they finish. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   pr_report: {"outcome": "pending", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854", "detail": "the pull request has checks pending and the Workflow's gate awaits ci_green; nothing is reported until they finish", "wait": {"checks_empty": false, "waited": true, "pending_seconds": null}, "result": null, "refusal": null}
+   protocol_gate: {"row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "reason_code": "awaiting_pr_fact", "code": "pr_checks_pending"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, handoff_pending, protocol, created_at, updated_at, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:04:33Z"]
+sleeps 10.0
+sleeps 10.0
+sleeps 5.0
+valid true
+notices ["checks_wait", "lane_blocked"]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:13Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "pending", "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854"}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:14Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:12Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:15Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: the forge fails after a wait
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "pr_report_forge_unavailable: nothing was reported: the query could not be answered (gh pr list failed (exit 1)). The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   pr_report: {"outcome": "forge_unavailable", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": null, "detail": "gh pr list failed (exit 1)", "wait": null, "result": null, "refusal": null}
+   created_at: "2026-01-02T03:04:09Z"
+   updated_at: "2026-01-02T03:04:09Z"
+   protocol_gate: {"row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "reason_code": "awaiting_pr_fact", "code": "pr_report_forge_unavailable"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, handoff_pending, protocol, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:05:48Z"]
+sleeps 10.0
+valid true
+notices ["user_gate", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "forge_unavailable", "raw_sha256": null}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: unchanged after a wait
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "pr_report_unchanged: reported; the report changed nothing -- the pull request's state is as the Workflow already holds it. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   pr_report: {"outcome": "unchanged", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "63224cce4158a0ab528ce9ada218c7b671b090596e93d301c4d01eb336190eb4", "detail": "the query output equals what the last report sent", "wait": null, "result": null, "refusal": null}
+   protocol_gate: {"row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "reason_code": "awaiting_pr_fact", "code": "pr_report_unchanged"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, handoff_pending, protocol, created_at, updated_at, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:05:48Z"]
+sleeps 10.0
+valid true
+notices ["orchestrator_wait", "user_gate"]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "unchanged", "raw_sha256": "63224cce4158a0ab528ce9ada218c7b671b090596e93d301c4d01eb336190eb4"}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: a failed check is reported at once
+record
+   status: "FINISHED"
+   human_gate_pending: null
+   pr_report: {"outcome": "reported", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "b6800b544f3823da73348fe2468a0319054a3df17a64b79d0e1dc88be5f028e2", "detail": "reported", "wait": null, "result": {"pr_review": "pr_review", "slot": "pr_reported", "fact_id": "fact-1"}, "refusal": null}
+   transition_verified: true
+   observed_phase_after: "ACCEPTED"
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, handoff_pending, protocol, created_at, updated_at, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+valid true
+notices ["step_done", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "finished", "job_id": "job-1", "pr_report": {"outcome": "reported", "raw_sha256": "b6800b544f3823da73348fe2468a0319054a3df17a64b79d0e1dc88be5f028e2"}, "seq": 1, "v": 1}
+file 644 jobs/job-1/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "2026-01-02T03:04:08Z",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "1111111111111111111111111111111111111111",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"FAILURE\", \"status\": \"COMPLETED\"}, {\"status\": \"IN_PROGRESS\"}]}]",
+       "raw_sha256": "b6800b544f3823da73348fe2468a0319054a3df17a64b79d0e1dc88be5f028e2",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:job-1"
+   }
+   (no end of line)
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/job-1/pr-review-result.json", "--run-ref", "controller:job-1"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"2026-01-02T03:04:08Z\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"1111111111111111111111111111111111111111\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"[{\\\"number\\\": 12, \\\"state\\\": \\\"OPEN\\\", \\\"reviewDecision\\\": null, \\\"statusCheckRollup\\\": [{\\\"conclusion\\\": \\\"FAILURE\\\", \\\"status\\\": \\\"COMPLETED\\\"}, {\\\"status\\\": \\\"IN_PROGRESS\\\"}]}]\",\n    \"raw_sha256\": \"b6800b544f3823da73348fe2468a0319054a3df17a64b79d0e1dc88be5f028e2\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:job-1\"\n}"}
+== report: an objection is reported at once
+record
+   status: "FINISHED"
+   pr_report: {"outcome": "reported", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "56d96d68c19add36612225179607c333a5160c95b102ca657b471b6e8217e506", "detail": "reported", "wait": null, "result": {"pr_review": "pr_review", "slot": "pr_reported", "fact_id": "fact-1"}, "refusal": null}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, human_gate_pending, handoff_pending, protocol, created_at, updated_at, transition_verified, observed_phase_after, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+valid true
+notices ["step_done", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "finished", "job_id": "job-1", "pr_report": {"outcome": "reported", "raw_sha256": "56d96d68c19add36612225179607c333a5160c95b102ca657b471b6e8217e506"}, "seq": 1, "v": 1}
+file 644 jobs/job-1/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "2026-01-02T03:04:08Z",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "1111111111111111111111111111111111111111",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": \"CHANGES_REQUESTED\", \"statusCheckRollup\": [{\"status\": \"IN_PROGRESS\"}]}]",
+       "raw_sha256": "56d96d68c19add36612225179607c333a5160c95b102ca657b471b6e8217e506",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:job-1"
+   }
+   (no end of line)
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/job-1/pr-review-result.json", "--run-ref", "controller:job-1"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"2026-01-02T03:04:08Z\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"1111111111111111111111111111111111111111\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"[{\\\"number\\\": 12, \\\"state\\\": \\\"OPEN\\\", \\\"reviewDecision\\\": \\\"CHANGES_REQUESTED\\\", \\\"statusCheckRollup\\\": [{\\\"status\\\": \\\"IN_PROGRESS\\\"}]}]\",\n    \"raw_sha256\": \"56d96d68c19add36612225179607c333a5160c95b102ca657b471b6e8217e506\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:job-1\"\n}"}
+== report: the time is over, and the last event was long ago
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "pr_checks_pending: the pull request has checks pending and the Workflow's gate awaits ci_green; nothing is reported until they finish. The Workflow's gate: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   pr_report: {"outcome": "pending", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854", "detail": "the pull request has checks pending and the Workflow's gate awaits ci_green; nothing is reported until they finish", "wait": {"checks_empty": false, "waited": true, "pending_seconds": 86649}, "result": null, "refusal": null}
+   created_at: "2026-01-02T03:04:10Z"
+   updated_at: "2026-01-02T03:04:10Z"
+   protocol_gate: {"row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "reason_code": "awaiting_pr_fact", "code": "pr_checks_pending"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, handoff_pending, protocol, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:04:13Z"]
+sleeps 5.0
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:13Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "pending", "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854"}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:14Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:12Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:15Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: the time is over, and the last event was just now
+record
+   status: "GATE_BLOCKED"
+   pr_report: {"outcome": "pending", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854", "detail": "the pull request has checks pending and the Workflow's gate awaits ci_green; nothing is reported until they finish", "wait": {"checks_empty": false, "waited": true, "pending_seconds": 9}, "result": null, "refusal": null}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, selected_action, human_gate_pending, handoff_pending, protocol, created_at, updated_at, protocol_gate, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:04:13Z"]
+sleeps 5.0
+valid true
+notices ["checks_wait", "lane_blocked"]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:13Z", "event": "gate_blocked", "job_id": "job-1", "pr_report": {"outcome": "pending", "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854"}, "seq": 1, "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:14Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:12Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:15Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== report: no checks are reported at once, at row 38g
+record
+   selected_action: {"kind": "pr_report", "command": "pr.report", "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "evidence": ["protocol row 38g: awaiting_pr_fact (external_gate)"]}
+   status: "FINISHED"
+   human_gate_pending: null
+   protocol: {"decision": {"row": "38g", "disposition": "external_gate", "action": {"id": "pr.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "alternatives": [], "satisfied_by": "pr_review_result", "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "head": "1111111111111111111111111111111111111111", "checkpoints": {}}, "reason": {"code": "awaiting_pr_fact", "remedy": null, "text": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet"}, "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_local": 1, "plan_external": 1}}, "policy": {"source": "policy.json", "digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic"}}, "envelope_digest": "a2f16ed3c191ba2bb3f947b90e6fc1d9d65c9ccae987620c501ea47a3020a45e", "action_id": "pr.review.external", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "decided_ns": 1767323045123456789, "reconcile": null}
+   pr_report: {"outcome": "reported", "row": "38g", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294", "detail": "reported", "wait": null, "result": {"pr_review": "pr_review", "slot": "pr_reported", "fact_id": "fact-1"}, "refusal": null}
+   created_at: "2026-01-02T03:04:09Z"
+   updated_at: "2026-01-02T03:04:09Z"
+   transition_verified: true
+   observed_phase_after: "ACCEPTED"
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, handoff_pending, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+valid true
+notices ["step_done", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "finished", "job_id": "job-1", "pr_report": {"outcome": "reported", "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294"}, "seq": 1, "v": 1}
+file 644 jobs/job-1/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "2026-01-02T03:04:08Z",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "1111111111111111111111111111111111111111",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": []}]",
+       "raw_sha256": "b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:job-1"
+   }
+   (no end of line)
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/job-1/pr-review-result.json", "--run-ref", "controller:job-1"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"2026-01-02T03:04:08Z\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"1111111111111111111111111111111111111111\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"[{\\\"number\\\": 12, \\\"state\\\": \\\"OPEN\\\", \\\"reviewDecision\\\": null, \\\"statusCheckRollup\\\": []}]\",\n    \"raw_sha256\": \"b991dae327ecd016f838c0f7dd7e697e0712fbe3e3c1ff12d16ff70ff985f294\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:job-1\"\n}"}
+== report: the gate does not ask for green checks
+record
+   selected_action: {"kind": "pr_report", "command": "pr.report", "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_pr_fact: awaits a pull-request fact: approval: missing", "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"]}
+   status: "FINISHED"
+   protocol: {"decision": {"row": "38f", "disposition": "external_gate", "action": {"id": "pr.review.external", "arguments": {"work_item_id": "wi-1"}, "invocation": null, "worker": {"role": "external", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": []}, "alternatives": [], "satisfied_by": "pr_review_result", "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "head": "1111111111111111111111111111111111111111", "checkpoints": {}}, "reason": {"code": "awaiting_pr_fact", "remedy": null, "text": "awaits a pull-request fact: approval: missing"}, "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_local": 1, "plan_external": 1}}, "policy": {"source": "policy.json", "digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic"}}, "envelope_digest": "93b39275b226bb0d351c5508f0f055bba4c1ee3ac87f3e9c74d8e81d70131f34", "action_id": "pr.review.external", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "decided_ns": 1767323045123456789, "reconcile": null}
+   pr_report: {"outcome": "reported", "row": "38f", "queried_commit": "1111111111111111111111111111111111111111", "repository": "owner/name", "pull_request": 12, "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854", "detail": "reported", "wait": null, "result": {"pr_review": "pr_review", "slot": "pr_reported", "fact_id": "fact-1"}, "refusal": null}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, kind, pre_state, human_gate_pending, handoff_pending, created_at, updated_at, transition_verified, observed_phase_after, run_id, event_seq
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+valid true
+notices ["step_done", null]
+file 644 jobs/job-1.json
+   the record above
+file 600 jobs/job-1/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "event": "finished", "job_id": "job-1", "pr_report": {"outcome": "reported", "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854"}, "seq": 1, "v": 1}
+file 644 jobs/job-1/pr-review-result.json
+   {
+     "forge": {
+       "fetched_at": "2026-01-02T03:04:08Z",
+       "fetched_by": {
+         "name": "workflow-controller",
+         "version": "1.35.1"
+       },
+       "queried_commit": "1111111111111111111111111111111111111111",
+       "query": "pr-list-v1",
+       "raw": "[{\"number\": 12, \"state\": \"OPEN\", \"reviewDecision\": null, \"statusCheckRollup\": [{\"conclusion\": \"SUCCESS\", \"status\": \"COMPLETED\"}, {\"status\": \"IN_PROGRESS\"}]}]",
+       "raw_sha256": "750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854",
+       "repository": "owner/name",
+       "source": "github"
+     },
+     "run_ref": "controller:job-1"
+   }
+   (no end of line)
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["job-1"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "event": "job_started", "job_id": "job-1", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "job_ended", "job_id": "job-1", "run_id": "run-1", "seq": 3, "status": "FINISHED", "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "pr_review_result", "--input", "<ROOT>/rt/jobs/job-1/pr-review-result.json", "--run-ref", "controller:job-1"], "mode": "0o644", "input": "{\n  \"forge\": {\n    \"fetched_at\": \"2026-01-02T03:04:08Z\",\n    \"fetched_by\": {\n      \"name\": \"workflow-controller\",\n      \"version\": \"1.35.1\"\n    },\n    \"queried_commit\": \"1111111111111111111111111111111111111111\",\n    \"query\": \"pr-list-v1\",\n    \"raw\": \"[{\\\"number\\\": 12, \\\"state\\\": \\\"OPEN\\\", \\\"reviewDecision\\\": null, \\\"statusCheckRollup\\\": [{\\\"conclusion\\\": \\\"SUCCESS\\\", \\\"status\\\": \\\"COMPLETED\\\"}, {\\\"status\\\": \\\"IN_PROGRESS\\\"}]}]\",\n    \"raw_sha256\": \"750e0627ea6d9b0031fb05651f1306caccb6196111ac36f1581641511809f854\",\n    \"repository\": \"owner/name\",\n    \"source\": \"github\"\n  },\n  \"run_ref\": \"controller:job-1\"\n}"}
+== report: a Ctrl-C in the second wait
+wait_interrupted
+   ["interrupted while waiting at pr_checks_pending (the wait would have ended at 2026-01-02T03:05:48Z); the next step continues from the binding's last state", "pr_checks_pending", "2026-01-02T03:05:48Z"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+asked ["gh", "pr", "list", "--repo", "owner/name", "--state", "all", "--search", "1111111111111111111111111111111111111111", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]
+waits ["pr_checks_pending", "2026-01-02T03:05:48Z"]
+sleeps 10.0
+sleeps 10.0
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}

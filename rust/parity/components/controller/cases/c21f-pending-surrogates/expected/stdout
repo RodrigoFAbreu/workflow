@@ -1,0 +1,8 @@
+== jobscan.pending: the target's
+#json, a list
+   [[{"job_id": "a", "status": "PLANNED", "clearing_command": "workflow-controller resume <ROOT>/repo"}, "not yet reconciled"]]
+   {"raised": "PendingJobReconciliationError", "message": "refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job a (PLANNED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`", "evidence": {"pending_jobs": [{"job_id": "a", "status": "PLANNED", "clearing_command": "workflow-controller resume <ROOT>/repo"}]}}
+== jobscan.pending: another target's
+#json, a list
+   []
+   null

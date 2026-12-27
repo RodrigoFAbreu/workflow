@@ -1,0 +1,7 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "its worker runs", "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w"}, "protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}, "given": {"drift": "the installation has drifted"}},
+  {"note": "a worker of another machine", "records": {"a": {"base": "completed", "set": {"worker_process": {"json": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}}, "protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}, "given": {"drift": "the installation has drifted"}}
+ ]
+}

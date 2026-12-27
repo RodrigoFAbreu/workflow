@@ -1,0 +1,235 @@
+== run: one route
+held
+   provider: "claude"
+   window: "five_hour"
+   percent: 91.5
+   forecast: 8
+   resume_at: 1767330000
+   reason: "five_hour_pause"
+   waitable: true
+   resets_at: 1767329000
+   outstanding: false
+   preflight_events: ["branch_bound"]
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: a cap
+held
+   provider: "claude"
+   window: "five_hour"
+   percent: 91.5
+   forecast: 8
+   resume_at: null
+   reason: "cap"
+   waitable: false
+   resets_at: 1767329000
+   outstanding: false
+   preflight_events: ["branch_bound"]
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: the question fails
+raised
+   "ValueError: no budget"
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: both providers, the second one is free first
+held
+   provider: "codex"
+   window: "five_hour"
+   percent: 91.5
+   forecast: 8
+   resume_at: 1767320000.5
+   reason: "five_hour_pause"
+   waitable: true
+   resets_at: 1767329000
+   outstanding: false
+   preflight_events: ["branch_bound"]
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-chain", "effort": "config-chain", "harness": "config-chain"}}, "codex"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: both providers, the first one is a cap
+held
+   provider: "codex"
+   window: "five_hour"
+   percent: 91.5
+   forecast: 8
+   resume_at: 1767330000
+   reason: "five_hour_pause"
+   waitable: true
+   resets_at: 1767329000
+   outstanding: false
+   preflight_events: ["branch_bound"]
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-chain", "effort": "config-chain", "harness": "config-chain"}}, "codex"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: both providers are capped
+held
+   provider: "claude"
+   window: "five_hour"
+   percent: 91.5
+   forecast: 8
+   resume_at: null
+   reason: "cap"
+   waitable: false
+   resets_at: 1767329000
+   outstanding: false
+   preflight_events: ["branch_bound"]
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-chain", "effort": "config-chain", "harness": "config-chain"}}, "codex"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: a provider is asked once
+held
+   provider: "claude"
+   window: "five_hour"
+   percent: 91.5
+   forecast: 8
+   resume_at: 1767330000
+   reason: "five_hour_pause"
+   waitable: true
+   resets_at: 1767329000
+   outstanding: false
+   preflight_events: ["branch_bound"]
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-chain", "effort": "config-chain", "harness": "config-chain"}}, "codex"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: held and not available
+held
+   provider: "claude"
+   window: "five_hour"
+   percent: 91.5
+   forecast: 8
+   resume_at: 1767330000
+   reason: "five_hour_pause"
+   waitable: true
+   resets_at: 1767329000
+   outstanding: false
+   preflight_events: ["branch_bound"]
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}

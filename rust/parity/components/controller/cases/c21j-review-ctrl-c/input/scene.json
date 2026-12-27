@@ -1,0 +1,11 @@
+{"common": {"given": {"ctrl_c": true, "watch": true}},
+ "runs": [
+{"note": "while the bundle is asked for", "flow": {"resolve-artifact review_bundle": [{"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "at the last look at the gate", "flow": {"next-action": [{"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "at the state for the copy", "flow": {"next-action": [{}, {"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "while the program is checked", "files": {"bin/mcp": "kill -INT $PPID; sleep 30\n"}},
+{"note": "while the reviewer runs", "files": {"bin/run": "rollout 1 '{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"session_meta\", \"payload\": {\"id\": \"t1\", \"source\": \"exec\", \"originator\": \"codex_exec\"}}\n{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"token_count\", \"info\": {\"total_token_usage\": {\"input_tokens\": 9, \"output_tokens\": 2, \"total_tokens\": 11}}, \"rate_limits\": {\"primary\": {\"used_percent\": 14.0, \"window_minutes\": 300, \"resets_at\": 1900000000}, \"secondary\": {\"used_percent\": 3.0, \"window_minutes\": 10080, \"resets_at\": 1900500000}}}}\n{\"timestamp\": \"2026-10-15T08:00:01Z\", \"type\": \"event_msg\", \"payload\": {\"type\": \"task_complete\", \"last_agent_message\": null}}'\nkill -INT $PPID; sleep 30\n"}},
+{"note": "at the state after the run", "flow": {"next-action": [{}, {}, {"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "at the state before the verdict is given", "flow": {"next-action": [{}, {}, {}, {"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "while the Workflow has the verdict", "flow": {"record-external-result": [{"sh": "kill -INT $1; sleep 30"}]}}
+]}

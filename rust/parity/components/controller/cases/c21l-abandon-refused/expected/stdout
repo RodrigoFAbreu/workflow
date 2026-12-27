@@ -1,0 +1,82 @@
+== FINISHED
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FINISHED) -- it is history, not a pending job
+   job_id: "a"
+   status: "FINISHED"
+== FAILED
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FAILED) -- it is history, not a pending job
+   job_id: "a"
+   status: "FAILED"
+== GATE_BLOCKED
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (GATE_BLOCKED) -- it is history, not a pending job
+   job_id: "a"
+   status: "GATE_BLOCKED"
+== INTERRUPTED
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (INTERRUPTED) -- it is history, not a pending job
+   job_id: "a"
+   status: "INTERRUPTED"
+== INCOMPLETE
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (INCOMPLETE) -- it is history, not a pending job
+   job_id: "a"
+   status: "INCOMPLETE"
+== DECLINED
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (DECLINED) -- it is history, not a pending job
+   job_id: "a"
+   status: "DECLINED"
+== HANDOFF_PENDING
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (HANDOFF_PENDING) -- it is history, not a pending job
+   job_id: "a"
+   status: "HANDOFF_PENDING"
+== a final review
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (INTERRUPTED) -- it is history, not a pending job
+   job_id: "a"
+   status: "INTERRUPTED"
+== a final test
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FAILED) -- it is history, not a pending job
+   job_id: "a"
+   status: "FAILED"
+== another target
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target '<ROOT>/other', not <ROOT>/repo
+   job_id: "a"
+   target_repo: "<ROOT>/other"
+== a review of another target
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target '<ROOT>/other', not <ROOT>/repo
+   job_id: "a"
+   target_repo: "<ROOT>/other"
+== no target
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+== a list as target
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target ["it's"], not <ROOT>/repo
+   job_id: "a"
+   target_repo: ["it's"]
+== a newer Controller
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a was written by Controller generation 6, newer than this one (5); it is left untouched, and `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "a"
+   record_generation: 6
+   running_generation: 5
+== a newer Controller, another format
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a was written by Controller generation 6, newer than this one (5); it is left untouched, and `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "a"
+   record_generation: 6
+   running_generation: 5
+== a newer Controller, a final record
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a was written by Controller generation 6, newer than this one (5); it is left untouched, and `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "a"
+   record_generation: 6
+   running_generation: 5
+== a newer Controller, another target
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a was written by Controller generation 6, newer than this one (5); it is left untouched, and `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "a"
+   record_generation: 6
+   running_generation: 5
+== a newer Controller, a version
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a was written by Controller generation 6, newer than this one (5); it is left untouched, and `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "a"
+   record_generation: 6
+   running_generation: 5
+== no right to read
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: <ROOT>/rt/jobs/a.json cannot be read ([Errno 13] Permission denied: '<ROOT>/rt/jobs/a.json'), so its bytes cannot be set aside under jobs/abandoned/ -- make <ROOT>/rt/jobs/a.json readable again, or remove it by hand
+   job_id: "a"
+   error: "[Errno 13] Permission denied: '<ROOT>/rt/jobs/a.json'"
+   clearing_command: "make <ROOT>/rt/jobs/a.json readable again, or remove it by hand"

@@ -1,0 +1,135 @@
+== jobscan.holds: by the tag
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194600 (server --port 1). Wait for them, or end them (`kill 4194600`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}]}, [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}], true]
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194600 (server --port 1). Wait for them, or end them (`kill 4194600`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}]}, [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}], true]
+   [null, [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}], true]
+== jobscan.holds: by one of two tags
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194800 (generate it). Wait for them, or end them (`kill 4194800`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}]}, [{"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}], true]
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194800 (generate it). Wait for them, or end them (`kill 4194800`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}]}, [{"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}], true]
+== jobscan.holds: by the group of a worker whose own number is reused
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 2 process(es) it owns are still running: pid 4194400 (other), pid 4194401 (make all). Wait for them, or end them (`kill 4194400 4194401`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194400, "start_ticks": 999, "source": "group", "cmdline": "other"}, {"pid": 4194401, "start_ticks": 300, "source": "group", "cmdline": "make all"}]}, [{"pid": 4194400, "start_ticks": 999, "source": "group", "cmdline": "other"}, {"pid": 4194401, "start_ticks": 300, "source": "group", "cmdline": "make all"}], true]
+== jobscan.holds: by the record
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194700 (sleep 9). Wait for them, or end them (`kill 4194700`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194700, "start_ticks": 500, "source": "tag", "cmdline": "sleep 9"}]}, [{"pid": 4194700, "start_ticks": 500, "source": "tag", "cmdline": "sleep 9"}], true]
+== jobscan.holds: the record names a number in use again
+#json, a list
+   [null, [], true]
+== jobscan.holds: recorded entries of any type
+#json, a list
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194700 (7). Wait for them, or end them (`kill 4194700`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194700, "start_ticks": 500, "source": "recorded", "cmdline": 7}]}, [{"pid": 4194700, "start_ticks": 500, "source": "recorded", "cmdline": 7}], true]
+== jobscan.holds: a daemon
+#json, a list
+   [null, [], true]
+   [null, [], true]
+== jobscan.holds: no command line
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194600 (command line unreadable). Wait for them, or end them (`kill 4194600`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": ""}]}, [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": ""}], true]
+== jobscan.holds: a zombie
+#json, a list
+   [null, [], true]
+== jobscan.holds: several
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 3 process(es) it owns are still running: pid 4194599 (a), pid 4194600 (server --port 1), pid 4194601 (b). Wait for them, or end them (`kill 4194599 4194600 4194601`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194599, "start_ticks": 399, "source": "tag", "cmdline": "a"}, {"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}, {"pid": 4194601, "start_ticks": 401, "source": "tag", "cmdline": "b"}]}, [{"pid": 4194599, "start_ticks": 399, "source": "tag", "cmdline": "a"}, {"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}, {"pid": 4194601, "start_ticks": 401, "source": "tag", "cmdline": "b"}], true]
+== jobscan.holds: the anchor is no work
+#json, a list
+   [null, [], true]
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194500 (anchor). Wait for them, or end them (`kill 4194500`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194500, "start_ticks": 200, "source": "tag", "cmdline": "anchor"}]}, [{"pid": 4194500, "start_ticks": 200, "source": "tag", "cmdline": "anchor"}], true]
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194500 (anchor). Wait for them, or end them (`kill 4194500`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194500, "start_ticks": 200, "source": "tag", "cmdline": "anchor"}]}, [{"pid": 4194500, "start_ticks": 200, "source": "tag", "cmdline": "anchor"}], true]
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194500 (anchor). Wait for them, or end them (`kill 4194500`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194500, "start_ticks": 200, "source": "tag", "cmdline": "anchor"}]}, [{"pid": 4194500, "start_ticks": 200, "source": "tag", "cmdline": "anchor"}], true]
+== jobscan.holds: the tag has another type
+#json, a list
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+== jobscan.holds: the run of a generator
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194800 (generate it). Wait for them, or end them (`kill 4194800`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}]}, [{"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}], true]
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194800 (generate it). Wait for them, or end them (`kill 4194800`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}]}, [{"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}], true]
+   [null, [], true]
+== jobscan.holds: the run of a generator beside other work
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 2 process(es) it owns are still running: pid 4194600 (server --port 1), pid 4194800 (generate it). Wait for them, or end them (`kill 4194600 4194800`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}, {"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}]}, [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}, {"pid": 4194800, "start_ticks": 600, "source": "tag", "cmdline": "generate it"}], true]
+== jobscan.holds: a process of both
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194600 (server --port 1). Wait for them, or end them (`kill 4194600`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}]}, [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}], true]
+== jobscan.holds: the block of the generator has another type
+#json, a list
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+   [null, [], true]
+== jobscan.holds: a stat that cannot be read
+#json, a list
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [null, [], false]
+== jobscan.holds: a stat that cannot be read beside other work
+#json, a list
+   [{"outcome": "owned_work_active", "reason": "Job job-1's worker has ended, but 1 process(es) it owns are still running: pid 4194600 (server --port 1). Wait for them, or end them (`kill 4194600`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}]}, [{"pid": 4194600, "start_ticks": 400, "source": "tag", "cmdline": "server --port 1"}], false]
+== jobscan.holds: an environment that cannot be read
+#json, a list
+   [null, [], true]
+== jobscan.holds: /proc cannot be listed
+#json, a list
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+== jobscan.holds: /proc cannot be listed, a generator too
+#json, a list
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]

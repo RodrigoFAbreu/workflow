@@ -1,0 +1,3052 @@
+{
+  "setup": [
+    {
+      "write": "one/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"only\",\"job_id\":\"only\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"state\"}}},\"worker\":{\"result_excerpt\":\"first refusal\"}}"
+    },
+    {
+      "write": "both/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"old\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":\"earlier\",\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"in between\"}}}}"
+    },
+    {
+      "write": "both/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"new\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":\"in between\",\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"state\"}}},\"worker\":{\"result_excerpt\":\"unmet: distinct_reviewer_models\"}}"
+    },
+    {
+      "write": "moved/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"previous\"}}}}"
+    },
+    {
+      "write": "moved/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":\"previous\",\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"moved\"}}},\"worker\":{\"result_excerpt\":\"old refusal\"}}"
+    },
+    {
+      "write": "gap/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"before\"}}}}"
+    },
+    {
+      "write": "gap/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":\"after\",\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"state\"}}},\"worker\":{\"result_excerpt\":\"after move\"}}"
+    },
+    {
+      "write": "missing/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "missing/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "failed/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "failed/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FAILED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "failed/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}},\"worker\":{\"result_excerpt\":\"after failed\"}}"
+    },
+    {
+      "write": "interrupted/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "interrupted/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"INTERRUPTED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "interrupted/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "pending/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "pending/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"LAUNCHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "pending/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "unreconciled/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "unreconciled/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":null,\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "unreconciled/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "progress/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "progress/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-progress/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-progress/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-progress/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-gate/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-gate/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"gate_reached\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-gate/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-unknown/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-unknown/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"future-class\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "reset-unknown/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "latest-gate/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "latest-gate/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"gate_reached\",\"to\":{\"state_identity\":null}}},\"worker\":{\"result_excerpt\":\"gate\"}}"
+    },
+    {
+      "write": "foreign/jobs/0.json",
+      "text": "{\"target_repo\":\"/elsewhere\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "foreign/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"other\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "foreign/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.satisfy\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "foreign/jobs/3.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"4\",\"job_id\":\"4\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "pair/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":\"old-state\",\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "pair/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.satisfy\",\"state_identity\":null,\"reconcile\":{\"class\":\"progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "pair/jobs/2.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"3\",\"job_id\":\"3\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":\"state\",\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "same-second/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"same\",\"job_id\":\"zz\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"start\"}},\"decided_ns\":1}}"
+    },
+    {
+      "write": "same-second/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"same\",\"job_id\":\"aa\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":\"start\",\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"state\"}},\"decided_ns\":2},\"worker\":{\"result_excerpt\":\"decided second\"}}"
+    },
+    {
+      "write": "bool-sort/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"same\",\"job_id\":\"zz\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"i\"}},\"decided_ns\":3.0}}"
+    },
+    {
+      "write": "bool-sort/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"same\",\"job_id\":\"aa\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":\"i\",\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":\"state\"}},\"decided_ns\":true},\"worker\":{\"result_excerpt\":\"boolean time\"}}"
+    },
+    {
+      "write": "id-sort/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"same\",\"job_id\":\"zz\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}},\"worker\":{\"result_excerpt\":\"job id order\"}}"
+    },
+    {
+      "write": "id-sort/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"same\",\"job_id\":\"aa\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "tie/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"same\",\"job_id\":\"same\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}},\"worker\":{\"result_excerpt\":\"first file\"}}"
+    },
+    {
+      "write": "tie/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"same\",\"job_id\":\"same\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}},\"worker\":{\"result_excerpt\":\"second file\"}}"
+    },
+    {
+      "write": "mixed-identities/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":{\"a\":[1],\"b\":false}}}}}"
+    },
+    {
+      "write": "mixed-identities/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":{\"b\":0,\"a\":[true]},\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    },
+    {
+      "write": "different-types/jobs/0.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"1\",\"job_id\":\"1\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":null,\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":[]}}}}"
+    },
+    {
+      "write": "different-types/jobs/1.json",
+      "text": "{\"target_repo\":\"$root/repo\",\"work_item_id\":\"demo\",\"created_at\":\"2\",\"job_id\":\"2\",\"status\":\"FINISHED\",\"protocol\":{\"action_id\":\"plan.author\",\"state_identity\":{},\"reconcile\":{\"class\":\"no_progress\",\"to\":{\"state_identity\":null}}}}"
+    }
+  ],
+  "calls": [
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "absent",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "absent",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "one",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "one",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "both",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "both",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "moved",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "moved",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "gap",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "gap",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "missing",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "missing",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "failed",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "failed",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "interrupted",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "interrupted",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "pending",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "pending",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "unreconciled",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "unreconciled",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "progress",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "progress",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "reset-progress",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "reset-progress",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "reset-gate",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "reset-gate",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "reset-unknown",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "reset-unknown",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "latest-gate",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "latest-gate",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "foreign",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "foreign",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "pair",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "pair",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "same-second",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "same-second",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "bool-sort",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "bool-sort",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "id-sort",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "id-sort",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "tie",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "tie",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "mixed-identities",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "mixed-identities",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "different-types",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "runtime": "different-types",
+          "answer": {
+            "row": "7",
+            "disposition": "automatic",
+            "action": {
+              "id": "plan.author",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": "/milestone-plan demo",
+              "worker": {
+                "role": "planner",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          },
+          "advisories": [
+            "verify policy: warn: keep reading"
+          ]
+        }
+      ],
+      "record": false,
+      "read_only": true
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.last_refusal_report",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "answer": {
+            "row": "7",
+            "disposition": "complete",
+            "action": null,
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          }
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.no_progress_gate",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "answer": {
+            "row": "7",
+            "disposition": "complete",
+            "action": null,
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {},
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "PLANNING",
+              "head": null,
+              "checkpoints": {}
+            }
+          }
+        }
+      ],
+      "record": false,
+      "read_only": true
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "scan": [
+     [],
+     false
+    ]
+   }
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "scan": [
+     [
+      {
+       "pid": 4194300,
+       "start_ticks": 5,
+       "source": "ownership_tag",
+       "cmdline": [
+        "x"
+       ]
+      }
+     ],
+     false
+    ]
+   }
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "scan": [
+     [],
+     true
+    ]
+   }
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1"
+  ]
+ ]
+}

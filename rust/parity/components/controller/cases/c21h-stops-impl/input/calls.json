@@ -1,0 +1,26 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place live impl"
+  ],
+  [
+   "start",
+   "$root/live",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked live impl"
+  ],
+  [
+   "stops",
+   [
+    "reconcile",
+    "$root/live",
+    {}
+   ],
+   {}
+  ]
+ ]
+}

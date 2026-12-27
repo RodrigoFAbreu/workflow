@@ -1,0 +1,151 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"); edit s 'r[\"branch_binding\"] = {\"branch\": \"trunk\", \"pre_step_tip\": None}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && state $state_file \"$handed\"; git checkout -q -b side); edit s 'r[\"branch_binding\"] = {\"branch\": \"trunk\", \"pre_step_tip\": c[\"base_commit\"], \"work_item_id\": \"wi-1\"}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; edit s 'r[\"branch_binding\"] = {\"branch\": \"trunk\", \"pre_step_tip\": None}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"branch_binding\"] = {\"branch\": \"trunk\", \"pre_step_tip\": None}'; (cd s/m && state $state_file \"$handed\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; echo '{\"class\": \"gate_reached\"}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo '# x' >> scripts/workflow_state.py)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; edit s 'del r[\"protocol\"]'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log; test ! -e s/rt/jobs/job1/decision.json || echo decision"
+  ]
+ ]
+}

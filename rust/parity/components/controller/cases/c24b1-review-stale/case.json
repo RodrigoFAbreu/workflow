@@ -1,0 +1,28 @@
+{
+ "id": "c24b1-review-stale",
+ "kind": "cli",
+ "note": "A step for a review by Codex when the bundle is not the one that the state names: the Workflow itself stops it, no review starts and nothing is recorded.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "job_step_wrappers.run"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_step_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

@@ -1,0 +1,892 @@
+== six jobs
+-- lost at reading 1
+then 6 records
+then    'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+then    'b' 'FINISHED' None {"reconciled_this_call": true}
+then    'c' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'd' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/a.json
+then    event_seq: 2
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    status: "INTERRUPTED"
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/a/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/b.json
+then    event_seq: 4
+then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+then    protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    status: "FINISHED"
+then    transition_verified: true
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/b/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+then file 644 jobs/c.json
+then    event_seq: 6
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:09Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:09Z"
+then file 600 jobs/c/events.jsonl
+then    {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+then file 644 jobs/d.json
+then    event_seq: 4
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:11Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:11Z"
+then file 600 jobs/d/events.jsonl
+then    {"at": "2026-01-02T03:04:12Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:13Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:13Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:14Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:15Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:15Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:16Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 2
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {"reconciled_this_call": true}
+then    'c' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'd' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/b.json
+then    event_seq: 4
+then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+then    protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    status: "FINISHED"
+then    transition_verified: true
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/b/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+then file 644 jobs/c.json
+then    event_seq: 6
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/c/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+then file 644 jobs/d.json
+then    event_seq: 4
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:09Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:09Z"
+then file 600 jobs/d/events.jsonl
+then    {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:11Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:11Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:12Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:13Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:13Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:14Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 3
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {"reconciled_this_call": true}
+then    'c' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'd' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/b.json
+then    event_seq: 4
+then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+then    protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    status: "FINISHED"
+then    transition_verified: true
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/b/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+then file 644 jobs/c.json
+then    event_seq: 6
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/c/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+then file 644 jobs/d.json
+then    event_seq: 4
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:09Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:09Z"
+then file 600 jobs/d/events.jsonl
+then    {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:11Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:11Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:12Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:13Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:13Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:14Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 4
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'd' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/c.json
+then    event_seq: 6
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/c/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+then file 644 jobs/d.json
+then    event_seq: 4
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/d/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:09Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:09Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:10Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:11Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:11Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:12Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 5
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'd' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/c.json
+then    event_seq: 6
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/c/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+then file 644 jobs/d.json
+then    event_seq: 4
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/d/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:09Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:09Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:10Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:11Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:11Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:12Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 6
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {}
+then    'd' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/d.json
+then    event_seq: 4
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/d/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:09Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:09Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:10Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 7
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {}
+then    'd' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/d.json
+then    event_seq: 4
+then    observed_phase_after: "PLANNING"
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/d/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:09Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:09Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:10Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 8
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/d.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:11Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:11Z"
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {}
+then    'd' 'FAILED' TransitionNotObservedError {}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 9
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/d.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:11Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:11Z"
+file 600 jobs/d/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {}
+then    'd' 'FAILED' TransitionNotObservedError {}
+then    'e' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/e.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/e/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:07Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:07Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:08Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 10
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/d.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:11Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:11Z"
+file 600 jobs/d/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/e.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:13Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:13Z"
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {}
+then    'd' 'FAILED' TransitionNotObservedError {}
+then    'e' 'INTERRUPTED' ReviewInterrupted {}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 11
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/d.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:11Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:11Z"
+file 600 jobs/d/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/e.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:13Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 jobs/e/events.jsonl
+   {"at": "2026-01-02T03:04:14Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {}
+then    'd' 'FAILED' TransitionNotObservedError {}
+then    'e' 'INTERRUPTED' ReviewInterrupted {}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+then file 644 jobs/f.json
+then    event_seq: 4
+then    functional.credentials: null
+then    functional.outcome: "interrupted"
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/f/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- lost at reading 12
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/d.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:11Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:11Z"
+file 600 jobs/d/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/e.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:13Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 jobs/e/events.jsonl
+   {"at": "2026-01-02T03:04:14Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/f.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:15Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:15Z"
+then 6 records
+then    'a' 'INTERRUPTED' None {}
+then    'b' 'FINISHED' None {}
+then    'c' 'FAILED' TransitionNotObservedError {}
+then    'd' 'FAILED' TransitionNotObservedError {}
+then    'e' 'INTERRUPTED' ReviewInterrupted {}
+then    'f' 'INTERRUPTED' FunctionalInterrupted {}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+then workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+then workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+-- 12 readings, then the end
+file 644 jobs/a.json
+   event_seq: 2
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "FAILURE"}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/d.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:11Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": ["AWAITING_LOCAL_PLAN_REVIEW"], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"installed": "2.12.0", "recorded": "2.6.0"}, "message": "<ROOT>/repo now runs Workflow '2.12.0', not Workflow '2.6.0', which the job was launched under; it is not verified under any other"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:11Z"
+file 600 jobs/d/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/e.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:13Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 jobs/e/events.jsonl
+   {"at": "2026-01-02T03:04:14Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "e", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/f.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:15Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:15Z"
+file 600 jobs/f/events.jsonl
+   {"at": "2026-01-02T03:04:16Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "f", "seq": 4, "status": "INTERRUPTED", "v": 1}

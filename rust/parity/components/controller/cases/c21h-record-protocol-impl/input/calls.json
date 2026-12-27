@@ -1,0 +1,164 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = None'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = 5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = 1.5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = True'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = \"x\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = \"\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = []'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = [1]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = {}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = {\"a\": 1}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'del r[\"protocol\"]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ]
+ ]
+}

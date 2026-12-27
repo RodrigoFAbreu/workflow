@@ -1,0 +1,164 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = None'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = 5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = 1.5'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = True'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = \"x\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = \"\"'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = []'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = [1]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = {}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'r[\"codex_worker\"] = {\"a\": 1}'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'del r[\"codex_worker\"]'"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "brief s"
+  ]
+ ]
+}

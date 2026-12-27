@@ -1,0 +1,75 @@
+== the lifecycle lock is held: resume
+refused LifecycleWorkerActiveError: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   lock_path: "<ROOT>/repo/.git"
+   recorded_workers: []
+process h runs
+== the lifecycle lock is held: abandon
+refused LifecycleWorkerActiveError: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   lock_path: "<ROOT>/repo/.git"
+   recorded_workers: []
+process h runs
+== the supervisor's lock is held: resume
+refused LifecycleWorkerActiveError: job a's supervisor lock <ROOT>/rt/jobs/a/supervisor.lock is held by another Controller (pid <h>), which is attached to the job and supervising it -- nothing was reconciled
+   job_id: "a"
+   supervisor_lock: "<ROOT>/rt/jobs/a/supervisor.lock"
+   supervisor: "attached"
+   supervisor_pids: [<h>]
+process w runs
+process h runs
+== the supervisor's lock of a completed job is held: resume
+refused LifecycleWorkerActiveError: job a's supervisor lock <ROOT>/rt/jobs/a/supervisor.lock is held by another Controller (pid <h>), which is attached to the job and supervising it -- nothing was reconciled
+   job_id: "a"
+   supervisor_lock: "<ROOT>/rt/jobs/a/supervisor.lock"
+   supervisor: "attached"
+   supervisor_pids: [<h>]
+process w runs
+process h runs
+== the supervisor's lock is held: abandon
+refused LifecycleWorkerActiveError: job a's supervisor lock <ROOT>/rt/jobs/a/supervisor.lock is held by another Controller (pid <h>), which is attached to the job and supervising it -- nothing was abandoned
+   job_id: "a"
+   supervisor_lock: "<ROOT>/rt/jobs/a/supervisor.lock"
+   supervisor: "attached"
+   supervisor_pids: [<h>]
+process w runs
+process h runs
+== the supervisor's lock of a completed job is held: abandon
+refused LifecycleWorkerActiveError: job a's supervisor lock <ROOT>/rt/jobs/a/supervisor.lock is held by another Controller (pid <h>), which is attached to the job and supervising it -- nothing was abandoned
+   job_id: "a"
+   supervisor_lock: "<ROOT>/rt/jobs/a/supervisor.lock"
+   supervisor: "attached"
+   supervisor_pids: [<h>]
+process w runs
+process h runs
+== after a refusal the locks are free
+the record
+   'b' 'FAILED' OperatorAbandoned {}
+2 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+   'b' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'b'` refused: job b is already terminal (FAILED) -- it is history, not a pending job
+   job_id: "b"
+   status: "FAILED"
+2 records
+   'a' 'FINISHED' None {}
+   'b' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:07Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 4, "status": "FINISHED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "RUNNING", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/b/events.jsonl
+   {"abandoned_status": "RUNNING", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "b", "seq": 6, "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}

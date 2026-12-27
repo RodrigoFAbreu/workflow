@@ -1,0 +1,206 @@
+== run: Claude is not there
+record
+   schema_version: 1
+   job_id: "c21k-unavailable"
+   controller_generation: "gen-1"
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   controller_runtime: {"runtime_kind": "release", "version": "1.35.1", "source_kind": "snapshot", "source_commit": null, "tree_digest": null, "package_digest": null, "build_origin": null, "release_tag": null, "generation": "gen-1"}
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   work_item_id: "wi-1"
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   pre_state: {"phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "governing_workflow_version": "2.2", "target_head": "1111111111111111111111111111111111111111", "state_revision": 4, "plan_revision": 3, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {}, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": null}
+   selected_action: {"kind": "slash_command", "command": null, "task_addendum": null, "automatic": false, "declined": false, "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "evidence": ["protocol row 38e: awaiting_functional_evidence (functional_tester_unavailable)"]}
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the reviewer binary '<ROOT>/none' cannot be resolved): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   handoff_pending: false
+   created_at: "2026-01-02T03:04:08Z"
+   updated_at: "2026-01-02T03:04:08Z"
+   run_id: "run-1"
+   protocol_gate: {"row": "38e", "disposition": "external_gate", "action_id": "functional.evidence.external", "reason_code": "awaiting_functional_evidence", "code": "functional_tester_unavailable"}
+   functional: {"gate": "functional_tester_unavailable", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "detail": "the reviewer binary '<ROOT>/none' cannot be resolved", "cause": "no_binary"}
+   event_seq: 1
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-unavailable.json
+   the record above
+file 600 jobs/c21k-unavailable/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-unavailable", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the reviewer binary '<ROOT>/none' cannot be resolved): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-unavailable"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: the host is not fit
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (bwrap is not installed): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   functional: {"gate": "functional_tester_unavailable", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "detail": "bwrap is not installed", "cause": "enforcement"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, selected_action, handoff_pending, created_at, updated_at, run_id, protocol_gate, event_seq
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-unavailable.json
+   the record above
+file 600 jobs/c21k-unavailable/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-unavailable", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (bwrap is not installed): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-unavailable"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: the check of the host fails
+raised
+   "ValueError: no answer"
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: []
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+== run: Codex is not there
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the reviewer binary '<ROOT>/none' cannot be resolved): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   functional: {"gate": "functional_tester_unavailable", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "detail": "the reviewer binary '<ROOT>/none' cannot be resolved", "cause": "no_binary"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, selected_action, handoff_pending, created_at, updated_at, run_id, protocol_gate, event_seq
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-unavailable.json
+   the record above
+file 600 jobs/c21k-unavailable/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-unavailable", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the reviewer binary '<ROOT>/none' cannot be resolved): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-unavailable"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: the build of Codex is not verified
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   functional: {"gate": "functional_tester_unavailable", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "detail": "the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first", "cause": "enforcement"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, selected_action, handoff_pending, created_at, updated_at, run_id, protocol_gate, event_seq
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-unavailable.json
+   the record above
+file 600 jobs/c21k-unavailable/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-unavailable", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the Codex build is not verified (no verified-codex-builds.json record exists); run `workflow-controller verify-codex` first): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-unavailable"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: no login for Codex
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the Codex home has no auth.json (<ROOT>/none/auth.json); log in to Codex first): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   functional: {"gate": "functional_tester_unavailable", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "detail": "the Codex home has no auth.json (<ROOT>/none/auth.json); log in to Codex first", "cause": "enforcement"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, selected_action, handoff_pending, created_at, updated_at, run_id, protocol_gate, event_seq
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-unavailable.json
+   the record above
+file 600 jobs/c21k-unavailable/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "event": "gate_blocked", "job_id": "c21k-unavailable", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the Codex home has no auth.json (<ROOT>/none/auth.json); log in to Codex first): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-unavailable"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "job_ended", "job_id": "c21k-unavailable", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+== run: without a run
+record
+   status: "GATE_BLOCKED"
+   human_gate_pending: {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (socat is not installed): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}
+   created_at: "2026-01-02T03:04:05Z"
+   updated_at: "2026-01-02T03:04:05Z"
+   functional: {"gate": "functional_tester_unavailable", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "detail": "socat is not installed", "cause": "enforcement"}
+   as in the last one: schema_version, job_id, controller_generation, controller_source_commit, controller_source_tree_digest, controller_runtime, target_repo, target_workflow_version, work_item_id, observed_phase_before, pre_state, selected_action, handoff_pending, protocol_gate, event_seq
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-unavailable.json
+   the record above
+file 600 jobs/c21k-unavailable/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "gate_blocked", "job_id": "c21k-unavailable", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "seq": 1, "v": 1, "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (socat is not installed): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again"}

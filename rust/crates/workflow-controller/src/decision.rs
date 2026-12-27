@@ -63,17 +63,12 @@ fn text(s: &str) -> Value {
     Value::Str(s.to_owned())
 }
 
-/// `str(value)`, as `{value}` shows it.
-fn py_str(value: &Value) -> Result<String, DecisionError> {
-    Ok(value.py_str()?)
-}
-
 /// The type name of a value Python cannot hash.
-fn unhashable(value: &Value) -> Option<&'static str> {
+pub(crate) fn unhashable(value: &Value) -> Option<&'static str> {
     matches!(value, Value::List(_) | Value::Dict(_)).then(|| value.type_name())
 }
 
-fn unhashable_error(container: &str, inner: &str) -> DecisionError {
+pub(crate) fn unhashable_error(container: &str, inner: &str) -> DecisionError {
     DecisionError::Raised(WorkflowError::builtin(
         "TypeError",
         format!("cannot use '{container}' as a set element (unhashable type: '{inner}')"),
@@ -81,7 +76,7 @@ fn unhashable_error(container: &str, inner: &str) -> DecisionError {
 }
 
 /// `value in a_set_of_strings`.
-fn in_set(value: &Value, set: &[&str]) -> Result<bool, DecisionError> {
+pub(crate) fn in_set(value: &Value, set: &[&str]) -> Result<bool, DecisionError> {
     if let Some(name) = unhashable(value) {
         return Err(unhashable_error(name, name));
     }
@@ -249,7 +244,7 @@ pub fn command_token(command: &str) -> Result<&str, WorkflowError> {
 fn triple_text(phase: &Phase, version: &Value, token: &str) -> Result<String, DecisionError> {
     let version_text = match version {
         Value::None => "None".to_owned(),
-        other => format!("\"{}\"", py_str(other)?),
+        other => format!("\"{}\"", other.py_str()?),
     };
     Ok(format!(
         "({}, {version_text}, {token})",
@@ -838,7 +833,7 @@ fn selected(phase: &str, command: String, reason: String) -> Decision {
 type Handler = fn(root: &str, phase: &str, item: &WorkItem<'_>) -> Result<Decision, DecisionError>;
 
 fn decide_planning(_: &str, _: &str, item: &WorkItem<'_>) -> Result<Decision, DecisionError> {
-    let wid = py_str(item.work_item_id)?;
+    let wid = item.work_item_id.py_str()?;
     Ok(selected(
         "PLANNING",
         format!("/milestone-plan {wid}"),
@@ -849,7 +844,7 @@ fn decide_planning(_: &str, _: &str, item: &WorkItem<'_>) -> Result<Decision, De
 }
 
 fn decide_revising_plan(_: &str, _: &str, item: &WorkItem<'_>) -> Result<Decision, DecisionError> {
-    let wid = py_str(item.work_item_id)?;
+    let wid = item.work_item_id.py_str()?;
     Ok(selected(
         "REVISING_PLAN",
         format!("/apply-plan-review {wid}"),
@@ -873,7 +868,7 @@ fn decide_awaiting_local_plan_review(
     _: &str,
     item: &WorkItem<'_>,
 ) -> Result<Decision, DecisionError> {
-    let wid = py_str(item.work_item_id)?;
+    let wid = item.work_item_id.py_str()?;
     Ok(ordinary_case_placeholder(
         "AWAITING_LOCAL_PLAN_REVIEW",
         format!("/review-plan {wid}"),
@@ -885,7 +880,7 @@ fn decide_awaiting_manual_external_plan_review(
     _: &str,
     item: &WorkItem<'_>,
 ) -> Result<Decision, DecisionError> {
-    let wid = py_str(item.work_item_id)?;
+    let wid = item.work_item_id.py_str()?;
     Ok(ordinary_case_placeholder(
         "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW",
         format!("/record-manual-plan-review {wid}"),
@@ -897,7 +892,7 @@ fn decide_awaiting_external_plan_review(
     _: &str,
     item: &WorkItem<'_>,
 ) -> Result<Decision, DecisionError> {
-    let wid = py_str(item.work_item_id)?;
+    let wid = item.work_item_id.py_str()?;
     Ok(ordinary_case_placeholder(
         "AWAITING_EXTERNAL_PLAN_REVIEW",
         format!("/apply-plan-review {wid}"),
@@ -909,7 +904,7 @@ fn decide_awaiting_plan_approval(
     _: &str,
     item: &WorkItem<'_>,
 ) -> Result<Decision, DecisionError> {
-    let wid = py_str(item.work_item_id)?;
+    let wid = item.work_item_id.py_str()?;
     Ok(Decision {
         gate: Some(HumanGate {
             repository: root.to_owned(),
@@ -983,7 +978,7 @@ fn decide_implementing(
             )
         });
     }
-    let wid = py_str(item.work_item_id)?;
+    let wid = item.work_item_id.py_str()?;
     Ok(selected(
         phase,
         format!("/milestone-implement {wid}"),
@@ -997,7 +992,7 @@ fn decide_implementing(
 fn decide_amending_plan(_: &str, _: &str, item: &WorkItem<'_>) -> Result<Decision, DecisionError> {
     Ok(selected(
         "AMENDING_PLAN",
-        format!("/milestone-plan {}", py_str(item.work_item_id)?),
+        format!("/milestone-plan {}", item.work_item_id.py_str()?),
         "AMENDING_PLAN's next step is /milestone-plan".to_owned(),
     ))
 }
@@ -1009,7 +1004,7 @@ fn decide_awaiting_local_implementation_review(
 ) -> Result<Decision, DecisionError> {
     Ok(selected(
         "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
-        format!("/review-implementation {}", py_str(item.work_item_id)?),
+        format!("/review-implementation {}", item.work_item_id.py_str()?),
         "AWAITING_LOCAL_IMPLEMENTATION_REVIEW's next step is the local /review-implementation stage"
             .to_owned(),
     ))
@@ -1099,7 +1094,7 @@ fn decide_static_gate(
             py_repr_str(phase),
         )));
     };
-    let wid = py_str(item.work_item_id)?;
+    let wid = item.work_item_id.py_str()?;
     Ok(Decision {
         gate: Some(HumanGate {
             repository: root.to_owned(),

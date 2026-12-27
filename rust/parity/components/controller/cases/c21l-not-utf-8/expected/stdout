@@ -1,0 +1,87 @@
+== the target
+{"raised": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position <ROOT> + 4: invalid start byte"}
+{"raised": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position <ROOT> + 4: invalid start byte"}
+== the runtime root
+1 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (INTERRUPTED) -- it is history, not a pending job
+   job_id: "a"
+   status: "INTERRUPTED"
+{
+  "controller_generation": 5,
+  "controller_runtime": {
+    "kind": "release",
+    "version": "1.35.1"
+  },
+  "created_at": "2026-01-02T03:00:00Z",
+  "event_seq": 2,
+  "handoff_pending": false,
+  "human_gate_pending": null,
+  "job_id": "a",
+  "observed_phase_before": "PLANNING",
+  "pre_state": {
+    "governing_workflow_version": "2.2",
+    "phase": "PLANNING",
+    "pre_work_item_keys": [
+      "wi-1"
+    ],
+    "target_head": "<HEAD>",
+    "tracked_changes": {}
+  },
+  "protocol": {
+    "action_id": "plan.create",
+    "decided_ns": 1,
+    "decision": {
+      "basis": {
+        "checkpoints": {
+          "CP1": "PENDING"
+        },
+        "head": null,
+        "phase": "PLANNING",
+        "state_identity": "sha256:aa",
+        "state_revision": 4,
+        "work_item_id": "wi-1"
+      }
+    },
+    "protocol_version": "1.0",
+    "reconcile": null,
+    "script_sha256": {
+      "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"
+    },
+    "state_identity": "sha256:aa",
+    "workflow_release": "2.12.0"
+  },
+  "reconciled_at": "2026-01-02T03:04:05Z",
+  "schema_version": 1,
+  "selected_action": {
+    "command": "/milestone-plan wi-1",
+    "declined": false,
+    "routing_role": "planner"
+  },
+  "status": "INTERRUPTED",
+  "target_repo": "<ROOT>/repo",
+  "target_workflow_version": "2.12.0",
+  "updated_at": "2026-01-02T03:04:05Z",
+  "work_item_id": "wi-1"
+}
+{"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 2, "status": "INTERRUPTED", "v": 1}
+== the JOB_ID
+the record
+   'a\\udcff' 'FAILED' OperatorAbandoned {}
+file 644 jobs/a\xff.json
+   event_seq: 1
+   job_id: "a\udcff"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a\udcff.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a\xff/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a\udcff", "original": "jobs/abandoned/a\udcff.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a\xff.json
+   {
+== the JOB_ID of no file
+refused JobAbandonRefusedError: `resume --abandon 'x\udcff'` refused: there is no job file <ROOT>/rt/jobs/x\udcff.json. JOB_ID must name a pending job file directly: the non-empty, bare stem (no '/', no NUL, not '.' or '..') of a regular file <runtime>/jobs/<JOB_ID>.json -- not a symlink, and not under jobs/abandoned/. Pending job files for <ROOT>/repo: a
+   job_id: "x\\udcff"
+   pending_job_ids: ["a"]

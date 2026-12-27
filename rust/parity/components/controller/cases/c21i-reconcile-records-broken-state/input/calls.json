@@ -1,0 +1,150 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "sh",
+   "cp rt/jobs/job1.json first; echo x > target/docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": \"null\"}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": []}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": \"text\"}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state\": {}}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"pre_state.phase\": 7}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"work_item_id\": null}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"work_item_id\": \"null\"}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"work_item_id\": \"wi-9\"}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"preparing\"}, \"worker_process\": [1]}'"
+  ],
+  [
+   "reconcile",
+   {}
+  ],
+  [
+   "sh",
+   "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"
+  ]
+ ]
+}

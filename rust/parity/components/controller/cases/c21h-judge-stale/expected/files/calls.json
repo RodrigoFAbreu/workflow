@@ -1,0 +1,632 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); edit s 'c[\"stage\"] = \"out\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); edit s 'c[\"role\"] = \"apply-implementation-review\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); edit s 'c[\"writes\"] = {\"docs/ai-workflow/PLAN.md\": {\"sha256\": \"aa\", \"mode\": 420}}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); edit s 'c[\"writes\"] = {\"none.md\": {\"sha256\": \"aa\", \"mode\": 420}}'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); edit s 'c[\"writes\"] = None'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); edit s 'c[\"state\"] = True; c[\"state_after_sha256\"] = \"aa\"'"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); echo '{\"class\": \"invalid\", \"invalid_reasons\": []}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"plan_review_not_bound\", \"text\": \"AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED\"}, {\"code\": \"plan_review_not_bound\", \"text\": \"AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED\"}]}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"other\", \"text\": \"AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED\"}]}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"plan_review_not_bound\", \"text\": \"AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED.\"}]}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; true); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"plan_review_not_bound\", \"text\": \"AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED\"}], \"to\": {\"phase\": \"REVISING_PLAN\", \"state_identity\": \"sha256:bb\"}}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: 2' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: 3' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: x' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision:' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo 'plan_revision: -1' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo ' plan_revision: 1' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; printf 'a\\nplan_revision:  1 \\r\\nplan_revision: 9\\n' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; printf 'a\\013plan_revision: 1\\036b' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; printf 'plan_revision: \\331\\241\\n' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; printf 'plan_revision: \\302\\262\\n' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; printf '\\377\\nplan_revision: 01\\n' > $item/current/MANIFEST.md); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"plan_review_not_bound\", \"text\": \"AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED\"}]}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md; ln -s ../feedback/REVIEW_FEEDBACK.md $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md; mkdir $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md; mkfifo $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; chmod 000 $item/current/MANIFEST.md); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"plan_review_not_bound\", \"text\": \"AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED\"}]}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; printf 'plan_revision: 100000000000000000000000000\\n' > $item/current/MANIFEST.md)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; echo > $item/REJECTED)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; ln -s nowhere $item/REJECTED)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; mkdir $item/REJECTED)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_revision'] = 10**30; i['plan_review_binding']['bound']['plan_revision'] = 10**30\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_revision'] = 2.0\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_revision'] = True\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_revision'] = '2'\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"del i['plan_revision']\"); echo '{\"class\": \"invalid\", \"invalid_reasons\": [{\"code\": \"plan_review_not_bound\", \"text\": \"AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED\"}]}' > s/answer.json"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_review_binding'] = None\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"del i['plan_review_binding']\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_review_binding'] = [1]\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_review_binding']['status'] = 'STALE'\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_review_binding']['bound'] = None\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_review_binding']['bound']['plan_revision'] = 1\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_review_binding']['bound']['plan_revision'] = 2.0\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['plan_review_binding']['bound']['plan_revision'] = '2'\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; state $state_file \"i['phase'] = 'REVISING_PLAN'\")"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; cp $state_file s; rm $state_file; ln -s ../../s $state_file)"
+  ],
+  [
+   "judge",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "cat s/ops.log"
+  ]
+ ]
+}

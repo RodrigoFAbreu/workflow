@@ -1,0 +1,85 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = 1.5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = True'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = \"\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_out_of_set", "message": "the clone differs from the carried-in state outside the carry set: .ai-review//wi-1/current/CONTEXT_FILES.txt, .ai-review//wi-1/current/IMPLEMENTATION_SUMMARY.md, .ai-review//wi-1/current/MANIFEST.md, .ai-review//wi-1/current/REVIEW_REQUEST.md, .ai-review//wi-1/current/TEST_RESULTS.md, .ai-review//wi-1/feedback/REVIEW_FEEDBACK.md", "evidence": {"paths": [".ai-review//wi-1/current/CONTEXT_FILES.txt", ".ai-review//wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review//wi-1/current/MANIFEST.md", ".ai-review//wi-1/current/REVIEW_REQUEST.md", ".ai-review//wi-1/current/TEST_RESULTS.md", ".ai-review//wi-1/feedback/REVIEW_FEEDBACK.md"], "count": 6, "cause": "carry_out_of_set"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = []'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = {}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"work_item_id\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_managed_changed", "message": "the managed repository's members changed while the worker ran: ", "evidence": {"paths": [], "cause": "carry_managed_changed"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'del r[\"work_item_id\"]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "KeyError: 'work_item_id'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""

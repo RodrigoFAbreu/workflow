@@ -1,0 +1,305 @@
+== jobrecord.rewrite: planned
+#json, a list
+   ["planned", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/planned/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "planned", "seq": 2, "status": "PLANNED", "v": 1}
+   644 jobs/planned.json
+      @@ -17 +17 @@
+      -  "event_seq": 1,
+      +  "event_seq": 2,
+== jobrecord.rewrite: launched
+#json, a list
+   ["launched", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/launched/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "launched", "seq": 1, "status": "LAUNCHED", "v": 1}
+   644 jobs/launched.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: completed
+#json, a list
+   ["completed", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/completed/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "completed", "seq": 1, "status": "COMPLETED", "v": 1}
+   644 jobs/completed.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: finished
+#json, a list
+   ["finished", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/finished/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "finished", "seq": 1, "status": "FINISHED", "v": 1}
+   644 jobs/finished.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: failed
+#json, a list
+   ["failed", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/failed/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "failed", "seq": 1, "status": "FAILED", "v": 1}
+   644 jobs/failed.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: declined
+#json, a list
+   ["declined", {"terminal": true, "case": 1, "reason": "unknown_schema_version", "message": "job 'j1' declares schema_version=99, which this generation does not recognise (expected 1)", "evidence": {"job_id": "j1", "schema_version": 99}}, {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/declined/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "declined", "seq": 1, "status": "DECLINED", "v": 1}
+   644 jobs/declined.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: gate_blocked
+#json, a list
+   ["gate_blocked", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/gate_blocked/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "gate_blocked", "seq": 1, "status": "GATE_BLOCKED", "v": 1}
+   644 jobs/gate_blocked.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: handoff_pending
+#json, a list
+   ["handoff_pending", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/handoff_pending/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "handoff_pending", "seq": 1, "status": "HANDOFF_PENDING", "v": 1}
+   644 jobs/handoff_pending.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: incomplete
+#json, a list
+   ["incomplete", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/incomplete/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "incomplete", "seq": 1, "status": "INCOMPLETE", "v": 1}
+   644 jobs/incomplete.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: interrupted
+#json, a list
+   ["interrupted", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/interrupted/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "interrupted", "seq": 2, "status": "INTERRUPTED", "v": 1}
+   644 jobs/interrupted.json
+      @@ -6 +6 @@
+      -  "event_seq": 1,
+      +  "event_seq": 2,
+== jobrecord.rewrite: none
+#json, a list
+   ["none", {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'j1' declares schema_version=None, which this generation does not recognise (expected 1)", "evidence": {"job_id": "j1", "schema_version": null}}, {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/none/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "none", "seq": 1, "status": null, "v": 1}
+   644 jobs/none.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: partially_done
+#json, a list
+   ["partially_done", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/partially_done/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "partially_done", "seq": 1, "status": "PARTIALLY_DONE", "v": 1}
+   644 jobs/partially_done.json
+      @@ -5,0 +6 @@
+      +  "event_seq": 1,
+== jobrecord.rewrite: planned-branch_binding-usage
+#json, a list
+   ["planned-branch_binding-usage", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/planned-branch_binding-usage/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "planned-branch_binding-usage", "seq": 2, "status": "PLANNED", "v": 1}
+   644 jobs/planned-branch_binding-usage.json
+      @@ -140 +140 @@
+      -  "event_seq": 1,
+      +  "event_seq": 2,
+== jobrecord.rewrite: launched-usage-worker_state-drain_detached_at
+#json, a list
+   ["launched-usage-worker_state-drain_detached_at", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/launched-usage-worker_state-drain_detached_at/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "launched-usage-worker_state-drain_detached_at", "seq": 10, "status": "LAUNCHED", "v": 1}
+   644 jobs/launched-usage-worker_state-drain_detached_at.json
+      @@ -138 +138 @@
+      -  "event_seq": 9,
+      +  "event_seq": 10,
+== jobrecord.rewrite: completed-branch_binding-usage-worker_state
+#json, a list
+   ["completed-branch_binding-usage-worker_state", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/completed-branch_binding-usage-worker_state/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "completed-branch_binding-usage-worker_state", "seq": 6, "status": "COMPLETED", "v": 1}
+   644 jobs/completed-branch_binding-usage-worker_state.json
+      @@ -140 +140 @@
+      -  "event_seq": 5,
+      +  "event_seq": 6,
+== jobrecord.rewrite: launched-protocol-worker_state
+#json, a list
+   ["launched-protocol-worker_state", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/launched-protocol-worker_state/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "launched-protocol-worker_state", "seq": 3, "status": "LAUNCHED", "v": 1}
+   644 jobs/launched-protocol-worker_state.json
+      @@ -17 +17 @@
+      -  "event_seq": 2,
+      +  "event_seq": 3,
+== jobrecord.rewrite: finished-protocol-worker_state
+#json, a list
+   ["finished-protocol-worker_state", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/finished-protocol-worker_state/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "finished-protocol-worker_state", "seq": 5, "status": "FINISHED", "v": 1}
+   644 jobs/finished-protocol-worker_state.json
+      @@ -17 +17 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+== jobrecord.rewrite: interrupted-usage_limit-worker_state-reconciliation_evidence
+#json, a list
+   ["interrupted-usage_limit-worker_state-reconciliation_evidence", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/interrupted-usage_limit-worker_state-reconciliation_evidence/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": "UsageLimitReached", "event": "reconciled", "job_id": "interrupted-usage_limit-worker_state-reconciliation_evidence", "seq": 9, "status": "INTERRUPTED", "v": 1}
+   644 jobs/interrupted-usage_limit-worker_state-reconciliation_evidence.json
+      @@ -18 +18 @@
+      -  "event_seq": 8,
+      +  "event_seq": 9,
+== jobrecord.rewrite: planned-review-review
+#json, a list
+   ["planned-review-review", "valid", {"review": true, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/planned-review-review/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "planned-review-review", "seq": 2, "status": "PLANNED", "v": 1}
+   644 jobs/planned-review-review.json
+      @@ -17 +17 @@
+      -  "event_seq": 1,
+      +  "event_seq": 2,
+== jobrecord.rewrite: launched-review-review
+#json, a list
+   ["launched-review-review", "valid", {"review": true, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/launched-review-review/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "launched-review-review", "seq": 3, "status": "LAUNCHED", "v": 1}
+   644 jobs/launched-review-review.json
+      @@ -17 +17 @@
+      -  "event_seq": 2,
+      +  "event_seq": 3,
+== jobrecord.rewrite: finished-review-review-usage
+#json, a list
+   ["finished-review-review-usage", "valid", {"review": true, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/finished-review-review-usage/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "finished-review-review-usage", "seq": 5, "status": "FINISHED", "v": 1}
+   644 jobs/finished-review-review-usage.json
+      @@ -135 +135 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+== jobrecord.rewrite: failed-review-review-reconciliation_evidence
+#json, a list
+   ["failed-review-review-reconciliation_evidence", "valid", {"review": true, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/failed-review-review-reconciliation_evidence/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": "ReviewFailed", "event": "reconciled", "job_id": "failed-review-review-reconciliation_evidence", "seq": 5, "status": "FAILED", "v": 1}
+   644 jobs/failed-review-review-reconciliation_evidence.json
+      @@ -17 +17 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+== jobrecord.rewrite: incomplete-review-review-reconciliation_evidence
+#json, a list
+   ["incomplete-review-review-reconciliation_evidence", "valid", {"review": true, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/incomplete-review-review-reconciliation_evidence/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": "ReviewLimit", "event": "reconciled", "job_id": "incomplete-review-review-reconciliation_evidence", "seq": 5, "status": "INCOMPLETE", "v": 1}
+   644 jobs/incomplete-review-review-reconciliation_evidence.json
+      @@ -17 +17 @@
+      -  "event_seq": 4,
+      +  "event_seq": 5,
+== jobrecord.rewrite: launched-functional_test-functional-protocol
+#json, a list
+   ["launched-functional_test-functional-protocol", "valid", {"review": false, "functional": true, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Claude", "label": "Claude review"}]
+   600 jobs/launched-functional_test-functional-protocol/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "launched-functional_test-functional-protocol", "seq": 3, "status": "LAUNCHED", "v": 1}
+   644 jobs/launched-functional_test-functional-protocol.json
+      @@ -17 +17 @@
+      -  "event_seq": 2,
+      +  "event_seq": 3,
+== jobrecord.rewrite: finished-functional_test-functional-protocol
+#json, a list
+   ["finished-functional_test-functional-protocol", "valid", {"review": false, "functional": true, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Claude", "label": "Claude review"}]
+   600 jobs/finished-functional_test-functional-protocol/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "finished-functional_test-functional-protocol", "seq": 4, "status": "FINISHED", "v": 1}
+   644 jobs/finished-functional_test-functional-protocol.json
+      @@ -17 +17 @@
+      -  "event_seq": 3,
+      +  "event_seq": 4,
+== jobrecord.rewrite: gate_blocked-functional_test-functional-protocol-protocol_gate
+#json, a list
+   ["gate_blocked-functional_test-functional-protocol-protocol_gate", "valid", {"review": false, "functional": true, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Claude", "label": "Claude review"}]
+   600 jobs/gate_blocked-functional_test-functional-protocol-protocol_gate/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "gate_blocked-functional_test-functional-protocol-protocol_gate", "seq": 4, "status": "GATE_BLOCKED", "v": 1}
+   644 jobs/gate_blocked-functional_test-functional-protocol-protocol_gate.json
+      @@ -17 +17 @@
+      -  "event_seq": 3,
+      +  "event_seq": 4,
+== jobrecord.rewrite: interrupted-functional_test-functional-protocol-reconciliation_evidence
+#json, a list
+   ["interrupted-functional_test-functional-protocol-reconciliation_evidence", "valid", {"review": false, "functional": true, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Claude", "label": "Claude review"}]
+   600 jobs/interrupted-functional_test-functional-protocol-reconciliation_evidence/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "interrupted-functional_test-functional-protocol-reconciliation_evidence", "seq": 4, "status": "INTERRUPTED", "v": 1}
+   644 jobs/interrupted-functional_test-functional-protocol-reconciliation_evidence.json
+      @@ -17 +17 @@
+      -  "event_seq": 3,
+      +  "event_seq": 4,
+== jobrecord.rewrite: gate_blocked-protocol_gate
+#json, a list
+   ["gate_blocked-protocol_gate", "valid", {"review": false, "functional": false, "worker": false, "owned": false, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex review"}]
+   600 jobs/gate_blocked-protocol_gate/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "gate_blocked-protocol_gate", "seq": 2, "status": "GATE_BLOCKED", "v": 1}
+   644 jobs/gate_blocked-protocol_gate.json
+      @@ -17 +17 @@
+      -  "event_seq": 1,
+      +  "event_seq": 2,
+== jobrecord.rewrite: launched-codex_worker-worker_state
+#json, a list
+   ["launched-codex_worker-worker_state", "valid", {"review": false, "functional": false, "worker": true, "owned": true, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex worker"}]
+   600 jobs/launched-codex_worker-worker_state/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "launched-codex_worker-worker_state", "seq": 4, "status": "LAUNCHED", "v": 1}
+   644 jobs/launched-codex_worker-worker_state.json
+      @@ -22 +22 @@
+      -  "event_seq": 3,
+      +  "event_seq": 4,
+== jobrecord.rewrite: completed-codex_worker-usage-worker_state
+#json, a list
+   ["completed-codex_worker-usage-worker_state", "valid", {"review": false, "functional": false, "worker": true, "owned": true, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex worker"}]
+   600 jobs/completed-codex_worker-usage-worker_state/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "completed-codex_worker-usage-worker_state", "seq": 7, "status": "COMPLETED", "v": 1}
+   644 jobs/completed-codex_worker-usage-worker_state.json
+      @@ -58 +58 @@
+      -  "event_seq": 6,
+      +  "event_seq": 7,
+== jobrecord.rewrite: failed-codex_worker-worker_state-reconciliation_evidence
+#json, a list
+   ["failed-codex_worker-worker_state-reconciliation_evidence", "valid", {"review": false, "functional": false, "worker": true, "owned": true, "carry": false, "codex_review": false, "display": "Codex", "label": "Codex worker"}]
+   600 jobs/failed-codex_worker-worker_state-reconciliation_evidence/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "failed-codex_worker-worker_state-reconciliation_evidence", "seq": 9, "status": "FAILED", "v": 1}
+   644 jobs/failed-codex_worker-worker_state-reconciliation_evidence.json
+      @@ -70 +70 @@
+      -  "event_seq": 8,
+      +  "event_seq": 9,
+== jobrecord.rewrite: launched-codex_carry-protocol-worker_state
+#json, a list
+   ["launched-codex_carry-protocol-worker_state", "valid", {"review": false, "functional": false, "worker": false, "owned": true, "carry": true, "codex_review": false, "display": "Codex", "label": "Codex worker"}]
+   600 jobs/launched-codex_carry-protocol-worker_state/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "launched-codex_carry-protocol-worker_state", "seq": 4, "status": "LAUNCHED", "v": 1}
+   644 jobs/launched-codex_carry-protocol-worker_state.json
+      @@ -42 +42 @@
+      -  "event_seq": 3,
+      +  "event_seq": 4,
+== jobrecord.rewrite: finished-codex_worker-codex_carry-protocol-worker_state
+#json, a list
+   ["finished-codex_worker-codex_carry-protocol-worker_state", "valid", {"review": false, "functional": false, "worker": false, "owned": true, "carry": true, "codex_review": false, "display": "Codex", "label": "Codex worker"}]
+   600 jobs/finished-codex_worker-codex_carry-protocol-worker_state/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "finished-codex_worker-codex_carry-protocol-worker_state", "seq": 18, "status": "FINISHED", "v": 1}
+   644 jobs/finished-codex_worker-codex_carry-protocol-worker_state.json
+      @@ -182 +182 @@
+      -  "event_seq": 17,
+      +  "event_seq": 18,
+== jobrecord.rewrite: gate_blocked-codex_worker-codex_carry-protocol-worker_state-protocol_gate-reconciliation_evidence
+#json, a list
+   ["gate_blocked-codex_worker-codex_carry-protocol-worker_state-protocol_gate-reconciliation_evidence", "valid", {"review": false, "functional": false, "worker": false, "owned": true, "carry": true, "codex_review": false, "display": "Codex", "label": "Codex worker"}]
+   600 jobs/gate_blocked-codex_worker-codex_carry-protocol-worker_state-protocol_gate-reconciliation_evidence/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": "carry_bundle_regeneration_pending", "event": "reconciled", "job_id": "gate_blocked-codex_worker-codex_carry-protocol-worker_state-protocol_gate-reconciliation_evidence", "seq": 15, "status": "GATE_BLOCKED", "v": 1}
+   644 jobs/gate_blocked-codex_worker-codex_carry-protocol-worker_state-protocol_gate-reconciliation_evidence.json
+      @@ -183 +183 @@
+      -  "event_seq": 14,
+      +  "event_seq": 15,
+== jobrecord.rewrite: finished-codex_review-protocol-usage-worker_state
+#json, a list
+   ["finished-codex_review-protocol-usage-worker_state", "valid", {"review": false, "functional": false, "worker": false, "owned": true, "carry": false, "codex_review": true, "display": "Codex", "label": "Codex review"}]
+   600 jobs/finished-codex_review-protocol-usage-worker_state/events.jsonl
+      {"at": "2026-01-02T03:04:05Z", "code": null, "event": "reconciled", "job_id": "finished-codex_review-protocol-usage-worker_state", "seq": 9, "status": "FINISHED", "v": 1}
+   644 jobs/finished-codex_review-protocol-usage-worker_state.json
+      @@ -35 +35 @@
+      -  "event_seq": 8,
+      +  "event_seq": 9,

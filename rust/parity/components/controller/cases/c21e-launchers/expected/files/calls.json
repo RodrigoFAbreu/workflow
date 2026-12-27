@@ -1,0 +1,185 @@
+{
+  "setup": [
+    {
+      "write": "fakes/claude",
+      "text": "#!/bin/sh\nexit 97\n",
+      "mode": "755"
+    },
+    {
+      "write": "fakes/codex",
+      "text": "#!/bin/sh\nexit 97\n",
+      "mode": "755"
+    }
+  ],
+  "calls": [
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-implement-self-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "codex"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-plan-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "claude"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "codex"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-implementation",
+          "harness": "codex"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-implement",
+          "harness": "codex"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-implementation-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "codex"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "claude"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "functional-tester",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "unregistered"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/fakes"
+      }
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "codex"
+        }
+      ],
+      "record": false,
+      "env": {
+        "PATH": "$root/empty"
+      }
+    }
+  ]
+}

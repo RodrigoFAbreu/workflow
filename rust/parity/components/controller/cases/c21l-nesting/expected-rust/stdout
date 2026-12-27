@@ -1,0 +1,10 @@
+== resume
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/a.json holds JSON that this Controller does not read: the document nests deeper than 1000 levels, outside the parity domain (D-011), refused -- once nothing of its job runs, remove <ROOT>/rt/jobs/a.json by hand
+   path: "<ROOT>/rt/jobs/a.json"
+   error: "the document nests deeper than 1000 levels, outside the parity domain (D-011), refused"
+   clearing_command: "remove <ROOT>/rt/jobs/a.json by hand"
+== abandon
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: <ROOT>/rt/jobs/a.json holds JSON that this Controller does not read (the document nests deeper than 1000 levels, outside the parity domain (D-011), refused), so it cannot tell whether its worker runs -- once nothing of the job runs, remove <ROOT>/rt/jobs/a.json by hand
+   job_id: "a"
+   error: "the document nests deeper than 1000 levels, outside the parity domain (D-011), refused"
+   clearing_command: "remove <ROOT>/rt/jobs/a.json by hand"

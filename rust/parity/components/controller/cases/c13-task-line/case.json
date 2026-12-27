@@ -1,0 +1,40 @@
+{
+  "id": "c13-task-line",
+  "kind": "function",
+  "note": "The message as JSON with ASCII escapes and one line end.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "task_line",
+        [
+          ""
+        ]
+      ],
+      [
+        "task_line",
+        [
+          "do it"
+        ]
+      ],
+      [
+        "task_line",
+        [
+          "a\nb\t\"q\" \\ /  \u0000\u001f"
+        ]
+      ],
+      [
+        "task_line",
+        [
+          "é   😀"
+        ]
+      ]
+    ]
+  ]
+}

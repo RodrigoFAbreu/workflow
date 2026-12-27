@@ -1,0 +1,156 @@
+# The state before a job and what its end means, in `controller/job.py`: from the start of the module to
+# `_transition_not_observed_evidence`, and from `_RECONCILE_CLASSES` to `_protocol_resolution`.
+#
+# Not ported, because only jobs of Workflow 2.5.1 and 2.6.0 use it (D-031). A job of a protocol target is judged by the
+# Workflow's `reconcile` alone:
+#   EXPECTED_OUTCOMES, ExpectedOutcome, WriterCall, BranchSpec, _WRITER_CALLS_BY_RELEASE, expected_outcomes_for,
+#   _expected_outcome_for, _expected_transition, _row_branch, _branch_span, _postcondition_for_phase,
+#   _INCOMPLETE_EFFECT_PHASES, every property_*, _predicate_* and _postcondition_*, _checkpoint_completion_failure,
+#   CHECKPOINT_PROGRESS_DETAILS, _fresh_work_item, _feedback_verdict_failure, _implementation_manifest,
+#   _milestone_implement_rows, _verification_contract, _row_clauses_failure, _verify_transition, _row2_verified,
+#   _transition_not_observed_evidence, WORKFLOW_QUERY_FAILED_REASON, WORKFLOW_ERROR_REASONS, _bundle_generated_digest,
+#   _functional_review_consumed_blob, and the part of _capture_pre_state for a release without the protocol.
+#
+# test_job_validation.py::TransitionVerificationTest checks the dropped judgement, but also the order of the status writes;
+# c21m.toml has its verdict.
+#
+# Not proven here: the functions are ported, but the class drives a whole step or a resume. The parity cases that hold the
+# function's part (c21a-*):
+# test_job.py::BootstrapRowSevenTest | pre-state, observed-phase
+# test_job.py::UsageLimitLegacyTest | resolution-limit, usage-limit-fact
+# test_job.py::ReleaseRecheckBeforeDecisionTest | release-refused
+# test_protocol_job.py::ExecutedBytesBindingTest | resolution-release
+# test_protocol_job.py::IdentityRecheckTest | release-refused
+# test_protocol_outcome.py::ClassToResultTest | resolution-answers
+# test_protocol_outcome.py::InvalidAndFailingTest | resolution-answers
+# test_protocol_outcome.py::ReleaseIdentityTest | resolution-release
+# test_protocol_outcome.py::CheckpointCompletionTest | resolution-checkpoint
+# test_protocol_outcome.py::ResumeTest | ending
+# test_protocol_outcome.py::UsageLimitTest | resolution-limit
+#
+# The other classes of test_job.py and test_job_validation.py::WorkerStateValidationTest need code that is not part of this slice.
+#
+# Of the classes named here, these have their verdict in another file of this folder: WorkerStateValidationTest
+# (c21b.toml); ResumeTest (c21l.toml); TransitionVerificationTest, UsageLimitLegacyTest (c21m.toml).
+#
+# Test method | Parity case
+#
+# ReleaseChangedRefusalTextTest
+# test_the_admitted_release_passes | release-refused
+# test_each_preflight_outcome_is_named | release-refused
+# test_an_unreadable_manifest_is_named_with_the_parser_s_error | release-refused
+
+["test_job.py::ReleaseChangedRefusalTextTest"]
+verdict = "mirrored"
+reason = "the admitted release, each outcome of the preflight and an unreadable installation record"
+evidence = [
+    "rust/parity/components/controller/cases/c21a-release-refused",
+]
+
+["test_job_validation.py::ExpectedOutcomesTableStructureTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::ArgumentBearingBootstrapTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::DeclarationAgainstArtifactTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::PairKeyedReachabilityTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::TwoPointTwoPlanReviewTransitionTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::BootstrapRowSevenVerificationTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::IncompleteEffectPhaseTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::PlanBundlePostconditionExecuteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::PlanBundlePostconditionRowSevenTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::PerReleaseWriterDeclarationTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::PlanStagePostconditionQueryContractTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::Row3BlockPredicateBundleIdRegressionTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::CheckpointRowsExecuteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::SamePhaseDurableProgressExecuteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::CheckpointProgressDetailUnitTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::SelfLoopPredicateSingleSiteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::CheckpointPredicateUnitTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::GenerationRowsExecuteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::LocalImplementationReviewRowExecuteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::ManualImplementationReviewRowExecuteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job_validation.py::ApplyImplementationReviewRowExecuteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job.py::PredicateRow3RoleNormalizationTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job.py::BundleManifestBundleIdCaptureTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job.py::MissingGoverningVersionRowRegressionTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job.py::PartialApplyPlanReviewExecuteTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job.py::DecisionTimeWorkflowQueryTest"]
+verdict = "dropped"
+reason = "the table of expected outcomes, its conditions or the queries that only it needs"
+
+["test_job.py::LastLaunchedApplyJobViewTest"]
+verdict = "dropped"
+reason = "a view of the job history that only the dropped decision asks for"

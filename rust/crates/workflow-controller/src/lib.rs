@@ -36,6 +36,7 @@ pub mod gitrepo;
 pub mod handoff;
 pub mod harness;
 pub mod identity;
+pub mod job;
 pub mod lock;
 pub mod managed_repo;
 pub mod milestone_branch;

@@ -1,0 +1,112 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s plan"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked s plan"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"preparing\"'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"carried_in\"'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"carried_in\"; r[\"worker_process\"] = {\"pid\": 1}'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"out\"'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'"
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch': 'trunk'}\""
+  ],
+  [
+   "end_without",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; ls s/rt/worker/job1 2>/dev/null; git -C s/m for-each-ref"
+  ]
+ ]
+}

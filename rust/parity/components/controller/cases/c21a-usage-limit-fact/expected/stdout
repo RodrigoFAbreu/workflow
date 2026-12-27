@@ -1,0 +1,50 @@
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 1700000000, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json {"resets_at":1700000000,"rate_limit_type":"five_hour","window":"5h"}
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 1700000000, "rate_limit_type": "five_hour", "window": "5h", "more": [1]}}}}], "record": false}
+#json {"resets_at":1700000000,"rate_limit_type":"five_hour","window":"5h","more":[1]}
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 0}}}}], "record": false}
+#json {"resets_at":0}
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 1700000000, "rate_limit_type": null, "window": null}}}}], "record": false}
+#json {"resets_at":1700000000,"rate_limit_type":null,"window":null}
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": {"__float__": "1.5"}, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json {"resets_at":{"__float__":"1.5"},"rate_limit_type":"five_hour","window":"5h"}
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": true, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": "1", "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": null, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json {"resets_at":10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,"rate_limit_type":"five_hour","window":"5h"}
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": {"__float__": "nan"}, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": {"__float__": "inf"}, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 1700000000, "rate_limit_type": "five_hour", "window": 5}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 1700000000, "rate_limit_type": [], "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": {}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": null}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": []}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": {"usage_limit": "x"}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "SUCCESS", "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 1700000000, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": null, "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 1700000000, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": ["FAILURE"], "worker": {"stream_diagnosis": {"usage_limit": {"resets_at": 1700000000, "rate_limit_type": "five_hour", "window": "5h"}}}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE"}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": []}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": {"stream_diagnosis": "x"}}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {"worker_outcome": "FAILURE", "worker": null}], "record": false}
+#json null
+== {"call": "job.usage_limit_of", "args": ["$root/repo", {}], "record": false}
+#json null

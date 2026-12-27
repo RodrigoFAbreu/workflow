@@ -1,0 +1,246 @@
+== no job
+refused DriftedInstallationError: the installation has drifted
+== the scripts are the same
+refused DriftedInstallationError: the installation has drifted
+== the scripts changed
+4 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'b' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'c' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'd' 'FINISHED' None {}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:07Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "b", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 2
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 2, "status": "FAILED", "v": 1}
+== one of two changed
+refused DriftedInstallationError: the installation has drifted
+== a script is gone
+refused DriftedInstallationError: the installation has drifted
+== a script is new
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+== two scripts
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/gone.py", "scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+== no installation record
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+== digests of another type
+{"raised": "TypeError: object is not iterable"}
+== no digests
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+== a review alone
+refused DriftedInstallationError: the installation has drifted
+== a review beside a changed job
+3 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'b' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+   'c' 'INTERRUPTED' FunctionalInterrupted {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:07Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "b", "seq": 4, "status": "INTERRUPTED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   functional.credentials: null
+   functional.outcome: "interrupted"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "FunctionalInterrupted", "message": "the Controller that ran this tester ended before it finished; its process group was ended, its sandbox removed and the next step runs a fresh tester"}
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "FunctionalInterrupted", "event": "reconciled", "job_id": "c", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== a changed job of another target
+refused DriftedInstallationError: the installation has drifted
+== a changed job beside a broken file
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/b.json could not be read or parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) -- `workflow-controller resume --abandon b <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/b.json"
+   error: "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+   clearing_command: "workflow-controller resume --abandon b <ROOT>/repo"
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+== a changed job beside a link
+refused StaleJobRecordError: job file <ROOT>/rt/jobs/b.json is not a regular file (a symlink, directory, FIFO or other special file); it is never opened, and `resume --abandon` handles only regular files -- remove it by hand
+   path: "<ROOT>/rt/jobs/b.json"
+   job_id: "b"
+   clearing_command: "remove <ROOT>/rt/jobs/b.json by hand"
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+== a changed job of a newer Controller
+refused StaleJobRecordError: job 'a' was written by controller_generation=6, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one -- it belongs to Controller generation 6, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it
+   job_id: "a"
+   record_generation: 6
+   running_generation: 5
+   clearing_command: "it belongs to Controller generation 6, newer than this one, and is left untouched: `workflow-controller resume <ROOT>/repo, run by Controller generation 6` clears it"
+== a status that is a list
+{"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+== Codex jobs
+5 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'b' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'c' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'd' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'e' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/a/codex-home/auth.json
+gone worker/b/codex-home/auth.json
+gone worker/c/codex-home/auth.json
+gone worker/c/tree
+gone worker/d/codex-home/auth.json
+gone worker/d/tree
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/a/tree", "code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/b.json
+   codex_worker.landing: {"base": null, "branch": null, "cause": "landing_unreadable", "clone": "<ROOT>/rt/worker/b/tree", "clone_kept": true, "commits": [], "dirty": [], "message": "the branch could not be read: 'clone'", "moved": null, "outcome": "refused", "ref_left": false, "tip": null}
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:07Z"
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/b/tree", "code": "TransitionNotObservedError", "expected_to_any_of": [], "landing_cause": "landing_unreadable", "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:07Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:08Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "b", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/c.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:09Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "codex_carry": {"not_written": [], "stage": "preparing"}, "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:09Z"
+file 600 jobs/c/events.jsonl
+   {"at": "2026-01-02T03:04:10Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "c", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/d.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:11Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "codex_review": {"stage": "preparing"}, "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:11Z"
+file 600 jobs/d/events.jsonl
+   {"at": "2026-01-02T03:04:12Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "d", "seq": 4, "status": "FAILED", "v": 1}
+file 644 jobs/e.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:13Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:13Z"
+file 600 jobs/e/events.jsonl
+   {"at": "2026-01-02T03:04:14Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "e", "seq": 4, "status": "FAILED", "v": 1}
+file folder worker/c
+file folder worker/d
+{"tokens": "new"}
+== a script is a link to its own text
+refused DriftedInstallationError: the installation has drifted

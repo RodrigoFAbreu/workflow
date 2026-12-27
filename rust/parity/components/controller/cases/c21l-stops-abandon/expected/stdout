@@ -1,0 +1,197 @@
+== an open job
+-- lost at reading 1
+then the record
+then    'a' 'FAILED' OperatorAbandoned {}
+then file 644 jobs/a.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/a/events.jsonl
+then    {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+-- lost at reading 2
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+then refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FAILED) -- it is history, not a pending job
+then    job_id: "a"
+then    status: "FAILED"
+-- 2 readings, then the end
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+== a damaged file
+-- lost at reading 1
+then the record
+then    'a' 'FAILED' OperatorAbandoned {}
+then file 644 jobs/a.json
+then    event_seq: 1
+then    job_id: "a"
+then    reconciled_at: "2026-01-02T03:04:06Z"
+then    reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>"}
+then    schema_version: 1
+then    status: "FAILED"
+then    target_repo: null
+then    updated_at: "2026-01-02T03:04:06Z"
+then file 600 jobs/a/events.jsonl
+then    {"at": "2026-01-02T03:04:07Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>", "seq": 1, "v": 1}
+then file 644 jobs/abandoned/a.json.20260102T030405Z-<RANDOM>
+then    new
+then    (no end of line)
+-- lost at reading 2
+file 644 jobs/abandoned/a.json.20260102T030405Z-<RANDOM>
+   new
+   (no end of line)
+then the record
+then    'a' 'FAILED' OperatorAbandoned {}
+then file 644 jobs/a.json
+then    event_seq: 1
+then    job_id: "a"
+then    reconciled_at: "2026-01-02T03:04:06Z"
+then    reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>"}
+then    schema_version: 1
+then    status: "FAILED"
+then    target_repo: null
+then    updated_at: "2026-01-02T03:04:06Z"
+then file 600 jobs/a/events.jsonl
+then    {"at": "2026-01-02T03:04:07Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>", "seq": 1, "v": 1}
+then file 644 jobs/abandoned/a.json.20260102T030405Z-<RANDOM>
+then    new
+then    (no end of line)
+-- lost at reading 3
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:06Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:06Z"
+file 644 jobs/abandoned/a.json.20260102T030405Z-<RANDOM>
+   new
+   (no end of line)
+then refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+then    job_id: "a"
+then    target_repo: null
+-- 3 readings, then the end
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:06Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json.20260102T030405Z-<RANDOM>
+   new
+   (no end of line)
+== a review
+-- lost at reading 1
+then the record
+then    'a' 'INTERRUPTED' ReviewInterrupted {}
+then file 644 jobs/a.json
+then    event_seq: 4
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+then    review.credentials: null
+then    review.outcome: "interrupted"
+then    status: "INTERRUPTED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/a/events.jsonl
+then    {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+-- lost at reading 2
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+then refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (INTERRUPTED) -- it is history, not a pending job
+then    job_id: "a"
+then    status: "INTERRUPTED"
+-- 2 readings, then the end
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "ReviewInterrupted", "message": "the Controller that ran this review ended before it finished; its Codex group was ended and the next step re-runs the review"}
+   review.credentials: null
+   review.outcome: "interrupted"
+   status: "INTERRUPTED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
+== a landing
+-- lost at reading 1
+gone worker/a/codex-home/auth.json
+gone worker/a/tree
+file folder worker/a
+then the record
+then    'a' 'FAILED' OperatorAbandoned {}
+then file 644 jobs/a.json
+then    codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": null, "clone_kept": false, "commits": ["72800574c2d0a7d9e65f236b2bca1baa950e9469"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+then    event_seq: 6
+then    reconciled_at: "2026-01-02T03:04:05Z"
+then    reconciliation_evidence: {"abandoned_status": "COMPLETED", "code": "OperatorAbandoned", "validity": null}
+then    status: "FAILED"
+then    transition_verified: false
+then    updated_at: "2026-01-02T03:04:05Z"
+then file 600 jobs/a/events.jsonl
+then    {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+then work
+then init
+then refs/heads/main
+then {"tokens": "new"}
+-- lost at reading 2
+gone worker/a/codex-home/auth.json
+gone worker/a/tree
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": null, "clone_kept": false, "commits": ["72800574c2d0a7d9e65f236b2bca1baa950e9469"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file folder worker/a
+then refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FAILED) -- it is history, not a pending job
+then    job_id: "a"
+then    status: "FAILED"
+then work
+then init
+then refs/heads/main
+then {"tokens": "new"}
+-- 2 readings, then the end
+gone worker/a/codex-home/auth.json
+gone worker/a/tree
+file 644 jobs/a.json
+   codex_worker.landing: {"base": "<HEAD>", "branch": "main", "cause": null, "clone_kept": false, "commits": ["72800574c2d0a7d9e65f236b2bca1baa950e9469"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "72800574c2d0a7d9e65f236b2bca1baa950e9469"}
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+file folder worker/a

@@ -1,0 +1,1124 @@
+{
+ "id": "c13c-scan-recorded",
+ "kind": "function",
+ "note": "One look at what a job record says is owned.",
+ "function": {
+  "python": "worker_wrappers.batch",
+  "rust_op": "worker.batch",
+  "rust_shim": [
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ },
+ "args": [
+  [
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     "job-tag",
+     {
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     {
+      "pid": 4194500,
+      "pgid": 4194500,
+      "start_ticks": 200,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     [
+      {
+       "pid": 4194401,
+       "start_ticks": 501
+      },
+      {
+       "pid": 4194403,
+       "start_ticks": 1,
+       "source": "adopted",
+       "cmdline": "c"
+      }
+     ]
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     null,
+     {
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     {
+      "pid": 4194500,
+      "pgid": 4194500,
+      "start_ticks": 200,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     [
+      {
+       "pid": 4194401,
+       "start_ticks": 501
+      },
+      {
+       "pid": 4194403,
+       "start_ticks": 1,
+       "source": "adopted",
+       "cmdline": "c"
+      }
+     ]
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     "job-tag",
+     null,
+     null,
+     []
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     null,
+     null,
+     null,
+     [
+      {
+       "pid": 4194401,
+       "start_ticks": 501
+      },
+      {
+       "pid": 4194403,
+       "start_ticks": 1,
+       "source": "adopted",
+       "cmdline": "c"
+      }
+     ]
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     "",
+     {
+      "pid": "x"
+     },
+     {
+      "pid": "x"
+     },
+     [
+      null,
+      1,
+      "x"
+     ]
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     "job-tag",
+     {
+      "pid": 4194400,
+      "pgid": null,
+      "start_ticks": 100,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     {
+      "pid": true
+     },
+     []
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [],
+     "job-tag",
+     {
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     {
+      "pid": 4194500,
+      "pgid": 4194500,
+      "start_ticks": 200,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     [
+      {
+       "pid": 4194401,
+       "start_ticks": 501
+      },
+      {
+       "pid": 4194403,
+       "start_ticks": 1,
+       "source": "adopted",
+       "cmdline": "c"
+      }
+     ]
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ],
+      [
+       "4194403/stat",
+       "mode",
+       "000"
+      ]
+     ],
+     "job-tag",
+     {
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     {
+      "pid": 4194500,
+      "pgid": 4194500,
+      "start_ticks": 200,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     [
+      {
+       "pid": 4194401,
+       "start_ticks": 501
+      },
+      {
+       "pid": 4194403,
+       "start_ticks": 1,
+       "source": "adopted",
+       "cmdline": "c"
+      }
+     ]
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     null,
+     {
+      "pid": 4194400,
+      "pgid": 4194403,
+      "start_ticks": 100,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     {
+      "pid": 4194500,
+      "pgid": 4194500,
+      "start_ticks": 200,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     [
+      {
+       "pid": 4194403,
+       "start_ticks": 503,
+       "source": "",
+       "cmdline": ""
+      }
+     ]
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     "job-tag",
+     {
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     {
+      "pid": 4194403
+     },
+     []
+    ]
+   ],
+   [
+    "scan_recorded",
+    [
+     [
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000"
+      ],
+      [
+       "4194500/stat",
+       "own",
+       "4194500 (x) S 1 4194500 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 200 0 0\n"
+      ],
+      [
+       "4194500/environ",
+       "text",
+       "HOME=/x\u0000"
+      ],
+      [
+       "4194500/cmdline",
+       "text",
+       "anchor\u0000"
+      ],
+      [
+       "4194500/status",
+       "text",
+       "Name:\tx\nSigCgt:\t0000000000000200\n"
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 501 0 0\n"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "bash\u0000-c\u0000gated\u0000"
+      ],
+      [
+       "4194402/stat",
+       "own",
+       "4194402 (x) S 1 4194402 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 502 0 0\n"
+      ],
+      [
+       "4194402/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-tag\u0000"
+      ],
+      [
+       "4194402/cmdline",
+       "text",
+       "gpg-agent\u0000"
+      ],
+      [
+       "4194403/stat",
+       "own",
+       "4194403 (x) S 1 4194403 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 503 0 0\n"
+      ],
+      [
+       "4194403/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=x:job-tag\u0000"
+      ],
+      [
+       "4194403/cmdline",
+       "text",
+       "far\u0000"
+      ]
+     ],
+     "job-tag",
+     {
+      "pid": 4194400,
+      "pgid": 4194400,
+      "start_ticks": 100,
+      "boot_id": "b",
+      "pid_namespace": "n",
+      "hostname": "h",
+      "machine_id": null
+     },
+     "text",
+     [
+      {
+       "pid": 4194403,
+       "start_ticks": "503"
+      }
+     ]
+    ]
+   ]
+  ]
+ ]
+}

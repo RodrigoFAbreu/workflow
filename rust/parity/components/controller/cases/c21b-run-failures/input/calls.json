@@ -1,0 +1,16 @@
+{"setup": [
+ ],
+"calls": [
+ {"call": "jobrecord.run", "note": "no folder", "before": [{"write": "runtime/runs", "text": "x"}], "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": [
+   ["job_started", "job-1"],
+   ["close", 0]]}},
+ {"call": "jobrecord.run", "note": "the record, from the middle on", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": [
+   ["job_started", "job-1"],
+   ["block", "$root/runtime/runs/run-1.json"],
+   ["job_ended", "job-1", "FAILED"],
+   ["close", 30]]}},
+ {"call": "jobrecord.run", "note": "the log, from the middle on", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": [
+   ["job_started", "job-1"],
+   ["block", "$root/runtime/runs/run-1/events.jsonl"],
+   ["job_ended", "job-1", "FAILED"],
+   ["close", 30]]}}]}

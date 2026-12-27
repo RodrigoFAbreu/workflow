@@ -1,0 +1,6 @@
+[[defect]]
+id = "DIV-CONTROLLER-FUNCTIONAL-SURROGATE"
+kind = "divergence"
+description = "D-006: a Rust text holds no lone surrogate. Results of the functional tester with one end the job as results_invalid, and nothing is recorded, where Python hands them to the Workflow."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21k-surrogate"]

@@ -1,0 +1,12 @@
+== jobscan.pending: no state
+#json, a list
+   [[{"job_id": "a", "status": "PLANNED", "clearing_command": "workflow-controller resume --abandon a <ROOT>/repo"}, "`resume` cannot reconcile it (target_state_unreadable)"], [{"job_id": "b", "status": "LAUNCHED", "clearing_command": "workflow-controller resume --abandon b <ROOT>/repo"}, "`resume` cannot reconcile it (target_state_unreadable)"]]
+   {"raised": "PendingJobReconciliationError", "message": "refusing to decide or launch for <ROOT>/repo: 2 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job a (PLANNED: `resume` cannot reconcile it (target_state_unreadable)) -- clear it with `workflow-controller resume --abandon a <ROOT>/repo`; job b (LAUNCHED: `resume` cannot reconcile it (target_state_unreadable)) -- clear it with `workflow-controller resume --abandon b <ROOT>/repo`", "evidence": {"pending_jobs": [{"job_id": "a", "status": "PLANNED", "clearing_command": "workflow-controller resume --abandon a <ROOT>/repo"}, {"job_id": "b", "status": "LAUNCHED", "clearing_command": "workflow-controller resume --abandon b <ROOT>/repo"}]}}
+== jobscan.pending: no JSON
+#json, a list
+   [[{"job_id": "a", "status": "PLANNED", "clearing_command": "workflow-controller resume --abandon a <ROOT>/repo"}, "`resume` cannot reconcile it (target_state_unreadable)"]]
+   {"raised": "PendingJobReconciliationError", "message": "refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job a (PLANNED: `resume` cannot reconcile it (target_state_unreadable)) -- clear it with `workflow-controller resume --abandon a <ROOT>/repo`", "evidence": {"pending_jobs": [{"job_id": "a", "status": "PLANNED", "clearing_command": "workflow-controller resume --abandon a <ROOT>/repo"}]}}
+== jobscan.pending: a folder
+#json, a list
+   [[{"job_id": "a", "status": "PLANNED", "clearing_command": "workflow-controller resume --abandon a <ROOT>/repo"}, "`resume` cannot reconcile it (target_state_unreadable)"]]
+   {"raised": "PendingJobReconciliationError", "message": "refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job a (PLANNED: `resume` cannot reconcile it (target_state_unreadable)) -- clear it with `workflow-controller resume --abandon a <ROOT>/repo`", "evidence": {"pending_jobs": [{"job_id": "a", "status": "PLANNED", "clearing_command": "workflow-controller resume --abandon a <ROOT>/repo"}]}}

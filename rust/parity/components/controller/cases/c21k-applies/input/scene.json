@@ -1,0 +1,12 @@
+{"common": {"job": "c21k-applies", "call": "applies"},
+ "runs": [
+{"note": "the gate", "given": {}},
+{"note": "the setting is off", "given": {"automated": false}},
+{"note": "another row", "given": {"answer": {"row": "38f"}}},
+{"note": "another action", "given": {"answer": {"action": {"id": "pr.review.external"}}}},
+{"note": "satisfied by something else", "given": {"answer": {"satisfied_by": "pr_review_result"}}},
+{"note": "a person accepts", "given": {"answer": {"policy": {"mode": "manual"}}}},
+{"note": "another gate of the policy", "given": {"answer": {"policy": {"gate": "plan"}}}},
+{"note": "no policy", "given": {"document": {"satisfied_by": "functional_evidence"}}},
+{"note": "odd types", "given": {"document": {"satisfied_by": ["functional_evidence"], "policy": "automatic"}}}
+]}

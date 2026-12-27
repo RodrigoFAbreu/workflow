@@ -1,0 +1,505 @@
+== run: the gate is stale
+record
+   controller_generation: "gen-1"
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_settings: {"functional.automated": true}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "2026-01-02T03:04:08Z"
+   event_seq: 3
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "launched": false, "not_started": true, "operator_home": "<ROOT>/operator", "outcome": "stale", "recorded": [], "row": "38e", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "timeout_seconds": 60}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "c21k-not-started"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/rt/lifecycle.lock"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "1111111111111111111111111111111111111111", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "d5ba5671b21273ab26eb6f634ad56c4065782a41eca0ce635ec85f5f817be12c", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"code": "decision_stale_at_launch", "evidence": {"action_id": null, "reason": "stale_decision", "row": null, "state_identity": null}, "gate": "decision_unstable", "message": "the gate was no longer the Workflow's answer immediately before the tester (stale_decision); nothing was started, and the next run re-decides"}
+   run_id: "run-1"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:12Z"
+   usage: {"accounting": "done", "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_start": 2, "window_resets_at": 1900000000}
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["lane_blocked", null]
+seen "- launched=- process=- outcome=- accounting=- reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "FAILED launched=false process=- outcome=stale accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "FAILED launched=false process=- outcome=stale accounting=done reserved=- events=2 given=0 sandboxes=0"
+seen "FAILED launched=false process=- outcome=stale accounting=done reserved=- events=3 given=0 sandboxes=0"
+file 644 jobs/c21k-not-started.json
+   the record above
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "worker_not_started", "functional": {"detail": null, "gate": null, "outcome": "stale"}, "job_id": "c21k-not-started", "seq": 2, "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:14Z", "event": "usage_accounted", "job_id": "c21k-not-started", "seq": 3, "token": "0123456789abcdef", "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-not-started"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:15Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "job_ended", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: the gate has another answer
+record
+   reconciliation_evidence: {"code": "decision_stale_at_launch", "evidence": {"action_id": "functional.evidence.external", "reason": "answer_changed", "row": "39", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222"}, "gate": "decision_unstable", "message": "the gate was no longer the Workflow's answer immediately before the tester (answer_changed); nothing was started, and the next run re-decides"}
+   status: "FAILED"
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, functional, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, usage, work_item_id, worker_route
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/c21k-not-started.json
+   the record above
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "worker_not_started", "functional": {"detail": null, "gate": null, "outcome": "stale"}, "job_id": "c21k-not-started", "seq": 2, "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:14Z", "event": "usage_accounted", "job_id": "c21k-not-started", "seq": 3, "token": "0123456789abcdef", "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-not-started"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:15Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "job_ended", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: the gate cannot be asked
+refused
+   class: "WorkflowProtocolRefusedError"
+   message: "protocol next-action was refused (state_unreadable): no state"
+   evidence: {"reason": "protocol_refused", "operation": "next-action", "refusal": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+seen "- launched=- process=- outcome=- accounting=- reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "FAILED launched=false process=- outcome=stale accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "FAILED launched=false process=- outcome=stale accounting=done reserved=- events=2 given=0 sandboxes=0"
+seen "FAILED launched=false process=- outcome=stale accounting=done reserved=- events=3 given=0 sandboxes=0"
+file 644 jobs/c21k-not-started.json
+   controller_generation: "gen-1"
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_settings: {"functional.automated": true}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "2026-01-02T03:04:08Z"
+   event_seq: 3
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "launched": false, "not_started": true, "operator_home": "<ROOT>/operator", "outcome": "stale", "recorded": [], "row": "38e", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "timeout_seconds": 60}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "c21k-not-started"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/rt/lifecycle.lock"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "1111111111111111111111111111111111111111", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "d5ba5671b21273ab26eb6f634ad56c4065782a41eca0ce635ec85f5f817be12c", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"code": "WorkerNotStarted", "message": "the currency check could not run"}
+   run_id: "run-1"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:12Z"
+   usage: {"accounting": "done", "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_start": 2, "window_resets_at": 1900000000}
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:13Z", "event": "worker_not_started", "functional": {"detail": null, "gate": null, "outcome": "stale"}, "job_id": "c21k-not-started", "seq": 2, "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:14Z", "event": "usage_accounted", "job_id": "c21k-not-started", "seq": 3, "token": "0123456789abcdef", "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-not-started"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:15Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "job_ended", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: the gate cannot be asked, and there is no reservation
+refused
+   class: "WorkflowProtocolFailedError"
+   message: "protocol next-action exited 0 and stdout is not exactly one JSON document (Expecting value: line 1 column 1 (char 0)); stderr: (empty)"
+   evidence: {"reason": "protocol_no_document", "release": null, "operation": "next-action", "cwd": "<ROOT>/repo", "argv": ["<PYTHON>", "-B", "-E", "-s", "<ROOT>/tmp/<PRIVATE NAME>/scripts/workflow_protocol.py", "--protocol-major", "1", "--repo-root", "<ROOT>/repo", "next-action", "--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"], "returncode": 0, "stdout_tail": "words", "stderr_tail": ""}
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+file 644 jobs/c21k-not-started.json
+   controller_generation: "gen-1"
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_settings: {"functional.automated": true}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "2026-01-02T03:04:05Z"
+   event_seq: 2
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "launched": false, "not_started": true, "operator_home": "<ROOT>/operator", "outcome": "stale", "recorded": [], "row": "38e", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "timeout_seconds": 60}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "c21k-not-started"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/rt/lifecycle.lock"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "1111111111111111111111111111111111111111", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "d5ba5671b21273ab26eb6f634ad56c4065782a41eca0ce635ec85f5f817be12c", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"code": "WorkerNotStarted", "message": "the currency check could not run"}
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:07Z"
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:08Z", "event": "worker_not_started", "functional": {"detail": null, "gate": null, "outcome": "stale"}, "job_id": "c21k-not-started", "seq": 2, "v": 1}
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: a layer of the system refuses the start
+record
+   event_seq: 4
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "the managed layer <ROOT>/etc/CLAUDE.md carries content", "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "not_started": true, "operator_home": "<ROOT>/operator", "outcome": "error", "recorded": [], "row": "38e", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "timeout_seconds": 60}
+   ownership_tag: "c21k-not-started"
+   reconciliation_evidence: {"code": "FunctionalLaunchRefused", "evidence": {"check": "layer", "source": "<ROOT>/etc/CLAUDE.md"}, "message": "the managed layer <ROOT>/etc/CLAUDE.md carries content"}
+   status: "FAILED"
+   updated_at: "2026-01-02T03:04:15Z"
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, usage, work_item_id, worker_route
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["lane_blocked", null]
+seen "- launched=- process=- outcome=- accounting=- reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=0"
+seen "FAILED launched=true process=- outcome=error accounting=open reserved=reservations events=2 given=0 sandboxes=0"
+seen "FAILED launched=true process=- outcome=error accounting=done reserved=- events=3 given=0 sandboxes=0"
+seen "FAILED launched=true process=- outcome=error accounting=done reserved=- events=4 given=0 sandboxes=0"
+file 644 jobs/c21k-not-started.json
+   the record above
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-not-started", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "failed", "functional": {"detail": "the managed layer <ROOT>/etc/CLAUDE.md carries content", "gate": null, "outcome": "error"}, "job_id": "c21k-not-started", "seq": 3, "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:17Z", "event": "usage_accounted", "job_id": "c21k-not-started", "seq": 4, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/claude-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-not-started"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:18Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:19Z", "event": "job_ended", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: the operator has no login
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": null, "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": null, "detail": "the operator's Claude home has no credential file", "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "not_started": true, "operator_home": "<ROOT>/none", "outcome": "error", "recorded": [], "row": "38e", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "timeout_seconds": 60}
+   reconciliation_evidence: {"code": "FunctionalLaunchRefused", "evidence": {"check": "credentials", "source": "<ROOT>/none/.credentials.json"}, "message": "the operator's Claude home has no credential file"}
+   status: "FAILED"
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, human_gate_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, usage, work_item_id, worker_route
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["lane_blocked", null]
+file 644 jobs/c21k-not-started.json
+   the record above
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-not-started", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "failed", "functional": {"detail": "the operator's Claude home has no credential file", "gate": null, "outcome": "error"}, "job_id": "c21k-not-started", "seq": 3, "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:17Z", "event": "usage_accounted", "job_id": "c21k-not-started", "seq": 4, "token": "0123456789abcdef", "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-not-started"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:18Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:19Z", "event": "job_ended", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: Codex refuses its configuration
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": null, "detail": "the composed configuration is not a config/read result with layers", "flows": ["flow-1", "flow-2"], "gate": "functional_tester_unavailable", "harness": "codex", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "not_started": true, "operator_home": "<ROOT>/op/codex", "outcome": "unavailable", "recorded": [], "row": "38e", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "timeout_seconds": 60}
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the composed configuration is not a config/read result with layers): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "work_item_id": "wi-1"}
+   protocol_gate: {"action_id": "functional.evidence.external", "code": "functional_tester_unavailable", "disposition": "external_gate", "reason_code": "awaiting_functional_evidence", "row": "38e"}
+   status: "GATE_BLOCKED"
+   worker_route: {"config_source": "defaults", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "functional-tester", "single_agent": true, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, usage, work_item_id
+asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}, "codex"]
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-not-started.json
+   the record above
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-not-started", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "gate_blocked", "functional": {"detail": "the composed configuration is not a config/read result with layers", "gate": "functional_tester_unavailable", "outcome": "unavailable"}, "job_id": "c21k-not-started", "seq": 3, "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:17Z", "event": "usage_accounted", "job_id": "c21k-not-started", "seq": 4, "token": "0123456789abcdef", "v": 1}
+file 600 reviews/codex-auth.lock
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-not-started"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:18Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:19Z", "event": "job_ended", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: the sandbox cannot be made
+raised
+   "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/rt/functional/c21k-not-started'"
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+seen "- launched=- process=- outcome=- accounting=- reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=0 given=0 sandboxes=0"
+seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
+seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=0"
+seen "FAILED launched=true process=- outcome=error accounting=open reserved=reservations events=2 given=0 sandboxes=0"
+seen "FAILED launched=true process=- outcome=error accounting=done reserved=- events=3 given=0 sandboxes=0"
+seen "FAILED launched=true process=- outcome=error accounting=done reserved=- events=4 given=0 sandboxes=0"
+file 644 jobs/c21k-not-started.json
+   controller_generation: "gen-1"
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   controller_settings: {"functional.automated": true}
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "2026-01-02T03:04:08Z"
+   event_seq: 4
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": null, "detail": "[Errno 20] Not a directory: '<ROOT>/rt/functional/c21k-not-started'", "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "not_started": true, "operator_home": "<ROOT>/operator", "outcome": "error", "recorded": [], "row": "38e", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "timeout_seconds": 60}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "c21k-not-started"
+   kind: "functional_test"
+   lifecycle_lock: {"path": "<ROOT>/rt/lifecycle.lock"}
+   observed_phase_after: null
+   observed_phase_before: "AWAITING_FUNCTIONAL_ACCEPTANCE"
+   ownership_tag: "c21k-not-started"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "plan_revision": 3, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": 4, "target_head": "1111111111111111111111111111111111111111", "tracked_changes": null}
+   protocol: {"action_id": "functional.evidence.external", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": [], "arguments": {"work_item_id": "wi-1"}, "id": "functional.evidence.external", "invocation": null, "worker": {"fresh_session": false, "independent_of": [], "role": "external", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "1111111111111111111111111111111111111111", "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "external_gate", "policy": {"digest": "3333333333333333333333333333333333333333333333333333333333333333", "gate": "acceptance", "mode": "automatic", "source": "policy.json"}, "reason": {"code": "awaiting_functional_evidence", "remedy": null, "text": "the gate awaits functional evidence"}, "row": "38e", "satisfied_by": "functional_evidence", "snapshot": {"governing_workflow_version": "2.2", "review_round": {"plan_external": 1, "plan_local": 1}}}, "envelope_digest": "d5ba5671b21273ab26eb6f634ad56c4065782a41eca0ce635ec85f5f817be12c", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "8fb5ea0ccfad40aa539a49c9c05d79f899677c8858a4dc26ed98f44bc341a950"}, "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "workflow_release": "2.12.0"}
+   reconciliation_evidence: {"code": "NotADirectoryError", "message": "[Errno 20] Not a directory: '<ROOT>/rt/functional/c21k-not-started'"}
+   run_id: "run-1"
+   schema_version: 2
+   selected_action: {"automatic": false, "command": "functional.test", "declined": false, "evidence": ["protocol row 38e: awaiting_functional_evidence (external_gate)"], "kind": "functional_test", "reason": "AWAITING_FUNCTIONAL_ACCEPTANCE: awaiting_functional_evidence: the gate awaits functional evidence", "task_addendum": null}
+   status: "FAILED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:15Z"
+   usage: {"accounting": "done", "five_hour_start": 10, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "/r", "reserved_five_hour": 8, "reserved_weekly": 1, "role": "functional-tester", "run_id": "run-1", "started_at": 1767323000, "token": "0123456789abcdef", "weekly_start": 2, "window_resets_at": 1900000000}
+   work_item_id: "wi-1"
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-not-started", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "failed", "functional": {"detail": "[Errno 20] Not a directory: '<ROOT>/rt/functional/c21k-not-started'", "gate": null, "outcome": "error"}, "job_id": "c21k-not-started", "seq": 3, "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:17Z", "event": "usage_accounted", "job_id": "c21k-not-started", "seq": 4, "token": "0123456789abcdef", "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-not-started"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:18Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:19Z", "event": "job_ended", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 3, "status": "FAILED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+== run: the sandbox is there already
+record
+   functional: {"action_id": "functional.evidence.external", "all_recorded": false, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": null, "detail": "the sandbox <ROOT>/rt/functional/c21k-not-started already exists", "flows": ["flow-1", "flow-2"], "gate": "functional_tester_unavailable", "harness": "claude", "head": "f71b16a1caf1edcac18777d3cffa532575c8b877", "launched": true, "launched_at": "2026-01-02T03:04:13Z", "not_started": true, "operator_home": "<ROOT>/operator", "outcome": "unavailable", "recorded": [], "row": "38e", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "timeout_seconds": 60}
+   human_gate_pending: {"artifact_path": null, "phase": "AWAITING_FUNCTIONAL_ACCEPTANCE", "repository": "<ROOT>/repo", "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo", "what_is_required": "functional_tester_unavailable: the functional tester cannot run here (the sandbox <ROOT>/rt/functional/c21k-not-started already exists): nothing was started and nothing was recorded. Install what is missing, or test the head by hand and record one `functional_evidence` result per flow with the Workflow's protocol script; `settings set functional.automated false` keeps the stop for a person so this step does not run the tester again", "work_item_id": "wi-1"}
+   status: "GATE_BLOCKED"
+   worker_route: {"config_source": "defaults", "effort": "medium", "fresh_session": true, "harness": "claude-code", "model": "claude-sonnet-5-5", "role": "functional-tester", "single_agent": true, "sources": {"effort": "default", "harness": "default", "model": "default"}}
+   as in the last one: controller_generation, controller_runtime, controller_settings, controller_source_commit, controller_source_tree_digest, created_at, event_seq, handoff_pending, job_id, kind, lifecycle_lock, observed_phase_after, observed_phase_before, ownership_tag, pre_state, protocol, protocol_gate, run_id, schema_version, selected_action, target_repo, target_workflow_version, transition_verified, updated_at, usage, work_item_id
+asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
+valid true
+notices ["review_wait", "user_gate"]
+file 644 jobs/c21k-not-started.json
+   the record above
+file 600 jobs/c21k-not-started/events.jsonl
+   {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-not-started", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-not-started", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:16Z", "event": "gate_blocked", "functional": {"detail": "the sandbox <ROOT>/rt/functional/c21k-not-started already exists", "gate": "functional_tester_unavailable", "outcome": "unavailable"}, "job_id": "c21k-not-started", "seq": 3, "v": 1}
+   {"action": "not_started", "at": "2026-01-02T03:04:17Z", "event": "usage_accounted", "job_id": "c21k-not-started", "seq": 4, "token": "0123456789abcdef", "v": 1}
+file 644 runs/run-1.json
+   command: "run"
+   controller_process: {"boot_id": "of this process", "hostname": "of this process", "machine_id": "of this process", "pgid": "of this process", "pid": "<PID>", "pid_namespace": "of this process", "start_ticks": "of this process"}
+   controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
+   current_job_id: null
+   ended_at: null
+   exit_code: null
+   job_ids: ["c21k-not-started"]
+   max_steps: 3
+   run_id: "run-1"
+   schema_version: 1
+   started_at: "2026-01-02T03:04:05Z"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+   updated_at: "2026-01-02T03:04:18Z"
+file 600 runs/run-1/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "run_started", "run_id": "run-1", "seq": 1, "v": 1}
+   {"at": "2026-01-02T03:04:10Z", "event": "job_started", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 2, "v": 1}
+   {"at": "2026-01-02T03:04:19Z", "event": "job_ended", "job_id": "c21k-not-started", "run_id": "run-1", "seq": 3, "status": "GATE_BLOCKED", "v": 1}
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 usage.lock
+workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+marker

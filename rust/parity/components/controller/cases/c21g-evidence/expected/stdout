@@ -1,0 +1,68 @@
+== ["refusal_evidence", {}, null]
+ok {"code": "CodexLandingRefused", "cause": null, "message": "the landing of the Codex worker's commits was refused (None)", "clone": null, "landing": {}}
+== ["refusal_evidence", {}, "/c"]
+ok {"code": "CodexLandingRefused", "cause": null, "message": "the landing of the Codex worker's commits was refused (None)", "clone": "/c", "landing": {}}
+== ["refusal_evidence", {"cause": "fetch_failed"}, null]
+ok {"code": "CodexLandingRefused", "cause": "fetch_failed", "message": "the landing of the Codex worker's commits was refused (fetch_failed)", "clone": null, "landing": {"cause": "fetch_failed"}}
+== ["refusal_evidence", {"cause": "fetch_failed"}, "/c"]
+ok {"code": "CodexLandingRefused", "cause": "fetch_failed", "message": "the landing of the Codex worker's commits was refused (fetch_failed)", "clone": "/c", "landing": {"cause": "fetch_failed"}}
+== ["refusal_evidence", {"cause": "x", "message": ""}, null]
+ok {"code": "CodexLandingRefused", "cause": "x", "message": "the landing of the Codex worker's commits was refused (x)", "clone": null, "landing": {"cause": "x", "message": ""}}
+== ["refusal_evidence", {"cause": "x", "message": ""}, "/c"]
+ok {"code": "CodexLandingRefused", "cause": "x", "message": "the landing of the Codex worker's commits was refused (x)", "clone": "/c", "landing": {"cause": "x", "message": ""}}
+== ["refusal_evidence", {"cause": null, "message": null}, null]
+ok {"code": "CodexLandingRefused", "cause": null, "message": "the landing of the Codex worker's commits was refused (None)", "clone": null, "landing": {"cause": null, "message": null}}
+== ["refusal_evidence", {"cause": null, "message": null}, "/c"]
+ok {"code": "CodexLandingRefused", "cause": null, "message": "the landing of the Codex worker's commits was refused (None)", "clone": "/c", "landing": {"cause": null, "message": null}}
+== ["refusal_evidence", {"cause": "x", "message": "why", "extra": [1]}, null]
+ok {"code": "CodexLandingRefused", "cause": "x", "message": "why", "clone": null, "landing": {"cause": "x", "message": "why", "extra": [1]}}
+== ["refusal_evidence", {"cause": "x", "message": "why", "extra": [1]}, "/c"]
+ok {"code": "CodexLandingRefused", "cause": "x", "message": "why", "clone": "/c", "landing": {"cause": "x", "message": "why", "extra": [1]}}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {}, null]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {}, [false, "/c"]]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {}, [true, "/c"]]
+ok {"code": "C", "message": "m", "clone": "/c", "landing_cause": null}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {}, [true, null]]
+ok {"code": "C", "message": "m", "clone": null, "landing_cause": null}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": null}, null]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": null}, [false, "/c"]]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": null}, [true, "/c"]]
+ok {"code": "C", "message": "m", "clone": "/c", "landing_cause": null}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": null}, [true, null]]
+ok {"code": "C", "message": "m", "clone": null, "landing_cause": null}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": null}}, null]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": null}}, [false, "/c"]]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": null}}, [true, "/c"]]
+ok {"code": "C", "message": "m", "clone": "/c", "landing_cause": null}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": null}}, [true, null]]
+ok {"code": "C", "message": "m", "clone": null, "landing_cause": null}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"cause": "fetch_failed"}}}, null]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"cause": "fetch_failed"}}}, [false, "/c"]]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"cause": "fetch_failed"}}}, [true, "/c"]]
+ok {"code": "C", "message": "m", "clone": "/c", "landing_cause": "fetch_failed"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"cause": "fetch_failed"}}}, [true, null]]
+ok {"code": "C", "message": "m", "clone": null, "landing_cause": "fetch_failed"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"cause": "x", "clone_removed": true}}}, null]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"cause": "x", "clone_removed": true}}}, [false, "/c"]]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"cause": "x", "clone_removed": true}}}, [true, "/c"]]
+ok {"code": "C", "message": "the clone is not on disk (an earlier recovery or the operator removed it)", "clone": "/c", "landing_cause": "x"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"cause": "x", "clone_removed": true}}}, [true, null]]
+ok {"code": "C", "message": "the clone is not on disk (an earlier recovery or the operator removed it)", "clone": null, "landing_cause": "x"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"clone_removed": 0}}}, null]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"clone_removed": 0}}}, [false, "/c"]]
+ok {"code": "C", "message": "m", "clone": "old"}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"clone_removed": 0}}}, [true, "/c"]]
+ok {"code": "C", "message": "m", "clone": "/c", "landing_cause": null}
+== ["landing_evidence", {"code": "C", "message": "m", "clone": "old"}, {"codex_worker": {"landing": {"clone_removed": 0}}}, [true, null]]
+ok {"code": "C", "message": "m", "clone": null, "landing_cause": null}

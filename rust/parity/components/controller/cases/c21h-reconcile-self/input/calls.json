@@ -1,0 +1,30 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s self"
+  ],
+  [
+   "start",
+   "$root/s",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked s self"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "show",
+   "$root/s"
+  ]
+ ]
+}

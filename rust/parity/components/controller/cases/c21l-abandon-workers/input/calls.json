@@ -1,0 +1,25 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the worker runs", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w"}}}}},
+  {"note": "the worker runs, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w"}}}}},
+  {"note": "the worker of an unknown status runs", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"status": "RUNNING", "worker_process": {"process": "w"}}}}},
+  {"note": "the worker of an unknown status runs, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"status": "RUNNING", "worker_process": {"process": "w"}}}}},
+  {"note": "the worker is gone", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"start_ticks": 1}}}}}},
+  {"note": "the worker is gone, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"worker_process": {"process": "w", "with": {"start_ticks": 1}}}}}},
+  {"note": "another machine", "given": {"calls": [["abandon", "a"]]}, "processes": {}, "records": {"a": {"base": "launched", "set": {"worker_process": {"json": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}}}}}},
+  {"note": "another machine, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {}, "records": {"a": {"base": "launched", "set": {"worker_process": {"json": {"pid": 7, "pgid": 7, "start_ticks": 7, "boot_id": "b", "pid_namespace": "pid:[1]", "hostname": "other", "machine_id": "m"}}}}}},
+  {"note": "an empty identity", "given": {"calls": [["abandon", "a"]]}, "processes": {}, "records": {"a": {"base": "launched", "set": {"worker_process": {"json": {}}}}}},
+  {"note": "an empty identity, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {}, "records": {"a": {"base": "launched", "set": {"worker_process": {"json": {}}}}}},
+  {"note": "an identity of another type", "given": {"calls": [["abandon", "a"]]}, "processes": {}, "records": {"a": {"base": "launched", "set": {"worker_process": 7}}}},
+  {"note": "an identity of another type, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {}, "records": {"a": {"base": "launched", "set": {"worker_process": 7}}}},
+  {"note": "a tool runs", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {"tag": "$tag-a"}}, "records": {"a": {"base": "completed", "set": {"ownership_tag": "$tag-a", "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "a tool runs, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {"w": {"tag": "$tag-a"}}, "records": {"a": {"base": "completed", "set": {"ownership_tag": "$tag-a", "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"}}}}},
+  {"note": "a tool runs that the record names", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "completed", "set": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z", "owned_processes": [{"process": "w"}]}}}}},
+  {"note": "a tool runs that the record names, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {"w": {}}, "records": {"a": {"base": "completed", "set": {"worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z", "owned_processes": [{"process": "w"}]}}}}},
+  {"note": "a planned job with a worker", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "planned", "set": {"worker_process": {"process": "w"}}}}},
+  {"note": "a planned job with a worker, acknowledged", "given": {"calls": [["abandon", "a", true]]}, "processes": {"w": {}}, "records": {"a": {"base": "planned", "set": {"worker_process": {"process": "w"}}}}},
+  {"note": "a job in another format whose worker runs", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"schema_version": 7, "worker_process": {"process": "w"}}}}},
+  {"note": "a job of another target whose worker runs", "given": {"calls": [["abandon", "a"]]}, "processes": {"w": {}}, "records": {"a": {"base": "launched", "set": {"target_repo": "$root/other", "worker_process": {"process": "w"}}}}}
+ ]
+}

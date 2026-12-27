@@ -1,0 +1,186 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/hooks; for one in post-merge pre-merge-commit post-checkout reference-transaction post-index-change pre-auto-gc fsmonitor; do printf '#!/bin/sh\\necho %s >> \"$(git rev-parse --show-toplevel)/../ran\"\\n' $one > .git/hooks/$one; ch
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "message": "<ROOT>/s/m's Workflow protocol script no longer answers (protocol describe was not run: its Git cannot be isolated from the target (the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes)); the job was decided under Workflow 2.29.22", "evidence": {"recorded": "2.29.22", "protocol_error": {"code": "WORKFLOW_PROTOCOL_FAILED", "message": "protocol describe was not run: its Git cannot be isolated from the target (the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes)", "evidence": {"release": null, "query": "protocol describe", "work_item_id": "", "operation": "describe", "cwd": "<ROOT>/s/m", "argv": null, "returncode": null, "stdout_tail": "", "stderr_tail": "", "reason": "protocol_git_not_isolated", "facility": "hook", "detail": "the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes", "event": "post-index-change", "path": "<ROOT>/s/m/.git/hooks/post-index-change"}}}}}, "event_seq": 9}
+== ["sh", ". ./lib.sh; cat s/ops.log; sort -u s/ran 2>/dev/null; look s"]
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md 3fbf9e0e"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/hooks; for one in post-merge pre-merge-commit post-checkout reference-transaction post-index-change pre-auto-gc fsmonitor; do printf '#!/bin/sh\\necho %s >> \"$(git rev-parse --show-toplevel)/../ran\"\\n' $one > .git/hooks/$one; ch
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; cat s/ops.log; sort -u s/ran 2>/dev/null; look s"]
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs heads/trunk "
+ok "644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/hooks; for one in post-merge pre-merge-commit post-checkout reference-transaction post-index-change pre-auto-gc fsmonitor; do printf '#!/bin/sh\\necho %s >> \"$(git rev-parse --show-toplevel)/../ran\"\\n' $one > .git/hooks/$one; ch
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "message": "<ROOT>/s/m's Workflow protocol script no longer answers (protocol describe was not run: its Git cannot be isolated from the target (the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes)); the job was decided under Workflow 2.29.22", "evidence": {"recorded": "2.29.22", "protocol_error": {"code": "WORKFLOW_PROTOCOL_FAILED", "message": "protocol describe was not run: its Git cannot be isolated from the target (the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes)", "evidence": {"release": null, "query": "protocol describe", "work_item_id": "", "operation": "describe", "cwd": "<ROOT>/s/m", "argv": null, "returncode": null, "stdout_tail": "", "stderr_tail": "", "reason": "protocol_git_not_isolated", "facility": "hook", "detail": "the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes", "event": "post-index-change", "path": "<ROOT>/s/m/.git/hooks/post-index-change"}}}}}, "event_seq": 9}
+== ["sh", ". ./lib.sh; cat s/ops.log; sort -u s/ran 2>/dev/null; look s"]
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md 3fbf9e0e"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/hooks; for one in post-merge pre-merge-commit post-checkout reference-transaction post-index-change pre-auto-gc fsmonitor; do printf '#!/bin/sh\\necho %s >> \"$(git rev-parse --show-toplevel)/../ran\"\\n' $one > .git/hooks/$one; ch
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "message": "<ROOT>/s/m's Workflow protocol script no longer answers (protocol describe was not run: its Git cannot be isolated from the target (the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes)); the job was decided under Workflow 2.29.22", "evidence": {"recorded": "2.29.22", "protocol_error": {"code": "WORKFLOW_PROTOCOL_FAILED", "message": "protocol describe was not run: its Git cannot be isolated from the target (the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes)", "evidence": {"release": null, "query": "protocol describe", "work_item_id": "", "operation": "describe", "cwd": "<ROOT>/s/m", "argv": null, "returncode": null, "stdout_tail": "", "stderr_tail": "", "reason": "protocol_git_not_isolated", "facility": "hook", "detail": "the hook '<ROOT>/s/m/.git/hooks/post-index-change' would run on post-index-change during the query, and the Controller cannot know what it changes", "event": "post-index-change", "path": "<ROOT>/s/m/.git/hooks/post-index-change"}}}}}, "event_seq": 9}
+== ["sh", ". ./lib.sh; cat s/ops.log; sort -u s/ran 2>/dev/null; look s"]
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md 3fbf9e0e"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git config filter.f.smudge 'sh -c \"echo smudge >> ../ran; cat\"'; git config filter.f.clean 'sh -c \"echo clean >> ../ran; cat\"'; mkdir -p .git/info; echo '* filter=f' > .git/info/attributes)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; cat s/ops.log; sort -u s/ran 2>/dev/null; look s"]
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok "clean"
+ok "smudge"
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs heads/trunk "
+ok "644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git config diff.external 'sh -c \"echo external >> ../ran\"'; git config diff.d.textconv 'sh -c \"echo textconv >> ../ran\"'; mkdir -p .git/info; echo '* diff=d' > .git/info/attributes)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; cat s/ops.log; sort -u s/ran 2>/dev/null; look s"]
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs heads/trunk "
+ok "644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git config merge.ff false; git config merge.conflictStyle diff3; git config log.showSignature false; git config log.follow true; git config color.ui always; git config log.decorate full; git config diff.noprefix true)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": null, "event_seq": 12}
+== ["sh", ". ./lib.sh; cat s/ops.log; sort -u s/ran 2>/dev/null; look s"]
+ok "protocol describe"
+ok "protocol reconcile"
+ok "generator 3243939c0c3e7230f43f0213715db9e3114a38e0 post-fix wi-1"
+ok "protocol describe"
+ok "protocol reconcile"
+ok "HEAD handed on refs/heads/trunk, index 60cfbfbc, refs heads/trunk "
+ok "644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json afcc3ffd"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt f719efd4"
+ok "job: "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && mkdir -p .git/info; printf '\\nsrc.txt\\n' >> .git/info/exclude; git update-index --assume-unchanged src.txt)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: no"}]}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "fast_forward_failed", "message": "the merge failed with the branch at the base: git merge failed (exit 128): kept: no", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "fast_forward_failed", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the merge failed with the branch at the base: git merge failed (exit 128): kept: no"}}, "event_seq": 6}
+== ["sh", ". ./lib.sh; cat s/ops.log; sort -u s/ran 2>/dev/null; look s"]
+ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json abc18dc1"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""

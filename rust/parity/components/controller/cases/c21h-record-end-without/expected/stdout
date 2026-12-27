@@ -1,0 +1,218 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+raised "AttributeError: 'NoneType' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+raised "AttributeError: 'int' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+raised "AttributeError: 'list' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": {"outcome": "started", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": "6c78e7ca9df2c8794ac3a3411dcade15f09dc7e4", "branch": "trunk"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+raised "AttributeError: 'int' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+raised "AttributeError: 'list' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": null}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": 5}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": ""}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": "x"}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": null, "landing": [1]}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/m && git fetch -q ../rt/worker/job1/tree trunk:refs/controller/landing/job1); tip=$(git -C s/m rev-parse refs/controller/landing/job1); edit s \"r['codex_worker']['landing'] = {'outcome': 'started', 'base': c['base_commit'], 'tip': '$tip', 'branch':
+ok ""
+== ["end_without", "<ROOT>/s", {}]
+ok {"found": [true, "<ROOT>/s/rt/worker/job1/tree"], "landing": {"outcome": "refused", "cause": "landing_unreadable", "base": "3b63042524433ae0438baf11afcc6bffc331f01f", "tip": null, "commits": [], "branch": "trunk", "clone": "<ROOT>/s/rt/worker/job1/tree", "clone_kept": true, "moved": null, "ref_left": false, "dirty": [], "message": "the branch could not be read: the landing block's outcome is None"}}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs controller/landing/job1 heads/trunk , job tree , "
+ok ""

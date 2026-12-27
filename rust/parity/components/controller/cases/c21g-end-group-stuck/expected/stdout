@@ -1,0 +1,33 @@
+== ["end_group", {"job_id": "job1", "codex_worker": {}}, {"scan": [[{"pid": 4194400, "start_ticks": 5, "source": "group", "cmdline": "codex"}, {"pid": 4194401, "start_ticks": 5, "source": "tag", "cmdline": "codex"}], true]}]
+refused {"class": "LifecycleWorkerActiveError", "code": "LIFECYCLE_WORKER_ACTIVE", "message": "job job1's Codex worker process group could not be ended (pids 4194400, 4194401); nothing was reconciled", "evidence": {"job_id": "job1", "owned_processes": [{"pid": 4194400, "start_ticks": 5, "source": "group", "cmdline": "codex"}, {"pid": 4194401, "start_ticks": 5, "source": "tag", "cmdline": "codex"}]}}
+== ["end_group", {"job_id": "job1", "codex_review": {}}, {"scan": [[], false]}]
+refused {"class": "LifecycleWorkerUnverifiableError", "code": "LIFECYCLE_WORKER_UNVERIFIABLE", "message": "job job1's Codex review processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone", "evidence": {"job_id": "job1"}}
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s1/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s1/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["reconcile", "<ROOT>/s1/m", "<ROOT>/s1/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s1/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "later_field": [1], "codex_worker": {"clone":
+refused {"class": "LifecycleWorkerActiveError", "code": "LIFECYCLE_WORKER_ACTIVE", "message": "job job1's Codex worker process group could not be ended (pids 4194400); nothing was reconciled", "evidence": {"job_id": "job1", "owned_processes": [{"pid": 4194400, "start_ticks": 5, "source": "group", "cmdline": "codex"}]}}
+== ["sh", "cd s1/m && git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git ls-files -s | cut -d' ' -f2,3 | git hash-object --stdin; git status --porcelain --untracked-files=all --ignored; find ../rt/worker -mindepth 2 -maxdepth 3 ! -path
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk"
+ok "refs/controller/landing/job1 c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "refs/heads/trunk c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "1df1290356d80e94f461a5a1d2a9634ef3cf83c4"
+ok "../rt/worker/job1/codex-home"
+ok "../rt/worker/job1/codex-home/config.toml"
+ok "../rt/worker/job1/codex-home/sessions"
+ok "../rt/worker/job1/home"
+ok "../rt/worker/job1/last-message.md"
+ok "../rt/worker/job1/scratch"
+ok "../rt/worker/job1/scratch/tmp"
+ok "../rt/worker/job1/tree"
+ok ""
+== ["show", "<ROOT>/s1/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s1/rt/worker/job1/tree"}, "implementer": false, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "outcome": "started", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 4, "job_id": "job1", "later_field": [1], "schema_version": 1, "status": "COMPLETED", "target_repo": "<ROOT>/s1/m", "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": []}

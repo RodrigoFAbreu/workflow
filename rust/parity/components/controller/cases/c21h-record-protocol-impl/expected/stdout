@@ -1,0 +1,85 @@
+== ["sh", ". ./lib.sh; place s impl"]
+ok ""
+== ["start", "<ROOT>/s", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s impl"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "TypeError: 'NoneType' object is not iterable"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'int' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = 1.5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'float' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = True'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'bool' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = \"\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = []'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'list' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'list' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = {}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "message": "<ROOT>/s/m now reports Workflow 2.29.22 (installed 2.29.22), not Workflow None, which the job was decided under; managed scripts changed: scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py; it is not reconciled under any other", "evidence": {"recorded": null, "installed": "2.29.22", "reported": "2.29.22", "changed_scripts": ["scripts/workflow_fingerprint.py", "scripts/workflow_protocol.py", "scripts/workflow_state.py"]}}}, "event_seq": 9}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job , protocol describe "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "message": "<ROOT>/s/m now reports Workflow 2.29.22 (installed 2.29.22), not Workflow None, which the job was decided under; managed scripts changed: scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py; it is not reconciled under any other", "evidence": {"recorded": null, "installed": "2.29.22", "reported": "2.29.22", "changed_scripts": ["scripts/workflow_fingerprint.py", "scripts/workflow_protocol.py", "scripts/workflow_state.py"]}}}, "event_seq": 9}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job , protocol describe "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'del r[\"protocol\"]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "KeyError: 'protocol'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD handed, 0 changed, files 6971f34c, refs heads/trunk , job , "
+ok ""

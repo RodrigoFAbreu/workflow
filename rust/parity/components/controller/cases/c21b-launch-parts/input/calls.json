@@ -1,0 +1,20 @@
+{"setup": [
+ ],
+"calls": [
+ {"call": "jobrecord.streams", "note": "new files", "args": {"runtime_root": "$root/runtime", "job_id": "job-1"}},
+ {"call": "jobrecord.streams", "note": "the first one is there", "before": [{"write": "runtime/jobs/job-1/worker.stdout", "text": "x"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1"}},
+ {"call": "jobrecord.streams", "note": "the second one is there", "before": [{"write": "runtime/jobs/job-1/worker.stderr", "text": "x"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1"}},
+ {"call": "jobrecord.streams", "note": "a file as the folder", "before": [{"write": "runtime/jobs/job-1", "text": "x"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1"}},
+ {"call": "jobrecord.streams", "note": "a folder that leads out", "before": [{"mkdir": "outside"}, {"mkdir": "runtime/jobs"}, {"link": "runtime/jobs/job-1", "to": "../../outside"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1"}},
+ {"call": "jobrecord.streams", "note": "a runtime root behind a link", "before": [{"mkdir": "real"}, {"link": "runtime", "to": "real"}], "args": {"runtime_root": "$root/runtime", "job_id": "job-1"}, "clean": false},
+ {"call": "jobrecord.handoff", "note": "nothing", "args": {"runtime_root": "$root/runtime"}, "before": [{"remove": "runtime"}]},
+ {"call": "jobrecord.handoff", "note": "a handoff", "before": [{"write": "runtime/handoff.json", "text": "{\"to_generation\": 6}"}], "args": {"runtime_root": "$root/runtime"}},
+ {"call": "jobrecord.handoff", "note": "null", "before": [{"write": "runtime/handoff.json", "text": "null"}], "args": {"runtime_root": "$root/runtime"}},
+ {"call": "jobrecord.handoff", "note": "empty things", "before": [{"write": "runtime/handoff.json", "text": "{}"}], "args": {"runtime_root": "$root/runtime"}},
+ {"call": "jobrecord.handoff", "note": "false", "before": [{"write": "runtime/handoff.json", "text": "false"}], "args": {"runtime_root": "$root/runtime"}},
+ {"call": "jobrecord.handoff", "note": "no JSON", "before": [{"write": "runtime/handoff.json", "text": "{"}], "args": {"runtime_root": "$root/runtime"}},
+ {"call": "jobrecord.handoff", "note": "not UTF-8", "before": [{"write": "runtime/handoff.json", "hex": "ff"}], "args": {"runtime_root": "$root/runtime"}},
+ {"call": "jobrecord.handoff", "note": "a folder", "before": [{"mkdir": "runtime/handoff.json"}], "args": {"runtime_root": "$root/runtime"}},
+ {"call": "jobrecord.announce", "args": {"pid": 4242, "pids": []}},
+ {"call": "jobrecord.announce", "args": {"pid": 4242, "pids": [7]}},
+ {"call": "jobrecord.announce", "args": {"pid": 4242, "pids": [7, 81, 4194304]}}]}

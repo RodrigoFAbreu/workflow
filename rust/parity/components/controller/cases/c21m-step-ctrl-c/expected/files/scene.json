@@ -1,0 +1,326 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "while the worker runs",
+   "asks": "checkpoint",
+   "given": {
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ],
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "claude": "init; words; interrupt; until_there go; result; eof\n"
+  },
+  {
+   "note": "while its last processes are waited for",
+   "asks": "checkpoint",
+   "given": {
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ]
+   },
+   "claude": "turn; (interrupt draining; until_there go) > /dev/null 2>&1 < /dev/null & eof\n"
+  },
+  {
+   "note": "with a reservation",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ]
+   },
+   "claude": "init; words; interrupt; until_there go; result; eof\n",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "while the Workflow decides",
+   "asks": "checkpoint",
+   "given": {
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ],
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "claude": "turn; eof\n",
+   "flow": {
+    "next-action": [
+     {
+      "sh": "kill -INT $1"
+     }
+    ]
+   }
+  },
+  {
+   "note": "at the last look, with a reservation",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ]
+   },
+   "claude": "turn; eof\n",
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "sh": "kill -INT $1"
+     }
+    ]
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "while another program holds the budget's lock",
+   "asks": "checkpoint",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ]
+    ]
+   },
+   "processes": {
+    "other": {
+     "sh": "mkdir -p rt; exec 9> rt/usage.lock; flock 9; echo ready; n=0; while flock -n repo/.git true && [ $n -lt 300 ]; do n=$((n + 1)); sleep 0.1; done; sleep 1.5; kill -INT $(cat work/side); exec sleep 300"
+    }
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "when the Workflow judges the end",
+   "asks": "checkpoint",
+   "given": {
+    "ctrl_c": true,
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "sh",
+      "touch work/go"
+     ],
+     [
+      "resume"
+     ]
+    ]
+   },
+   "claude": "turn; eof\n",
+   "flow": {
+    "reconcile": [
+     {
+      "sh": "kill -INT $1"
+     },
+     {}
+    ]
+   }
+  }
+ ]
+}

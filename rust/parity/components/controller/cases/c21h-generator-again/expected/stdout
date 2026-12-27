@@ -1,0 +1,64 @@
+== ["sh", ". ./lib.sh; place s plan"]
+ok ""
+== ["start", "<ROOT>/s", "apply-plan-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "REVISING_PLAN", "target_h
+ok null
+== ["sh", ". ./lib.sh; worked s plan"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"checked\"}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 8}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"]
+ok "HEAD start, 2 changed, files 28c05fb2, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok "{\"argument\": \"plan\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} 8 FINISHED"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 8}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"]
+ok "HEAD start, 2 changed, files 28c05fb2, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok "{\"argument\": \"plan\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} 8 FINISHED"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"finished\"}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FINISHED", "transition_verified": true, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": null, "event_seq": 8}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"]
+ok "HEAD start, 2 changed, files 28c05fb2, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok "{\"argument\": \"plan\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"made\\n\"} 8 FINISHED"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"refused\"}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "reconcile_invalid", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "reconcile_class": "invalid", "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}]}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"]
+ok "HEAD start, 2 changed, files fc204fd6, refs heads/trunk , job , protocol describe protocol reconcile "
+ok "{\"stage\": \"refused\"} 5 FAILED"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'; cat > s/do.sh <<'END'\nexit 4\nEND\n"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "GATE_BLOCKED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "carry_bundle_regeneration_pending", "reconcile_class": "invalid", "carry_base": "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942", "landed_head": null, "regeneration": {"cause": "generator_failed", "detail": "the generator exited 4: (no output)"}}, "event_seq": 7}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"]
+ok "HEAD start, 2 changed, files fc204fd6, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 "
+ok "{\"argument\": \"plan\", \"cause\": \"generator_failed\", \"detail\": \"the generator exited 4: (no output)\", \"returncode\": 4, \"stage\": \"refused\", \"stderr_tail\": \"\", \"stdout_tail\": \"\"} 7 GATE_BLOCKED"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'; (cd s/m && echo x > scripts/foreign.py)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "GATE_BLOCKED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "carry_bundle_regeneration_pending", "reconcile_class": "invalid", "carry_base": "d6d60fdd8a3c0d2fa8f51bdbe8faca207caef942", "landed_head": null, "regeneration": {"cause": "surface_foreign_entry", "detail": "scripts/ holds entries the installed release does not: foreign.py"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"]
+ok "HEAD start, 3 changed, files fc204fd6, refs heads/trunk , job , protocol describe protocol reconcile "
+ok "{\"argument\": \"plan\", \"cause\": \"surface_foreign_entry\", \"detail\": \"scripts/ holds entries the installed release does not: foreign.py\", \"stage\": \"refused\"} 5 GATE_BLOCKED"
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'; cat > s/do.sh <<'END'\ntrue\nEND\n"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "reconciliation_evidence": {"code": "TransitionNotObservedError", "reason": "reconcile_invalid", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "reconcile_class": "invalid", "invalid_reasons": [{"code": "plan_review_not_bound", "text": "AWAITING_LOCAL_PLAN_REVIEW with plan_review_publication_status BUNDLE_UNVERIFIED"}]}, "event_seq": 8}
+== ["sh", ". ./lib.sh; brief s; edit s 'print(json.dumps(r.get(\"regeneration\")), r[\"event_seq\"], r[\"status\"])'"]
+ok "HEAD start, 2 changed, files fc204fd6, refs heads/trunk , job , protocol describe protocol reconcile generator 3243939c0c3e7230f43f0213715db9e3114a38e0 plan wi-1 protocol describe protocol reconcile "
+ok "{\"argument\": \"plan\", \"ownership_tag\": \"job1-regeneration-abababababababab\", \"returncode\": 0, \"stage\": \"finished\", \"stderr_tail\": \"\", \"stdout_tail\": \"\"} 8 FAILED"
+ok ""

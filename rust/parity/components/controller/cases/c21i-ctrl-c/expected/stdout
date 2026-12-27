@@ -1,0 +1,82 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n", "sh": "kill -
+raised "KeyboardInterrupt: "
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"preparing\"}"
+ok "record event_seq 2"
+ok "record updated_at \"2026-01-02T03:04:07Z\""
+ok "record worker_process {\"has\": [\"boot_id\", \"hostname\", \"machine_id\", \"pgid\", \"pid\", \"pid_namespace\", \"start_ticks\"], \"is_in_event\": true, \"lives\": false}"
+ok "event {\"at\": \"2026-01-02T03:04:06Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:08Z\", \"event\": \"worker_spawned\", \"job_id\": \"job1\", \"pgid\": \"<PID>\", \"pid\": \"<PID>\", \"seq\": 2, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 0 state AWAITING_LOCAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""
+== ["reconcile", {"ctrl_c": true}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"preparing\"}"
+ok "record event_seq 3"
+ok "record observed_phase_after \"AWAITING_LOCAL_PLAN_REVIEW\""
+ok "record reconciled_at \"2026-01-02T03:04:09Z\""
+ok "record reconciliation_evidence {\"cause\": null, \"code\": \"CodexReviewNotRecorded\", \"message\": \"the worker may have run; nothing was recorded, and the next decision reviews again\", \"stage\": \"preparing\"}"
+ok "record status \"INTERRUPTED\""
+ok "record updated_at \"2026-01-02T03:04:09Z\""
+ok "record worker_process {\"has\": [\"boot_id\", \"hostname\", \"machine_id\", \"pgid\", \"pid\", \"pid_namespace\", \"start_ticks\"], \"is_in_event\": true, \"lives\": false}"
+ok "event {\"at\": \"2026-01-02T03:04:06Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:08Z\", \"event\": \"worker_spawned\", \"job_id\": \"job1\", \"pgid\": \"<PID>\", \"pid\": \"<PID>\", \"seq\": 2, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:10Z\", \"event\": \"reconciled\", \"job_id\": \"job1\", \"observed_phase_after\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"seq\": 3, \"transition_verified\": false, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 0 state AWAITING_LOCAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py\ncat > fault.py <<'END'\nimport os, signal, sys, time\nif sys.argv[1:2] == ['check']:\n    os.kill(os.getppid(), signal.SIGINT)\n    time.sleep(60)\nEND"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"}, "ctrl_c": tr
+raised "KeyboardInterrupt: "
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, null, [\"codex_review_preparing\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "rm fault.py"]
+ok ""
+== ["reconcile", {"ctrl_c": true}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["run", {"launch": {"message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n", "sh": "cat >
+raised "KeyboardInterrupt: "
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"recording\", \"verdict_sha256\": \"0a31f5dff37ec28270e5f06a92dc05589441c2cc8a17d0b71741c53cf6466626\"}"
+ok "record event_seq 3"
+ok "record updated_at \"2026-01-02T03:04:20Z\""
+ok "record worker_process {\"has\": [\"boot_id\", \"hostname\", \"machine_id\", \"pgid\", \"pid\", \"pid_namespace\", \"start_ticks\"], \"is_in_event\": true, \"lives\": false}"
+ok "event {\"at\": \"2026-01-02T03:04:16Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:18Z\", \"event\": \"worker_spawned\", \"job_id\": \"job1\", \"pgid\": \"<PID>\", \"pid\": \"<PID>\", \"seq\": 2, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:21Z\", \"event\": \"codex_review_recording\", \"job_id\": \"job1\", \"seq\": 3, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 1 state AWAITING_LOCAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""
+== ["sh", "rm fault.py"]
+ok ""
+== ["reconcile", {"ctrl_c": true}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py"]
+ok "record codex_review {\"read_only\": true, \"stage\": \"recording\", \"verdict_sha256\": \"0a31f5dff37ec28270e5f06a92dc05589441c2cc8a17d0b71741c53cf6466626\"}"
+ok "record event_seq 4"
+ok "record observed_phase_after \"AWAITING_LOCAL_PLAN_REVIEW\""
+ok "record protocol reconcile {\"class\": \"no_progress\", \"evidence\": {\"completed_checkpoints\": [], \"recorded_stage\": null, \"started_checkpoints\": []}, \"from\": {\"phase\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"state_identity\": \"e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e\"}, \"invalid_reasons\": [], \"next\": {\"action\": {\"allowed_results\": [\"progress\", \"gate_reached\", \"no_progress\"], \"arguments\": {\"work_item_id\": \"wi-1\"}, \"id\": \"plan.review.local\", \"invocation\": \"/review-plan wi-1\", \"worker\": {\"fresh_session\": true, \"independent_of\": [\"planner\"], \"role\": \"independent_reviewer\", \"user_only\": false}}, \"alternatives\": [], \"basis\": {\"checkpoints\": {}, \"head\": \"57a1d9006400a2574216aec23976aa502174e390\", \"phase\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"state_identity\": \"e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e\", \"state_revision\": 3, \"work_item_id\": \"wi-1\"}, \"disposition\": \"automatic\", \"reason\": {\"code\": \"local_review_due\", \"remedy\": null, \"text\": \"the bound plan bundle awaits its local model review\"}, \"row\": \"12\", \"satisfied_by\": null, \"snapshot\": {\"current_checkpoint_id\": null, \"governing_workflow_version\": \"2.2\", \"implementation_revision\": null, \"next_checkpoint_id\": null, \"phase\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"plan_approval\": null, \"plan_review_publication_status\": \"BOUND\", \"plan_revision\": 1, \"registry_complete\": null, \"review_round\": {\"current\": \"plan_local\", \"implementation\": null, \"implementation_external\": 0, \"implementation_local\": 0, \"plan\": 1, \"plan_external\": 0, \"plan_local\": 0}, \"technical_approval\": null, \"work_item_type\": \"product\"}}, \"to\": {\"phase\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"state_identity\": \"e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e\"}}"
+ok "record reconciled_at \"2026-01-02T03:04:22Z\""
+ok "record status \"INTERRUPTED\""
+ok "record updated_at \"2026-01-02T03:04:22Z\""
+ok "record worker_process {\"has\": [\"boot_id\", \"hostname\", \"machine_id\", \"pgid\", \"pid\", \"pid_namespace\", \"start_ticks\"], \"is_in_event\": true, \"lives\": false}"
+ok "event {\"at\": \"2026-01-02T03:04:16Z\", \"event\": \"codex_review_preparing\", \"job_id\": \"job1\", \"seq\": 1, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:18Z\", \"event\": \"worker_spawned\", \"job_id\": \"job1\", \"pgid\": \"<PID>\", \"pid\": \"<PID>\", \"seq\": 2, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:21Z\", \"event\": \"codex_review_recording\", \"job_id\": \"job1\", \"seq\": 3, \"v\": 1}"
+ok "event {\"at\": \"2026-01-02T03:04:23Z\", \"event\": \"reconciled\", \"job_id\": \"job1\", \"observed_phase_after\": \"AWAITING_LOCAL_PLAN_REVIEW\", \"seq\": 4, \"transition_verified\": false, \"v\": 1}"
+ok "stdout 600 \"\""
+ok "stderr 600 \"\""
+ok "asked 0 state AWAITING_LOCAL_PLAN_REVIEW {\"implementation\": {\"external\": 0, \"local\": 0}, \"plan\": {\"external\": 0, \"local\": 0}}"
+ok ""

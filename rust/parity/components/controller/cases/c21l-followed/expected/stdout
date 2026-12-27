@@ -1,0 +1,111 @@
+== it ends well
+2 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'b' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:10Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "AMBIGUOUS"}
+   status: "FAILED"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.0, "duration_api_ms": null, "duration_ms": 1, "effort": "high", "harness": "claude", "job_seconds": 248, "model": "m", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "planner", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": 1, "version": 1, "worker_seconds": null, "workflow_version": "2.12.0"}
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:10Z"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": 0.0, "cost_source": "reported", "currency": "USD", "harness": "claude-code", "input": null, "model": null, "output": null, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": 1, "version": 1, "wall_ms": 1}
+   worker: {"duration_ms": 1, "exit_code": null, "is_error": false, "num_turns": 1, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": [], "result_excerpt": "done", "session_id": "s", "stderr_path": "<ROOT>/tmp-out/stderr", "stdout_path": "<ROOT>/tmp-out/stdout", "stop_reason": "end_turn", "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 329, "exit_status": null, "exit_status_known": false, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "stdin_closed_while_waiting", "result_count": 1, "results": [{"offset": 89, "origin": null, "queued_turn_count": 0, "terminal_reason": "completed"}], "secondary_reasons": [], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": null, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": false, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": "success", "terminal_reason": "completed", "total_cost_usd": 0.0}
+   worker_outcome: "AMBIGUOUS"
+   worker_state.excluded_processes: []
+   worker_state.owned_processes: []
+   worker_state.owned_processes_seen_count: 0
+   worker_state.scan: "verified"
+   worker_state.since: "2026-01-02T03:04:05Z"
+   worker_state.state: "ENDED"
+   worker_state.turns: 1
+   worker_state.waiting_on: {"command_lifecycles": [], "tasks": [], "wakeups": []}
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "event": "worker_ended", "job_id": "a", "owned_processes": 0, "seq": 4, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
+   {"at": "2026-01-02T03:04:09Z", "event": "completed", "exit_code": null, "job_id": "a", "outcome": "AMBIGUOUS", "reattached": true, "seq": 5, "telemetry": {"cost_usd": 0.0, "duration_api_ms": null, "job_seconds": 248, "results": 1, "tokens": null, "turns": 1, "worker_seconds": null}, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:12Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:13Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+process w has ended
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+== it ends without a result
+2 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+   'b' 'FINISHED' None {"reconciled_this_call": true}
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:10Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "worker_outcome", "worker_outcome": "AMBIGUOUS"}
+   status: "FAILED"
+   telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "claude", "job_seconds": 248, "model": "m", "models": null, "problems": [{"kind": "no_result"}], "results": 0, "role": "planner", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "worker_seconds": null, "workflow_version": "2.12.0"}
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:10Z"
+   usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "claude-code", "input": null, "model": null, "output": null, "price_table_version": 2, "provider": "anthropic", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": null, "turns": null, "version": 1, "wall_ms": null}
+   worker: {"duration_ms": null, "exit_code": null, "is_error": null, "num_turns": null, "owned_processes_seen": {"count": 0, "sample": []}, "permission_denials": null, "result_excerpt": null, "session_id": null, "stderr_path": "<ROOT>/tmp-out/stderr", "stdout_path": "<ROOT>/tmp-out/stdout", "stop_reason": null, "stream_diagnosis": {"command_lifecycle_anomalies": [], "command_lifecycles": [], "ending_point": 0, "exit_status": null, "exit_status_known": false, "ignored_settlements": [], "malformed_lines": [], "mode": "streaming", "owned_work_at_exit": {"fire_matched_wakeups": [], "open_brackets": [], "pending_wakeups": [], "tasks": []}, "reason": "no_result", "result_count": 0, "results": [], "secondary_reasons": ["stdin_closed_while_waiting", "exited_mid_turn"], "supervisor_facts": {"command_lifecycle_overdue_command_uuid": null, "command_lifecycle_overdue_declared_at": null, "ending_offset": null, "settled_wakeups": [], "timed_out": false, "wakeup_overdue_declared_at": null}, "tasks_killed_after_end": [], "tasks_seen": [], "turn_open_at_exit": true, "turns": 1, "unknown_events": [], "usage_limit": null, "wakeup_stops": [], "wakeups_seen": []}, "subtype": null, "terminal_reason": null, "total_cost_usd": null}
+   worker_outcome: "AMBIGUOUS"
+   worker_state.excluded_processes: []
+   worker_state.owned_processes: []
+   worker_state.owned_processes_seen_count: 0
+   worker_state.scan: "verified"
+   worker_state.since: "2026-01-02T03:04:05Z"
+   worker_state.state: "ENDED"
+   worker_state.turns: 1
+   worker_state.waiting_on: {"command_lifecycles": [], "tasks": [], "wakeups": []}
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "event": "worker_ended", "job_id": "a", "owned_processes": 0, "seq": 4, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
+   {"at": "2026-01-02T03:04:09Z", "event": "completed", "exit_code": null, "job_id": "a", "outcome": "AMBIGUOUS", "reattached": true, "seq": 5, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": 248, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
+   {"at": "2026-01-02T03:04:11Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+file 644 jobs/b.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:12Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:12Z"
+file 600 jobs/b/events.jsonl
+   {"at": "2026-01-02T03:04:13Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+process w has ended
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/b/decision.json", "--work-item", "wi-1"]}
+== a tool of it stays, for longer than is allowed
+refused OwnedWorkDetachedError: worker pid <w> exited, but 1 owned process(es) are still running after 0 s: <child of w> (sleep 300) -- job a stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it
+   job_id: "a"
+   drain_detached_at: "<TIME>"
+   remaining: [{"pid": <child of w>, "start_ticks": <start_ticks of w>, "source": "group", "cmdline": "sleep 300"}]
+file 644 jobs/a.json
+   drain_detach_seconds: 0
+   drain_detached_at: "<TIME>"
+   event_seq: 5
+   updated_at: "2026-01-02T03:04:08Z"
+   worker_state.excluded_processes: []
+   worker_state.owned_processes: [{"cmdline": "sleep 300", "pid": <child of w>, "source": "group", "start_ticks": <start_ticks of w>}]
+   worker_state.owned_processes_seen_count: 1
+   worker_state.scan: "verified"
+   worker_state.since: "2026-01-02T03:04:05Z"
+   worker_state.state: "DRAINING"
+   worker_state.turns: 1
+   worker_state.waiting_on: {"command_lifecycles": [], "tasks": [], "wakeups": []}
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "event": "worker_draining", "job_id": "a", "owned_processes": 1, "seq": 4, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
+   {"at": "2026-01-02T03:04:09Z", "drain_detached_at": "<TIME>", "event": "worker_drain_detached", "job_id": "a", "remaining": [{"cmdline": "sleep 300", "pid": <PID>}], "seq": 5, "v": 1}
+process w has ended
+== it cannot be given up
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+   job_id: "a"
+   worker_liveness: {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process w runs

@@ -1,0 +1,948 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "the branch is made, and the worker starts",
+   "asks": "plan",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "notifier": true
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a"
+  },
+  {
+   "note": "the branch is made, and the budget holds the job",
+   "asks": "plan",
+   "given": {
+    "gate": {
+     "hold": {
+      "provider": "claude",
+      "percent": 91.5,
+      "forecast": 8,
+      "resume_at": 1767330000,
+      "reason": "five_hour_pause",
+      "waitable": true,
+      "resets_at": 1767329000,
+      "outstanding": false
+     }
+    }
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the branch is made, and the answer changed",
+   "asks": "plan",
+   "given": {
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a",
+   "flow": {
+    "next-action": [
+     {},
+     {},
+     {
+      "error": {
+       "code": "stale_decision",
+       "message": "no",
+       "class": "refusal",
+       "retryable": true,
+       "native": null
+      }
+     }
+    ]
+   },
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "milestone-implement",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1900000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1900000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "the branch is made, and a person decides",
+   "asks": "human",
+   "given": {},
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a"
+  },
+  {
+   "note": "a work item that is another one",
+   "asks": "plan",
+   "given": {
+    "work_item_id": "wi-9"
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a"
+  },
+  {
+   "note": "the pull request waits for its checks",
+   "asks": "complete",
+   "given": {
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "bind": "wi-1"
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    },
+    {
+     "commit": "repo",
+     "as": "work",
+     "files": {},
+     "message": "Work\n"
+    },
+    {
+     "accept": "wi-1",
+     "as": "accepted"
+    },
+    [
+     "git",
+     "repo",
+     "push",
+     "-q",
+     "origin",
+     "milestone/wi-1"
+    ],
+    {
+     "pr": {
+      "title": "feat: add the thing",
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ],
+      "body": "The body.\n",
+      "isDraft": true,
+      "headRefName": "milestone/wi-1"
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "state": "PR_OPEN",
+      "pr": {
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1",
+       "is_draft": true,
+       "head_oid": "$accepted"
+      },
+      "last_observation": {
+       "tip": "$accepted",
+       "remote_branch": "$accepted",
+       "remote_trunk": "$policy",
+       "fresh": true,
+       "behind": 0,
+       "observed_at": "SCENE"
+      }
+     }
+    },
+    {
+     "edit": 1,
+     "checks": [
+      [
+       "ci",
+       "pending"
+      ]
+     ]
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a"
+  },
+  {
+   "note": "it waits, and its time is over",
+   "asks": "complete",
+   "given": {
+    "wait_seconds": 2,
+    "poll_seconds": 5
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": [
+      [
+       [
+        "milestone_branches",
+        "pull_request",
+        "merge_method"
+       ],
+       "squash"
+      ],
+      [
+       [
+        "milestone_branches",
+        "pull_request",
+        "auto_merge"
+       ],
+       true
+      ],
+      [
+       [
+        "release",
+        "enabled"
+       ],
+       true
+      ]
+     ],
+     "version": "1.0.0"
+    },
+    {
+     "bind": "wi-1"
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    },
+    {
+     "commit": "repo",
+     "as": "work",
+     "files": {
+      "pyproject.toml": "[project]\nname = \"pkg\"\nversion = \"1.1.0\"\n"
+     },
+     "message": "Work\n"
+    },
+    {
+     "accept": "wi-1",
+     "as": "accepted"
+    },
+    [
+     "git",
+     "repo",
+     "push",
+     "-q",
+     "origin",
+     "milestone/wi-1"
+    ],
+    {
+     "pr": {
+      "title": "feat: add the thing",
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ],
+      "body": "The body.\n",
+      "isDraft": false,
+      "headRefName": "milestone/wi-1"
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "state": "READY",
+      "pr": {
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1",
+       "is_draft": false,
+       "head_oid": "$accepted"
+      },
+      "last_observation": {
+       "tip": "$accepted",
+       "remote_branch": "$accepted",
+       "remote_trunk": "$policy",
+       "fresh": true,
+       "behind": 0,
+       "observed_at": "SCENE"
+      }
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "accepted_head": "$accepted"
+     }
+    },
+    {
+     "edit": 1,
+     "checks": [
+      [
+       "ci",
+       "pending"
+      ]
+     ]
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a"
+  },
+  {
+   "note": "Ctrl-C while it waits",
+   "asks": "complete",
+   "given": {
+    "wait_seconds": 60,
+    "poll_seconds": 20,
+    "ctrl_c": true,
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": [
+      [
+       [
+        "milestone_branches",
+        "pull_request",
+        "merge_method"
+       ],
+       "squash"
+      ],
+      [
+       [
+        "milestone_branches",
+        "pull_request",
+        "auto_merge"
+       ],
+       true
+      ],
+      [
+       [
+        "release",
+        "enabled"
+       ],
+       true
+      ]
+     ],
+     "version": "1.0.0"
+    },
+    {
+     "bind": "wi-1"
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    },
+    {
+     "commit": "repo",
+     "as": "work",
+     "files": {
+      "pyproject.toml": "[project]\nname = \"pkg\"\nversion = \"1.1.0\"\n"
+     },
+     "message": "Work\n"
+    },
+    {
+     "accept": "wi-1",
+     "as": "accepted"
+    },
+    [
+     "git",
+     "repo",
+     "push",
+     "-q",
+     "origin",
+     "milestone/wi-1"
+    ],
+    {
+     "pr": {
+      "title": "feat: add the thing",
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ],
+      "body": "The body.\n",
+      "isDraft": false,
+      "headRefName": "milestone/wi-1"
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "state": "READY",
+      "pr": {
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1",
+       "is_draft": false,
+       "head_oid": "$accepted"
+      },
+      "last_observation": {
+       "tip": "$accepted",
+       "remote_branch": "$accepted",
+       "remote_trunk": "$policy",
+       "fresh": true,
+       "behind": 0,
+       "observed_at": "SCENE"
+      }
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "accepted_head": "$accepted"
+     }
+    },
+    {
+     "edit": 1,
+     "checks": [
+      [
+       "ci",
+       "pending"
+      ]
+     ]
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a",
+   "processes": {
+    "other": {
+     "sh": "echo ready; last=; n=0; while [ $n -lt 40 ]; do n=$((n + 1)); sleep 1.5; now=$(cat calls.log 2>/dev/null | wc -c); [ $now = 0 ] || [ \"$now\" != \"$last\" ] || { kill -INT $(cat work/side); exit; }; last=$now; done"
+    }
+   }
+  },
+  {
+   "note": "the checks end while it waits",
+   "asks": "complete",
+   "given": {
+    "wait_seconds": 30,
+    "poll_seconds": 1
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": [
+      [
+       [
+        "milestone_branches",
+        "pull_request",
+        "merge_method"
+       ],
+       "squash"
+      ],
+      [
+       [
+        "milestone_branches",
+        "pull_request",
+        "auto_merge"
+       ],
+       true
+      ],
+      [
+       [
+        "release",
+        "enabled"
+       ],
+       true
+      ]
+     ],
+     "version": "1.0.0"
+    },
+    {
+     "bind": "wi-1"
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    },
+    {
+     "commit": "repo",
+     "as": "work",
+     "files": {
+      "pyproject.toml": "[project]\nname = \"pkg\"\nversion = \"1.1.0\"\n"
+     },
+     "message": "Work\n"
+    },
+    {
+     "accept": "wi-1",
+     "as": "accepted"
+    },
+    [
+     "git",
+     "repo",
+     "push",
+     "-q",
+     "origin",
+     "milestone/wi-1"
+    ],
+    {
+     "pr": {
+      "title": "feat: add the thing",
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ],
+      "body": "The body.\n",
+      "isDraft": false,
+      "headRefName": "milestone/wi-1"
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "state": "READY",
+      "pr": {
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1",
+       "is_draft": false,
+       "head_oid": "$accepted"
+      },
+      "last_observation": {
+       "tip": "$accepted",
+       "remote_branch": "$accepted",
+       "remote_trunk": "$policy",
+       "fresh": true,
+       "behind": 0,
+       "observed_at": "SCENE"
+      }
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "accepted_head": "$accepted"
+     }
+    },
+    {
+     "edit": 1,
+     "checks": [
+      [
+       "ci",
+       "pending"
+      ]
+     ]
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a",
+   "on": [
+    {
+     "at": [
+      "gh",
+      "checks"
+     ],
+     "nth": 2,
+     "do": [
+      {
+       "edit": 1,
+       "checks": [
+        [
+         "ci",
+         "fail"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "note": "the checks failed",
+   "asks": "complete",
+   "given": {
+    "wait_seconds": 3,
+    "poll_seconds": 1
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "bind": "wi-1"
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "PLANNING",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    },
+    {
+     "commit": "repo",
+     "as": "work",
+     "files": {},
+     "message": "Work\n"
+    },
+    {
+     "accept": "wi-1",
+     "as": "accepted"
+    },
+    [
+     "git",
+     "repo",
+     "push",
+     "-q",
+     "origin",
+     "milestone/wi-1"
+    ],
+    {
+     "pr": {
+      "title": "feat: add the thing",
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ],
+      "body": "The body.\n",
+      "isDraft": true,
+      "headRefName": "milestone/wi-1"
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "state": "PR_OPEN",
+      "pr": {
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1",
+       "is_draft": true,
+       "head_oid": "$accepted"
+      },
+      "last_observation": {
+       "tip": "$accepted",
+       "remote_branch": "$accepted",
+       "remote_trunk": "$policy",
+       "fresh": true,
+       "behind": 0,
+       "observed_at": "SCENE"
+      }
+     }
+    },
+    {
+     "edit": 1,
+     "checks": [
+      [
+       "ci",
+       "fail"
+      ]
+     ]
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a"
+  }
+ ]
+}

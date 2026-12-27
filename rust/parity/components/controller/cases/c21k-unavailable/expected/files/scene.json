@@ -1,0 +1,10 @@
+{"common": {"job": "c21k-unavailable"},
+ "runs": [
+{"note": "Claude is not there", "given": {"tester": {"claude": {"binary": "$root/none"}}}},
+{"note": "the host is not fit", "given": {"probe": {"refused": "bwrap is not installed"}}},
+{"note": "the check of the host fails", "given": {"probe": {"error": "no answer"}}},
+{"note": "Codex is not there", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}, "admit": null, "tester": {"codex": {"binary": "$root/none"}}}},
+{"note": "the build of Codex is not verified", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}, "admit": null}},
+{"note": "no login for Codex", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}, "tester": {"codex": {"operator_home": "$root/none"}}}},
+{"note": "without a run", "given": {"run": null, "probe": {"refused": "socat is not installed"}}}
+]}

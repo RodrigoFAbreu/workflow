@@ -1,0 +1,25 @@
+== ["sh", ". ./lib.sh; place live impl"]
+ok ""
+== ["start", "<ROOT>/live", "apply-implementation-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "APPLYING_REV
+ok null
+== ["sh", ". ./lib.sh; worked live impl"]
+ok ""
+== ["sh", ". ./lib.sh; cd live/m; echo moved > other.txt; commit moved"]
+ok ""
+== ["stops", ["reconcile", "<ROOT>/live", {}], {"look": ". ./lib.sh; brief live"}]
+ok "git for-each-ref [\"COMPLETED\", \"worker_ran\", null, null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD moved, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "git symbolic-ref [\"COMPLETED\", \"worker_ran\", null, null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD moved, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "git symbolic-ref [\"COMPLETED\", \"worker_ran\", null, null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD moved, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "git rev-parse [\"COMPLETED\", \"worker_ran\", null, null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD moved, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "git rev-parse [\"COMPLETED\", \"worker_ran\", null, null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD moved, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "clock [\"COMPLETED\", \"worker_ran\", null, null, null, null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD moved, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "clock [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD moved, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""
+ok "the end [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] -> [\"FAILED\", \"worker_ran\", \"refused\", null, \"CodexLandingRefused\", null] HEAD moved, 0 changed, files 0081d577, refs heads/trunk , job tree , "
+ok ""

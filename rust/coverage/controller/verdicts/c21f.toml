@@ -1,0 +1,91 @@
+# The open jobs, the refusal of the lifecycle lock, the holds, the supervision and the re-attachment of `controller/job.py`.
+#
+# Not proven here: the class drives a whole step, a resume, the command line or a review job. The parity cases that hold
+# the part of this slice (c21f-*; the real processes are in tests/job_supervise.rs):
+#
+# test_job.py::PendingJobReconciliationRefusalTest: each test also asserts that a step launches nothing.
+#   test_a_non_terminal_record_with_a_free_lock_refuses_naming_resume,
+#   test_every_non_terminal_status_and_an_unknown_one_refuse,
+#   test_a_newer_generation_record_names_that_generation_not_abandon,
+#   test_terminal_records_other_targets_and_jobs_abandoned_are_not_pending | pending-records
+#   test_an_unparseable_file_or_a_parseable_non_object_refuses_naming_abandon,
+#   test_a_non_regular_entry_refuses_naming_its_manual_removal | pending-files
+#   test_a_record_failing_validate_record_names_abandon | pending-records, pending-state
+# test_cli.py::ExplainPendingJobsTest | pending-records, pending-files (the jobs; `explain` is the command line)
+# test_cli.py::ResumeWithUnreadableManifestTest, test_protocol_job.py::IdentityRecheckTest,
+#   test_protocol_outcome.py::ClassToResultTest, test_workflow_release_migration.py::JobStraddlingUpdateTest |
+#   pending-records (that nothing is open)
+# test_resume.py::ReattachAfterControllerLossTest
+#   test_r15_resume_re_attaches_to_a_waiting_worker_and_reconciles_it | supervise-worker
+#   test_resume_re_attaches_while_draining_and_waits_for_the_orphan | supervise-worker, supervise-gone
+#   test_with_the_anchor_also_lost_there_is_no_re_attach_and_the_job_fails_closed | supervise-gone
+#   test_a_completed_record_with_a_live_tagged_orphan_is_held | holds-owned, supervise-none
+# test_resume.py::IncompleteLifecyclePairTest, ::SettleWindowLossTest | supervise-worker, supervise-gone (what the record
+#   hands over); the brackets and the settle window themselves are in the c13c-* cases
+# test_resume.py::EndedSessionLossTest | supervise-gone, supervise-crashes
+# test_resume.py::DrainDetachedReattachTest
+#   test_resume_re_attaches_at_draining_detaches_again_then_reconciles | supervise-detach, and
+#     tests/job_supervise.rs::a_job_with_work_that_does_not_end_is_left_open_and_taken_up_again
+#   test_a_recorded_untagged_escapee_holds_the_job_after_the_anchor_ends | holds-owned, supervise-detach
+# test_resume.py::InterruptWhileWaitingTest | supervise-interrupted, and
+#   tests/job_supervise.rs::a_ctrl_c_leaves_the_worker_alone_and_releases_the_lock
+# test_resume.py::SupervisorLockScopeTest | supervise-lock, supervise-crashes, supervise-detach, and
+#   tests/job_supervise.rs::a_worker_is_followed_to_its_end_and_a_second_controller_is_refused
+# test_resume.py::StartingRecordTest | supervise-unrecorded
+# test_resume.py::SupervisorProbeTest: test_a_record_without_worker_state_takes_today_s_paths | candidates, holds-worker
+# test_resume.py::ObservationPathsNeverReadTest | lock-runs is the one place that reads a run's log
+# test_resume.py::BootKeyedLivenessResumeTest, ::NoKillAdviceAcrossBootsTest, ::ZombieWorkerResumeTest | holds-worker,
+#   guidance, lock-workers
+# test_resume.py::OrphanWorkerTest, ::UnreconcilableOrphanTest, ::PreMilestoneUnreconcilableRecordTest,
+#   ::AbandonBeyondPreMilestoneRecordsTest | lock-workers, holds-worker, guidance
+# test_resume.py::AbandonWithAnOrphanedAnchorTest, ::RecognisedDaemonPresentationTest | holds-owned, guidance
+# test_resume.py::ResumeLockScopeTest | none here: the refusal is that of `lock` (c2-*)
+# test_job.py::TelemetryCompletionTest, test_usage_record_job.py::WorkerRecordTest, ::FailureBoundaryTest | figures,
+#   review-usage. A Ctrl-C while the figures are made is no point at which Rust ends (D-034).
+# test_job.py::StreamingJobTest, ::DrainDetachJobTest | supervise-detach, drain-bound
+# test_functional_select.py::SelectionTest | figures
+# test_review_same_provider.py::ClaudeRecoveryTest, test_unsafe_process_group.py::UnsafeGroupNeverReachesTheOsTest |
+#   holds-owned (the scan alone)
+# test_review_job.py::ReplayTest | pending-activity, holds-owned
+#
+# Live test, which starts the real codex: test_codex_worker_usage_live.py::LiveUsageTest.
+#
+# Of the classes named here, these have their verdict in another file of this folder: ZombieWorkerResumeTest,
+# UnreconcilableOrphanTest, ResumeLockScopeTest, ClaudeRecoveryTest (c21l.toml).
+
+["test_lock.py::InheritedDescriptorTest"]
+verdict = "mirrored"
+reason = "a child that has the lock keeps it, and the refusal names the recorded worker, or the run that waits and holds it"
+evidence = [
+    "rust/crates/workflow-controller/tests/lock.rs",
+    "rust/crates/workflow-controller/tests/job_supervise.rs",
+    "rust/parity/components/controller/cases/c21f-lock-workers",
+    "rust/parity/components/controller/cases/c21f-lock-runs",
+]
+
+["test_job.py::ReattachTelemetryTest"]
+verdict = "mirrored"
+reason = "the figures of a job that was followed again, without the event of its start, and when they cannot be made"
+evidence = [
+    "rust/parity/components/controller/cases/c21f-supervise-worker",
+    "rust/parity/components/controller/cases/c21f-supervise-lock",
+    "rust/parity/components/controller/cases/c21f-figures",
+]
+
+["test_usage_record_job.py::ReattachRecordTest"]
+verdict = "mirrored"
+reason = "the usage record of a job that was followed again, and both failures when its stream cannot be read"
+evidence = [
+    "rust/parity/components/controller/cases/c21f-supervise-worker",
+    "rust/parity/components/controller/cases/c21f-figures",
+]
+
+["test_usage_gate.py::ReattachAccountingTest"]
+verdict = "mirrored"
+reason = "a reservation that lapsed, is gone or was settled, and a usage record that a newer Controller wrote"
+evidence = [
+    "rust/parity/components/controller/cases/c21f-supervise-usage",
+    "rust/parity/components/controller/cases/c21c-unreadable",
+    "rust/parity/components/controller/cases/c21c-dispatch",
+    "rust/parity/components/controller/cases/c21c-crash-points",
+]

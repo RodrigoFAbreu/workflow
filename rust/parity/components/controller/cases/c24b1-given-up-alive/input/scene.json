@@ -1,0 +1,98 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a review by Codex whose process runs is given up",
+   "given": {
+    "calls": [
+     [
+      "abandon",
+      "a"
+     ]
+    ]
+   },
+   "processes": {
+    "w": {
+     "tag": "$tag-a"
+    }
+   },
+   "records": {
+    "a": {
+     "base": "codex_review",
+     "set": {
+      "worker_process": {
+       "process": "w"
+      },
+      "ownership_tag": "$tag-a",
+      "worker_state": {
+       "state": "RUNNING",
+       "since": "2026-01-02T03:00:05Z"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "a job by Codex whose process runs is given up",
+   "given": {
+    "calls": [
+     [
+      "abandon",
+      "a"
+     ]
+    ]
+   },
+   "processes": {
+    "w": {
+     "tag": "$tag-a"
+    }
+   },
+   "records": {
+    "a": {
+     "base": "worker",
+     "set": {
+      "worker_process": {
+       "process": "w"
+      },
+      "ownership_tag": "$tag-a",
+      "worker_state": {
+       "state": "RUNNING",
+       "since": "2026-01-02T03:00:05Z"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "a job by Claude whose worker runs is given up",
+   "given": {
+    "calls": [
+     [
+      "abandon",
+      "a"
+     ]
+    ]
+   },
+   "processes": {
+    "w": {
+     "tag": "$tag-a"
+    }
+   },
+   "records": {
+    "a": {
+     "base": "launched",
+     "set": {
+      "worker_process": {
+       "process": "w"
+      },
+      "ownership_tag": "$tag-a",
+      "worker_state": {
+       "state": "RUNNING",
+       "since": "2026-01-02T03:00:05Z"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

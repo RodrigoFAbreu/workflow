@@ -16,7 +16,8 @@ use std::time::{Duration, Instant};
 use workflow_controller::worker::PROC;
 use workflow_core::sys_access::{self, Signal};
 
-pub const LIMIT: Duration = Duration::from_secs(30);
+/// It only guards against a hang: a busy machine can need many times the usual time.
+pub const LIMIT: Duration = Duration::from_secs(120);
 
 pub type Tests = &'static [(&'static str, fn())];
 

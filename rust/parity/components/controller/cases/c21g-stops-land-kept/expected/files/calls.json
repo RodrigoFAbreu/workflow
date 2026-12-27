@@ -1,0 +1,66 @@
+{
+ "op": "jobcodex.run",
+ "calls": [
+  [
+   "sh",
+   "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"
+  ],
+  [
+   "sh",
+   "cp -r t live"
+  ],
+  [
+   "prepare",
+   "live",
+   "$root/live/m",
+   "$root/live/rt",
+   "job1",
+   "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+  ],
+  [
+   "sh",
+   "cd live/rt/worker/job1 && mkdir -p codex-home/sessions/2026 scratch/tmp home && echo s > codex-home/sessions/2026/roll.jsonl && echo c > codex-home/config.toml && echo m > last-message.md && cd tree && echo w > work.txt && git add work.txt && git commit -q -m work && echo n > new.txt"
+  ],
+  [
+   "stops",
+   [
+    "land",
+    "$root/live/m",
+    "$root/live/rt",
+    {
+     "schema_version": 1,
+     "job_id": "job1",
+     "status": "COMPLETED",
+     "work_item_id": "item-1",
+     "target_repo": "$root/live/m",
+     "event_seq": 4,
+     "updated_at": "2026-01-01T00:00:00Z",
+     "usage": {
+      "accounting": "pending"
+     },
+     "later_field": [
+      1
+     ],
+     "codex_worker": {
+      "clone": {
+       "clone": "live"
+      },
+      "implementer": true
+     }
+    },
+    {}
+   ],
+   {
+    "points": [
+     "git fetch",
+     "git merge",
+     "git update-ref",
+     "clock"
+    ],
+    "live": "$root/live",
+    "job": "job1",
+    "look": "cd live/m && echo \"$(git log -1 --format=%s), $(git status --porcelain --untracked-files=all | wc -l) changed, refs $(git for-each-ref --format='%(refname:lstrip=1)' | tr '\\n' ' '), job $(ls ../rt/worker/job1 2>/dev/null | tr '\\n' ' ')\""
+   }
+  ]
+ ]
+}

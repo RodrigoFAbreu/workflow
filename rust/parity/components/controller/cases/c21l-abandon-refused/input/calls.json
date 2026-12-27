@@ -1,0 +1,24 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "FINISHED", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "completed", "set": {"status": "FINISHED"}}}},
+  {"note": "FAILED", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "completed", "set": {"status": "FAILED"}}}},
+  {"note": "GATE_BLOCKED", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "completed", "set": {"status": "GATE_BLOCKED"}}}},
+  {"note": "INTERRUPTED", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "completed", "set": {"status": "INTERRUPTED"}}}},
+  {"note": "INCOMPLETE", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "completed", "set": {"status": "INCOMPLETE"}}}},
+  {"note": "DECLINED", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "completed", "set": {"status": "DECLINED"}}}},
+  {"note": "HANDOFF_PENDING", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "completed", "set": {"status": "HANDOFF_PENDING"}}}},
+  {"note": "a final review", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "review", "set": {"status": "INTERRUPTED"}}}},
+  {"note": "a final test", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "functional", "set": {"status": "FAILED"}}}},
+  {"note": "another target", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"target_repo": "$root/other"}}}},
+  {"note": "a review of another target", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "review", "set": {"target_repo": "$root/other"}}}},
+  {"note": "no target", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"target_repo": {"absent": true}}}}},
+  {"note": "a list as target", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"target_repo": ["it's"]}}}},
+  {"note": "a newer Controller", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"controller_generation": 6}}}},
+  {"note": "a newer Controller, another format", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"controller_generation": 6, "schema_version": 9}}}},
+  {"note": "a newer Controller, a final record", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "finished", "set": {"controller_generation": 6}}}},
+  {"note": "a newer Controller, another target", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"controller_generation": 6, "target_repo": "$root/other"}}}},
+  {"note": "a newer Controller, a version", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned", "set": {"controller_generation": 6, "controller_runtime": {"kind": "release", "version": "9.9.9"}}}}},
+  {"note": "no right to read", "given": {"calls": [["abandon", "a"]]}, "records": {"a": {"base": "planned"}}, "sh": "chmod 0 rt/jobs/a.json"}
+ ]
+}

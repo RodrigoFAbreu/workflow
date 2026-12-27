@@ -1,0 +1,26 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place live plan"
+  ],
+  [
+   "start",
+   "$root/live",
+   "apply-plan-review"
+  ],
+  [
+   "sh",
+   "worked live plan"
+  ],
+  [
+   "stops",
+   [
+    "reconcile",
+    "$root/live",
+    {}
+   ],
+   {}
+  ]
+ ]
+}

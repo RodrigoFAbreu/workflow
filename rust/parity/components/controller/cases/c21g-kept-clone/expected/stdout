@@ -1,0 +1,78 @@
+== ["sh", "mkdir -p rt/worker/job1/tree && ln -s nowhere gone && ln -s rt/worker/job1/tree there && echo f > file"]
+ok ""
+== ["clone", "<ROOT>/rt", {"job_id": "job1"}]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "standing": "<ROOT>/rt/worker/job1/tree", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2"}]
+ok {"path": null, "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": null}]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "standing": "<ROOT>/rt/worker/job1/tree", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": null}]
+ok {"path": null, "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": [1]}]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "standing": "<ROOT>/rt/worker/job1/tree", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": [1]}]
+ok {"path": null, "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {}}]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "standing": "<ROOT>/rt/worker/job1/tree", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {}}]
+ok {"path": null, "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": 7}}]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "standing": "<ROOT>/rt/worker/job1/tree", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": 7}}]
+ok {"path": null, "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": 7}}}]
+ok {"path": "<ROOT>/rt/worker/job1/tree", "standing": "<ROOT>/rt/worker/job1/tree", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": 7}}}]
+ok {"path": null, "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": "<ROOT>/none"}}}]
+ok {"path": "<ROOT>/none", "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": "<ROOT>/none"}}}]
+ok {"path": "<ROOT>/none", "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": "<ROOT>/gone"}}}]
+ok {"path": "<ROOT>/gone", "standing": "<ROOT>/gone", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/gone", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": "<ROOT>/gone"}}}]
+ok {"path": "<ROOT>/gone", "standing": "<ROOT>/gone", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/gone", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": "<ROOT>/gone/"}}}]
+ok {"path": "<ROOT>/gone/", "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": "<ROOT>/gone/"}}}]
+ok {"path": "<ROOT>/gone/", "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": "<ROOT>/there/"}}}]
+ok {"path": "<ROOT>/there/", "standing": "<ROOT>/there/", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/there/", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": "<ROOT>/there/"}}}]
+ok {"path": "<ROOT>/there/", "standing": "<ROOT>/there/", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/there/", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": "<ROOT>/file"}}}]
+ok {"path": "<ROOT>/file", "standing": "<ROOT>/file", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/file", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": "<ROOT>/file"}}}]
+ok {"path": "<ROOT>/file", "standing": "<ROOT>/file", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/file", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": "<ROOT>/./rt//worker"}}}]
+ok {"path": "<ROOT>/./rt//worker", "standing": "<ROOT>/./rt//worker", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/./rt//worker", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": "<ROOT>/./rt//worker"}}}]
+ok {"path": "<ROOT>/./rt//worker", "standing": "<ROOT>/./rt//worker", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/./rt//worker", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": "rt"}}}]
+ok {"path": "rt", "standing": "rt", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "rt", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": "rt"}}}]
+ok {"path": "rt", "standing": "rt", "named": true, "evidence": {"code": "CodexCloneKept", "clone": "rt", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}}
+== ["clone", "<ROOT>/rt", {"job_id": "job1", "codex_worker": {"clone": {"path": "a\u0000b"}}}]
+ok {"path": "a\u0000b", "standing": null, "named": false, "evidence": null}
+== ["clone", "<ROOT>/rt", {"job_id": "job2", "codex_worker": {"clone": {"path": "a\u0000b"}}}]
+ok {"path": "a\u0000b", "standing": null, "named": false, "evidence": null}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job1"}, null]
+ok {"code": "CodexCloneKept", "clone": "<ROOT>/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job2"}, null]
+ok null
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job1"}, {}]
+ok {"clone": "<ROOT>/rt/worker/job1/tree"}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job2"}, {}]
+ok {}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job1"}, {"clone": null}]
+ok {"clone": null}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job2"}, {"clone": null}]
+ok {"clone": null}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job1"}, {"clone": 7, "a": 1}]
+ok {"clone": 7, "a": 1}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job2"}, {"clone": 7, "a": 1}]
+ok {"clone": 7, "a": 1}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job1"}, {"a": 1}]
+ok {"a": 1, "clone": "<ROOT>/rt/worker/job1/tree"}
+== ["with_kept_clone", "<ROOT>/rt", {"job_id": "job2"}, {"a": 1}]
+ok {"a": 1}

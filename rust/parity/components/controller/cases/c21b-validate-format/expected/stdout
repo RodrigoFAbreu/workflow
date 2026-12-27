@@ -1,0 +1,364 @@
+== jobrecord.validate: whole records
+#json, a list
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job None declares schema_version=None, which this generation does not recognise (expected 1)", "evidence": {"job_id": null, "schema_version": null}}
+   "valid"
+   "valid"
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job None declares schema_version=7, which this generation does not recognise (expected 1)", "evidence": {"job_id": null, "schema_version": 7}}
+== jobrecord.validate: schema_version
+#json, a list
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=None, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": null}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=False, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": false}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=0, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 0}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 2}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=-1, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": -1}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=2.0, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=nan, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": {"__float__": "nan"}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=1000000000000000000000000000000, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version='', which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": ""}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version='text', which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": "text"}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=[], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": []}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=['x'], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": ["x"]}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=[[]], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": [[]]}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version={}, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": {}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version={'a': 1}, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": {"a": 1}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=None, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": null}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but a review record carries schema_version True, not 2", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=False, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": false}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=0, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 0}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but a review record carries schema_version 1, not 2", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=-1, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": -1}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-r' is a review record but a review record carries schema_version 1.0, not 2", "evidence": {"job_id": "job-r", "status": "LAUNCHED"}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=nan, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": {"__float__": "nan"}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=1000000000000000000000000000000, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version='', which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": ""}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version='text', which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": "text"}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=[], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": []}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=['x'], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": ["x"]}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version=[[]], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": [[]]}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version={}, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": {}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-r' declares schema_version={'a': 1}, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-r", "schema_version": {"a": 1}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=None, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": null}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but a tester record carries schema_version True, not 2", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=False, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": false}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=0, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": 0}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but a tester record carries schema_version 1, not 2", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=-1, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": -1}}
+   {"terminal": false, "case": 3, "reason": "functional_record_malformed", "message": "job 'job-t' is a tester record but a tester record carries schema_version 1.0, not 2", "evidence": {"job_id": "job-t", "status": "LAUNCHED"}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=nan, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": {"__float__": "nan"}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=1000000000000000000000000000000, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version='', which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": ""}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version='text', which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": "text"}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=[], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": []}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=['x'], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": ["x"]}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version=[[]], which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": [[]]}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version={}, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": {}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-t' declares schema_version={'a': 1}, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-t", "schema_version": {"a": 1}}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=None, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": null}}
+   {"terminal": true, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=3, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 3}}
+   {"terminal": false, "case": 3, "reason": "review_record_malformed", "message": "job 'job-1' is a review record but its review block is absent or names no known stage", "evidence": {"job_id": "job-1", "status": "PLANNED"}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=2, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 2}}
+== jobrecord.validate: job_id
+#json, a list
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job None declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": null, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job True declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": true, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job False declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": false, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 0 declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": 0, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 1 declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": 1, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 2 declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": 2, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job -1 declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": -1, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 1.0 declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": {"__float__": "1.0"}, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 2.0 declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": {"__float__": "2.0"}, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job nan declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": {"__float__": "nan"}, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 1000000000000000000000000000000 declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": 1000000000000000000000000000000, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job '' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'text' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "text", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job [] declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": [], "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job ['x'] declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": ["x"], "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job [[]] declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": [[]], "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job {} declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": {}, "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job {'a': 1} declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": {"a": 1}, "schema_version": 9}}
+== jobrecord.validate: controller_generation
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000000, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000000, "running_generation": 5}}
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=6, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 6, "running_generation": 5}}
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": true, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=6, which is newer than this generation's own 5 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 6, "running_generation": 5}}
+== jobrecord.validate: running generation null
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: running generation 0
+#json, a list
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1, which is newer than this generation's own 0 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1, "running_generation": 0}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=2, which is newer than this generation's own 0 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 2, "running_generation": 0}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=True, which is newer than this generation's own 0 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": true, "running_generation": 0}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000000, which is newer than this generation's own 0 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000000, "running_generation": 0}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000001, which is newer than this generation's own 0 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000001, "running_generation": 0}}
+== jobrecord.validate: running generation true
+#json, a list
+   "valid"
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=2, which is newer than this generation's own True -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 2, "running_generation": true}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000000, which is newer than this generation's own True -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000000, "running_generation": true}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000001, which is newer than this generation's own True -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000001, "running_generation": true}}
+== jobrecord.validate: running generation false
+#json, a list
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1, which is newer than this generation's own False -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1, "running_generation": false}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=2, which is newer than this generation's own False -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 2, "running_generation": false}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=True, which is newer than this generation's own False -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": true, "running_generation": false}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000000, which is newer than this generation's own False -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000000, "running_generation": false}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000001, which is newer than this generation's own False -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000001, "running_generation": false}}
+== jobrecord.validate: running generation 1
+#json, a list
+   "valid"
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=2, which is newer than this generation's own 1 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 2, "running_generation": 1}}
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000000, which is newer than this generation's own 1 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000000, "running_generation": 1}}
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000001, which is newer than this generation's own 1 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000001, "running_generation": 1}}
+== jobrecord.validate: running generation {"__float__": "0.5"}
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: running generation "4"
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: running generation 1000000000000000000000000000000
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 1, "reason": "newer_controller_generation", "message": "job 'job-1' was written by controller_generation=1000000000000000000000000000001, which is newer than this generation's own 1000000000000000000000000000000 -- possibly-live work belonging to a generation that supersedes this one", "evidence": {"job_id": "job-1", "record_generation": 1000000000000000000000000000001, "running_generation": 1000000000000000000000000000000}}
+== jobrecord.validate: status of a refused record
+#json, a list
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')"}
+   {"raised": "TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')"}
+   {"terminal": true, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+   {"terminal": false, "case": 1, "reason": "unknown_schema_version", "message": "job 'job-1' declares schema_version=9, which this generation does not recognise (expected 1)", "evidence": {"job_id": "job-1", "schema_version": 9}}
+== jobrecord.validate: no target
+#json, a list
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo '<ROOT>/repo', which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": "<ROOT>/repo"}}
+   {"terminal": true, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo '<ROOT>/repo', which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": "<ROOT>/repo"}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo None, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": null}}
+== jobrecord.validate: a file as the target
+#json, a list
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo None, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": null}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo True, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": true}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo False, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": false}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo 0, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": 0}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo 1, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": 1}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo 2, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": 2}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo -1, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": -1}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo 1.0, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo 2.0, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo nan, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": {"__float__": "nan"}}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo 1000000000000000000000000000000, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo '', which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": ""}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo 'text', which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": "text"}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo [], which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": []}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo ['x'], which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": ["x"]}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo [[]], which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": [[]]}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo {}, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": {}}}
+   {"terminal": false, "case": 2, "reason": "target_repo_unresolvable", "message": "job 'job-1' names target_repo {'a': 1}, which no longer resolves to a directory", "evidence": {"job_id": "job-1", "target_repo": {"a": 1}}}
+== jobrecord.validate: no state
+#json, a list
+   {"terminal": false, "case": 2, "reason": "target_state_unreadable", "message": "job 'job-1''s target state at <ROOT>/empty could not be read: <ROOT>/empty has no docs/ai-workflow/WORKFLOW_STATE.json", "evidence": {"job_id": "job-1", "target_repo": "<ROOT>/repo", "error": "<ROOT>/empty has no docs/ai-workflow/WORKFLOW_STATE.json"}}
+   {"terminal": true, "case": 2, "reason": "target_state_unreadable", "message": "job 'job-1''s target state at <ROOT>/empty could not be read: <ROOT>/empty has no docs/ai-workflow/WORKFLOW_STATE.json", "evidence": {"job_id": "job-1", "target_repo": "<ROOT>/repo", "error": "<ROOT>/empty has no docs/ai-workflow/WORKFLOW_STATE.json"}}
+== jobrecord.validate: a state that is no JSON
+#json, a list
+   {"terminal": false, "case": 2, "reason": "target_state_unreadable", "message": "job 'job-1''s target state at <ROOT>/text could not be read: <ROOT>/text/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "evidence": {"job_id": "job-1", "target_repo": "<ROOT>/repo", "error": "<ROOT>/text/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}}
+   {"terminal": true, "case": 2, "reason": "target_state_unreadable", "message": "job 'job-1''s target state at <ROOT>/text could not be read: <ROOT>/text/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "evidence": {"job_id": "job-1", "target_repo": "<ROOT>/repo", "error": "<ROOT>/text/docs/ai-workflow/WORKFLOW_STATE.json is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}}
+== jobrecord.validate: a state that is not UTF-8
+#json, a list
+   {"raised": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"}
+== jobrecord.validate: a phase that is not known
+#json, a list
+   {"terminal": false, "case": 2, "reason": "target_state_unreadable", "message": "job 'job-1''s target state at <ROOT>/broken could not be read: 'wi-1' has phase 'NO_SUCH_PHASE', which is not in the Controller's known set of 20 Workflow phases", "evidence": {"job_id": "job-1", "target_repo": "<ROOT>/repo", "error": "'wi-1' has phase 'NO_SUCH_PHASE', which is not in the Controller's known set of 20 Workflow phases"}}
+   {"terminal": true, "case": 2, "reason": "target_state_unreadable", "message": "job 'job-1''s target state at <ROOT>/broken could not be read: 'wi-1' has phase 'NO_SUCH_PHASE', which is not in the Controller's known set of 20 Workflow phases", "evidence": {"job_id": "job-1", "target_repo": "<ROOT>/repo", "error": "'wi-1' has phase 'NO_SUCH_PHASE', which is not in the Controller's known set of 20 Workflow phases"}}
+== jobrecord.validate: no work item
+#json, a list
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 'wi-1', which is absent from <ROOT>/other's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": "wi-1"}}
+   {"terminal": true, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 'wi-1', which is absent from <ROOT>/other's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": "wi-1"}}
+   "valid"
+== jobrecord.validate: work_item_id
+#json, a list
+   "valid"
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id True, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": true}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id False, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": false}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 0, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": 0}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 1, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": 1}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 2, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": 2}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id -1, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": -1}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 1.0, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 2.0, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id nan, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": {"__float__": "nan"}}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 1000000000000000000000000000000, which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id '', which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": ""}}
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 'text', which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": "text"}}
+   {"raised": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"}
+   {"raised": "TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')"}
+   {"raised": "TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')"}
+   "valid"
+   {"terminal": false, "case": 2, "reason": "work_item_absent", "message": "job 'job-1' names work_item_id 'wi-2', which is absent from <ROOT>/repo's current Workflow state", "evidence": {"job_id": "job-1", "work_item_id": "wi-2"}}
+   "valid"
+== jobrecord.validate: protocol is not looked at
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+== jobrecord.validate: expected_transition
+#json, a list
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   "valid"
+   {"terminal": false, "case": 2, "reason": "expected_transition_no_phase_disagrees_with_work_item_id", "message": "job 'job-1' carries expected_transition.from='__NO_PHASE__' but a non-null work_item_id 'wi-1' -- the NO_PHASE wire literal is only valid for a null-work_item_id bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": "wi-1", "expected_transition_from": "__NO_PHASE__"}}
+   "valid"
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is 'PLANNING', not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": "PLANNING"}}
+   "valid"
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is None, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": null}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is True, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": true}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is False, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": false}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is 0, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": 0}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is 1, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": 1}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is 2, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": 2}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is -1, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": -1}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is 1.0, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": {"__float__": "1.0"}}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is 2.0, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": {"__float__": "2.0"}}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is nan, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": {"__float__": "nan"}}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is 1000000000000000000000000000000, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": 1000000000000000000000000000000}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is '', not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": ""}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is 'text', not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": "text"}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is [], not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": []}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is ['x'], not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": ["x"]}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is [[]], not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": [[]]}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is {}, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": {}}}
+   {"terminal": false, "case": 2, "reason": "null_work_item_id_disagrees_with_expected_transition", "message": "job 'job-1' carries work_item_id=null but its expected_transition.from is {'a': 1}, not the NO_PHASE wire literal '__NO_PHASE__' -- a null work_item_id is only valid for a row-7 bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": null, "expected_transition_from": {"a": 1}}}
+   {"terminal": true, "case": 2, "reason": "expected_transition_no_phase_disagrees_with_work_item_id", "message": "job 'job-1' carries expected_transition.from='__NO_PHASE__' but a non-null work_item_id [] -- the NO_PHASE wire literal is only valid for a null-work_item_id bootstrap record", "evidence": {"job_id": "job-1", "work_item_id": [], "expected_transition_from": "__NO_PHASE__"}}

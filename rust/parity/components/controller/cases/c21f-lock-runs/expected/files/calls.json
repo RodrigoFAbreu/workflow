@@ -1,0 +1,3578 @@
+{
+ "bases": {
+  "launched": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "RUNNING"
+   }
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.lock",
+   "note": "it waits",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "it waits, and an old job is there",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the last of several events",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"started\"}\n{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the event has no gate",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\"}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the facts of the event have other types",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": [\"a\"], \"deadline\": 1.5}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "it went on",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n{\"event\": \"went_on\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "an empty last line",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "a cut line",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n{\"event\": \"wai"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "a line separator of Unicode",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "x\u2028{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the last line is no object",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "[\"waiting\"]"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "no event",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "no log",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "a log that is no text",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "hex": "ff"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the log is a folder",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "mkdir": "runtime/runs/run-1/events.jsonl"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "it is not the holder",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194400,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "nobody is shown",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "a worker is the holder, and a run waits beside it",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194400,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "one of two holders",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194400,
+          "repo/.git"
+         ],
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "it is gone",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "its number is another process's",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 801 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "x\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "its stat cannot be read",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "text",
+       "odd"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "another state",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "completed",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "another target",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "x",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the first by name",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-2.json",
+     "value": {
+      "run_id": "run-2",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-2/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "files that are no record",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "write": "runtime/runs/a.json",
+     "text": "{"
+    },
+    {
+     "write": "runtime/runs/b.json",
+     "text": "[]"
+    },
+    {
+     "write": "runtime/runs/c.json",
+     "hex": "ff"
+    },
+    {
+     "write": "runtime/runs/d.json",
+     "text": "{}",
+     "mode": "000"
+    },
+    {
+     "mkdir": "runtime/runs/e.json"
+    },
+    {
+     "link": "runtime/runs/f.json",
+     "to": "nowhere"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "a record behind a link",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/kept",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/x",
+     "text": ""
+    },
+    {
+     "link": "runtime/runs/run-1.json",
+     "to": "../kept"
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "run ids of other types",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/r00.json",
+     "value": {
+      "run_id": null,
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r00/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r01.json",
+     "value": {
+      "run_id": true,
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r01/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r02.json",
+     "value": {
+      "run_id": false,
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r02/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r03.json",
+     "value": {
+      "run_id": 0,
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r03/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r04.json",
+     "value": {
+      "run_id": 1,
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r04/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r05.json",
+     "value": {
+      "run_id": -1,
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r05/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r06.json",
+     "value": {
+      "run_id": {
+       "__float__": "1.0"
+      },
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r06/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r07.json",
+     "value": {
+      "run_id": "",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r07/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r08.json",
+     "value": {
+      "run_id": "text",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r08/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r09.json",
+     "value": {
+      "run_id": [],
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r09/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r10.json",
+     "value": {
+      "run_id": [
+       "x"
+      ],
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r10/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r11.json",
+     "value": {
+      "run_id": {},
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r11/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r12.json",
+     "value": {
+      "run_id": {
+       "a": 1
+      },
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r12/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "states of other types",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/r00.json",
+     "value": {
+      "run_id": "r00",
+      "state": null,
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r00/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r01.json",
+     "value": {
+      "run_id": "r01",
+      "state": true,
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r01/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r02.json",
+     "value": {
+      "run_id": "r02",
+      "state": false,
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r02/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r03.json",
+     "value": {
+      "run_id": "r03",
+      "state": 0,
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r03/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r04.json",
+     "value": {
+      "run_id": "r04",
+      "state": 1,
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r04/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r05.json",
+     "value": {
+      "run_id": "r05",
+      "state": -1,
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r05/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r06.json",
+     "value": {
+      "run_id": "r06",
+      "state": {
+       "__float__": "1.0"
+      },
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r06/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r07.json",
+     "value": {
+      "run_id": "r07",
+      "state": "",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r07/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r08.json",
+     "value": {
+      "run_id": "r08",
+      "state": "text",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r08/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r09.json",
+     "value": {
+      "run_id": "r09",
+      "state": [],
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r09/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r10.json",
+     "value": {
+      "run_id": "r10",
+      "state": [
+       "x"
+      ],
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r10/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r11.json",
+     "value": {
+      "run_id": "r11",
+      "state": {},
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r11/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r12.json",
+     "value": {
+      "run_id": "r12",
+      "state": {
+       "a": 1
+      },
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r12/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "processes of other types",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/r00.json",
+     "value": {
+      "run_id": "r00",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": null
+     }
+    },
+    {
+     "write": "runtime/runs/r00/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r01.json",
+     "value": {
+      "run_id": "r01",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": true
+     }
+    },
+    {
+     "write": "runtime/runs/r01/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r02.json",
+     "value": {
+      "run_id": "r02",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": false
+     }
+    },
+    {
+     "write": "runtime/runs/r02/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r03.json",
+     "value": {
+      "run_id": "r03",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": 0
+     }
+    },
+    {
+     "write": "runtime/runs/r03/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r04.json",
+     "value": {
+      "run_id": "r04",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": 1
+     }
+    },
+    {
+     "write": "runtime/runs/r04/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r05.json",
+     "value": {
+      "run_id": "r05",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": -1
+     }
+    },
+    {
+     "write": "runtime/runs/r05/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r06.json",
+     "value": {
+      "run_id": "r06",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "__float__": "1.0"
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r06/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r07.json",
+     "value": {
+      "run_id": "r07",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": ""
+     }
+    },
+    {
+     "write": "runtime/runs/r07/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r08.json",
+     "value": {
+      "run_id": "r08",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": "text"
+     }
+    },
+    {
+     "write": "runtime/runs/r08/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r09.json",
+     "value": {
+      "run_id": "r09",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": []
+     }
+    },
+    {
+     "write": "runtime/runs/r09/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r10.json",
+     "value": {
+      "run_id": "r10",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": [
+       "x"
+      ]
+     }
+    },
+    {
+     "write": "runtime/runs/r10/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r11.json",
+     "value": {
+      "run_id": "r11",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {}
+     }
+    },
+    {
+     "write": "runtime/runs/r11/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r12.json",
+     "value": {
+      "run_id": "r12",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "a": 1
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r12/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "pids of other types",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/r00.json",
+     "value": {
+      "run_id": "r00",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": null,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r00/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r01.json",
+     "value": {
+      "run_id": "r01",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": true,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r01/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r02.json",
+     "value": {
+      "run_id": "r02",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": false,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r02/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r03.json",
+     "value": {
+      "run_id": "r03",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 0,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r03/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r04.json",
+     "value": {
+      "run_id": "r04",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 1,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r04/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r05.json",
+     "value": {
+      "run_id": "r05",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": -1,
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r05/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r06.json",
+     "value": {
+      "run_id": "r06",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": {
+        "__float__": "1.0"
+       },
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r06/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r07.json",
+     "value": {
+      "run_id": "r07",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": "",
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r07/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r08.json",
+     "value": {
+      "run_id": "r08",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": "text",
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r08/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r09.json",
+     "value": {
+      "run_id": "r09",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": [],
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r09/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r10.json",
+     "value": {
+      "run_id": "r10",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": [
+        "x"
+       ],
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r10/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r11.json",
+     "value": {
+      "run_id": "r11",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": {},
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r11/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r12.json",
+     "value": {
+      "run_id": "r12",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": {
+        "a": 1
+       },
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r12/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "a pid that is a float",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "run-1",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": {
+        "__float__": "4194900.0"
+       },
+       "start_ticks": 800
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/run-1/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}\n"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "start ticks of other types",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/r00.json",
+     "value": {
+      "run_id": "r00",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": null
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r00/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r01.json",
+     "value": {
+      "run_id": "r01",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": true
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r01/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r02.json",
+     "value": {
+      "run_id": "r02",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": false
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r02/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r03.json",
+     "value": {
+      "run_id": "r03",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 0
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r03/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r04.json",
+     "value": {
+      "run_id": "r04",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 1
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r04/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r05.json",
+     "value": {
+      "run_id": "r05",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": -1
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r05/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r06.json",
+     "value": {
+      "run_id": "r06",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r06/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r07.json",
+     "value": {
+      "run_id": "r07",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": ""
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r07/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r08.json",
+     "value": {
+      "run_id": "r08",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": "text"
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r08/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r09.json",
+     "value": {
+      "run_id": "r09",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": []
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r09/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r10.json",
+     "value": {
+      "run_id": "r10",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r10/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r11.json",
+     "value": {
+      "run_id": "r11",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": {}
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r11/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    },
+    {
+     "json": "runtime/runs/r12.json",
+     "value": {
+      "run_id": "r12",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": {
+        "a": 1
+       }
+      }
+     }
+    },
+    {
+     "write": "runtime/runs/r12/events.jsonl",
+     "text": "{\"event\": \"waiting\", \"gate\": \"checks\", \"deadline\": \"2026-01-02T04:00:00Z\"}"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "a run id with a zero byte",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194900,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194900/stat",
+       "own",
+       "4194900 (x) S 1 4194900 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 800 0 0\n"
+      ],
+      [
+       "4194900/cmdline",
+       "text",
+       "workflow-controller\u0000run\u0000"
+      ],
+      [
+       "4194900/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/runs/run-1.json",
+     "value": {
+      "run_id": "a\u0000b",
+      "state": "running",
+      "target_repo": "$root/repo",
+      "controller_process": {
+       "pid": 4194900,
+       "start_ticks": 800
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

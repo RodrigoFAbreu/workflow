@@ -1,0 +1,973 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "sh",
+   "cp rt/jobs/job1.json first"
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"job_id\": null}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"job_id\": 7}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"job_id\": \"null\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": null}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"protocol\": null}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"protocol\": \"null\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"protocol\": \"text\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"protocol\": 7}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"protocol\": {}}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"protocol.decision\": null}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"protocol.decision\": []}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"protocol.script_sha256\": 7}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"pre_state\": null}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"pre_state\": \"null\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"pre_state\": []}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"pre_state\": \"text\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"pre_state\": {}}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"pre_state.phase\": 7}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"work_item_id\": null}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"work_item_id\": \"null\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"work_item_id\": \"wi-9\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"worker_process\": [1]}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "sh",
+   "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": \"null\", \"ownership_tag\": 5}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ]
+ ]
+}

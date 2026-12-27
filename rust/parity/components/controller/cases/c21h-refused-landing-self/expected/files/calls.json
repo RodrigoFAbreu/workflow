@@ -1,0 +1,60 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s self"
+  ],
+  [
+   "start",
+   "$root/s",
+   "milestone-implement-self-review"
+  ],
+  [
+   "sh",
+   "worked s self"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > scripts/new.py && commit script)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"i['plan_revision'] = 5\" && commit field)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"d['work_items']['other']['count'] = 9\" && commit other)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log"
+  ]
+ ]
+}

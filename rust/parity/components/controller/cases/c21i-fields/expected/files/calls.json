@@ -1,0 +1,435 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime_root": "$root/rt",
+  "operator": "$root/op",
+  "timeout": 20,
+  "scan": [
+   [],
+   true
+  ]
+ },
+ "files": [
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "set -e; sh fresh.sh\npython3 launched.py"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotStarted",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "check": "build"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "non_zero_exit",
+     "evidence": {
+      "message": "m"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "sandbox_breach",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRefused",
+     "cause": null,
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "ReviewStateIdentityChanged",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "workflow_release_changed",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "changed_scripts": [
+       "a"
+      ],
+      "verdict": "text",
+      "code": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordPending",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "next": "n",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordPending",
+     "cause": "cause",
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecorded",
+     "cause": null,
+     "evidence": {}
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewNotRecorded",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordInterrupted",
+     "cause": null,
+     "evidence": {
+      "message": "m"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "OperatorAbandoned",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "mkdir -m 700 -p rt/reviews; echo verdict > rt/reviews/job1-verdict.md; chmod 644 rt/reviews/job1-verdict.md"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "stat -c %a rt/reviews/job1-verdict.md 2>&1 | tail -1"
+  ],
+  [
+   "sh",
+   "rm rt/reviews/job1-verdict.md; ln -s ../../target/README.md rt/reviews/job1-verdict.md"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "stat -c %a target/README.md; rm rt/reviews/job1-verdict.md; mkdir rt/reviews/job1-verdict.md"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewRecordRefused",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "verdict": "text",
+      "cause": "own"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"worker_outcome\": \"SUCCESS\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "non_zero_exit",
+     "evidence": {
+      "message": "m"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "sandbox_breach",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "workflow_release_changed",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "changed_scripts": [
+       "a"
+      ],
+      "verdict": "text",
+      "code": "own"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"worker_outcome\": \"FAILURE\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "non_zero_exit",
+     "evidence": {
+      "message": "m"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "sandbox_breach",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "workflow_release_changed",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "changed_scripts": [
+       "a"
+      ],
+      "verdict": "text",
+      "code": "own"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"worker_outcome\": \"TIMEOUT\"}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "non_zero_exit",
+     "evidence": {
+      "message": "m"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "sandbox_breach",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "workflow_release_changed",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "changed_scripts": [
+       "a"
+      ],
+      "verdict": "text",
+      "code": "own"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "python3 launched.py again '{\"status\": \"LAUNCHED\", \"worker_outcome\": 7}'"
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "non_zero_exit",
+     "evidence": {
+      "message": "m"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "CodexReviewWorkerFailed",
+     "cause": "sandbox_breach",
+     "evidence": {
+      "message": "m",
+      "verdict": "text"
+     }
+    }
+   }
+  ],
+  [
+   "fields",
+   {
+    "ending": {
+     "code": "workflow_release_changed",
+     "cause": "cause",
+     "evidence": {
+      "message": "m",
+      "changed_scripts": [
+       "a"
+      ],
+      "verdict": "text",
+      "code": "own"
+     }
+    }
+   }
+  ]
+ ]
+}

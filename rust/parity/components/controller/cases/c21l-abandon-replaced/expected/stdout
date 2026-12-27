@@ -1,0 +1,803 @@
+== no JSON
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   {"job_id":
+   (no end of line)
+== empty
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+== not UTF-8
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   {"\xff\x00"}
+== a byte order mark
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   ﻿{}
+   (no end of line)
+== UTF-16
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   \xff\xfe{\x00}\x00
+   (no end of line)
+== a list
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   [1]
+   (no end of line)
+== null
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   null
+   (no end of line)
+== an empty object
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   {}
+   (no end of line)
+== another format
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   without controller_generation
+   without controller_runtime
+   without created_at
+   event_seq: 4
+   without expected_transition
+   without handoff_pending
+   without human_gate_pending
+   without observed_phase_before
+   without ownership_tag
+   without pre_state
+   without protocol
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   without selected_action
+   status: "FAILED"
+   target_repo: null
+   without target_workflow_version
+   updated_at: "2026-01-02T03:04:05Z"
+   without work_item_id
+   without worker_route
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 4, "v": 1}
+file 644 jobs/abandoned/a.json
+   {
+     "controller_generation": 5,
+     "controller_runtime": {
+       "kind": "release",
+       "version": "1.35.1"
+     },
+     "created_at": "2026-01-02T03:00:00Z",
+     "event_seq": 3,
+     "expected_transition": {
+       "from": "PLANNING",
+       "to_any_of": []
+     },
+     "handoff_pending": false,
+     "human_gate_pending": null,
+     "job_id": "a",
+     "observed_phase_before": "PLANNING",
+     "ownership_tag": "<TAG>",
+     "pre_state": {
+       "governing_workflow_version": "2.2",
+       "phase": "PLANNING",
+       "pre_work_item_keys": [
+         "wi-1"
+       ],
+       "target_head": "<HEAD>",
+       "tracked_changes": {}
+     },
+     "protocol": {
+       "action_id": "plan.create",
+       "decided_ns": 1,
+       "decision": {
+         "basis": {
+           "checkpoints": {
+             "CP1": "PENDING"
+           },
+           "head": null,
+           "phase": "PLANNING",
+           "state_identity": "sha256:aa",
+           "state_revision": 4,
+           "work_item_id": "wi-1"
+         }
+       },
+       "protocol_version": "1.0",
+       "reconcile": null,
+       "script_sha256": {
+         "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"
+       },
+       "state_identity": "sha256:aa",
+       "workflow_release": "2.12.0"
+     },
+     "schema_version": 7,
+     "selected_action": {
+       "command": "/milestone-plan wi-1",
+       "declined": false,
+       "routing_role": "planner"
+     },
+     "status": "LAUNCHED",
+     "target_repo": "<ROOT>/repo",
+     "target_workflow_version": "2.12.0",
+     "updated_at": "2026-01-02T03:00:00Z",
+     "work_item_id": "wi-1",
+     "worker_route": {
+       "effort": "high",
+       "harness": "claude",
+       "model": "m",
+       "role": "planner"
+     }
+   }
+== another format, no event number
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   without controller_generation
+   without controller_runtime
+   without created_at
+   event_seq: 1
+   without expected_transition
+   without handoff_pending
+   without human_gate_pending
+   without observed_phase_before
+   without ownership_tag
+   without pre_state
+   without protocol
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   without selected_action
+   status: "FAILED"
+   target_repo: null
+   without target_workflow_version
+   updated_at: "2026-01-02T03:04:05Z"
+   without work_item_id
+   without worker_route
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   {
+     "controller_generation": 5,
+     "controller_runtime": {
+       "kind": "release",
+       "version": "1.35.1"
+     },
+     "created_at": "2026-01-02T03:00:00Z",
+     "expected_transition": {
+       "from": "PLANNING",
+       "to_any_of": []
+     },
+     "handoff_pending": false,
+     "human_gate_pending": null,
+     "job_id": "a",
+     "observed_phase_before": "PLANNING",
+     "ownership_tag": "<TAG>",
+     "pre_state": {
+       "governing_workflow_version": "2.2",
+       "phase": "PLANNING",
+       "pre_work_item_keys": [
+         "wi-1"
+       ],
+       "target_head": "<HEAD>",
+       "tracked_changes": {}
+     },
+     "protocol": {
+       "action_id": "plan.create",
+       "decided_ns": 1,
+       "decision": {
+         "basis": {
+           "checkpoints": {
+             "CP1": "PENDING"
+           },
+           "head": null,
+           "phase": "PLANNING",
+           "state_identity": "sha256:aa",
+           "state_revision": 4,
+           "work_item_id": "wi-1"
+         }
+       },
+       "protocol_version": "1.0",
+       "reconcile": null,
+       "script_sha256": {
+         "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"
+       },
+       "state_identity": "sha256:aa",
+       "workflow_release": "2.12.0"
+     },
+     "schema_version": 7,
+     "selected_action": {
+       "command": "/milestone-plan wi-1",
+       "declined": false,
+       "routing_role": "planner"
+     },
+     "status": "LAUNCHED",
+     "target_repo": "<ROOT>/repo",
+     "target_workflow_version": "2.12.0",
+     "updated_at": "2026-01-02T03:00:00Z",
+     "work_item_id": "wi-1",
+     "worker_route": {
+       "effort": "high",
+       "harness": "claude",
+       "model": "m",
+       "role": "planner"
+     }
+   }
+== another format, a text as event number
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   without controller_generation
+   without controller_runtime
+   without created_at
+   event_seq: 1
+   without expected_transition
+   without handoff_pending
+   without human_gate_pending
+   without observed_phase_before
+   without ownership_tag
+   without pre_state
+   without protocol
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   without selected_action
+   status: "FAILED"
+   target_repo: null
+   without target_workflow_version
+   updated_at: "2026-01-02T03:04:05Z"
+   without work_item_id
+   without worker_route
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   {
+     "controller_generation": 5,
+     "controller_runtime": {
+       "kind": "release",
+       "version": "1.35.1"
+     },
+     "created_at": "2026-01-02T03:00:00Z",
+     "event_seq": "x",
+     "expected_transition": {
+       "from": "PLANNING",
+       "to_any_of": []
+     },
+     "handoff_pending": false,
+     "human_gate_pending": null,
+     "job_id": "a",
+     "observed_phase_before": "PLANNING",
+     "ownership_tag": "<TAG>",
+     "pre_state": {
+       "governing_workflow_version": "2.2",
+       "phase": "PLANNING",
+       "pre_work_item_keys": [
+         "wi-1"
+       ],
+       "target_head": "<HEAD>",
+       "tracked_changes": {}
+     },
+     "protocol": {
+       "action_id": "plan.create",
+       "decided_ns": 1,
+       "decision": {
+         "basis": {
+           "checkpoints": {
+             "CP1": "PENDING"
+           },
+           "head": null,
+           "phase": "PLANNING",
+           "state_identity": "sha256:aa",
+           "state_revision": 4,
+           "work_item_id": "wi-1"
+         }
+       },
+       "protocol_version": "1.0",
+       "reconcile": null,
+       "script_sha256": {
+         "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"
+       },
+       "state_identity": "sha256:aa",
+       "workflow_release": "2.12.0"
+     },
+     "schema_version": "1",
+     "selected_action": {
+       "command": "/milestone-plan wi-1",
+       "declined": false,
+       "routing_role": "planner"
+     },
+     "status": "LAUNCHED",
+     "target_repo": "<ROOT>/repo",
+     "target_workflow_version": "2.12.0",
+     "updated_at": "2026-01-02T03:00:00Z",
+     "work_item_id": "wi-1",
+     "worker_route": {
+       "effort": "high",
+       "harness": "claude",
+       "model": "m",
+       "role": "planner"
+     }
+   }
+== another format, a final record
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   without controller_generation
+   without controller_runtime
+   without created_at
+   event_seq: 6
+   without expected_transition
+   without handoff_pending
+   without human_gate_pending
+   without observed_phase_before
+   without ownership_tag
+   without pre_state
+   without protocol
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   without selected_action
+   status: "FAILED"
+   target_repo: null
+   without target_workflow_version
+   without transition_verified
+   updated_at: "2026-01-02T03:04:05Z"
+   without work_item_id
+   without worker_outcome
+   without worker_route
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 6, "v": 1}
+file 644 jobs/abandoned/a.json
+   {
+     "controller_generation": 5,
+     "controller_runtime": {
+       "kind": "release",
+       "version": "1.35.1"
+     },
+     "created_at": "2026-01-02T03:00:00Z",
+     "event_seq": 5,
+     "expected_transition": {
+       "from": "PLANNING",
+       "to_any_of": []
+     },
+     "handoff_pending": false,
+     "human_gate_pending": null,
+     "job_id": "a",
+     "observed_phase_before": "PLANNING",
+     "ownership_tag": "<TAG>",
+     "pre_state": {
+       "governing_workflow_version": "2.2",
+       "phase": "PLANNING",
+       "pre_work_item_keys": [
+         "wi-1"
+       ],
+       "target_head": "<HEAD>",
+       "tracked_changes": {}
+     },
+     "protocol": {
+       "action_id": "plan.create",
+       "decided_ns": 1,
+       "decision": {
+         "basis": {
+           "checkpoints": {
+             "CP1": "PENDING"
+           },
+           "head": null,
+           "phase": "PLANNING",
+           "state_identity": "sha256:aa",
+           "state_revision": 4,
+           "work_item_id": "wi-1"
+         }
+       },
+       "protocol_version": "1.0",
+       "reconcile": null,
+       "script_sha256": {
+         "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"
+       },
+       "state_identity": "sha256:aa",
+       "workflow_release": "2.12.0"
+     },
+     "schema_version": 7,
+     "selected_action": {
+       "command": "/milestone-plan wi-1",
+       "declined": false,
+       "routing_role": "planner"
+     },
+     "status": "FINISHED",
+     "target_repo": "<ROOT>/repo",
+     "target_workflow_version": "2.12.0",
+     "transition_verified": true,
+     "updated_at": "2026-01-02T03:00:00Z",
+     "work_item_id": "wi-1",
+     "worker_outcome": "SUCCESS",
+     "worker_route": {
+       "effort": "high",
+       "harness": "claude",
+       "model": "m",
+       "role": "planner"
+     }
+   }
+== another format, another target
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   without controller_generation
+   without controller_runtime
+   without created_at
+   event_seq: 2
+   without handoff_pending
+   without human_gate_pending
+   without observed_phase_before
+   without pre_state
+   without protocol
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   without selected_action
+   status: "FAILED"
+   target_repo: null
+   without target_workflow_version
+   updated_at: "2026-01-02T03:04:05Z"
+   without work_item_id
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 2, "v": 1}
+file 644 jobs/abandoned/a.json
+   {
+     "controller_generation": 5,
+     "controller_runtime": {
+       "kind": "release",
+       "version": "1.35.1"
+     },
+     "created_at": "2026-01-02T03:00:00Z",
+     "event_seq": 1,
+     "handoff_pending": false,
+     "human_gate_pending": null,
+     "job_id": "a",
+     "observed_phase_before": "PLANNING",
+     "pre_state": {
+       "governing_workflow_version": "2.2",
+       "phase": "PLANNING",
+       "pre_work_item_keys": [
+         "wi-1"
+       ],
+       "target_head": "<HEAD>",
+       "tracked_changes": {}
+     },
+     "protocol": {
+       "action_id": "plan.create",
+       "decided_ns": 1,
+       "decision": {
+         "basis": {
+           "checkpoints": {
+             "CP1": "PENDING"
+           },
+           "head": null,
+           "phase": "PLANNING",
+           "state_identity": "sha256:aa",
+           "state_revision": 4,
+           "work_item_id": "wi-1"
+         }
+       },
+       "protocol_version": "1.0",
+       "reconcile": null,
+       "script_sha256": {
+         "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"
+       },
+       "state_identity": "sha256:aa",
+       "workflow_release": "2.12.0"
+     },
+     "schema_version": 7,
+     "selected_action": {
+       "command": "/milestone-plan wi-1",
+       "declined": false,
+       "routing_role": "planner"
+     },
+     "status": "PLANNED",
+     "target_repo": "<ROOT>/other",
+     "target_workflow_version": "2.12.0",
+     "updated_at": "2026-01-02T03:00:00Z",
+     "work_item_id": "wi-1"
+   }
+== a copy is there
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:06Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json.20260102T030405Z-<RANDOM>
+   new
+   (no end of line)
+== two copies are there
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:06Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:06Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:07Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json.20260102T030405Z-<RANDOM>", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json.20260102T030405Z-<RANDOM>
+   new
+   (no end of line)
+== the copy's name is a broken link
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/nowhere
+   new
+   (no end of line)
+== the folder of copies is a file
+{"raised": "FileExistsError: [Errno 17] File exists: '<ROOT>/rt/jobs/abandoned'"}
+{"raised": "FileExistsError: [Errno 17] File exists: '<ROOT>/rt/jobs/abandoned'"}
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/a.json could not be read or parsed as JSON: Expecting value: line 1 column 1 (char 0) -- `workflow-controller resume --abandon a <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/a.json"
+   error: "Expecting value: line 1 column 1 (char 0)"
+   clearing_command: "workflow-controller resume --abandon a <ROOT>/repo"
+== the folder of copies cannot be written
+{"raised": "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/jobs/abandoned/.a.json.<RANDOM>.tmp'"}
+{"raised": "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/jobs/abandoned/.a.json.<RANDOM>.tmp'"}
+refused StaleJobRecordError: job record at <ROOT>/rt/jobs/a.json could not be read or parsed as JSON: Expecting value: line 1 column 1 (char 0) -- `workflow-controller resume --abandon a <ROOT>/repo` sets its bytes aside under jobs/abandoned/ and replaces it with a terminal record
+   path: "<ROOT>/rt/jobs/a.json"
+   error: "Expecting value: line 1 column 1 (char 0)"
+   clearing_command: "workflow-controller resume --abandon a <ROOT>/repo"
+== a clone stands
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"clone": "<ROOT>/rt/worker/a/tree", "code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   new
+   (no end of line)
+== no target folder
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a belongs to target None, not <ROOT>/repo
+   job_id: "a"
+   target_repo: null
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   new
+   (no end of line)
+== a name with a quote
+the record
+   "it's" 'FAILED' OperatorAbandoned {}
+file 644 jobs/abandoned/it's.json
+   new
+   (no end of line)
+file 644 jobs/it's.json
+   event_seq: 1
+   job_id: "it's"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/it's.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/it's/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "it's", "original": "jobs/abandoned/it's.json", "seq": 1, "v": 1}
+== from another target
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+0 records
+file 644 jobs/a.json
+   event_seq: 1
+   job_id: "a"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "OperatorAbandoned", "original": "jobs/abandoned/a.json"}
+   schema_version: 1
+   status: "FAILED"
+   target_repo: null
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "original": "jobs/abandoned/a.json", "seq": 1, "v": 1}
+file 644 jobs/abandoned/a.json
+   new
+   (no end of line)

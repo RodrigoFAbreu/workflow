@@ -1,0 +1,23 @@
+{"setup": [
+ ],
+"calls": [
+ {"call": "jobrecord.run", "note": "just opened: also what stays when the process ends", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": []}},
+ {"call": "jobrecord.run", "note": "a step", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "step", "max_steps": null}, "steps": [["close", 0]]}},
+ {"call": "jobrecord.run", "note": "inside of a job", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": [["job_started", "job-1"]]}},
+ {"call": "jobrecord.run", "note": "two jobs", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": [
+   ["job_started", "job-1"],
+   ["job_ended", "job-1", "FINISHED"],
+   ["job_started", "job-2"],
+   ["job_ended", "job-2", "FAILED"],
+   ["close", 30]]}},
+ {"call": "jobrecord.run", "note": "a Ctrl-C in a job", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": [
+   ["job_started", "job-1"],
+   ["interrupt"]]}},
+ {"call": "jobrecord.run", "note": "a Ctrl-C between jobs", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": [
+   ["job_started", "job-1"],
+   ["job_ended", "job-1", "FINISHED"],
+   ["interrupt"]]}},
+ {"call": "jobrecord.run", "note": "one more line after the end", "args": {"root": "$root/repo", "runtime_root": "$root/runtime", "identity": {"generation": 5, "source_commit": "c0ffee", "tree_digest": "sha256:aa", "runtime_kind": "source", "version": "1.35.1"}, "run": {"run_id": "run-1", "command": "run", "max_steps": 20}, "steps": [
+   ["close", 16],
+   ["event", "notifications_summary", {"sent": 1, "failed": 0}],
+   ["event", "bare"]]}}]}

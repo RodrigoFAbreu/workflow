@@ -1,0 +1,126 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"preparing\", \"read_only\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"preparing\", \"read_only\": true, \"result\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"preparing\", \"read_only\": true, \"result\": \"x\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"preparing\", \"read_only\": true, \"cause\": \"c\", \"message\": \"m\", \"verdict\": \"v\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", \"CodexReviewNotRecorded\", null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recording\", \"read_only\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recording\", \"read_only\": true, \"result\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recording\", \"read_only\": true, \"result\": \"x\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recording\", \"read_only\": true, \"cause\": \"c\", \"message\": \"m\", \"verdict\": \"v\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+ok "INTERRUPTED"
+== ["sh", "python3 show.py brief"]
+ok "[\"INTERRUPTED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recorded\", \"read_only\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "a recorded codex_review block names no ending (None)"
+refused evidence stage "recorded"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recorded\", \"read_only\": true, \"result\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "a recorded codex_review block names no ending (None)"
+refused evidence stage "recorded"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recorded\", \"read_only\": true, \"result\": \"x\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"recorded\", \"read_only\": true, \"cause\": \"c\", \"message\": \"m\", \"verdict\": \"v\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "a recorded codex_review block names no ending (None)"
+refused evidence stage "recorded"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"refused\", \"read_only\": true}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage 'refused'"
+refused evidence stage "refused"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"refused\", \"read_only\": true, \"result\": {}}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage 'refused'"
+refused evidence stage "refused"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"refused\", \"read_only\": true, \"result\": \"x\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage 'refused'"
+refused evidence stage "refused"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"codex_review\": {\"stage\": \"refused\", \"read_only\": true, \"cause\": \"c\", \"message\": \"m\", \"verdict\": \"v\"}, \"reconciliation_evidence\": null, \"transition_verified\": null}'"]
+ok ""
+== ["reconcile", {}]
+refused class "CodexReviewRecoveryError"
+refused code "CodexReviewRecoveryError"
+refused message "unknown codex_review stage 'refused'"
+refused evidence stage "refused"
+refused evidence path "resume"
+== ["sh", "python3 show.py brief"]
+ok "[\"LAUNCHED\", null, null, null, \"AWAITING_LOCAL_PLAN_REVIEW\", [\"reconciled\"]] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"

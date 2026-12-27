@@ -1,0 +1,50 @@
+== the first milestone, from the trunk's tip
+plan: "launch"
+work_item_id: null
+observed_phase: "__NO_PHASE__"
+selected_action: {"kind": "slash_command", "command": "/milestone-plan 1111111111111111111111111111111111111111", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: plan.start"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "plan.start", "arguments": {}, "invocation": "/milestone-plan", "worker": {"role": "planner", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "8ce491f5de93768281e259f4b5537b97b026fcfc527276455b185b33ef787bdf", "action_id": "plan.start", "state_identity": null, "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: {"phase": "__NO_PHASE__", "governing_workflow_version": null, "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": [], "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "comparable": true, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d", "digest": "dfc070323a82dd400d47e7eccb0470316e20e5f9d1589cfbc2199f79580737c9", "executable": false}}}
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-plan 1111111111111111111111111111111111111111"
+entry route: {"role": "milestone-plan", "model": null, "effort": null, "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "inherit", "effort": "inherit", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action []
+asked next-action []
+== without a base
+plan: "launch"
+work_item_id: null
+observed_phase: "__NO_PHASE__"
+selected_action: {"kind": "slash_command", "command": "/milestone-plan", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: plan.start"]}
+protocol: as before
+pre_state: {"phase": "__NO_PHASE__", "governing_workflow_version": null, "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-0"], "tracked_changes": {"docs/ai-workflow/WORKFLOW_STATE.json": {"entry": " M docs/ai-workflow/WORKFLOW_STATE.json", "comparable": true, "staged": "100644 4a740798fca46db067f63294be0b0e4add60845d", "digest": "f1781ecadb27d2ef91d8886be6b1e2eca208391f4b662f904c909764c086f635", "executable": false}}}
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-plan"
+entry route: as before
+entry launcher_error: null
+entry argv: as before
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action []
+asked next-action []
+== two items and none chosen
+refused AmbiguousWorkItemError: no active_work_item_id is set and the target repository's Workflow state does not resolve to exactly one non-terminal work item (2 found)
+   requested: null
+   candidates: ["wi-1", "wi-2"]
+asked describe []
+== one that is not there
+refused AmbiguousWorkItemError: requested work item 'wi-9' is not present in the target repository's Workflow state
+   requested: "wi-9"
+   candidates: ["wi-1"]
+asked describe []
+== no state at all
+refused MissingWorkflowStateError: <ROOT>/repo has no docs/ai-workflow/WORKFLOW_STATE.json
+   root: "<ROOT>/repo"
+   state_path: "<ROOT>/repo/docs/ai-workflow/WORKFLOW_STATE.json"

@@ -1,0 +1,270 @@
+== plan
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/milestone-plan wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: plan.author"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "plan.author", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-plan wi-1", "worker": {"role": "planner", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "983a3bd4b4048fee99f1328084a8a41fb5548b5f130480b5c2ae93a1a3146092", "action_id": "plan.author", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: {"phase": "PLANNING", "governing_workflow_version": "2.2", "target_head": "<HEAD>", "state_revision": null, "plan_revision": null, "implementation_revision": null, "last_completed_checkpoint_id": null, "checkpoints": {"CP1": {"status": "PENDING"}}, "bundle_id": null, "bundle_manifest_readable": false, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_generated_digest": null, "rejected_marker_present": false, "child_work_item_ids": [], "functional_review_consumed_blob": null, "functional_checklist_evidence": null, "pre_work_item_keys": ["wi-1"], "tracked_changes": {}}
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-plan wi-1"
+entry route: {"role": "milestone-plan", "model": null, "effort": null, "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "inherit", "effort": "inherit", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== checkpoint
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/milestone-implement wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.checkpoint", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-implement wi-1", "worker": {"role": "implementer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "action_id": "implementation.checkpoint", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: {"role": "milestone-implement", "model": "claude-opus-5-5", "effort": "xhigh", "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== self-review
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/milestone-implement wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.self_review"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.self_review", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-implement wi-1", "worker": {"role": "self_reviewer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "4beadf6e135b45d47309de08ded9a46c73f9d84fba21a5fe901d42cb5e8c8203", "action_id": "implementation.self_review", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: {"role": "milestone-implement-self-review", "model": "claude-opus-5-5", "effort": "xhigh", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "Agent,Workflow,Skill,CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== review-plan
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/review-plan wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: plan.review.local"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "plan.review.local", "arguments": {"work_item_id": "wi-1"}, "invocation": "/review-plan wi-1", "worker": {"role": "independent_reviewer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "592627ecb9cdbc2cd728929792e20b01e24eafd1e733a2da9aa8f87e6010645d", "action_id": "plan.review.local", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/review-plan wi-1"
+entry route: {"role": "review-plan", "model": "claude-opus-5-5", "effort": "xhigh", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}
+entry launcher_error: null
+entry argv: as before
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== apply-plan
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/apply-plan-review wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: plan.apply_review"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "plan.apply_review", "arguments": {"work_item_id": "wi-1"}, "invocation": "/apply-plan-review wi-1", "worker": {"role": "applier", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "cf22a2e46574954823b37e3aab052072ba9aeff0f6d67e89b055fbcadfc6790f", "action_id": "plan.apply_review", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/apply-plan-review wi-1"
+entry route: {"role": "apply-plan-review", "model": "claude-opus-5-5", "effort": "xhigh", "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== review-implementation
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/review-implementation wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.review.local"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.review.local", "arguments": {"work_item_id": "wi-1"}, "invocation": "/review-implementation wi-1", "worker": {"role": "independent_reviewer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "e90b0b80ac40d203f323c8771bde12ca7dcc2385e542604b575911a745aa71e2", "action_id": "implementation.review.local", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/review-implementation wi-1"
+entry route: {"role": "review-implementation", "model": "claude-opus-5-5", "effort": "xhigh", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "Agent,Workflow,Skill,CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== apply-implementation
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/apply-implementation-review wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.apply_review"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.apply_review", "arguments": {"work_item_id": "wi-1"}, "invocation": "/apply-implementation-review wi-1", "worker": {"role": "applier", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "5c6ac5e8a9f4f43096b9b8cd81cba71eb2f3d5ff4ddbd72a9c66da7b76fff034", "action_id": "implementation.apply_review", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/apply-implementation-review wi-1"
+entry route: {"role": "apply-implementation-review", "model": "claude-opus-5-5", "effort": "xhigh", "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== satisfy
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/satisfy-gate plan wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (validation)", "protocol action: plan.satisfy"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "validation", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "plan.satisfy", "arguments": {"work_item_id": "wi-1"}, "invocation": "/satisfy-gate plan wi-1", "worker": {"role": "validator", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "c345850e90d6c9f3245eb21a03fbc90a2af4ddd767582419382551f766c0f0c3", "action_id": "plan.satisfy", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/satisfy-gate plan wi-1"
+entry route: {"role": "satisfy-gate", "model": "claude-haiku-5-5", "effort": "high", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-haiku-5-5", "--effort", "high", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "Agent,Workflow,Skill,CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== a model and an effort for the role
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: {"kind": "slash_command", "command": "/milestone-implement wi-1", "task_addendum": null, "automatic": true, "declined": false, "reason": "ready", "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.checkpoint"]}
+protocol: {"decision": {"row": "17", "alternatives": [], "basis": {"work_item_id": "wi-1", "state_revision": 4, "state_identity": "sha256:aa", "phase": "PLANNING", "head": null, "checkpoints": {"CP1": "PENDING"}}, "snapshot": {"governing_workflow_version": "2.2"}, "disposition": "automatic", "satisfied_by": null, "reason": {"code": "ready", "remedy": null, "text": "ready"}, "action": {"id": "implementation.checkpoint", "arguments": {"work_item_id": "wi-1"}, "invocation": "/milestone-implement wi-1", "worker": {"role": "implementer", "fresh_session": false, "independent_of": [], "user_only": false}, "allowed_results": ["progress"]}}, "envelope_digest": "e107f76ccd75a77ec563d1d8a9fd4cb4c55f8b2917f38a89e6d12d696a05c7b4", "action_id": "implementation.checkpoint", "state_identity": "sha256:aa", "workflow_release": "2.12.0", "protocol_version": "1.0", "script_sha256": {"scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c"}}
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: {"role": "milestone-implement", "model": "opus", "effort": "high", "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "opus", "--effort", "high", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== another program and another permission mode
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: {"role": "milestone-implement", "model": "claude-opus-5-5", "effort": "xhigh", "harness": "claude-code", "single_agent": false, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}
+entry launcher_error: null
+entry argv: ["<ROOT>/c laude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "bypassPermissions", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== an empty name of the program is none
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: as before
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== a branch is bound
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: {"schema_version": 1, "state": "BRANCH_BOUND", "work_item_id": "wi-1", "branch": "milestone/wi-1", "trunk": "main", "binding_generation": 1, "repository": {"forge_repository": "owner/name"}, "bound_at": "2026-01-01T00:00:00Z"}
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: as before
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "Bash(gh:*),Bash(git push:*),Bash(git rebase:*),Bash(git switch:*),Bash(git checkout -b:*),Bash(git reset --hard:*),CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== the environment has no tag, and a name that is not text
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: as before
+entry launcher_error: null
+entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
+entry environment: ["A", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== the item that was asked for
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: as before
+entry launcher_error: null
+entry argv: as before
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]
+== the preflight names the item
+plan: "launch"
+work_item_id: "wi-1"
+observed_phase: "PLANNING"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+job_id: "c21m-plan"
+task: "/milestone-implement wi-1"
+entry route: as before
+entry launcher_error: null
+entry argv: as before
+entry environment: ["ANTHROPIC_API_KEY", "HOME", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked next-action ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]

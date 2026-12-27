@@ -1,0 +1,1062 @@
+{
+ "bases": {
+  "old": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   }
+  },
+  "launched": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "LAUNCHED",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "RUNNING"
+   }
+  },
+  "completed": {
+   "schema_version": 1,
+   "job_id": "job-1",
+   "controller_generation": 5,
+   "target_repo": "$root/repo",
+   "work_item_id": "wi-1",
+   "selected_action": {
+    "declined": false
+   },
+   "status": "COMPLETED",
+   "worker_outcome": "SUCCESS",
+   "worker_process": {
+    "pid": 4194400,
+    "pgid": 4194400,
+    "start_ticks": 100,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "worker_anchor": {
+    "pid": 4194500,
+    "pgid": 4194500,
+    "start_ticks": 200,
+    "boot_id": "boot-a",
+    "pid_namespace": "pid:[4026531836]",
+    "hostname": "host-a",
+    "machine_id": "machine-a"
+   },
+   "ownership_tag": "job-1",
+   "worker_state": {
+    "state": "ENDED"
+   },
+   "ending_offset": 10
+  }
+ },
+ "setup": [
+  {
+   "json": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+   "value": {
+    "schema_version": 1,
+    "active_work_item_id": null,
+    "work_items": {
+     "wi-1": {
+      "work_item_id": "wi-1",
+      "phase": "PLANNING",
+      "governing_workflow_version": "2.2",
+      "checkpoints": {
+       "CP1": {
+        "status": "PENDING"
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "calls": [
+  {
+   "call": "jobscan.lock",
+   "note": "free",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "held, no record",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the worker runs",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": [
+         [
+          4194400,
+          "repo/.git"
+         ]
+        ]
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "only members of its group run",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194401/stat",
+       "own",
+       "4194401 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 300 0 0\n"
+      ],
+      [
+       "4194401/cmdline",
+       "text",
+       "make\u0000all\u0000"
+      ],
+      [
+       "4194401/environ",
+       "text",
+       "HOME=/x\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the worker is gone",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "the worker cannot be checked",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[7]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "another boot",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-b",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "several records",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/job-1.json",
+     "value": {
+      "base": "launched",
+      "set": {}
+     }
+    },
+    {
+     "json": "runtime/jobs/a.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "job_id": "a"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/z.json",
+     "value": {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "job_id"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "job ids of other types",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/j00.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j01.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j02.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j03.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j04.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j05.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j06.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j07.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j08.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j09.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j10.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j11.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j12.json",
+     "value": {
+      "base": "old",
+      "set": {
+       "job_id": {
+        "a": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "records that do not count",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/a.json",
+     "value": {
+      "base": "completed",
+      "set": {}
+     }
+    },
+    {
+     "json": "runtime/jobs/b.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "target_repo": "elsewhere"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/c.json",
+     "value": {
+      "base": "launched",
+      "set": {},
+      "drop": [
+       "worker_process"
+      ]
+     }
+    },
+    {
+     "json": "runtime/jobs/d.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": [
+        4194400
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/e.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "status": [
+        "LAUNCHED"
+       ]
+      }
+     }
+    },
+    {
+     "write": "runtime/jobs/f.json",
+     "text": "{"
+    },
+    {
+     "write": "runtime/jobs/g.json",
+     "text": "[]"
+    },
+    {
+     "write": "runtime/jobs/h.json",
+     "text": "{}",
+     "mode": "000"
+    },
+    {
+     "mkdir": "runtime/jobs/i.json"
+    },
+    {
+     "fifo": "runtime/jobs/j.json"
+    },
+    {
+     "link": "runtime/jobs/k.json",
+     "to": "a.json"
+    }
+   ]
+  },
+  {
+   "call": "jobscan.lock",
+   "note": "no block of any type names a worker",
+   "args": {
+    "runtime_root": "$root/runtime",
+    "root": "$root/repo",
+    "script": {
+     "tree": [
+      [
+       "self",
+       "link",
+       "{own}"
+      ],
+      [
+       "{own}",
+       "link",
+       "/proc/{own}"
+      ],
+      [
+       "locks",
+       "text",
+       {
+        "locks": []
+       }
+      ],
+      [
+       "4194400/stat",
+       "own",
+       "4194400 (x) S 1 4194400 {session} 0 -1 4194304 0 0 0 0 0 0 0 0 20 0 1 0 100 0 0\n"
+      ],
+      [
+       "4194400/cmdline",
+       "text",
+       "claude\u0000-p\u0000"
+      ],
+      [
+       "4194400/environ",
+       "text",
+       "HOME=/x\u0000WORKFLOW_CONTROLLER_OWNERSHIP=job-1\u0000"
+      ]
+     ]
+    },
+    "context": {
+     "boot_id": "boot-a",
+     "pid_namespace": "pid:[4026531836]",
+     "hostname": "host-a",
+     "machine_id": "machine-a"
+    }
+   },
+   "before": [
+    {
+     "hold": "repo/.git"
+    },
+    {
+     "json": "runtime/jobs/j00.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": null
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j01.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": true
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j02.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": false
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j03.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": 0
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j04.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": 1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j05.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": -1
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j06.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "__float__": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j07.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": ""
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j08.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": "text"
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j09.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": []
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j10.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j11.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": {}
+      }
+     }
+    },
+    {
+     "json": "runtime/jobs/j12.json",
+     "value": {
+      "base": "launched",
+      "set": {
+       "worker_process": {
+        "a": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

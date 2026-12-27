@@ -1,0 +1,85 @@
+== ["sh", ". ./lib.sh; place s plan"]
+ok ""
+== ["start", "<ROOT>/s", "apply-plan-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "REVISING_PLAN", "target_h
+ok null
+== ["sh", ". ./lib.sh; worked s plan"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = None'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = 5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'int' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = 1.5'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'float' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = True'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'bool' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = \"x\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'str' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = \"\"'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = []'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = [1]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+raised "AttributeError: 'list' object has no attribute 'get'"
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = {}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'r[\"protocol\"] = {\"a\": 1}'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'del r[\"protocol\"]'"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_state_foreign", "message": "the state file was not carried out (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "cause": "carry_state_foreign"}, "codex_carry": {"stage": "out", "not_written": ["docs/ai-workflow/WORKFLOW_STATE.json"]}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 6}
+== ["sh", ". ./lib.sh; brief s"]
+ok "HEAD start, 1 changed, files cee41e2a, refs heads/trunk , job tree , "
+ok ""

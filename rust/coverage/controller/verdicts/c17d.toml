@@ -12,17 +12,17 @@
 #   others are in `c17b-argv`, `c17b-attempt`, `c17b-init` and `c17b-stream`.
 # - test_review_claude.py::FakeContractTest: tests of the fake Claude of Python's test suite.
 # - test_review_claude.py::FakeLaunchTest: test_the_fake_does_load_a_hook_and_a_server_when_the_flags_are_missing is a
-#   test of that fake, and the two tests of the reported cost need `job._obtained`. The others are in `c17d-claude*`,
+#   test of that fake, and the two tests of the reported cost are of `job._obtained`. The others are in `c17d-claude*`,
 #   `c17b-figures` and `c17a-settle`.
 # - test_functional_sandbox.py::RunTest: some tests are of the fake sandbox of Python's test suite, which refuses the
 #   writes, or run Python's stand-in programs. The others are in `c17d-tester*` and `c16b-bound`.
 # - test_functional_sandbox.py::SandboxBuildTest and SandboxPathTest: see c16.toml.
 # - test_functional_sandbox.py::ArgvAndSettingsTest: one test reads the guide of the Python repository and one needs the
 #   fake sandbox. The runtime root in the operator's home is in `c17d-tester-refused`.
-# - test_usage_record_job.py::ScanKeepsRolloutFiguresTest: one test needs `job._obtained`. The others are in
+# - test_usage_record_job.py::ScanKeepsRolloutFiguresTest: one test is of `job._obtained`. The others are in
 #   `c17b-rollouts` and in tests of src/review/outcome.rs.
 # - test_usage_record_job.py: CodexReviewRecordTest, ClaudeReviewRecordTest, FailureBoundaryTest, WorkerRecordTest,
-#   ReattachRecordTest and ResumeJsonTest need the review and worker jobs of `controller/job.py`.
+#   ReattachRecordTest and ResumeJsonTest are tests of the review and worker jobs of `controller/job.py`.
 
 ["test_review.py::RegistryAndContractTest"]
 verdict = "mirrored"

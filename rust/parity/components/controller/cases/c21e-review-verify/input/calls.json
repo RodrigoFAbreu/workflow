@@ -1,0 +1,220 @@
+{
+  "setup": [
+    {
+      "install": "repo",
+      "scripts": {
+        "scripts/workflow_protocol.py": "import json, sys\nfrom pathlib import Path\n\nroot = Path.cwd()\nscene = root.parent\nsteps = scene / \"responses.json\"\nresponses = json.loads(steps.read_text())\noperation = sys.argv[sys.argv.index(\"--repo-root\") + 2]\nwith (scene / \"ops.log\").open(\"a\") as log:\n    log.write(json.dumps(sys.argv[1:]) + \"\\n\")\nif not responses:\n    raise SystemExit(\"too many Workflow calls\")\nreply = responses.pop(0)\nsteps.write_text(json.dumps(responses))\nif reply[\"out\"][\"operation\"] != operation:\n    raise SystemExit(\"unexpected operation\")\nif \"state\" in reply:\n    path = root / \"docs/ai-workflow/WORKFLOW_STATE.json\"\n    if reply[\"state\"] is None:\n        path.unlink()\n    else:\n        path.write_text(json.dumps(reply[\"state\"]))\nprint(json.dumps(reply[\"out\"]))\nraise SystemExit(0 if reply[\"out\"][\"ok\"] else 3)\n"
+      }
+    }
+  ],
+  "calls": [
+    {
+      "call": "job_gates.review_mode_signal",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require, technical_approval.require\"}]}}}]"
+        }
+      ]
+    },
+    {
+      "call": "job_gates.review_mode_signal",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"other\",\"status\":\"pass\",\"detail\":\"ok\"}]}}}]"
+        }
+      ]
+    },
+    {
+      "call": "job_gates.review_mode_signal",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":false,\"error\":{\"code\":\"state_unreadable\",\"message\":\"scripted refusal\",\"retryable\":false,\"native\":null}}}]"
+        }
+      ]
+    },
+    {
+      "call": "job_gates.review_mode_signal",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0",
+            "digests": {
+              "scripts/workflow_protocol.py": "changed"
+            }
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "responses.json",
+          "text": "[]"
+        }
+      ]
+    },
+    {
+      "call": "job_gates.review_mode_signal",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0",
+            "digests": {
+              "scripts/workflow_protocol.py": "075ff2a6e0b79c6f31c75c4a19b180a1a822f1b8952cfd8b5e2bef91c18fd1f9"
+            }
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "responses.json",
+          "text": "[{\"out\":{\"protocol\":{\"name\":\"workflow-orchestration\",\"version\":\"1.0\"},\"workflow_release\":\"2.12.0\",\"operation\":\"verify\",\"ok\":true,\"result\":{\"healthy\":true,\"checks\":[{\"id\":\"gate_policy\",\"status\":\"warn\",\"detail\":\"gate-lowering event: the adoption 3fa86993e05f (commit 2f9b33400c42) lowers plan_approval.require, technical_approval.require\"}]}}}]"
+        }
+      ]
+    },
+    {
+      "call": "job_gates.review_mode_signal",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/other",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false,
+      "before": [
+        {
+          "write": "responses.json",
+          "text": "[]"
+        }
+      ]
+    },
+    {
+      "call": "job_gates.admitted_digests",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.admitted_digests",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0",
+            "digests": {}
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.admitted_digests",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0",
+            "digests": {
+              "scripts/workflow_protocol.py": "075ff2a6e0b79c6f31c75c4a19b180a1a822f1b8952cfd8b5e2bef91c18fd1f9"
+            }
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          }
+        }
+      ],
+      "record": false
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "a link in the folder of the Workflow in .git",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "sh": "cd repo && git add -A && git add -f .workflow-manager && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git for-each-ref --format='%(refname) %(objectname)'; git status --short; ls -A ../rt/worker/* 2>/dev/null; cat docs/ai-workflow/WORKFLOW_STATE.json | sha256sum; true",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "st() { python3 -c 'import json, sys\np = \"docs/ai-workflow/WORKFLOW_STATE.json\"\ns = json.load(open(p))\ni = s[\"work_items\"][\"wi-1\"]\nexec(sys.argv[1])\nopen(p, \"w\").write(json.dumps(s, indent=2) + \"\\n\")' \"$1\"; }\nput() { git add -A; git commit -q -m \"${1:-plant}\"; }\nmkdir -p .git/ai-workflow; ln -s /etc .git/ai-workflow/l; echo n > notes.txt; put\necho done > \"$say\"\n"
+  },
+  {
+   "note": "a FIFO in the folder of the Workflow in .git",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "sh": "cd repo && git add -A && git add -f .workflow-manager && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git for-each-ref --format='%(refname) %(objectname)'; git status --short; ls -A ../rt/worker/* 2>/dev/null; cat docs/ai-workflow/WORKFLOW_STATE.json | sha256sum; true",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "st() { python3 -c 'import json, sys\np = \"docs/ai-workflow/WORKFLOW_STATE.json\"\ns = json.load(open(p))\ni = s[\"work_items\"][\"wi-1\"]\nexec(sys.argv[1])\nopen(p, \"w\").write(json.dumps(s, indent=2) + \"\\n\")' \"$1\"; }\nput() { git add -A; git commit -q -m \"${1:-plant}\"; }\nmkdir -p .git/ai-workflow; mkfifo .git/ai-workflow/f; echo n > notes.txt; put\necho done > \"$say\"\n"
+  },
+  {
+   "note": "a hook",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "sh": "cd repo && git add -A && git add -f .workflow-manager && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git for-each-ref --format='%(refname) %(objectname)'; git status --short; ls -A ../rt/worker/* 2>/dev/null; cat docs/ai-workflow/WORKFLOW_STATE.json | sha256sum; true",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "st() { python3 -c 'import json, sys\np = \"docs/ai-workflow/WORKFLOW_STATE.json\"\ns = json.load(open(p))\ni = s[\"work_items\"][\"wi-1\"]\nexec(sys.argv[1])\nopen(p, \"w\").write(json.dumps(s, indent=2) + \"\\n\")' \"$1\"; }\nput() { git add -A; git commit -q -m \"${1:-plant}\"; }\nmkdir -p .git/hooks; printf '#!/bin/sh\\ntrue\\n' > .git/hooks/pre-commit; echo n > notes.txt; put\necho done > \"$say\"\n"
+  },
+  {
+   "note": "a change of the configuration",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "sh": "cd repo && git add -A && git add -f .workflow-manager && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git for-each-ref --format='%(refname) %(objectname)'; git status --short; ls -A ../rt/worker/* 2>/dev/null; cat docs/ai-workflow/WORKFLOW_STATE.json | sha256sum; true",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "st() { python3 -c 'import json, sys\np = \"docs/ai-workflow/WORKFLOW_STATE.json\"\ns = json.load(open(p))\ni = s[\"work_items\"][\"wi-1\"]\nexec(sys.argv[1])\nopen(p, \"w\").write(json.dumps(s, indent=2) + \"\\n\")' \"$1\"; }\nput() { git add -A; git commit -q -m \"${1:-plant}\"; }\nprintf '[core]\\n\\tfsmonitor = x\\n' >> .git/config; echo n > notes.txt; put\necho done > \"$say\"\n"
+  },
+  {
+   "note": "other stores of objects",
+   "asks": "checkpoint",
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "milestone-implement": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   },
+   "sh": "cd repo && git add -A && git add -f .workflow-manager && git commit -q -m commands",
+   "look": "cd repo; git log --format=%s:%H; git for-each-ref --format='%(refname) %(objectname)'; git status --short; ls -A ../rt/worker/* 2>/dev/null; cat docs/ai-workflow/WORKFLOW_STATE.json | sha256sum; true",
+   "files": {
+    "repo/.claude/commands/milestone-implement.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/review-plan.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n",
+    "repo/.claude/commands/apply-plan-review.md": "---\ndescription: do it\nargument-hint: \"<item>\"\nstate_writer: true\n---\nDo it: $ARGUMENTS\n"
+   },
+   "codex": "st() { python3 -c 'import json, sys\np = \"docs/ai-workflow/WORKFLOW_STATE.json\"\ns = json.load(open(p))\ni = s[\"work_items\"][\"wi-1\"]\nexec(sys.argv[1])\nopen(p, \"w\").write(json.dumps(s, indent=2) + \"\\n\")' \"$1\"; }\nput() { git add -A; git commit -q -m \"${1:-plant}\"; }\nmkdir -p .git/objects/info; echo /tmp > .git/objects/info/alternates; echo n > notes.txt; put\necho done > \"$say\"\n"
+  }
+ ]
+}

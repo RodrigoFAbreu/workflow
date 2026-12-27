@@ -1,0 +1,7 @@
+{"runs": [
+{"note": "the folder of the jobs is a file", "files": {"rt/jobs": "a file\n"}},
+{"note": "the same without a reservation", "given": {"gate": {"token": null}}, "files": {"rt/jobs": "a file\n"}},
+{"note": "a folder is in the place of the record", "sh": "mkdir -p rt/jobs/job-1.json/full"},
+{"note": "the budget does not know the reservation", "given": {"gate": {"token": "unknown"}}},
+{"note": "the budget cannot be read", "files": {"rt/usage.json": "{"}}
+]}

@@ -1,0 +1,153 @@
+{
+ "calls": [
+  [
+   "sh",
+   "place s impl"
+  ],
+  [
+   "start",
+   "$root/s",
+   "apply-implementation-review"
+  ],
+  [
+   "sh",
+   "worked s impl"
+  ],
+  [
+   "sh",
+   "cp -a s keep"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > outside.txt)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo '-----BEGIN OPENSSH PRIVATE KEY-----' >> $item/current/TEST_RESULTS.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && rm $item/current/TEST_RESULTS.md && mkfifo $item/current/TEST_RESULTS.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo else > $item/current/IMPLEMENTATION_SUMMARY.md)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo mine > src.txt)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; (cd s/m && echo mine > new.txt)"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; rm -rf s/rt/worker/job1/tree"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {}
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "reconcile",
+   "$root/s",
+   {
+    "faults": [
+     {
+      "when": "merge --ff-only",
+      "exit": 1,
+      "after": ". $root/lib.sh; cd s/m && echo else > $item/current/IMPLEMENTATION_SUMMARY.md"
+     }
+    ]
+   }
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ],
+  [
+   "sh",
+   "rm -rf s; cp -a keep s; true"
+  ],
+  [
+   "complete",
+   "$root/s",
+   {
+    "faults": [
+     {
+      "when": "fetch",
+      "before": "echo else > s/m/.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md"
+     }
+    ]
+   }
+  ],
+  [
+   "sh",
+   "look s; cat s/ops.log; ls s/rt/worker/job1 2>/dev/null"
+  ]
+ ]
+}

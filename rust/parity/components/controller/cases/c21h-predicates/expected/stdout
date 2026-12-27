@@ -1,0 +1,148 @@
+== ["route", "apply-plan-review", "codex"]
+ok true
+== ["route", "apply-plan-review", "claude-code"]
+ok false
+== ["route", "apply-plan-review", "nobody"]
+refused {"class": "UnknownHarnessError", "code": "HARNESS_UNKNOWN", "message": "no harness named 'nobody'; registered: ['claude-code', 'codex']", "evidence": {"harness": "nobody", "registered": ["claude-code", "codex"]}}
+== ["route", "apply-plan-review", ""]
+refused {"class": "UnknownHarnessError", "code": "HARNESS_UNKNOWN", "message": "no harness named ''; registered: ['claude-code', 'codex']", "evidence": {"harness": "", "registered": ["claude-code", "codex"]}}
+== ["route", "apply-implementation-review", "codex"]
+ok true
+== ["route", "apply-implementation-review", "claude-code"]
+ok false
+== ["route", "apply-implementation-review", "nobody"]
+refused {"class": "UnknownHarnessError", "code": "HARNESS_UNKNOWN", "message": "no harness named 'nobody'; registered: ['claude-code', 'codex']", "evidence": {"harness": "nobody", "registered": ["claude-code", "codex"]}}
+== ["route", "apply-implementation-review", ""]
+refused {"class": "UnknownHarnessError", "code": "HARNESS_UNKNOWN", "message": "no harness named ''; registered: ['claude-code', 'codex']", "evidence": {"harness": "", "registered": ["claude-code", "codex"]}}
+== ["route", "milestone-implement-self-review", "codex"]
+ok true
+== ["route", "milestone-implement-self-review", "claude-code"]
+ok false
+== ["route", "milestone-implement-self-review", "nobody"]
+refused {"class": "UnknownHarnessError", "code": "HARNESS_UNKNOWN", "message": "no harness named 'nobody'; registered: ['claude-code', 'codex']", "evidence": {"harness": "nobody", "registered": ["claude-code", "codex"]}}
+== ["route", "milestone-implement-self-review", ""]
+refused {"class": "UnknownHarnessError", "code": "HARNESS_UNKNOWN", "message": "no harness named ''; registered: ['claude-code', 'codex']", "evidence": {"harness": "", "registered": ["claude-code", "codex"]}}
+== ["route", "review-plan", "codex"]
+ok false
+== ["route", "review-plan", "claude-code"]
+ok false
+== ["route", "review-plan", "nobody"]
+ok false
+== ["route", "review-plan", ""]
+ok false
+== ["route", "review-implementation", "codex"]
+ok false
+== ["route", "review-implementation", "claude-code"]
+ok false
+== ["route", "review-implementation", "nobody"]
+ok false
+== ["route", "review-implementation", ""]
+ok false
+== ["route", "milestone-implement", "codex"]
+ok false
+== ["route", "milestone-implement", "claude-code"]
+ok false
+== ["route", "milestone-implement", "nobody"]
+ok false
+== ["route", "milestone-implement", ""]
+ok false
+== ["route", "", "codex"]
+ok false
+== ["route", "", "claude-code"]
+ok false
+== ["route", "", "nobody"]
+ok false
+== ["route", "", ""]
+ok false
+== ["lands", "apply-plan-review"]
+ok false
+== ["lands", "apply-implementation-review"]
+ok true
+== ["lands", "milestone-implement-self-review"]
+ok true
+== ["lands", "review-plan"]
+ok false
+== ["lands", ""]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "preparing"}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "preparing"}, "worker_process": {}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "preparing"}, "worker_process": null}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "preparing"}, "worker_process": "x"}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "carried_in"}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "carried_in"}, "worker_process": {}}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "carried_in"}, "worker_process": null}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "carried_in"}, "worker_process": "x"}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "worker_ran"}}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "worker_ran"}, "worker_process": {}}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "worker_ran"}, "worker_process": null}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "worker_ran"}, "worker_process": "x"}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "out"}}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "out"}, "worker_process": {}}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "out"}, "worker_process": null}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "out"}, "worker_process": "x"}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "done"}}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "done"}, "worker_process": {}}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "done"}, "worker_process": null}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "done"}, "worker_process": "x"}]
+ok true
+== ["worker_ran", {"codex_carry": {"stage": "later"}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "later"}, "worker_process": {}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "later"}, "worker_process": null}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": "later"}, "worker_process": "x"}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": null}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": null}, "worker_process": {}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": null}, "worker_process": null}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": null}, "worker_process": "x"}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": 5}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": 5}, "worker_process": {}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": 5}, "worker_process": null}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": 5}, "worker_process": "x"}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": true}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": true}, "worker_process": {}}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": true}, "worker_process": null}]
+ok false
+== ["worker_ran", {"codex_carry": {"stage": true}, "worker_process": "x"}]
+ok false
+== ["worker_ran", {}]
+raised "KeyError: 'codex_carry'"
+== ["worker_ran", {"codex_carry": null}]
+raised "AttributeError: 'NoneType' object has no attribute 'get'"
+== ["worker_ran", {"codex_carry": {}}]
+ok false
+== ["worker_ran", {"codex_carry": []}]
+raised "AttributeError: 'list' object has no attribute 'get'"
+== ["worker_ran", {"codex_carry": {"stage": []}}]
+ok false

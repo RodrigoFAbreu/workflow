@@ -35,6 +35,7 @@ const TESTS: &[(&str, fn())] = tests![
     a_panic_leaves_no_sandbox_and_returns_the_credentials,
     an_error_or_a_ctrl_c_in_the_run_returns_the_credentials,
     a_deadline_ends_the_descendants,
+    the_processes_carry_the_tag_of_the_job,
 ];
 
 const JOB: &str = "job";
@@ -219,4 +220,15 @@ fn a_deadline_ends_the_descendants() {
     assert!(!sandbox.join("codex-home/auth.json").exists());
     review::settle_functional(&out).unwrap();
     scene.assert_no_sandbox("deadline");
+}
+
+fn the_processes_carry_the_tag_of_the_job() {
+    let turn = "printf %s \"$WORKFLOW_CONTROLLER_OWNERSHIP\" > \"$here/tag\"\n";
+    let scene = Scene::new(&format!("{turn}{SAYS_OK}"));
+    let mut spawned = |_: i32, _: i32| Ok(());
+    let (ended, out) = scene.launch(&mut spawned, (&Interrupts::never(), LONG));
+    ended.unwrap();
+    let tag = fs::read_to_string(scene.path("tag")).unwrap();
+    assert_eq!(tag.rsplit(':').next(), Some(JOB), "{tag}");
+    review::settle_functional(&out).unwrap();
 }

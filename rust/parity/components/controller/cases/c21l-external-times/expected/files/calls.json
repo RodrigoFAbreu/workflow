@@ -1,0 +1,28 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "\"2026-1-2t3:3:5z\" and 59", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-1-2t3:3:5z", "review.timeout_seconds": 59}}}},
+  {"note": "\"2026-01- 2T 3:03:05Z\" and 59", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01- 2T 3:03:05Z", "review.timeout_seconds": 59}}}},
+  {"note": "\"2026-01-02T03:03:61Z\" and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:61Z", "review.timeout_seconds": 3}}}},
+  {"note": "\"2026-01-02T03:03:62Z\" and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:62Z", "review.timeout_seconds": 3}}}},
+  {"note": "\"2026-02-30T00:00:00Z\" and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-02-30T00:00:00Z", "review.timeout_seconds": 3}}}},
+  {"note": "\"2024-02-29T00:00:00Z\" and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": "2024-02-29T00:00:00Z", "review.timeout_seconds": 3}}}},
+  {"note": "\"0001-01-01T00:00:00Z\" and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": "0001-01-01T00:00:00Z", "review.timeout_seconds": 3}}}},
+  {"note": "\"9999-12-31T00:00:00Z\" and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": "9999-12-31T00:00:00Z", "review.timeout_seconds": 3}}}},
+  {"note": "\"2026-01-02\" and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02", "review.timeout_seconds": 3}}}},
+  {"note": "\"\" and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": "", "review.timeout_seconds": 3}}}},
+  {"note": "null and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": null, "review.timeout_seconds": 3}}}},
+  {"note": "7 and 3", "records": {"a": {"base": "review", "set": {"review.launched_at": 7, "review.timeout_seconds": 3}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and true", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": true}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and 59.5", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": 59.5}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and 60.5", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": 60.5}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and \"59\"", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": "59"}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and null", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": null}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and -1", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": -1}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and NaN", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": NaN}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and Infinity", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": Infinity}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and -Infinity", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": -Infinity}}}},
+  {"note": "\"2026-01-02T03:03:05Z\" and 1000000000000000000000000000000", "records": {"a": {"base": "review", "set": {"review.launched_at": "2026-01-02T03:03:05Z", "review.timeout_seconds": 1000000000000000000000000000000}}}},
+  {"note": "launched is 1", "records": {"a": {"base": "review", "set": {"review.launched": 1, "review.timeout_seconds": 3}}}}
+ ]
+}

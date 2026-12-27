@@ -1,0 +1,12 @@
+{"common": {"job": "c21k-ctrl-c", "given": {"ctrl_c": true, "watch": true}},
+ "runs": [
+{"note": "at the last look at the gate", "flow": {"next-action": [{"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "while the tester runs", "claude": "window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\nkill -INT $PPID; sleep 30\n"},
+{"note": "while Codex runs", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "codex": "kill -INT $PPID; sleep 30\n"},
+{"note": "while Codex is checked", "given": {"routes": {"schema_version": 1, "roles": {"functional-tester": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}}}}, "sh": "printf '#!/bin/sh\\nkill -INT $PPID; sleep 30\\n' > p/lib/node_modules/@openai/codex/bin/codex.js"},
+{"note": "while a flow runs again on the host", "given": {"host_rerun": true}, "claude": "results 'entry flow-1 failed environment; entry flow-2 passed'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "sh": "printf '#!/bin/sh\\nkill -INT $PPID; sleep 30\\n' > tools/unshare"},
+{"note": "at the state after the run", "flow": {"next-action": [{}, {"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "while the Workflow has the first result", "flow": {"record-external-result": [{"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "while the Workflow has the second result", "flow": {"record-external-result": [{}, {"sh": "kill -INT $1; sleep 30"}]}},
+{"note": "while the place of the findings is asked for", "claude": "results 'entry flow-1 passed; entry flow-2 failed defect'\nwindow five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\n", "flow": {"resolve-artifact functional_review": [{"sh": "kill -INT $1; sleep 30"}]}, "look": "ls repo/docs"}
+]}

@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-STEP-OLD-RELEASE"
+kind = "divergence"
+description = "D-031: the legacy mode for Workflow 2.5.1 and 2.6.0 is not ported. A step refuses a target without the orchestration protocol by name, before it takes a lock or writes anything. Python decides for a contracted release from its own table, and refuses any other one when it decides, under the lifecycle lock."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21m-step-old-release"]
+
+[[defect]]
+id = "DIV-CONTROLLER-STEP-NOT-UTF-8"
+kind = "divergence"
+description = "D-007: records, messages and commands name the target and the runtime root as text. A step refuses by name, before it reads or writes anything, a target or a runtime root whose path is not UTF-8. Python fails at the first query of Git for such a target, and works with such a runtime root."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c21m-step-not-utf-8"]

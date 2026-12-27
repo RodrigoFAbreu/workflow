@@ -1,0 +1,180 @@
+== ["sh", "set -e; sh fresh.sh\npython3 launched.py"]
+ok ""
+== ["fields", {"ending": {"code": "CodexReviewNotStarted", "cause": "cause", "evidence": {"message": "m", "check": "build"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewNotStarted", "cause": "cause", "message": "m", "check": "build"}
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "non_zero_exit", "evidence": {"message": "m"}}}]
+ok status "INTERRUPTED"
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": {"class": "no_progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.review.local", "invocation": "/review-plan wi-1", "worker": {"fresh_session": true, "independent_of": ["planner"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "57a1d9006400a2574216aec23976aa502174e390", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "state_revision": 3, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the bound plan bundle awaits its local model review"}, "row": "12", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BOUND", "plan_revision": 1, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": null, "work_item_type": "product"}}}, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "message": "m"}
+== ["fields", {"ending": {"code": "CodexReviewRefused", "cause": null, "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewRefused", "cause": null, "message": "m"}
+== ["fields", {"ending": {"code": "ReviewStateIdentityChanged", "cause": "cause", "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "ReviewStateIdentityChanged", "cause": "cause", "message": "m"}
+== ["fields", {"ending": {"code": "workflow_release_changed", "cause": "cause", "evidence": {"message": "m", "changed_scripts": ["a"], "verdict": "text", "code": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": null, "codex_review": {"code": "own", "cause": "cause", "message": "m", "changed_scripts": ["a"]}}
+== ["fields", {"ending": {"code": "CodexReviewRecordRefused", "cause": "cause", "evidence": {"message": "m", "verdict": "text", "cause": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewRecordRefused", "cause": "own", "message": "m"}
+== ["fields", {"ending": {"code": "CodexReviewRecordPending", "cause": "cause", "evidence": {"message": "m", "next": "n", "verdict": "text"}}}]
+ok status "FINISHED"
+ok transition_verified true
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": {"class": "no_progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.review.local", "invocation": "/review-plan wi-1", "worker": {"fresh_session": true, "independent_of": ["planner"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "57a1d9006400a2574216aec23976aa502174e390", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "state_revision": 3, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the bound plan bundle awaits its local model review"}, "row": "12", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BOUND", "plan_revision": 1, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": null, "work_item_type": "product"}}}, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22", "progress": "none"}
+ok reconciliation_evidence {"code": "recorder_commit_pending", "cause": "cause", "message": "m", "next": "n"}
+== ["fields", {"ending": {"code": "CodexReviewRecordPending", "cause": "cause", "evidence": {}}}]
+ok status "FINISHED"
+ok transition_verified true
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": {"class": "no_progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.review.local", "invocation": "/review-plan wi-1", "worker": {"fresh_session": true, "independent_of": ["planner"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "57a1d9006400a2574216aec23976aa502174e390", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "state_revision": 3, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the bound plan bundle awaits its local model review"}, "row": "12", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BOUND", "plan_revision": 1, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": null, "work_item_type": "product"}}}, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22", "progress": "none"}
+ok reconciliation_evidence {"code": "recorder_commit_pending", "cause": "cause", "message": null, "next": null}
+== ["fields", {"ending": {"code": "CodexReviewRecorded", "cause": null, "evidence": {}}}]
+ok status "FINISHED"
+ok transition_verified true
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": {"class": "no_progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.review.local", "invocation": "/review-plan wi-1", "worker": {"fresh_session": true, "independent_of": ["planner"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "57a1d9006400a2574216aec23976aa502174e390", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "state_revision": 3, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the bound plan bundle awaits its local model review"}, "row": "12", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BOUND", "plan_revision": 1, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": null, "work_item_type": "product"}}}, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22", "progress": "none"}
+== ["fields", {"ending": {"code": "CodexReviewNotRecorded", "cause": "cause", "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "INTERRUPTED"
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok reconciliation_evidence {"code": "CodexReviewNotRecorded", "cause": "cause", "message": "m"}
+== ["fields", {"ending": {"code": "CodexReviewRecordInterrupted", "cause": null, "evidence": {"message": "m"}}}]
+ok status "INTERRUPTED"
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": {"class": "no_progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.review.local", "invocation": "/review-plan wi-1", "worker": {"fresh_session": true, "independent_of": ["planner"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "57a1d9006400a2574216aec23976aa502174e390", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "state_revision": 3, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the bound plan bundle awaits its local model review"}, "row": "12", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BOUND", "plan_revision": 1, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": null, "work_item_type": "product"}}}, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+== ["fields", {"ending": {"code": "OperatorAbandoned", "cause": "cause", "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "OperatorAbandoned", "cause": "cause", "message": "m"}
+== ["sh", "mkdir -m 700 -p rt/reviews; echo verdict > rt/reviews/job1-verdict.md; chmod 644 rt/reviews/job1-verdict.md"]
+ok ""
+== ["fields", {"ending": {"code": "CodexReviewRecordRefused", "cause": "cause", "evidence": {"message": "m", "verdict": "text", "cause": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewRecordRefused", "cause": "own", "message": "m", "verdict_file": {"path": "<ROOT>/rt/reviews/job1-verdict.md", "sha256": "6fffb0773693441307a3648655e03b104be14c5777ee14d410f39780e6d7ece5", "mode": "0600"}}
+== ["sh", "stat -c %a rt/reviews/job1-verdict.md 2>&1 | tail -1"]
+ok "600"
+ok ""
+== ["sh", "rm rt/reviews/job1-verdict.md; ln -s ../../target/README.md rt/reviews/job1-verdict.md"]
+ok ""
+== ["fields", {"ending": {"code": "CodexReviewRecordRefused", "cause": "cause", "evidence": {"message": "m", "verdict": "text", "cause": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewRecordRefused", "cause": "own", "message": "m"}
+== ["sh", "stat -c %a target/README.md; rm rt/reviews/job1-verdict.md; mkdir rt/reviews/job1-verdict.md"]
+ok "644"
+ok ""
+== ["fields", {"ending": {"code": "CodexReviewRecordRefused", "cause": "cause", "evidence": {"message": "m", "verdict": "text", "cause": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewRecordRefused", "cause": "own", "message": "m"}
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"worker_outcome\": \"SUCCESS\"}'"]
+ok ""
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "non_zero_exit", "evidence": {"message": "m"}}}]
+ok status "FINISHED"
+ok transition_verified true
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": {"class": "no_progress", "invalid_reasons": [], "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e"}, "next": {"action": {"allowed_results": ["progress", "gate_reached", "no_progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.review.local", "invocation": "/review-plan wi-1", "worker": {"fresh_session": true, "independent_of": ["planner"], "role": "independent_reviewer", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {}, "head": "57a1d9006400a2574216aec23976aa502174e390", "phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "state_revision": 3, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "local_review_due", "remedy": null, "text": "the bound plan bundle awaits its local model review"}, "row": "12", "satisfied_by": null, "snapshot": {"current_checkpoint_id": null, "governing_workflow_version": "2.2", "implementation_revision": null, "next_checkpoint_id": null, "phase": "AWAITING_LOCAL_PLAN_REVIEW", "plan_approval": null, "plan_review_publication_status": "BOUND", "plan_revision": 1, "registry_complete": null, "review_round": {"current": "plan_local", "implementation": null, "implementation_external": 0, "implementation_local": 0, "plan": 1, "plan_external": 0, "plan_local": 0}, "technical_approval": null, "work_item_type": "product"}}}, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22", "progress": "none"}
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "message": "m"}
+== ["fields", {"ending": {"code": "workflow_release_changed", "cause": "cause", "evidence": {"message": "m", "changed_scripts": ["a"], "verdict": "text", "code": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "SUCCESS", "codex_review": {"code": "own", "cause": "cause", "message": "m", "changed_scripts": ["a"]}}
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"worker_outcome\": \"FAILURE\"}'"]
+ok ""
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "non_zero_exit", "evidence": {"message": "m"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "TransitionNotObservedError", "reason": "worker_outcome", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "FAILURE", "codex_review": {"code": "CodexReviewWorkerFailed", "cause": "non_zero_exit"}}
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "message": "m"}
+== ["fields", {"ending": {"code": "workflow_release_changed", "cause": "cause", "evidence": {"message": "m", "changed_scripts": ["a"], "verdict": "text", "code": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "FAILURE", "codex_review": {"code": "own", "cause": "cause", "message": "m", "changed_scripts": ["a"]}}
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"worker_outcome\": \"TIMEOUT\"}'"]
+ok ""
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "non_zero_exit", "evidence": {"message": "m"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "TransitionNotObservedError", "reason": "worker_outcome", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "TIMEOUT", "codex_review": {"code": "CodexReviewWorkerFailed", "cause": "non_zero_exit"}}
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "message": "m"}
+== ["fields", {"ending": {"code": "workflow_release_changed", "cause": "cause", "evidence": {"message": "m", "changed_scripts": ["a"], "verdict": "text", "code": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": "TIMEOUT", "codex_review": {"code": "own", "cause": "cause", "message": "m", "changed_scripts": ["a"]}}
+== ["sh", "python3 launched.py again '{\"status\": \"LAUNCHED\", \"worker_outcome\": 7}'"]
+ok ""
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "non_zero_exit", "evidence": {"message": "m"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "TransitionNotObservedError", "reason": "worker_outcome", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": 7, "codex_review": {"code": "CodexReviewWorkerFailed", "cause": "non_zero_exit"}}
+== ["fields", {"ending": {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "evidence": {"message": "m", "verdict": "text"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "CodexReviewWorkerFailed", "cause": "sandbox_breach", "message": "m"}
+== ["fields", {"ending": {"code": "workflow_release_changed", "cause": "cause", "evidence": {"message": "m", "changed_scripts": ["a"], "verdict": "text", "code": "own"}}}]
+ok status "FAILED"
+ok transition_verified false
+ok observed_phase_after "AWAITING_LOCAL_PLAN_REVIEW"
+ok protocol {"action_id": "plan.review.local", "decided_ns": 1, "decision": "2bb3f8d69fad", "protocol_version": "1.5", "reconcile": null, "script_sha256": "e3b34504f954", "state_identity": "e6171a38765544948d8ba0e1e9aebd13491d1d953e8e3a14e154c0cb8d3a494e", "workflow_release": "2.29.22"}
+ok reconciliation_evidence {"code": "TransitionNotObservedError", "reason": "workflow_release_changed", "expected_to_any_of": [], "observed_phase": "AWAITING_LOCAL_PLAN_REVIEW", "worker_outcome": 7, "codex_review": {"code": "own", "cause": "cause", "message": "m", "changed_scripts": ["a"]}}
