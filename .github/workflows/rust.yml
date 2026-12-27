@@ -5,8 +5,9 @@
 #   changes       Selects affected crates and their dependents, discovers the
 #                 parity components (rust/parity/README.md, "Components") and
 #                 lists their shards. Nothing here names a component.
-#   checks        Runs fmt, clippy, tests, the parity, coverage ledger and
-#                 shadow harness unit tests, and recording manifest validation.
+#   checks        Runs fmt, clippy, tests, the parity, release tool, coverage
+#                 ledger and shadow harness unit tests, and recording manifest
+#                 validation.
 #                 The private trailer corpus is not run here: it has its own
 #                 workflow, trailer-corpus.yml (docs/rust-port/GOLDENS.md).
 #   parity-shim   Builds once and uploads the binaries needed by the cases
@@ -219,6 +220,10 @@ jobs:
       - name: Launcher tests
         working-directory: .
         run: python3 -m unittest discover -s rust/launchers -p 'test_*.py'
+      # The release tools' own tests: stand-ins for cargo and rustc, one small C program, no network.
+      - name: Release tool tests
+        working-directory: .
+        run: python3 -m unittest discover -s rust/release -p 'test_*.py'
       - name: Validate recording stamps
         working-directory: .
         env:
@@ -271,6 +276,8 @@ jobs:
       # (`components.py binaries`, which fails when a component does not declare
       # the crate that builds it), as a debug build in target/debug: the harness's
       # default {RUST_TARGET}. A new [[bin]] or component needs no edit here.
+      # The cases get them without the debugger's data, which is most of a file: the
+      # Controller hashes and copies its own program. The names of functions stay.
       - name: Build the parity binaries
         run: |
           list="$(python3 parity/components.py binaries)"
@@ -281,7 +288,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/parity-binaries"
           for bin in "${bins[@]}"; do
             test -x "target/debug/$bin"
-            cp "target/debug/$bin" "$RUNNER_TEMP/parity-binaries/"
+            strip --strip-debug -o "$RUNNER_TEMP/parity-binaries/$bin" "target/debug/$bin"
           done
       - uses: actions/upload-artifact@v4
         with:

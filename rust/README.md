@@ -22,6 +22,9 @@ The toolchain is pinned in `rust-toolchain.toml`; the external dependencies are
 `workflow-platform` only, `ureq`, `rustls` and `aws-lc-rs`,
 which need a C compiler to build. `deny.toml` configures cargo-deny.
 
+`release/` has the tools that pack and check a release of a program (`release/README.md`); nothing is
+released yet.
+
 CI: `.github/workflows/rust.yml`, called by `ci.yml`'s `rust` job when
 anything under `rust/` changes. `ci/affected_crates.py` picks the crates that
 changed plus their dependents (everything when a workspace file changes);
