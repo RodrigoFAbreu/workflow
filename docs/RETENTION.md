@@ -1,6 +1,6 @@
 # Retention of finished work-item files
 
-> For: maintainers who prune the files a finished work item leaves in the Workflow, Manager or Controller repository. Last checked with: Workflow 2.29.14.
+> For: maintainers who prune the files a finished work item leaves in the Workflow, Manager or Controller repository. Last checked with: Workflow 2.29.24.
 
 Files of finished work keep piling up (#84): in the Controller repository, 43
 finished work items leave about 240 tracked files and 140 MiB of untracked
@@ -320,6 +320,9 @@ run it between work items.
  "totals": {"finished", "finished_folder_bytes", "archives", "prunable"}}
 ```
 
+One more field, `index_problem`, is there only when `index.jsonl` cannot be used, and
+says why ([whose archive it is](#whose-archive-it-is)).
+
 A path that does not exist is absence; a path that exists and cannot be read
 (permission denied, an I/O error) is not. The report never turns the second
 into the first: the unreadable path is listed in `read_errors`, `complete`
@@ -359,8 +362,9 @@ An archive is `prunable` when its age in whole days (from the file's
 modification time) is strictly greater than the time to live. `archives`
 lists every regular file named `*.tar.zst` in the archive directory (a
 symlink or a directory of that name is not listed), with `item` set to
-`finished`, `recent`, `open` (the item exists but is not finished) or `other`
-(no such item). `tracked_files` counts paths under the folder that Git tracks.
+`finished`, `recent`, `open` (the item exists but is not finished), `other`
+(no such item), or `foreign` or `unproven` in place of `finished` and `other`
+([whose archive it is](#whose-archive-it-is)). `tracked_files` counts paths under the folder that Git tracks.
 The reasons are `invalid_id`, `invalid_entry`, `open_phase`, `family_open`,
 `no_anchor`, `no_pull_request`, `pr_not_merged:<state>` and
 `query_failed:<code>`. Exit status 0 means the report was printed; 2 means a
@@ -384,6 +388,38 @@ directory that is a symlink is not read: it is one `read_errors` entry
 read only through a descriptor of `.ai-review` opened without following links,
 so a `.ai-review` that is a symlink, or not a directory, is not read either: it
 is one `read_errors` entry and every folder is `present: false`.
+
+### Whose archive it is
+
+The archive directory `<archive-root>/<repo>` has the repository's name without its
+owner, so two repositories of one name share it. `index.jsonl` says whose an archive
+is. It belongs to this repository when every index line for its id has exactly the
+https address `github.com/<owner>/<name>/pull/<number>` with this repository's
+`<owner>/<name>`, whatever the case of the letters. This repository's name is that of
+the fresh pull request for a finished item, and that of `origin` for an id that is no
+item of the state file.
+
+| `item` | When |
+| --- | --- |
+| `foreign` | an index line for the id names another repository |
+| `unproven` | the index has no line for the id, a line without such an address, or cannot be used at all |
+
+An archive of either class is never `prunable`, and `finished[].archive` is then
+`present: false`, `readable: false`; the text form says `archive foreign` or `archive
+unproven`. [The prune command](#the-prune-command) and [the remove
+command](#the-remove-command) refuse it (`archive_foreign`, `archive_unproven`), in the
+dry run and again under the lock. The classes `open` and `recent` stay as they are, and
+so does an archive whose name is no work item id, which no command accepts.
+
+An index that cannot be used (not an ordinary file, a half line, a line that is not a
+JSON object or that has a key twice in one object) makes every one of these archives
+`unproven`. The report then has the reason in `index_problem`; `complete` and
+`read_errors` do not change, because the sizes and the listing are whole.
+
+For an archive of another repository, use an `--archive-root` of its own for one of the
+two. For an unproven one, compare it with the repository by hand. After a rename of the
+repository, or a move to another owner, the older archives have the former address:
+they are `foreign` and stay until they are removed by hand.
 
 ## The archive command
 
@@ -445,7 +481,7 @@ ages archives by it.
 `{"archived_at", "bytes", "files", "pull_request": {"number", "url"},
 "work_item_id"}`. It is never rewritten; a second line for an id is refused
 (`already_indexed`). It must be an ordinary file with one link, every line a
-JSON object, ending in a newline, or the run refuses (`index_unsafe`,
+JSON object with no key twice in one object, ending in a newline, or the run refuses (`index_unsafe`,
 `index_invalid`). The lock protects against this command's own concurrent runs,
 not against another program writing the file.
 
@@ -466,6 +502,7 @@ files only, and the next run says which, by what is on disk:
 | `<id>.tar.zst` and its index line | `already_archived` | the item is archived; nothing to do |
 | `<id>.tar.zst`, no index line | `already_archived` | a run was killed after placing it; the folder is intact: compare (`zstd -dc <archive> \| tar -tvf -`), remove the archive (and a `.<id>.partial` beside it) by hand, run again |
 | an index line, no archive | `already_indexed` | the archive was pruned (by [the prune command](#the-prune-command), which keeps the index line) or removed by hand; the command never rewrites the index, so the owner decides |
+| `<id>.tar.zst` or not, and an index line for `<id>` from another repository, which the message names | `already_archived`, `already_indexed` | use another `--archive-root` for this repository ([whose archive it is](#whose-archive-it-is)) |
 | an index line cut off, or not JSON | `index_invalid` | repair or remove the named line by hand |
 | `index.jsonl` a symlink, a directory, a FIFO or a shared file | `index_unsafe` | replace it by an ordinary file by hand |
 | a symlinked component of the archive path, or one without read permission | `archive_dir_unsafe`, `unreadable` | fix the named component, or choose another `--archive-root` |
@@ -540,7 +577,8 @@ unreadable: the command does not remove from a partial view, and an entry of the
 archive directory or of `.ai-review` whose `lstat` fails other than "not found"); `not_archived` (no
 archive file, or no index line), `index_unsafe`, `index_invalid` (a half index
 line stops the run, because nothing is deleted under an index that cannot be
-read); `tracked_files`; `leftover_conflict`; `review_folder_absent`,
+read); `archive_foreign`, `archive_unproven` (the index does not show that the archive is
+this repository's, [whose archive it is](#whose-archive-it-is)); `tracked_files`; `leftover_conflict`; `review_folder_absent`,
 `unreadable`, `unsupported_entry`; `cross_device`; `zstd_missing`; and in the dry
 run `archive_mismatch`. `--apply` then takes the lock (`archive_busy`, never in a
 dry run) and creates `.removing` (`place_failed`), and its own failures are
@@ -683,15 +721,15 @@ command that asks for a literal confirmation and calls this engine is [the
 prune-archives command](#the-prune-archives-command).
 
 **A dry run is the default.** Without `--apply` it prints the archives it would
-remove (name, size, age and the report's class of the item: `finished`, `recent`,
-`open` or `other`) and writes nothing: no unlink, no lock file, no directory, no
+remove (name, size, age and the report's class of the item: `finished` or `other`)
+and writes nothing: no unlink, no lock file, no directory, no
 bytecode. `--apply` removes. The archives are processed in sorted order, and a
 name given twice counts once.
 
 **What it removes and what it keeps.** Only the named archives are removed, each
 by one `unlink` through the descriptor of the per-repository archive directory.
 Nothing else is touched: not another archive, not `.removing`, not
-`.ai-review`, not the repository. **The index is never opened:** `index.jsonl`
+`.ai-review`, not the repository. **The index is only read:** `index.jsonl`
 keeps every line, so a pruned id stays indexed. Afterwards [the archive
 command](#the-archive-command) says `already_indexed` for that id, and [the
 remove command](#the-remove-command) says `not_archived`. An archive of a
@@ -712,11 +750,13 @@ on stdout (`--json` included).
 | 4 | `archive_inside_repository`, `archive_dir_unsafe`, `unreadable` | the archive directory is inside the checkout, is a symlink or not a directory, or has a `read_errors` entry beneath it (a broken `.removing` included): the engine does not prune from a partial view |
 | 5 | `not_in_report` | a name has no entry in the report's `archives`: absent, a symlink, a directory, or no archive directory at all |
 | 6 | `removal_interrupted` | the id has a leftover under `.removing`: finish it first with `remove <id> --apply`, because the archive may be the only copy of the leftover's missing entries |
+| 6a | `archive_foreign`, `archive_unproven` | the index does not show that the archive is this repository's ([whose archive it is](#whose-archive-it-is)); an item that is `open` or `recent` is refused at step 8 instead |
 | 7 | `not_prunable` | the archive is not older than the time to live (exactly 30 days is not past it); the message gives both |
 | 8 | `item_not_finished` | the item is `open` (a failed pull-request query, no anchor, an open phase) or `recent` (one of the newest three): rule 1 of [the guarantees](#what-the-later-tooling-must-guarantee) never touches an open item's files, and its archive may be the only copy of its review folder. `finished` and `other` (an id absent from the state, so no item to protect) pass |
 | 9 | `archive_changed`, `prune_failed` | the `lstat` of the archive is not a regular file of the size and modification time the report saw (`archive_changed`), or cannot be examined (`prune_failed`, `removed: none`; steps 12 and 13 report it the same way) |
 | 10 | `archive_busy` | another `archive`, `remove` or `prune` run holds the lock on the archive directory (never in a dry run) |
 | 11 | `removal_interrupted`, `unreadable` | under the lock, `.removing` is read again: a `remove` began after step 6, or `.removing` became a symlink, a non-directory or unreadable |
+| 11a | `archive_foreign`, `archive_unproven` | under the lock, the index, `origin` and the pull request of each named finished item are read again, and the archive must belong to the repository of step 6a and to the one they name now. A pull-request query that fails here is `archive_unproven` |
 | 12 | `archive_changed`, `prune_failed` | under the lock, **any** named archive differs from what step 9 saw (or cannot be examined: a failed `lstat` is `prune_failed`); nothing was removed |
 | 13 | `prune_failed`, `archive_changed` | during the deletes, as below; `prune_failed` names `removed:` and `not removed:` |
 
