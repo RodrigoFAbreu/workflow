@@ -1,0 +1,100 @@
+== another machine id
+$ resume repo
+c24c2-a: LAUNCHED (resume_marked=worker_unverifiable: Job c24c2-a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='<hostname>', machine_id='m-b', boot_id='boot-old', pid_namespace='<pid_namespace>'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon c24c2-a --acknowledge-unverifiable-worker <ROOT>/repo`.)
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ resume --abandon c24c2-a repo
+stderr error: `resume --abandon 'c24c2-a'` refused without --acknowledge-unverifiable-worker: Job c24c2-a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='<hostname>', machine_id='m-b', boot_id='boot-old', pid_namespace='<pid_namespace>'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon c24c2-a --acknowledge-unverifiable-worker <ROOT>/repo`.
+exit 45
+process w runs
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+== no machine id in the record
+$ resume repo
+c24c2-a: LAUNCHED (resume_marked=worker_unverifiable: Job c24c2-a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='<hostname>', machine_id=None, boot_id='boot-old', pid_namespace='<pid_namespace>'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon c24c2-a --acknowledge-unverifiable-worker <ROOT>/repo`.)
+stderr follow it: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+exit 45
+made home/.config/workflow-controller/settings.json 644
+$ resume --abandon c24c2-a repo
+stderr error: `resume --abandon 'c24c2-a'` refused without --acknowledge-unverifiable-worker: Job c24c2-a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='<hostname>', machine_id=None, boot_id='boot-old', pid_namespace='<pid_namespace>'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon c24c2-a --acknowledge-unverifiable-worker <ROOT>/repo`.
+exit 45
+process w runs
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+== the lock is held, after another boot
+$ step repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. Job c24c2-a's recorded worker process group is not named: its liveness verdict is inactive (the recorded boot of this host is over, so no process from it can exist), so its number may name an unrelated process group here (for example after a reboot). Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made home/.config/workflow-controller/settings.json 644
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 45
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 45, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ resume repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. Job c24c2-a's recorded worker process group is not named: its liveness verdict is inactive (the recorded boot of this host is over, so no process from it can exist), so its number may name an unrelated process group here (for example after a reboot). Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+$ resume --abandon c24c2-a repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. Job c24c2-a's recorded worker process group is not named: its liveness verdict is inactive (the recorded boot of this host is over, so no process from it can exist), so its number may name an unrelated process group here (for example after a reboot). Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+process w runs
+process h runs
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+== the lock is held, and the worker runs
+$ step repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. Job c24c2-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made home/.config/workflow-controller/settings.json 644
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 45
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 45, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/runs/<ID 1>/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ resume repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. Job c24c2-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+$ resume --abandon c24c2-a repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. Job c24c2-a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+process w runs
+process h runs
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}

@@ -1,0 +1,6 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "of a key", "files": {"300": "read -r _ < held\n"}, "sh": "ln -s /bin/sh bin/gpg-agent; mkfifo held", "claude": "(cd $here/.. && exec setsid gpg-agent 300) > /dev/null 2>&1 & until read -r _name < /proc/$!/comm && [ \"$_name\" = gpg-agent ]; do :; done; turn begun a; held; notified a; eof\n", "calls": [{"args": ["step", "repo"], "when": "grep -q '\"pattern\": \"gpg-agent\"' rt/jobs/*.json && [ -e work/ready ] && grep -q '\"state\": \"WAITING\"' rt/jobs/*.json", "during": [{"sh": "python3 lost.py seen"}, ["status"]], "then": "python3 lost.py go"}]}
+ ]
+}

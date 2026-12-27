@@ -1,0 +1,29 @@
+{
+  "id": "c24g-release-history",
+  "kind": "cli",
+  "cwd_tree": true,
+  "timeout": 1500,
+  "note": "The releases of a trunk, commit by commit, with one that is interrupted and one that is given up.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/release_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "release_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/release_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

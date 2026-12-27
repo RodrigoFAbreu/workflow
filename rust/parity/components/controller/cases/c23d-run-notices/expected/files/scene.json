@@ -1,0 +1,8 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "a gate", "flow": {"next-action": [{"result": {"disposition": "human_gate", "action": {"id": "plan.approve", "invocation": "/approve-review plan wi-1", "worker": {"role": "user", "user_only": true}}, "reason": {"code": "plan_needed", "remedy": "read the plan", "text": "a person approves"}, "satisfied_by": "approval"}}]}, "calls": [["step", "repo"], ["run", "repo"]]},
+  {"note": "turned off", "files": {"home/.config/workflow-controller/settings.json": {"notifications": {"enabled": false}}}, "calls": [["step", "repo"]]},
+  {"note": "a refusal", "records": {"c23d-a": {"base": "launched", "set": {"controller_generation": 9}}}, "calls": [["step", "repo"]]}
+ ]
+}

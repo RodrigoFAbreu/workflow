@@ -1,0 +1,13 @@
+controller: workflow-controller <version> -- package (<build>)
+pinned identity: none recorded yet
+jobs: 2 recorded
+  shipped-pending PLANNED no command (work item item-a): age <age since 2016-01-02T00:00:00Z>
+  shipped-finished FINISHED no command (work item item-a): wall unknown
+handoff: none
+active:
+  job shipped-pending (PLANNED, no command, work item item-a, target /cwd/repo, started 2016-01-02T00:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir /cwd/rt follow /cwd/repo
+runtime root: /cwd/rt (ladder row 1)
+$ --runtime-dir rt2 --json status
+{"active": {"jobs": [{"activity": "no worker recorded", "command": null, "follow": "workflow-controller --runtime-dir /cwd/rt2 follow /cwd/repo", "job_id": "shipped-pending", "liveness": null, "started_at": "2016-01-02T00:00:00Z", "status": "PLANNED", "target_repo": "/cwd/repo", "work_item_id": "item-a"}], "runs": []}, "bindings": [], "controller": "workflow-controller <version> -- package (<build>)", "handoff": null, "jobs": {"count": 2, "recent": [{"age_seconds": "<age since 2016-01-02T00:00:00Z>", "command": null, "cost_usd": null, "created_at": "2016-01-02T00:00:00Z", "finished": false, "job_id": "shipped-pending", "status": "PLANNED", "wall_seconds": null, "work_item_id": "item-a"}, {"age_seconds": null, "command": null, "cost_usd": null, "created_at": "2016-01-01T00:00:00Z", "finished": true, "job_id": "shipped-finished", "status": "FINISHED", "wall_seconds": null, "work_item_id": "item-a"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "/cwd/rt2", "runtime_state": true}
+exit 0

@@ -1,0 +1,63 @@
+== a Ctrl-C
+$ follow repo (then INT)
+<TIME> run    run c23b-r started
+exit 0
+$ --json follow --run c23b-r --from-start repo (then INT)
+{"at": "2026-01-02T03:00:01Z", "event": "run_started", "kind": "run_event", "run_id": "c23b-r", "seq": null, "source": "run"}
+exit 0
+process c runs
+== the run ends
+$ follow repo (then python3 - <<'E'
+import json, os
+f = 'rt/runs/c23b-r.json'
+r = json.load(open(f))
+r.update(state='ended', exit_code=30)
+json.dump(r, open(f + '.new', 'w'))
+open('rt/runs/c23b-r/events.jsonl', 'a').write('{"at": "2026-01-02T03:00:09Z", "event": "run_ended", "exit_code": 30}\n')
+os.rename(f + '.new', f)
+E)
+<TIME> run    run c23b-r started
+<TIME> run    run ended: exit 30
+exit 0
+changed rt/runs/c23b-r.json 644
+   exit_code: 30
+   state: "ended"
+changed rt/runs/c23b-r/events.jsonl 644
+   {"at": "2026-01-02T03:00:01Z", "event": "run_started", "run_id": "c23b-r"}
+   {"at": "2026-01-02T03:00:09Z", "event": "run_ended", "exit_code": 30}
+process c runs
+== the newest run
+$ follow repo (then python3 - <<'E'
+import json, os
+f = 'rt/runs/c23b-r.json'
+r = json.load(open(f))
+r.update(state='ended', exit_code=30)
+json.dump(r, open(f + '.new', 'w'))
+open('rt/runs/c23b-r/events.jsonl', 'a').write('{"at": "2026-01-02T03:00:09Z", "event": "run_ended", "exit_code": 30}\n')
+os.rename(f + '.new', f)
+E)
+<TIME> run    run c23b-r started
+<TIME> run    run ended: exit 30
+exit 0
+changed rt/runs/c23b-r.json 644
+   exit_code: 30
+   state: "ended"
+changed rt/runs/c23b-r/events.jsonl 644
+   {"at": "2026-01-02T03:00:01Z", "event": "run_started", "run_id": "c23b-r"}
+   {"at": "2026-01-02T03:00:09Z", "event": "run_ended", "exit_code": 30}
+process c runs
+== the worker of a job ends
+$ follow repo (then grep -q "^PPid:[[:space:]]*$PPID$" /proc/$pid:w/status && kill $pid:w)
+<TIME> job    job c23b-a job_started
+<TIME> follow no Controller is attached to job c23b-a -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches; following
+<TIME> follow job c23b-a: worker ended (not classified); pending reconciliation -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo
+exit 0
+process c runs
+process w has ended
+== a job without a Controller
+$ follow repo (then INT)
+<TIME> job    job c23b-a job_started
+<TIME> follow no Controller is attached to job c23b-a -- workflow-controller --runtime-dir <ROOT>/rt resume <ROOT>/repo re-attaches; following
+exit 0
+process c runs
+process w runs

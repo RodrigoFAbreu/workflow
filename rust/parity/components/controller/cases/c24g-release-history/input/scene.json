@@ -1,0 +1,1013 @@
+{
+ "variants": {
+  "the version is in a file": [
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a"
+    ],
+    "before": [
+     {
+      "land": "one",
+      "as": "a",
+      "version": "1.0.0"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a",
+     "1.0.0"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$a"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a",
+     "1.0.0"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a",
+     "$a"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$a"
+     ]
+    ],
+    "on": [],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.0.0.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$b",
+     "$b"
+    ],
+    "before": [
+     {
+      "land": "docs",
+      "as": "b",
+      "version": "1.0.0"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$c",
+     "$c"
+    ],
+    "before": [
+     {
+      "land": "two",
+      "as": "orphan",
+      "version": "1.1.0"
+     },
+     {
+      "tag": "v1.1.0",
+      "at": "$orphan"
+     },
+     {
+      "land": "it is given up",
+      "as": "c",
+      "version": "1.1.0",
+      "edit": [
+       [
+        [
+         "release",
+         "abandoned_tags"
+        ],
+        [
+         "v1.1.0"
+        ]
+       ]
+      ]
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d"
+    ],
+    "before": [
+     {
+      "land": "three",
+      "as": "d",
+      "version": "1.1.1"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d",
+     "1.1.1"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$d"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d",
+     "1.1.1"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d",
+     "$d"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$d"
+     ]
+    ],
+    "on": [],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.1.1.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$e",
+     "$e"
+    ],
+    "before": [
+     {
+      "land": "fix",
+      "as": "e",
+      "version": "1.1.1"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f"
+    ],
+    "before": [
+     {
+      "land": "four",
+      "as": "f",
+      "version": "1.2.0"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "1.2.0"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$f"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "1.2.0"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "$f"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$f"
+     ]
+    ],
+    "on": [
+     {
+      "at": [
+       "gh",
+       "create"
+      ],
+      "exit": 1,
+      "err": "HTTP 500\n"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.2.0.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$g",
+     "$g"
+    ],
+    "before": [
+     {
+      "land": "next",
+      "as": "g",
+      "version": "1.2.0"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "1.2.0"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$f"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "1.2.0"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$g",
+     "$g",
+     "$f"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$g"
+     ]
+    ],
+    "on": [],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$g",
+     "$g"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.2.0.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$h",
+     "$h"
+    ],
+    "before": [
+     {
+      "land": "later",
+      "as": "h",
+      "version": "1.2.0"
+     }
+    ],
+    "quiet": true
+   }
+  ],
+  "the version is in the subjects from the fourth commit on": [
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a"
+    ],
+    "before": [
+     {
+      "land": "one",
+      "as": "a",
+      "version": "1.0.0"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a",
+     "1.0.0"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$a"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a",
+     "1.0.0"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a",
+     "$a"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$a"
+     ]
+    ],
+    "on": [],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$a",
+     "$a"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.0.0.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$b",
+     "$b"
+    ],
+    "before": [
+     {
+      "land": "docs",
+      "as": "b",
+      "version": "1.0.0"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$c",
+     "$c"
+    ],
+    "before": [
+     {
+      "land": "milestone",
+      "as": "c",
+      "version": "1.0.0"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d"
+    ],
+    "before": [
+     {
+      "land": "feat: squash merges and versions of tags (#9)",
+      "as": "d"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d",
+     "1.1.0"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$d"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d",
+     "1.1.0"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d",
+     "$d"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$d"
+     ]
+    ],
+    "on": [],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$d",
+     "$d"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.1.0.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$e",
+     "$e"
+    ],
+    "before": [
+     {
+      "land": "docs: guide (#10)",
+      "as": "e"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f"
+    ],
+    "before": [
+     {
+      "land": "fix: a (#11)",
+      "as": "f"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "1.1.1"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$f"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "1.1.1"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "$f"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$f"
+     ]
+    ],
+    "on": [
+     {
+      "at": [
+       "gh",
+       "create"
+      ],
+      "exit": 1,
+      "err": "HTTP 500\n"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.1.1.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$g",
+     "$g"
+    ],
+    "before": [
+     {
+      "land": "feat: b (#12)",
+      "as": "g"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "1.1.1"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$f"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$f",
+     "$f",
+     "1.1.1"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$g",
+     "$g",
+     "$f"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$g"
+     ]
+    ],
+    "on": [],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$g",
+     "$g"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.1.1.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$h",
+     "$h"
+    ],
+    "before": [
+     {
+      "land": "chore: tidy (#13)",
+      "as": "h"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "build",
+    "args": [
+     "$root/repo",
+     "$h",
+     "$h",
+     "1.2.0"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$h"
+     ]
+    ],
+    "quiet": true
+   },
+   {
+    "call": "verify",
+    "args": [
+     "$root/repo",
+     "$h",
+     "$h",
+     "1.2.0"
+    ],
+    "quiet": true
+   },
+   {
+    "call": "publish",
+    "args": [
+     "$root/repo",
+     "$h",
+     "$h",
+     "$h"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach",
+      "$h"
+     ]
+    ],
+    "on": [],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$h",
+     "$h"
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "main"
+     ],
+     {
+      "remove": "repo/dist/pkg-1.2.0.txt"
+     },
+     {
+      "remove": "repo/dist/SHA256SUMS"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$i",
+     "$i"
+    ],
+    "before": [
+     {
+      "land": "Update README.md",
+      "as": "i"
+     }
+    ],
+    "quiet": true
+   },
+   {
+    "call": "classify",
+    "args": [
+     "$root/repo",
+     "$j",
+     "$j"
+    ],
+    "before": [
+     {
+      "land": "chore: settle",
+      "as": "j",
+      "edit": [
+       [
+        [
+         "release",
+         "bump_overrides"
+        ],
+        {
+         "$i": "none"
+        }
+       ]
+      ]
+     }
+    ],
+    "quiet": true
+   }
+  ]
+ }
+}

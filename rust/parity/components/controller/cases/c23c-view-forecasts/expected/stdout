@@ -1,0 +1,119 @@
+== several groups
+$ usage
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    -/-: 5.0% five-hour, 1.0% weekly from 1 measured jobs
+    b/m: 40.0% five-hour, 2.0% weekly from 1 measured jobs
+    plan/a: 4.0% five-hour, 1.0% weekly from 1 measured jobs
+    plan/m: 5.7% five-hour, 1.7% weekly from 3 measured jobs
+    unknown/m: 8.0% five-hour, 1.0% weekly from 0 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    review/gpt: 9.0% five-hour, 1.0% weekly from 1 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 5.0, "weekly": 1.0}, "forecasts": [{"five_hour": 5.0, "model": null, "role": null, "samples": 1, "weekly": 1.0}, {"five_hour": 40.0, "model": "m", "role": "b", "samples": 1, "weekly": 2.0}, {"five_hour": 4.0, "model": "a", "role": "plan", "samples": 1, "weekly": 1.0}, {"five_hour": 5.666666666666667, "model": "m", "role": "plan", "samples": 3, "weekly": 1.6666666666666667}, {"five_hour": 8.0, "model": "m", "role": "unknown", "samples": 0, "weekly": 1.0}], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [{"five_hour": 9.0, "model": "gpt", "role": "review", "samples": 1, "weekly": 1.0}], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== of one role
+$ usage --role plan --model m
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    -/-: 5.0% five-hour, 1.0% weekly from 1 measured jobs
+    b/m: 40.0% five-hour, 2.0% weekly from 1 measured jobs
+    plan/a: 4.0% five-hour, 1.0% weekly from 1 measured jobs
+    plan/m: 5.7% five-hour, 1.7% weekly from 3 measured jobs
+    unknown/m: 8.0% five-hour, 1.0% weekly from 0 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    review/gpt: 9.0% five-hour, 1.0% weekly from 1 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage --role plan --model m
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 5.666666666666667, "weekly": 1.6666666666666667}, "forecasts": [{"five_hour": 5.0, "model": null, "role": null, "samples": 1, "weekly": 1.0}, {"five_hour": 40.0, "model": "m", "role": "b", "samples": 1, "weekly": 2.0}, {"five_hour": 4.0, "model": "a", "role": "plan", "samples": 1, "weekly": 1.0}, {"five_hour": 5.666666666666667, "model": "m", "role": "plan", "samples": 3, "weekly": 1.6666666666666667}, {"five_hour": 8.0, "model": "m", "role": "unknown", "samples": 0, "weekly": 1.0}], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [{"five_hour": 9.0, "model": "gpt", "role": "review", "samples": 1, "weekly": 1.0}], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== of an unknown role
+$ usage --role nobody
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    -/-: 5.0% five-hour, 1.0% weekly from 1 measured jobs
+    b/m: 40.0% five-hour, 2.0% weekly from 1 measured jobs
+    plan/a: 4.0% five-hour, 1.0% weekly from 1 measured jobs
+    plan/m: 5.7% five-hour, 1.7% weekly from 3 measured jobs
+    unknown/m: 8.0% five-hour, 1.0% weekly from 0 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    review/gpt: 9.0% five-hour, 1.0% weekly from 1 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage --role nobody
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [{"five_hour": 5.0, "model": null, "role": null, "samples": 1, "weekly": 1.0}, {"five_hour": 40.0, "model": "m", "role": "b", "samples": 1, "weekly": 2.0}, {"five_hour": 4.0, "model": "a", "role": "plan", "samples": 1, "weekly": 1.0}, {"five_hour": 5.666666666666667, "model": "m", "role": "plan", "samples": 3, "weekly": 1.6666666666666667}, {"five_hour": 8.0, "model": "m", "role": "unknown", "samples": 0, "weekly": 1.0}], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [{"five_hour": 9.0, "model": "gpt", "role": "review", "samples": 1, "weekly": 1.0}], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== more than twenty
+$ usage
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    plan/m: 2.0% five-hour, 1.0% weekly from 23 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [{"five_hour": 2.0, "model": "m", "role": "plan", "samples": 23, "weekly": 1.0}], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== other defaults
+$ usage
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 11.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 12.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0

@@ -1,17 +1,21 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # The bounded run of a reviewer, the readings after it, the Claude reviewer and the checks of the functional
 # tester's command line and settings, of `controller/review.py`. The `c17b-*` parity cases compare every value and
 # refusal. A line with a lone surrogate or more than 1000 levels differs (D-006, D-011).
 #
 # Left without a verdict:
-# - test_review.py: the classes without a verdict here or in c17d.toml need the Codex reviewer, `launch_review`
-#   or the texts of a review.
+# - test_review.py: every other class needs the Codex reviewer, `launch_review` or the texts of a review.
 # - test_review_claude.py: CaptureContractTest and FakeContractTest have tests of the captured files and of the
-#   fake reviewer of Python's test suite. FakeLaunchTest needs `launch_review`. Their command lines, environments, homes, streams and figures
+#   fake reviewer of Python's test suite. ArgvAndBoundaryTest has two tests of the headers and of the registry of
+#   harnesses. FakeLaunchTest needs `launch_review`. Their command lines, environments, homes, streams and figures
 #   are in the cases.
-# - test_usage_record_job.py: ScanKeepsRolloutFiguresTest has tests of the end of a review job. The scan is in
-#   `c17b-rollouts*`.
+# - test_usage_record_job.py: ScanKeepsRolloutFiguresTest has tests of the end of a review job, and
+#   ReasoningFailureBoundaryTest starts one. The scan is in `c17b-rollouts*`, the failed reading in a test of
+#   src/review/claude.rs.
 # - test_functional_sandbox.py: ArgvAndSettingsTest has a test that needs `launch_functional` and one of the
-#   Controller's guide; the others are in `c17b-functional-argv` and `c17b-settings`.
+#   Controller's guide; the others are in `c17b-functional-argv` and `c17b-settings`. OriginTest reads the refs of an
+#   origin, which is not ported; its URLs are in `c17b-urls-sessions`.
 # - test_unsafe_process_group.py::UnsafeGroupNeverReachesTheOsTest: it has tests of the review job's record. The run
 #   signals only the group of its own child, before the child is reaped.
 

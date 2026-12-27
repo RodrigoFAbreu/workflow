@@ -1,0 +1,33 @@
+{
+  "id": "c23a-usage-usage-provider",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "usage",
+      "--provider",
+      "gemini"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "usage",
+      "--provider",
+      "gemini"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -6,6 +6,8 @@
 #[path = "../../workflow-pyvalue/tests/python/mod.rs"]
 mod python;
 
+mod namespace;
+
 use std::io::Write;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::PermissionsExt;
@@ -311,17 +313,19 @@ for pgid in (own, own + 1):
     request = json.dumps({"op": "runtime.signalable_group", "args": [pgid]}).encode()
     print(subprocess.run([sys.argv[1]], input=request, capture_output=True).stdout.decode().split()[1])
 "#;
-    let inside = Command::new("unshare")
-        .args(["--user", "--map-root-user", "--pid", "--fork"])
+    let made = namespace::unshare(&["--pid", "--fork"], "[ $$ = 1 ]");
+    let made = made.expect("no PID namespace can be made here; this test must not pass without");
+    let done = Command::new(made[0])
+        .args(&made[1..])
+        // `sudo` has a search path of its own.
+        .args(["env", &format!("PATH={}", std::env::var("PATH").unwrap())])
         .args(["sh", "-c", "python3 -c \"$1\" \"$2\"; exit $?", "sh"])
         .args([script, SHIM])
-        .output();
-    match inside {
-        Ok(done) if done.status.success() => {
-            assert_eq!(String::from_utf8(done.stdout).unwrap(), "false\ntrue\n");
-        }
-        _ => eprintln!("SKIP: unprivileged user and pid namespaces are unavailable here"),
-    }
+        .output()
+        .unwrap();
+    let errors = String::from_utf8_lossy(&done.stderr);
+    assert!(done.status.success(), "{errors}");
+    assert_eq!(String::from_utf8(done.stdout).unwrap(), "false\ntrue\n");
 }
 
 #[test]

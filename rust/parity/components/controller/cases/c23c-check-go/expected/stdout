@@ -1,0 +1,142 @@
+== a reading
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+$ --json usage --check
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+== no reading
+$ usage --check
+go
+stderr workflow-controller: usage: no reading: claude five_hour
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+$ --json usage --check
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["no reading: claude five_hour", "no reading: claude weekly", "repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+== one window
+$ usage --check
+go
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+$ --json usage --check
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["no reading: claude weekly", "repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+== just below
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+$ --json usage --check
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+== windows that have ended
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+$ --json usage --check
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+== with a repository and a run
+$ usage --check --repo repo --run-id r1
+go
+stderr workflow-controller: usage: repository cap evaluated for <ROOT>/repo
+stderr workflow-controller: usage: run cap evaluated for run r1
+exit 0
+changed rt/usage.json 644
+$ --json usage --check --repo repo --run-id r1
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["repository cap evaluated for <ROOT>/repo", "run cap evaluated for run r1"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+== codex
+$ usage --check --provider codex
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+   readings.codex: {"five_hour": {"observed_at": 1767322800.0, "percent": 10.0, "provider": "codex", "resets_at": 1767326645, "source": "<HOME>/.codex/sessions/2026/01/02/rollout-a.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1767322800.0, "percent": 4.0, "provider": "codex", "resets_at": 1767582245, "source": "<HOME>/.codex/sessions/2026/01/02/rollout-a.jsonl", "window": "weekly"}}
+$ --json usage --check --provider codex
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "codex", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644
+== another codex home
+$ usage --check --provider codex (env {'CODEX_HOME': '$root/other'})
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645) (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_paused"
+   forecast: 8.0
+   occurrence: 1767326645.0
+   percent: 90.0
+   provider: "codex"
+   reason: "codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold"
+   repository: null
+   resume_at: 1767326645
+   run_id: null
+   token: null
+   window: "five_hour"
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {"codex": {"five_hour": {"observed_at": 1767322800.0, "percent": 90.0, "provider": "codex", "resets_at": 1767326645, "source": "<ROOT>/other/sessions/2026/01/02/rollout-a.jsonl", "window": "five_hour"}, "weekly": {"observed_at": 1767322800.0, "percent": 4.0, "provider": "codex", "resets_at": 1767582245, "source": "<ROOT>/other/sessions/2026/01/02/rollout-a.jsonl", "window": "weekly"}}}
+   reservations: {}
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+$ usage --check --provider codex
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+stderr workflow-controller: stopped for the Codex usage budget, nothing was started: codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold -- a timed pause: run again after the resume time 2026-01-02 04:04:05 UTC (epoch 1767326645) (the caps are usage.codex_pause_at_percent and usage.codex_weekly_pause_at_percent)
+exit 17
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+changed rt/usage-events.jsonl 600
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 90.0, "provider": "codex", "reason": "codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645, "run_id": null, "token": null, "window": "five_hour"}
+   {"at": "2026-01-02T03:04:05+00:00", "event": "usage_paused", "forecast": 8.0, "occurrence": 1767326645.0, "percent": 90.0, "provider": "codex", "reason": "codex five-hour usage 90% + reserved 0% + forecast 8% reaches the 85% threshold", "repository": null, "resume_at": 1767326645, "run_id": null, "token": null, "window": "five_hour"}
+changed rt/usage.json 644
+== caps that nobody named
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/usage.json 644
+$ --json usage --check
+{"decision": "go", "forecast": {"five_hour": 8.0, "weekly": 1.0}, "hold": null, "message": null, "notes": ["repository cap not evaluated (no --repo)", "run cap not evaluated (no --run-id)"], "provider": "claude", "token": null, "waited_seconds": 0.0}
+exit 0
+changed rt/usage.json 644

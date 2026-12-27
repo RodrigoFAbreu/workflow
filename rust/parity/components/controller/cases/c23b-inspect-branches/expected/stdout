@@ -1,0 +1,128 @@
+== a policy
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (HEAD, sha256 83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e) milestone_branches=False release=True trunk=origin/main forge=owner/name
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_policy": {"path": ".workflow-controller/policy.json", "source": "HEAD", "sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "milestone_branches_enabled": false, "release_enabled": true, "trunk": {"branch": "main", "remote": "origin"}, "forge_repository": "owner/name"}}
+exit 0
+== a policy, and no item
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: none -- no non-terminal work item exists and none was explicitly named
+repository policy: .workflow-controller/policy.json (HEAD, sha256 83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e) milestone_branches=False release=True trunk=origin/main forge=owner/name
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": null, "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_policy": {"path": ".workflow-controller/policy.json", "source": "HEAD", "sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "milestone_branches_enabled": false, "release_enabled": true, "trunk": {"branch": "main", "remote": "origin"}, "forge_repository": "owner/name"}}
+exit 0
+== bound
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (binding, sha256 83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e) milestone_branches=False release=True trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (BRANCH_BOUND), branch point <HEAD>, no pull request, not observed yet
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_policy": {"path": ".workflow-controller/policy.json", "source": "binding", "sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "milestone_branches_enabled": false, "release_enabled": true, "trunk": {"branch": "main", "remote": "origin"}, "forge_repository": "owner/name"}, "milestone_branch": {"work_item_id": "wi-1", "state": "BRANCH_BOUND", "branch": "milestone/wi-1", "trunk": "main", "branch_point": "<HEAD>", "binding_generation": 1, "pr": null, "last_observation": null, "merge": null, "release": null}}
+exit 0
+== bound, and no item
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: none -- no non-terminal work item exists and none was explicitly named
+repository policy: .workflow-controller/policy.json (binding, sha256 83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e) milestone_branches=False release=True trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (BRANCH_BOUND), branch point <HEAD>, no pull request, not observed yet
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": null, "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_policy": {"path": ".workflow-controller/policy.json", "source": "binding", "sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "milestone_branches_enabled": false, "release_enabled": true, "trunk": {"branch": "main", "remote": "origin"}, "forge_repository": "owner/name"}, "milestone_branch": {"work_item_id": "wi-1", "state": "BRANCH_BOUND", "branch": "milestone/wi-1", "trunk": "main", "branch_point": "<HEAD>", "binding_generation": 1, "pr": null, "last_observation": null, "merge": null, "release": null}}
+exit 0
+== a draft that is behind
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (binding, sha256 83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e) milestone_branches=False release=True trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (PR_OPEN), branch point <HEAD>, pull request #12 https://github.com/owner/name/pull/12 (draft), behind (2 behind the trunk), observed 2026-01-02T03:09:00Z
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_policy": {"path": ".workflow-controller/policy.json", "source": "binding", "sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "milestone_branches_enabled": false, "release_enabled": true, "trunk": {"branch": "main", "remote": "origin"}, "forge_repository": "owner/name"}, "milestone_branch": {"work_item_id": "wi-1", "state": "PR_OPEN", "branch": "milestone/wi-1", "trunk": "main", "branch_point": "<HEAD>", "binding_generation": 1, "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12", "draft": true}, "last_observation": {"observed_at": "2026-01-02T03:09:00Z", "tip": "<HEAD>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "fresh": false, "behind": 2}, "merge": null, "release": null}}
+exit 0
+== a pull request that is ready
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (binding, sha256 83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e) milestone_branches=False release=True trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (READY), branch point <HEAD>, pull request #12 https://github.com/owner/name/pull/12, fresh (0 behind the trunk), observed 2026-01-02T03:09:00Z
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_policy": {"path": ".workflow-controller/policy.json", "source": "binding", "sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "milestone_branches_enabled": false, "release_enabled": true, "trunk": {"branch": "main", "remote": "origin"}, "forge_repository": "owner/name"}, "milestone_branch": {"work_item_id": "wi-1", "state": "READY", "branch": "milestone/wi-1", "trunk": "main", "branch_point": "<HEAD>", "binding_generation": 1, "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12", "draft": false}, "last_observation": {"observed_at": "2026-01-02T03:09:00Z", "tip": "<HEAD>", "remote_branch": "<HEAD>", "remote_trunk": "<HEAD>", "fresh": true, "behind": 0}, "merge": null, "release": null}}
+exit 0
+== merged
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (binding, sha256 83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e) milestone_branches=False release=True trunk=origin/main forge=owner/name
+milestone branch: milestone/wi-1 for wi-1 (MERGED_SQUASHED), branch point <HEAD>, pull request #12 https://github.com/owner/name/pull/12 (draft), not observed yet, merge: accepted at <HEAD> (attempt 1), release: v1.0.0 https://github.com/x
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_policy": {"path": ".workflow-controller/policy.json", "source": "binding", "sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "milestone_branches_enabled": false, "release_enabled": true, "trunk": {"branch": "main", "remote": "origin"}, "forge_repository": "owner/name"}, "milestone_branch": {"work_item_id": "wi-1", "state": "MERGED_SQUASHED", "branch": "milestone/wi-1", "trunk": "main", "branch_point": "<HEAD>", "binding_generation": 1, "pr": {"number": 12, "url": "https://github.com/owner/name/pull/12", "draft": true}, "last_observation": null, "merge": {"state": "accepted", "head": "<HEAD>", "attempts": 1}, "release": {"state": "PUBLISHED", "tag": "v1.0.0", "version": "1.0.0", "url": "https://github.com/x"}}}
+exit 0
+== another branch
+$ git -C repo switch -q main
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+repository policy: .workflow-controller/policy.json (HEAD, sha256 83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e) milestone_branches=False release=True trunk=origin/main forge=owner/name
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_policy": {"path": ".workflow-controller/policy.json", "source": "HEAD", "sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "milestone_branches_enabled": false, "release_enabled": true, "trunk": {"branch": "main", "remote": "origin"}, "forge_repository": "owner/name"}}
+exit 0
+== a policy that nobody can read
+$ cd repo && echo '{' > .workflow-controller/policy.json && git commit -qam Bad
+$ inspect repo
+stderr error: .workflow-controller/policy.json: is not valid JSON: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+exit 20
+$ --json inspect repo
+stderr error: .workflow-controller/policy.json: is not valid JSON: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+exit 20
+== a damaged binding
+$ for f in rt/repositories/*/milestones/*.json; do echo '{' > $f; done
+$ inspect repo
+stderr error: the binding record <ROOT>/rt/repositories/<KEY>/milestones/wi-1.json cannot be read: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+exit 20
+$ --json inspect repo
+stderr error: the binding record <ROOT>/rt/repositories/<KEY>/milestones/wi-1.json cannot be read: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+exit 20

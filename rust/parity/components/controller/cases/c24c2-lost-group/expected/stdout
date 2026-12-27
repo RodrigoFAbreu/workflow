@@ -1,0 +1,122 @@
+== given up
+$ step repo (then kill -KILL $(cat work/side))
+exit -9
+made home/.config/workflow-controller/settings.json 644
+made rt/jobs/<ID 2>.json 644
+   controller_generation: 1
+   controller_runtime: <RUNTIME>
+   controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "833db114cc7f7c09"}
+   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_tree_digest: <RUNTIME>
+   created_at: "<NOW>"
+   event_seq: <N>
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<ID 2>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<ID 2>"
+   pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": null, "last_completed_checkpoint_id": null, "phase": "PLANNING", "plan_revision": null, "pre_work_item_keys": ["wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol: {"action_id": "plan.author", "decided_ns": <N>, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "plan.author", "invocation": "/milestone-plan wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "planner", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "plan_needed", "remedy": null, "text": "the item needs a plan"}, "row": "7", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "0dd35e799b810d9b8d6e264965772506a4f3d1a40c02ee3332310d2d8c81bb65", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   run_id: "<ID 1>"
+   schema_version: 1
+   selected_action: {"automatic": true, "command": "/milestone-plan wi-1", "declined": false, "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "kind": "slash_command", "reason": "the item needs a plan", "task_addendum": null}
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   usage: {"accounting": "open", "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-plan", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly_start": null, "window_resets_at": null}
+   work_item_id: "wi-1"
+   worker_anchor: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   worker_route: {"config_source": "settings", "effort": null, "fresh_session": true, "harness": "claude-code", "model": null, "role": "milestone-plan", "single_agent": false, "sources": {"effort": "inherit", "harness": "default", "model": "inherit"}}
+   worker_state: {"excluded_processes": [], "owned_processes": [{"cmdline": "sleep 300", "pid": <N>, "source": "group", "start_ticks": <N>}], "owned_processes_seen_count": 1, "scan": "verified", "since": "<NOW>", "state": "WAITING", "turns": 1, "waiting_on": {"command_lifecycles": [], "tasks": [{"description": "suite", "task_id": "a"}], "wakeups": []}}
+   worker_streams: {"events_path": "<ROOT>/rt/jobs/<ID 2>/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<ID 2>/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<ID 2>/worker.stdout"}
+made rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "/milestone-plan wi-1", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+made rt/jobs/<ID 2>/worker.stderr 600
+made rt/jobs/<ID 2>/worker.stdout 600
+   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
+   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"<NOW>","message":{"role":"assistant","content":[{"type":"tool_use","id":"t_a","name":"Bash","input":{"command":"x","run_in_background":true}}]}}
+   {"type":"system","subtype":"background_tasks_changed","session_id":"s","tasks":[{"task_id":"a","task_type":"local_bash","description":"suite"}]}
+   {"type":"system","subtype":"task_started","session_id":"s","task_id":"a","tool_use_id":"t_a","description":"suite","is_backgrounded":true,"task_type":"local_bash"}
+   {"type":"user","session_id":"s","parent_tool_use_id":null,"timestamp":"<NOW>","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t_a","content":"running","is_error":false}]}}
+   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: as before
+   current_job_id: "<ID 2>"
+   ended_at: null
+   exit_code: null
+   job_ids: ["<ID 2>"]
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "running"
+   target_repo: "<ROOT>/repo"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "job_started", "job_id": "<ID 2>", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+made rt/usage.json 644
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: {"<TOKEN>": {"baseline": {"five_hour": {"start": null, "window_resets_at": null}, "weekly": {"start": null, "window_resets_at": null}}, "created_at": <NOW>, "expires_at": <NOW>, "five_hour": {"amount": 8.0, "start": null, "window_resets_at": null}, "job_id": "<ID 2>", "model": null, "provider": "claude", "renewed_at": <NOW>, "repository": "<ROOT>/repo", "role": "milestone-plan", "rolled_over": 0, "run_id": "<ID 1>", "weekly": {"amount": 1.0, "start": null, "window_resets_at": null}}}
+   settled: {}
+   spend: {"repository": {}, "run": {"claude": {"<ID 1>": {"charged": 0.0, "updated_at": <NOW>}}}}
+   version: 2
+$ python3 lost.py worker
+the worker is ended; something of its group runs
+$ resume --abandon $id2 repo
+stderr error: `resume --abandon '<ID 2>'` refused, and no flag overrides it: Job <ID 2>'s recorded worker leader (pid <N>) is not running, but running process(es) <N> are in its recorded process group <N>. That group number may have been reused since the job started: verify those processes (`ps -o pid,pgid,lstart,args -g <N>`) before ending the group (`kill -TERM -- -<N>`), or wait for them; then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+$ python3 lost.py seen; python3 lost.py anchor; python3 lost.py group
+status LAUNCHED | state WAITING | tasks 1 | wakeups [] | brackets 0 | owned ['group'] | not owned []
+the anchor runs
+ended
+$ resume --abandon $id2 repo
+<ID 2>: FAILED (OperatorAbandoned; was LAUNCHED; validity=None); recorded worker liveness: inactive
+exit 0
+changed rt/jobs/<ID 2>.json 644
+   event_seq: <N>
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   worker_liveness: {"acknowledged": false, "current": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pid_namespace": "<pid_namespace>"}, "members": [], "process_answer": "not live", "process_basis": "no_running_member", "reason": "no running member of the recorded process group exists in this boot and pid namespace", "recorded": {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}, "row": "same_boot", "verdict": "inactive"}
+changed rt/jobs/<ID 2>/events.jsonl 600
+   {"at": "<NOW>", "command": "/milestone-plan wi-1", "event": "planned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "launched", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "worker_spawned", "job_id": "<ID 2>", "pgid": <N>, "pid": <N>, "seq": <N>, "v": 1}
+   {"abandoned_status": "LAUNCHED", "at": "<NOW>", "event": "abandoned", "job_id": "<ID 2>", "seq": <N>, "v": 1}
+$ python3 lost.py anchor
+the anchor has ended
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<ID 2>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+work/log - claude in <ROOT>/repo
+work/log [-p]
+work/log [--input-format]
+work/log [stream-json]
+work/log [--output-format]
+work/log [stream-json]
+work/log [--verbose]
+work/log [--permission-mode]
+work/log [auto]
+work/log [--append-system-prompt]
+work/log [Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.]
+work/log [--disallowedTools]
+work/log [CronCreate,CronDelete,RemoteTrigger]
+work/log tag <ID 2>
+work/log task {"type": "user", "message": {"role": "user", "content": "/milestone-plan wi-1"}}

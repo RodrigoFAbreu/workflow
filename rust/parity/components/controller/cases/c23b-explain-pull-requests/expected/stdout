@@ -1,0 +1,61 @@
+== a first report
+$ explain repo
+lifecycle lock: free
+repository preflight: refuse -- wi-1 is bound to milestone/wi-1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of no observation yet)
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38f: disposition external_gate, action pr.review.external
+  evidence: protocol row 38f: awaiting_pr_fact (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet
+pull request report: the next step queries pull request #12 for commit 555555555555 and reports it to the Workflow (row 38f). It first waits while the checks are pending and ci_green is unmet.
+human gate -- what is required: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_preflight": {"action": "refuse", "work_item_id": "wi-1", "branch": "milestone/wi-1", "binding_state": "PR_OPEN", "gate": null, "detail": "wi-1 is bound to milestone/wi-1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of no observation yet)", "as_of": null, "base": null}, "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "pr_report": {"row": "38f", "queried_commit": "5555555555555555555555555555555555555555", "pull_request": 12, "waits": true, "last_report": null}}
+exit 0
+== after a report
+$ explain repo
+lifecycle lock: free
+repository preflight: refuse -- wi-1 is bound to milestone/wi-1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of no observation yet)
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38g: disposition external_gate, action pr.review.external
+  evidence: protocol row 38g: awaiting_pr_fact (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet
+pull request report: the next step queries pull request #12 for commit 555555555555 and reports it to the Workflow (row 38g). A report was already sent: if GitHub's answer is the same, the step stops (reported; the report changed nothing -- pr_report_unchanged).
+human gate -- what is required: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38g: awaiting_pr_fact (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_preflight": {"action": "refuse", "work_item_id": "wi-1", "branch": "milestone/wi-1", "binding_state": "PR_OPEN", "gate": null, "detail": "wi-1 is bound to milestone/wi-1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of no observation yet)", "as_of": null, "base": null}, "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38g", "disposition": "external_gate", "action_id": "pr.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}, "pr_report": {"row": "38g", "queried_commit": "5555555555555555555555555555555555555555", "pull_request": 12, "waits": false, "last_report": "sha"}}
+exit 0
+== no pull request
+$ explain repo
+lifecycle lock: free
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38f: disposition external_gate, action pr.review.external
+  evidence: protocol row 38f: awaiting_pr_fact (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet
+human gate -- what is required: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== a person accepts
+$ explain repo
+lifecycle lock: free
+repository preflight: refuse -- wi-1 is bound to milestone/wi-1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of no observation yet)
+phase: AWAITING_FUNCTIONAL_REVIEW
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 38f: disposition external_gate, action pr.review.external
+  evidence: protocol row 38f: awaiting_pr_fact (external_gate)
+reason: AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet
+human gate -- what is required: the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "AWAITING_FUNCTIONAL_REVIEW", "evidence": ["protocol row 38f: awaiting_pr_fact (external_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "AWAITING_FUNCTIONAL_REVIEW: awaiting_pr_fact: the acceptance gate awaits a pull-request fact: ci_green: no fact yet", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_FUNCTIONAL_REVIEW", "what_is_required": "the acceptance gate awaits a pull-request fact: ci_green: no fact yet; action: pr.review.external; satisfied by: pr_review_result", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "repository_preflight": {"action": "refuse", "work_item_id": "wi-1", "branch": "milestone/wi-1", "binding_state": "PR_OPEN", "gate": null, "detail": "wi-1 is bound to milestone/wi-1 (binding state PR_OPEN), so the trunk cannot start a milestone, unless its pull request has been merged (as of no observation yet)", "as_of": null, "base": null}, "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "38f", "disposition": "external_gate", "action_id": "pr.review.external", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0

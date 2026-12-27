@@ -1,0 +1,76 @@
+== Workflow 2.5.1
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ inspect repo
+stderr error: Workflow 2.5.1 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+$ explain repo
+stderr error: Workflow 2.5.1 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+$ --json explain repo
+stderr error: Workflow 2.5.1 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ resume --abandon c23b-a repo
+stderr error: Workflow 2.5.1 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ resume repo
+stderr error: Workflow 2.5.1 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+== Workflow 2.6.0
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a LAUNCHED /milestone-plan wi-1 (work item wi-1): age <AGE>
+handoff: none
+active:
+  job c23b-a (LAUNCHED, /milestone-plan wi-1, work item wi-1, target <ROOT>/repo, started 2026-01-02T03:00:00Z): no worker recorded
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ inspect repo
+stderr error: Workflow 2.6.0 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+$ explain repo
+stderr error: Workflow 2.6.0 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+$ --json explain repo
+stderr error: Workflow 2.6.0 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+$ follow repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ resume --abandon c23b-a repo
+stderr error: Workflow 2.6.0 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ resume repo
+stderr error: Workflow 2.6.0 is not supported by this Controller, which needs the orchestration protocol of Workflow 2.7.0 or later; update the target with the Workflow Manager
+exit 20
+changed rt/notifications.jsonl 600
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}
+   {"at": "<NOW>", "detail": "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key", "status": "not_configured"}

@@ -1,0 +1,39 @@
+== no such record
+$ follow --run c23b-x repo
+stderr error: no readable run record 'c23b-x' under <ROOT>/rt
+exit 20
+$ follow --job c23b-x repo
+stderr error: no readable job record 'c23b-x' under <ROOT>/rt
+exit 20
+$ --json follow --job it's repo
+stderr error: no readable job record "it's" under <ROOT>/rt
+exit 20
+$ follow --run ../runs/c23b-r repo
+stderr error: no readable run record '../runs/c23b-r' under <ROOT>/rt
+exit 20
+$ follow --run  repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+$ follow --job  repo
+nothing active for <ROOT>/repo; no runs recorded
+exit 0
+process c runs
+== another target
+$ follow --run c23b-r repo
+stderr error: run c23b-r belongs to target '/elsewhere', not <ROOT>/repo
+exit 20
+$ follow --job c23b-a repo
+stderr error: job c23b-a belongs to target None, not <ROOT>/repo
+exit 20
+process c runs
+== no target
+$ follow --run c23b-r repo
+stderr error: run c23b-r belongs to target None, not <ROOT>/repo
+exit 20
+$ follow --run c23b-s repo
+stderr error: no readable run record 'c23b-s' under <ROOT>/rt
+exit 20
+$ follow --run c23b-t repo
+stderr error: no readable run record 'c23b-t' under <ROOT>/rt
+exit 20
+process c runs

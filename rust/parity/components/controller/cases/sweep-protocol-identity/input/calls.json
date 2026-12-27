@@ -1,0 +1,140 @@
+{
+  "setup": [
+    {
+      "install": "repo",
+      "scripts": {
+        "scripts/workflow_protocol.py": "$fake",
+        "scripts/workflow_state.py": "A = 1\n",
+        "scripts/workflow": "#!/bin/sh\necho native\n"
+      }
+    },
+    {
+      "commit": "repo",
+      "as": "wf",
+      "files": {}
+    }
+  ],
+  "calls": [
+    {
+      "call": "protocol.identity",
+      "args": [
+        "$root/repo"
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.identity",
+      "args": [
+        "$root/repo"
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false,
+      "before": [
+        {
+          "write": "repo/scripts/extra.py",
+          "text": "A = 1\n"
+        }
+      ]
+    },
+    {
+      "call": "protocol.identity",
+      "args": [
+        "$root/repo"
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false,
+      "before": [
+        {
+          "write": "repo/scripts/workflow_state.py",
+          "text": "A = 1\n\n# edited\n"
+        }
+      ]
+    },
+    {
+      "call": "protocol.identity",
+      "args": [
+        "$root/repo"
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false,
+      "before": [
+        {
+          "install": "repo",
+          "scripts": {
+            "scripts/workflow_protocol.py": "$fake",
+            "scripts/workflow_state.py": "A = 1\n",
+            "scripts/workflow": "#!/bin/sh\necho coherent\n"
+          }
+        }
+      ]
+    },
+    {
+      "call": "protocol.run",
+      "args": [
+        "$root/repo",
+        "next-action",
+        []
+      ],
+      "options": {
+        "expected_digests": {
+          "scripts/workflow_protocol.py": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac",
+          "scripts/workflow_state.py": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325",
+          "scripts/workflow": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+        }
+      },
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.run",
+      "args": [
+        "$root/repo",
+        "describe",
+        []
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false,
+      "before": [
+        [
+          "git",
+          "repo",
+          "config",
+          "hook.mine.event",
+          "post-checkout"
+        ],
+        [
+          "git",
+          "repo",
+          "config",
+          "hook.mine.command",
+          "true"
+        ]
+      ]
+    }
+  ]
+}

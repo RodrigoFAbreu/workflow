@@ -1,4 +1,4 @@
-//! Reads this crate's own source as tokens, for rules about it.
+//! Reads this crate's own source as tokens, for the rules in `tests/source_rules.rs`.
 //!
 //! It is a lexer with matched brackets and function bodies, not a parser: comments are dropped,
 //! texts are decoded, and a rule sees list literals, calls and names. Every file under `src/` is

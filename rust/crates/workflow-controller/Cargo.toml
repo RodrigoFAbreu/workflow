@@ -16,6 +16,10 @@ path = "src/main.rs"
 name = "workflow-controller-parity-shim"
 path = "src/bin/workflow-controller-parity-shim.rs"
 
+[[bin]]
+name = "workflow-controller-parity-cli"
+path = "src/bin/workflow-controller-parity-cli.rs"
+
 # These run their tests in PID namespaces, with a main of their own.
 [[test]]
 name = "worker_children"
@@ -43,6 +47,18 @@ harness = false
 
 [[test]]
 name = "codex_worker"
+harness = false
+
+[[test]]
+name = "stand_ins"
+harness = false
+
+[[test]]
+name = "cli_step"
+harness = false
+
+[[test]]
+name = "cli_installed"
 harness = false
 
 [[test]]

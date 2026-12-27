@@ -1,0 +1,420 @@
+# The jobs that Codex does through a whole step: the review of a plan or of an implementation, the worker that applies a
+# review, the self-review, and what a checkpoint of Codex may land.
+#
+# The cases c24b1-* run `execute_step` and `resume` on both sides (`adapters/job_step_wrappers.py`), and compare the
+# answers, the record of the job, its events, the commits, the branches and refs, the index, the status and every file of
+# the managed repository, and what is left of the folder of the worker. Their generator is `tools/gen_c24b1_cases.py`.
+# In the cases with `carried` the Workflow and the generator of bundles are stand-ins, whose answers the case scripts; in
+# the cases with `target` (review-gate, review-stale, real-*) the Workflow is the real one, and in real-* its generator too:
+# there the preconditions of the next review are asked of the Workflow after the step, and after the operator's generation.
+#
+# Below, "test | case" names the cases that prove a test; a name without a prefix is c24b1-*.
+#
+# test_codex_apply_safety.py
+# PlanRefusalsTest
+#   test_a_link_or_special_file_at_a_member_is_refused_at_carry_out, test_a_hardlink_at_a_member_is_copied_never_written_through,
+#   test_a_private_key_armour_line_in_a_member_is_refused_and_never_recorded, test_a_write_outside_the_set_is_refused,
+#   test_a_state_change_outside_this_items_entry_is_refused, test_a_state_file_that_is_not_a_state_document_is_refused,
+#   test_an_added_or_dropped_intent_to_add_entry_is_refused, test_a_commit_or_a_ref_made_by_the_plan_role_is_refused,
+#   test_a_hook_written_into_the_clone_is_refused (this one, a changed config and a clone that is gone: only after a
+#     Controller that was lost, by `resume`), test_a_deleted_member_and_a_gone_clone_are_refused | plan-refused
+#   test_foreign_dirt_of_each_kind_refuses_before_the_clone,
+#   test_a_member_that_cannot_be_carried_in_refuses_before_the_clone | plan-managed
+# PlanBoundaryTest
+#   test_derived_leftovers_in_the_clone_are_discarded, test_another_items_entry_changed_meanwhile_is_kept_and_the_job_ends_at_the_gate,
+#   test_this_items_entry_moved_meanwhile_is_refused_as_changed,
+#   test_a_managed_member_changed_by_someone_else_is_refused_and_nothing_is_written | plan-managed
+#   test_a_kill_at_each_member_boundary_of_the_carry_out_is_finished_by_resume | lost-stages; c21h-half-written (each member)
+# PlanRoleNoMarkerTest | plan-refused (a module among the scripts: carry_out_of_set, and nothing of it runs)
+# ImplRefusalsTest | impl-ends
+# ImplBoundaryTest
+#   test_a_landed_site_hook_a_root_module_and_a_bytecode_file_run_nothing | impl-ends, generator-plants
+#   test_after_the_carried_out_ending_the_operators_regeneration_passes_the_next_preconditions | real-impl
+# PlanOperatorTest
+#   test_after_the_carried_out_ending_the_operators_regeneration_passes_the_next_preconditions | real-plan
+#   test_the_stale_bundle_variants_stay_failed_through_the_job | plan-ends
+# CauseCoverageTest: two tests hold the list of the causes of the carry, which is c20b-names; that each has a test of
+#   Python is no fact about the program. The third, that the code of the gate is no cause of a refusal, is c20b-names and
+#   the records of plan-ends.
+#
+# test_codex_apply_regeneration.py
+# PlanRegenerationTest, ImplRegenerationTest (the tests that both have)
+#   test_a_clean_landing_is_regenerated_and_hands_the_next_stage_its_preconditions | real-plan, real-impl
+#   test_a_run_past_the_regeneration_gate_without_regenerating_launches_no_review | real-plan, real-impl (the gate and the
+#     next step in one repository)
+#   test_a_poisoned_environment_runs_nothing | generator-guard (what the generator gets), c20c-generator-run (a hostile
+#     program first on PATH), c20c-generator-bash
+#   test_an_absolute_traversal_and_link_line_each_end_at_the_gate_before_the_generator | generator-guard
+#   test_a_context_list_naming_a_file_outside_the_repository_is_refused | generator-guard (plan); real-impl (the step does
+#     not start: bundle_unverified)
+# PlanRegenerationRecordTest, ImplRegenerationTest (the tests that both have)
+#   test_a_context_list_rewritten_during_the_run_is_not_trusted,
+#   test_an_unreadable_record_and_an_unmanaged_generator_end_at_the_gate | generator-guard
+#   test_a_failed_or_slow_generator_and_a_git_that_is_not_isolated_end_at_the_gate | generator-guard (it fails; a hook that
+#     Git would run); not proven: a step whose generator is too slow. The time allowed is fixed, so only the function shows
+#     generator_timed_out (c20c-generator-late)
+#   test_a_plant_in_the_tree_ends_at_the_gate_or_runs_nothing | generator-plants; real-plan (compiled code that Python would
+#     load runs nothing; the generator of generator-plants is no Python program). In a plan, a script that was edited with
+#     its digest is refused by the carry, and a missing record of the installation fails the job, both before the guard
+#   test_a_clean_context_list_of_repository_files_is_regenerated | generator-guard
+# ImplRegenerationTest (its own)
+#   test_a_landed_path_on_the_surface_ends_at_the_gate | generator-plants, impl-ends
+#   test_an_edited_managed_script_with_its_digest_edited_to_match_is_refused_by_the_landing_alone | generator-plants
+#   test_a_record_cut_off_after_the_landing_runs_no_query_over_the_landed_scripts_on_resume | lost-stages,
+#     c21h-gate-before-queries
+#   test_a_changed_file_link_landed_by_the_worker_is_refused_and_never_followed,
+#   test_a_local_link_exposed_by_a_landing_that_removes_the_ignore_rule_never_reaches_the_generator | generator-guard
+#
+# test_job_codex_apply.py
+# PlanRoleTest
+#   test_a_routed_plan_apply_ends_at_the_regeneration_gate, test_the_gate_message_names_the_plan_steps,
+#   test_a_gate_record_passes_validate_record_and_resume_never_reconciles_it,
+#   test_a_worker_that_changed_nothing_is_the_no_progress_judgement,
+#   test_a_reconcile_answer_that_is_not_the_stale_bundle_is_the_resolutions_own_ending,
+#   test_condition_2_one_reason_with_exactly_the_stale_bundle_text,
+#   test_condition_3_the_managed_manifest_is_an_older_integer_revision,
+#   test_condition_4_no_rejected_marker_and_a_bound_binding_at_the_revision | plan-ends
+#   test_condition_1_the_carry_is_done_after_every_member_was_written | c21h-judge-stale, lost-stages
+#   test_after_the_operator_regenerates_the_next_review_preconditions_pass | real-plan
+# ImplRoleTest
+#   test_a_routed_implementation_apply_with_a_pending_entry_lands_over_the_carry_base_and_ends_at_the_gate,
+#   test_the_gate_message_names_the_landed_range_before_the_steps,
+#   test_a_usage_limit_with_no_change_is_interrupted_and_waits,
+#   test_an_unrelated_branch_move_after_d4_still_refuses (managed_branch_moved, with the entry already committed),
+#   test_a_refused_landing_carries_nothing_out_and_keeps_the_clone,
+#   test_the_apply_branch_is_taken_before_the_review_and_worker_branches | impl-ends
+#   test_after_the_operator_reads_the_range_and_regenerates_the_next_review_preconditions_pass | real-impl
+#   test_a_worker_killed_before_its_end_is_recorded_ends_interrupted_on_resume | c21h-stages-impl, c21l-carries
+#   test_a_kill_at_preparing_is_recovered_as_not_started_and_the_rerun_launches_from_the_kept_commit | lost-stages (the
+#     commit stays and the job is ended); impl-ends (a job from a head with nothing to commit); c20b-commit-pending
+#   test_the_usage_gate_is_asked_with_the_codex_provider_on_the_single_route_and_the_chain | apply-gate
+# PlanEndingsTest
+#   test_carry_foreign_dirt_at_carry_in_is_worker_not_started_with_no_codex_and_no_clone,
+#   test_carry_member_refused_at_carry_in_is_worker_not_started, test_carry_managed_changed | plan-managed
+#   test_carry_out_of_set, test_carry_state_foreign, test_carry_unexpected_commit, test_clone_git_changed,
+#   test_carry_index_changed, test_carry_member_refused_at_carry_out,
+#   test_carry_clone_gone_names_the_members_not_yet_written | plan-refused
+#   test_a_worker_failure_keeps_the_launchers_subtype_and_the_clone,
+#   test_a_usage_limit_keeps_its_fact_and_is_interrupted_for_the_wait_path,
+#   test_a_sandbox_breach_is_failed_and_keeps_the_clone | plan-ends
+#   test_an_exception_after_the_spawn_is_failed_naming_it_with_the_stage_and_keeps_the_clone | plan-ends (the worker leaves
+#     a folder where its output is kept)
+# PlanGuardedRunTest, ImplGuardedRunTest
+#   test_a_clean_landing_is_regenerated_and_the_lane_continues | real-plan, real-impl
+#   test_the_finished_block_keeps_the_runs_ownership_tag | plan-ends, impl-ends
+#   test_a_kill_during_the_run_is_run_again_by_resume, test_a_record_at_finished_is_run_again_by_resume,
+#   test_a_kill_between_the_current_and_the_archive_replacement_leaves_a_missing_manifest_that_resume_regenerates,
+#   test_a_kill_between_the_current_and_the_archive_replacement_leaves_a_stale_archive_that_resume_regenerates,
+#   test_a_kill_in_the_middle_of_a_bundle_rewrite_is_run_again_by_resume,
+#   test_a_staging_directory_left_by_a_cut_off_run_is_discarded (that it is generated again; the real generator
+#     discards the folder), test_an_unrelated_invalid_reason_ends_the_plan_record_without_a_second_generator_run |
+#     generation-torn-plan, generation-torn-impl
+#   test_abandon_runs_no_generator | c21l-carries-given-up, c21h-end-without-plan, c21h-end-without-impl
+#   test_a_generator_that_survives_a_kill_is_ended_before_resume_runs_it_again | generator-survives (lost at `started`,
+#     and at `finished`)
+#   test_a_refusal_ends_at_the_gate_with_its_cause_and_runs_no_generator | plan-ends
+#   test_a_landing_that_touched_scripts_ends_at_the_gate | impl-ends
+# SelfReviewRoleTest, SelfReviewFromImplementingTest | self-ends; real-self (the bundle and the next review)
+# SelfReviewSitesTest
+#   test_one_predicate_names_the_roles_that_land_commits,
+#   test_the_route_enters_the_carry_branch_while_the_adapter_role_is_still_the_implementer | c21h-predicates, self-ends
+#   test_the_gate_text_names_the_implementation_stage_and_the_landed_range,
+#   test_the_gate_text_names_the_extra_exposure_only_for_a_landing_that_touched_the_surface,
+#   test_a_landing_that_changed_the_surface_ends_at_the_gate_naming_the_implementation_stage | c21h-gate-before-queries,
+#     c21h-generator-self; impl-ends and plan-ends for the texts of the other roles
+#   test_the_landing_profile_is_the_roles_and_the_checkpoint_roles_otherwise | self-ends, checkpoint-state
+#   test_abandon_of_a_record_with_a_begun_landing_runs_the_landings_recover_and_deletes_its_ref | c21h-end-without-impl
+#     (the same function, for a role that lands commits as this one does: c21h-predicates)
+#
+# test_job_codex_review.py
+# ImplementationJobTests, and the same tests of PlanJobTests: the map of c21i.toml for the job, and for the step
+#   c21m-step-review-plan, c21m-step-review-impl
+#   test_the_single_route_asks_the_gate_with_the_codex_provider_and_is_accounted | c21m-step-review-plan,
+#     c21m-step-review-impl (with a reservation), c21i-usage
+#   test_the_chain_path_asks_the_gate_with_the_codex_provider, test_a_claude_route_keeps_the_unchanged_gate_call,
+#   test_a_hold_leaves_no_record_no_reservation_and_no_process | review-gate
+# PlanJobTests
+#   test_resume_*, test_an_unknown_stage_is_a_recovery_error, test_abandon_of_each_stage_*, test_a_drifted_release_* |
+#     c21l-codex-reviews, c21i-reconcile-stages, c21i-reconcile-damaged, c21i-stops-plan, c21i-stops-refused
+#   test_resume_phase_one_never_re_attaches_to_a_review_whose_process_is_alive | c21l-codex-processes
+#   test_the_exception_handler_*, test_an_exception_after_the_terminal_write_is_never_recovered_again | c21i-run-fails,
+#     c21i-write-fails, c21i-stops-error
+#   test_abandon_of_a_review_whose_process_is_alive_gives_the_codex_guidance | given-up-alive
+#
+# test_codex_implement_safety.py
+# SurfacePlantTest | checkpoint-surface; StatePlantTest | checkpoint-state
+# CheckpointStateTest | checkpoint-state; GuardBreachTest | checkpoint-guard
+# CausesCoveredTest | c19b-constants has the list of the causes of a landing; that each has a test of Python is no fact about
+#   the program.
+#
+# test_fake_codex_contract.py::FakeCodexContractTest
+#   The port does not read the captures of the real program, and Python's stand-in for Codex (`tests/fake_codex.py`) is no
+#   part of the program. What the class says of the program is recorded from the same Python:
+#   test_review_argv_is_the_captured_recommended_invocation | c17a-argv (`exec`), c17a-check-argv
+#   test_the_composing_command_carries_the_captured_exec_overrides | c17a-argv (`app-server`)
+#   test_the_constants_follow_the_captures, test_features_does_not_accept_strict_config_and_exec_does | c17a-constants
+#   test_the_pre_step_is_recorded_and_the_harness_registered | c17a-constants (PRE_STEP_CAPTURED), c17d-verdicts
+
+["test_codex_apply_safety.py::PlanRefusalsTest"]
+verdict = "mirrored"
+reason = "each thing that a worker on a plan may not do in its clone, and each state of the managed repository that stops it before the clone, through a whole step"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-plan-refused",
+    "rust/parity/components/controller/cases/c24b1-plan-managed",
+]
+
+["test_codex_apply_safety.py::PlanBoundaryTest"]
+verdict = "mirrored"
+reason = "what is carried back and what is not when someone else changes the managed repository meanwhile, and a Controller lost while the members are written"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-plan-managed",
+    "rust/parity/components/controller/cases/c24b1-lost-stages",
+    "rust/parity/components/controller/cases/c21h-half-written",
+]
+
+["test_codex_apply_safety.py::PlanRoleNoMarkerTest"]
+verdict = "mirrored"
+reason = "a file that the worker of a plan puts among the scripts of its clone is refused: nothing of it is carried to the managed repository, and it is not run"
+evidence = ["rust/parity/components/controller/cases/c24b1-plan-refused"]
+
+["test_codex_apply_safety.py::ImplRefusalsTest"]
+verdict = "mirrored"
+reason = "each thing that a worker on an implementation may not change, and the commit of the entry that fails, through a whole step"
+evidence = ["rust/parity/components/controller/cases/c24b1-impl-ends"]
+
+["test_codex_apply_safety.py::ImplBoundaryTest"]
+verdict = "mirrored"
+reason = "landed files that would run are not run, and after the gate the operator's generation lets the next review start, with the real Workflow and its generator"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-impl-ends",
+    "rust/parity/components/controller/cases/c24b1-generator-plants",
+    "rust/parity/components/controller/cases/c24b1-real-impl",
+]
+
+["test_codex_apply_safety.py::PlanOperatorTest"]
+verdict = "mirrored"
+reason = "each variant of a stale bundle that stays failed, and after the gate the operator's generation lets the next review start, with the real Workflow and its generator"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-plan-ends",
+    "rust/parity/components/controller/cases/c24b1-real-plan",
+]
+
+["test_codex_apply_safety.py::CauseCoverageTest"]
+verdict = "function-covered"
+reason = "the list of the causes of the carry, and that the code of the gate is not one of them; that each cause has a test of Python is not a fact about the program"
+evidence = [
+    "rust/parity/components/controller/cases/c20b-names",
+    "rust/parity/components/controller/cases/c24b1-plan-ends",
+]
+
+["test_codex_apply_regeneration.py::PlanRegenerationTest"]
+verdict = "mirrored"
+reason = "with the real Workflow and its generator: the bundle of a plan is generated after a clean step and the next review can start, and a step past the gate starts none. Lines of the list of the context that leave the repository end at the gate, and a hostile environment runs nothing"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-plan-ends",
+    "rust/parity/components/controller/cases/c24b1-generator-guard",
+    "rust/parity/components/controller/cases/c24b1-real-plan",
+    "rust/parity/components/controller/cases/c20c-generator-run",
+    "rust/parity/components/controller/cases/c20c-generator-bash",
+]
+
+["test_codex_apply_regeneration.py::PlanRegenerationRecordTest"]
+verdict = "function-covered"
+reason = "each refusal of the guard of the generator ends a step on a plan at the gate with its cause. Not proven through a step: a generator that is too slow (generator_timed_out), which only the function shows (c20c-generator-late)"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-generator-guard",
+    "rust/parity/components/controller/cases/c24b1-generator-plants",
+    "rust/parity/components/controller/cases/c20c-generator-late",
+    "rust/parity/components/controller/cases/c24b1-real-plan",
+]
+
+["test_codex_apply_regeneration.py::ImplRegenerationTest"]
+verdict = "function-covered"
+reason = "each refusal of the guard of the generator after a landing, what a landing may not expose, and with the real Workflow the next review. Not proven through a step: a generator that is too slow (generator_timed_out), which only the function shows (c20c-generator-late)"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-impl-ends",
+    "rust/parity/components/controller/cases/c24b1-generator-guard",
+    "rust/parity/components/controller/cases/c24b1-generator-plants",
+    "rust/parity/components/controller/cases/c24b1-lost-stages",
+    "rust/parity/components/controller/cases/c21h-gate-before-queries",
+    "rust/parity/components/controller/cases/c20c-generator-late",
+    "rust/parity/components/controller/cases/c24b1-real-impl",
+    "rust/parity/components/controller/cases/c24b1-real-plan",
+    "rust/parity/components/controller/cases/c20c-generator-run",
+    "rust/parity/components/controller/cases/c20c-generator-bash",
+]
+
+["test_codex_apply_regeneration.py::CauseCoverageTest"]
+verdict = "function-covered"
+reason = "the list of the causes of a run of the generator; that each cause has a test of Python is not a fact about the program"
+evidence = ["rust/parity/components/controller/cases/c20c-generator-constants"]
+
+["test_codex_apply_regeneration.py::RegenerationSplitShapeTest"]
+verdict = "exempt"
+reason = "it counts the tests in the classes of Python's own test suite"
+
+["test_job_codex_apply.py::PlanRoleTest"]
+verdict = "mirrored"
+reason = "a step on a plan by Codex: the gate and its text, the generated bundle, and each answer of the Workflow that is not the stale bundle; after the gate the operator's generation lets the next review start, with the real Workflow and its generator"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-plan-ends",
+    "rust/parity/components/controller/cases/c24b1-lost-stages",
+    "rust/parity/components/controller/cases/c21h-judge-stale",
+    "rust/parity/components/controller/cases/c24b1-real-plan",
+]
+
+["test_job_codex_apply.py::ImplRoleTest"]
+verdict = "mirrored"
+reason = "a step on an implementation by Codex: the entry committed first, a branch that moves after it, the landing, the gate and its text, the usage limit, the budget, and a Controller lost before the worker; after the gate the operator's generation lets the next review start, with the real Workflow and its generator"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-impl-ends",
+    "rust/parity/components/controller/cases/c24b1-apply-gate",
+    "rust/parity/components/controller/cases/c24b1-lost-stages",
+    "rust/parity/components/controller/cases/c21h-stages-impl",
+    "rust/parity/components/controller/cases/c21l-carries",
+    "rust/parity/components/controller/cases/c20b-commit-pending",
+    "rust/parity/components/controller/cases/c24b1-real-impl",
+]
+
+["test_job_codex_apply.py::PlanEndingsTest"]
+verdict = "mirrored"
+reason = "each end of a job on a plan that is no success, with its cause, its stage and the clone that is kept, also when the Controller itself fails after the worker ran"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-plan-managed",
+    "rust/parity/components/controller/cases/c24b1-plan-refused",
+    "rust/parity/components/controller/cases/c24b1-plan-ends",
+]
+
+["test_job_codex_apply.py::PlanGuardedRunTest"]
+verdict = "mirrored"
+reason = "the generation of the bundle of a plan: after a clean step (with the real generator too), again after a Controller that was lost, with what still ran ended first, and not after a refusal"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-plan-ends",
+    "rust/parity/components/controller/cases/c24b1-generation-torn-plan",
+    "rust/parity/components/controller/cases/c24b1-generator-survives",
+    "rust/parity/components/controller/cases/c21l-carries-given-up",
+    "rust/parity/components/controller/cases/c21h-end-without-plan",
+    "rust/parity/components/controller/cases/c24b1-real-plan",
+]
+
+["test_job_codex_apply.py::ImplGuardedRunTest"]
+verdict = "mirrored"
+reason = "the generation of the bundle after a landing: after a clean step (with the real generator too), again after a Controller that was lost, with what still ran ended first, and not after a landing that touched the scripts"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-impl-ends",
+    "rust/parity/components/controller/cases/c24b1-generation-torn-impl",
+    "rust/parity/components/controller/cases/c24b1-generator-survives",
+    "rust/parity/components/controller/cases/c21l-carries-given-up",
+    "rust/parity/components/controller/cases/c21h-end-without-impl",
+    "rust/parity/components/controller/cases/c24b1-real-impl",
+]
+
+["test_job_codex_apply.py::SelfReviewRoleTest"]
+verdict = "mirrored"
+reason = "the self-review by Codex through a whole step: what lands, what the landing refuses, what stops it before the clone, and that the bundle is the Controller's; with the real Workflow and its generator the next review can start"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-self-ends",
+    "rust/parity/components/controller/cases/c24b1-real-self",
+]
+
+["test_job_codex_apply.py::SelfReviewFromImplementingTest"]
+verdict = "mirrored"
+reason = "a self-review that starts at the implementation: the commit of the phase and the record land, with the real Workflow the next review can start, and a review that only entered the phase generates nothing"
+evidence = [
+    "rust/parity/components/controller/cases/c24b1-self-ends",
+    "rust/parity/components/controller/cases/c24b1-real-self",
+]
+
+["test_job_codex_apply.py::SelfReviewSitesTest"]
+verdict = "mirrored"
+reason = "which roles land commits, the text of the gate for them, the fields that each may write, and a landing that had begun when the job is given up"
+evidence = [
+    "rust/parity/components/controller/cases/c21h-predicates",
+    "rust/parity/components/controller/cases/c21h-gate-before-queries",
+    "rust/parity/components/controller/cases/c21h-generator-self",
+    "rust/parity/components/controller/cases/c21h-end-without-impl",
+    "rust/parity/components/controller/cases/c24b1-self-ends",
+    "rust/parity/components/controller/cases/c24b1-checkpoint-state",
+]
+
+["test_job_codex_review.py::ImplementationJobTests"]
+verdict = "mirrored"
+reason = "the review of an implementation by Codex: each end of the job, and the budget that is asked for the provider of Codex"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-review-impl",
+    "rust/parity/components/controller/cases/c21m-step-review-plan",
+    "rust/parity/components/controller/cases/c24b1-review-gate",
+    "rust/parity/components/controller/cases/c21i-implementation-recorded",
+    "rust/parity/components/controller/cases/c21i-implementation-pending",
+    "rust/parity/components/controller/cases/c21i-no-protocol",
+    "rust/parity/components/controller/cases/c21i-not-started",
+    "rust/parity/components/controller/cases/c21i-worker-failed",
+    "rust/parity/components/controller/cases/c21i-codex-limit",
+    "rust/parity/components/controller/cases/c21i-worker-verdict",
+    "rust/parity/components/controller/cases/c21i-reviewer-changes",
+    "rust/parity/components/controller/cases/c21i-workflow-changes",
+    "rust/parity/components/controller/cases/c21i-usage",
+]
+
+["test_job_codex_review.py::PlanJobTests"]
+verdict = "mirrored"
+reason = "the review of a plan by Codex: each end of the job, the budget, a Controller that was lost at each stage, and a review that is given up, also while its process runs"
+evidence = [
+    "rust/parity/components/controller/cases/c21m-step-review-plan",
+    "rust/parity/components/controller/cases/c21m-step-review-impl",
+    "rust/parity/components/controller/cases/c21i-plan-recorded",
+    "rust/parity/components/controller/cases/c21i-no-protocol",
+    "rust/parity/components/controller/cases/c21i-not-started",
+    "rust/parity/components/controller/cases/c21i-worker-failed",
+    "rust/parity/components/controller/cases/c21i-codex-limit",
+    "rust/parity/components/controller/cases/c21i-worker-verdict",
+    "rust/parity/components/controller/cases/c21i-reviewer-changes",
+    "rust/parity/components/controller/cases/c21i-workflow-changes",
+    "rust/parity/components/controller/cases/c24b1-review-gate",
+    "rust/parity/components/controller/cases/c24b1-given-up-alive",
+    "rust/parity/components/controller/cases/c21l-codex-reviews",
+    "rust/parity/components/controller/cases/c21l-codex-processes",
+    "rust/parity/components/controller/cases/c21i-reconcile-stages",
+    "rust/parity/components/controller/cases/c21i-reconcile-damaged",
+    "rust/parity/components/controller/cases/c21i-stops-plan",
+    "rust/parity/components/controller/cases/c21i-stops-refused",
+    "rust/parity/components/controller/cases/c21i-stops-error",
+    "rust/parity/components/controller/cases/c21i-run-fails",
+    "rust/parity/components/controller/cases/c21i-write-fails",
+    "rust/parity/components/controller/cases/c21i-usage",
+]
+
+["test_codex_implement_safety.py::SurfacePlantTest"]
+verdict = "mirrored"
+reason = "each change of what a later worker would run stops the landing of a checkpoint, and the managed repository stays as it was"
+evidence = ["rust/parity/components/controller/cases/c24b1-checkpoint-surface"]
+
+["test_codex_implement_safety.py::StatePlantTest"]
+verdict = "mirrored"
+reason = "each change of the state outside the fields of a checkpoint stops the landing"
+evidence = ["rust/parity/components/controller/cases/c24b1-checkpoint-state"]
+
+["test_codex_implement_safety.py::CheckpointStateTest"]
+verdict = "mirrored"
+reason = "the fields that a checkpoint writes land, and not together with another field"
+evidence = ["rust/parity/components/controller/cases/c24b1-checkpoint-state"]
+
+["test_codex_implement_safety.py::GuardBreachTest"]
+verdict = "mirrored"
+reason = "a change in the .git of the clone is a breach, and nothing lands"
+evidence = ["rust/parity/components/controller/cases/c24b1-checkpoint-guard"]
+
+["test_codex_implement_safety.py::CausesCoveredTest"]
+verdict = "function-covered"
+reason = "the list of the causes of a landing; that each cause has a test of Python is not a fact about the program"
+evidence = ["rust/parity/components/controller/cases/c19b-constants"]
+
+["test_fake_codex_contract.py::FakeCodexContractTest"]
+verdict = "function-covered"
+reason = "the command lines, the constants and the registered harnesses; the captures of the real Codex and the Python stand-in for it, which the other tests compare, are no part of the program"
+evidence = [
+    "rust/parity/components/controller/cases/c17a-argv",
+    "rust/parity/components/controller/cases/c17a-check-argv",
+    "rust/parity/components/controller/cases/c17a-constants",
+    "rust/parity/components/controller/cases/c17d-verdicts",
+]

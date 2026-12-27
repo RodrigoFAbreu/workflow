@@ -2,8 +2,10 @@
 //! the Python tests. Python's tests ask the queries of Workflow 2.6.0, which are not ported; here a
 //! small script makes the same Git calls.
 
+mod namespace;
 mod target_repo;
 
+use std::ffi::OsString;
 use std::fs::{self, FileTimes};
 use std::os::unix::fs::symlink;
 use std::path::Path;
@@ -1032,15 +1034,23 @@ print(path == copy, path, oct(os.stat(copy).st_mode & 0o777) if os.path.exists(c
     fn a_noexec_directory_is_refused_before_the_child_starts() {
         let target = fixture();
         let mount = "mount -t tmpfs -o noexec,mode=0700 none \"$TMPDIR\"";
+        let made = namespace::unshare(&["--mount"], "mount -t tmpfs none /tmp");
+        let made =
+            made.expect("no mount namespace can be made here; this test must not pass without");
         let unshare = |script: &str| {
-            let mut command = target.command("unshare");
-            command.args(["-rm", "sh", "-c", script]);
+            let mut command = target.command(made[0]);
+            command.args(&made[1..]).arg("env");
+            // `sudo` passes no variable on, and has a search path of its own.
+            command.arg(format!("PATH={}", std::env::var("PATH").unwrap()));
+            let kept: Vec<OsString> = command
+                .get_envs()
+                .filter_map(|(name, value)| {
+                    Some([name, "=".as_ref(), value?].into_iter().collect())
+                })
+                .collect();
+            command.args(kept).args(["sh", "-c", script]);
             command
         };
-        if !unshare(mount).status().is_ok_and(|status| status.success()) {
-            eprintln!("SKIP: this machine allows no mount namespace");
-            return;
-        }
         let run = |native: bool, handoff: bool| {
             let mut sources = json!({ PROTOCOL: "print(1)" });
             if native {

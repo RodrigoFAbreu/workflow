@@ -1,0 +1,37 @@
+{
+  "id": "c23a-help-settings-clean-80",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "COLUMNS=80",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "settings",
+      "clean",
+      "--help"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "COLUMNS=80",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "settings",
+      "clean",
+      "--help"
+    ]
+  },
+  "cwd_tree": true
+}

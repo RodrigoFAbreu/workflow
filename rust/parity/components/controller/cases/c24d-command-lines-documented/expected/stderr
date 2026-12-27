@@ -1,0 +1,65 @@
+$ status
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ settings path
+$ settings show
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ inspect .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ explain .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ step .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ run --follow .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ follow .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ resume .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ run --max-steps 1 .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ run --review-external-round-cap 6 .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ notifications
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ notifications --test
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ usage --refresh --provider codex
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ usage --check --provider codex
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --work-item placeholder explain placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --role-effort review-implementation=max run placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ inspect placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --work-item placeholder milestone-binding --new-pr placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --work-item placeholder milestone-binding --abandon placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --routing-config routing.json run placeholder
+error: the routing config routing.json cannot be used: it cannot be read ([Errno 2] No such file or directory: 'routing.json')
+$ run placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ explain placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ resume placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ resume --abandon placeholder placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ follow placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ resume --abandon JOB_ID placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ resume --abandon JOB_ID --acknowledge-unverifiable-worker placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ step --follow placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ run --follow placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --runtime-dir placeholder run placeholder --pause-file placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ step placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --permission-mode bypassPermissions step placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))

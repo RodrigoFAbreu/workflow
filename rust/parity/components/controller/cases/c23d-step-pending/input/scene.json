@@ -1,0 +1,12 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "one", "records": {"c23d-a": {"base": "launched", "set": {}}}, "calls": [["step", "repo"], ["--json", "step", "repo"], ["resume", "repo"], ["step", "repo"]]},
+  {"note": "several", "records": {"c23d-a": {"base": "planned", "set": {}}, "c23d-b": {"base": "launched", "set": {}}, "c23d-c": {"base": "completed", "set": {}}, "c23d-d": {"base": "finished", "set": {}}, "c23d-g": {"base": "planned", "set": {"target_repo": "$root/other"}}}, "calls": [["step", "repo"], ["run", "repo"], ["resume", "repo"], ["step", "repo"]]},
+  {"note": "several, in the other order", "records": {"c23d-a": {"base": "planned", "set": {}}, "c23d-b": {"base": "launched", "set": {}}, "c23d-c": {"base": "completed", "set": {}}, "c23d-d": {"base": "finished", "set": {}}, "c23d-g": {"base": "planned", "set": {"target_repo": "$root/other"}}}, "calls": [["--json", "resume", "repo"], ["--json", "step", "repo"]]},
+  {"note": "a file that is no record", "files": {"rt/jobs/c23d-x.json": "{not json"}, "calls": [["step", "repo"], ["resume", "--abandon", "c23d-x", "repo"], ["step", "repo"]]},
+  {"note": "an unknown status", "records": {"c23d-a": {"base": "launched", "set": {"status": "ODD"}}}, "calls": [["step", "repo"]]},
+  {"note": "a newer Controller", "records": {"c23d-a": {"base": "launched", "set": {"controller_generation": 9}}}, "calls": [["step", "repo"]]},
+  {"note": "of another target", "records": {"c23d-a": {"base": "launched", "set": {"target_repo": "$root/other"}}}, "calls": [["step", "repo"]]}
+ ]
+}

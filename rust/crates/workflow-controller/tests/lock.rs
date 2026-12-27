@@ -5,6 +5,8 @@
 #[path = "../../workflow-pyvalue/tests/python/mod.rs"]
 mod python;
 
+mod namespace;
+
 use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
@@ -65,11 +67,17 @@ fn git(dir: &Path, args: &[&str]) {
     assert!(done.unwrap().success(), "git {args:?}");
 }
 
-/// A configuration file with which Git takes a repository of any owner.
-fn any_owner(repo: &Scratch) -> PathBuf {
+/// The variable for `env` with which Git takes a repository of any owner: `sudo` passes none on.
+fn any_owner(repo: &Scratch) -> String {
     let file = repo.0.join("any-owner");
     std::fs::write(&file, "[safe]\n\tdirectory = *\n").unwrap();
-    file
+    format!("GIT_CONFIG_GLOBAL={}", file.display())
+}
+
+/// The command that makes a PID namespace with its own `/proc`.
+fn pid_namespace() -> Vec<&'static str> {
+    let made = namespace::unshare(&["--pid", "--fork", "--mount-proc"], "[ $$ = 1 ]");
+    made.expect("no PID namespace can be made here; this test must not pass without one")
 }
 
 /// A child that is killed at the end of the test.
@@ -183,15 +191,12 @@ fn a_rust_holder_excludes_python_until_it_is_dropped() {
 }
 
 /// `File::try_lock` is `flock(2)`: the kernel lists this process's lock as `FLOCK`, not `POSIX` or
-/// `OFDLCK`, neither of which would exclude Python's.
+/// `OFDLCK`, neither of which would exclude Python's. A PID namespace lists the locks of its own
+/// processes too.
 #[test]
 fn the_kernel_lists_the_lock_as_a_flock() {
     let _alone = alone();
     use std::os::unix::fs::MetadataExt;
-    if when_free() == UNKNOWN {
-        eprintln!("SKIP: /proc/locks may be incomplete in this pid namespace");
-        return;
-    }
     let repo = Scratch::repo();
     let held = acquire_lifecycle_lock(&repo.0).unwrap();
     let inode = std::fs::metadata(held.path()).unwrap().ino().to_string();
@@ -278,30 +283,14 @@ fn a_linked_worktree_has_a_lock_of_its_own() {
 #[test]
 fn a_probe_in_a_child_pid_namespace_never_says_free() {
     let _alone = alone();
-    let unshare = |args: &[&str]| {
-        let mut command = Command::new("unshare");
-        command
-            .args([
-                "--user",
-                "--map-root-user",
-                "--pid",
-                "--fork",
-                "--mount-proc",
-            ])
-            .args(args);
-        command
-    };
-    let available = unshare(&["true"]).stderr(Stdio::null()).status();
-    if !available.is_ok_and(|status| status.success()) {
-        eprintln!("SKIP: unprivileged user and pid namespaces are unavailable here");
-        return;
-    }
+    let namespace = pid_namespace();
     let repo = Scratch::repo();
     let any_owner = any_owner(&repo);
     let held = acquire_lifecycle_lock(&repo.0).unwrap();
     let ask = |op: &str| {
-        let mut child = unshare(&[SHIM])
-            .env("GIT_CONFIG_GLOBAL", &any_owner)
+        let mut child = Command::new(namespace[0])
+            .args(&namespace[1..])
+            .args(["env", &any_owner, SHIM])
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .spawn()
@@ -324,14 +313,7 @@ fn a_probe_in_a_child_pid_namespace_never_says_free() {
 #[test]
 fn a_probe_in_a_child_pid_namespace_is_unknown_after_the_taker_dies() {
     let _alone = alone();
-    let namespace = ["-Urpf", "--mount-proc"];
-    let mut available = Command::new("unshare");
-    available.args(namespace).arg("true").stderr(Stdio::null());
-    let available = available.status();
-    if !available.is_ok_and(|status| status.success()) {
-        eprintln!("SKIP: unprivileged user and pid namespaces are unavailable here");
-        return;
-    }
+    let namespace = pid_namespace();
     let repo = Scratch::repo();
     let any_owner = any_owner(&repo);
     let git_dir = resolve_git_dir(&repo.0).unwrap();
@@ -349,14 +331,13 @@ fn a_probe_in_a_child_pid_namespace_is_unknown_after_the_taker_dies() {
         ask "$PROBE"; ask "$ACQUIRE"
     "#;
     let request = |op: &str| serde_json::json!({"op": op, "args": [repo.0]}).to_string();
-    let done = Command::new("unshare")
-        .args(namespace)
+    let done = Command::new(namespace[0])
+        .args(&namespace[1..])
+        .args(["env", &any_owner, &format!("SHIM={SHIM}")])
+        .arg(format!("PROBE={}", request("lock.probe_lifecycle_lock")))
+        .arg(format!("ACQUIRE={}", request("lock.acquire")))
         .args(["sh", "-c", script, "sh"])
         .arg(&git_dir)
-        .env("SHIM", SHIM)
-        .env("PROBE", request("lock.probe_lifecycle_lock"))
-        .env("ACQUIRE", request("lock.acquire"))
-        .env("GIT_CONFIG_GLOBAL", &any_owner)
         .output()
         .unwrap();
     let answers = String::from_utf8(done.stdout).unwrap();

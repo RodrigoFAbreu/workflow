@@ -1,0 +1,6 @@
+{
+ "common": {"claude": "turn; eof\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}},
+ "runs": [
+  {"note": "a step, a job given up and a resume", "records": {"c24c2-a": {"base": "launched", "set": {"event_seq": 2}}, "c24c2-b": {"base": "launched", "set": {"event_seq": 2}}, "c24c2-c": {"base": "finished", "set": {}}}, "files": {"rt/jobs/c24c2-a/events.jsonl": "{\"v\": 1, \"seq\": 99}\n", "rt/jobs/c24c2-b/events.jsonl": "{\"v\": 1, \"seq\": 99}\n"}, "sh": "mkdir -p rt/runs/r1 rt/jobs/c24c2-c; mkfifo rt/runs/r1.json rt/runs/r1/events.jsonl rt/jobs/c24c2-c/events.jsonl rt/jobs/c24c2-c/worker.stdout rt/jobs/c24c2-c/decision.json", "calls": [["step", "repo"], ["explain", "repo"], ["resume", "--abandon", "c24c2-b", "repo"], ["resume", "repo"], {"sh": "cat rt/jobs/c24c2-a/events.jsonl rt/jobs/c24c2-b/events.jsonl"}, {"sh": "python3 lost.py log"}]}
+ ]
+}

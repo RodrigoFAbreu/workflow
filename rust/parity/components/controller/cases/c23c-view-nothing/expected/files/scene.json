@@ -1,0 +1,10 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "no record", "calls": [["usage"], ["--json", "usage"]]},
+  {"note": "no runtime root", "sh": "rm -r rt", "calls": [["usage"], ["--json", "usage"]]},
+  {"note": "one provider", "calls": [["usage", "--provider", "claude"], ["--json", "usage", "--provider", "claude"], ["usage", "--provider", "codex"], ["--json", "usage", "--provider", "codex"], ["usage", "--provider", "all"], ["usage", "--json"], ["usage", "--outcome", "ok"]]},
+  {"note": "a runtime root that is a file", "sh": "rm -r rt; echo x > rt", "calls": [["usage"], ["--json", "usage"], ["usage", "--check"], ["usage", "--renew", "x"]]},
+  {"note": "from the environment", "calls": [{"args": ["usage", "--check"], "runtime_dir": false, "env": {"WORKFLOW_CONTROLLER_HOME": "$root/rt2"}}, {"args": ["usage", "--check"], "runtime_dir": false, "env": {"XDG_STATE_HOME": "$root/state"}}, {"args": ["usage", "--check"], "runtime_dir": false}, {"sh": "find rt2 state home -name 'usage*' | sort"}]}
+ ]
+}

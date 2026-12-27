@@ -1,0 +1,23 @@
+== names
+$ ./controller usage --check --run-id "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+ValueError: the value of --run-id a\udcff is not UTF-8
+$ ./controller usage --check --reserve --role "$(printf 'a\377')" --model "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+ValueError: the value of --role a\udcff is not UTF-8
+$ ./controller usage --json --run-id "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+ValueError: the value of --run-id a\udcff is not UTF-8
+$ ./controller usage --renew "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+ValueError: the value of --renew a\udcff is not UTF-8
+$ ./controller usage --release "$(printf 'a\377')" 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+ValueError: the value of --release a\udcff is not UTF-8
+$ ./controller usage --release "$(printf 'a\377')" --outcome not_started 2> err; echo exit $?; grep -v '^ ' err || true
+exit 1
+ValueError: the value of --release a\udcff is not UTF-8
+== a repository
+$ mkdir "$(printf 'a\377')"; git init -q "$(printf 'a\377')"; ./controller usage --check --repo "$(printf 'a\377')" 2> err; echo exit $?; grep -v "^ " err | sed "s/ in position.*//"
+exit 1
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff

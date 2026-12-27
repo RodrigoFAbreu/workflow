@@ -1,0 +1,8 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "no JSON, from another target", "files": {"rt/jobs/c24c2-a.json": {"hex": "7b6e6f74206a736f6e20617420616c6c20ff"}}, "sh": "cp -a repo other", "calls": [["step", "repo"], ["resume", "repo"], ["resume", "--abandon", "c24c2-a", "other"], {"sh": "od -c rt/jobs/abandoned/c24c2-a.json | head -2"}, ["resume", "repo"], ["resume", "other"], ["step", "repo"], ["step", "other"]]},
+  {"note": "a file that nobody can read", "records": {"c24c2-a": {"base": "launched", "set": {}}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "sh": "chmod 0 rt/jobs/c24c2-a.json", "calls": [["step", "repo"], ["resume", "repo"], ["resume", "--abandon", "c24c2-a", "repo"], {"sh": "ls rt/jobs; chmod 600 rt/jobs/c24c2-a.json"}, ["resume", "repo"]]},
+  {"note": "another format", "records": {"c24c2-a": {"base": "launched", "set": {"schema_version": 99}}}, "calls": [["step", "repo"], ["resume", "repo"], ["resume", "--abandon", "c24c2-a", "repo"], ["resume", "repo"], ["step", "repo"]]}
+ ]
+}

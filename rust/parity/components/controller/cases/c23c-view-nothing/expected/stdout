@@ -1,0 +1,143 @@
+== no record
+$ usage
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== no runtime root
+$ usage
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== one provider
+$ usage --provider claude
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage --provider claude
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+$ usage --provider codex
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage --provider codex
+{"at": 1767323045.0, "providers": {"codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+$ usage --provider all
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ usage --json
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+$ usage --outcome ok
+claude:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+== a runtime root that is a file
+$ usage
+stderr error: the runtime root at <ROOT>/rt (ladder row 1) cannot be created or written: [Errno 17] File exists: '<ROOT>/rt'
+exit 20
+$ --json usage
+stderr error: the runtime root at <ROOT>/rt (ladder row 1) cannot be created or written: [Errno 17] File exists: '<ROOT>/rt'
+exit 20
+$ usage --check
+stderr error: the runtime root at <ROOT>/rt (ladder row 1) cannot be created or written: [Errno 17] File exists: '<ROOT>/rt'
+exit 20
+$ usage --renew x
+stderr error: the runtime root at <ROOT>/rt (ladder row 1) cannot be created or written: [Errno 17] File exists: '<ROOT>/rt'
+exit 20
+== from the environment
+$ usage --check (env {'WORKFLOW_CONTROLLER_HOME': '$root/rt2'})
+go
+stderr workflow-controller: usage: no reading: claude five_hour
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+$ usage --check (env {'XDG_STATE_HOME': '$root/state'})
+go
+stderr workflow-controller: usage: no reading: claude five_hour
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+$ usage --check
+go
+stderr workflow-controller: usage: no reading: claude five_hour
+stderr workflow-controller: usage: no reading: claude weekly
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+made home/.local/state/workflow-controller/usage.json 644
+$ find rt2 state home -name 'usage*' | sort
+home/.local/state/workflow-controller/usage.json
+home/.local/state/workflow-controller/usage.lock
+rt2/usage.json
+rt2/usage.lock
+state/workflow-controller/usage.json
+state/workflow-controller/usage.lock

@@ -1,0 +1,40 @@
+{
+ "common": {
+  "calls": [
+   [
+    "status"
+   ],
+   [
+    "--json",
+    "status"
+   ],
+   [
+    "explain",
+    "repo"
+   ],
+   [
+    "--json",
+    "explain",
+    "repo"
+   ]
+  ]
+ },
+ "runs": [
+  {
+   "note": "a finished job with a clone that is kept",
+   "records": {
+    "c24b2-a": {
+     "base": "finished",
+     "set": {
+      "updated_at": "2026-01-02T03:10:00Z",
+      "reconciliation_evidence": {
+       "code": "CodexCloneKept",
+       "clone": "$root/rt/worker/c24b2-a/tree",
+       "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

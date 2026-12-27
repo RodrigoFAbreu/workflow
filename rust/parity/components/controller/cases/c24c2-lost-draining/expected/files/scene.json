@@ -1,0 +1,6 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "a tool that ends by itself", "claude": "setsid sh -c 'read go < \"$0/go\"' \"$here\" > /dev/null 2>&1 & sleep 1.1; turn; eof\n", "calls": [{"args": ["step", "repo"], "when": "grep -q '\"state\": \"DRAINING\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py seen"}, {"args": ["resume", "repo"], "when": "python3 lost.py attached", "during": [{"sh": "python3 lost.py seen"}], "then": "python3 lost.py go"}]}
+ ]
+}

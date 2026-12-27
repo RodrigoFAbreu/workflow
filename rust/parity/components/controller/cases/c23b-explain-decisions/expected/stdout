@@ -1,0 +1,163 @@
+== a step that writes the checklist
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action functional.prepare
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: functional.prepare
+reason: the item needs a plan
+next automatic action: /prepare-functional-review wi-1
+  task addendum: The Controller's functional tester runs each flow in a sandbox with these limits: no network access and no connection to a host socket; no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run; no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs; a `PATH` of the sandbox's `bin/` and the system directories, with no other tool; the product clone is read-only: no flow may write inside it, except the writable locations listed; the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted. Prefer flows that run offline against the fake `gh` and a scratch origin. Put the commands a flow needs on the host in a fenced block opened with ```host-rerun, one command per line, and the commands every flow needs first in one ```host-setup block of the section; a command written only in prose is never run by the Controller on the host, and a flow shown as a table row cannot hold a block, so write it as a paragraph, heading or numbered item. Write a fence at three spaces of indentation or less (a two-digit numbered item or a nested list item conventionally indents four, which the reader refuses).
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: functional.prepare"], "automatic": true, "declined": false, "action": "/prepare-functional-review wi-1", "task_addendum": "The Controller's functional tester runs each flow in a sandbox with these limits: no network access and no connection to a host socket; no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run; no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs; a `PATH` of the sandbox's `bin/` and the system directories, with no other tool; the product clone is read-only: no flow may write inside it, except the writable locations listed; the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted. Prefer flows that run offline against the fake `gh` and a scratch origin. Put the commands a flow needs on the host in a fenced block opened with ```host-rerun, one command per line, and the commands every flow needs first in one ```host-setup block of the section; a command written only in prose is never run by the Controller on the host, and a flow shown as a table row cannot hold a block, so write it as a paragraph, heading or numbered item. Write a fence at three spaces of indentation or less (a two-digit numbered item or a nested list item conventionally indents four, which the reader refuses).", "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "functional.prepare", "state_identity": "sha256:aa", "route": "prepare-functional-review", "alternatives": []}}
+exit 0
+== a validation
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition validation, action plan.satisfy
+  evidence: protocol row 7: plan_needed (validation)
+  evidence: protocol action: plan.satisfy
+reason: the item needs a plan
+next automatic action: /satisfy-gate plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (validation)", "protocol action: plan.satisfy"], "automatic": true, "declined": false, "action": "/satisfy-gate plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "validation", "action_id": "plan.satisfy", "state_identity": "sha256:aa", "route": "satisfy-gate", "alternatives": []}}
+exit 0
+== a person decides
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition human_gate, action plan.approve
+  evidence: protocol row 7: plan_needed (human_gate)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: the item needs a plan; remedy: read the plan; action: plan.approve (/approve-review plan wi-1); satisfied by: approval
+  safe resume command: /approve-review plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (human_gate)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "the item needs a plan; remedy: read the plan; action: plan.approve (/approve-review plan wi-1); satisfied by: approval", "artifact_path": null, "safe_resume_command": "/approve-review plan wi-1"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "human_gate", "action_id": "plan.approve", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== blocked
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition blocked, action none
+  alternatives: /milestone-plan wi-1
+  evidence: protocol row 7: phase_not_legal (blocked)
+reason: PLANNING: phase_not_legal: not legal here
+human gate -- what is required: phase_not_legal: not legal here; remedy: amend the plan; alternatives: plan.author (/milestone-plan wi-1)
+  safe resume command: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: phase_not_legal (blocked)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: phase_not_legal: not legal here", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "phase_not_legal: not legal here; remedy: amend the plan; alternatives: plan.author (/milestone-plan wi-1)", "artifact_path": null, "safe_resume_command": "/milestone-plan wi-1"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "blocked", "action_id": null, "state_identity": "sha256:aa", "route": null, "alternatives": ["/milestone-plan wi-1"]}}
+exit 0
+== complete
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 40: disposition complete, action none
+  evidence: protocol row 40: milestone_complete (complete)
+reason: it is done
+no action at this phase (e.g. LEGACY_READY or MILESTONE_COMPLETE)
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 40: milestone_complete (complete)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "it is done", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "40", "disposition": "complete", "action_id": null, "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== an unknown disposition
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition later, action plan.author
+  evidence: protocol row 7: plan_needed (workflow_unknown_disposition)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: workflow_unknown_disposition: the Workflow answered the disposition 'later', which this Controller release does not know (row 7: plan_needed: the item needs a plan); nothing is launched
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (workflow_unknown_disposition)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_unknown_disposition: the Workflow answered the disposition 'later', which this Controller release does not know (row 7: plan_needed: the item needs a plan); nothing is launched", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "later", "action_id": "plan.author", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== an unknown action
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.later
+  evidence: protocol row 7: plan_needed (workflow_unknown_action)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: workflow_unknown_action: the Workflow's next action is 'plan.later', which this Controller release has no command for (row 7); a later Workflow minor may add actions, and one that becomes next stops here
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (workflow_unknown_action)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_unknown_action: the Workflow's next action is 'plan.later', which this Controller release has no command for (row 7); a later Workflow minor may add actions, and one that becomes next stops here", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.later", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== an action of a person
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (workflow_user_only_action)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: workflow_user_only_action: row 7 is automatic but its action 'plan.author' is user-only; the Controller never launches a user-only action
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (workflow_user_only_action)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_user_only_action: row 7 is automatic but its action 'plan.author' is user-only; the Controller never launches a user-only action", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== another role
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (workflow_unknown_worker_role)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: workflow_unknown_worker_role: the action 'plan.author' names the worker role 'cook', which this Controller release does not know how to launch (row 7); nothing is launched
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (workflow_unknown_worker_role)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_unknown_worker_role: the action 'plan.author' names the worker role 'cook', which this Controller release does not know how to launch (row 7); nothing is launched", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== another command
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (workflow_invocation_mismatch)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: workflow_invocation_mismatch: the Workflow's invocation text '/milestone-plan wi-1 now' for 'plan.author' differs from the command this Controller renders, '/milestone-plan wi-1', under Workflow release 2.12.0; the Workflow's reconcile would refuse the decision, so no worker is launched. This is a Workflow release defect to report, not a command to run
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (workflow_invocation_mismatch)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_invocation_mismatch: the Workflow's invocation text '/milestone-plan wi-1 now' for 'plan.author' differs from the command this Controller renders, '/milestone-plan wi-1', under Workflow release 2.12.0; the Workflow's reconcile would refuse the decision, so no worker is launched. This is a Workflow release defect to report, not a command to run", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0
+== another item
+$ explain repo
+lifecycle lock: free
+stderr error: next-action answered for 'wi-2', but 'wi-1' was asked
+exit 20
+$ --json explain repo
+stderr error: next-action answered for 'wi-2', but 'wi-1' was asked
+exit 20
+== no action
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action none
+  evidence: protocol row 7: plan_needed (workflow_unknown_action)
+reason: PLANNING: plan_needed: the item needs a plan
+human gate -- what is required: workflow_unknown_action: row 7 is automatic but names no action; nothing is launched
+  safe resume command: workflow-controller --work-item wi-1 explain <ROOT>/repo
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (workflow_unknown_action)"], "automatic": false, "declined": false, "action": null, "task_addendum": null, "reason": "PLANNING: plan_needed: the item needs a plan", "gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "PLANNING", "what_is_required": "workflow_unknown_action: row 7 is automatic but names no action; nothing is launched", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": null, "state_identity": "sha256:aa", "route": null, "alternatives": []}}
+exit 0

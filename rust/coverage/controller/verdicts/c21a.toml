@@ -12,9 +12,9 @@
 #   _functional_review_consumed_blob, and the part of _capture_pre_state for a release without the protocol.
 #
 # test_job_validation.py::TransitionVerificationTest checks the dropped judgement, but also the order of the status writes;
-# c21m.toml has its verdict.
+# it stays open until a whole step is ported.
 #
-# Not proven here: the functions are ported, but the class drives a whole step or a resume. The parity cases that hold the
+# Not proven yet: the functions are ported, but the class drives a whole step or a resume. The parity cases that hold the
 # function's part (c21a-*):
 # test_job.py::BootstrapRowSevenTest | pre-state, observed-phase
 # test_job.py::UsageLimitLegacyTest | resolution-limit, usage-limit-fact
@@ -29,9 +29,6 @@
 # test_protocol_outcome.py::UsageLimitTest | resolution-limit
 #
 # The other classes of test_job.py and test_job_validation.py::WorkerStateValidationTest need code that is not part of this slice.
-#
-# Of the classes named here, these have their verdict in another file of this folder: WorkerStateValidationTest
-# (c21b.toml); ResumeTest (c21l.toml); TransitionVerificationTest, UsageLimitLegacyTest (c21m.toml).
 #
 # Test method | Parity case
 #

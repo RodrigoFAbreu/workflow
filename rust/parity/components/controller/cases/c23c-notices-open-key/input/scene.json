@@ -1,0 +1,8 @@
+{
+ "common": {"hub": true},
+ "runs": [
+  {"note": "the view", "calls": [{"sh": "chmod 644 home/.config/signalhub/api-key"}, ["usage"], ["--json", "usage"]]},
+  {"note": "the others", "calls": [{"sh": "chmod 644 home/.config/signalhub/api-key"}, ["usage", "--check"], ["--json", "usage", "--check"], ["usage", "--wait"], ["usage", "--renew", "nobody"], ["usage", "--release", "nobody"]]},
+  {"note": "a refused stream", "files": {"rt/usage.json": {"version": 2, "readings": {"claude": {"five_hour": {"provider": "claude", "window": "five_hour", "percent": 10, "resets_at": 1767326645.0, "observed_at": 1767323045.0, "source": "test"}, "weekly": {"provider": "claude", "window": "weekly", "percent": 1, "resets_at": 1767582245.0, "observed_at": 1767323045.0, "source": "test"}}}, "reservations": {"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {"provider": "claude", "role": null, "model": null, "repository": null, "run_id": null, "job_id": null, "created_at": 1767322445.0, "renewed_at": 1767322445.0, "expires_at": 1767329645.0, "rolled_over": 0, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326645.0}, "weekly": {"amount": 1, "start": 1, "window_resets_at": 1767582245.0}, "baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}}}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}}}, "calls": [{"sh": "chmod 644 home/.config/signalhub/api-key"}, ["usage", "--release", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--stream", "absent"]]}
+ ]
+}

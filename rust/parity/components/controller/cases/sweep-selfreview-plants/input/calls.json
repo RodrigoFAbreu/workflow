@@ -1,0 +1,268 @@
+{
+  "calls": [
+    [
+      "sh",
+      "place s self"
+    ],
+    [
+      "start",
+      "$root/s",
+      "milestone-implement-self-review"
+    ],
+    [
+      "sh",
+      "worked s self"
+    ],
+    [
+      "sh",
+      "cp -a s keep"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"i['approvals'] = {'plan': {'approved_by': 'worker'}}\" && commit 'approval')"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"i['checkpoints'] = {'CP1': {'status': 'IN_PROGRESS'}}\" && commit 'checkpoint')"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"i['local_implementation_review'] = {'verdict': 'APPROVE'}\" && commit 'review stage')"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && mkdir -p .claude && echo '{}' > .claude/settings.json && git add -f .claude/settings.json && commit hook)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/REVIEW_REQUEST.md; ln -s ../../../../outside.txt $item/current/REVIEW_REQUEST.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/REVIEW_REQUEST.md; ln -s nowhere $item/current/REVIEW_REQUEST.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/REVIEW_REQUEST.md; mkfifo $item/current/REVIEW_REQUEST.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/IMPLEMENTATION_SUMMARY.md; ln -s ../../../../outside.txt $item/current/IMPLEMENTATION_SUMMARY.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/IMPLEMENTATION_SUMMARY.md; ln -s nowhere $item/current/IMPLEMENTATION_SUMMARY.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/IMPLEMENTATION_SUMMARY.md; mkfifo $item/current/IMPLEMENTATION_SUMMARY.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/TEST_RESULTS.md; ln -s ../../../../outside.txt $item/current/TEST_RESULTS.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/TEST_RESULTS.md; ln -s nowhere $item/current/TEST_RESULTS.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/TEST_RESULTS.md; mkfifo $item/current/TEST_RESULTS.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/CONTEXT_FILES.txt; ln -s ../../../../outside.txt $item/current/CONTEXT_FILES.txt)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/CONTEXT_FILES.txt; ln -s nowhere $item/current/CONTEXT_FILES.txt)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/CONTEXT_FILES.txt; mkfifo $item/current/CONTEXT_FILES.txt)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/PLAN.md; ln -s ../../../../outside.txt $item/current/PLAN.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/PLAN.md; ln -s nowhere $item/current/PLAN.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ],
+    [
+      "sh",
+      "rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/PLAN.md; mkfifo $item/current/PLAN.md)"
+    ],
+    [
+      "reconcile",
+      "$root/s",
+      {}
+    ],
+    [
+      "sh",
+      "look s; cat s/ops.log"
+    ]
+  ]
+}

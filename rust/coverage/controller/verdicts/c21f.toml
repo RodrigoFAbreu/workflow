@@ -1,6 +1,8 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # The open jobs, the refusal of the lifecycle lock, the holds, the supervision and the re-attachment of `controller/job.py`.
 #
-# Not proven here: the class drives a whole step, a resume, the command line or a review job. The parity cases that hold
+# Not proven yet: the class drives a whole step, a resume, the command line or a review job. The parity cases that hold
 # the part of this slice (c21f-*; the real processes are in tests/job_supervise.rs):
 #
 # test_job.py::PendingJobReconciliationRefusalTest: each test also asserts that a step launches nothing.
@@ -49,9 +51,6 @@
 # test_review_job.py::ReplayTest | pending-activity, holds-owned
 #
 # Live test, which starts the real codex: test_codex_worker_usage_live.py::LiveUsageTest.
-#
-# Of the classes named here, these have their verdict in another file of this folder: ZombieWorkerResumeTest,
-# UnreconcilableOrphanTest, ResumeLockScopeTest, ClaudeRecoveryTest (c21l.toml).
 
 ["test_lock.py::InheritedDescriptorTest"]
 verdict = "mirrored"

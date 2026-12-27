@@ -1,0 +1,37 @@
+{
+  "id": "c23a-usage-wide",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "COLUMNS=300",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "usage",
+      "--provider",
+      "x"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--env",
+      "COLUMNS=300",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "usage",
+      "--provider",
+      "x"
+    ]
+  },
+  "cwd_tree": true
+}

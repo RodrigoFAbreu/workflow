@@ -1,0 +1,90 @@
+== every field
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=milestone kind=feature governing_workflow_version=2.2)
+phase: IMPLEMENTING
+plan_revision=3 implementation_revision=2 functional_review_round=1
+current_checkpoint_id=CP2 last_completed_checkpoint_id=CP1 registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": "milestone", "work_item_kind": "feature", "governing_workflow_version": "2.2", "phase": "IMPLEMENTING", "plan_revision": 3, "implementation_revision": 2, "functional_review_round": 1, "current_checkpoint_id": "CP2", "last_completed_checkpoint_id": "CP1", "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+== no item
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: none -- no non-terminal work item exists and none was explicitly named
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": null, "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+== only one that ended
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: none -- no non-terminal work item exists and none was explicitly named
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": null, "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+== one that ended, by its name
+$ --work-item wi-1 inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: MILESTONE_COMPLETE
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+== by its name
+$ --work-item wi-2 inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-2 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0
+== with children
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+incomplete children: wi-2, wi-4
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": ["wi-2", "wi-4"]}, "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+== values of other types
+$ inspect repo
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=[1] kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=1.5 implementation_revision=None functional_review_round=None
+current_checkpoint_id=True last_completed_checkpoint_id=None registry_complete=None
+exit 0
+$ --json inspect repo
+{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": [1], "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": 1.5, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": true, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>"}
+exit 0
+== from a folder below
+$ inspect repo/docs
+repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
+workflow mode: protocol (protocol 1.0, 1 managed scripts)
+lifecycle lock: free
+work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
+phase: PLANNING
+plan_revision=None implementation_revision=None functional_review_round=None
+current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
+exit 0

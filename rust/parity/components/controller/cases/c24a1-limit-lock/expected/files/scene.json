@@ -1,0 +1,6 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "the wait", "files": {"home/.config/workflow-controller/settings.json": {"usage": {"resume_grace_seconds": 1}}}, "claude": "[ $n = 1 ] && { at=$(($(date +%s) + 20)); init; window five_hour rejected $at 1.0; result ',\"is_error\":true,\"result\":\"limit\",\"api_error_status\":429'; eof; exit 1; }; turn; eof\n", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}, {"result": {}}]}, "calls": [{"args": ["run", "--max-steps", "1", "repo"], "when": "grep -q usage_paused rt/usage-events.jsonl", "then": "python3 -c \"import fcntl, os\ntry:\n    fcntl.flock(os.open('repo/.git', 0), 6); print('the lock is free')\nexcept OSError: print('the lock is held')\" > free"}, {"sh": "cat free"}, {"sh": "echo workers: $(cat work/n 2>/dev/null || echo 0)"}]}
+ ]
+}

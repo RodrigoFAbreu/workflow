@@ -1,0 +1,19 @@
+{
+ "common": {"processes": {"c": {"tag": "$tag-c"}}, "calls": [["follow", "repo"]]},
+ "runs": [
+  {"note": "no run", "calls": [["follow", "repo"], ["--json", "follow", "repo"], ["follow", "repo/docs"], ["follow", "./repo/"]]},
+  {"note": "no runtime root", "calls": [{"sh": "rm -rf rt"}, ["follow", "repo"], {"sh": "ls"}]},
+  {"note": "the last run ended", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "ended", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": 20}, "rt/runs/c23b-s.json": {"schema_version": 1, "run_id": "c23b-s", "command": "run", "target_repo": "$root/repo", "state": "ended", "started_at": "2026-01-02T03:01:00Z", "controller_process": {"process": "c"}, "exit_code": 0}}},
+  {"note": "it was interrupted", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "interrupted", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": null}}},
+  {"note": "it was not closed", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c", "with": {"start_ticks": 1}}, "exit_code": null}}},
+  {"note": "a state of another type", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": 7, "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": null}}},
+  {"note": "no exit code", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "$root/repo", "state": "ended", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": null}}},
+  {"note": "a run of another target", "files": {"rt/runs/c23b-r.json": {"schema_version": 1, "run_id": "c23b-r", "command": "run", "target_repo": "/elsewhere", "state": "running", "started_at": "2026-01-02T03:00:00Z", "controller_process": {"process": "c"}, "exit_code": null}}},
+  {"note": "no repository", "calls": [["follow", "home"], ["follow", "nowhere"], ["follow", ""], ["follow", "repo/src.txt"]]},
+  {"note": "the current folder", "calls": [["follow"], ["follow", "repo", "--from-start"]]},
+  {"note": "the repository of the current folder", "calls": [{"args": ["follow"], "cwd": "repo"}, {"args": ["follow"], "cwd": "repo/docs"}]},
+  {"note": "a settings file that is not complete", "files": {"home/.config/workflow-controller/settings.json": {"follow": {"replay_events": 3}}}},
+  {"note": "settings that cannot be read", "files": {"home/.config/workflow-controller/settings.json": "{"}},
+  {"note": "the outputs", "calls": [{"args": ["follow", "repo"], "stdout": "closed"}, {"args": ["follow", "repo"], "stdout": "full"}]}
+ ]
+}

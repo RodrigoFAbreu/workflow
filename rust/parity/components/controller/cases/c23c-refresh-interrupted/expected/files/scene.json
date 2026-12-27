@@ -1,0 +1,6 @@
+{
+ "common": {"fakes": {"claude": {"-p": {"signal": true}}}, "files": {"rt/usage.json": {"version": 2, "readings": {"claude": {"five_hour": {"provider": "claude", "window": "five_hour", "percent": 50, "resets_at": 1767326645.0, "observed_at": 1767322445.0, "source": "test"}, "weekly": {"provider": "claude", "window": "weekly", "percent": 20, "resets_at": 1767582245.0, "observed_at": 1767322445.0, "source": "test"}}, "codex": {"five_hour": {"provider": "codex", "window": "five_hour", "percent": 60, "resets_at": 1767326645.0, "observed_at": 1767322445.0, "source": "test"}, "weekly": {"provider": "codex", "window": "weekly", "percent": 30, "resets_at": 1767582245.0, "observed_at": 1767322445.0, "source": "test"}}}, "reservations": {}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}}}},
+ "runs": [
+  {"note": "claude", "calls": [["usage", "--refresh", "--provider", "claude"], {"sh": "grep -o '\"kind\": *\"[^\"]*\"' launched.jsonl; rm -f launched.jsonl"}, {"sh": "find rt/usage-probe -mindepth 1; pgrep -c -f \"$root/[b]in/claude\" || true"}]}
+ ]
+}

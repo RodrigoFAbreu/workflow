@@ -1,0 +1,35 @@
+{
+  "id": "c23a-usage-usage-wait-reserve-all",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "usage",
+      "--wait",
+      "--reserve",
+      "--provider=all"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "usage",
+      "--wait",
+      "--reserve",
+      "--provider=all"
+    ]
+  },
+  "cwd_tree": true
+}

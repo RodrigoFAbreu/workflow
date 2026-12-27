@@ -1,0 +1,407 @@
+== ["sh", ". ./lib.sh; place s self"]
+ok ""
+== ["start", "<ROOT>/s", "milestone-implement-self-review", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "wi-1", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "worker_outcome": "SUCCESS", "target_workflow_version": "2.29.22", "pre_state": {"phase": "SELF_REVIEW
+ok null
+== ["sh", ". ./lib.sh; worked s self"]
+ok ""
+== ["sh", ". ./lib.sh; cp -a s keep"]
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"i['approvals'] = {'plan': {'approved_by': 'worker'}}\" && commit 'approval')"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "state_touched", "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.approvals']", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "state_touched", "base": "89a3824810b31292e3483aa09f82563ee87a45db", "tip": "9e373d398b3ab7830e9f23e909c71e001677f029", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.approvals']"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"i['checkpoints'] = {'CP1': {'status': 'IN_PROGRESS'}}\" && commit 'checkpoint')"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "state_touched", "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.checkpoints']", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "state_touched", "base": "89a3824810b31292e3483aa09f82563ee87a45db", "tip": "56b9bf84184b32e50162268ecf20fc59664726fa", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.checkpoints']"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && state $state_file \"i['local_implementation_review'] = {'verdict': 'APPROVE'}\" && commit 'review stage')"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "state_touched", "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.local_implementation_review']", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "state_touched", "base": "89a3824810b31292e3483aa09f82563ee87a45db", "tip": "4080f3031bcc0eefa883cb89937b7aebbf4bc9e0", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes the state file outside the fields the self-review profile may write: ['work_items.wi-1.local_implementation_review']"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && mkdir -p .claude && echo '{}' > .claude/settings.json && git add -f .claude/settings.json && commit hook)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexLandingRefused", "cause": "surface_touched", "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A .claude/settings.json']", "clone": "<ROOT>/s/rt/worker/job1/tree", "landing": {"outcome": "refused", "cause": "surface_touched", "base": "89a3824810b31292e3483aa09f82563ee87a45db", "tip": "66f2f5ad3e20fb7c6d6639a1bf38680665ffa3c4", "commits": [], "branch": "trunk", "clone_kept": true, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A .claude/settings.json']"}}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/REVIEW_REQUEST.md; ln -s ../../../../outside.txt $item/current/REVIEW_REQUEST.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/REVIEW_REQUEST.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/REVIEW_REQUEST.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/REVIEW_REQUEST.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/REVIEW_REQUEST.md; ln -s nowhere $item/current/REVIEW_REQUEST.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/REVIEW_REQUEST.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/REVIEW_REQUEST.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/REVIEW_REQUEST.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/REVIEW_REQUEST.md; mkfifo $item/current/REVIEW_REQUEST.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/REVIEW_REQUEST.md' is refused: not a regular file", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/REVIEW_REQUEST.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/IMPLEMENTATION_SUMMARY.md; ln -s ../../../../outside.txt $item/current/IMPLEMENTATION_SUMMARY.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/IMPLEMENTATION_SUMMARY.md; ln -s nowhere $item/current/IMPLEMENTATION_SUMMARY.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/IMPLEMENTATION_SUMMARY.md; mkfifo $item/current/IMPLEMENTATION_SUMMARY.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md' is refused: not a regular file", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/TEST_RESULTS.md; ln -s ../../../../outside.txt $item/current/TEST_RESULTS.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/TEST_RESULTS.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/TEST_RESULTS.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/TEST_RESULTS.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/TEST_RESULTS.md; ln -s nowhere $item/current/TEST_RESULTS.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/TEST_RESULTS.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/TEST_RESULTS.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/TEST_RESULTS.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/TEST_RESULTS.md; mkfifo $item/current/TEST_RESULTS.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/TEST_RESULTS.md' is refused: not a regular file", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/TEST_RESULTS.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/CONTEXT_FILES.txt; ln -s ../../../../outside.txt $item/current/CONTEXT_FILES.txt)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/CONTEXT_FILES.txt' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/CONTEXT_FILES.txt')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/CONTEXT_FILES.txt", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/CONTEXT_FILES.txt; ln -s nowhere $item/current/CONTEXT_FILES.txt)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/CONTEXT_FILES.txt' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/CONTEXT_FILES.txt')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/CONTEXT_FILES.txt", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/CONTEXT_FILES.txt; mkfifo $item/current/CONTEXT_FILES.txt)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/CONTEXT_FILES.txt' is refused: not a regular file", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/CONTEXT_FILES.txt", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/PLAN.md; ln -s ../../../../outside.txt $item/current/PLAN.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/PLAN.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/PLAN.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/PLAN.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/PLAN.md; ln -s nowhere $item/current/PLAN.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/PLAN.md' is refused: it cannot be opened without following a link ([Errno 40] Too many levels of symbolic links: '<ROOT>/s/rt/worker/job1/tree/.ai-review/wi-1/current/PLAN.md')", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/PLAN.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""
+== ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; (cd s/rt/worker/job1/tree && echo x > ../../../../outside.txt; rm -f $item/current/PLAN.md; mkfifo $item/current/PLAN.md)"]
+ok ""
+== ["reconcile", "<ROOT>/s", {}]
+ok {"status": "FAILED", "transition_verified": false, "observed_phase_after": null, "reconciliation_evidence": {"code": "CodexCarryRefused", "cause": "carry_member_refused", "message": "the carried path '.ai-review/wi-1/current/PLAN.md' is refused: not a regular file", "evidence": {"detail": "kind", "path": ".ai-review/wi-1/current/PLAN.md", "cause": "carry_member_refused"}, "codex_carry": {"stage": "worker_ran", "not_written": []}, "clone": "<ROOT>/s/rt/worker/job1/tree"}, "event_seq": 5}
+== ["sh", ". ./lib.sh; look s; cat s/ops.log"]
+ok "HEAD start on refs/heads/trunk, index 5ff14737, refs heads/trunk "
+ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
+ok "644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698"
+ok "644 .ai-review/wi-1/current/MANIFEST.md 650d2d9f"
+ok "644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717f"
+ok "644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d"
+ok "644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105cc"
+ok "644 docs/ai-workflow/PLAN.md 471e1738"
+ok "644 docs/ai-workflow/WORKFLOW_STATE.json 1beb8421"
+ok "644 docs/ai-workflow/registry/.keep e69de29b"
+ok "644 docs/ai-workflow/registry/wi-1-registry.json 77573140"
+ok "644 docs/ai-workflow/requirements/.keep e69de29b"
+ok "644 docs/ai-workflow/requirements/wi-1-mapping.json 0967ef42"
+ok "644 src.txt 5626abf0"
+ok "job: tree "
+ok ""

@@ -1,0 +1,13 @@
+usage: workflow-controller notifications
+       [-h] [--test]
+
+options:
+  -h, --help  show this help message
+              and exit
+  --test      send one info test event
+              through the real
+              transport; exit 0 sent
+              or duplicate, 1 rejected
+              or conflict, 3 failed, 2
+              not configured or
+              disabled

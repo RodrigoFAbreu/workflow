@@ -1,0 +1,7 @@
+{
+ "common": {"claude": "turn; eof\n", "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {}}}, "flow": {"next-action": [{"result": {"row": "1", "basis": null, "snapshot": {"work_item_ids": []}, "reason": {"code": "no_work_item", "text": "nothing is planned"}, "action": {"id": "plan.start", "arguments": {}, "invocation": "/milestone-plan"}}}]}, "calls": [["step", "repo"]]},
+ "runs": [
+  {"note": "no item"},
+  {"note": "a worker that fails", "claude": "exit 7\n", "flow": {"next-action": [{"result": {"row": "1", "basis": null, "snapshot": {"work_item_ids": []}, "reason": {"code": "no_work_item", "text": "nothing is planned"}, "action": {"id": "plan.start", "arguments": {}, "invocation": "/milestone-plan"}}}], "reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}}
+ ]
+}

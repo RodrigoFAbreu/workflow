@@ -1,0 +1,39 @@
+{
+  "id": "c23a-notifications-settings-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"notifications\\\": {\\\"url\\\": \\\"http://127.0.0.1:9\\\", \\\"api_key_file\\\": \\\"~/key\\\"}}\"]",
+      "--step",
+      "[\"write\", \"user/key\", \"c23a-made-up\", \"640\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--json",
+      "notifications"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"notifications\\\": {\\\"url\\\": \\\"http://127.0.0.1:9\\\", \\\"api_key_file\\\": \\\"~/key\\\"}}\"]",
+      "--step",
+      "[\"write\", \"user/key\", \"c23a-made-up\", \"640\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--json",
+      "notifications"
+    ]
+  },
+  "cwd_tree": true
+}

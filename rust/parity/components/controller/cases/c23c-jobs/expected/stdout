@@ -1,0 +1,274 @@
+== the view
+$ usage
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 3 live, 0 lapsed
+    cccccccc live -/- 8% five-hour, 1% weekly, repository -, run r1
+    eeeeeeee live -/- 8% five-hour, 1% weekly, repository -, run r1
+    ffffffff live -/- 8% five-hour, 1% weekly, repository -, run r1
+  forecast per role/model:
+    -/-: 7.0% five-hour, 1.0% weekly from 1 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+changed rt/jobs/c23c-a.json 644
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 7.0
+   usage.delta: "measured"
+   usage.five_hour: 7.0
+   usage.five_hour_after_reset: null
+   usage.weekly: 1.0
+   usage.weekly_after_reset: null
+made rt/jobs/c23c-a/events.jsonl 600
+   action: "charged"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-a"
+   seq: 6
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   v: 1
+changed rt/jobs/c23c-b.json 644
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+made rt/jobs/c23c-b/events.jsonl 600
+   action: "unknown"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-b"
+   seq: 6
+   token: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   v: 1
+changed rt/jobs/c23c-d.json 644
+   event_seq: 2
+   usage.accounting: "done"
+made rt/jobs/c23c-d/events.jsonl 600
+   action: "not_started"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-d"
+   seq: 2
+   token: "dddddddddddddddddddddddddddddddd"
+   v: 1
+changed rt/usage.json 644
+   lapsed.without 99999999999999999999999999999999
+   ledger: [{"charged": 7.0, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 7.0, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1.0, "weekly_after_reset": null}, {"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": null, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   reservations.without bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   reservations.without dddddddddddddddddddddddddddddddd
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   settled.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 1767323045.0
+   spend.run: {"claude": {"r1": {"charged": 15.0, "updated_at": 1767323045.0}}}
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 7.0, "weekly": 1.0}, "forecasts": [{"five_hour": 7.0, "model": null, "role": null, "samples": 1, "weekly": 1.0}], "repository": null, "reservations": [{"expires_at": 1767329645.0, "five_hour": 8, "job_id": "c23c-c", "model": null, "repository": null, "role": null, "run_id": "r1", "state": "live", "token": "cccccccccccccccccccccccccccccccc", "weekly": 1}, {"expires_at": 1767329645.0, "five_hour": 8, "job_id": "c23c-e", "model": null, "repository": null, "role": null, "run_id": "r1", "state": "live", "token": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "weekly": 1}, {"expires_at": 1767329645.0, "five_hour": 8, "job_id": "c23c-f", "model": null, "repository": null, "role": null, "run_id": "r1", "state": "live", "token": "ffffffffffffffffffffffffffffffff", "weekly": 1}], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== a check
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/jobs/c23c-a.json 644
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 7.0
+   usage.delta: "measured"
+   usage.five_hour: 7.0
+   usage.five_hour_after_reset: null
+   usage.weekly: 1.0
+   usage.weekly_after_reset: null
+made rt/jobs/c23c-a/events.jsonl 600
+   action: "charged"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-a"
+   seq: 6
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   v: 1
+changed rt/jobs/c23c-b.json 644
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+made rt/jobs/c23c-b/events.jsonl 600
+   action: "unknown"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-b"
+   seq: 6
+   token: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   v: 1
+changed rt/jobs/c23c-d.json 644
+   event_seq: 2
+   usage.accounting: "done"
+made rt/jobs/c23c-d/events.jsonl 600
+   action: "not_started"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-d"
+   seq: 2
+   token: "dddddddddddddddddddddddddddddddd"
+   v: 1
+changed rt/usage.json 644
+   lapsed.without 99999999999999999999999999999999
+   ledger: [{"charged": 7.0, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 7.0, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1.0, "weekly_after_reset": null}, {"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": null, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   reservations.without bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   reservations.without dddddddddddddddddddddddddddddddd
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   settled.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 1767323045.0
+   spend.run: {"claude": {"r1": {"charged": 15.0, "updated_at": 1767323045.0}}}
+== a wait
+$ usage --wait --reserve
+<TOKEN 1>
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/jobs/c23c-a.json 644
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 7.0
+   usage.delta: "measured"
+   usage.five_hour: 7.0
+   usage.five_hour_after_reset: null
+   usage.weekly: 1.0
+   usage.weekly_after_reset: null
+made rt/jobs/c23c-a/events.jsonl 600
+   action: "charged"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-a"
+   seq: 6
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   v: 1
+changed rt/jobs/c23c-b.json 644
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 8
+   usage.delta: "unknown"
+   usage.five_hour: null
+   usage.five_hour_after_reset: null
+   usage.weekly: null
+   usage.weekly_after_reset: null
+made rt/jobs/c23c-b/events.jsonl 600
+   action: "unknown"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-b"
+   seq: 6
+   token: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   v: 1
+changed rt/jobs/c23c-d.json 644
+   event_seq: 2
+   usage.accounting: "done"
+made rt/jobs/c23c-d/events.jsonl 600
+   action: "not_started"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-d"
+   seq: 2
+   token: "dddddddddddddddddddddddddddddddd"
+   v: 1
+changed rt/usage.json 644
+   lapsed.without 99999999999999999999999999999999
+   ledger: [{"charged": 7.0, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 7.0, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1.0, "weekly_after_reset": null}, {"charged": 8, "delta": "unknown", "end_window_resets_at": null, "finished_at": 1767323045.0, "five_hour": null, "five_hour_after_reset": null, "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": null, "weekly_after_reset": null}]
+   reservations.<TOKEN 1>: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767323045.0, "expires_at": 1767330245.0, "five_hour": {"amount": 7.0, "start": 10, "window_resets_at": 1767326645.0}, "job_id": null, "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": null, "weekly": {"amount": 1.0, "start": 1, "window_resets_at": 1767582245.0}}
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   reservations.without bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+   reservations.without dddddddddddddddddddddddddddddddd
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0
+   settled.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 1767323045.0
+   spend.run: {"claude": {"r1": {"charged": 15.0, "updated_at": 1767323045.0}}}
+== a renewal and a release leave them
+$ usage --renew cccccccccccccccccccccccccccccccc
+renewed
+exit 0
+changed rt/usage.json 644
+   reservations.cccccccccccccccccccccccccccccccc: {"baseline": {"five_hour": {"start": 10, "window_resets_at": 1767326645.0}, "weekly": {"start": 1, "window_resets_at": 1767582245.0}}, "created_at": 1767322445.0, "expires_at": 1767330245.0, "five_hour": {"amount": 8, "start": 10, "window_resets_at": 1767326645.0}, "job_id": "c23c-c", "model": null, "provider": "claude", "renewed_at": 1767323045.0, "repository": null, "role": null, "rolled_over": 0, "run_id": "r1", "weekly": {"amount": 1, "start": 1, "window_resets_at": 1767582245.0}}
+   spend.run: {"claude": {"r1": {"charged": 0.0, "updated_at": 1767323045.0}}}
+$ usage --release cccccccccccccccccccccccccccccccc
+released; measured delta, charged 0.0%
+exit 0
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/usage-events.jsonl 600
+   at: "2026-01-02T03:04:05+00:00"
+   event: "usage_released"
+   forecast: 8
+   percent: 0.0
+   provider: "claude"
+   reason: "measured"
+   repository: null
+   resume_at: null
+   run_id: "r1"
+   token: "cccccccccccccccccccccccccccccccc"
+   window: null
+changed rt/usage.json 644
+   ledger: [{"charged": 0.0, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 0.0, "five_hour_after_reset": null, "id": "cccccccccccccccccccccccccccccccc", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 8, "reserved_weekly": 1, "role": null, "run_id": "r1", "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 0.0, "weekly_after_reset": null}]
+   reservations.without cccccccccccccccccccccccccccccccc
+   settled.cccccccccccccccccccccccccccccccc: 1767323045.0
+== a job file that cannot be read
+$ usage
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 1 live, 0 lapsed
+    aaaaaaaa live -/- 8% five-hour, 1% weekly, repository -, run -
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+== the room comes from a job that ended
+$ usage --check
+go
+stderr workflow-controller: usage: repository cap not evaluated (no --repo)
+stderr workflow-controller: usage: run cap not evaluated (no --run-id)
+exit 0
+changed rt/jobs/c23c-a.json 644
+   event_seq: 6
+   usage.accounting: "done"
+   usage.charged: 7.0
+   usage.delta: "measured"
+   usage.five_hour: 7.0
+   usage.five_hour_after_reset: null
+   usage.weekly: 1.0
+   usage.weekly_after_reset: null
+made rt/jobs/c23c-a/events.jsonl 600
+   action: "charged"
+   at: "<NOW>"
+   event: "usage_accounted"
+   job_id: "c23c-a"
+   seq: 6
+   token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   v: 1
+changed rt/usage.json 644
+   ledger: [{"charged": 7.0, "delta": "measured", "end_window_resets_at": 1767326645.0, "finished_at": 1767323045.0, "five_hour": 7.0, "five_hour_after_reset": null, "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "model": null, "provider": "claude", "repository": null, "reserved_five_hour": 20, "reserved_weekly": 1, "role": null, "run_id": null, "start_window_resets_at": 1767326645.0, "started_at": 1767322445.0, "weekly": 1.0, "weekly_after_reset": null}]
+   reservations.without aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   settled.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1767323045.0

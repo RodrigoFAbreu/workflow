@@ -1,0 +1,35 @@
+{
+  "common": {},
+  "runs": [
+    {
+      "note": "the root",
+      "calls": [
+        [
+          "inspect",
+          "/"
+        ],
+        [
+          "explain",
+          "/"
+        ],
+        [
+          "step",
+          "/"
+        ]
+      ]
+    },
+    {
+      "note": "a folder with programs",
+      "calls": [
+        [
+          "inspect",
+          "/usr"
+        ],
+        [
+          "inspect",
+          "/usr/bin"
+        ]
+      ]
+    }
+  ]
+}

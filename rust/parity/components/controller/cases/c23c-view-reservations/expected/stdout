@@ -1,0 +1,90 @@
+== live and lapsed
+$ usage
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 3 live, 1 lapsed
+    aaaaaaaa live plan/opus 8% five-hour, 1% weekly, repository /r, run r1
+    bbbbbbbb live -/- 12% five-hour, 2% weekly, repository -, run -
+    short live -/- 8% five-hour, 1% weekly, repository -, run -
+    dddddddd lapsed ééé/- 8% five-hour, 1% weekly, repository -, run -
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 1 live, 1 lapsed
+    cccccccc live review/gpt 8% five-hour, 1% weekly, repository -, run -
+    eeeeeeee lapsed -/- 8% five-hour, 1% weekly, repository -, run -
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [{"expires_at": 1767329645.0, "five_hour": 8, "job_id": "c23c-j", "model": "opus", "repository": "/r", "role": "plan", "run_id": "r1", "state": "live", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "weekly": 1}, {"expires_at": 1767329645.0, "five_hour": 12.5, "job_id": null, "model": null, "repository": null, "role": null, "run_id": null, "state": "live", "token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "weekly": 2.5}, {"expires_at": 1767329645.0, "five_hour": 8, "job_id": null, "model": "", "repository": "", "role": "", "run_id": "", "state": "live", "token": "short", "weekly": 1}, {"expires_at": 1767321245.0, "five_hour": 8, "job_id": null, "model": null, "repository": null, "role": "\u00e9\u00e9\u00e9", "run_id": null, "state": "lapsed", "token": "dddddddddddddddddddddddddddddddd", "weekly": 1}], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [{"expires_at": 1767329645.0, "five_hour": 8, "job_id": null, "model": "gpt", "repository": null, "role": "review", "run_id": null, "state": "live", "token": "cccccccccccccccccccccccccccccccc", "weekly": 1}, {"expires_at": 1767321245.0, "five_hour": 8, "job_id": null, "model": null, "repository": null, "role": null, "run_id": null, "state": "lapsed", "token": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "weekly": 1}], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== one ends now
+$ usage
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 1 live, 1 lapsed
+    bbbbbbbb live -/- 8% five-hour, 1% weekly, repository -, run -
+    aaaaaaaa lapsed -/- 8% five-hour, 1% weekly, repository -, run -
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [{"expires_at": 1767323045.5, "five_hour": 8, "job_id": null, "model": null, "repository": null, "role": null, "run_id": null, "state": "live", "token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "weekly": 1}, {"expires_at": 1767323045.0, "five_hour": 8, "job_id": null, "model": null, "repository": null, "role": null, "run_id": null, "state": "lapsed", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "weekly": 1}], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== a window has ended
+$ usage
+claude:
+  five-hour: 3% (threshold 85%), resets 2026-01-02 07:04:05 UTC (epoch 1767337445), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 1 live, 0 lapsed
+    aaaaaaaa live -/- 8% five-hour, 1% weekly, repository -, run -
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [{"expires_at": 1767329645.0, "five_hour": 8, "job_id": null, "model": null, "repository": null, "role": null, "run_id": null, "state": "live", "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "weekly": 1}], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 3, "resets_at": 1767337445.0, "source": "test", "stored_percent": 3}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0
+== given up after a week
+$ usage
+claude:
+  five-hour: 10% (threshold 85%), resets 2026-01-02 04:04:05 UTC (epoch 1767326645), read 0 s ago from test
+  weekly: 1% (threshold 95%), resets 2026-01-05 03:04:05 UTC (epoch 1767582245), read 0 s ago from test
+  reservations: 0 live, 0 lapsed
+  forecast per role/model:
+    -/-: 8.0% five-hour, 1.0% weekly from 0 measured jobs
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+codex:
+  five-hour: no reading (threshold 85%)
+  weekly: no reading (threshold 95%)
+  reservations: 0 live, 0 lapsed
+  forecast: the provider default (no jobs recorded)
+  run cap: not evaluated (no --run-id)
+  repository cap: not evaluated (no --repo)
+exit 0
+$ --json usage
+{"at": 1767323045.0, "providers": {"claude": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [{"five_hour": 8.0, "model": null, "role": null, "samples": 0, "weekly": 1.0}], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 10, "resets_at": 1767326645.0, "source": "test", "stored_percent": 10}, "weekly": {"age_seconds": <AGE>.0, "observed_at": 1767323045.0, "percent": 1, "resets_at": 1767582245.0, "source": "test", "stored_percent": 1}}}, "codex": {"forecast": {"five_hour": 8.0, "weekly": 1.0}, "forecasts": [], "repository": null, "reservations": [], "run": null, "thresholds": {"five_hour": 85, "weekly": 95}, "windows": {"five_hour": null, "weekly": null}}}}
+exit 0

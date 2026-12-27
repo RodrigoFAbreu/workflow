@@ -1,0 +1,35 @@
+{
+  "id": "sweep-settings-show-chain-key",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"routing\\\": {\\\"roles\\\": {\\\"review-plan\\\": {\\\"fallback\\\": [{\\\"harness\\\": \\\"claude-code\\\", \\\"model\\\": \\\"claude-sonnet-5-5\\\", \\\"speed\\\": \\\"fast\\\"}]}}}}\"]",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "settings",
+      "show"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--step",
+      "[\"write\", \"user/.config/workflow-controller/settings.json\", \"{\\\"routing\\\": {\\\"roles\\\": {\\\"review-plan\\\": {\\\"fallback\\\": [{\\\"harness\\\": \\\"claude-code\\\", \\\"model\\\": \\\"claude-sonnet-5-5\\\", \\\"speed\\\": \\\"fast\\\"}]}}}}\"]",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "settings",
+      "show"
+    ]
+  },
+  "cwd_tree": true
+}

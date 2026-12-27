@@ -1,0 +1,466 @@
+{
+  "id": "sweep-worker-tasks",
+  "kind": "function",
+  "note": "Tasks that the Controller builds, and commands with a name inside a longer word: none is refused.",
+  "function": {
+    "python": "worker_wrappers.batch",
+    "rust_op": "worker.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "assert_not_user_only",
+        [
+          "[work-item-id]"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "<work_item_id> [--stage plan|implementation]"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "[round] [path]"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan workflow-controller-user-only-scan"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-implement wi-1"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/review-implementation wi-1 --round 2"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/apply-plan-review wi-1\n\nFix the confirmed findings."
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "please pre-approve-review-notes for later"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "an approve-reviewer and an accept-milestones list"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "see docs/ai-workflow/approve-review.md and ../approve-review for details"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "open ./accept-milestone then ../../request-plan-amendment"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "a/recover-implementation-provenance"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "it's \"fine\" (really); done: yes, no! ok? [x] {y} <z> a|b c&d *e* #f @g $h"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          ""
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "   "
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "..."
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "--"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "= = ="
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "a=b=c"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "x—y “quoted”"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan wi-1"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/review-plan wi-1"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/apply-plan-review wi-1"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/apply-implementation-review wi-1"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/prepare-review wi-1"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/apply-implementation-review wi-1\n\nController note (pending review-stage state write): `docs/ai-workflow/WORKFLOW_STATE.json` carries this work item's uncommitted review-stage write (working-tree phase `APPLYING_REVIEW_FEEDBACK`; `HEAD` records `IMPLEMENTING`). Before any other commit this command makes, commit that pending change alone: stage exactly `docs/ai-workflow/WORKFLOW_STATE.json`, unmodified from what the review-stage writer produced, with a message whose final paragraph is the single trailer `Workflow-Work-Item: wi-1` and no other Workflow trailer. This is the same shape `/milestone-implement` step 2 uses for its state-only transition commit. Without it, step 7's generation-record commit has no phase change in its own diff, and `validate_bundle_generation_record_commit` rejects it (`OPUS-R101-001`)."
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/prepare-functional-review wi-1\n\nThe Controller's functional tester runs each flow in a sandbox with these limits: no network access and no connection to a host socket; no real GitHub: `gh` is a stand-in that refuses and logs, so a flow that needs a pull request or any forge call cannot run; no real `claude`, `codex` or `ssh`: each is a stand-in that refuses and logs; a `PATH` of the sandbox's `bin/` and the system directories, with no other tool; the product clone is read-only: no flow may write inside it, except the writable locations listed; the launcher that makes a new user or PID namespace (`unshare --user ... --pid`; for example, in the Controller's own test runner, `python3 tools/run_tests.py --namespace require`) has been refused in this sandbox: a flow that needs it tries the launcher once, and if it is refused the flow is `failed` with `reason` `environment`, its summary quotes the launcher's message, and the tester neither retries it nor works around it (an operator runs the flow on the host). The refusal shows as `Operation not permitted` from `unshare`, as `no PID namespace here` from `--namespace require`, or silently: the default `--namespace auto` prints `running the shards without a PID namespace` or ends with `namespace: none (<reason>)` and goes on unwrapped and green, and a namespace test is skipped with `no PID namespace on this host`. A flow that proves a namespace's isolation is `passed` only on evidence that the namespace was used (the run's summary line is exactly `namespace: isolated`, or `isolated for N of M shards` with N above 0 and the flow's module in a wrapped shard, never `isolated for 0 of M shards`; or the proof test ran and was not skipped); otherwise it is `failed` with `reason` `environment` and the message or skip text quoted. Prefer flows that run offline against the fake `gh` and a scratch origin. Put the commands a flow needs on the host in a fenced block opened with ```host-rerun, one command per line, and the commands every flow needs first in one ```host-setup block of the section; a command written only in prose is never run by the Controller on the host, and a flow shown as a table row cannot hold a block, so write it as a paragraph, heading or numbered item. Write a fence at three spaces of indentation or less (a two-digit numbered item or a nested list item conventionally indents four, which the reader refuses)."
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ../../accept-milestone"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ../accept-milestone"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ./a/accept-milestone"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ./accept-milestone"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan a/accept-milestone"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan docs/ai-workflow/accept-milestone.md"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan foo/accept-milestone-bar"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan pre-accept-milestone-notes"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan xaccept-milestone"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan accept-milestone.md"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan accept-milestoneer"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan éaccept-milestone"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ../../approve-review"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ../approve-review"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ./a/approve-review"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ./approve-review"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan a/approve-review"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan docs/ai-workflow/approve-review.md"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan foo/approve-review-bar"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan pre-approve-review-notes"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan xapprove-review"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan approve-review.md"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan approve-reviewer"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan éapprove-review"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ../../recover-implementation-provenance"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ../recover-implementation-provenance"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ./a/recover-implementation-provenance"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ./recover-implementation-provenance"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan a/recover-implementation-provenance"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan docs/ai-workflow/recover-implementation-provenance.md"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan foo/recover-implementation-provenance-bar"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan pre-recover-implementation-provenance-notes"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan xrecover-implementation-provenance"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan recover-implementation-provenance.md"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan recover-implementation-provenanceer"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan érecover-implementation-provenance"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ../../request-plan-amendment"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ../request-plan-amendment"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ./a/request-plan-amendment"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan ./request-plan-amendment"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan a/request-plan-amendment"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan docs/ai-workflow/request-plan-amendment.md"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan foo/request-plan-amendment-bar"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan pre-request-plan-amendment-notes"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan xrequest-plan-amendment"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan request-plan-amendment.md"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan request-plan-amendmenter"
+        ]
+      ],
+      [
+        "assert_not_user_only",
+        [
+          "/milestone-plan érequest-plan-amendment"
+        ]
+      ]
+    ]
+  ]
+}

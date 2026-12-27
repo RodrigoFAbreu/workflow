@@ -1,0 +1,6 @@
+{
+ "common": {"calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+ "runs": [
+  {"note": "the installation is gone, and comes back", "records": {"c23b-a": {"base": "completed", "set": {}}}, "calls": [{"sh": "mv repo/.workflow-manager/installation.json kept"}, ["resume", "repo"], ["--json", "resume", "repo"], {"sh": "mv kept repo/.workflow-manager/installation.json"}, ["resume", "repo"], ["--json", "resume", "repo"]]}
+ ]
+}

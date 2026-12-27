@@ -1,0 +1,741 @@
+{
+ "common": {
+  "asks": "external-plan",
+  "given": {
+   "same_provider": {
+    "harness": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "timeout_seconds": 60,
+    "operator_home": "$root/operator",
+    "binary": "$root/cbin/claude",
+    "brief": "Be strict."
+   },
+   "mode": "auto",
+   "mode_source": "cli"
+  },
+  "sh": null,
+  "look": null,
+  "files": {},
+  "outside": "review",
+  "flow": {
+   "verify": [
+    {
+     "result": {
+      "checks": [
+       {
+        "id": "gate_policy",
+        "status": "warn",
+        "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "claude": "init; result \"$(verdict APPROVE)\" \"$thought\"\n"
+ },
+ "runs": [
+  {
+   "note": "Claude approves, with a reservation whose window has ended",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "external-review",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1767000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1767000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli",
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "claude": "init; window five_hour allowed 1900000000 0.02; window five_hour allowed 1900000000 0.07; result \"$(verdict APPROVE)\" \"$thought\"\n"
+  },
+  {
+   "note": "Claude asks for changes, after changes since an earlier round",
+   "claude": "init; result \"$(verdict REVISE)\" \"$thought\"\n",
+   "look": "grep 'external round' cbin/prompt.1; true",
+   "answer": {
+    "snapshot": {
+     "governing_workflow_version": "2.2",
+     "review_round": {
+      "plan_local": 1,
+      "plan_external": 1
+     }
+    }
+   },
+   "files": {
+    "repo/docs/CHANGES_SINCE_REVIEW.md": "review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n\n## MANUAL_EXTERNAL_PLAN_REVIEW\n\n- a change\n"
+   },
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ],
+    "record-external-result": [
+     {
+      "result": {
+       "stage": "plan",
+       "verdict": "REVISE"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "Claude meets its usage limit, with a reservation",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "external-review",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1767000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1767000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli",
+    "gate": {
+     "token": "0123456789abcdef"
+    }
+   },
+   "claude": "init; window five_hour allowed 1900000000 0.01; window five_hour rejected 1900000000 0.09; result \"You have hit your limit\" \"\" true; exit 1\n"
+  },
+  {
+   "note": "Claude approves, and the Controller is lost before its charge: a resume takes it from the record",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "external-review",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1767000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1767000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli",
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "lost": {
+     "status": "FINISHED",
+     "usage.accounting": "pending"
+    }
+   },
+   "claude": "init; window five_hour allowed 1900000000 0.02; window five_hour allowed 1900000000 0.07; result \"$(verdict APPROVE)\" \"$thought\"\n",
+   "then": [
+    [
+     "resume"
+    ]
+   ]
+  },
+  {
+   "note": "the same, and the record has no first reading: the forecast is charged",
+   "files": {
+    "rt/usage.json": {
+     "version": 2,
+     "readings": {},
+     "lapsed": {},
+     "ledger": [],
+     "settled": {},
+     "spend": {
+      "run": {},
+      "repository": {}
+     },
+     "reservations": {
+      "0123456789abcdef": {
+       "provider": "claude",
+       "role": "external-review",
+       "model": "claude-opus-5-5",
+       "repository": "/r",
+       "run_id": "run-1",
+       "job_id": null,
+       "created_at": 1767323000,
+       "renewed_at": 1767323000,
+       "expires_at": 1767330200,
+       "rolled_over": 0,
+       "five_hour": {
+        "amount": 8,
+        "start": 10,
+        "window_resets_at": 1767000000
+       },
+       "weekly": {
+        "amount": 1,
+        "start": 2,
+        "window_resets_at": 1900500000
+       },
+       "baseline": {
+        "five_hour": {
+         "start": 10,
+         "window_resets_at": 1767000000
+        },
+        "weekly": {
+         "start": 2,
+         "window_resets_at": 1900500000
+        }
+       }
+      }
+     }
+    }
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli",
+    "gate": {
+     "token": "0123456789abcdef"
+    },
+    "lost": {
+     "status": "FINISHED",
+     "usage.accounting": "pending"
+    }
+   },
+   "claude": "init; window five_hour allowed 1900000000 0.02; window five_hour allowed 1900000000 0.07; result \"$(verdict APPROVE)\" \"$thought\"\n",
+   "then": [
+    [
+     "sh",
+     "python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); assert r['usage'].pop('five_hour_first') is not None; json.dump(r, open(sys.argv[1], 'w'))\" rt/jobs/c21m-*.json"
+    ],
+    [
+     "resume"
+    ]
+   ]
+  },
+  {
+   "note": "one provider is asked for, and the policy lowers nothing",
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "single-provider",
+    "mode_source": "cli"
+   },
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "pass",
+         "detail": "no policy"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "one provider is asked for, and the policy allows it",
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "single-provider",
+    "mode_source": "cli"
+   }
+  },
+  {
+   "note": "Codex reviews in the mode of two providers",
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    },
+    "mode": "cross-model",
+    "mode_source": "file"
+   }
+  },
+  {
+   "note": "the Workflow refuses the model of the reviewer, and two more steps",
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers plan_approval.require"
+        }
+       ]
+      }
+     }
+    ],
+    "record-external-result": [
+     {
+      "error": {
+       "code": "refused",
+       "message": "refused",
+       "retryable": false,
+       "native": {
+        "exception": "DistinctReviewerModelsRequiredError",
+        "message": "plan approval needs another model"
+       }
+      }
+     }
+    ]
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli",
+    "job_ids": [
+     "$job",
+     "$job-2",
+     "$job-3"
+    ],
+    "calls": [
+     [
+      "step"
+     ],
+     [
+      "step"
+     ],
+     [
+      "step"
+     ]
+    ]
+   }
+  },
+  {
+   "note": "the Workflow refuses the model of the reviewer of an implementation",
+   "asks": "external-implementation",
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli"
+   },
+   "flow": {
+    "verify": [
+     {
+      "result": {
+       "checks": [
+        {
+         "id": "gate_policy",
+         "status": "warn",
+         "detail": "gate-lowering event: the adoption aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb) lowers technical_approval.require"
+        }
+       ]
+      }
+     }
+    ],
+    "record-external-result": [
+     {
+      "error": {
+       "code": "refused",
+       "message": "refused",
+       "retryable": false,
+       "native": {
+        "exception": "DistinctReviewerModelsRequiredError",
+        "message": "plan approval needs another model"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "after such a refusal, one provider is asked for",
+   "files": {
+    "rt/jobs/c21m-old.json": {
+     "schema_version": 2,
+     "kind": "review",
+     "job_id": "c21m-old",
+     "target_repo": "$root/repo",
+     "work_item_id": "wi-1",
+     "status": "FAILED",
+     "created_at": "2026-01-01T00:00:00Z",
+     "reconciliation_evidence": {
+      "code": "DistinctReviewerModelsRequired"
+     },
+     "review": {
+      "stage": "plan",
+      "state_identity": "sha256:aa",
+      "signal_key": [
+       "warn",
+       true,
+       false,
+       false
+      ],
+      "outcome": "record_refused",
+      "launched": true,
+      "refusal_code": "review_models_not_distinct",
+      "code": "DistinctReviewerModelsRequired"
+     }
+    }
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "single-provider",
+    "mode_source": "cli"
+   }
+  },
+  {
+   "note": "after such a refusal, a person is to review",
+   "files": {
+    "rt/jobs/c21m-old.json": {
+     "schema_version": 2,
+     "kind": "review",
+     "job_id": "c21m-old",
+     "target_repo": "$root/repo",
+     "work_item_id": "wi-1",
+     "status": "FAILED",
+     "created_at": "2026-01-01T00:00:00Z",
+     "reconciliation_evidence": {
+      "code": "DistinctReviewerModelsRequired"
+     },
+     "review": {
+      "stage": "plan",
+      "state_identity": "sha256:aa",
+      "signal_key": [
+       "warn",
+       true,
+       false,
+       false
+      ],
+      "outcome": "record_refused",
+      "launched": true,
+      "refusal_code": "review_models_not_distinct",
+      "code": "DistinctReviewerModelsRequired"
+     }
+    }
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "manual",
+    "mode_source": "cli"
+   }
+  },
+  {
+   "note": "after such a refusal, Codex reviews",
+   "files": {
+    "rt/jobs/c21m-old.json": {
+     "schema_version": 2,
+     "kind": "review",
+     "job_id": "c21m-old",
+     "target_repo": "$root/repo",
+     "work_item_id": "wi-1",
+     "status": "FAILED",
+     "created_at": "2026-01-01T00:00:00Z",
+     "reconciliation_evidence": {
+      "code": "DistinctReviewerModelsRequired"
+     },
+     "review": {
+      "stage": "plan",
+      "state_identity": "sha256:aa",
+      "signal_key": [
+       "warn",
+       true,
+       false,
+       false
+      ],
+      "outcome": "record_refused",
+      "launched": true,
+      "refusal_code": "review_models_not_distinct",
+      "code": "DistinctReviewerModelsRequired"
+     }
+    }
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "auto",
+    "mode_source": "cli",
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    }
+   }
+  },
+  {
+   "note": "after such a refusal, Codex reviews in the mode of two providers",
+   "files": {
+    "rt/jobs/c21m-old.json": {
+     "schema_version": 2,
+     "kind": "review",
+     "job_id": "c21m-old",
+     "target_repo": "$root/repo",
+     "work_item_id": "wi-1",
+     "status": "FAILED",
+     "created_at": "2026-01-01T00:00:00Z",
+     "reconciliation_evidence": {
+      "code": "DistinctReviewerModelsRequired"
+     },
+     "review": {
+      "stage": "plan",
+      "state_identity": "sha256:aa",
+      "signal_key": [
+       "warn",
+       true,
+       false,
+       false
+      ],
+      "outcome": "record_refused",
+      "launched": true,
+      "refusal_code": "review_models_not_distinct",
+      "code": "DistinctReviewerModelsRequired"
+     }
+    }
+   },
+   "given": {
+    "same_provider": {
+     "harness": "claude",
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/cbin/claude",
+     "brief": "Be strict."
+    },
+    "mode": "cross-model",
+    "mode_source": "cli",
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/codex",
+     "brief": "Be strict."
+    }
+   }
+  }
+ ]
+}

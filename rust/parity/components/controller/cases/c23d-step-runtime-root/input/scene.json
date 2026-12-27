@@ -1,0 +1,9 @@
+{
+ "common": {"claude": "turn; eof\n"},
+ "runs": [
+  {"note": "from the environment", "calls": [{"args": ["step", "repo"], "runtime_dir": false, "env": {"WORKFLOW_CONTROLLER_HOME": "$root/rt"}}]},
+  {"note": "no folder yet", "sh": "rm -rf rt", "calls": [["step", "repo"], ["status"]]},
+  {"note": "a file", "sh": "rm -rf rt; echo x > rt", "calls": [["step", "repo"]]},
+  {"note": "in the repository", "calls": [{"args": ["--runtime-dir", "$root/repo/rt", "step", "repo"], "runtime_dir": false}, {"sh": "ls repo"}]}
+ ]
+}

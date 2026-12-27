@@ -1,7 +1,9 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # Slice C1. Classes only partly covered stay not-ported, with the open part named here.
-# test_harness.py: the other classes need modules that are not ported yet.
+# test_harness.py: the other classes need modules that are not part of this slice.
 # PlanCountTest: seven of eight tests; the last one compares with the Workflow's own calculator.
-# ReadyPhasesPinTest: compares constants of modules that are not ported yet.
+# ReadyPhasesPinTest: compares constants of modules that are not part of this slice.
 
 ["test_conventional_commit.py::GrammarTest"]
 verdict = "mirrored"

@@ -1,4 +1,5 @@
-//! Stderr as Python has it: a line that is lost stops nobody.
+//! Stderr as Python has it: a line that is lost stops nobody, but the program then ends with exit
+//! code 120.
 
 use std::io::{self, Write};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -20,4 +21,9 @@ impl Write for Stderr {
     fn flush(&mut self) -> io::Result<()> {
         Ok(())
     }
+}
+
+/// Whether something of what [`Stderr`] got was lost.
+pub(crate) fn stderr_lost() -> bool {
+    LOST.load(Ordering::Relaxed)
 }

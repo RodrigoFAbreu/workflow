@@ -1,0 +1,64 @@
+== no folder
+$ rm -rf rt
+$ status
+<RUNTIME>
+no Controller runtime state at <ROOT>/rt (ladder row 1)
+exit 0
+$ rm -rf rt
+$ --json status
+{"controller": "<RUNTIME>", "ladder_row": 1, "runtime_root": "<ROOT>/rt", "runtime_state": false}
+exit 0
+== an empty folder
+$ rm -rf rt; mkdir rt
+$ status
+<RUNTIME>
+no Controller runtime state at <ROOT>/rt (ladder row 1)
+exit 0
+$ rm -rf rt; mkdir rt
+$ --json status
+{"controller": "<RUNTIME>", "ladder_row": 1, "runtime_root": "<ROOT>/rt", "runtime_state": false}
+exit 0
+== a file
+$ rm -rf rt; echo x > rt
+$ status
+stderr error: the runtime root at <ROOT>/rt (ladder row 1) cannot be created or written: [Errno 17] File exists: '<ROOT>/rt'
+exit 20
+$ --json status
+stderr error: the runtime root at <ROOT>/rt (ladder row 1) cannot be created or written: [Errno 17] File exists: '<ROOT>/rt'
+exit 20
+== a link to a folder
+$ rm -rf rt; mkdir other; ln -s other rt
+$ status
+<RUNTIME>
+no Controller runtime state at <ROOT>/other (ladder row 1)
+exit 0
+$ --json status
+{"controller": "<RUNTIME>", "ladder_row": 1, "runtime_root": "<ROOT>/other", "runtime_state": false}
+exit 0
+== from the environment
+$ status (env {'WORKFLOW_CONTROLLER_HOME': '$root/rt2'})
+<RUNTIME>
+no Controller runtime state at <ROOT>/rt2 (ladder row 2)
+exit 0
+$ status (env {'XDG_STATE_HOME': '$root/state'})
+<RUNTIME>
+no Controller runtime state at <ROOT>/state/workflow-controller (ladder row 4)
+exit 0
+$ status
+<RUNTIME>
+no Controller runtime state at <HOME>/.local/state/workflow-controller (ladder row 4)
+exit 0
+made home/.local/state/workflow-controller/identity.json 644
+== output that nobody reads
+$ status (stdout closed)
+stderr Exception ignored while flushing sys.stdout:
+stderr BrokenPipeError: [Errno 32] Broken pipe
+exit 120
+$ status (stdout full)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120
+$ --json status (stdout full)
+stderr Exception ignored while flushing sys.stdout:
+stderr OSError: [Errno 28] No space left on device
+exit 120

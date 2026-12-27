@@ -1,0 +1,32 @@
+$ --help
+$ step --help
+$ settings --help
+$ milestone-binding . --help
+$ step . --help
+$ step .
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ run . --follow --max-steps 3
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --json inspect placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ run placeholder --max-steps 1
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ follow --run placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ status
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ settings show
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ milestone-binding . --new-pr
+usage: workflow-controller [-h] [--version] [--runtime-dir RUNTIME_DIR] [--work-item WORK_ITEM]
+                           [--workflow-manager WORKFLOW_MANAGER] [--claude-binary CLAUDE_BINARY]
+                           [--permission-mode PERMISSION_MODE] [--timeout TIMEOUT] [--model MODEL]
+                           [--effort EFFORT] [--role-model ROLE=MODEL] [--role-effort ROLE=EFFORT]
+                           [--role-harness ROLE=HARNESS] [--routing-config PATH] [--settings PATH]
+                           [--allow-dirty-source] [--json]
+                           {inspect,explain,step,run,resume,status,milestone-binding,follow,settings,telemetry,verify-claude,verify-codex,notifications,usage} ...
+workflow-controller: error: milestone-binding requires --work-item <id>
+$ --runtime-dir x status
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+$ --permission-mode X step placeholder
+error: the settings file /cwd/user/.config/workflow-controller/settings.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))

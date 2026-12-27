@@ -1,0 +1,183 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+==== the version is in a file
+a = 68a5a579d5b2ab90c3e6b988c896d7acdee96e3e
+== classify ["$root/repo", "$a", "$a"]
+#json {"state":"RELEASE_DUE","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","tag_commit":null,"release":null,"detail":"1.0.0 has no tag and no release","unsettled":[],"problems":[],"release_range":[null,"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"}}
+== build ["$root/repo", "$a", "$a", "1.0.0"]
+#json ["<ROOT>/repo/dist/pkg-1.0.0.txt"]
+   +repo: status '!! dist/pkg-1.0.0.txt'
+   +repo: file b'dist/pkg-1.0.0.txt' - b5e3761efbcc0fbf
+== verify ["$root/repo", "$a", "$a", "1.0.0"]
+#json ["<ROOT>/repo/dist/pkg-1.0.0.txt"]
+== publish ["$root/repo", "$a", "$a", "$a"]
+#json {"state":"RELEASE_DUE","tag":"v1.0.0","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","action":"created","tagged":true,"uploaded":["pkg-1.0.0.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v1.0.0","notes":""}
+   +origin.git: ref refs/tags/v1.0.0 de3becfb42af036ed704a02056536f310895aad8
+   +repo: ref refs/tags/v1.0.0 de3becfb42af036ed704a02056536f310895aad8
+   +repo: tag ["v1.0.0", "tag", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "Nobody <nobody@example.invalid>", "pkg v1.0.0\n"]
+   +origin.git: tag ["v1.0.0", "tag", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "Nobody <nobody@example.invalid>", "pkg v1.0.0\n"]
+   +release {"tagName": "v1.0.0", "isDraft": false, "title": "Release v1.0.0", "notes": "pkg v1.0.0\n", "assets": {"pkg-1.0.0.txt": "b5e3761efbcc0fbf", "SHA256SUMS": "07d35df8b1352c67"}}
+== classify ["$root/repo", "$a", "$a"]
+#json {"state":"ALREADY_RELEASED","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","tag_commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","release":{"tag":"v1.0.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg-1.0.0.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.0.0 is published at 68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"ALREADY_RELEASED","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"}}
+b = 78276d182557457ba982282c6b807777b3069780
+== classify ["$root/repo", "$b", "$b"]
+#json {"state":"NO_CHANGE","version":"1.0.0","tag":"v1.0.0","commit":"78276d182557457ba982282c6b807777b3069780","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","tag_commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","release":{"tag":"v1.0.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg-1.0.0.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.0.0 is published at 68a5a579d5b2ab90c3e6b988c896d7acdee96e3e, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"}}
+orphan = ca893cbd429996d803e7d09d2000258f3e0a513c
+c = dfb2cbdccb3815f6f33815291faee3f824c3a877
+== classify ["$root/repo", "$c", "$c"]
+#json {"state":"ABANDONED_VERSION","version":"1.1.0","tag":"v1.1.0","commit":"dfb2cbdccb3815f6f33815291faee3f824c3a877","target":"ca893cbd429996d803e7d09d2000258f3e0a513c","tag_commit":"ca893cbd429996d803e7d09d2000258f3e0a513c","release":null,"detail":"v1.1.0 is acknowledged in abandoned_tags; no release","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"ABANDONED_VERSION","version":"1.1.0","tag":"v1.1.0","commit":"ca893cbd429996d803e7d09d2000258f3e0a513c"}}
+d = 397274b25cd5f483fc3d8c8de78dc68aae469d7e
+== classify ["$root/repo", "$d", "$d"]
+#json {"state":"RELEASE_DUE","version":"1.1.1","tag":"v1.1.1","commit":"397274b25cd5f483fc3d8c8de78dc68aae469d7e","target":"397274b25cd5f483fc3d8c8de78dc68aae469d7e","tag_commit":null,"release":null,"detail":"1.1.1 has no tag and no release","unsettled":[],"problems":[],"release_range":["ca893cbd429996d803e7d09d2000258f3e0a513c","397274b25cd5f483fc3d8c8de78dc68aae469d7e"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.1.1","tag":"v1.1.1","commit":"397274b25cd5f483fc3d8c8de78dc68aae469d7e"}}
+== build ["$root/repo", "$d", "$d", "1.1.1"]
+#json ["<ROOT>/repo/dist/pkg-1.1.1.txt"]
+   +repo: status '!! dist/pkg-1.1.1.txt'
+   +repo: file b'dist/pkg-1.1.1.txt' - 75034c70dc7f8167
+== verify ["$root/repo", "$d", "$d", "1.1.1"]
+#json ["<ROOT>/repo/dist/pkg-1.1.1.txt"]
+== publish ["$root/repo", "$d", "$d", "$d"]
+#json {"state":"RELEASE_DUE","tag":"v1.1.1","target":"397274b25cd5f483fc3d8c8de78dc68aae469d7e","action":"created","tagged":true,"uploaded":["pkg-1.1.1.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v1.1.1","notes":""}
+   +origin.git: ref refs/tags/v1.1.1 6d978b59b52ed579cedb70e9573c0c56bc80ace6
+   +repo: ref refs/tags/v1.1.1 6d978b59b52ed579cedb70e9573c0c56bc80ace6
+   +repo: tag ["v1.1.1", "tag", "397274b25cd5f483fc3d8c8de78dc68aae469d7e", "Nobody <nobody@example.invalid>", "pkg v1.1.1\n"]
+   +origin.git: tag ["v1.1.1", "tag", "397274b25cd5f483fc3d8c8de78dc68aae469d7e", "Nobody <nobody@example.invalid>", "pkg v1.1.1\n"]
+   +release {"tagName": "v1.1.1", "isDraft": false, "title": "Release v1.1.1", "notes": "pkg v1.1.1\n", "assets": {"pkg-1.1.1.txt": "75034c70dc7f8167", "SHA256SUMS": "a41a612547cba988"}}
+== classify ["$root/repo", "$d", "$d"]
+#json {"state":"ALREADY_RELEASED","version":"1.1.1","tag":"v1.1.1","commit":"397274b25cd5f483fc3d8c8de78dc68aae469d7e","target":"397274b25cd5f483fc3d8c8de78dc68aae469d7e","tag_commit":"397274b25cd5f483fc3d8c8de78dc68aae469d7e","release":{"tag":"v1.1.1","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.1.1","assets":[{"name":"pkg-1.1.1.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.1.1 is published at 397274b25cd5f483fc3d8c8de78dc68aae469d7e","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"ALREADY_RELEASED","version":"1.1.1","tag":"v1.1.1","commit":"397274b25cd5f483fc3d8c8de78dc68aae469d7e"}}
+e = 9186e19026cc7023b56f266ad05419e3ea327ce2
+== classify ["$root/repo", "$e", "$e"]
+#json {"state":"NO_CHANGE","version":"1.1.1","tag":"v1.1.1","commit":"9186e19026cc7023b56f266ad05419e3ea327ce2","target":"397274b25cd5f483fc3d8c8de78dc68aae469d7e","tag_commit":"397274b25cd5f483fc3d8c8de78dc68aae469d7e","release":{"tag":"v1.1.1","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.1.1","assets":[{"name":"pkg-1.1.1.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.1.1 is published at 397274b25cd5f483fc3d8c8de78dc68aae469d7e, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"1.1.1","tag":"v1.1.1","commit":"397274b25cd5f483fc3d8c8de78dc68aae469d7e"}}
+f = 23cda67a87493df776f191dfda1c6289b7578b18
+== classify ["$root/repo", "$f", "$f"]
+#json {"state":"RELEASE_DUE","version":"1.2.0","tag":"v1.2.0","commit":"23cda67a87493df776f191dfda1c6289b7578b18","target":"23cda67a87493df776f191dfda1c6289b7578b18","tag_commit":null,"release":null,"detail":"1.2.0 has no tag and no release","unsettled":[],"problems":[],"release_range":["397274b25cd5f483fc3d8c8de78dc68aae469d7e","23cda67a87493df776f191dfda1c6289b7578b18"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.2.0","tag":"v1.2.0","commit":"23cda67a87493df776f191dfda1c6289b7578b18"}}
+== build ["$root/repo", "$f", "$f", "1.2.0"]
+#json ["<ROOT>/repo/dist/pkg-1.2.0.txt"]
+   +repo: status '!! dist/pkg-1.2.0.txt'
+   +repo: file b'dist/pkg-1.2.0.txt' - fabaa0f5b67f32e3
+== verify ["$root/repo", "$f", "$f", "1.2.0"]
+#json ["<ROOT>/repo/dist/pkg-1.2.0.txt"]
+== publish ["$root/repo", "$f", "$f", "$f"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit 1)","evidence":{"argv":["gh","release","create","v1.2.0","<ROOT>/repo/dist/pkg-1.2.0.txt","<ROOT>/tmp/release-publish-XXXXXXXX/stage/SHA256SUMS","--verify-tag","--title","Release v1.2.0","--notes","pkg v1.2.0\n","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500","stdout":""}}
+   +origin.git: ref refs/tags/v1.2.0 380d4b6f956ab605306f2a0d353c20255488637b
+   +repo: ref refs/tags/v1.2.0 380d4b6f956ab605306f2a0d353c20255488637b
+   +repo: tag ["v1.2.0", "tag", "23cda67a87493df776f191dfda1c6289b7578b18", "Nobody <nobody@example.invalid>", "pkg v1.2.0\n"]
+   +origin.git: tag ["v1.2.0", "tag", "23cda67a87493df776f191dfda1c6289b7578b18", "Nobody <nobody@example.invalid>", "pkg v1.2.0\n"]
+== classify ["$root/repo", "$f", "$f"]
+#json {"state":"RESUME","version":"1.2.0","tag":"v1.2.0","commit":"23cda67a87493df776f191dfda1c6289b7578b18","target":"23cda67a87493df776f191dfda1c6289b7578b18","tag_commit":"23cda67a87493df776f191dfda1c6289b7578b18","release":null,"detail":"v1.2.0 exists at 23cda67a87493df776f191dfda1c6289b7578b18 with no release","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":true,"outputs":{"state":"RESUME","version":"1.2.0","tag":"v1.2.0","commit":"23cda67a87493df776f191dfda1c6289b7578b18"}}
+g = 6d0d51cc9a8874ea1f3ed0b21afd56eecbd55c69
+== classify ["$root/repo", "$g", "$g"]
+#json {"state":"RESUME","version":"1.2.0","tag":"v1.2.0","commit":"6d0d51cc9a8874ea1f3ed0b21afd56eecbd55c69","target":"23cda67a87493df776f191dfda1c6289b7578b18","tag_commit":"23cda67a87493df776f191dfda1c6289b7578b18","release":null,"detail":"v1.2.0 exists at 23cda67a87493df776f191dfda1c6289b7578b18 with no release","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":true,"outputs":{"state":"RESUME","version":"1.2.0","tag":"v1.2.0","commit":"23cda67a87493df776f191dfda1c6289b7578b18"}}
+== build ["$root/repo", "$f", "$f", "1.2.0"]
+#json ["<ROOT>/repo/dist/pkg-1.2.0.txt"]
+   +repo: status '!! dist/pkg-1.2.0.txt'
+   +repo: file b'dist/pkg-1.2.0.txt' - 49124e8f08f3e05d
+== verify ["$root/repo", "$f", "$f", "1.2.0"]
+#json ["<ROOT>/repo/dist/pkg-1.2.0.txt"]
+== publish ["$root/repo", "$g", "$g", "$f"]
+#json {"state":"RESUME","tag":"v1.2.0","target":"23cda67a87493df776f191dfda1c6289b7578b18","action":"created","tagged":false,"uploaded":["pkg-1.2.0.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v1.2.0","notes":""}
+   +release {"tagName": "v1.2.0", "isDraft": false, "title": "Release v1.2.0", "notes": "pkg v1.2.0\n", "assets": {"pkg-1.2.0.txt": "49124e8f08f3e05d", "SHA256SUMS": "1e029102c64cd718"}}
+== classify ["$root/repo", "$g", "$g"]
+#json {"state":"NO_CHANGE","version":"1.2.0","tag":"v1.2.0","commit":"6d0d51cc9a8874ea1f3ed0b21afd56eecbd55c69","target":"23cda67a87493df776f191dfda1c6289b7578b18","tag_commit":"23cda67a87493df776f191dfda1c6289b7578b18","release":{"tag":"v1.2.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.2.0","assets":[{"name":"pkg-1.2.0.txt","size":73},{"name":"SHA256SUMS","size":80}]},"detail":"v1.2.0 is published at 23cda67a87493df776f191dfda1c6289b7578b18, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"1.2.0","tag":"v1.2.0","commit":"23cda67a87493df776f191dfda1c6289b7578b18"}}
+h = ce71d5d023368265b2d1eed9de1cb61e0ff6dea4
+== classify ["$root/repo", "$h", "$h"]
+#json {"state":"NO_CHANGE","version":"1.2.0","tag":"v1.2.0","commit":"ce71d5d023368265b2d1eed9de1cb61e0ff6dea4","target":"23cda67a87493df776f191dfda1c6289b7578b18","tag_commit":"23cda67a87493df776f191dfda1c6289b7578b18","release":{"tag":"v1.2.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.2.0","assets":[{"name":"pkg-1.2.0.txt","size":73},{"name":"SHA256SUMS","size":80}]},"detail":"v1.2.0 is published at 23cda67a87493df776f191dfda1c6289b7578b18, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"1.2.0","tag":"v1.2.0","commit":"23cda67a87493df776f191dfda1c6289b7578b18"}}
+==== the version is in the subjects from the fourth commit on
+a = 68a5a579d5b2ab90c3e6b988c896d7acdee96e3e
+== classify ["$root/repo", "$a", "$a"]
+#json {"state":"RELEASE_DUE","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","tag_commit":null,"release":null,"detail":"1.0.0 has no tag and no release","unsettled":[],"problems":[],"release_range":[null,"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"}}
+== build ["$root/repo", "$a", "$a", "1.0.0"]
+#json ["<ROOT>/repo/dist/pkg-1.0.0.txt"]
+   +repo: status '!! dist/pkg-1.0.0.txt'
+   +repo: file b'dist/pkg-1.0.0.txt' - b5e3761efbcc0fbf
+== verify ["$root/repo", "$a", "$a", "1.0.0"]
+#json ["<ROOT>/repo/dist/pkg-1.0.0.txt"]
+== publish ["$root/repo", "$a", "$a", "$a"]
+#json {"state":"RELEASE_DUE","tag":"v1.0.0","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","action":"created","tagged":true,"uploaded":["pkg-1.0.0.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v1.0.0","notes":""}
+   +origin.git: ref refs/tags/v1.0.0 de3becfb42af036ed704a02056536f310895aad8
+   +repo: ref refs/tags/v1.0.0 de3becfb42af036ed704a02056536f310895aad8
+   +repo: tag ["v1.0.0", "tag", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "Nobody <nobody@example.invalid>", "pkg v1.0.0\n"]
+   +origin.git: tag ["v1.0.0", "tag", "68a5a579d5b2ab90c3e6b988c896d7acdee96e3e", "Nobody <nobody@example.invalid>", "pkg v1.0.0\n"]
+   +release {"tagName": "v1.0.0", "isDraft": false, "title": "Release v1.0.0", "notes": "pkg v1.0.0\n", "assets": {"pkg-1.0.0.txt": "b5e3761efbcc0fbf", "SHA256SUMS": "07d35df8b1352c67"}}
+== classify ["$root/repo", "$a", "$a"]
+#json {"state":"ALREADY_RELEASED","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","tag_commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","release":{"tag":"v1.0.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg-1.0.0.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.0.0 is published at 68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"ALREADY_RELEASED","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"}}
+b = 78276d182557457ba982282c6b807777b3069780
+== classify ["$root/repo", "$b", "$b"]
+#json {"state":"NO_CHANGE","version":"1.0.0","tag":"v1.0.0","commit":"78276d182557457ba982282c6b807777b3069780","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","tag_commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","release":{"tag":"v1.0.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg-1.0.0.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.0.0 is published at 68a5a579d5b2ab90c3e6b988c896d7acdee96e3e, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"}}
+c = 230bb950d68882d37323f7b5d233ee758653aea4
+== classify ["$root/repo", "$c", "$c"]
+#json {"state":"NO_CHANGE","version":"1.0.0","tag":"v1.0.0","commit":"230bb950d68882d37323f7b5d233ee758653aea4","target":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","tag_commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","release":{"tag":"v1.0.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg-1.0.0.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.0.0 is published at 68a5a579d5b2ab90c3e6b988c896d7acdee96e3e, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"1.0.0","tag":"v1.0.0","commit":"68a5a579d5b2ab90c3e6b988c896d7acdee96e3e"}}
+d = b8f025233deeaffd899f31d21ea3a5affa8c9260
+== classify ["$root/repo", "$d", "$d"]
+#json {"state":"RELEASE_DUE","version":"1.1.0","tag":"v1.1.0","commit":"b8f025233deeaffd899f31d21ea3a5affa8c9260","target":"b8f025233deeaffd899f31d21ea3a5affa8c9260","tag_commit":null,"release":null,"detail":"1.1.0 has no tag and no release","unsettled":[],"problems":[],"release_range":["68a5a579d5b2ab90c3e6b988c896d7acdee96e3e","b8f025233deeaffd899f31d21ea3a5affa8c9260"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.1.0","tag":"v1.1.0","commit":"b8f025233deeaffd899f31d21ea3a5affa8c9260"}}
+== build ["$root/repo", "$d", "$d", "1.1.0"]
+#json ["<ROOT>/repo/dist/pkg-1.1.0.txt"]
+   +repo: status '!! dist/pkg-1.1.0.txt'
+   +repo: file b'dist/pkg-1.1.0.txt' - 84b08e67fbbf7b18
+== verify ["$root/repo", "$d", "$d", "1.1.0"]
+#json ["<ROOT>/repo/dist/pkg-1.1.0.txt"]
+== publish ["$root/repo", "$d", "$d", "$d"]
+#json {"state":"RELEASE_DUE","tag":"v1.1.0","target":"b8f025233deeaffd899f31d21ea3a5affa8c9260","action":"created","tagged":true,"uploaded":["pkg-1.1.0.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v1.1.0","notes":""}
+   +origin.git: ref refs/tags/v1.1.0 a02924ed43290918ad47282121f0a298d67fbcb9
+   +repo: ref refs/tags/v1.1.0 a02924ed43290918ad47282121f0a298d67fbcb9
+   +repo: tag ["v1.1.0", "tag", "b8f025233deeaffd899f31d21ea3a5affa8c9260", "Nobody <nobody@example.invalid>", "pkg v1.1.0\n"]
+   +origin.git: tag ["v1.1.0", "tag", "b8f025233deeaffd899f31d21ea3a5affa8c9260", "Nobody <nobody@example.invalid>", "pkg v1.1.0\n"]
+   +release {"tagName": "v1.1.0", "isDraft": false, "title": "Release v1.1.0", "notes": "pkg v1.1.0\n", "assets": {"pkg-1.1.0.txt": "84b08e67fbbf7b18", "SHA256SUMS": "94f304afd95e9c6c"}}
+== classify ["$root/repo", "$d", "$d"]
+#json {"state":"ALREADY_RELEASED","version":"1.1.0","tag":"v1.1.0","commit":"b8f025233deeaffd899f31d21ea3a5affa8c9260","target":"b8f025233deeaffd899f31d21ea3a5affa8c9260","tag_commit":"b8f025233deeaffd899f31d21ea3a5affa8c9260","release":{"tag":"v1.1.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.1.0","assets":[{"name":"pkg-1.1.0.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.1.0 is published at b8f025233deeaffd899f31d21ea3a5affa8c9260","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"ALREADY_RELEASED","version":"1.1.0","tag":"v1.1.0","commit":"b8f025233deeaffd899f31d21ea3a5affa8c9260"}}
+e = c52a50eafade03ce2a86e684e3fb95c314b84640
+== classify ["$root/repo", "$e", "$e"]
+#json {"state":"NO_CHANGE","version":"1.1.0","tag":"v1.1.0","commit":"c52a50eafade03ce2a86e684e3fb95c314b84640","target":"b8f025233deeaffd899f31d21ea3a5affa8c9260","tag_commit":"b8f025233deeaffd899f31d21ea3a5affa8c9260","release":{"tag":"v1.1.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.1.0","assets":[{"name":"pkg-1.1.0.txt","size":72},{"name":"SHA256SUMS","size":80}]},"detail":"v1.1.0 is published at b8f025233deeaffd899f31d21ea3a5affa8c9260, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"1.1.0","tag":"v1.1.0","commit":"b8f025233deeaffd899f31d21ea3a5affa8c9260"}}
+f = 0c5cc749f0d4936f4b471ebca0815076b001a0cf
+== classify ["$root/repo", "$f", "$f"]
+#json {"state":"RELEASE_DUE","version":"1.1.1","tag":"v1.1.1","commit":"0c5cc749f0d4936f4b471ebca0815076b001a0cf","target":"0c5cc749f0d4936f4b471ebca0815076b001a0cf","tag_commit":null,"release":null,"detail":"1.1.1 has no tag and no release","unsettled":[],"problems":[],"release_range":["b8f025233deeaffd899f31d21ea3a5affa8c9260","0c5cc749f0d4936f4b471ebca0815076b001a0cf"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.1.1","tag":"v1.1.1","commit":"0c5cc749f0d4936f4b471ebca0815076b001a0cf"}}
+== build ["$root/repo", "$f", "$f", "1.1.1"]
+#json ["<ROOT>/repo/dist/pkg-1.1.1.txt"]
+   +repo: status '!! dist/pkg-1.1.1.txt'
+   +repo: file b'dist/pkg-1.1.1.txt' - 14662dd6dfccc9de
+== verify ["$root/repo", "$f", "$f", "1.1.1"]
+#json ["<ROOT>/repo/dist/pkg-1.1.1.txt"]
+== publish ["$root/repo", "$f", "$f", "$f"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit 1)","evidence":{"argv":["gh","release","create","v1.1.1","<ROOT>/repo/dist/pkg-1.1.1.txt","<ROOT>/tmp/release-publish-XXXXXXXX/stage/SHA256SUMS","--verify-tag","--title","Release v1.1.1","--notes","pkg v1.1.1\n","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500","stdout":""}}
+   +origin.git: ref refs/tags/v1.1.1 4b1a14226fdb5002de847b854852126272248e35
+   +repo: ref refs/tags/v1.1.1 4b1a14226fdb5002de847b854852126272248e35
+   +repo: tag ["v1.1.1", "tag", "0c5cc749f0d4936f4b471ebca0815076b001a0cf", "Nobody <nobody@example.invalid>", "pkg v1.1.1\n"]
+   +origin.git: tag ["v1.1.1", "tag", "0c5cc749f0d4936f4b471ebca0815076b001a0cf", "Nobody <nobody@example.invalid>", "pkg v1.1.1\n"]
+== classify ["$root/repo", "$f", "$f"]
+#json {"state":"RESUME","version":"1.1.1","tag":"v1.1.1","commit":"0c5cc749f0d4936f4b471ebca0815076b001a0cf","target":"0c5cc749f0d4936f4b471ebca0815076b001a0cf","tag_commit":"0c5cc749f0d4936f4b471ebca0815076b001a0cf","release":null,"detail":"v1.1.1 exists at 0c5cc749f0d4936f4b471ebca0815076b001a0cf with no release","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":true,"outputs":{"state":"RESUME","version":"1.1.1","tag":"v1.1.1","commit":"0c5cc749f0d4936f4b471ebca0815076b001a0cf"}}
+g = e4b3b860268625902e2795bbbf8e147bbd2226d7
+== classify ["$root/repo", "$g", "$g"]
+#json {"state":"RESUME","version":"1.1.1","tag":"v1.1.1","commit":"e4b3b860268625902e2795bbbf8e147bbd2226d7","target":"0c5cc749f0d4936f4b471ebca0815076b001a0cf","tag_commit":"0c5cc749f0d4936f4b471ebca0815076b001a0cf","release":null,"detail":"v1.1.1 exists at 0c5cc749f0d4936f4b471ebca0815076b001a0cf with no release","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":true,"outputs":{"state":"RESUME","version":"1.1.1","tag":"v1.1.1","commit":"0c5cc749f0d4936f4b471ebca0815076b001a0cf"}}
+== build ["$root/repo", "$f", "$f", "1.1.1"]
+#json ["<ROOT>/repo/dist/pkg-1.1.1.txt"]
+   +repo: status '!! dist/pkg-1.1.1.txt'
+   +repo: file b'dist/pkg-1.1.1.txt' - 6433d42e617dce27
+== verify ["$root/repo", "$f", "$f", "1.1.1"]
+#json ["<ROOT>/repo/dist/pkg-1.1.1.txt"]
+== publish ["$root/repo", "$g", "$g", "$f"]
+#json {"state":"RESUME","tag":"v1.1.1","target":"0c5cc749f0d4936f4b471ebca0815076b001a0cf","action":"created","tagged":false,"uploaded":["pkg-1.1.1.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v1.1.1","notes":""}
+   +release {"tagName": "v1.1.1", "isDraft": false, "title": "Release v1.1.1", "notes": "pkg v1.1.1\n", "assets": {"pkg-1.1.1.txt": "6433d42e617dce27", "SHA256SUMS": "bbacec217f20d220"}}
+== classify ["$root/repo", "$g", "$g"]
+#json {"state":"RELEASE_DUE","version":"1.2.0","tag":"v1.2.0","commit":"e4b3b860268625902e2795bbbf8e147bbd2226d7","target":"e4b3b860268625902e2795bbbf8e147bbd2226d7","tag_commit":null,"release":null,"detail":"1.2.0 has no tag and no release","unsettled":[],"problems":[],"release_range":["0c5cc749f0d4936f4b471ebca0815076b001a0cf","e4b3b860268625902e2795bbbf8e147bbd2226d7"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.2.0","tag":"v1.2.0","commit":"e4b3b860268625902e2795bbbf8e147bbd2226d7"}}
+h = 05da483781e694b62de4bd26e86d5b253704af85
+== classify ["$root/repo", "$h", "$h"]
+#json {"state":"RELEASE_DUE","version":"1.2.0","tag":"v1.2.0","commit":"05da483781e694b62de4bd26e86d5b253704af85","target":"05da483781e694b62de4bd26e86d5b253704af85","tag_commit":null,"release":null,"detail":"1.2.0 has no tag and no release","unsettled":[],"problems":[],"release_range":["0c5cc749f0d4936f4b471ebca0815076b001a0cf","05da483781e694b62de4bd26e86d5b253704af85"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.2.0","tag":"v1.2.0","commit":"05da483781e694b62de4bd26e86d5b253704af85"}}
+== build ["$root/repo", "$h", "$h", "1.2.0"]
+#json ["<ROOT>/repo/dist/pkg-1.2.0.txt"]
+   +repo: status '!! dist/pkg-1.2.0.txt'
+   +repo: file b'dist/pkg-1.2.0.txt' - c98088dc793a455a
+== verify ["$root/repo", "$h", "$h", "1.2.0"]
+#json ["<ROOT>/repo/dist/pkg-1.2.0.txt"]
+== publish ["$root/repo", "$h", "$h", "$h"]
+#json {"state":"RELEASE_DUE","tag":"v1.2.0","target":"05da483781e694b62de4bd26e86d5b253704af85","action":"created","tagged":true,"uploaded":["pkg-1.2.0.txt","SHA256SUMS"],"url":"https://github.com/owner/name/releases/tag/v1.2.0","notes":""}
+   +origin.git: ref refs/tags/v1.2.0 75c98e262c2b1aabc585fefa4f4a826a687fa2d8
+   +repo: ref refs/tags/v1.2.0 75c98e262c2b1aabc585fefa4f4a826a687fa2d8
+   +repo: tag ["v1.2.0", "tag", "05da483781e694b62de4bd26e86d5b253704af85", "Nobody <nobody@example.invalid>", "pkg v1.2.0\n"]
+   +origin.git: tag ["v1.2.0", "tag", "05da483781e694b62de4bd26e86d5b253704af85", "Nobody <nobody@example.invalid>", "pkg v1.2.0\n"]
+   +release {"tagName": "v1.2.0", "isDraft": false, "title": "Release v1.2.0", "notes": "pkg v1.2.0\n", "assets": {"pkg-1.2.0.txt": "c98088dc793a455a", "SHA256SUMS": "15e88218e15a392d"}}
+== classify ["$root/repo", "$h", "$h"]
+#json {"state":"ALREADY_RELEASED","version":"1.2.0","tag":"v1.2.0","commit":"05da483781e694b62de4bd26e86d5b253704af85","target":"05da483781e694b62de4bd26e86d5b253704af85","tag_commit":"05da483781e694b62de4bd26e86d5b253704af85","release":{"tag":"v1.2.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.2.0","assets":[{"name":"pkg-1.2.0.txt","size":73},{"name":"SHA256SUMS","size":80}]},"detail":"v1.2.0 is published at 05da483781e694b62de4bd26e86d5b253704af85","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"ALREADY_RELEASED","version":"1.2.0","tag":"v1.2.0","commit":"05da483781e694b62de4bd26e86d5b253704af85"}}
+i = addc86a1c33ee906df7feeb673d5400e84c2311c
+== classify ["$root/repo", "$i", "$i"]
+#json {"state":"INVALID_SUBJECT","version":"1.2.0","tag":"v1.2.0","commit":"addc86a1c33ee906df7feeb673d5400e84c2311c","target":"05da483781e694b62de4bd26e86d5b253704af85","tag_commit":"05da483781e694b62de4bd26e86d5b253704af85","release":null,"detail":"1 commit(s) since v1.2.0 have no Conventional Commit subject the policy classifies: addc86a1c33ee906df7feeb673d5400e84c2311c 'Update README.md': 'Update README.md' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description; add each to release.bump_overrides in .workflow-controller/policy.json in a pull request","unsettled":[],"problems":["addc86a1c33ee906df7feeb673d5400e84c2311c 'Update README.md': 'Update README.md' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description"],"release_range":null,"succeeded":false,"publishes":false,"outputs":{"state":"INVALID_SUBJECT","version":"1.2.0","tag":"v1.2.0","commit":"05da483781e694b62de4bd26e86d5b253704af85"}}
+j = 2d91e3126f307f1b3262cbf60c00cfd6a04c6578
+== classify ["$root/repo", "$j", "$j"]
+#json {"state":"NO_CHANGE","version":"1.2.0","tag":"v1.2.0","commit":"2d91e3126f307f1b3262cbf60c00cfd6a04c6578","target":"05da483781e694b62de4bd26e86d5b253704af85","tag_commit":"05da483781e694b62de4bd26e86d5b253704af85","release":{"tag":"v1.2.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.2.0","assets":[{"name":"pkg-1.2.0.txt","size":73},{"name":"SHA256SUMS","size":80}]},"detail":"v1.2.0 is published at 05da483781e694b62de4bd26e86d5b253704af85, an ancestor","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"NO_CHANGE","version":"1.2.0","tag":"v1.2.0","commit":"05da483781e694b62de4bd26e86d5b253704af85"}}

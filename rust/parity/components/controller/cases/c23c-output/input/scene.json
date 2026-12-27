@@ -1,0 +1,7 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "the view", "files": {"rt/usage.json": {"version": 2, "readings": {"claude": {"five_hour": {"provider": "claude", "window": "five_hour", "percent": 10, "resets_at": 1767326645.0, "observed_at": 1767323045.0, "source": "test"}, "weekly": {"provider": "claude", "window": "weekly", "percent": 1, "resets_at": 1767582245.0, "observed_at": 1767323045.0, "source": "test"}}}, "reservations": {}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}}}, "calls": [{"args": ["usage"], "stdout": "closed"}, {"args": ["--json", "usage"], "stdout": "closed"}, {"args": ["usage"], "stdout": "full"}, {"args": ["--json", "usage"], "stdout": "full"}]},
+  {"note": "the gate", "files": {"rt/usage.json": {"version": 2, "readings": {"claude": {"five_hour": {"provider": "claude", "window": "five_hour", "percent": 10, "resets_at": 1767326645.0, "observed_at": 1767323045.0, "source": "test"}, "weekly": {"provider": "claude", "window": "weekly", "percent": 1, "resets_at": 1767582245.0, "observed_at": 1767323045.0, "source": "test"}}}, "reservations": {}, "lapsed": {}, "ledger": [], "settled": {}, "spend": {"run": {}, "repository": {}}}}, "calls": [{"args": ["usage", "--check"], "stdout": "full"}, {"args": ["--json", "usage", "--check"], "stdout": "full"}]}
+ ]
+}

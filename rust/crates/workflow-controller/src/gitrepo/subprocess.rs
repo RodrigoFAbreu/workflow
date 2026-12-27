@@ -4,9 +4,8 @@
 //! `workflow_core::git::SystemGit` is close but not the same: it inherits the environment and,
 //! without input, standard input. Its result and error types, with Python's texts, are used here.
 //!
-//! Two things differ from Python and cannot be matched without `unsafe`: file descriptors that
-//! this process inherited without close-on-exec reach the child (Python passes `close_fds=True`),
-//! and after a timeout the pipes stay open until the child's own children close them.
+//! One thing differs from Python and cannot be matched without `unsafe`: after a timeout the pipes
+//! stay open until the child's own children close them.
 
 use std::cell::Cell;
 use std::collections::BTreeMap;

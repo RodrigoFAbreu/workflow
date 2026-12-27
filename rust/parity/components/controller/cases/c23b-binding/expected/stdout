@@ -1,0 +1,199 @@
+== a new pull request
+$ --work-item wi-1 milestone-binding --new-pr repo
+milestone-binding --new-pr: the milestone/wi-1 binding of wi-1 is now BRANCH_BOUND
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   without merge
+   pr: null
+   state: "BRANCH_BOUND"
+   superseded_prs: [3, 12]
+   updated_at: "<NOW>"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   disposition: "new-pr"
+   event: "acknowledged"
+   pr: 12
+   previous_state: "PR_CLOSED_UNMERGED"
+   reason: "milestone-binding --new-pr on a PR_CLOSED_UNMERGED binding"
+   state: "PR_CLOSED_UNMERGED"
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: --new-pr does not apply to the BRANCH_BOUND binding of wi-1
+exit 20
+== a new pull request, as JSON
+$ --json --work-item wi-1 milestone-binding --new-pr repo
+{"schema_version": 1, "work_item_id": "wi-1", "repository": {"root_common_dir": "<ROOT>/repo/.git", "worktree_root": "<ROOT>/repo", "remote": "origin", "forge_repository": "owner/name"}, "policy": {"sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "raw": "{\n  \"schema_version\": 1,\n  \"trunk\": {\n    \"branch\": \"main\",\n    \"remote\": \"origin\"\n  },\n  \"forge\": {\n    \"kind\": \"github\",\n    \"repository\": \"owner/name\"\n  },\n  \"milestone_branches\": {\n    \"enabled\": false,\n    \"branch_format\": \"milestone/{work_item_id}\",\n    \"pull_request\": {\n      \"draft\": true,\n      \"ready_requires_green_checks\": true\n    }\n  },\n  \"release\": {\n    \"enabled\": true,\n    \"trigger\": \"conventional_commit\",\n    \"change_types\": {\n      \"feat\": \"minor\",\n      \"fix\": \"patch\",\n      \"docs\": \"none\",\n      \"chore\": \"none\"\n    },\n    \"version_scheme\": \"semver\",\n    \"tag_format\": \"v{version}\",\n    \"abandoned_tags\": [],\n    \"build\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"build\",\n        \"{version}\",\n        \"{commit}\"\n      ],\n      \"env\": {\n        \"BUILD_TAG\": \"{tag}\"\n      }\n    },\n    \"verify\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"verify\",\n        \"{artifact}\",\n        \"{version}\",\n        \"{commit}\",\n        \"{tag}\"\n      ]\n    },\n    \"artifacts\": {\n      \"paths\": [\n        \"dist/pkg-{version}.txt\"\n      ],\n      \"checksums\": \"SHA256SUMS\"\n    },\n    \"publication\": {\n      \"kind\": \"github_release\",\n      \"title\": \"Release {tag}\",\n      \"notes\": \"pkg {tag}\\n\"\n    }\n  }\n}\n", "snapshot": {"schema_version": 1, "trunk": {"branch": "main", "remote": "origin"}, "forge": {"kind": "github", "repository": "owner/name"}, "milestone_branches": {"enabled": false, "branch_format": "milestone/{work_item_id}", "pull_request": {"draft": true, "ready_requires_green_checks": true}}, "release": {"enabled": true, "trigger": "conventional_commit", "change_types": {"feat": "minor", "fix": "patch", "docs": "none", "chore": "none"}, "version_scheme": "semver", "tag_format": "v{version}", "abandoned_tags": [], "build": {"kind": "command", "argv": ["tool", "build", "{version}", "{commit}"], "env": {"BUILD_TAG": "{tag}"}}, "verify": {"kind": "command", "argv": ["tool", "verify", "{artifact}", "{version}", "{commit}", "{tag}"]}, "artifacts": {"paths": ["dist/pkg-{version}.txt"], "checksums": "SHA256SUMS"}, "publication": {"kind": "github_release", "title": "Release {tag}", "notes": "pkg {tag}\n"}}}}, "trunk": "main", "branch": "milestone/wi-1", "branch_point": "<HEAD>", "workflow_base_commit": "<HEAD>", "binding_generation": 1, "state": "BRANCH_BOUND", "pr": null, "superseded_prs": [3, 12], "merged_head": null, "last_observation": null, "updated_at": "<NOW>"}
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   without merge
+   pr: null
+   state: "BRANCH_BOUND"
+   superseded_prs: [3, 12]
+   updated_at: "<NOW>"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   disposition: "new-pr"
+   event: "acknowledged"
+   pr: 12
+   previous_state: "PR_CLOSED_UNMERGED"
+   reason: "milestone-binding --new-pr on a PR_CLOSED_UNMERGED binding"
+   state: "PR_CLOSED_UNMERGED"
+== given up, but the trunk has the plan
+$ git clone -q --bare --single-branch -b main repo origin.git && cd repo && git remote add origin ../origin.git && git fetch -q origin
+$ --work-item wi-1 milestone-binding --abandon repo
+stderr error: --abandon's precondition fails: origin/main already carries wi-1's non-terminal state, and Workflow 2.5.1 and 2.6.0 have no abandonment transition. Exit: `workflow-controller --work-item wi-1 milestone-binding --new-pr <ROOT>/repo`.
+exit 20
+made home/.config/workflow-controller/settings.json 644
+$ explain repo
+lifecycle lock: free
+repository preflight: gate (pr_closed_unmerged) -- the pull request was closed without merge, unless it has been reopened (as of no observation yet)
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+== given up
+$ git clone -q --bare --single-branch -b main repo origin.git && cd repo && git remote add origin ../origin.git && git fetch -q origin
+$ --work-item wi-1 milestone-binding --abandon repo
+milestone-binding --abandon: the milestone/wi-1 binding of wi-1 is now ABANDONED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   state: "ABANDONED"
+   updated_at: "<NOW>"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   disposition: "abandon"
+   event: "acknowledged"
+   pr: 12
+   previous_state: "PR_CLOSED_UNMERGED"
+   reason: "milestone-binding --abandon on a PR_CLOSED_UNMERGED binding"
+   state: "PR_CLOSED_UNMERGED"
+$ explain repo
+lifecycle lock: free
+repository preflight: gate (switch_to_trunk) -- the binding is ABANDONED; switch to main
+phase: NO_PHASE
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 1: disposition automatic, action plan.start
+  evidence: protocol row 1: no_work_item (automatic)
+  evidence: protocol action: plan.start
+reason: nothing is planned
+next automatic action: /milestone-plan
+exit 0
+== open again
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: pull request #12 is open again Exit: switch to milestone/wi-1, where the next step continues with it.
+exit 20
+made home/.config/workflow-controller/settings.json 644
+== merged
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: pull request #12 is MERGED, not CLOSED as the PR_CLOSED_UNMERGED binding recorded
+exit 20
+made home/.config/workflow-controller/settings.json 644
+== gh fails
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: gh pr view failed (exit 9)
+exit 20
+made home/.config/workflow-controller/settings.json 644
+started gh pr view 12 --json number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus --repo owner/name
+== a bound branch
+$ git clone -q --bare --single-branch -b main repo origin.git && cd repo && git remote add origin ../origin.git && git fetch -q origin
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: --new-pr does not apply to the BRANCH_BOUND binding of wi-1
+exit 20
+made home/.config/workflow-controller/settings.json 644
+$ --work-item wi-1 milestone-binding --abandon repo
+stderr error: --abandon's precondition fails: origin/main already carries wi-1's non-terminal state, and Workflow 2.5.1 and 2.6.0 have no abandonment transition; the working tree's docs/ai-workflow/WORKFLOW_STATE.json still has wi-1 in progress; HEAD's committed docs/ai-workflow/WORKFLOW_STATE.json still has wi-1 in progress. Exit: restore the plan (`git restore docs/ai-workflow/WORKFLOW_STATE.json` and the plan files, or `git stash pop`).
+exit 20
+== a bound branch without a plan
+$ git clone -q --bare --single-branch -b main repo origin.git && cd repo && git remote add origin ../origin.git && git fetch -q origin
+$ --work-item wi-1 milestone-binding --abandon repo
+milestone-binding --abandon: the milestone/wi-1 binding of wi-1 is now ABANDONED
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   state: "ABANDONED"
+   updated_at: "<NOW>"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   disposition: "abandon"
+   event: "acknowledged"
+   pr: null
+   previous_state: "BRANCH_BOUND"
+   reason: "milestone-binding --abandon on a BRANCH_BOUND binding"
+   state: "BRANCH_BOUND"
+$ --work-item wi-1 milestone-binding --abandon repo
+stderr error: --abandon does not apply to the ABANDONED binding of wi-1
+exit 20
+== a bound branch without a plan, as JSON
+$ git clone -q --bare --single-branch -b main repo origin.git && cd repo && git remote add origin ../origin.git && git fetch -q origin
+$ --json --work-item wi-1 milestone-binding --abandon repo
+{"schema_version": 1, "work_item_id": "wi-1", "repository": {"root_common_dir": "<ROOT>/repo/.git", "worktree_root": "<ROOT>/repo", "remote": "origin", "forge_repository": "owner/name"}, "policy": {"sha256": "83b7af3021ac4e47d94bad452b2260e5ceaedc916bdf56a3faa4f7dc39d72e6e", "raw": "{\n  \"schema_version\": 1,\n  \"trunk\": {\n    \"branch\": \"main\",\n    \"remote\": \"origin\"\n  },\n  \"forge\": {\n    \"kind\": \"github\",\n    \"repository\": \"owner/name\"\n  },\n  \"milestone_branches\": {\n    \"enabled\": false,\n    \"branch_format\": \"milestone/{work_item_id}\",\n    \"pull_request\": {\n      \"draft\": true,\n      \"ready_requires_green_checks\": true\n    }\n  },\n  \"release\": {\n    \"enabled\": true,\n    \"trigger\": \"conventional_commit\",\n    \"change_types\": {\n      \"feat\": \"minor\",\n      \"fix\": \"patch\",\n      \"docs\": \"none\",\n      \"chore\": \"none\"\n    },\n    \"version_scheme\": \"semver\",\n    \"tag_format\": \"v{version}\",\n    \"abandoned_tags\": [],\n    \"build\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"build\",\n        \"{version}\",\n        \"{commit}\"\n      ],\n      \"env\": {\n        \"BUILD_TAG\": \"{tag}\"\n      }\n    },\n    \"verify\": {\n      \"kind\": \"command\",\n      \"argv\": [\n        \"tool\",\n        \"verify\",\n        \"{artifact}\",\n        \"{version}\",\n        \"{commit}\",\n        \"{tag}\"\n      ]\n    },\n    \"artifacts\": {\n      \"paths\": [\n        \"dist/pkg-{version}.txt\"\n      ],\n      \"checksums\": \"SHA256SUMS\"\n    },\n    \"publication\": {\n      \"kind\": \"github_release\",\n      \"title\": \"Release {tag}\",\n      \"notes\": \"pkg {tag}\\n\"\n    }\n  }\n}\n", "snapshot": {"schema_version": 1, "trunk": {"branch": "main", "remote": "origin"}, "forge": {"kind": "github", "repository": "owner/name"}, "milestone_branches": {"enabled": false, "branch_format": "milestone/{work_item_id}", "pull_request": {"draft": true, "ready_requires_green_checks": true}}, "release": {"enabled": true, "trigger": "conventional_commit", "change_types": {"feat": "minor", "fix": "patch", "docs": "none", "chore": "none"}, "version_scheme": "semver", "tag_format": "v{version}", "abandoned_tags": [], "build": {"kind": "command", "argv": ["tool", "build", "{version}", "{commit}"], "env": {"BUILD_TAG": "{tag}"}}, "verify": {"kind": "command", "argv": ["tool", "verify", "{artifact}", "{version}", "{commit}", "{tag}"]}, "artifacts": {"paths": ["dist/pkg-{version}.txt"], "checksums": "SHA256SUMS"}, "publication": {"kind": "github_release", "title": "Release {tag}", "notes": "pkg {tag}\n"}}}}, "trunk": "main", "branch": "milestone/wi-1", "branch_point": "<HEAD>", "workflow_base_commit": "<HEAD>", "binding_generation": 1, "state": "ABANDONED", "pr": null, "superseded_prs": [], "merged_head": null, "last_observation": null, "updated_at": "<NOW>"}
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   state: "ABANDONED"
+   updated_at: "<NOW>"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   disposition: "abandon"
+   event: "acknowledged"
+   pr: null
+   previous_state: "BRANCH_BOUND"
+   reason: "milestone-binding --abandon on a BRANCH_BOUND binding"
+   state: "BRANCH_BOUND"
+== another branch
+$ git -C repo switch -q -c odd
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: HEAD is on odd; run this from main or milestone/wi-1
+exit 20
+made home/.config/workflow-controller/settings.json 644
+== from the trunk
+$ git -C repo switch -q main
+$ --work-item wi-1 milestone-binding --new-pr repo
+milestone-binding --new-pr: the milestone/wi-1 binding of wi-1 is now BRANCH_BOUND
+exit 0
+made home/.config/workflow-controller/settings.json 644
+changed rt/repositories/<KEY>/milestones/wi-1.json 644
+   without merge
+   pr: null
+   state: "BRANCH_BOUND"
+   superseded_prs: [3, 12]
+   updated_at: "<NOW>"
+made rt/repositories/<KEY>/milestones/wi-1/events.jsonl 600
+   at: "<NOW>"
+   binding_generation: 1
+   disposition: "new-pr"
+   event: "acknowledged"
+   pr: 12
+   previous_state: "PR_CLOSED_UNMERGED"
+   reason: "milestone-binding --new-pr on a PR_CLOSED_UNMERGED binding"
+   state: "PR_CLOSED_UNMERGED"
+== no binding
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: this repository has no binding record for wi-1
+exit 20
+made home/.config/workflow-controller/settings.json 644
+$ --work-item wi-9 milestone-binding --abandon repo
+stderr error: this repository has no binding record for wi-9
+exit 20
+== the lock is held
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: another Controller or a previous worker holds the lifecycle lock on <ROOT>/repo/.git -- `fuser -v <ROOT>/repo/.git` or `lsof +d <ROOT>/repo/.git` names every process holding it. No recorded worker process group is named: no LAUNCHED job record for this target carries a worker process. Any holder those commands name that is not a recorded worker is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole owned lifetime -- while the worker waits on background work and while owned processes drain -- or a member of the worker's own process group; a tool process the worker started never receives the descriptor. The lock is released only when the job's owned work has ended. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+exit 45
+made home/.config/workflow-controller/settings.json 644
+process h runs
+== an odd installation
+$ --work-item wi-1 milestone-binding --new-pr repo
+stderr error: <ROOT>/repo runs Workflow '2.12.0' with profile 'odd', which is not in the Controller's supported profile set ['full', 'runtime']
+exit 20
+made home/.config/workflow-controller/settings.json 644

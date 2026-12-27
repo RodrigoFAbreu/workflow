@@ -1,0 +1,18 @@
+# Part H of C24: loose ends of the parts before it. The `c24h-merge-*` parity cases run a step and a run against a
+# stand-in of GitHub that merges and releases, with a SignalHub on the loopback that says what it was sent
+# (`adapters/merge_notice_wrappers.py`). They have what c24c2.toml had left of BranchWiringTest.
+
+["test_notifications_wiring.py::BranchWiringTest"]
+verdict = "mirrored"
+reason = "checks that run, that fail twice and fail again after a new run, a streak that moves no event, a spent wait, one of checks that run for years, a conflict, a draft again and a refusal twice, after which `explain` sends nothing, are three cases of c24c2. A run that waits to the release tells the merge and the release once each, a step that ends at the release tells the merge and the next one repeats it under the same key, a Ctrl-C in the wait for the release still tells it, and so do three refusals after the merge: a trunk that lost the squash commit, a trunk with a commit of its own, another release of the Workflow. Python's tests raise those two refusals inside a function; here the state of the repository brings them. The recovery before the preflight is shown by a Controller that is killed after it wrote the merge, and the call of both functions one after the other, with one notice, and a step that saw no merge, by c21d-send-merges"
+evidence = [
+    "rust/parity/components/controller/cases/c24c2-notices-branch",
+    "rust/parity/components/controller/cases/c24c2-notices-branch-wait",
+    "rust/parity/components/controller/cases/c24c2-notices-branch-draft",
+    "rust/parity/components/controller/cases/c24h-merge-released",
+    "rust/parity/components/controller/cases/c24h-merge-seen",
+    "rust/parity/components/controller/cases/c24h-merge-interrupted",
+    "rust/parity/components/controller/cases/c24h-merge-refused",
+    "rust/parity/components/controller/cases/c24h-merge-recovered",
+    "rust/parity/components/controller/cases/c21d-send-merges",
+]

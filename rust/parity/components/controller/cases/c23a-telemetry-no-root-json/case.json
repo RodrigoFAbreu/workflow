@@ -1,0 +1,35 @@
+{
+  "id": "c23a-telemetry-no-root-json",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller",
+      "--runtime-dir",
+      "none",
+      "--json",
+      "telemetry"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_command.py",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli",
+      "--runtime-dir",
+      "none",
+      "--json",
+      "telemetry"
+    ]
+  },
+  "cwd_tree": true
+}

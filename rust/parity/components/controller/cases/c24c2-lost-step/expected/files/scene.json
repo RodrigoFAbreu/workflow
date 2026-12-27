@@ -1,0 +1,8 @@
+{
+ "common": {"claude": "[ $n = 1 ] && held; turn; eof\n"},
+ "runs": [
+  {"note": "nothing was done", "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}, "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q worker_spawned rt/jobs/*/events.jsonl && grep -q '\"worker_process\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, ["step", "repo"], ["run", "repo"], {"sh": "python3 lost.py log"}, {"sh": "python3 lost.py release"}, ["resume", "repo"], {"sh": "python3 lost.py log"}, ["resume", "repo"], ["step", "repo"]]},
+  {"note": "the work was done", "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q worker_spawned rt/jobs/*/events.jsonl && grep -q '\"worker_process\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, {"sh": "python3 lost.py release"}, ["resume", "repo"], ["step", "repo"]]},
+  {"note": "the first milestone", "files": {"repo/docs/ai-workflow/WORKFLOW_STATE.json": {"schema_version": 1, "active_work_item_id": null, "work_items": {}}}, "flow": {"next-action": [{"result": {"row": "1", "basis": null, "snapshot": {"work_item_ids": []}, "reason": {"code": "no_work_item", "text": "nothing is planned"}, "action": {"id": "plan.start", "arguments": {}, "invocation": "/milestone-plan"}}}]}, "calls": [{"args": ["step", "repo"], "when": "[ -e work/ready ] && grep -q worker_spawned rt/jobs/*/events.jsonl && grep -q '\"worker_process\"' rt/jobs/*.json", "then": "kill -KILL $(cat work/side)"}, ["step", "repo"], {"sh": "python3 lost.py release"}, ["resume", "repo"], ["step", "repo"]]}
+ ]
+}

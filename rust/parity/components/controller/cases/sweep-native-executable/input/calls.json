@@ -1,0 +1,372 @@
+{
+  "setup": [
+    {
+      "install": "repo",
+      "scripts": {
+        "scripts/workflow_protocol.py": "$fake",
+        "scripts/workflow_state.py": "A = 1\n",
+        "scripts/workflow": "#!/bin/sh\necho native\n"
+      }
+    },
+    {
+      "commit": "repo",
+      "as": "wf",
+      "files": {}
+    }
+  ],
+  "calls": [
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": 3
+        }
+      ]
+    },
+    {
+      "call": "protocol.managed_digests",
+      "args": [
+        "$root/repo"
+      ],
+      "before": [
+        {
+          "write": "repo/scripts/workflow",
+          "text": "#!/bin/sh\necho edited\n"
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": {
+            "sha256": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+          }
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": {
+            "sha256": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+          }
+        }
+      ],
+      "options": {
+        "verify_record": false
+      }
+    },
+    {
+      "call": "protocol.run",
+      "args": [
+        "$root/repo",
+        "describe",
+        []
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.identity",
+      "args": [
+        "$root/repo"
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.managed_digests",
+      "args": [
+        "$root/repo"
+      ],
+      "before": [
+        {
+          "remove": "repo/scripts/workflow"
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": {
+            "sha256": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+          }
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": {
+            "sha256": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+          }
+        }
+      ],
+      "options": {
+        "verify_record": false
+      }
+    },
+    {
+      "call": "protocol.run",
+      "args": [
+        "$root/repo",
+        "describe",
+        []
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.identity",
+      "args": [
+        "$root/repo"
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.managed_digests",
+      "args": [
+        "$root/repo"
+      ],
+      "before": [
+        {
+          "write": "repo/scripts/real.bin",
+          "text": "#!/bin/sh\necho native\n"
+        },
+        {
+          "link": "repo/scripts/workflow",
+          "to": "real.bin"
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": {
+            "sha256": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+          }
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": {
+            "sha256": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+          }
+        }
+      ],
+      "options": {
+        "verify_record": false
+      }
+    },
+    {
+      "call": "protocol.run",
+      "args": [
+        "$root/repo",
+        "describe",
+        []
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.identity",
+      "args": [
+        "$root/repo"
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.managed_digests",
+      "args": [
+        "$root/repo"
+      ],
+      "before": [
+        {
+          "remove": "repo/scripts/workflow"
+        },
+        {
+          "write": "repo/scripts/workflow/x",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": {
+            "sha256": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+          }
+        }
+      ]
+    },
+    {
+      "call": "protocol.script_set",
+      "args": [
+        "$root/repo",
+        {
+          "scripts/workflow_protocol.py": {
+            "sha256": "37b6408e27d31a1481b25e7b90f4f378cfcfec8ca0e1430b1af8176aa21f47ac"
+          },
+          "scripts/workflow_state.py": {
+            "sha256": "06edbcf4336165a271e6524025a6439c3caa3246fd0796f116772279707a5325"
+          },
+          "scripts/workflow": {
+            "sha256": "529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"
+          }
+        }
+      ],
+      "options": {
+        "verify_record": false
+      }
+    },
+    {
+      "call": "protocol.run",
+      "args": [
+        "$root/repo",
+        "describe",
+        []
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    },
+    {
+      "call": "protocol.identity",
+      "args": [
+        "$root/repo"
+      ],
+      "answer": {
+        "out": {
+          "document": "describe"
+        }
+      },
+      "record": false
+    }
+  ]
+}

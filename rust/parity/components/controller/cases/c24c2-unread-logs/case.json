@@ -1,0 +1,30 @@
+{
+  "id": "c24c2-unread-logs",
+  "kind": "cli",
+  "note": "No decision about a job reads the logs of the jobs or anything of the runs: a pipe in their place holds nobody up, and the numbers of the events go on from the record. It needs the first PID namespace: in another one `/proc/locks` does not say who has a lock, and the program says so.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--pythonpath",
+      "{ORACLE}",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "-P",
+      "-m",
+      "controller"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/cli_lifecycle_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-cli"
+    ]
+  }
+}

@@ -1,0 +1,916 @@
+{
+  "setup": [
+    {
+      "write": "fakes/claude",
+      "text": "#!/bin/sh\nexit 97\n",
+      "mode": "755"
+    },
+    {
+      "write": "fakes/codex",
+      "text": "#!/bin/sh\nexit 97\n",
+      "mode": "755"
+    }
+  ],
+  "calls": [
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-implement",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-implement",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-implement",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-implement-self-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-implement-self-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-implement-self-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-plan-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-plan-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-plan-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-implementation-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-implementation-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-implementation-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "review-implementation",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "review-implementation",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "review-implementation",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "record-manual-plan-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "record-manual-plan-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "record-manual-plan-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "record-manual-implementation-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "record-manual-implementation-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "record-manual-implementation-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "prepare-functional-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "prepare-functional-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "prepare-functional-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-functional-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-functional-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-functional-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-pr-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-pr-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "apply-pr-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "satisfy-gate",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "satisfy-gate",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "satisfy-gate",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "satisfy-gate-acceptance",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "satisfy-gate-acceptance",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "satisfy-gate-acceptance",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "functional-tester",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "functional-tester",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.adapter_role",
+      "args": [
+        {
+          "role": "functional-tester",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-implement",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-implement",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-implement",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-implement-self-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-implement-self-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-implement-self-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-plan-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-plan-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-plan-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-implementation-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-implementation-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-implementation-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-plan",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-implementation",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-implementation",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "review-implementation",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "milestone-plan",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "record-manual-plan-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "record-manual-plan-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "record-manual-plan-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "record-manual-implementation-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "record-manual-implementation-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "record-manual-implementation-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "prepare-functional-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "prepare-functional-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "prepare-functional-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-functional-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-functional-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-functional-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-pr-review",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-pr-review",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "apply-pr-review",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "satisfy-gate",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "satisfy-gate",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "satisfy-gate",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "satisfy-gate-acceptance",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "satisfy-gate-acceptance",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "satisfy-gate-acceptance",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "functional-tester",
+          "harness": "claude-code"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "functional-tester",
+          "harness": "claude"
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.launcher_error",
+      "args": [
+        {
+          "role": "functional-tester",
+          "harness": "codex"
+        }
+      ],
+      "record": false
+    }
+  ]
+}

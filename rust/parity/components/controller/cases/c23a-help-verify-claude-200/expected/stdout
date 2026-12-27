@@ -1,0 +1,9 @@
+usage: workflow-controller verify-claude [-h] [--force]
+
+Verify the claude build the functional tester would launch (claude on PATH; --claude-binary names a different build to verify). Runs the live enforcement probes and, only when every probe holds and
+the build's bytes are unchanged by the run, records its SHA-256 in the Controller's runtime root (never in the settings file). COST: up to two short model turns at low effort, using your existing
+Claude credentials; the usage budget gate is not consulted. Exit 0: the build is verified (newly recorded, already recorded or built in); 20: it is not.
+
+options:
+  -h, --help  show this help message and exit
+  --force     probe again even when the build is already admitted

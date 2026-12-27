@@ -1,3 +1,5 @@
+# Later verdicts: where a comment here says that a class is open or has none, sweep.toml may have it.
+#
 # Slice C14: the settings file, `controller/settings.py`, and the review mode,
 # `controller/review_mode.py`. The `c14-*` parity cases compare every value, refusal and warning,
 # and the files with their bytes and modes.
@@ -11,8 +13,8 @@
 #   cases.
 # - test_settings.py::ProcessDefaultsTest and IsolationTest: need `cli.py` and Python's own test
 #   process. Setting and restoring the values is in tests/settings.rs.
-# - test_review_mode.py: FlagTest and JobChoiceTest need the command line, FamilyTest the review
-#   harnesses, and WorkerFamiliesTest has a test of the job runner that is not covered here; its
+# - test_review_mode.py: FlagTest and JobChoiceTest need the command line and the job runner,
+#   FamilyTest the review harnesses, and WorkerFamiliesTest has a test of the job runner; its
 #   other tests are in tests/review_mode.rs and `c14-review-*`.
 
 ["test_settings.py::TableTest"]

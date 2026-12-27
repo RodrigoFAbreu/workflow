@@ -1,0 +1,11 @@
+{
+ "common": {"sh": "printf '#!/bin/sh\\necho $1 is not well; exit 3\\n' > bin/workflow-manager", "calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
+ "runs": [
+  {"note": "no job"},
+  {"note": "the same scripts", "records": {"c23b-a": {"base": "launched", "set": {}}}},
+  {"note": "the scripts changed", "records": {"c23b-a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "c23b-b": {"base": "completed", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "c23b-c": {"base": "finished", "set": {}}}},
+  {"note": "one of two changed", "records": {"c23b-a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}, "c23b-b": {"base": "launched", "set": {}}}},
+  {"note": "the worker runs", "processes": {"w": {"tag": "$tag", "sh": "sleep 0.05; echo ready; exec sleep 300"}}, "records": {"c23b-a": {"base": "launched", "set": {"worker_process": {"process": "w"}, "protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}},
+  {"note": "given up", "records": {"c23b-a": {"base": "launched", "set": {"protocol.script_sha256": {"scripts/workflow_protocol.py": "00"}}}}, "calls": [["resume", "--abandon", "c23b-a", "repo"]]}
+ ]
+}

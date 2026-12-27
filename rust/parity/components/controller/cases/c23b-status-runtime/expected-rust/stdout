@@ -1,0 +1,12 @@
+== both forms
+$ status
+controller: workflow-controller 1.35.1 -- binary (release v1.35.1; built from aec88d3d3763)
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "workflow-controller 1.35.1 -- binary (release v1.35.1; built from aec88d3d3763)", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0

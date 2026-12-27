@@ -1,0 +1,58 @@
+# Slice C24g: the last classes without a verdict.
+#
+# test_protocol_lifecycle.py, PrDefectLoopLifecycle*. Python's tests run `job.execute_step` with an object in the place of
+# `gh`, the scripts of Workflow 2.12.0 and a worker that calls the Workflow's functions. The cases do the same with whole
+# steps, the scripts of Workflow 2.29.22 and a program `gh` that the scene answers with; `explain` is the whole command.
+# The run of each test:
+#
+#   Reopen  a_red_pull_request_reopens_the_item_...            c24g-pr-reopens, 1
+#   Reopen  an_output_that_changes_nothing_is_not_...          c24g-pr-reopens, 2
+#   Report  pending_checks_clear_themselves_...                c24g-pr-reports, 1
+#   Report  approval_without_ci_is_reported_...                c24g-pr-reports, 2
+#   Report  a_human_acceptance_gate_at_row_38g_...             c24g-pr-reports, 3
+#   Stop    an_objection_is_not_hidden_by_pending_checks       c24g-pr-stops, 1
+#   Stop    row_38g_needs_a_person_and_costs_one_...           c24g-pr-stops, 2
+#   Stop    a_target_without_a_binding_keeps_the_old_...       c24g-pr-stops, 3
+#   Stop    a_red_pull_request_after_acceptance_...            c21m-step-branch, "the checks failed": a complete milestone,
+#           whose step ends at the gate of the merge flow, starts no worker and asks `gh` only for the pull request and
+#           its checks. How the milestone becomes complete is in the runs above.
+#
+# test_trunk_orchestration_e2e.py::ReleaseHistoryTest runs tools/release.py of Python's repository, the build tool of its
+# wheel. The Controller has the functions below it, and the port has no such tool.
+#
+#   the_v1_1_history_then_an_interrupted_1_2_0_...             c24g-release-history, 1
+#   the_cutover_history_under_conventional_commits             c24g-release-history, 2
+#   a_resume_at_a_target_carrying_1_3_0s_tooling_builds        none: a step of the generated CI of that repository, and an
+#           older copy of the tool. The resume of an interrupted release is in both runs.
+#
+# test_packaged_runtime.py::TamperedInstallTest: an installed file is edited, and Python refuses `step` with 20. The Rust
+# Controller does not notice it (D-032): the test in cli_installed.rs shows that it runs and starts its worker, and that
+# the job records the SHA-256 of the bytes that ran. An edited copy in the runtime root is refused, in tests/self_copy.rs.
+
+["test_protocol_lifecycle.py::PrDefectLoopLifecycleReopenTest"]
+verdict = "mirrored"
+reason = "a change that a reviewer asks for opens the milestone again until it is accepted, and an answer that changes nothing is reported once"
+evidence = ["rust/parity/components/controller/cases/c24g-pr-reopens"]
+
+["test_protocol_lifecycle.py::PrDefectLoopLifecycleReportTest"]
+verdict = "mirrored"
+reason = "the wait for the checks, an approval without checks, and no report where a person accepts, each with explain and the steps to the end"
+evidence = ["rust/parity/components/controller/cases/c24g-pr-reports"]
+
+["test_protocol_lifecycle.py::PrDefectLoopLifecycleStopTest"]
+verdict = "mirrored"
+reason = "an objection is reported at once, a missing approval costs one launch, no record of a pull request keeps the old stop, and failed checks after the acceptance stop in the merge flow"
+evidence = [
+    "rust/parity/components/controller/cases/c24g-pr-stops",
+    "rust/parity/components/controller/cases/c21m-step-branch",
+]
+
+["test_trunk_orchestration_e2e.py::ReleaseHistoryTest"]
+verdict = "exempt"
+reason = "3 tests of tools/release.py and of the CI steps that call it; the two histories, with the state of each commit, the interrupted release and its resume, are proven by the evidence for the functions that the tool calls"
+evidence = ["rust/parity/components/controller/cases/c24g-release-history"]
+
+["test_packaged_runtime.py::TamperedInstallTest"]
+verdict = "exempt"
+reason = "the known difference D-032: Python refuses to run edited files, and the Rust Controller has no list to compare with; it runs, and the job records the SHA-256 of what ran"
+evidence = ["rust/crates/workflow-controller/tests/cli_installed.rs"]
