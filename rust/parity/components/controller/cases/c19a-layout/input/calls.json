@@ -1,0 +1,19 @@
+{"op": "codex_worker_sandbox.run", "calls": [
+    ["constants"],
+    ["layout", ["/r", "job1"]],
+    ["layout", ["/r", "a/b"]],
+    ["layout", ["/r/", "job1"]],
+    ["layout", ["/r/", "a/b"]],
+    ["layout", ["//r/./x/", "job1"]],
+    ["layout", ["//r/./x/", "a/b"]],
+    ["layout", ["rel//x", "job1"]],
+    ["layout", ["rel//x", "a/b"]],
+    ["layout", ["", "job1"]],
+    ["layout", ["", "a/b"]],
+    ["layout", ["/", "job1"]],
+    ["layout", ["/", "a/b"]],
+    ["layout", ["/r/../q", "job1"]],
+    ["layout", ["/r/../q", "a/b"]],
+    ["layout", [{"hex": "2f72ff"}, "job1"]],
+    ["layout", [{"hex": "2f72ff"}, "a/b"]]
+]}

@@ -1,0 +1,25 @@
+== ["sh", ". ./lib.sh; managed m; clean m; truncate -s 8388608 m/.ai-review/wi-1/current/big"]
+ok ""
+== ["compute", "impl", "<ROOT>/m", "wi-1", "apply-implementation-review", {}]
+ok {"role": "apply-implementation-review", "stage": "implementation", "work_item_id": "wi-1", "members": [".ai-review/wi-1/current/REVIEW_REQUEST.md", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/wi-1/current/TEST_RESULTS.md", ".ai-review/wi-1/current/CONTEXT_FILES.txt", ".ai-review/wi-1/current/PLAN.md"], "named": [], "item_root": ".ai-review/wi-1", "derived_names": [".pin", "AMENDMENT_DIFF.patch", "CHANGES_SINCE_REVIEW.md", "review-bundle.tar.gz", "review-bundle.tar.gz.tmp", "REJECTED", "review-baselines"], "derived_prefixes": ["current.staging-", ".pin.staging-", "current.old-", ".pin.old-", "current.rejected-", ".pin."]}
+== ["collect_in", "<ROOT>/m", "impl", "<ROOT>/r"]
+ok [[".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "bcedf03b59339df1850324da560f73765e307baa975608bda8987c3678ba8c8a", 420], [".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt", "1ee232df47462fa4a561adbe24ea4a0b67b6d79f9b5f6e15cb8a7ba80f2de117", 420], [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "2432fdd701494917e59cdc4e391267dc2ba8127a4556c05eace9668dd19d4c49", 420], [".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", "5f10e60dd5f8a5e21a05e6054b0c90183b95739c21a6710c29384113c2e57bb6", 420], [".ai-review/wi-1/current/CONTEXT_FILES.txt", "f067fb4402b403a65b0d1d6ac520888a740ee2863f3f7057f7677d759568948d", 420], [".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", "264f1497580860d4381e24d976a63c1dd8965bc48eb729864cd484e9aa0eecc0", 420], [".ai-review/wi-1/current/MANIFEST.md", "7021e610a5f62eefd01830fea68e5fa180e8cf017c08ea0890c326b2854ebc96", 420], [".ai-review/wi-1/current/PLAN.md", "67a2c544798857d2a34c3fc4e6001b0b0f13f9e714fa1ddf75f2f19238c02a29", 420], [".ai-review/wi-1/current/REVIEW_REQUEST.md", "d10a4038da91ef87b4dfd562667afe3ba1218b3ee820f3384d515ff44f632df7", 420], [".ai-review/wi-1/current/TEST_RESULTS.md", "097b7e456ecc108255fb3d76370ccc782a50861655b7ad209907edaff11fb1ac", 420], [".ai-review/wi-1/current/big", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74", 420], [".ai-review/wi-1/current/files/a.txt", "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7", 420]]
+== ["sh", ". ./lib.sh; truncate -s 8388609 m/.ai-review/wi-1/current/big"]
+ok ""
+== ["collect_in", "<ROOT>/m", "impl", "<ROOT>/r"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/current/big' is refused: 8388609 bytes, over 8388608", "evidence": {"detail": "bound", "path": ".ai-review/wi-1/current/big", "size": 8388609, "cause": "carry_member_refused"}}
+== ["read_member", "<ROOT>/m", ".ai-review/wi-1/current/big"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/current/big' is refused: 8388609 bytes, over 8388608", "evidence": {"detail": "bound", "path": ".ai-review/wi-1/current/big", "size": 8388609, "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rm m/.ai-review/wi-1/current/big; for n in 1 2 3 4 5 6 7 8; do truncate -s 8388608 m/.ai-review/wi-1/current/big$n; done"]
+ok ""
+== ["collect_in", "<ROOT>/m", "impl", "<ROOT>/r"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1/current/big8' is refused: the carried files total over 67108864 bytes", "evidence": {"detail": "bound", "path": ".ai-review/wi-1/current/big8", "total": 67108975, "cause": "carry_member_refused"}}
+== ["sh", ". ./lib.sh; rm m/.ai-review/wi-1/current/big*; mkdir m/.ai-review/wi-1/feedback/many; cd m/.ai-review/wi-1/feedback/many; n=0; while [ $n -lt 1986 ]; do : > $n; n=$((n+1)); done; find ../../feedback ../../plan-inputs ../../current -type f | wc -l"]
+ok "1997"
+ok ""
+== ["check_dirty", "<ROOT>/m", "impl"]
+ok []
+== ["sh", ". ./lib.sh; : > m/.ai-review/wi-1/feedback/a; : > m/.ai-review/wi-1/feedback/b; : > m/.ai-review/wi-1/feedback/c; : > m/.ai-review/wi-1/feedback/d;: > m/.ai-review/wi-1/feedback/e"]
+ok ""
+== ["collect_in", "<ROOT>/m", "impl", "<ROOT>/r"]
+refused {"class": "CarryError", "code": "CarryError", "message": "the carried path '.ai-review/wi-1' is refused: 2002 paths, over 2000", "evidence": {"detail": "bound", "path": ".ai-review/wi-1", "count": 2002, "cause": "carry_member_refused"}}

@@ -1,0 +1,28 @@
+{
+  "id": "c19b-land-runtime-inside",
+  "kind": "cli",
+  "note": "A runtime root that is the managed root or lies in it, also through a link, and one whose name only begins alike.",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_landing_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "codex_landing_wrappers.run_landing"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/codex_landing_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

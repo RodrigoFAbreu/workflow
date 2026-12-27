@@ -1,0 +1,28 @@
+{
+  "id": "guards-ready-phases",
+  "kind": "cli",
+  "note": "The Controller counts a plan round in the ready phases of the published scripts, and in no other phase that they know.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/guards_wrappers.py",
+      "ready-phases",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/guards_wrappers.py",
+      "ready-phases",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

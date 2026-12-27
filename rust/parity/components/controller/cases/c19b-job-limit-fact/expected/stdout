@@ -1,0 +1,66 @@
+== ["limit_fact", []]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": 5, "window": "five_hour"}]]
+ok {"resets_at": 5, "window": "five_hour", "rate_limit_type": null}
+== ["limit_fact", [{"percent": {"__float__": "100.0"}, "resets_at": {"__float__": "5.5"}, "window": "five_hour"}]]
+ok {"resets_at": {"__float__": "5.5"}, "window": "five_hour", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 130, "resets_at": 5, "window": "weekly"}]]
+ok {"resets_at": 5, "window": "weekly", "rate_limit_type": null}
+== ["limit_fact", [{"percent": {"__float__": "99.999"}, "resets_at": 5, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": 5, "window": "five_hour"}, {"percent": 100, "resets_at": 9, "window": "x"}, {"percent": 100, "resets_at": 7, "window": "weekly"}]]
+ok {"resets_at": 9, "window": "x", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 5, "window": "five_hour"}, {"percent": 100, "resets_at": 5, "window": "weekly"}]]
+ok {"resets_at": 5, "window": "weekly", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 5, "window": "weekly"}, {"percent": 100, "resets_at": 5, "window": "five_hour"}]]
+ok {"resets_at": 5, "window": "weekly", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 5, "window": "weekly"}, {"percent": 100, "resets_at": {"__float__": "5.0"}, "window": "weekly"}]]
+ok {"resets_at": 5, "window": "weekly", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 5, "window": "a"}, {"percent": 100, "resets_at": 5, "window": "b"}]]
+ok {"resets_at": 5, "window": "a", "rate_limit_type": null}
+== ["limit_fact", [{"percent": true, "resets_at": 5, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": true, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": null, "resets_at": 5, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": "100", "resets_at": 5, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": null, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": "5", "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": {"__float__": "inf"}, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": {"__float__": "nan"}, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": {"__float__": "inf"}, "resets_at": 5, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": {"__float__": "nan"}, "resets_at": 5, "window": "five_hour"}]]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": -5, "window": "five_hour"}]]
+ok {"resets_at": -5, "window": "five_hour", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 0, "window": "five_hour"}]]
+ok {"resets_at": 0, "window": "five_hour", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": {"__float__": "-0.0"}, "window": "five_hour"}, {"percent": 100, "resets_at": 0, "window": "weekly"}]]
+ok {"resets_at": 0, "window": "weekly", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 1000000000000000000000000000000, "window": "five_hour"}, {"percent": 100, "resets_at": 1000000000000000000000000000001, "window": "b"}]]
+ok {"resets_at": 1000000000000000000000000000001, "window": "b", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 9007199254740992, "window": "five_hour"}, {"percent": 100, "resets_at": {"__float__": "9007199254740992.0"}, "window": "weekly"}, {"percent": 100, "resets_at": 9007199254740993, "window": "c"}]]
+ok {"resets_at": 9007199254740993, "window": "c", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 1000000000000000000000000000000, "resets_at": 1000000000000000000000000000000, "window": "five_hour"}]]
+ok {"resets_at": 1000000000000000000000000000000, "window": "five_hour", "rate_limit_type": null}
+== ["limit_fact", [{}]]
+ok null
+== ["limit_fact", [{"percent": 100}]]
+ok null
+== ["limit_fact", [{"percent": 100, "resets_at": 3}]]
+ok {"resets_at": 3, "window": null, "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 3, "window": null}]]
+ok {"resets_at": 3, "window": null, "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 3, "window": ["weekly"]}]]
+ok {"resets_at": 3, "window": ["weekly"], "rate_limit_type": null}
+== ["limit_fact", [{"percent": 50, "resets_at": 900, "window": "weekly"}, {"percent": 100, "resets_at": 3, "window": "five_hour"}]]
+ok {"resets_at": 3, "window": "five_hour", "rate_limit_type": null}
+== ["limit_fact", [{"percent": 100, "resets_at": 3, "window": "five_hour", "extra": 1}]]
+ok {"resets_at": 3, "window": "five_hour", "rate_limit_type": null}

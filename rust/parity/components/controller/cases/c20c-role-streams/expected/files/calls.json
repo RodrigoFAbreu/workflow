@@ -1,0 +1,213 @@
+{
+ "calls": [
+  [
+   "without_message",
+   {
+    "result": "line one\n  line two\t\n\nline three\n",
+    "stdout": "line one\n  line two\t\n\nline three\n",
+    "stderr": "banner\nline one\nwarning\n line two \r\n\n  \nline threeX\nline three"
+   }
+  ],
+  [
+   "without_message",
+   {
+    "result": "line one\n  line two\t\n\nline three\n",
+    "stdout": "line one\n  line two\t\n\nline three\n",
+    "stderr": "banner\nline one\nwarning\n line two \r\n\n  \nline threeX\nline three",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "success",
+     "detail": "",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "result": "line one\n  line two\t\n\nline three\n",
+    "stdout": "",
+    "stderr": "banner\nline one\nwarning\n line two \r\n\n  \nline threeX\nline three",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "timeout",
+     "detail": "line one\nother",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "result": null,
+    "diagnosis": {}
+   }
+  ],
+  [
+   "without_message",
+   {
+    "stdout": "line one\n  line two\t\n\nline three\n",
+    "stderr": "",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "usage_limit",
+     "detail": "line one\n line two\nthe limit\r\nline three",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": 1,
+    "subtype": "non_zero_exit",
+    "stdout": "line one\n  line two\t\n\nline three\n",
+    "stderr": "banner\nline one\nwarning\n line two \r\n\n  \nline threeX\nline three",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "non_zero_exit",
+     "detail": "line one\n  line two\t\n\nline three\nbanner\nline one\nwarning\n line two \r\n\n  \nline threeX\nline three",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": 1,
+    "stdout": "line one\n  line two\t\n\nline three\n",
+    "stderr": "",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "non_zero_exit",
+     "detail": "line one\n  line two\t\n\nline three",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": null,
+    "stdout": "line one\n  line two\t\n\nline three\n",
+    "stderr": " \n",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "non_zero_exit",
+     "detail": "x",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": -9,
+    "stdout": "",
+    "stderr": "",
+    "diagnosis": {
+     "subtype": "non_zero_exit"
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": 1,
+    "subtype": "sandbox_breach",
+    "stdout": "verdict line 0 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 1 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 2 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 3 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 4 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 5 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 6 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 7 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out ",
+    "stderr": "banner\nverdict line 0 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 1 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 2 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 3 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 4 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 5 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 6 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 7 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \n",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "sandbox_breach",
+     "detail": "ords to pad it out some words to pad it out some words to pad it out \nverdict line 6 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out \nverdict line 7 some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out some words to pad it out",
+     "breach": [
+      "x"
+     ]
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": 0,
+    "subtype": "sandbox_breach",
+    "stdout": "line one\n  line two\t\n\nline three\n",
+    "stderr": "banner\nline one\nwarning\n line two \r\n\n  \nline threeX\nline three",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "sandbox_breach",
+     "detail": "line one\n  line two\t\n\nline three\nbanner\nline one\nwarning\n line two \r\n\n  \nline threeX\nline three",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": 1,
+    "subtype": "sandbox_breach",
+    "stdout": "line one\n  line two\t\n\nline three\n",
+    "stderr": "banner\nline one\nwarning\n line two \r\n\n  \nline threeX\nline three",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "sandbox_breach",
+     "detail": "line one\nother",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "sandbox_breach",
+     "detail": "",
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "sandbox_breach",
+     "detail": null,
+     "breach": []
+    }
+   }
+  ],
+  [
+   "without_message",
+   {
+    "failed": true,
+    "returncode": 1,
+    "stdout": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u2028x",
+    "stderr": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u2028x\u2028\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8\u00e8",
+    "diagnosis": {
+     "harness": "codex",
+     "subtype": "non_zero_exit",
+     "detail": "x",
+     "breach": []
+    }
+   }
+  ]
+ ]
+}

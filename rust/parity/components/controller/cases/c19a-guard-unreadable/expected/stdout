@@ -1,0 +1,108 @@
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 000 g"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git: [Errno 13] Permission denied: '<ROOT>/g/.git'", "evidence": {"check": "guard", "entry": ".git"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git: [Errno 13] Permission denied: '<ROOT>/g/.git'", "evidence": {"check": "guard", "entry": ".git"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 000 g/.git"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/objects: [Errno 13] Permission denied: '<ROOT>/g/.git/objects'", "evidence": {"check": "guard", "entry": "objects"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/objects: [Errno 13] Permission denied: '<ROOT>/g/.git/objects'", "evidence": {"check": "guard", "entry": "objects"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 600 g/.git"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/objects: [Errno 13] Permission denied: '<ROOT>/g/.git/objects'", "evidence": {"check": "guard", "entry": "objects"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/objects: [Errno 13] Permission denied: '<ROOT>/g/.git/objects'", "evidence": {"check": "guard", "entry": "objects"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 000 g/.git/hooks"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/hooks: [Errno 13] Permission denied: '<ROOT>/g/.git/hooks'", "evidence": {"check": "guard", "entry": "hooks"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/hooks: [Errno 13] Permission denied: '<ROOT>/g/.git/hooks'", "evidence": {"check": "guard", "entry": "hooks"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 600 g/.git/hooks"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/hooks: [Errno 13] Permission denied: '<ROOT>/g/.git/hooks/pre-commit.sample'", "evidence": {"check": "guard", "entry": "hooks"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/hooks: [Errno 13] Permission denied: '<ROOT>/g/.git/hooks/pre-commit.sample'", "evidence": {"check": "guard", "entry": "hooks"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 000 g/.git/config"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git: [Errno 13] Permission denied: '<ROOT>/g/.git/config'", "evidence": {"check": "guard", "entry": ".git"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git: [Errno 13] Permission denied: '<ROOT>/g/.git/config'", "evidence": {"check": "guard", "entry": ".git"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 000 g/.git/objects/ab"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/objects/ab: [Errno 13] Permission denied: '<ROOT>/g/.git/objects/ab'", "evidence": {"check": "guard", "entry": "objects/ab"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/objects/ab: [Errno 13] Permission denied: '<ROOT>/g/.git/objects/ab'", "evidence": {"check": "guard", "entry": "objects/ab"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 000 g/.git/refs/heads g/.git/logs"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/refs/heads: [Errno 13] Permission denied: '<ROOT>/g/.git/refs/heads'", "evidence": {"check": "guard", "entry": "refs/heads"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/refs/heads: [Errno 13] Permission denied: '<ROOT>/g/.git/refs/heads'", "evidence": {"check": "guard", "entry": "refs/heads"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 000 g/.git/index"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false}
+== ["guard_digest", "a", "<ROOT>/g", true]
+ok {"git": "dir", "entries": {"config": "file 644 74d92d2fc80fb8afce7245419a61659ed64df231439f1d37fe2c3449dd2c4625", "description": "file 644 8d74beec1be996322ad76813bafb92d40839895d6dd7ee808b17ca201eac98be", "hooks": "dir 755", "info": "dir 755", "info/exclude": "file 644 a2bbdb2de53523b8099b37013f251546f3d65dbe7a0774fa41af0a4176992fd4", "hooks/pre-commit.sample": "file 755 cbc80bb5c0c0f8944bf73b3a429505ac5cde16644978bc9a1e74c5755f8ca556"}, "roots": {"objects": "dir", "refs": "dir", "logs": "dir"}, "special": [], "alternates": false, "workflow_metadata": true}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["sh", "rm -rf g; mkdir -p g/.git/hooks g/.git/info g/.git/objects/ab g/.git/objects/pack g/.git/refs/heads g/.git/logs/refs; cd g/.git; printf \"[core]\\n\" > config; echo \"ref: refs/heads/x\" > HEAD; echo i > index; echo s > hooks/pre-commit.sample; chmod 755 hooks/pre-commit.sample; echo e > inf
+ok ""
+== ["sh", "chmod 000 g/.git/info g/.git/hooks"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/g"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/info: [Errno 13] Permission denied: '<ROOT>/g/.git/info'", "evidence": {"check": "guard", "entry": "info"}}
+== ["guard_digest", "a", "<ROOT>/g", true]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/g/.git/info: [Errno 13] Permission denied: '<ROOT>/g/.git/info'", "evidence": {"check": "guard", "entry": "info"}}
+== ["sh", "chmod -R u+rwX g"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/none"]
+ok {"git": "missing", "entries": {}, "roots": {}, "special": [], "alternates": false}
+== ["sh", ": > plain"]
+ok ""
+== ["guard_digest", "a", "<ROOT>/plain"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/plain/.git: [Errno 20] Not a directory: '<ROOT>/plain/.git'", "evidence": {"check": "guard", "entry": ".git"}}
+== ["guard_digest", "a", "<ROOT>/<300 times x>"]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "cannot read <ROOT>/<300 times x>/.git: [Errno 36] File name too long: '<ROOT>/<300 times x>/.git'", "evidence": {"check": "guard", "entry": ".git"}}

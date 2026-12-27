@@ -1,0 +1,20 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init && mkdir -p scripts .workflow-manager .claude .codex docs/ai-workflow notes && echo 'a = 1' > scripts/a.py && echo '{}' > .workflow-manager/installation.jso
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && printf '%s' '{\"schema_version\": 2, \"active_work_item_id\": \"wi-1\", \"gate_policy_floor\": {\"plan\": \"automatic\"}, \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"\\ud800\", \"plan_approval\": {\"status\": \"CURRENT\", \"sha\": \"a\"},
+ok ""
+== ["sh", "cd s1/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "686741956a5bf838b420fe062aad7f1d771a3d07", "commits": ["686741956a5bf838b420fe062aad7f1d771a3d07"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["686741956a5bf838b420fe062aad7f1d771a3d07"]}
+== ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "other index"
+ok "same config"
+ok "686741956a5bf838b420fe062aad7f1d771a3d07"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 686741956a5bf838b420fe062aad7f1d771a3d07"
+ok "tree"
+ok ""

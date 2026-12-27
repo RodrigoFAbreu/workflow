@@ -1,0 +1,23 @@
+{"calls": [
+  ["constants"],
+  ["workflow_names", null],
+  ["workflow_names", {}],
+  ["workflow_names", {"scripts/other.py": "STAGE_BASELINE_DIR = 'x'"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES: tuple[str, ...] = ('a-', \"b-\" 'c')\nCHANGES_SINCE_REVIEW_FILE = 'N.md'\nSTAGE_BASELINE_DIR = 'base'\n"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "def ("}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": {"hex": "ff"}}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'a'\u0000"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "﻿STAGE_BASELINE_DIR = 'a'"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = ['a', 'b']"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = {'only'}"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = 'ab'"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = ()"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = None"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "X = STAGE_BASELINE_DIR = 'both'\nSTAGE_BASELINE_DIR, Y = 'no', 'no'\n"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'first'\nSTAGE_BASELINE_DIR = make()\n"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'first'\nSTAGE_BASELINE_DIR = 'second'\n"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR = 'first'\nSTAGE_BASELINE_DIR = None\n"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "_LEFTOVER_STAGING_PREFIXES = ('a', f())\n"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "STAGE_BASELINE_DIR: str\nobj.STAGE_BASELINE_DIR = 'x'\nif True:\n    STAGE_BASELINE_DIR = 'inner'\ndel STAGE_BASELINE_DIR\nSTAGE_BASELINE_DIR += 'y'\nimport os\n"}],
+  ["workflow_names", {"scripts/workflow_fingerprint.py": "raise SystemExit('never run')\nSTAGE_BASELINE_DIR = 'after'\n"}]
+]}

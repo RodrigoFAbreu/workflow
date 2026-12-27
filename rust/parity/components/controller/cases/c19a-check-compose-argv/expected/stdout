@@ -1,0 +1,188 @@
+== ["check_compose_argv", ["/r", "job1"], {}, [], {}]
+ok null
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "--disable", 0, 2]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "worktrees", -1, 2]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'worktrees' feature", "evidence": {"check": "argv", "entry": "worktrees"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "hooks", 0, "hook"]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'hooks' feature", "evidence": {"check": "argv", "entry": "hooks"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 3, ["--disable", "code_mode_host"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line disables the 'code_mode_host' tool", "evidence": {"check": "argv", "entry": "code_mode_host"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 3, ["--disable", "extra"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 3, ["code_mode_host"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--disable", "code_mode_host"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line disables the 'code_mode_host' tool", "evidence": {"check": "argv", "entry": "code_mode_host"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--disable"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "default_permissions=\"worker\"", -1, 2]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'default_permissions=\"worker\"'", "evidence": {"check": "argv", "entry": "default_permissions=\"worker\""}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "notify=[]", -1, 2]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'notify=[]'", "evidence": {"check": "argv", "entry": "notify=[]"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 3, ["-c", "sandbox_mode=\"danger-full-access\""]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'sandbox_mode=\"danger-full-access\"'", "evidence": {"check": "argv", "entry": "sandbox_mode=\"danger-full-access\""}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 3, ["-c", "notify=[]"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 3, ["-c", {"hex": "61ff"}]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'a\\udcff'", "evidence": {"check": "argv", "entry": "a\\udcff"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 3, ["-c", "it's"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override \"it's\"", "evidence": {"check": "argv", "entry": "it's"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["-c"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["-c", "x"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the unpinned override 'x'", "evidence": {"check": "argv", "entry": "x"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "approval_policy=\"never\"", 0, "approval_policy=\"on-request\""]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'approval_policy=\"never\"'", "evidence": {"check": "argv", "entry": "approval_policy=\"never\""}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 1, ["-s"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line is not an app-server run", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "/x/codex", 0, "-s"]], {}]
+ok null
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "/x/codex", 0, "--config=x"]], {}]
+ok null
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "/x/codex", 0, "--disable"]], {}]
+ok null
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "--strict-config", 0, 1]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "--strict-config", 0, "--strict"]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits --strict-config", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 3, ["--strict-config"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "/x/codex", 0, 1]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line is not an app-server run", "evidence": {"check": "argv", "entry": "--strict-config"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "/x/codex", 0, 999]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line is not an app-server run", "evidence": {"check": "argv", "entry": ""}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "/x/codex", 1, 999]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line is not an app-server run", "evidence": {"check": "argv", "entry": ""}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "/x/codex", 2, 999]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line is not an app-server run", "evidence": {"check": "argv", "entry": "app-server"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "/x/codex", 3, 999]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not disable the 'api_key_cyber_access_programs' feature", "evidence": {"check": "argv", "entry": "api_key_cyber_access_programs"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["-p"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--profile"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--profile'", "evidence": {"check": "argv", "entry": "--profile"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--approve-for-me"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--approve-for-me'", "evidence": {"check": "argv", "entry": "--approve-for-me"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--dangerously-bypass-approvals-and-sandbox"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--dangerously-bypass-approvals-and-sandbox'", "evidence": {"check": "argv", "entry": "--dangerously-bypass-approvals-and-sandbox"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--dangerously-bypass-hook-trust"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--dangerously-bypass-hook-trust'", "evidence": {"check": "argv", "entry": "--dangerously-bypass-hook-trust"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--add-dir"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--add-dir'", "evidence": {"check": "argv", "entry": "--add-dir"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--oss"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--oss'", "evidence": {"check": "argv", "entry": "--oss"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--ephemeral"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--ephemeral'", "evidence": {"check": "argv", "entry": "--ephemeral"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--enable"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--enable'", "evidence": {"check": "argv", "entry": "--enable"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["-s"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-s'", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--sandbox"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--sandbox'", "evidence": {"check": "argv", "entry": "--sandbox"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--full-auto"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--full-auto'", "evidence": {"check": "argv", "entry": "--full-auto"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--config"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--config'", "evidence": {"check": "argv", "entry": "--config"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--config=a=b"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--config=a=b'", "evidence": {"check": "argv", "entry": "--config=a=b"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--configx"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--sandbox=danger-full-access"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--sandbox=danger-full-access'", "evidence": {"check": "argv", "entry": "--sandbox=danger-full-access"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--sandbox-x"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--sandbox-x'", "evidence": {"check": "argv", "entry": "--sandbox-x"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--add-dir=/"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--add-dir=/'", "evidence": {"check": "argv", "entry": "--add-dir=/"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--add-dirs"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["-c=a=b"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '-c=a=b'", "evidence": {"check": "argv", "entry": "-c=a=b"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["-ca=b"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["-sx"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--CONFIG"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["-p"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-p'", "evidence": {"check": "argv", "entry": "-p"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--profile"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--profile'", "evidence": {"check": "argv", "entry": "--profile"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--approve-for-me"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--approve-for-me'", "evidence": {"check": "argv", "entry": "--approve-for-me"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--dangerously-bypass-approvals-and-sandbox"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--dangerously-bypass-approvals-and-sandbox'", "evidence": {"check": "argv", "entry": "--dangerously-bypass-approvals-and-sandbox"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--dangerously-bypass-hook-trust"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--dangerously-bypass-hook-trust'", "evidence": {"check": "argv", "entry": "--dangerously-bypass-hook-trust"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--add-dir"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--add-dir'", "evidence": {"check": "argv", "entry": "--add-dir"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--oss"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--oss'", "evidence": {"check": "argv", "entry": "--oss"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--ephemeral"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--ephemeral'", "evidence": {"check": "argv", "entry": "--ephemeral"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--enable"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--enable'", "evidence": {"check": "argv", "entry": "--enable"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["-s"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '-s'", "evidence": {"check": "argv", "entry": "-s"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--sandbox"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--sandbox'", "evidence": {"check": "argv", "entry": "--sandbox"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--full-auto"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--full-auto'", "evidence": {"check": "argv", "entry": "--full-auto"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--config"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--config'", "evidence": {"check": "argv", "entry": "--config"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--config=a=b"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--config=a=b'", "evidence": {"check": "argv", "entry": "--config=a=b"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--configx"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--sandbox=danger-full-access"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--sandbox=danger-full-access'", "evidence": {"check": "argv", "entry": "--sandbox=danger-full-access"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--sandbox-x"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--sandbox-x'", "evidence": {"check": "argv", "entry": "--sandbox-x"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--add-dir=/"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--add-dir=/'", "evidence": {"check": "argv", "entry": "--add-dir=/"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--add-dirs"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["-c=a=b"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '-c=a=b'", "evidence": {"check": "argv", "entry": "-c=a=b"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["-ca=b"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["-sx"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--CONFIG"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "app-server", 0, "exec"]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line is not an app-server run", "evidence": {"check": "argv", "entry": "exec"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "app-server", 0, "App-server"]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line is not an app-server run", "evidence": {"check": "argv", "entry": "App-server"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "--listen", 0, 2]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "stdio://", 0, "ws://127.0.0.1:1"]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "stdio://", 0, 1]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--listen", "stdio://"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--listen"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line does not listen on stdio", "evidence": {"check": "argv", "entry": "--listen"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["x"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["insert", 2, ["--ignore-rules"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "/x/codex", 0, "/x//codex"]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "/x/codex", 0, "/y/other"]], {}]
+ok null
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "/x/codex", 0, {"hex": "2fff"}]], {}]
+ok null
+== ["check_compose_argv", ["/r", "job1"], {}, [["drop", "--listen", 0, 2], ["insert", 3, ["--listen", "stdio://"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line differs from the composing command the Controller builds", "evidence": {"check": "argv", "entry": "argv"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["set", "app-server", 0, {"hex": "ff"}]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line is not an app-server run", "evidence": {"check": "argv", "entry": "\\udcff"}}
+== ["check_compose_argv", ["/r", "job1"], {"model": "m2", "effort": "low"}, [], {"model": "m2", "effort": "low"}]
+ok null
+== ["check_compose_argv", ["/r", "job1"], {"model": "m2", "effort": "low"}, [], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line omits the pinned override 'model=\"gpt-6.1-sol\"'", "evidence": {"check": "argv", "entry": "model=\"gpt-6.1-sol\""}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--config=x", "--oss"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries the equivalent spelling '--config=x'", "evidence": {"check": "argv", "entry": "--config=x"}}
+== ["check_compose_argv", ["/r", "job1"], {}, [["append", ["--oss", "--config=x"]]], {}]
+refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the command line carries '--oss'", "evidence": {"check": "argv", "entry": "--oss"}}

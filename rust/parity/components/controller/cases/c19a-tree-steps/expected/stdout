@@ -1,0 +1,122 @@
+== ["sh", "git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init; mkdir -p ../rt/worker/job1; echo k > ../rt/worker/job1/keep"]
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 1, "stderr": " kept \u00e9 broke \n"}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git clone failed (exit 3): kept \u00e9 broke", "evidence": {"argv": ["git", "clone", "--no-checkout", "--no-local", "--no-hardlinks", "--no-tags", "--single-branch", "--branch", "trunk", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "--", "<ROOT>/m", "<ROOT>/rt/worker/job1/tree"], "exit_code": 3, "stderr": "kept \u00e9 broke", "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 1}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git clone could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "clone", "--no-checkout", "--no-local", "--no-hardlinks", "--no-tags", "--single-branch", "--branch", "trunk", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "--", "<ROOT>/m", "<ROOT>/rt/worker/job1/tree"], "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 2, "stderr": " kept \u00e9 broke \n"}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git remote remove failed (exit 3): kept \u00e9 broke", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "remote", "remove", "origin"], "exit_code": 3, "stderr": "kept \u00e9 broke", "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 2}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git remote remove could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "remote", "remove", "origin"], "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 3, "stderr": " kept \u00e9 broke \n"}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config failed (exit 3): kept \u00e9 broke", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "core.hooksPath", "/dev/null"], "exit_code": 3, "stderr": "kept \u00e9 broke", "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 3}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "core.hooksPath", "/dev/null"], "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 4, "stderr": " kept \u00e9 broke \n"}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config failed (exit 3): kept \u00e9 broke", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "gc.auto", "0"], "exit_code": 3, "stderr": "kept \u00e9 broke", "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 4}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "gc.auto", "0"], "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 5, "stderr": " kept \u00e9 broke \n"}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config failed (exit 3): kept \u00e9 broke", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "maintenance.auto", "false"], "exit_code": 3, "stderr": "kept \u00e9 broke", "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 5}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "maintenance.auto", "false"], "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 6, "stderr": " kept \u00e9 broke \n"}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config failed (exit 3): kept \u00e9 broke", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "user.name", "Codex worker"], "exit_code": 3, "stderr": "kept \u00e9 broke", "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 6}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "user.name", "Codex worker"], "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 7, "stderr": " kept \u00e9 broke \n"}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config failed (exit 3): kept \u00e9 broke", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "user.email", "codex-worker@controller.invalid"], "exit_code": 3, "stderr": "kept \u00e9 broke", "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 7}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git config could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "user.email", "codex-worker@controller.invalid"], "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 8, "stderr": " kept \u00e9 broke \n"}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git -c failed (exit 3): kept \u00e9 broke", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "checkout", "-q", "-B", "trunk", "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "--"], "exit_code": 3, "stderr": "kept \u00e9 broke", "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 8}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git -c could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "-C", "<ROOT>/rt/worker/job1/tree", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "checkout", "-q", "-B", "trunk", "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "--"], "cause": "clone_failed"}}
+== ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+ok "rt/worker"
+ok "rt/worker/job1"
+ok "rt/worker/job1/keep"
+ok ""
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 1, "stderr": ""}]
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the clone could not be made: git clone failed (exit 3): ", "evidence": {"argv": ["git", "clone", "--no-checkout", "--no-local", "--no-hardlinks", "--no-tags", "--single-branch", "--branch", "trunk", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "--", "<ROOT>/m", "<ROOT>/rt/worker/job1/tree"], "exit_code": 3, "stderr": "", "cause": "clone_failed"}}
+== ["commands", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {}, {"at": 9}]
+ok [["without locks", "git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], ["without locks", "git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"], ["without locks", "git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/trunk^{commit}"], ["without locks", "git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], ["without locks", "git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "ls-files", "--others", "--exclude-standard", "-z"], ["without locks", "git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "config", "--get-regexp", "^hook\\."], ["plain", "git", "clone", "--no-checkout", "--no-local", "--no-hardlinks", "--no-tags", "--single-branch", "--branch", "trunk", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "--", "<ROOT>/m", "<ROOT>/rt/worker/job1/tree"], ["plain", "git", "-C", "<ROOT>/rt/worker/job1/tree", "remote", "remove", "origin"], ["plain", "git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "core.hooksPath", "/dev/null"], ["plain", "git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "gc.auto", "0"], ["plain", "git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "maintenance.auto", "false"], ["plain", "git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "user.name", "Codex worker"], ["plain", "git", "-C", "<ROOT>/rt/worker/job1/tree", "config", "--local", "user.email", "codex-worker@controller.invalid"], ["plain", "git", "-C", "<ROOT>/rt/worker/job1/tree", "-c", "core.hooksPath=/dev/null", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "checkout", "-q", "-B", "trunk", "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", "--"]]
+== ["sh", "git -C m rev-parse HEAD; git -C m for-each-ref; git -C m status --porcelain --untracked-files=all"]
+ok "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"
+ok "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61 commit\trefs/heads/trunk"
+ok ""

@@ -1,0 +1,157 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime": "$root/rt",
+  "operator": "$root/op",
+  "stage": "plan",
+  "work_item": "wi-1",
+  "timeout": 20,
+  "model": "gpt-x",
+  "effort": "high"
+ },
+ "files": [
+  {
+   "write": "look.sh",
+   "text": "cd \"$(dirname \"$0\")/target\"\necho \"feedback: $(ls -A .ai-review/wi-1/feedback 2>/dev/null | tr '\\n' ' ')\"\nsed -n '1,/^## /p' .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 2>/dev/null\ngit status --porcelain=v1\ngit log --format='%h %s' | head -2\ngit for-each-ref --format='%(refname) %(objectname:short)'\npython3 -c 'import json; w = json.load(open(\"docs/ai-workflow/WORKFLOW_STATE.json\"))[\"work_items\"][\"wi-1\"]; print(w[\"phase\"], json.dumps(w.get(\"review_round_counts\")))'\ncd ../rt; find . -mindepth 1 ! -path './worker/job1/bin*' -printf '%M %p\\n' | LC_ALL=C sort -k2\n"
+  },
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    },
+    "ctrl_c": true,
+    "progress": {
+     "preparing": {
+      "sh": "kill -INT $PPID"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh\ncat > fault.py <<'END'\nimport os\nimport signal, sys, time\nif 'check' in sys.argv:\n    os.kill(os.getppid(), signal.SIGINT)\n    time.sleep(60)\nEND"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    },
+    "ctrl_c": true,
+    "state_identity": "x"
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh\ncat > fault.py <<'END'\nimport os\nimport signal, sys, time\nif 'resolve-artifact' in sys.argv:\n    os.kill(os.getppid(), signal.SIGINT)\n    time.sleep(60)\nEND"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    },
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "ctrl_c": true,
+    "launch": {
+     "sh": "kill -INT $PPID"
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    },
+    "ctrl_c": true,
+    "progress": {
+     "recording": {
+      "sh": "kill -INT $PPID"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "cat > fault.py <<'END'\nimport os\nimport signal, sys, time\nif True:\n    os.kill(os.getppid(), signal.SIGINT)\n    time.sleep(60)\nEND"
+    },
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    },
+    "ctrl_c": true
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ]
+ ]
+}

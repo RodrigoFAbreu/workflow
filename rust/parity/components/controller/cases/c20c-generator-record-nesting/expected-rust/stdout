@@ -1,0 +1,8 @@
+== ["sh", "sh new.sh; cd repo\npython3 -c 'print(chr(123) + chr(34) + chr(120) + chr(34) + chr(58) + chr(91) * 1100 + chr(93) * 1100 + chr(125))' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read (the document nests deeper than 1000 levels, outside the parity domain (D-011), refused)"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read (the document nests deeper than 1000 levels, outside the parity domain (D-011), refused)"

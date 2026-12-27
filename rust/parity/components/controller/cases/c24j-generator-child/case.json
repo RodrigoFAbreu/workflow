@@ -1,0 +1,31 @@
+{
+ "id": "c24j-generator-child",
+ "kind": "cli",
+ "note": "A Ctrl-C while the generator runs, which has started a program of its own.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/generator_run_wrappers.py",
+   "calls.json",
+   "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "generator_run_wrappers.run"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/generator_run_wrappers.py",
+   "calls.json",
+   "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ },
+ "defect": "DIV-CONTROLLER-GENERATOR-CHILDREN"
+}

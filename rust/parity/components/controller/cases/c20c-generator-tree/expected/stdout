@@ -1,0 +1,477 @@
+== ["sh", "sh new.sh; cd repo"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+ok null
+== ["sh", "sh new.sh; cd repo\nmkdir scripts/__pycache__ scripts/.hidden; echo x > scripts/__pycache__/x.pyc; echo x > scripts/.hidden/y; ln -s none scripts/.link"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+ok null
+== ["sh", "sh new.sh; cd repo\necho x >> scripts/workflow_x.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow_x.py (digest differs)"
+refused evidence paths ["scripts/workflow_x.py (digest differs)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow_x.py (digest differs)"
+== ["sh", "sh new.sh; cd repo\nrm scripts/workflow_x.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow_x.py (missing)"
+refused evidence paths ["scripts/workflow_x.py (missing)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow_x.py (missing)"
+== ["sh", "sh new.sh; cd repo\nln -sfn ../src/a.txt scripts/workflow_x.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow_x.py ([Errno 40] Too many levels of symbolic links: '<ROOT>/repo/scripts/workflow_x.py')"
+refused evidence paths ["scripts/workflow_x.py ([Errno 40] Too many levels of symbolic links: '<ROOT>/repo/scripts/workflow_x.py')"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow_x.py ([Errno 40] Too many levels of symbolic links: '<ROOT>/repo/scripts/workflow_x.py')"
+== ["sh", "sh new.sh; cd repo\nrm scripts/workflow_x.py; mkdir scripts/workflow_x.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow_x.py (scripts/workflow_x.py is not a regular file)"
+refused evidence paths ["scripts/workflow_x.py (scripts/workflow_x.py is not a regular file)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow_x.py (scripts/workflow_x.py is not a regular file)"
+== ["sh", "sh new.sh; cd repo\nrm scripts/workflow_x.py; mkfifo scripts/workflow_x.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow_x.py (scripts/workflow_x.py is not a regular file)"
+refused evidence paths ["scripts/workflow_x.py (scripts/workflow_x.py is not a regular file)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow_x.py (scripts/workflow_x.py is not a regular file)"
+== ["sh", "sh new.sh; cd repo\nchmod 000 scripts/workflow_x.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow_x.py ([Errno 13] Permission denied: '<ROOT>/repo/scripts/workflow_x.py')"
+refused evidence paths ["scripts/workflow_x.py ([Errno 13] Permission denied: '<ROOT>/repo/scripts/workflow_x.py')"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow_x.py ([Errno 13] Permission denied: '<ROOT>/repo/scripts/workflow_x.py')"
+== ["sh", "sh new.sh; cd repo\nrm scripts/*; echo x > scripts/other"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/prepare-ai-review.sh (missing), scripts/workflow_x.py (missing)"
+refused evidence paths ["scripts/prepare-ai-review.sh (missing)", "scripts/workflow_x.py (missing)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/prepare-ai-review.sh (missing), scripts/workflow_x.py (missing)"
+== ["sh", "sh new.sh; cd repo\nmv scripts real; ln -s real scripts"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/prepare-ai-review.sh (<ROOT>/repo/scripts is a link), scripts/workflow_x.py (<ROOT>/repo/scripts is a link)"
+refused evidence paths ["scripts/prepare-ai-review.sh (<ROOT>/repo/scripts is a link)", "scripts/workflow_x.py (<ROOT>/repo/scripts is a link)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/prepare-ai-review.sh (<ROOT>/repo/scripts is a link), scripts/workflow_x.py (<ROOT>/repo/scripts is a link)"
+== ["sh", "sh new.sh; cd repo\nrm -r scripts; echo x > scripts"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/prepare-ai-review.sh (<ROOT>/repo/scripts is not a directory), scripts/workflow_x.py (<ROOT>/repo/scripts is not a directory)"
+refused evidence paths ["scripts/prepare-ai-review.sh (<ROOT>/repo/scripts is not a directory)", "scripts/workflow_x.py (<ROOT>/repo/scripts is not a directory)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/prepare-ai-review.sh (<ROOT>/repo/scripts is not a directory), scripts/workflow_x.py (<ROOT>/repo/scripts is not a directory)"
+== ["sh", "sh new.sh; cd repo\nrm -r scripts"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/prepare-ai-review.sh (missing), scripts/workflow_x.py (missing)"
+refused evidence paths ["scripts/prepare-ai-review.sh (missing)", "scripts/workflow_x.py (missing)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/prepare-ai-review.sh (missing), scripts/workflow_x.py (missing)"
+== ["sh", "sh new.sh; cd repo\nchmod 000 scripts"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/prepare-ai-review.sh ([Errno 13] Permission denied: '<ROOT>/repo/scripts/prepare-ai-review.sh'), scripts/workflow_x.py ([Errno 13] Permission denied: '<ROOT>/repo/scripts/workflow_x.py')"
+refused evidence paths ["scripts/prepare-ai-review.sh ([Errno 13] Permission denied: '<ROOT>/repo/scripts/prepare-ai-review.sh')", "scripts/workflow_x.py ([Errno 13] Permission denied: '<ROOT>/repo/scripts/workflow_x.py')"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/prepare-ai-review.sh ([Errno 13] Permission denied: '<ROOT>/repo/scripts/prepare-ai-review.sh'), scripts/workflow_x.py ([Errno 13] Permission denied: '<ROOT>/repo/scripts/workflow_x.py')"
+== ["sh", "sh new.sh; cd repo\nchmod 300 scripts"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: scripts/ cannot be listed ([Errno 13] Permission denied: '<ROOT>/repo/scripts')"
+refused evidence cause "surface_unreadable"
+refused evidence detail "scripts/ cannot be listed ([Errno 13] Permission denied: '<ROOT>/repo/scripts')"
+== ["sh", "sh new.sh; cd repo\necho x > scripts/sitecustomize.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: sitecustomize.py"
+refused evidence paths ["sitecustomize.py"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: sitecustomize.py"
+== ["sh", "sh new.sh; cd repo\necho x > scripts/secrets.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: secrets.py"
+refused evidence paths ["secrets.py"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: secrets.py"
+== ["sh", "sh new.sh; cd repo\necho x > scripts/workflow_x.pyc"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: workflow_x.pyc"
+refused evidence paths ["workflow_x.pyc"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: workflow_x.pyc"
+== ["sh", "sh new.sh; cd repo\necho x > scripts/ext.cpython-312-x86_64-linux-gnu.so"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: ext.cpython-312-x86_64-linux-gnu.so"
+refused evidence paths ["ext.cpython-312-x86_64-linux-gnu.so"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: ext.cpython-312-x86_64-linux-gnu.so"
+== ["sh", "sh new.sh; cd repo\nmkdir scripts/pkg"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: pkg"
+refused evidence paths ["pkg"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: pkg"
+== ["sh", "sh new.sh; cd repo\nln -s ../src scripts/linked"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: linked"
+refused evidence paths ["linked"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: linked"
+== ["sh", "sh new.sh; cd repo\ni=10; while [ $i -lt 40 ]; do echo x > scripts/f$i; i=$((i+1)); done"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29"
+refused evidence paths ["f10", "f11", "f12", "f13", "f14", "f15", "f16", "f17", "f18", "f19", "f20", "f21", "f22", "f23", "f24", "f25", "f26", "f27", "f28", "f29"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29"
+== ["sh", "sh new.sh; cd repo\necho x > \"$(printf 'scripts/n\\377')\"; echo x > \"$(printf 'scripts/n\\356\\200\\200')\"; echo x > \"$(printf 'scripts/n\\360\\237\\230\\200')\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: n\\udcff, n\ue000, n\ud83d\ude00"
+refused evidence paths ["n\\udcff", "n\ue000", "n\ud83d\ude00"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: n\\udcff, n\ue000, n\ud83d\ude00"
+== ["sh", "sh new.sh; cd repo\necho '{not json' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))"
+== ["sh", "sh new.sh; cd repo\nprintf '\\377' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)"
+== ["sh", "sh new.sh; cd repo\nprintf '\\357\\273\\277{}' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read (Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0))"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read (Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0))"
+== ["sh", "sh new.sh; cd repo\nln -sfn ../src/a.txt .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read ([Errno 40] Too many levels of symbolic links: '<ROOT>/repo/.workflow-manager/installation.json')"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read ([Errno 40] Too many levels of symbolic links: '<ROOT>/repo/.workflow-manager/installation.json')"
+== ["sh", "sh new.sh; cd repo\nrm .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: .workflow-manager/installation.json is absent, so no file of scripts/ is the installed release's"
+refused evidence cause "generator_not_managed"
+refused evidence detail ".workflow-manager/installation.json is absent, so no file of scripts/ is the installed release's"
+== ["sh", "sh new.sh; cd repo\nrm -r .workflow-manager"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: .workflow-manager/installation.json is absent, so no file of scripts/ is the installed release's"
+refused evidence cause "generator_not_managed"
+refused evidence detail ".workflow-manager/installation.json is absent, so no file of scripts/ is the installed release's"
+== ["sh", "sh new.sh; cd repo\nmv .workflow-manager real; ln -s real .workflow-manager"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read (<ROOT>/repo/.workflow-manager is a link)"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read (<ROOT>/repo/.workflow-manager is a link)"
+== ["sh", "sh new.sh; cd repo\nrm -r .workflow-manager; echo x > .workflow-manager"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read (<ROOT>/repo/.workflow-manager is not a directory)"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read (<ROOT>/repo/.workflow-manager is not a directory)"
+== ["sh", "sh new.sh; cd repo\nrm .workflow-manager/installation.json; mkdir .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read (.workflow-manager/installation.json is not a regular file)"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read (.workflow-manager/installation.json is not a regular file)"
+== ["sh", "sh new.sh; cd repo\nchmod 000 .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record cannot be read ([Errno 13] Permission denied: '<ROOT>/repo/.workflow-manager/installation.json')"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record cannot be read ([Errno 13] Permission denied: '<ROOT>/repo/.workflow-manager/installation.json')"
+== ["sh", "sh new.sh; cd repo\necho '[]' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: the installation record has no managed map"
+refused evidence cause "generator_not_managed"
+refused evidence detail "the installation record has no managed map"
+== ["sh", "sh new.sh; cd repo\necho '{}' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: the installation record has no managed map"
+refused evidence cause "generator_not_managed"
+refused evidence detail "the installation record has no managed map"
+== ["sh", "sh new.sh; cd repo\necho '{\"managed\": []}' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: the installation record has no managed map"
+refused evidence cause "generator_not_managed"
+refused evidence detail "the installation record has no managed map"
+== ["sh", "sh new.sh; cd repo\necho '{\"managed\": {}}' > .workflow-manager/installation.json"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: scripts/prepare-ai-review.sh is not a file the installation record manages"
+refused evidence cause "generator_not_managed"
+refused evidence detail "scripts/prepare-ai-review.sh is not a file the installation record manages"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"del managed['scripts/prepare-ai-review.sh']\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: scripts/prepare-ai-review.sh is not a file the installation record manages"
+refused evidence cause "generator_not_managed"
+refused evidence detail "scripts/prepare-ai-review.sh is not a file the installation record manages"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/pkg/mod.py'] = {'sha256': '0' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record names 'scripts/pkg/mod.py', which is not one file directly under scripts/"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record names 'scripts/pkg/mod.py', which is not one file directly under scripts/"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/'] = {'sha256': '0' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record names 'scripts/', which is not one file directly under scripts/"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record names 'scripts/', which is not one file directly under scripts/"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/.'] = {'sha256': '0' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record names 'scripts/.', which is not one file directly under scripts/"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record names 'scripts/.', which is not one file directly under scripts/"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/..'] = {'sha256': '0' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record names 'scripts/..', which is not one file directly under scripts/"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record names 'scripts/..', which is not one file directly under scripts/"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x\\\\0y'] = {'sha256': '0' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record names 'scripts/x\\x00y', which is not one file directly under scripts/"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record names 'scripts/x\\x00y', which is not one file directly under scripts/"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/../src/a.txt'] = {'sha256': '0' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record names 'scripts/../src/a.txt', which is not one file directly under scripts/"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record names 'scripts/../src/a.txt', which is not one file directly under scripts/"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/missing.py'] = {'sha256': '0' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/missing.py (missing)"
+refused evidence paths ["scripts/missing.py (missing)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/missing.py (missing)"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/it\\'s'] = {'sha256': '0' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/it's (missing)"
+refused evidence paths ["scripts/it's (missing)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/it's (missing)"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = {'sha256': 'short'}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record has no sha256 for scripts/x.py"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record has no sha256 for scripts/x.py"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = {'sha256': 1}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record has no sha256 for scripts/x.py"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record has no sha256 for scripts/x.py"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = {}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record has no sha256 for scripts/x.py"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record has no sha256 for scripts/x.py"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = None\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record has no sha256 for scripts/x.py"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record has no sha256 for scripts/x.py"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = 'x'\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_unreadable: the installation record has no sha256 for scripts/x.py"
+refused evidence cause "surface_unreadable"
+refused evidence detail "the installation record has no sha256 for scripts/x.py"
+== ["sh", "sh new.sh; cd repo\npython3 ../record.py \"managed['scripts/x.py'] = {'sha256': '\u00e9' * 64}\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/x.py (missing)"
+refused evidence paths ["scripts/x.py (missing)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/x.py (missing)"
+== ["sh", "sh new.sh; cd repo\necho x > scripts/new.py; python3 ../record.py \"managed['scripts/workflow_x.py']['sha256'] = managed['scripts/workflow_x.py']['sha256'].upper()\""]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow_x.py (digest differs)"
+refused evidence paths ["scripts/workflow_x.py (digest differs)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow_x.py (digest differs)"
+== ["sh", "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+ok null
+== ["sh", "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py; rm scripts/workflow; ln -s ../src/a.txt scripts/workflow; echo x > scripts/workflow.bak"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow ([Errno 40] Too many levels of symbolic links: '<ROOT>/repo/scripts/workflow')"
+refused evidence paths ["scripts/workflow ([Errno 40] Too many levels of symbolic links: '<ROOT>/repo/scripts/workflow')"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow ([Errno 40] Too many levels of symbolic links: '<ROOT>/repo/scripts/workflow')"
+== ["sh", "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py; echo echo evil >> scripts/workflow"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow (digest differs)"
+refused evidence paths ["scripts/workflow (digest differs)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow (digest differs)"
+== ["sh", "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py; rm scripts/workflow"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_script_modified: not the installed release's bytes: scripts/workflow (missing)"
+refused evidence paths ["scripts/workflow (missing)"]
+refused evidence cause "surface_script_modified"
+refused evidence detail "not the installed release's bytes: scripts/workflow (missing)"
+== ["sh", "sh new.sh; cd repo\nprintf '#!/bin/sh\\n' > scripts/workflow; python3 ../record.py; echo x > scripts/workflow.bak"]
+ok ""
+== ["tree", "<ROOT>/repo"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_foreign_entry: scripts/ holds entries the installed release does not: workflow.bak"
+refused evidence paths ["workflow.bak"]
+refused evidence cause "surface_foreign_entry"
+refused evidence detail "scripts/ holds entries the installed release does not: workflow.bak"
+== ["tree", "<ROOT>/nowhere"]
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "generator_not_managed: .workflow-manager/installation.json is absent, so no file of scripts/ is the installed release's"
+refused evidence cause "generator_not_managed"
+refused evidence detail ".workflow-manager/installation.json is absent, so no file of scripts/ is the installed release's"

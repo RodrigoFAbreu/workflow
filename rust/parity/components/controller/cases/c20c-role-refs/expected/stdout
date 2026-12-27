@@ -1,0 +1,132 @@
+== ["sh", "rm -rf origin; git init -q -b main --template=  origin; cd origin; git config core.autocrlf false\necho one > README.md; mkdir -p a/b; echo x > a/b/x; printf '#!/bin/sh\\n' > run; chmod 755 run; ln -s README.md link; ln -s none dead; : > empty\nmkdir .ai-review; echo in > .ai-review/tracked\ngit add -A -f; git commit -q --allow-empty -m c"]
+ok ""
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho x > new; mkdir -p d/e; echo x > d/e/f; mkdir hollow"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path d/e/f", "changed or new path new", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nmkdir sub; echo '*' > sub/.gitignore; echo x > sub/hidden"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path sub/.gitignore", "changed or new path sub/hidden", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nmkdir -p .git/info; echo '*' > .git/info/exclude; echo x > hidden"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path hidden", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit config core.excludesFile <ROOT>/all; echo '*' > <ROOT>/all; echo x > hidden"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path hidden", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nln -s x new; mkfifo pipe"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path new", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nmkdir in; cd in; git init -q --template= .; echo x > x"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path in/", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho x > .ai-reviews; echo x > .ai-review/more"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path .ai-reviews", ".ai-review holds ['.ai-review/more', '.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm -r .ai-review; echo x > .ai-review"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok []
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit update-ref refs/heads/evil HEAD"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["refs are ['refs/heads/evil d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697', 'refs/heads/main d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697']", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit tag t; git tag -a -m t u"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["refs are ['refs/heads/main d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697', 'refs/tags/t d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697', 'refs/tags/u 2d9624ac494ec0a94ba02ff8d0b3e102d3c2d936']", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit commit -q --allow-empty -m x"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["refs are ['refs/heads/main bdb5da0939988e7dd518c8e11964a90aaf828f6f']", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit commit -q --allow-empty -m x; git update-ref --no-deref HEAD HEAD"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["refs are ['refs/heads/main bdb5da0939988e7dd518c8e11964a90aaf828f6f']", "git symbolic-ref -q HEAD failed: ", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit update-ref \"refs/heads/$(printf 'e\\342\\200\\250x')\" HEAD"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["refs are ['refs/heads/e', 'x d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697', 'refs/heads/main d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697']", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit update-ref \"refs/heads/$(printf 'e\\377x')\" HEAD"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["refs are ['refs/heads/e\\udcffx d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697', 'refs/heads/main d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697']", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit checkout -q --detach"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["git symbolic-ref -q HEAD failed: ", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit symbolic-ref HEAD refs/heads/none"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["HEAD is refs/heads/none", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit branch -m other"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["refs are ['refs/heads/other d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697']", "HEAD is refs/heads/other", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\ngit symbolic-ref HEAD refs/heads/none; echo two > README.md; echo x > new"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["changed or new path new", "changed or new path README.md", "HEAD is refs/heads/none", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm .git/refs/heads/main .git/packed-refs"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["refs are []", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm -r .git; echo x > new"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["git read-tree d00dc6db2dcdb1f2ae9dc01a8ba0c4a845d5d697 failed: fatal: <GIT>", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\necho broken > .git/config"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok [".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm -r .git; cp -r <ROOT>/origin/.git .git"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok [".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; cd rt/worker/job1/tree\nrm .git/index; echo x > .git/index"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok [".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "sh new.sh; mkdir other; mv rt/worker/job1 other/job1; ln -s <ROOT>/other/job1 rt/worker/job1"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok [".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "rm rt/worker/job1"]
+ok ""
+== ["sh", "sh new.sh; echo x > rt/worker/job1/tree/new; chmod 500 rt/worker/job1"]
+ok "ok"
+ok ""
+== ["after_check", "<ROOT>/rt/worker/job1/tree", "<ROOT>/rt", "job1", "main", "<ROOT>/origin", null]
+ok ["[Errno 13] Permission denied: '<ROOT>/rt/worker/job1/tmp<RANDOM>'", ".ai-review holds ['.ai-review/tracked'] beyond or short of the inputs"]
+== ["sh", "chmod 700 rt/worker/job1; ls -A rt/worker/job1"]
+ok "tree"
+ok ""

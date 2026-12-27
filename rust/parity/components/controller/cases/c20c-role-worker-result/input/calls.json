@@ -1,0 +1,323 @@
+{
+ "target": "plan",
+ "given": {
+  "root": "$root/target",
+  "runtime": "$root/rt",
+  "operator": "$root/op",
+  "stage": "plan",
+  "work_item": "wi-1",
+  "timeout": 20,
+  "model": "gpt-x",
+  "effort": "high"
+ },
+ "files": [
+  {
+   "write": "look.sh",
+   "text": "cd \"$(dirname \"$0\")/target\"\necho \"feedback: $(ls -A .ai-review/wi-1/feedback 2>/dev/null | tr '\\n' ' ')\"\nsed -n '1,/^## /p' .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 2>/dev/null\ngit status --porcelain=v1\ngit log --format='%h %s' | head -2\ngit for-each-ref --format='%(refname) %(objectname:short)'\npython3 -c 'import json; w = json.load(open(\"docs/ai-workflow/WORKFLOW_STATE.json\"))[\"work_items\"][\"wi-1\"]; print(w[\"phase\"], json.dumps(w.get(\"review_round_counts\")))'\ncd ../rt; find . -mindepth 1 ! -path './worker/job1/bin*' -printf '%M %p\\n' | LC_ALL=C sort -k2\n"
+  },
+  {
+   "write": "op/auth.json",
+   "text": "{}",
+   "mode": "600"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "result": {
+      "failed": true,
+      "returncode": 1,
+      "subtype": "non_zero_exit",
+      "stdout": "out",
+      "stderr": "err",
+      "diagnosis": {
+       "subtype": "non_zero_exit",
+       "detail": "err"
+      }
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "",
+     "result": {
+      "failed": true,
+      "returncode": null,
+      "subtype": "timeout",
+      "stdout": "out",
+      "stderr": "err",
+      "diagnosis": {
+       "subtype": "non_zero_exit",
+       "detail": "err"
+      }
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "result": {
+      "failed": true,
+      "returncode": 1,
+      "subtype": null,
+      "stdout": "out",
+      "stderr": "err",
+      "diagnosis": {
+       "subtype": "non_zero_exit",
+       "detail": "err"
+      },
+      "result": null
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later. -----BEGIN OPENSSH PRIVATE KEY-----\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
+     "sh": "echo x > rt/worker/job1/tree/new"
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "x",
+     "result": {
+      "stdout": "-----BEGIN OPENSSH PRIVATE KEY-----"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "x",
+     "result": {
+      "failed": true,
+      "returncode": -15,
+      "subtype": "terminated_by_signal",
+      "stdout": "out",
+      "stderr": "a\n-----BEGIN OPENSSH PRIVATE KEY-----",
+      "diagnosis": {
+       "subtype": "non_zero_exit",
+       "detail": "err"
+      }
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "x",
+     "result": {
+      "result": "-----BEGIN OPENSSH PRIVATE KEY-----"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "x",
+     "result": {
+      "failed": true,
+      "returncode": 1,
+      "subtype": "non_zero_exit",
+      "stdout": "out",
+      "stderr": "err",
+      "diagnosis": {
+       "subtype": "x",
+       "detail": "-----BEGIN OPENSSH PRIVATE KEY-----"
+      }
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": {
+      "hex": "5374617475733a20415050524f56450a0a232320426c6f636b696e672066696e64696e67730a0a4e6f6e652e0a0a232320496d706f7274616e742066696e64696e67730a0a4e6f6e652e0a0a2323204f7074696f6e616c2066696e64696e67730a0a2d204f313a2041206e6f746520666f72206c617465722e0a0a2323204d697373696e672074657374730a0a4e6f6e652e0a0a23232041726368697465637475726520616e64206d61696e7461696e6162696c69747920636f6e6365726e730a0a4e6f6e652e0a0a2323204d6967726174696f6e20616e6420646174612d696e7465677269747920636f6e6365726e730a0a4e6f6e652e0a0a23232055736162696c69747920636f6e6365726e730a0a4e6f6e652e0a0a232320526571756972656420616363657074616e63652063726974657269610a0a4e6f6e652e0afffe"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": {
+      "hex": "ff2d2d2d2d2d424547494e204f50454e5353482050524956415445204b45592d2d2d2d2d"
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": "Status: MAYBE\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": ""
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": {
+      "repeat": "x",
+      "times": 1048577
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ],
+  [
+   "sh",
+   "sh fresh.sh"
+  ],
+  [
+   "run",
+   {
+    "launch": {
+     "message": {
+      "repeat": "x",
+      "times": 1048576
+     }
+    }
+   }
+  ],
+  [
+   "sh",
+   "sh look.sh"
+  ]
+ ]
+}

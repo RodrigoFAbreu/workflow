@@ -1,0 +1,207 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s1/m && echo m > more.txt && git add more.txt && git commit -q -m moved && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_branch_moved", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the managed branch trunk is at b1989d52f08dcf956a6eaf2201c871acf111b316 (HEAD on trunk), not at cffcbf3aea75a450a4c020d98743c10e7696ba48"}, "intents": []}
+== ["sh", "cd s1/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "b1989d52f08dcf956a6eaf2201c871acf111b316"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk b1989d52f08dcf956a6eaf2201c871acf111b316"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s2/m && git checkout -q -b side && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s2/m", "s2", "<ROOT>/s2/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_branch_moved", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the managed branch trunk is at cffcbf3aea75a450a4c020d98743c10e7696ba48 (HEAD on side), not at cffcbf3aea75a450a4c020d98743c10e7696ba48"}, "intents": []}
+== ["sh", "cd s2/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/side"
+ok "refs/heads/side cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s3/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s3/m && git checkout -q --detach && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s3/m", "s3", "<ROOT>/s3/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_branch_moved", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the managed branch trunk is at cffcbf3aea75a450a4c020d98743c10e7696ba48 (HEAD on a detached commit), not at cffcbf3aea75a450a4c020d98743c10e7696ba48"}, "intents": []}
+== ["sh", "cd s3/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "HEAD"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s4"]
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s4/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s4/m && git branch -m other && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s4/m", "s4", "<ROOT>/s4/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_branch_moved", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the managed branch trunk is at None (HEAD on other), not at cffcbf3aea75a450a4c020d98743c10e7696ba48"}, "intents": []}
+== ["sh", "cd s4/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/other"
+ok "refs/heads/other cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s5"]
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s5/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s5/m && echo dirty > src.txt && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s5/m", "s5", "<ROOT>/s5/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_tree_not_clean", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [" M src.txt"], "message": "the managed repository has uncommitted changes"}, "intents": []}
+== ["sh", "cd s5/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok " M src.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s6"]
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s6/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s6/m && echo new > new.txt && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s6/m", "s6", "<ROOT>/s6/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_tree_not_clean", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": ["new.txt"], "message": "the managed repository has uncommitted changes"}, "intents": []}
+== ["sh", "cd s6/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "?? new.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s7"]
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s7/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s7/m && echo new > new.txt && echo dirty > src.txt && git mv .gitignore moved && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s7/m", "s7", "<ROOT>/s7/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_tree_not_clean", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": ["R  moved", " M src.txt", "new.txt"], "message": "the managed repository has uncommitted changes"}, "intents": []}
+== ["sh", "cd s7/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "R  .gitignore -> moved"
+ok " M src.txt"
+ok "?? new.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s8"]
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s8/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s8/m && git config hook.mine.event post-merge && git config hook.mine.command true && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s8/m", "s8", "<ROOT>/s8/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_hooks_configured", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the managed repository defines a config hook: ['hook.mine.event post-merge', 'hook.mine.command true']"}, "intents": []}
+== ["sh", "cd s8/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s9"]
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s9/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s9/m && git config -f ../extra.cfg hook.inc.command true && git config -f ../extra.cfg hook.inc.event post-merge && git config include.path $PWD/../../s9/extra.cfg && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s9/m", "s9", "<ROOT>/s9/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_hooks_configured", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the managed repository defines a config hook: ['hook.inc.command true', 'hook.inc.event post-merge']"}, "intents": []}
+== ["sh", "cd s9/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s10"]
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s10/m && echo dirty > src.txt && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s10/m", "s10", "<ROOT>/s10/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "managed_tree_not_clean", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [" M src.txt"], "message": "the managed repository has uncommitted changes"}, "intents": []}
+== ["sh", "cd s10/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok " M src.txt"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s11"]
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s11/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s11/m && echo ref: refs/tags/x > .git/HEAD && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s11/m", "s11", "<ROOT>/s11/rt", "job1", {}]
+ok {"landing": {"outcome": "refused", "cause": "landing_error", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": null, "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "an unexpected failure: HEAD points at refs/tags/x, not a branch"}, "intents": []}
+== ["sh", "cd s11/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "HEAD"
+ok "HEAD"
+ok "refs/heads/trunk cffcbf3aea75a450a4c020d98743c10e7696ba48"
+ok "A  .gitignore"
+ok "A  src.txt"
+ok "tree"
+ok ""

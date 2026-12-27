@@ -1,0 +1,13 @@
+{"op": "codex_worker_sandbox.run", "calls": [
+    ["effective_policy", ["/r", "job1"], [], {}],
+    ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "m2", "effort": "low"}],
+    ["effective_policy", ["/r", "job1"], ["/x.y/z", "/\u00e9"], {}],
+    ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "a\\tb\\u00e9", "effort": "x=y.z"}],
+    ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "a\"b"}],
+    ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "a\\q"}],
+    ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "a\nb"}],
+    ["effective_policy", ["/r", "job1"], ["/usr", "/bin"], {"model": "x\"\nnotify=[\"y\"]\nz=\""}],
+    ["effective_policy", ["/r", "job1"], ["/a\"b"], {}],
+    ["effective_policy", ["/r", "job1"], ["rel"], {}],
+    ["effective_policy", ["/r.s/t=u", "j.k"], ["/usr"], {}]
+]}

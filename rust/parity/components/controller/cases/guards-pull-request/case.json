@@ -1,0 +1,28 @@
+{
+  "id": "guards-pull-request",
+  "kind": "cli",
+  "note": "When the checks of a pull request are pending, the query of gh and the commit in it are as in the published scripts.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/guards_wrappers.py",
+      "pull-request",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/guards_wrappers.py",
+      "pull-request",
+      "{COMPONENT}/fixtures/workflow-2.29.22-scripts.tar.gz",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

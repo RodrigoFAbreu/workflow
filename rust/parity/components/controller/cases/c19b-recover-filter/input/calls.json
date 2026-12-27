@@ -1,0 +1,5 @@
+{"op": "codex_worker_landing.run", "calls": [
+    ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"],
+    ["sh", "mkdir r1 && cp -r t/m r1/m && cd r1/m && echo '*.txt filter=up' > .gitattributes && git add .gitattributes && git commit -q -m attrs && git config filter.up.smudge 'tr a-z A-Z' && git checkout -q -b w && mkdir -p $(dirname f.txt) && echo 'abc' > f.txt && git add -f f.txt && git commit -q -m work && git checkout -q trunk && git merge -q --ff-only w && git branch -q -D w && touch -d 2001-01-01 f.txt && cat f.txt"],
+    ["recover", "$root/r1/m", {"job_id": "job1", "codex_worker": {"clone": {"path": "$root/clone/tree", "branch": "trunk", "base": "96327b183fc3c92d4d2fd60dce3431143f94d109"}, "landing": {"outcome": "started", "base": "96327b183fc3c92d4d2fd60dce3431143f94d109", "tip": "2b4200191e68cdd9d178f10945407273b165c7da", "branch": "trunk"}}}, {}]
+]}

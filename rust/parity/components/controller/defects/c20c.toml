@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-CONTROLLER-GENERATOR-RECORD-SURROGATES"
+kind = "divergence"
+description = "D-006: a Rust text holds no lone surrogate. An installation record that has one is no valid JSON for the guarded run of the bundle generator: the run is refused with `surface_unreadable` before anything starts, where Python reads the record and checks its entries."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c20c-generator-record-surrogate"]
+
+[[defect]]
+id = "DIV-CONTROLLER-GENERATOR-RECORD-NESTING"
+kind = "divergence"
+description = "D-011: the shared Rust JSON reader limits nesting to 1000 levels. A deeper installation record is no valid JSON for the guarded run of the bundle generator: the run is refused with `surface_unreadable` before anything starts, where Python reads the record and checks its entries."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c20c-generator-record-nesting"]

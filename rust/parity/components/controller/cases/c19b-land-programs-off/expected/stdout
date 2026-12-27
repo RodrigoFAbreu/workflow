@@ -1,0 +1,51 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "cp -r t s1"]
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s1/m && mkdir -p .git/hooks && for h in reference-transaction post-index-change post-merge pre-merge-commit post-checkout post-commit post-rewrite pre-auto-gc; do printf '#!/bin/sh\\necho fired >> \"$(dirname \"$0\")/../../../fired\"\\n' > .git/hooks/$h && chmod +x .git/hooks/$h; done &&
+ok ""
+== ["land", "<ROOT>/s1/m", "s1", "<ROOT>/s1/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s1/m && git rev-parse HEAD; test -s ../fired && echo programs ran || echo no program ran"]
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "no program ran"
+ok ""
+== ["sh", "cd s1/m && git update-ref refs/controller/landing/x HEAD && git merge -q --ff-only HEAD; test -s ../fired && echo programs ran || echo no program ran"]
+ok "programs ran"
+ok ""
+== ["sh", "cp -r t s2"]
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s2/m && printf '#!/bin/sh\\necho fired >> \"${0%%/*}/fired\"\\n' > ../monitor && chmod +x ../monitor && git config core.fsmonitor \"$PWD/../monitor\" && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s2/m", "s2", "<ROOT>/s2/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s2/m && test -s ../fired && echo programs ran || echo no program ran; git rev-parse HEAD; git status --porcelain; test -s ../fired && echo programs ran"]
+ok "no program ran"
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "programs ran"
+ok ""
+== ["sh", "cp -r t s3"]
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48", false]
+ok null
+== ["sh", "cd s3/rt/worker/job1/tree && mkdir -p $(dirname work.txt) && echo 'w' > work.txt && git add -f work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s3/m && git config gc.auto 1 && git config gc.autoDetach false && git config maintenance.auto true && git config maintenance.strategy gc && git config maintenance.autoDetach false && for i in 263 410 523; do echo $i | git hash-object -w --stdin; done > /dev/null && ls .git/objects | grep
+ok "17"
+ok ""
+== ["land", "<ROOT>/s3/m", "s3", "<ROOT>/s3/rt", "job1", {}]
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": []}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+== ["sh", "cd s3/m && test -e .git/objects/cf/fcbf3aea75a450a4c020d98743c10e7696ba48 && echo loose || echo packed; ls .git/objects/17 | wc -l; git rev-parse HEAD; cp -r . ../control && cd ../control && echo x > x && git add x && git commit -q -m x && cd ../m && git fetch -q --no-tags ../control trunk:r
+ok "loose"
+ok "3"
+ok "c8fb211d13cceb47f53688152a3e3d5954a24a25"
+ok "packed"
+ok ""

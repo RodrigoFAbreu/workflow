@@ -1,0 +1,20 @@
+{"op": "codex_worker_tree.run", "calls": [
+    ["constants"],
+    ["sh", "git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"],
+    ["prepare", "$root/m", ["$root/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"],
+    ["sh", "cd rt/worker/job1/tree; for k in core.hooksPath gc.auto maintenance.auto user.name user.email; do git config --local $k; done; git config --local --get-regexp \"^(remote|branch|filter|include|alias|hook)\" | cut -d\" \" -f1; git remote; git symbolic-ref HEAD; git rev-parse HEAD; git for-each-ref; git status --porcelain; ls .git/objects/info; ls -A | grep -v \"^.git$\"; cat src.txt; ls .git/hooks 2>/dev/null | grep -v sample; true"],
+    ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"],
+    ["sh", "git -C m rev-parse HEAD; git -C m for-each-ref; git -C m status --porcelain --untracked-files=all"],
+    ["sh", "cd rt/worker/job1/tree; echo two > new.txt; unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL; git add new.txt; git commit -q -m work; git log -1 \"--format=%an <%ae>|%cn <%ce>\"; git cat-file -t 7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"],
+    ["sh", "cd m; git switch -q -c other; echo o > other.txt; git add other.txt; git commit -q -m other; git tag t1; git switch -q trunk; git rev-parse other > ../other; rm -rf ../rt"],
+    ["prepare", "$root/m", ["$root/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"],
+    ["sh", "cd rt/worker/job1/tree; git cat-file -e $(cat ../../../../other) 2>/dev/null || echo absent; git tag; git for-each-ref"],
+    ["sh", "rm -rf rt"],
+    ["prepare", "$root/m", ["$root/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {"workflow_metadata": true}],
+    ["sh", "rm -rf rt"],
+    ["prepare", "$root/m", ["$root/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {"read_only": true}],
+    ["prepare", "$root/m", ["$root/rt", "job2"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"],
+    ["sh", "rm -rf rt; mkdir -p rt/worker/job1/scratch; echo x > rt/worker/job1/scratch/keep"],
+    ["prepare", "$root/m", ["$root/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"],
+    ["sh", "find rt -mindepth 1 -maxdepth 3 2>/dev/null | LC_ALL=C sort"]
+]}

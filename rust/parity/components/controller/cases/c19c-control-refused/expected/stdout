@@ -1,0 +1,394 @@
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
+ok "admitted"
+== ["sh", "{ echo 'n=0; while [ ! -e \"$here/go\" ] && [ $n -lt 150 ]; do sleep 0.1; n=$((n+1)); done'; cat fake/exec.sh; } > x; mv x fake/exec.sh; touch fake/go"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "mv op/codex/auth.json auth"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the operator's Codex home has no credential file", "evidence": {"check": "credentials", "source": "<ROOT>/op/codex/auth.json"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "tree"
+ok ""
+== ["sh", "mv auth op/codex/auth.json"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "echo 'x = 1' > layers/config.toml"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/layers/config.toml"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "tree"
+ok ""
+== ["sh", "rm layers/config.toml"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["launch", {"real_home": "<ROOT>/opt/controller/me"}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the readable root <ROOT>/opt/controller contains the operator's home (<ROOT>/opt/controller/me)", "evidence": {"check": "roots", "entry": "<ROOT>/opt/controller"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "tree"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "mkdir -p rt/worker/job1/scratch; echo x > rt/worker/job1/scratch/tmp"]
+ok ""
+== ["launch", {}]
+ok ended {"raised": "FileExistsError: [Errno 17] File exists: '<ROOT>/rt/worker/job1/scratch/tmp'"}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok "config.toml"
+ok "sessions"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "mkdir -p rt/worker/job1/bin/gh"]
+ok ""
+== ["launch", {}]
+ok ended {"raised": "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/worker/job1/bin/.gh.<RANDOM>.tmp' -> '<ROOT>/rt/worker/job1/bin/gh'"}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok "config.toml"
+ok "sessions"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["launch", {"launch": {"model": "a\"b"}}]
+ok ended {"raised": "TOMLDecodeError: Expected newline or end of document after a statement (at line 1, column 10)"}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cp fake/mcp.txt mcp; printf 'zz   enabled   stdio\\n' > fake/mcp.txt"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` reports configured servers", "evidence": {"check": "mcp", "value": "zz   enabled   stdio"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok ""
+== ["sh", "mv mcp fake/mcp.txt"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cp fake/features.txt features; printf 'browser_use  stable  true\\n' > fake/features.txt"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the feature 'browser_use' is enabled and is not allowlisted", "evidence": {"check": "features", "entry": "browser_use"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok ""
+== ["sh", "mv features fake/features.txt"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "cp fake/composed.json composed; sed -i 's/\"approval_policy\": \"never\"/\"approval_policy\": \"on-request\"/' fake/composed.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets approval_policy to 'on-request', expected 'never'", "evidence": {"check": "effective", "key": "approval_policy", "value": "on-request", "source": {"name": {"type": "sessionFlags"}, "version": "sha256:0"}}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "echo '{\"id\": 2, \"result\": {}}' > fake/composed.json"]
+ok ""
+== ["launch", {}]
+ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration is not a config/read result with layers", "evidence": {"check": "effective"}}}, called back 0
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "mv composed fake/composed.json"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["launch", {"on_spawn": {"error": "at the start"}}]
+ok ended {"raised": "ValueError: at the start"}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["launch", {"on_spawn": {"interrupt": true}}]
+ok ended {"raised": "KeyboardInterrupt: "}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "echo '{\"token\": 1}' > <ROOT>/rt/worker/job1/codex-home/auth.json; touch <ROOT>/fake/go", "error": "with new credentials"}}]
+ok ended {"raised": "ValueError: with new credentials"}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "cat op/codex/auth.json; echo '{\"token\": \"secret\"}' > op/codex/auth.json"]
+ok "{\"token\": 1}"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "echo '{\"token\": 1}' > <ROOT>/rt/worker/job1/codex-home/auth.json; touch <ROOT>/fake/go", "interrupt": true}}]
+ok ended {"raised": "KeyboardInterrupt: "}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "cat op/codex/auth.json; echo '{\"token\": \"secret\"}' > op/codex/auth.json"]
+ok "{\"token\": 1}"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "echo '{\"token\": 1}' > <ROOT>/rt/worker/job1/codex-home/auth.json; chmod 500 <ROOT>/op/codex; touch <ROOT>/fake/go"}}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "done"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "missing"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "chmod 700 op/codex; cat op/codex/auth.json"]
+ok "{\"token\": \"secret\"}"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "rm -f <ROOT>/rt/reviews/codex-auth.lock; mkdir -p <ROOT>/rt/reviews/codex-auth.lock; touch <ROOT>/fake/go"}}]
+ok ended {"raised": "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/reviews/codex-auth.lock'"}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "rm -f <ROOT>/rt/reviews/codex-auth.lock; mkdir -p <ROOT>/rt/reviews/codex-auth.lock; touch <ROOT>/fake/go", "error": "first"}}]
+ok ended {"raised": "ValueError: first"}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "rmdir rt/reviews/codex-auth.lock"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "cd <ROOT>/rt; mv worker away; ln -s away worker; touch <ROOT>/fake/go", "error": "first"}}]
+ok ended {"raised": "ValueError: first"}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "auth.json"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "ls rt/away/job1/codex-home; rm -r rt/worker rt/away"]
+ok "auth.json"
+ok "config.toml"
+ok "sessions"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "cd <ROOT>/rt; mv worker away; ln -s away worker; touch <ROOT>/fake/go"}}]
+ok ended {"refused": {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to remove <ROOT>/rt/worker/job1/codex-home/auth.json -- <ROOT>/rt/worker is a symbolic link", "evidence": {"path": "<ROOT>/rt/worker/job1/codex-home/auth.json", "root": "<ROOT>/rt", "link": "<ROOT>/rt/worker"}}}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "auth.json"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "rm -r rt/worker rt/away"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "rm -f <ROOT>/rt/reviews/codex-auth.lock; mkdir -p <ROOT>/rt/reviews/codex-auth.lock; cd <ROOT>/rt; mv worker away; ln -s away worker; touch <ROOT>/fake/go"}}]
+ok ended {"raised": "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/reviews/codex-auth.lock'"}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "auth.json"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "rm -r rt/worker rt/away; rmdir rt/reviews/codex-auth.lock"]
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["sh", "rm -f fake/go"]
+ok ""
+== ["launch", {"on_spawn": {"sh": "chmod 000 <ROOT>/rt/worker/job1/codex-home; touch <ROOT>/fake/go"}}]
+ok ended {"raised": "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/worker/job1/codex-home/auth.json'"}, called back 1
+== ["sh", "LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; grep -v exec fake/log || true; rm -f fake/log"]
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok ""
+== ["sh", "chmod 700 rt/worker/job1/codex-home; ls rt/worker/job1/codex-home"]
+ok "auth.json"
+ok "config.toml"
+ok "sessions"
+ok ""
+== ["sh", "sh fake/new.sh <ROOT>"]
+ok ""
+== ["launch", {}]
+ok ended {"ok": null}, called back 1
+  outcome: "SUCCESS"
+  returncode: 0
+  session_id: null
+  is_error: false
+  subtype: "success"
+  terminal_reason: null
+  stop_reason: null
+  result: "done"
+  num_turns: null
+  permission_denials: null
+  total_cost_usd: null
+  duration_ms: "<TIME>"
+  stdout: ""
+  stderr: ""
+  raw_json: null
+  owned_processes_seen: null
+  diagnosis.harness: "codex"
+  diagnosis.readings: [{"provider": "codex", "window": "five_hour", "percent": {"__float__": "10.0"}, "resets_at": 1792300000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}, {"provider": "codex", "window": "weekly", "percent": {"__float__": "20.0"}, "resets_at": 1792800000, "observed_at": "<TIME>", "source": "<ROOT>/rt/worker/job1/codex-home/sessions/2026/10/17/rollout-2.jsonl"}]
+  diagnosis.subagents: [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}]
+  diagnosis.usage_rollouts: [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]
+  diagnosis.credentials: "unchanged"
+  diagnosis.breach: []
+  diagnosis.detail: ""
+  diagnosis.subtype: "success"
+== ["sh", "LC_ALL=C ls rt/worker/job1; LC_ALL=C ls -A rt/worker/job1/codex-home 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
+ok "bin"
+ok "codex-home"
+ok "home"
+ok "last-message.md"
+ok "scratch"
+ok "tmp"
+ok "tree"
+ok "config.toml"
+ok "sessions"
+ok "mcp list"
+ok "features list"
+ok "app-server --strict-config"
+ok "exec --strict-config"
+ok ""

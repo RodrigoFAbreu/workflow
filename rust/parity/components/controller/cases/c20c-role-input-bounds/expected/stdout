@@ -1,0 +1,36 @@
+== ["sh", "cd repo; mkdir many big; i=0; while [ $i -lt 1990 ]; do : > many/$i; i=$((i+1)); done; for i in 1 2 3 4 5 6 7 8 9 a b; do : > many/x$i; done"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["many"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "2001 input paths, over 2000"
+refused evidence count 2001
+refused evidence cause "input_over_bound"
+== ["sh", "rm repo/many/x*; echo ok"]
+ok "ok"
+ok ""
+== ["sh", "cd repo/big; truncate -s 8388609 over; for i in 1 2 3 4 5 6 7 8; do truncate -s 8388608 $i; done"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["big/over"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the input 'big/over' is 8388609 bytes, over 8388608"
+refused evidence path "big/over"
+refused evidence size 8388609
+refused evidence cause "input_over_bound"
+== ["sh", "rm repo/big/over; echo x > repo/big/9"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["big"]]
+refused class "InputRefused"
+refused code "CodexReviewInputRefused"
+refused message "the inputs total over 67108864 bytes"
+refused evidence total 67108866
+refused evidence cause "input_over_bound"
+== ["sh", "rm repo/big/9; : > repo/big/9"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["big/1", "big/9"]]
+ok inputs [["big/1", "644", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"], ["big/9", "644", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"]]
+== ["sh", "rm repo/big/8; printf x > repo/big/8"]
+ok ""
+== ["collect", "<ROOT>/repo", "<ROOT>/rt", ["big"]]
+ok inputs [["big/1", "644", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"], ["big/2", "644", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"], ["big/3", "644", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"], ["big/4", "644", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"], ["big/5", "644", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"], ["big/6", "644", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"], ["big/7", "644", "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"], ["big/8", "644", "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"], ["big/9", "644", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"]]

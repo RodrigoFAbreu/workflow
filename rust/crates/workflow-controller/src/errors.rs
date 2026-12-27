@@ -117,9 +117,11 @@ pub enum ErrorKind {
     ForgeKindUnregisteredError,
     /// A command could not be rendered for the harness.
     CommandRenderError,
+    /// The record of a review by Codex has no stage or no ending that this Controller knows.
+    CodexReviewRecoveryError,
 }
 
-/// Every error kind in Python source order.
+/// Every error kind in Python source order; the last one is of `controller/codex_review_role.py`.
 pub const ALL: &[ErrorKind] = &[
     ErrorKind::ControllerError,
     ErrorKind::RuntimeContainmentError,
@@ -177,6 +179,7 @@ pub const ALL: &[ErrorKind] = &[
     ErrorKind::UnknownHarnessError,
     ErrorKind::ForgeKindUnregisteredError,
     ErrorKind::CommandRenderError,
+    ErrorKind::CodexReviewRecoveryError,
 ];
 impl ErrorKind {
     /// Return the Python class name.
@@ -238,6 +241,7 @@ impl ErrorKind {
             Self::UnknownHarnessError => "UnknownHarnessError",
             Self::ForgeKindUnregisteredError => "ForgeKindUnregisteredError",
             Self::CommandRenderError => "CommandRenderError",
+            Self::CodexReviewRecoveryError => "CodexReviewRecoveryError",
         }
     }
     /// Return the inherited refusal code.
@@ -299,6 +303,7 @@ impl ErrorKind {
             Self::UnknownHarnessError => "HARNESS_UNKNOWN",
             Self::ForgeKindUnregisteredError => "FORGE_KIND_UNREGISTERED",
             Self::CommandRenderError => "COMMAND_RENDER_REFUSED",
+            Self::CodexReviewRecoveryError => "CodexReviewRecoveryError",
         }
     }
     /// Return the Python base class, if any.
@@ -360,6 +365,7 @@ impl ErrorKind {
             Self::UnknownHarnessError => Some(Self::ControllerError),
             Self::ForgeKindUnregisteredError => Some(Self::ControllerError),
             Self::CommandRenderError => Some(Self::ControllerError),
+            Self::CodexReviewRecoveryError => Some(Self::ControllerError),
         }
     }
     /// Test whether this kind inherits from another.
