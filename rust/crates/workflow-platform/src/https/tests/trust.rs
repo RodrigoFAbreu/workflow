@@ -11,11 +11,12 @@ use super::tls::Dir;
 use super::*;
 
 /// What Python trusts and this module does not. `docs/HTTPS.md` names them.
-const STRICTER: [&str; 35] = [
+const STRICTER: [&str; 37] = [
     "directory-old-root-in-a-file-of-no-name",
     "directory-old-root-in-another-file-root-in-file",
     "directory-root-in-another-file",
     "directory-trusted-certificate",
+    "directory-two-of-one-name-one-without-padding",
     "directory-with-another-without-padding",
     "file-with-a-byte-after-the-certificate",
     "file-with-a-byte-order-mark",
@@ -25,6 +26,7 @@ const STRICTER: [&str; 35] = [
     "file-with-a-name-as-sequence-of-the-highest-authority",
     "file-with-trusted-certificate",
     "file-with-x509-certificate",
+    "file-with-no-end-directory-good",
     "file-without-padding-directory-good",
     "middle-constrains-mail-permitted",
     "middle-directory-names-permitted",
@@ -141,6 +143,29 @@ fn ask(case: &Case) -> Result<(), Error> {
     answer.map(|(_, body)| assert_eq!(body, b"safe"))
 }
 
+/// Whether an error that names one of these reasons names the one in Python's words. An error may
+/// also leave it open: the certificate or the store has a part that is not understood.
+fn same_reason(python: &str, e: &Error) -> bool {
+    let named = [
+        ("certificate has expired", TlsProblem::Expired),
+        ("is not yet valid", TlsProblem::NotYetValid),
+        ("mismatch, certificate is not", TlsProblem::WrongHostName),
+        ("local issuer certificate", TlsProblem::UnknownIssuer),
+    ];
+    let reason = named.iter().find(|(words, _)| python.contains(words));
+    let open = e.to_string().contains("store cannot be read");
+    let ours = e
+        .tls()
+        .filter(|ours| !open && named.iter().any(|(_, r)| r == ours));
+    match (reason, ours) {
+        (Some((_, reason)), Some(ours)) => *reason == ours,
+        _ => true,
+    }
+}
+
+/// Python looks at the name before it looks for the authority.
+const OTHER_REASON: &str = "server-in-store-other-name";
+
 #[test]
 fn servers_are_trusted_as_python_trusts_them() {
     let table = table();
@@ -153,7 +178,9 @@ fn servers_are_trusted_as_python_trusts_them() {
             ("trusted", Err(_)) => {
                 stricter.insert(case.name);
             }
-            (_, Err(e)) if matches!(e.kind(), ErrorKind::Tls | ErrorKind::CertificateStore) => {}
+            (python, Err(e))
+                if matches!(e.kind(), ErrorKind::Tls | ErrorKind::CertificateStore)
+                    && (same_reason(python, e) || case.name == OTHER_REASON) => {}
             _ => wrong.push((case.name, case.python, answer)),
         }
     }

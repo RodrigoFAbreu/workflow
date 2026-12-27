@@ -756,6 +756,13 @@ want follow http localhost 80 /n http://localhost/n
 
 rules urllib
 method GET
+base http://localhost/a
+status 302
+headers Location: http://[::ffff:8.8.8.8]/n\x0D\x0A
+want follow http ::ffff:8.8.8.8 80 /n http://[::ffff:8.8.8.8]/n
+
+rules urllib
+method GET
 base https://a.example/x/y/z?q=1
 status 300
 headers Location: /n\x0D\x0A
@@ -1257,6 +1264,13 @@ base https://a.example/x/y/z?q=1
 status 401
 headers Location: file:///n\x0D\x0A
 want respond
+
+rules urllib
+method POST
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: https://[::1]x/n\x0D\x0A
+want refuse target
 
 rules urllib
 method GET
@@ -2051,6 +2065,13 @@ want follow http localhost 80 /n http://localhost/n
 
 rules manager
 method GET
+base http://localhost/a
+status 302
+headers Location: http://[::ffff:8.8.8.8]/n\x0D\x0A
+want refuse plain-http
+
+rules manager
+method GET
 base https://a.example/x/y/z?q=1
 status 300
 headers Location: /n\x0D\x0A
@@ -2552,6 +2573,13 @@ base https://a.example/x/y/z?q=1
 status 401
 headers Location: file:///n\x0D\x0A
 want respond
+
+rules manager
+method POST
+base https://a.example/x/y/z?q=1
+status 307
+headers Location: https://[::1]x/n\x0D\x0A
+want refuse target
 
 rules manager
 method GET
