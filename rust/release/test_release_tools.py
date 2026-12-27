@@ -1163,6 +1163,7 @@ class Steps(WorkflowText, unittest.TestCase):
     def test_the_gate_wants_mains_tip_with_all_its_tests(self):
         text = self.step("gate", "This commit is main's tip and was fully tested")
         self.assertEqual(self.script(text)[0], 0)
+        self.assertIn('echo "$1 run $run of $GITHUB_SHA passed $3 $4"', text)  # the run's number is in the log
         for change in ({"tip": "0" * 40}, {"ci": "failure"}, {"job": "failure"}, {"step": "skipped"}):
             with self.subTest(change):
                 self.refused(text, api=self.gate_answers(**change))

@@ -28,7 +28,7 @@ INPUTS = {
     "adapters_and_wrappers": ("rust/parity/adapters",),
     "fixtures": ("rust/parity/fixtures", "rust/parity/cases/_sio"),
     "harness_and_gate": (
-        "rust/parity/fingerprint.py", "rust/parity/recordings.py",
+        "rust/parity/fingerprint.py", "rust/parity/recordings.py", "rust/parity/live_plan.py",
         "rust/parity/parity_ci.py", "rust/parity/stamp_recordings.py", "rust/parity/actions_runs.py",
         "rust/parity/oracle.py", "rust/parity/components.py", "rust/parity/oracle.json",
         "rust/parity/shard-costs.json", "rust/ci/affected_crates.py",

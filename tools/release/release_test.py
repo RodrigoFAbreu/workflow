@@ -2574,14 +2574,20 @@ def _ci_job_graph() -> dict[str, set[str]]:
     return {node: ancestors(node) for node in expanded}
 
 
+PARITY_PARALLEL = "\n      max-parallel: ${{ fromJSON(needs.changes.outputs.parity_parallel) }}"
 PARITY_MATRIX = "\n      matrix: ${{ fromJSON(needs.changes.outputs.parity_shards) }}\n"
+
+
+def _components(command: str):
+    """What rust.yml's `changes` job reads from `components.py`."""
+    out = subprocess.run([sys.executable, str(REPO_ROOT / "rust/parity/components.py"), command],
+                         check=True, capture_output=True, text=True).stdout
+    return json.loads(out)
 
 
 def _parity_legs() -> list[dict]:
     """The legs of rust.yml's parity matrix, as its `changes` job lists them."""
-    out = subprocess.run([sys.executable, str(REPO_ROOT / "rust/parity/components.py"), "matrix"],
-                         check=True, capture_output=True, text=True).stdout
-    return json.loads(out)["include"]
+    return _components("matrix")["include"]
 
 
 def _matrix_values(section: str) -> list[str]:
@@ -2589,8 +2595,9 @@ def _matrix_values(section: str) -> list[str]:
     parity shards, which `components.py matrix` lists, the labels of the first `max-parallel`
     legs: the others wait for one of them, so no more runners are busy at once."""
     if PARITY_MATRIX in section:
-        limit = int(re.search(r"\n      max-parallel: (\d+)\n", section).group(1))
-        return [leg["label"] for leg in _parity_legs()][:limit]
+        if PARITY_PARALLEL + PARITY_MATRIX not in section:
+            raise AssertionError("the parity shards have no max-parallel of components.py")
+        return [leg["label"] for leg in _parity_legs()][:_components("parallel")]
     match = re.search(r"\n    strategy:\n(?:      [\w-]+: .*\n)*      matrix:\n"
                       r"        [\w-]+: \[(.*)\]\n", section + "\n")
     return match.group(1).split(", ") if match else []
@@ -2619,12 +2626,11 @@ def _widest_concurrent_jobs(graph: dict[str, set[str]]) -> list[str]:
     return [n for n in nodes if best[0] & bit[n]]
 
 
-#: The most jobs one `CI` run may run at once, counted over CI's own jobs and each matrix leg.
-#: The owner decision of 2026-11-17 set six runners per repository; rust.yml's two parity
-#: shards, which run side by side with `rust / checks` to keep pull request CI within its
-#: 20 minutes, raise the widest fan-out (Python and Rust both changed) to eight
-#: (docs/RELEASING.md, "GitHub Actions layout").
-MAX_CONCURRENT_CI_JOBS = 8
+#: The most jobs one `CI` run may run at once, counted over CI's own jobs and each matrix leg:
+#: MAX_CI_JOBS of rust/parity/components.py, which holds the owner's decision and also limits
+#: the shards that run at once (docs/RELEASING.md, "GitHub Actions layout").
+MAX_CONCURRENT_CI_JOBS = int(re.search(r"(?m)^MAX_CI_JOBS = (\d+)$",
+                                       (REPO_ROOT / "rust/parity/components.py").read_text()).group(1))
 
 
 class CIWorkflowTest(unittest.TestCase):
@@ -3132,7 +3138,7 @@ esac
         """The widest fan-out of one `CI` run (MAX_CONCURRENT_CI_JOBS): every job of ci.yml and
         of the workflows it calls, ordered by `needs:`, is one runner, and so is each leg of the
         one matrix, rust.yml's parity shards. The largest set that can run at once is `tests`'
-        four independent jobs, `freeze-guard`, `rust / checks` and every parity shard (they
+        four independent jobs, `freeze-guard`, the two check jobs of `rust` and every parity shard (they
         run side by side; `rust / supply-chain` waits for `rust / checks`, and the shards for
         `rust / parity-shim`)."""
         for path in (CI_YML, TESTS_YML, BUILD_AND_PUBLISH_YML):
@@ -3145,7 +3151,7 @@ esac
         self.assertTrue(shards)
         graph = _ci_job_graph()
         self.assertEqual(sorted(graph), sorted([
-            "changes", "freeze-guard", "rust / changes", "rust / checks", "rust / parity-shim",
+            "changes", "freeze-guard", "rust / changes", "rust / checks", "rust / python-checks", "rust / parity-shim",
             *shards, "rust / supply-chain",
             "rust / verdict", "tests / changes", "tests / checks", "tests / docs-tests",
             "tests / release-source-conformance", "tests / update-fixture", "tests / verdict",
@@ -3170,11 +3176,22 @@ esac
         widest = _widest_concurrent_jobs(graph)
         expected = ["freeze-guard", "tests / checks", "tests / docs-tests",
                     "tests / release-source-conformance", "tests / update-fixture",
-                    "rust / checks", *shards]
+                    "rust / checks", "rust / python-checks", *shards]
         self.assertFalse([(a, b) for a in expected for b in expected if a in graph[b]])
         self.assertEqual(len(widest), len(expected))
-        self.assertEqual(len(widest), 6 + len(shards))
+        others = int(re.search(r"(?m)^OTHER_CI_JOBS = (\d+)$",
+                               (REPO_ROOT / "rust/parity/components.py").read_text()).group(1))
+        self.assertEqual(len(widest), others + len(shards))
+        self.assertEqual(len(shards), min(_components("parallel"), len(_parity_legs())))
         self.assertLessEqual(len(widest), MAX_CONCURRENT_CI_JOBS)
+
+    def test_the_number_of_jobs_stands_in_one_place(self):
+        """components.py's MAX_CI_JOBS; no workflow and no document repeats it."""
+        for path in WORKFLOWS.glob("*.yml"):
+            self.assertNotRegex(path.read_text(), r"max-parallel: *\d", path.name)
+        text = (REPO_ROOT / "docs/RELEASING.md").read_text()
+        self.assertIn("`MAX_CI_JOBS`", text)
+        self.assertNotRegex(text, r"(?i)at most (\d+|eight|sixteen) jobs")
 
     def test_the_graph_counts_each_matrix_leg(self):
         section = ("\n  parity:\n    needs: [changes, parity-shim]\n    strategy:\n"
@@ -3266,7 +3283,7 @@ class RustWorkflowTest(unittest.TestCase):
         # CPython 3.14.10: the jobs that run them (the checks, the parity shards and
         # the verdict's coverage check) must run exactly that version, not the
         # runner's (docs/rust-port/DECISIONS.md, D-016).
-        for name in ("checks", "parity", "verdict"):
+        for name in ("checks", "python-checks", "parity", "verdict"):
             self.assertIn('          python-version: "3.14.10"\n', self.job(name), name)
 
     def test_triggers_permissions_and_no_concurrency(self):
@@ -3278,13 +3295,14 @@ class RustWorkflowTest(unittest.TestCase):
             self.assertRegex(dispatch, rf"(?m)^      {option}:\n        description: .*\n"
                                        r"        type: boolean\n        default: false$")
         self.assertNotRegex(self.text, r"(?m)^  (pull_request|push|workflow_run):")
-        # Weekly, on the default branch: a new advisory fails `supply-chain` without a change.
-        self.assertRegex(self.text, r'(?m)^  schedule:\n    - cron: "\d+ \d+ \* \* \d"\n\npermissions:')
+        # Daily, on the default branch: every case live, and a new advisory fails `supply-chain`
+        # without a change.
+        self.assertRegex(self.text, r'(?m)^  schedule:\n    - cron: "\d+ \d+ \* \* \*"\n\npermissions:')
         self.assertIn("\npermissions:\n  contents: read\n", self.text)
         self.assertEqual(_write_permission_lines(self.text), [])
         for name in _job_ids(self.text):
             self.assertEqual("    permissions:\n      contents: read\n      actions: read\n" in self.job(name),
-                             name in {"changes", "checks"})
+                             name in {"changes", "python-checks"})
         self.assertNotRegex(self.text, r"(?m)^\s*(concurrency|permissions):\s*\n\s+(contents|actions|"
                                        r"packages|id-token): write")
         self.assertNotRegex(self.text, r"(?m)^concurrency:")
@@ -3295,22 +3313,23 @@ class RustWorkflowTest(unittest.TestCase):
                                     name)
         self.assertIn("defaults:\n  run:\n    shell: bash\n", self.text)
 
-    def test_six_jobs(self):
-        self.assertEqual(_job_ids(self.text), ["changes", "checks", "parity-shim", "parity",
-                                               "supply-chain", "verdict"])
+    def test_seven_jobs(self):
+        self.assertEqual(_job_ids(self.text), ["changes", "checks", "python-checks", "parity-shim",
+                                               "parity", "supply-chain", "verdict"])
         self.assertEqual(_job_needs(self.job("changes")), [])
         self.assertEqual(_job_needs(self.job("checks")), ["changes"])
+        self.assertEqual(_job_needs(self.job("python-checks")), ["changes"])
         self.assertEqual(_job_needs(self.job("parity-shim")), ["changes"])
         self.assertEqual(_job_needs(self.job("parity")), ["changes", "parity-shim"])
         self.assertEqual(_job_needs(self.job("supply-chain")), ["changes", "checks"])
         # Every other job is in `verdict`'s needs: none escapes it.
         self.assertEqual(_job_needs(self.job("verdict")),
-                         ["changes", "checks", "parity-shim", "parity", "supply-chain"])
+                         ["changes", "checks", "python-checks", "parity-shim", "parity", "supply-chain"])
         self.assertEqual(sorted(_job_needs(self.job("verdict"))),
                          sorted(j for j in _job_ids(self.text) if j != "verdict"))
         # The whole group (the checks, the shim, the shards, supply-chain) runs, or skips, on
         # the same condition.
-        for name in ("checks", "parity-shim", "parity", "supply-chain"):
+        for name in ("checks", "python-checks", "parity-shim", "parity", "supply-chain"):
             self.assertIn("\n    if: needs.changes.outputs.any == 'true'\n", self.job(name))
         self.assertIn("\n    if: always()\n", self.job("verdict"))
 
@@ -3330,7 +3349,7 @@ class RustWorkflowTest(unittest.TestCase):
         # No version of Rust is written in the workflow: `rustup toolchain install` reads the file.
         self.assertNotIn(pinned["channel"], self.text)
         self.assertNotRegex(self.text, r"(?m)^\s+(toolchain|rust-version):")
-        for name in ("checks", "parity-shim", "supply-chain"):
+        for name in ("checks", "python-checks", "parity-shim", "supply-chain"):
             job = self.job(name)
             self.assertIn("        working-directory: rust\n", job)
             self.assertIn("rustup toolchain install --profile minimal\n", job)
@@ -3360,7 +3379,71 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn('read -r -a packages <<< "$PACKAGES"', test)
         self.assertIn('cargo test --locked "${packages[@]}"', test)
         self.assertNotIn("$PACKAGES\n", test.replace('<<< "$PACKAGES"', ""))
+        self.assertNotIn("unittest", job)
+
+    #: Every step of the two check jobs that is not set-up, in order. One job ran all of them.
+    RUST_STEPS = ("cargo fmt", "cargo clippy", "cargo test")
+    PYTHON_STEPS = ("affected_crates.py tests", "Parity harness tests", "Parity component tests",
+                    "Build workflow for launcher tests", "Launcher tests", "Release tool tests",
+                    "Validate recording stamps", "Coverage ledger tests", "Install Bubblewrap",
+                    "Shadow harness tests")
+    SETUP_STEPS = ["Install the pinned toolchain", "Make the sources newer than the cached build",
+                   "Cache the parity oracle", "Ensure the parity oracle"]
+
+    def test_the_two_check_jobs_hold_every_step(self):
+        for name, steps in (("checks", self.RUST_STEPS), ("python-checks", self.PYTHON_STEPS)):
+            with self.subTest(job=name):
+                job = self.job(name) + "\n"
+                self.assertEqual(re.findall(r"(?m)^      - name: (.*)$", job), [*self.SETUP_STEPS, *steps])
+                for step in steps:
+                    # Nothing can skip or excuse one.
+                    self.assertNotRegex(_step(job, step), r"(?m)^        (if|continue-on-error):", step)
+                self.assertNotIn("continue-on-error", job)
+        job = self.job("python-checks") + "\n"
         self.assertIn("run: python3 rust/ci/affected_crates_test.py\n", job)
+        self.assertIn("run: cargo build --locked --bin workflow\n", job)
+        for root in ("rust/launchers", "rust/release"):
+            self.assertIn(f"run: python3 -m unittest discover -s {root} -p 'test_*.py'\n", job)
+
+    def test_no_check_job_can_test_an_old_build(self):
+        """A cache can hold a build of another commit that is newer than this checkout. Before
+        anything runs cargo, each job makes its sources newer; test_components.py checks the step
+        itself for every job that restores a build."""
+        for name in ("checks", "python-checks"):
+            job = self.job(name) + "\n"
+            steps = re.split(r"(?m)^      - ", job)
+            restore = [i for i, step in enumerate(steps) if "uses: actions/cache@v4" in step and "rust/target" in step]
+            self.assertEqual(len(restore), 1, name)
+            self.assertTrue(steps[restore[0] + 1].startswith("name: Make the sources newer than the cached build\n"))
+            first = next(i for i, step in enumerate(steps) if re.search(r"run: cargo|\n +cargo (build|test|clippy)", step))
+            self.assertLess(restore[0] + 1, first)
+        # One key each: a job never restores what the other one saved.
+        keys = re.findall(r"(?m)^          key: (rust-[a-z-]+)-\$", self.text)
+        self.assertEqual(keys, ["rust-checks", "rust-python-checks", "rust-shim", "rust-tools"])
+
+    def test_the_verdict_needs_every_job(self):
+        """Its first step, run for every result of every job: only success, or a skip when no crate
+        is affected, passes. A job without a result is a missing one."""
+        script = _step_script(self.job("verdict"), "Require every job")
+        jobs = [j for j in _job_ids(self.text) if j not in ("changes", "verdict")]
+        env = {job.upper().replace("-", "_"): "success" for job in jobs}
+        for job in jobs:
+            self.assertIn(f"          {job.upper().replace('-', '_')}: ${{{{ needs.{job}.result }}}}\n",
+                          self.job("verdict"))
+
+        def passes(**change):
+            return subprocess.run(["bash", "-eo", "pipefail", "-c", script], capture_output=True, env={
+                "PATH": os.environ["PATH"], "CHANGES": "success", "ANY": "true", **env, **change}).returncode == 0
+
+        self.assertTrue(passes())
+        self.assertTrue(passes(ANY="false", **dict.fromkeys(env, "skipped")))
+        for name in env:
+            for result in ("failure", "cancelled", "skipped", ""):
+                self.assertFalse(passes(**{name: result}), (name, result))
+            for result in ("failure", "cancelled", ""):
+                self.assertFalse(passes(ANY="false", **{**dict.fromkeys(env, "skipped"), name: result}), (name, result))
+        for result in ("failure", "cancelled", "skipped", ""):
+            self.assertFalse(passes(CHANGES=result), result)
 
     def test_the_trailer_corpus_is_not_in_the_checks_workflow(self):
         # The corpus runs in its own workflow (TrailerCorpusWorkflowTest): rust.yml, which every
@@ -3394,17 +3477,17 @@ class RustWorkflowTest(unittest.TestCase):
     def test_the_harness_tests_run_once_in_checks(self):
         tests = "run: python3 -m unittest discover -s rust/parity -p 'test_*.py'\n"
         self.assertIn("      - name: Parity harness tests\n        working-directory: .\n"
-                      "        " + tests, self.job("checks"))
+                      "        " + tests, self.job("python-checks"))
         self.assertEqual(self.text.count("unittest discover -s rust/parity"), 1)
         self.assertIn("      - name: Parity component tests\n        working-directory: .\n"
-                      "        run: python3 rust/parity/components.py test\n", self.job("checks"))
-        self.assertIn("GITHUB_TOKEN: ${{ github.token }}", self.job("checks"))
+                      "        run: python3 rust/parity/components.py test\n", self.job("python-checks"))
+        self.assertIn("GITHUB_TOKEN: ${{ github.token }}", self.job("python-checks"))
         self.assertIn("      - name: Validate recording stamps\n        working-directory: .\n"
                       "        env:\n          GITHUB_TOKEN: ${{ github.token }}\n"
-                      "        run: python3 rust/parity/stamp_recordings.py --check\n", self.job("checks"))
+                      "        run: python3 rust/parity/stamp_recordings.py --check\n", self.job("python-checks"))
         # The corpus itself runs only in the shards.
-        self.assertNotIn("parity.py both", self.job("checks"))
-        self.assertNotIn("parity.py check", self.job("checks"))
+        self.assertNotIn("parity.py both", self.job("python-checks"))
+        self.assertNotIn("parity.py check", self.job("python-checks"))
 
     def test_the_coverage_and_shadow_tests_run_once_in_checks(self):
         # Offline unit tests of rust/coverage/ledger.py and rust/shadow/shadow.py (slices C1, S1).
@@ -3413,7 +3496,7 @@ class RustWorkflowTest(unittest.TestCase):
             with self.subTest(root=root):
                 self.assertIn("      - name: %s\n        working-directory: .\n"
                               "        run: python3 -m unittest discover -s %s -p 'test_*.py'\n"
-                              % (name, root), self.job("checks"))
+                              % (name, root), self.job("python-checks"))
                 self.assertEqual(self.text.count("unittest discover -s %s " % root), 1)
 
     def test_the_binaries_are_built_once_and_handed_to_the_shards(self):
@@ -3503,15 +3586,20 @@ class RustWorkflowTest(unittest.TestCase):
 
     def test_the_shards(self):
         job = self.job("parity")
-        self.assertIn("\n    strategy:\n      fail-fast: false\n      max-parallel: 2" + PARITY_MATRIX, job)
-        self.assertIn("      parity_shards: ${{ steps.shards.outputs.matrix }}\n", self.job("changes"))
+        self.assertIn("\n    strategy:\n      fail-fast: false\n", job)
+        self.assertIn(PARITY_PARALLEL + PARITY_MATRIX, job)
+        self.assertIn("      parity_shards: ${{ steps.shards.outputs.matrix }}\n"
+                      "      parity_parallel: ${{ steps.shards.outputs.parallel }}\n", self.job("changes"))
         self.assertIn('matrix="$(python3 rust/parity/components.py matrix)"\n',
                       _step_script(self.job("changes"), "List the shards of every parity component"))
-        # The Workflow's four shards come first, two at a time; any other component's wait for them.
-        self.assertEqual(_parity_legs()[:4], [
-            {"component": "workflow", "shard": i, "shards": 4, "label": str(i), "id": str(i)}
-            for i in (1, 2, 3, 4)])
-        self.assertEqual(_matrix_values(job), ["1", "2"])  # those that run at once
+        self.assertIn('parallel="$(python3 rust/parity/components.py parallel)"\n',
+                      _step_script(self.job("changes"), "List the shards of every parity component"))
+        # The Workflow's shards come first; the ones over the limit wait for a free place.
+        self.assertEqual([leg for leg in _parity_legs() if leg["component"] == "workflow"], [
+            {"component": "workflow", "shard": i, "shards": 10, "label": str(i), "id": str(i)}
+            for i in range(1, 11)])
+        self.assertEqual(_parity_legs()[0]["label"], "1")
+        self.assertEqual(_matrix_values(job), [leg["label"] for leg in _parity_legs()][:8])  # those that run at once
         self.assertIn("    name: parity (${{ matrix.label }})\n", job)
         self.assertIn("          COMPONENT: ${{ matrix.component }}\n"
                       "          SHARD: ${{ matrix.shard }}\n"
@@ -3539,13 +3627,15 @@ class RustWorkflowTest(unittest.TestCase):
                 fake = Path(tmp) / "python3"
                 fake.write_text('#!/bin/bash\nprintf "%s\\n" "$@"\nexit "$CODE"\n')
                 fake.chmod(0o755)
-                for full, proof, code in (("false", "", 0), ("true", "false", 0), ("", "true", 1)):
-                    with self.subTest(mode=mode, full=full, proof=proof):
+                # Only a clear `false` says that the commit publishes nothing.
+                for full, proof, code, release in (("false", "", 0, "false"), ("true", "false", 0, "true"),
+                                                   ("", "true", 1, ""), ("", "", 0, "false")):
+                    with self.subTest(mode=mode, full=full, proof=proof, release=release):
                         proc = subprocess.run(
                             ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
                             env=dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", FORCE_FULL=full,
                                      BYTECODE_PROOF=proof, CODE=str(code), SHARD="2", SHARDS="2",
-                                     COMPONENT="workflow",
+                                     COMPONENT="workflow", BASE="", RELEASE=release,
                                      RUNNER_TEMP=tmp, AUDIT="43"))
                         self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
                         args = proc.stdout.splitlines()
@@ -3553,6 +3643,9 @@ class RustWorkflowTest(unittest.TestCase):
                         if mode == "shard":
                             self.assertEqual(args[3:7], ["--component", "workflow", "--shard", "2/2"])
                         self.assertEqual(args[3:5] if mode == "verdict" else args[9:11], ["--audit", "43"])
+                        at = args.index("--base")
+                        self.assertEqual(args[at + 1], "")
+                        self.assertEqual("--release" in args, release != "false")
                         self.assertEqual("--force-full" in args, full == "true")
                         self.assertEqual("--bytecode-proof" in args, proof == "true")
                         self.assertEqual("--warmed" in args, mode == "verdict" and proof == "true")
@@ -3577,7 +3670,7 @@ class RustWorkflowTest(unittest.TestCase):
     def test_parity_jobs_verify_the_cached_oracle_before_use(self):
         # In `checks`, `cargo test` is the first reader: the Rust table and cross-language tests
         # read the frozen Python through `rust/parity/oracle.py scripts-dir`.
-        for name, consumer in (("checks", "cargo test"), ("parity", "Parity shard"),
+        for name, consumer in (("checks", "cargo test"), ("python-checks", "Parity harness tests"), ("parity", "Parity shard"),
                                ("verdict", "Verify parity coverage and proof")):
             with self.subTest(job=name):
                 job = self.job(name)
@@ -3613,15 +3706,29 @@ class RustWorkflowTest(unittest.TestCase):
                           if re.search(r"(?m)^\s+issues: write$", path.read_text())],
                          ["rust-parity-alert.yml"])
 
-    def test_audit_snapshot_is_read_once_and_shared(self):
+    def test_the_plan_is_made_once_and_shared(self):
+        """What runs live is decided from one answer, by Python: the workflow only passes it on."""
         changes = self.job("changes")
-        self.assertIn("audit: ${{ steps.audit.outputs.red }}", changes)
-        self.assertIn("GITHUB_TOKEN: ${{ github.token }}", changes)
-        self.assertIn('python3 rust/parity/actions_runs.py audit',
-                      _step_script(changes, "Read completed main parity audits"))
-        self.assertEqual(self.text.count("actions_runs.py audit"), 1)
-        for job in ("parity", "verdict"):
-            self.assertIn("AUDIT: ${{ needs.changes.outputs.audit }}", self.job(job))
+        self.assertIn("GITHUB_TOKEN: ${{ github.token }}", _step(changes, "Plan the live comparison"))
+        script = _step_script(changes, "Plan the live comparison")
+        self.assertIn('python3 rust/parity/actions_runs.py plan "${flags[@]}"', script)
+        self.assertEqual(self.text.count("actions_runs.py plan"), 1)
+        for output in ("audit", "base", "release"):
+            self.assertIn(f"      {output}: ${{{{ steps.plan.outputs.{output} }}}}\n", changes)
+            for job in ("parity", "verdict"):
+                self.assertIn(f"          {output.upper()}: ${{{{ needs.changes.outputs.{output} }}}}\n", self.job(job))
+        self.assertIn("        if: steps.plan.outputs.full == 'true'\n",
+                      _step(changes, "Record planned full parity run"))
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "python3"
+            fake.write_text('#!/bin/bash\nprintf "%s\\n" "$@"\n')
+            fake.chmod(0o755)
+            for full, proof, expected in (("", "", []), ("false", "false", []), ("true", "", ["--force-full"]),
+                                          ("", "true", ["--bytecode-proof"])):
+                proc = subprocess.run(["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
+                                      env=dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", FORCE_FULL=full,
+                                               BYTECODE_PROOF=proof))
+                self.assertEqual(proc.stdout.splitlines(), ["rust/parity/actions_runs.py", "plan", *expected], proc.stderr)
 
     def test_scheduled_red_alert_creates_or_comments_on_one_issue(self):
         text = (WORKFLOWS / "rust-parity-alert.yml").read_text()
@@ -3698,15 +3805,15 @@ esac
         self.assertIn('split("\\0")', script)
         self.assertNotIn("splitlines", script)
 
-    def verdict(self, changes="success", any_="true", checks="success", shim="success",
+    def verdict(self, changes="success", any_="true", checks="success", python="success", shim="success",
                 parity="success", supply="success"):
         body = _step_script(self.job("verdict"), "Require every job")
         return subprocess.run(["bash", "-eo", "pipefail", "-c", body],
-                              env=dict(os.environ, CHANGES=changes, ANY=any_, CHECKS=checks,
+                              env=dict(os.environ, CHANGES=changes, ANY=any_, CHECKS=checks, PYTHON_CHECKS=python,
                                        PARITY_SHIM=shim, PARITY=parity, SUPPLY_CHAIN=supply),
                               capture_output=True, text=True)
 
-    NOTHING_AFFECTED = {"any_": "false", "checks": "skipped", "shim": "skipped",
+    NOTHING_AFFECTED = {"any_": "false", "checks": "skipped", "python": "skipped", "shim": "skipped",
                         "parity": "skipped", "supply": "skipped"}
 
     def test_verdict_passes_only_on_success_or_a_skip_because_nothing_is_affected(self):
@@ -3722,7 +3829,7 @@ esac
             {**self.NOTHING_AFFECTED, "changes": "failure"},
             {**self.NOTHING_AFFECTED, "changes": "cancelled"},
             {"checks": "skipped", "any_": ""}]
-        for job in ("checks", "shim", "parity", "supply"):
+        for job in ("checks", "python", "shim", "parity", "supply"):
             for result in ("failure", "cancelled", "skipped"):
                 # Affected crates: every job must succeed.
                 cases.append({job: result})
@@ -3962,6 +4069,24 @@ class BuildAndPublishWorkflowTest(unittest.TestCase):
                                   text=True).stdout.strip()
 
         return tmp, commit
+
+    def test_no_release_without_its_full_live_comparison(self):
+        """Before anything is built or published, dry run or not, the job itself looks for the green
+        full live run (rust/parity/actions_runs.py, ReleaseGateTest) with the token that it has."""
+        job = _job_section(self.text, "release") + "\n"
+        name = "Require the full live comparison"
+        step = _step(job, name)
+        self.assertIn("        if: steps.decide.outputs.state == 'pending'\n", step)
+        self.assertNotIn("dry-run", step)
+        self.assertNotIn("continue-on-error", job)
+        self.assertIn("          TARGET: ${{ steps.decide.outputs.target }}\n"
+                      "          TIP: ${{ needs.gate.outputs.sha }}\n"
+                      '        run: python3 rust/parity/actions_runs.py release --target "$TARGET" --tip "$TIP"\n', step)
+        names = re.findall(r"(?m)^      - name: (.*)$", job)
+        for later in ("Build the package", "Publish"):
+            self.assertLess(names.index(name), names.index(later))
+        self.assertIn("      actions: read\n", job)
+        self.assertIn("          fetch-depth: 0\n", job)  # both trees are read
 
     def test_the_workflows_comparison_warns_and_never_refuses(self):
         """2.29.18: `gh release create` tagging `C_V` failed with HTTP 403 when

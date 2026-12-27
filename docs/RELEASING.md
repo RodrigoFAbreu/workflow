@@ -127,7 +127,7 @@ Four repository-owned workflows, plus `PR title` and the managed
 | file | name | role |
 | --- | --- | --- |
 | `ci.yml` | `CI` | the entry point: every pull request, `main` push and `workflow_dispatch` (with the input `dry-run`). Its jobs are `changes` (decides the `python` and `rust` flags), `tests` (calls `tests.yml`, when `python`), `rust` (calls `rust.yml`, when `rust`), `freeze-guard` (pull requests only), `aggregate` (the required check), `build-and-publish` (calls `build-and-publish.yml`, only on `main` for a push or a dispatch, after `aggregate`) and `release-published` (only on `main` for a push or a dispatch, after `build-and-publish`: fails the run unless the manifest's version is published) |
-| `rust.yml` | `Rust` | the checks of the Cargo workspace in `rust/`: `changes` (which crates are affected, `rust/ci/affected_crates.py`), `checks` (pinned toolchain from `rust/rust-toolchain.toml`, fmt, clippy, tests, the own tests of the parity harness, the coverage ledger and the shadow harness), `parity-shim` (builds the binaries the parity cases run once, as an artifact), `parity` (the parity corpus, a matrix of shard jobs running side by side with `checks`), `supply-chain` (`cargo deny`, `cargo audit`) and `verdict` (which also proves the shards ran every parity case exactly once). Reusable (`workflow_call`, input `all`) and runnable by itself (`workflow_dispatch`) |
+| `rust.yml` | `Rust` | the checks of the Cargo workspace in `rust/`: `changes` (which crates are affected, `rust/ci/affected_crates.py`), `checks` (pinned toolchain from `rust/rust-toolchain.toml`, fmt, clippy, tests), `python-checks` (beside it: the own tests of the parity harness, the launchers, the Rust release tools, the coverage ledger and the shadow harness, and the recording stamps), `parity-shim` (builds the binaries the parity cases run once, as an artifact), `parity` (the parity corpus, a matrix of shard jobs running side by side with `checks`), `supply-chain` (`cargo deny`, `cargo audit`) and `verdict` (which also proves the shards ran every parity case exactly once). Reusable (`workflow_call`, input `all`) and runnable by itself (`workflow_dispatch`) |
 | `tests.yml` | `Tests` | tests and checks only: every check of the release source and of the installation ("What CI checks" below). Reusable (`workflow_call`) and runnable by itself (`workflow_dispatch`, which runs everything and reports no required check) |
 | `build-and-publish.yml` | `Build and publish` | building and publishing only: the release gate and the release job ("The release job" below). Reusable and runnable by itself on `main` (`workflow_dispatch`), both with the inputs `validated` (set only by `ci.yml`) and `dry-run` |
 | `pr-title.yml` | `PR title` | the required `Conventional Commit title` check |
@@ -142,19 +142,19 @@ and the cross-language tests run). The Rust round-trip test of this
 repository's state file reads a committed snapshot under `rust/`, not the live
 `docs/ai-workflow/WORKFLOW_STATE.json`, so a state commit runs no Rust checks.
 A push, a dispatch and a decision that cannot be
-computed answer yes to both. `rust.yml` also runs weekly (`schedule`, every crate), so a new advisory
-fails `supply-chain` without a change. It checks only the affected crates on a
+computed answer yes to both. `rust.yml` also runs daily (`schedule`, every crate, every parity case live), so a new
+advisory fails `supply-chain` without a change. It checks only the affected crates on a
 pull request (the changed ones and their path dependents, read from `cargo metadata`;
 every crate when any file under `rust/` outside a crate, `README.md`,
 `.gitignore` and `docs/` changes; for one of those Python inputs, the crates
 whose tests read it, listed in `rust/ci/affected_crates.py`'s `EXTERNAL_INPUTS`,
 and their dependents) and every crate otherwise; any affected crate runs the
-parity corpus: `check` (Rust against the recorded outputs) over every case,
-and `both` (live Python against live Rust) over every case too, except on a
-pull request that leaves what the live Python side runs alone, where `both`
-runs only the cases the change can affect (`rust/parity/README.md`, "Pull
-requests: `check` everywhere, `both` where the change reaches"); every `main`
-push runs both over every case. Its `verdict` fails closed
+parity corpus: `check` (Rust against the recorded outputs) over every case, and
+`both` (live Python against live Rust) over the cases that the change can affect, on a
+`main` push counted from the last commit whose run ended green. A push that will
+publish a release runs `both` over every case, and so does any push or pull request
+while `main` has no recent green full live run (`rust/parity/README.md`, "What runs
+live"). Its `verdict` fails closed
 (a skip counts only when `changes` succeeded and reported no affected crate).
 PR #315 is why the Python inputs count: it changed only
 `payload/scripts/workflow_gate_policy.py`, its Rust job was skipped, and
@@ -211,26 +211,23 @@ cancelled by its next push, and every other run is per event and commit and
 never cancelled (a called workflow with its caller's group would deadlock).
 Publications are serialized by the release job's own group.
 
-One `CI` run starts at most eight jobs at once: `tests`' `checks`, `docs-tests`,
-`release-source-conformance` and `update-fixture` (the last two wait for
-`changes`), `freeze-guard`, and three jobs of `rust`: `rust / checks` and two
-parity shards at a time, which run side by side (`rust / supply-chain` waits for
-`rust / checks`, the shards for `rust / parity-shim`); `verdict`, `aggregate`,
-the two `build-and-publish` jobs and `release-published` each wait for the
-previous one. The owner
-decision of 2026-11-17 allowed six runners per repository; the parity shards
-(about 11,000 cases then, more than one runner can check within the 20-minute pull
-request budget) take it to eight when Python and Rust both change, as on every
-`main` push. The corpus has since outgrown two shards for the live `both`
-comparison: a pull request runs `both` only on the cases it can affect, `main`
-gets 120-minute shards (`rust/parity/README.md`, "Sharding"), and the Workflow's
-corpus (about 44,000 cases) has four of them. A pull request that changes only `rust/` skips `tests` and runs at
-most four. The parity shards are the only matrix. It runs at most two of them at
-once (`max-parallel: 2`), so further shards, of the Workflow or of another parity
-component, wait instead of adding a runner. The conformance suites'
-shards, and the parity cases inside each parity shard (`--jobs`), are
-processes inside their job. `release_test.py` computes this from the `needs:`
-graph, counting each matrix leg that can run at once as a runner, and fails above eight.
+How many jobs one `CI` run may have running at once stands in one place,
+`MAX_CI_JOBS` in `rust/parity/components.py`: 16 while the Rust port runs, by the
+owner's decision of 2026-12-27, and 8 again after the port. The widest moment is
+`tests`' `checks`, `docs-tests`, `release-source-conformance` and
+`update-fixture` (the last two wait for `changes`), `freeze-guard`,
+`rust / checks` and `rust / python-checks`, and beside them the parity shards
+(`rust / supply-chain` waits for `rust / checks`, the shards for
+`rust / parity-shim`). `verdict`, `aggregate`, the two `build-and-publish` jobs and
+`release-published` each wait for the previous one. A pull request that changes
+only `rust/` skips `tests`.
+
+The parity shards are the only matrix. `components.py parallel` gives them the
+places that the other jobs leave, and never more than eight; the further shards
+wait for a free place. The conformance suites' shards, and the parity cases inside
+each parity shard (`--jobs`), are processes inside their job. `release_test.py`
+computes the widest moment from the `needs:` graph, counting each matrix leg that
+can run at once as a runner, and fails above `MAX_CI_JOBS`.
 
 Shared workflows from `RodrigoFAbreu/action-workflows` are used only where their
 semantics are exactly this repository's:
@@ -417,6 +414,15 @@ finds `V` published. Then:
   before building; a difference is a warning naming the differing files and
   that section, and the publication is still attempted. Equal workflows, the
   usual case where `C_V` is the run's own commit, say nothing;
+- `state=pending`, dry run or not: the full live comparison of the Rust port
+  (`rust/parity/actions_runs.py release`). It looks for a green run on `main` that ran
+  every parity case live, writes its number into the log, and refuses the release
+  without one. A release that holds a compiled program needs that run on exactly the
+  released tree; any other may also use the run of the tip. A push to `main`, or a
+  dispatch of `CI` on it, whose version is unpublished runs every case live, so this is
+  normally the run itself. When the run is missing, the message says which `CI` run to
+  run again or how to start one: `gh workflow run rust.yml --ref main -f force_full=true`
+  (it tests `main`'s tip), then run the failed job again;
 - `release.py build --commit <C_V>` (refusing unless it builds version `V`);
 - `state=pending`: the pinned Manager's `package verify`, and a
   `--release-dir` bootstrap and verify of a scratch repository; then
@@ -452,6 +458,8 @@ procedures below.
 - A direct dispatch of `Build and publish` whose `main` tip has no `CI` push
   run with a successful `aggregate`, or that sets `validated` itself: the
   `gate` job fails before anything is checked out.
+- No green full live run of the Rust comparison: the `release` job fails before it
+  builds the package.
 - A dry run: nothing is created; for a pending version the job ends with
   "dry run: vV would be published at C_V; the release is not created".
 

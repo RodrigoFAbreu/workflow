@@ -13,7 +13,7 @@ definition: a test not listed here is not a golden.
 ## The set
 
 All paths are under `rust/crates/workflow-core/tests/` unless stated. Every test runs in the CI
-job `rust / checks` (`cargo test`, and the Python steps), except where the last column says so.
+job `rust / checks` (`cargo test`), except where the last column says so.
 
 | test | what it pins | CI job |
 |---|---|---|
