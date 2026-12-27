@@ -54,6 +54,8 @@ CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
   lowest estimated load, starting with the longest cases. The case id and
   the shard index break ties. Cases missing from `shard-costs.json` use the
   table median. `list --names --shard I/N` previews the sorted selection.
+- `components.py matrix` lists the component with the longest shards first,
+  because eight shards run at once and a long one should not start last.
 - `--require-rust` makes a SKIP of a case that has a Rust command an ERROR:
   only a case with `"rust": null` (not ported yet) may SKIP, so a shard that
   lacks a binary fails instead of passing with SKIPs.
@@ -105,7 +107,8 @@ Timing records do not participate in selection or verdict verification.
 `shard-costs.json` records per-case worker milliseconds. For each successful
 full-mode run, the generator adds each case's `both` and `check` timings,
 then takes the median across the runs that measured that case. Use the same
-runner type for the input runs. The tables use the two `main` runs below.
+runner type for the input runs. The tables of the Workflow and the Manager use the
+two `main` runs below, the Controller's uses the full run 52156016908.
 
 ```bash
 reports_dir=/path/to/downloaded-reports
