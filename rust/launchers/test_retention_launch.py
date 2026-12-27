@@ -14,6 +14,11 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+oracle_spec = importlib.util.spec_from_file_location('retention_launcher_oracle', ROOT / 'rust' / 'parity' / 'oracle.py')
+oracle = importlib.util.module_from_spec(oracle_spec)
+sys.modules[oracle_spec.name] = oracle
+oracle_spec.loader.exec_module(oracle)
+SCRIPTS = oracle.frozen_scripts()
 
 
 class RetentionLauncherTests(unittest.TestCase):
@@ -23,7 +28,7 @@ class RetentionLauncherTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.private = self.root / 'private' / 'scripts'
         self.private.mkdir(parents=True)
-        for p in (ROOT / 'scripts').glob('*.py'):
+        for p in SCRIPTS.glob('*.py'):
             shutil.copy(p, self.private / p.name)
         shutil.copy(HERE / 'workflow_launch.py', self.private)
         self.driver = self.private / 'workflow_retention.py'
@@ -133,7 +138,7 @@ class RetentionLauncherTests(unittest.TestCase):
             self.addCleanup(sys.modules.pop, name, None)
             spec.loader.exec_module(module)
             return module
-        original = load('retention_original', ROOT / 'scripts' / 'workflow_retention.py')
+        original = load('retention_original', SCRIPTS / 'workflow_retention.py')
         copied = load('retention_copy', self.driver)
         for name, value in vars(original).items():
             if (inspect.isfunction(value) or inspect.isclass(value)) and value.__module__ == original.__name__:
@@ -158,7 +163,7 @@ class RetentionLauncherTests(unittest.TestCase):
             direct = subprocess.run([str(self.driver), 'retention', *forwarded], executable=str(self.binary), cwd=self.root, input=b'input', capture_output=True)
             self.assertEqual((launched.returncode, launched.stdout, launched.stderr), (direct.returncode, direct.stdout, direct.stderr), args)
         frozen = self.private / 'frozen.py'
-        shutil.copy(ROOT / 'scripts/workflow_retention.py', frozen)
+        shutil.copy(SCRIPTS / 'workflow_retention.py', frozen)
         for args in [('report', '--help'), ('prune', '-h'), ('archive',),
                      ('report', '--bad-option'), ('archive', 'missing', '--apply'),
                      ('remove', 'missing', '--apply'), ('prune',), ('prune', '--apply')]:
@@ -206,7 +211,7 @@ class RetentionLauncherTests(unittest.TestCase):
                 for script in self.private.glob('*.py'):
                     shutil.copy(script, root / 'scripts' / script.name)
                 if root == roots[2]:
-                    shutil.copy(ROOT / 'scripts/workflow_retention.py', root / 'scripts/workflow_retention.py')
+                    shutil.copy(SCRIPTS / 'workflow_retention.py', root / 'scripts/workflow_retention.py')
             def run(root, kind, args):
                 cmd = ([sys.executable, '-I', str(root / 'scripts/workflow_retention.py')] if kind == 'launcher' else
                        [str(root / 'scripts/workflow'), 'retention'] if kind == 'direct' else

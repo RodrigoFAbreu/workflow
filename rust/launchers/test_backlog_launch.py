@@ -11,6 +11,11 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+oracle_spec = importlib.util.spec_from_file_location('backlog_launcher_oracle', ROOT / 'rust' / 'parity' / 'oracle.py')
+oracle = importlib.util.module_from_spec(oracle_spec)
+sys.modules[oracle_spec.name] = oracle
+oracle_spec.loader.exec_module(oracle)
+SCRIPTS = oracle.frozen_scripts()
 
 
 class BacklogLaunchTests(unittest.TestCase):
@@ -20,7 +25,7 @@ class BacklogLaunchTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.private = self.root / 'private'
         self.private.mkdir()
-        source = (ROOT / 'scripts/workflow_backlog.py').read_text()
+        source = (SCRIPTS / 'workflow_backlog.py').read_text()
         marker = 'if __name__ == "__main__":\n'
         self.assertEqual(source.count(marker), 1)
         self.driver = self.private / 'workflow_backlog.py'
@@ -96,7 +101,7 @@ class BacklogLaunchTests(unittest.TestCase):
 
     def test_import_interface(self):
         modules = []
-        for name, path in [('original', ROOT / 'scripts/workflow_backlog.py'), ('copied', self.driver)]:
+        for name, path in [('original', SCRIPTS / 'workflow_backlog.py'), ('copied', self.driver)]:
             spec = importlib.util.spec_from_file_location(name, path)
             module = importlib.util.module_from_spec(spec)
             sys.modules[name] = module
