@@ -53,7 +53,10 @@ SHELL_ENVIRONMENT = {
     "PATH": "/usr/bin:/bin", "LC_ALL": "C", "HOME": "/nonexistent", "GIT_CONFIG_NOSYSTEM": "1",
     "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@invalid",
     "GIT_AUTHOR_DATE": "1700000000 +0000", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@invalid",
-    "GIT_COMMITTER_DATE": "1700000000 +0000"}
+    "GIT_COMMITTER_DATE": "1700000000 +0000",
+    # After a commit, Git may tidy up in the background, and its lock file would show in the folder for a moment.
+    "GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "maintenance.auto", "GIT_CONFIG_VALUE_0": "false",
+    "GIT_CONFIG_KEY_1": "gc.auto", "GIT_CONFIG_VALUE_1": "0"}
 FAKE = """#!/bin/sh
 {
   echo "- NAME"
