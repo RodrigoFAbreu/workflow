@@ -1,0 +1,29 @@
+{
+  "id": "c14-settings-surrogate",
+  "kind": "cli",
+  "note": "D-006: a settings file with a lone surrogate is refused and its bytes are left as they are.",
+  "defect": "DIV-CONTROLLER-SETTINGS-JSON",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/settings_wrappers.py",
+      "calls.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "settings_wrappers.calls"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/settings_wrappers.py",
+      "calls.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

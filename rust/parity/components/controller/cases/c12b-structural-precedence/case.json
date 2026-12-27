@@ -1,0 +1,109 @@
+{
+  "id": "c12b-structural-precedence",
+  "kind": "function",
+  "note": "Each structural or supervisor reason can lead when earlier evidence is absent.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "?\n{\"type\":\"command_lifecycle\",\"command_uuid\":\"b\",\"state\":\"completed\"}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"command_lifecycle\",\"command_uuid\":\"b\",\"state\":\"completed\"}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "wakeup_overdue_declared_at": "",
+            "command_lifecycle_overdue_declared_at": false,
+            "command_lifecycle_overdue_command_uuid": "lost"
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "wakeup_overdue_declared_at": "",
+            "command_lifecycle_overdue_declared_at": false,
+            "command_lifecycle_overdue_command_uuid": "lost"
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "command_lifecycle_overdue_declared_at": ""
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"t\"}]}\n{\"type\":\"assistant\",\"timestamp\":null}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"background_tasks_changed\",\"tasks\":[{\"task_id\":\"t\"}]}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      }
+    ]
+  ]
+}

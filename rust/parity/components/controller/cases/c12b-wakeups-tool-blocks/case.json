@@ -1,0 +1,15 @@
+{
+  "id": "c12b-wakeups-tool-blocks",
+  "kind": "function",
+  "note": "Wakeups consume matching tool results once and ignore invalid call shapes and errored schedules.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"assistant\",\"message\":null}\n{\"type\":\"user\",\"message\":{\"content\":\"not a list\"}}\n{\"type\":\"assistant\",\"message\":{\"content\":[4,null,{\"type\":\"text\"},{\"type\":\"tool_use\",\"name\":\"Other\",\"id\":\"bad\"},{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":true},{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"a\",\"input\":[4]}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{},{\"type\":\"tool_result\",\"tool_use_id\":true}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":[{\"text\":\"(in \"},{\"text\":false},12,{\"text\":\"٦٠s)\"}],\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":null}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"a\",\"content\":\"(in 5s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":null}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"err\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"err\",\"content\":\"(in 60s)\",\"is_error\":[false]}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"num-stop\",\"input\":{\"stop\":1,\"delaySeconds\":90}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"num-stop\",\"content\":null,\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00Z\",\"tool_use_result\":null}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "c12d-load-broken-link",
+  "kind": "function",
+  "note": "A broken usage.json symlink is treated as an absent file.",
+  "function": {
+    "python": "controller.usage.load_record",
+    "rust_op": "usage.load_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget"
+  ],
+  "cwd_tree": true
+}

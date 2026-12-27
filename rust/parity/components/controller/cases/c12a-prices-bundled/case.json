@@ -1,0 +1,12 @@
+{
+  "id": "c12a-prices-bundled",
+  "kind": "function",
+  "note": "The bundled table preserves its release metadata, rates, and key order.",
+  "function": {
+    "python": "controller.usage_record.load",
+    "rust_op": "usage_record.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "c12b-wakeups-missing-time-and-fractions",
+  "kind": "function",
+  "note": "A dated tool result alone supplies the schedule time and diagnosis truncates rounded microseconds to milliseconds.",
+  "function": {
+    "python": "usage_wrappers.read_stream",
+    "rust_op": "worker_stream.read_stream",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"0\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"0\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"bad\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"1\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"1\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"2\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"2\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"1969-12-31T23:59:59.999999Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"3\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"3\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"0001-01-01T00:00:01.000999Z\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"name\":\"ScheduleWakeup\",\"id\":\"4\",\"input\":{\"delaySeconds\":60}}]}}\n{\"type\":\"user\",\"message\":{\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"4\",\"content\":\"(in 60s)\",\"is_error\":false}]},\"timestamp\":\"2026-01-01T00:00:00.123999+02:30\",\"tool_use_result\":{\"scheduledFor\":10}}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+  ]
+}

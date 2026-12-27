@@ -1,0 +1,45 @@
+{
+  "id": "c12d-codex-vanishes-open",
+  "kind": "function",
+  "note": "Discovery stat failure aborts all reads. An open failure skips only the selected file.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {
+          "mtimes": {
+            "home/sessions/.a/b/c/rollout-vanishes.jsonl": 3000,
+            "home/sessions/.a/b/c/rollout-survives.jsonl": 2000
+          }
+        }
+      },
+      {
+        "op": "usage.codex_vanishing",
+        "args": [
+          "home",
+          "home/sessions/.a/b/c/rollout-vanishes.jsonl",
+          "open"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.read_codex_home",
+        "args": [
+          "home"
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

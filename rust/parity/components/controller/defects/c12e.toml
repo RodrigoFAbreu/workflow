@@ -1,0 +1,20 @@
+[[defect]]
+id = "DIV-USAGE-HISTORY-NESTING"
+kind = "divergence"
+description = "Python parses history lines nested past 1000 containers. Rust skips such lines under the shared JSON reader depth limit (D-011)."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12e-tail-nesting"]
+
+[[defect]]
+id = "DIV-USAGE-HISTORY-SURROGATE"
+kind = "divergence"
+description = "Python preserves lone surrogates in history. Rust repairs them with U+FFFD because the shared JSON value cannot represent them (D-006)."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12e-tail-surrogate"]
+
+[[defect]]
+id = "DIV-USAGE-NAIVE-TIME"
+kind = "divergence"
+description = "Python reads a history time without an offset as local time. Rust reads it as UTC. The Controller always writes the offset, so only an edited history line has none (D-007)."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12e-epoch-local"]

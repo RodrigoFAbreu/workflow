@@ -1,0 +1,29 @@
+{
+ "id": "c24j-notify-empty-line",
+ "kind": "cli",
+ "note": "An answer of the server that starts with an empty line.",
+ "cwd_tree": true,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/notify_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "notify_wrappers.run"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/notify_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ },
+ "defect": "DIV-NOTIFY-EMPTY-LINE"
+}

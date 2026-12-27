@@ -1,0 +1,101 @@
+{
+  "id": "c12b-task-kills-ending-point",
+  "kind": "function",
+  "note": "A kill at the ending byte counts and print mode bases that boundary on the last result.",
+  "function": {
+    "python": "usage_wrappers.stream_batch",
+    "rust_op": "worker_stream.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"z\",\"status\":\"stopped\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"a\",\"status\":\"killed\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"z\",\"status\":\"stopped\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"a\",\"status\":\"killed\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": 0,
+          "facts": {
+            "ending_offset": 51
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"z\",\"status\":\"stopped\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"a\",\"status\":\"killed\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": 0,
+          "facts": {
+            "ending_offset": 52
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"z\",\"status\":\"stopped\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"a\",\"status\":\"killed\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": 0,
+          "facts": {
+            "ending_offset": 53
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"z\",\"status\":\"stopped\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"a\",\"status\":\"killed\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "streaming",
+          "returncode": 0,
+          "facts": {
+            "ending_offset": 265
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"z\",\"status\":\"stopped\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"a\",\"status\":\"killed\"}\n{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0,
+          "facts": {
+            "ending_offset": 0
+          }
+        }
+      },
+      {
+        "op": "worker_stream.classify",
+        "args": [
+          "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false}\n{\"type\":\"system\",\"subtype\":\"task_notification\",\"task_id\":\"z\",\"status\":\"stopped\"}\n"
+        ],
+        "kwargs": {
+          "mode": "print",
+          "returncode": 0
+        }
+      }
+    ]
+  ]
+}

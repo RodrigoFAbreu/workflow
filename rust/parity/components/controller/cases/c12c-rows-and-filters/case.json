@@ -1,0 +1,2230 @@
+{
+  "id": "c12c-rows-and-filters",
+  "kind": "function",
+  "note": "Rows preserve identity for equal records and compute rounds before filtering.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": true
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 1
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "seed",
+              "created_at": "2026-02-13T04:05:00Z",
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 2,
+                "implementation_revision": 5
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "blocked",
+              "created_at": "2026-02-13T04:05:01Z",
+              "status": "GATE_BLOCKED",
+              "pre_state": {
+                "phase": [],
+                "plan_revision": 4
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "from-snapshot",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.external"
+              },
+              "protocol": {
+                "action_id": true,
+                "decision": {
+                  "snapshot": {
+                    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                    "plan_revision": 3
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "impl",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "implementation.apply_review",
+                "decided_ns": -2,
+                "decision": {
+                  "snapshot": {
+                    "implementation_revision": 9
+                  }
+                }
+              },
+              "pre_state": {
+                "implementation_revision": 8
+              },
+              "worker_route": {
+                "role": "writer",
+                "model": "route",
+                "harness": "codex"
+              },
+              "telemetry": {
+                "results": true,
+                "role": null,
+                "model": [],
+                "derived": [
+                  0
+                ]
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "workflow",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "implementation.review.external",
+                "telemetry": {
+                  "results": 1,
+                  "turns": 5,
+                  "tokens": {
+                    "input": 1,
+                    "output": 2,
+                    "cache_creation": 3,
+                    "cache_read": 4
+                  },
+                  "cost_usd": {
+                    "__float__": "1.125"
+                  },
+                  "duration_api_ms": 2500,
+                  "job_seconds": 360,
+                  "worker_seconds": 50
+                },
+                "lowered": true,
+                "mode": "same-model"
+              },
+              "protocol": {
+                "action_id": "implementation.review.external",
+                "decision": {
+                  "snapshot": {
+                    "review_round": {
+                      "implementation": 100000000000000000000000000000000000000000000000000000000000000000000000000000000
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "functional",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "functional.prepare"
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "__float__": "1.0"
+              },
+              "created_at": {
+                "z": {
+                  "__float__": "-0.0"
+                },
+                "a": null
+              },
+              "status": {
+                "state": []
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "z": 1,
+                "a": [
+                  false
+                ]
+              },
+              "created_at": [
+                null,
+                ""
+              ],
+              "telemetry": {
+                "results": {
+                  "__float__": "0.0"
+                },
+                "harness": ""
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "legacy",
+              "created_at": "2026-02-13T04:05:01Z",
+              "pre_state": {
+                "governing_workflow_version": "1",
+                "phase": [],
+                "plan_revision": 3
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": [],
+              "job_id": "dated",
+              "created_at": "2026-2-13T4:5:2Z",
+              "telemetry": {
+                "results": false
+              },
+              "protocol": []
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "no-figures",
+              "created_at": "2026-02-13T04:05:01Z",
+              "kind": "review",
+              "review": {
+                "action_id": "",
+                "mode": 3,
+                "lowered": 1
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "worker-and-review",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.local",
+                "mode": ""
+              },
+              "telemetry": {
+                "results": 1
+              },
+              "worker_route": {
+                "harness": false,
+                "model": true
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": true
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 1
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "seed",
+              "created_at": "2026-02-13T04:05:00Z",
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 2,
+                "implementation_revision": 5
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "blocked",
+              "created_at": "2026-02-13T04:05:01Z",
+              "status": "GATE_BLOCKED",
+              "pre_state": {
+                "phase": [],
+                "plan_revision": 4
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "from-snapshot",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.external"
+              },
+              "protocol": {
+                "action_id": true,
+                "decision": {
+                  "snapshot": {
+                    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                    "plan_revision": 3
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "impl",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "implementation.apply_review",
+                "decided_ns": -2,
+                "decision": {
+                  "snapshot": {
+                    "implementation_revision": 9
+                  }
+                }
+              },
+              "pre_state": {
+                "implementation_revision": 8
+              },
+              "worker_route": {
+                "role": "writer",
+                "model": "route",
+                "harness": "codex"
+              },
+              "telemetry": {
+                "results": true,
+                "role": null,
+                "model": [],
+                "derived": [
+                  0
+                ]
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "workflow",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "implementation.review.external",
+                "telemetry": {
+                  "results": 1,
+                  "turns": 5,
+                  "tokens": {
+                    "input": 1,
+                    "output": 2,
+                    "cache_creation": 3,
+                    "cache_read": 4
+                  },
+                  "cost_usd": {
+                    "__float__": "1.125"
+                  },
+                  "duration_api_ms": 2500,
+                  "job_seconds": 360,
+                  "worker_seconds": 50
+                },
+                "lowered": true,
+                "mode": "same-model"
+              },
+              "protocol": {
+                "action_id": "implementation.review.external",
+                "decision": {
+                  "snapshot": {
+                    "review_round": {
+                      "implementation": 100000000000000000000000000000000000000000000000000000000000000000000000000000000
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "functional",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "functional.prepare"
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "__float__": "1.0"
+              },
+              "created_at": {
+                "z": {
+                  "__float__": "-0.0"
+                },
+                "a": null
+              },
+              "status": {
+                "state": []
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "z": 1,
+                "a": [
+                  false
+                ]
+              },
+              "created_at": [
+                null,
+                ""
+              ],
+              "telemetry": {
+                "results": {
+                  "__float__": "0.0"
+                },
+                "harness": ""
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "legacy",
+              "created_at": "2026-02-13T04:05:01Z",
+              "pre_state": {
+                "governing_workflow_version": "1",
+                "phase": [],
+                "plan_revision": 3
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": [],
+              "job_id": "dated",
+              "created_at": "2026-2-13T4:5:2Z",
+              "telemetry": {
+                "results": false
+              },
+              "protocol": []
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "no-figures",
+              "created_at": "2026-02-13T04:05:01Z",
+              "kind": "review",
+              "review": {
+                "action_id": "",
+                "mode": 3,
+                "lowered": 1
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "worker-and-review",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.local",
+                "mode": ""
+              },
+              "telemetry": {
+                "results": 1
+              },
+              "worker_route": {
+                "harness": false,
+                "model": true
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "work_item": "work",
+          "run": "run",
+          "since": "2026-02-13T04:05:02Z",
+          "target_repo": "repo"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": true
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 1
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "seed",
+              "created_at": "2026-02-13T04:05:00Z",
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 2,
+                "implementation_revision": 5
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "blocked",
+              "created_at": "2026-02-13T04:05:01Z",
+              "status": "GATE_BLOCKED",
+              "pre_state": {
+                "phase": [],
+                "plan_revision": 4
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "from-snapshot",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.external"
+              },
+              "protocol": {
+                "action_id": true,
+                "decision": {
+                  "snapshot": {
+                    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                    "plan_revision": 3
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "impl",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "implementation.apply_review",
+                "decided_ns": -2,
+                "decision": {
+                  "snapshot": {
+                    "implementation_revision": 9
+                  }
+                }
+              },
+              "pre_state": {
+                "implementation_revision": 8
+              },
+              "worker_route": {
+                "role": "writer",
+                "model": "route",
+                "harness": "codex"
+              },
+              "telemetry": {
+                "results": true,
+                "role": null,
+                "model": [],
+                "derived": [
+                  0
+                ]
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "workflow",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "implementation.review.external",
+                "telemetry": {
+                  "results": 1,
+                  "turns": 5,
+                  "tokens": {
+                    "input": 1,
+                    "output": 2,
+                    "cache_creation": 3,
+                    "cache_read": 4
+                  },
+                  "cost_usd": {
+                    "__float__": "1.125"
+                  },
+                  "duration_api_ms": 2500,
+                  "job_seconds": 360,
+                  "worker_seconds": 50
+                },
+                "lowered": true,
+                "mode": "same-model"
+              },
+              "protocol": {
+                "action_id": "implementation.review.external",
+                "decision": {
+                  "snapshot": {
+                    "review_round": {
+                      "implementation": 100000000000000000000000000000000000000000000000000000000000000000000000000000000
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "functional",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "functional.prepare"
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "__float__": "1.0"
+              },
+              "created_at": {
+                "z": {
+                  "__float__": "-0.0"
+                },
+                "a": null
+              },
+              "status": {
+                "state": []
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "z": 1,
+                "a": [
+                  false
+                ]
+              },
+              "created_at": [
+                null,
+                ""
+              ],
+              "telemetry": {
+                "results": {
+                  "__float__": "0.0"
+                },
+                "harness": ""
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "legacy",
+              "created_at": "2026-02-13T04:05:01Z",
+              "pre_state": {
+                "governing_workflow_version": "1",
+                "phase": [],
+                "plan_revision": 3
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": [],
+              "job_id": "dated",
+              "created_at": "2026-2-13T4:5:2Z",
+              "telemetry": {
+                "results": false
+              },
+              "protocol": []
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "no-figures",
+              "created_at": "2026-02-13T04:05:01Z",
+              "kind": "review",
+              "review": {
+                "action_id": "",
+                "mode": 3,
+                "lowered": 1
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "worker-and-review",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.local",
+                "mode": ""
+              },
+              "telemetry": {
+                "results": 1
+              },
+              "worker_route": {
+                "harness": false,
+                "model": true
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "since": "2026-2-13"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": true
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 1
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "seed",
+              "created_at": "2026-02-13T04:05:00Z",
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 2,
+                "implementation_revision": 5
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "blocked",
+              "created_at": "2026-02-13T04:05:01Z",
+              "status": "GATE_BLOCKED",
+              "pre_state": {
+                "phase": [],
+                "plan_revision": 4
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "from-snapshot",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.external"
+              },
+              "protocol": {
+                "action_id": true,
+                "decision": {
+                  "snapshot": {
+                    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                    "plan_revision": 3
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "impl",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "implementation.apply_review",
+                "decided_ns": -2,
+                "decision": {
+                  "snapshot": {
+                    "implementation_revision": 9
+                  }
+                }
+              },
+              "pre_state": {
+                "implementation_revision": 8
+              },
+              "worker_route": {
+                "role": "writer",
+                "model": "route",
+                "harness": "codex"
+              },
+              "telemetry": {
+                "results": true,
+                "role": null,
+                "model": [],
+                "derived": [
+                  0
+                ]
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "workflow",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "implementation.review.external",
+                "telemetry": {
+                  "results": 1,
+                  "turns": 5,
+                  "tokens": {
+                    "input": 1,
+                    "output": 2,
+                    "cache_creation": 3,
+                    "cache_read": 4
+                  },
+                  "cost_usd": {
+                    "__float__": "1.125"
+                  },
+                  "duration_api_ms": 2500,
+                  "job_seconds": 360,
+                  "worker_seconds": 50
+                },
+                "lowered": true,
+                "mode": "same-model"
+              },
+              "protocol": {
+                "action_id": "implementation.review.external",
+                "decision": {
+                  "snapshot": {
+                    "review_round": {
+                      "implementation": 100000000000000000000000000000000000000000000000000000000000000000000000000000000
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "functional",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "functional.prepare"
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "__float__": "1.0"
+              },
+              "created_at": {
+                "z": {
+                  "__float__": "-0.0"
+                },
+                "a": null
+              },
+              "status": {
+                "state": []
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "z": 1,
+                "a": [
+                  false
+                ]
+              },
+              "created_at": [
+                null,
+                ""
+              ],
+              "telemetry": {
+                "results": {
+                  "__float__": "0.0"
+                },
+                "harness": ""
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "legacy",
+              "created_at": "2026-02-13T04:05:01Z",
+              "pre_state": {
+                "governing_workflow_version": "1",
+                "phase": [],
+                "plan_revision": 3
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": [],
+              "job_id": "dated",
+              "created_at": "2026-2-13T4:5:2Z",
+              "telemetry": {
+                "results": false
+              },
+              "protocol": []
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "no-figures",
+              "created_at": "2026-02-13T04:05:01Z",
+              "kind": "review",
+              "review": {
+                "action_id": "",
+                "mode": 3,
+                "lowered": 1
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "worker-and-review",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.local",
+                "mode": ""
+              },
+              "telemetry": {
+                "results": 1
+              },
+              "worker_route": {
+                "harness": false,
+                "model": true
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "target_repo": "absent"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": true
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 1
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "seed",
+              "created_at": "2026-02-13T04:05:00Z",
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 2,
+                "implementation_revision": 5
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "blocked",
+              "created_at": "2026-02-13T04:05:01Z",
+              "status": "GATE_BLOCKED",
+              "pre_state": {
+                "phase": [],
+                "plan_revision": 4
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "from-snapshot",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.external"
+              },
+              "protocol": {
+                "action_id": true,
+                "decision": {
+                  "snapshot": {
+                    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                    "plan_revision": 3
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "impl",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "implementation.apply_review",
+                "decided_ns": -2,
+                "decision": {
+                  "snapshot": {
+                    "implementation_revision": 9
+                  }
+                }
+              },
+              "pre_state": {
+                "implementation_revision": 8
+              },
+              "worker_route": {
+                "role": "writer",
+                "model": "route",
+                "harness": "codex"
+              },
+              "telemetry": {
+                "results": true,
+                "role": null,
+                "model": [],
+                "derived": [
+                  0
+                ]
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "workflow",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "implementation.review.external",
+                "telemetry": {
+                  "results": 1,
+                  "turns": 5,
+                  "tokens": {
+                    "input": 1,
+                    "output": 2,
+                    "cache_creation": 3,
+                    "cache_read": 4
+                  },
+                  "cost_usd": {
+                    "__float__": "1.125"
+                  },
+                  "duration_api_ms": 2500,
+                  "job_seconds": 360,
+                  "worker_seconds": 50
+                },
+                "lowered": true,
+                "mode": "same-model"
+              },
+              "protocol": {
+                "action_id": "implementation.review.external",
+                "decision": {
+                  "snapshot": {
+                    "review_round": {
+                      "implementation": 100000000000000000000000000000000000000000000000000000000000000000000000000000000
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "functional",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "functional.prepare"
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "__float__": "1.0"
+              },
+              "created_at": {
+                "z": {
+                  "__float__": "-0.0"
+                },
+                "a": null
+              },
+              "status": {
+                "state": []
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "z": 1,
+                "a": [
+                  false
+                ]
+              },
+              "created_at": [
+                null,
+                ""
+              ],
+              "telemetry": {
+                "results": {
+                  "__float__": "0.0"
+                },
+                "harness": ""
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "legacy",
+              "created_at": "2026-02-13T04:05:01Z",
+              "pre_state": {
+                "governing_workflow_version": "1",
+                "phase": [],
+                "plan_revision": 3
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": [],
+              "job_id": "dated",
+              "created_at": "2026-2-13T4:5:2Z",
+              "telemetry": {
+                "results": false
+              },
+              "protocol": []
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "no-figures",
+              "created_at": "2026-02-13T04:05:01Z",
+              "kind": "review",
+              "review": {
+                "action_id": "",
+                "mode": 3,
+                "lowered": 1
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "worker-and-review",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.local",
+                "mode": ""
+              },
+              "telemetry": {
+                "results": 1
+              },
+              "worker_route": {
+                "harness": false,
+                "model": true
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "work_item": []
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": true
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 1
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "seed",
+              "created_at": "2026-02-13T04:05:00Z",
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 2,
+                "implementation_revision": 5
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "blocked",
+              "created_at": "2026-02-13T04:05:01Z",
+              "status": "GATE_BLOCKED",
+              "pre_state": {
+                "phase": [],
+                "plan_revision": 4
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "from-snapshot",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.external"
+              },
+              "protocol": {
+                "action_id": true,
+                "decision": {
+                  "snapshot": {
+                    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                    "plan_revision": 3
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "impl",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "implementation.apply_review",
+                "decided_ns": -2,
+                "decision": {
+                  "snapshot": {
+                    "implementation_revision": 9
+                  }
+                }
+              },
+              "pre_state": {
+                "implementation_revision": 8
+              },
+              "worker_route": {
+                "role": "writer",
+                "model": "route",
+                "harness": "codex"
+              },
+              "telemetry": {
+                "results": true,
+                "role": null,
+                "model": [],
+                "derived": [
+                  0
+                ]
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "workflow",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "implementation.review.external",
+                "telemetry": {
+                  "results": 1,
+                  "turns": 5,
+                  "tokens": {
+                    "input": 1,
+                    "output": 2,
+                    "cache_creation": 3,
+                    "cache_read": 4
+                  },
+                  "cost_usd": {
+                    "__float__": "1.125"
+                  },
+                  "duration_api_ms": 2500,
+                  "job_seconds": 360,
+                  "worker_seconds": 50
+                },
+                "lowered": true,
+                "mode": "same-model"
+              },
+              "protocol": {
+                "action_id": "implementation.review.external",
+                "decision": {
+                  "snapshot": {
+                    "review_round": {
+                      "implementation": 100000000000000000000000000000000000000000000000000000000000000000000000000000000
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "functional",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "functional.prepare"
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "__float__": "1.0"
+              },
+              "created_at": {
+                "z": {
+                  "__float__": "-0.0"
+                },
+                "a": null
+              },
+              "status": {
+                "state": []
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "z": 1,
+                "a": [
+                  false
+                ]
+              },
+              "created_at": [
+                null,
+                ""
+              ],
+              "telemetry": {
+                "results": {
+                  "__float__": "0.0"
+                },
+                "harness": ""
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "legacy",
+              "created_at": "2026-02-13T04:05:01Z",
+              "pre_state": {
+                "governing_workflow_version": "1",
+                "phase": [],
+                "plan_revision": 3
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": [],
+              "job_id": "dated",
+              "created_at": "2026-2-13T4:5:2Z",
+              "telemetry": {
+                "results": false
+              },
+              "protocol": []
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "no-figures",
+              "created_at": "2026-02-13T04:05:01Z",
+              "kind": "review",
+              "review": {
+                "action_id": "",
+                "mode": 3,
+                "lowered": 1
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "worker-and-review",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.local",
+                "mode": ""
+              },
+              "telemetry": {
+                "results": 1
+              },
+              "worker_route": {
+                "harness": false,
+                "model": true
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "run": []
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": true
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "equal",
+              "created_at": "2026-02-13T04:05:02Z",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decided_ns": false
+              },
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 1
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "seed",
+              "created_at": "2026-02-13T04:05:00Z",
+              "pre_state": {
+                "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                "plan_revision": 2,
+                "implementation_revision": 5
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "blocked",
+              "created_at": "2026-02-13T04:05:01Z",
+              "status": "GATE_BLOCKED",
+              "pre_state": {
+                "phase": [],
+                "plan_revision": 4
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "from-snapshot",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.external"
+              },
+              "protocol": {
+                "action_id": true,
+                "decision": {
+                  "snapshot": {
+                    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+                    "plan_revision": 3
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "impl",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "implementation.apply_review",
+                "decided_ns": -2,
+                "decision": {
+                  "snapshot": {
+                    "implementation_revision": 9
+                  }
+                }
+              },
+              "pre_state": {
+                "implementation_revision": 8
+              },
+              "worker_route": {
+                "role": "writer",
+                "model": "route",
+                "harness": "codex"
+              },
+              "telemetry": {
+                "results": true,
+                "role": null,
+                "model": [],
+                "derived": [
+                  0
+                ]
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "workflow",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "implementation.review.external",
+                "telemetry": {
+                  "results": 1,
+                  "turns": 5,
+                  "tokens": {
+                    "input": 1,
+                    "output": 2,
+                    "cache_creation": 3,
+                    "cache_read": 4
+                  },
+                  "cost_usd": {
+                    "__float__": "1.125"
+                  },
+                  "duration_api_ms": 2500,
+                  "job_seconds": 360,
+                  "worker_seconds": 50
+                },
+                "lowered": true,
+                "mode": "same-model"
+              },
+              "protocol": {
+                "action_id": "implementation.review.external",
+                "decision": {
+                  "snapshot": {
+                    "review_round": {
+                      "implementation": 100000000000000000000000000000000000000000000000000000000000000000000000000000000
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "functional",
+              "created_at": "2026-02-13T04:05:03Z",
+              "protocol": {
+                "action_id": "functional.prepare"
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "__float__": "1.0"
+              },
+              "created_at": {
+                "z": {
+                  "__float__": "-0.0"
+                },
+                "a": null
+              },
+              "status": {
+                "state": []
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": {
+                "z": 1,
+                "a": [
+                  false
+                ]
+              },
+              "created_at": [
+                null,
+                ""
+              ],
+              "telemetry": {
+                "results": {
+                  "__float__": "0.0"
+                },
+                "harness": ""
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "legacy",
+              "created_at": "2026-02-13T04:05:01Z",
+              "pre_state": {
+                "governing_workflow_version": "1",
+                "phase": [],
+                "plan_revision": 3
+              }
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": [],
+              "job_id": "dated",
+              "created_at": "2026-2-13T4:5:2Z",
+              "telemetry": {
+                "results": false
+              },
+              "protocol": []
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "no-figures",
+              "created_at": "2026-02-13T04:05:01Z",
+              "kind": "review",
+              "review": {
+                "action_id": "",
+                "mode": 3,
+                "lowered": 1
+              },
+              "worker": {}
+            },
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "job_id": "worker-and-review",
+              "created_at": "2026-02-13T04:05:03Z",
+              "kind": "review",
+              "review": {
+                "action_id": "plan.review.local",
+                "mode": ""
+              },
+              "telemetry": {
+                "results": 1
+              },
+              "worker_route": {
+                "harness": false,
+                "model": true
+              }
+            }
+          ]
+        ],
+        "kwargs": {
+          "since": "bad"
+        }
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decision": {
+                  "snapshot": {
+                    "phase": {},
+                    "review_round": {
+                      "plan": true
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decision": {
+                  "snapshot": {
+                    "phase": [],
+                    "review_round": {
+                      "plan": 3
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decision": {
+                  "snapshot": {
+                    "phase": [],
+                    "review_round": {
+                      "plan": 0
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.rows",
+        "args": [
+          [
+            {
+              "target_repo": "repo",
+              "work_item_id": "work",
+              "run_id": "run",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              },
+              "protocol": {
+                "action_id": "plan.review.local",
+                "decision": {
+                  "snapshot": {
+                    "phase": "AWAITING_PLAN_APPROVAL",
+                    "review_round": {
+                      "plan": {
+                        "__float__": "1.0"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

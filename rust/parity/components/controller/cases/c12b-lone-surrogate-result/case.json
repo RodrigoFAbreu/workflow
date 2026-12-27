@@ -1,0 +1,20 @@
+{
+  "id": "c12b-lone-surrogate-result",
+  "kind": "function",
+  "note": "A lone surrogate in the final result text becomes U+FFFD in Rust.",
+  "function": {
+    "python": "usage_wrappers.classify_with_escaped_result_text",
+    "rust_op": "worker_stream.classify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"type\":\"result\",\"session_id\":\"s\",\"is_error\":false,\"result\":\"cut emoji: \\ud83d\"}\n"
+  ],
+  "kwargs": {
+    "mode": "print",
+    "returncode": 0
+  },
+  "defect": "DIV-STREAM-SURROGATE"
+}

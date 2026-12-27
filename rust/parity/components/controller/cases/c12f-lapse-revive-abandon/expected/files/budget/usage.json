@@ -1,0 +1,124 @@
+{
+  "lapsed": {
+    "00000000000000000000000000000001": {
+      "baseline": {
+        "five_hour": {
+          "start": 20,
+          "window_resets_at": 1000
+        },
+        "weekly": {
+          "start": 10,
+          "window_resets_at": 605800
+        }
+      },
+      "created_at": 100,
+      "expires_at": 2112,
+      "five_hour": {
+        "amount": 8.0,
+        "start": 0.0,
+        "window_resets_at": 613000
+      },
+      "job_id": "late-job",
+      "lapsed_at": 2112,
+      "model": "default",
+      "provider": "claude",
+      "reason": "expired",
+      "renewed_at": 112,
+      "repository": "one/repo",
+      "role": "implementer",
+      "rolled_over": 1,
+      "run_id": "shared",
+      "weekly": {
+        "amount": 1.0,
+        "start": 10,
+        "window_resets_at": 605800
+      }
+    }
+  },
+  "ledger": [
+    {
+      "charged": 8.0,
+      "delta": "abandoned",
+      "end_window_resets_at": null,
+      "finished_at": 604963,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "00000000000000000000000000000003",
+      "model": "default",
+      "provider": "claude",
+      "repository": "one/repo",
+      "reserved_five_hour": 8.0,
+      "reserved_weekly": 1.0,
+      "role": "implementer",
+      "run_id": "shared",
+      "start_window_resets_at": 1000,
+      "started_at": 102,
+      "weekly": null,
+      "weekly_after_reset": null
+    },
+    {
+      "charged": 8.0,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 604966,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "00000000000000000000000000000002",
+      "model": "default",
+      "provider": "claude",
+      "repository": "one/repo",
+      "reserved_five_hour": 8.0,
+      "reserved_weekly": 1.0,
+      "role": "implementer",
+      "run_id": "shared",
+      "start_window_resets_at": 1000,
+      "started_at": 101,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {
+    "claude": {
+      "five_hour": {
+        "observed_at": 90,
+        "percent": 20,
+        "provider": "claude",
+        "resets_at": 1000,
+        "source": "fixture",
+        "window": "five_hour"
+      },
+      "weekly": {
+        "observed_at": 90,
+        "percent": 10,
+        "provider": "claude",
+        "resets_at": 605800,
+        "source": "fixture",
+        "window": "weekly"
+      }
+    }
+  },
+  "reservations": {},
+  "settled": {
+    "00000000000000000000000000000002": 604966,
+    "00000000000000000000000000000003": 604963
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "one/repo": {
+          "charged": 16.0,
+          "window_resets_at": 613000
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "shared": {
+          "charged": 16.0,
+          "updated_at": 604966
+        }
+      }
+    }
+  },
+  "version": 2
+}

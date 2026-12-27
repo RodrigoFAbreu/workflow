@@ -1,0 +1,16 @@
+{
+  "id": "c12d-load-version-older",
+  "kind": "function",
+  "note": "Load preserves Python record values or reports the path, cause and repair instructions.",
+  "function": {
+    "python": "controller.usage.load_record",
+    "rust_op": "usage.load_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget"
+  ],
+  "cwd_tree": true
+}

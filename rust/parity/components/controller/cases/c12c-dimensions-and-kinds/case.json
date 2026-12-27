@@ -1,0 +1,1020 @@
+{
+  "id": "c12c-dimensions-and-kinds",
+  "kind": "function",
+  "note": "Review modes, route selection and worker or courier classification preserve JSON types.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          "record"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": "same-model",
+              "lowered": true,
+              "action_id": ""
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": "",
+              "lowered": 1,
+              "action_id": "plan.review.external"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": [],
+              "lowered": "yes",
+              "action_id": false
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "kind": "review",
+            "review": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "kind": "review",
+            "review": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "kind": [
+              "review"
+            ],
+            "review": {
+              "mode": "same-model",
+              "action_id": "a"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "worker_streams": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "telemetry": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "worker": [],
+            "worker_streams": null,
+            "telemetry": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "worker_route": {
+              "role": false,
+              "model": [
+                {
+                  "__float__": "1.0"
+                }
+              ],
+              "effort": {
+                "y": 2
+              },
+              "harness": true,
+              "selection": {
+                "position": {
+                  "odd": {
+                    "__float__": "1.0"
+                  }
+                },
+                "skipped": [
+                  {
+                    "cause": [
+                      "quota"
+                    ]
+                  },
+                  {},
+                  8,
+                  {
+                    "cause": null
+                  }
+                ]
+              }
+            },
+            "controller_runtime": {
+              "version": false
+            },
+            "target_workflow_version": [
+              2,
+              1
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "worker_route": {
+              "role": null,
+              "harness": "",
+              "selection": {
+                "skipped": {
+                  "cause": 1
+                }
+              }
+            },
+            "controller_runtime": []
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "worker_route": {
+              "harness": "codex",
+              "selection": []
+            },
+            "controller_runtime": {
+              "version": "rv"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.review_columns",
+        "args": [
+          {
+            "worker_route": false,
+            "controller_runtime": "runtime",
+            "target_workflow_version": {
+              "__float__": "-0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          "record"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": "same-model",
+              "lowered": true,
+              "action_id": ""
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": "",
+              "lowered": 1,
+              "action_id": "plan.review.external"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": [],
+              "lowered": "yes",
+              "action_id": false
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "kind": "review",
+            "review": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "kind": "review",
+            "review": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "kind": [
+              "review"
+            ],
+            "review": {
+              "mode": "same-model",
+              "action_id": "a"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "worker_streams": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "telemetry": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "worker": [],
+            "worker_streams": null,
+            "telemetry": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "worker_route": {
+              "role": false,
+              "model": [
+                {
+                  "__float__": "1.0"
+                }
+              ],
+              "effort": {
+                "y": 2
+              },
+              "harness": true,
+              "selection": {
+                "position": {
+                  "odd": {
+                    "__float__": "1.0"
+                  }
+                },
+                "skipped": [
+                  {
+                    "cause": [
+                      "quota"
+                    ]
+                  },
+                  {},
+                  8,
+                  {
+                    "cause": null
+                  }
+                ]
+              }
+            },
+            "controller_runtime": {
+              "version": false
+            },
+            "target_workflow_version": [
+              2,
+              1
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "worker_route": {
+              "role": null,
+              "harness": "",
+              "selection": {
+                "skipped": {
+                  "cause": 1
+                }
+              }
+            },
+            "controller_runtime": []
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "worker_route": {
+              "harness": "codex",
+              "selection": []
+            },
+            "controller_runtime": {
+              "version": "rv"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "worker_route": false,
+            "controller_runtime": "runtime",
+            "target_workflow_version": {
+              "__float__": "-0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          "record"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": "same-model",
+              "lowered": true,
+              "action_id": ""
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": "",
+              "lowered": 1,
+              "action_id": "plan.review.external"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": [],
+              "lowered": "yes",
+              "action_id": false
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "kind": [
+              "review"
+            ],
+            "review": {
+              "mode": "same-model",
+              "action_id": "a"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "worker_streams": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "telemetry": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "worker": [],
+            "worker_streams": null,
+            "telemetry": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "worker_route": {
+              "role": false,
+              "model": [
+                {
+                  "__float__": "1.0"
+                }
+              ],
+              "effort": {
+                "y": 2
+              },
+              "harness": true,
+              "selection": {
+                "position": {
+                  "odd": {
+                    "__float__": "1.0"
+                  }
+                },
+                "skipped": [
+                  {
+                    "cause": [
+                      "quota"
+                    ]
+                  },
+                  {},
+                  8,
+                  {
+                    "cause": null
+                  }
+                ]
+              }
+            },
+            "controller_runtime": {
+              "version": false
+            },
+            "target_workflow_version": [
+              2,
+              1
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "worker_route": {
+              "role": null,
+              "harness": "",
+              "selection": {
+                "skipped": {
+                  "cause": 1
+                }
+              }
+            },
+            "controller_runtime": []
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "worker_route": {
+              "harness": "codex",
+              "selection": []
+            },
+            "controller_runtime": {
+              "version": "rv"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_worker_job",
+        "args": [
+          {
+            "worker_route": false,
+            "controller_runtime": "runtime",
+            "target_workflow_version": {
+              "__float__": "-0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          []
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          "record"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": "same-model",
+              "lowered": true,
+              "action_id": ""
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": "",
+              "lowered": 1,
+              "action_id": "plan.review.external"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "mode": [],
+              "lowered": "yes",
+              "action_id": false
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": true
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "kind": [
+              "review"
+            ],
+            "review": {
+              "mode": "same-model",
+              "action_id": "a"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "worker_streams": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "telemetry": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "worker": [],
+            "worker_streams": null,
+            "telemetry": 1
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "worker_route": {
+              "role": false,
+              "model": [
+                {
+                  "__float__": "1.0"
+                }
+              ],
+              "effort": {
+                "y": 2
+              },
+              "harness": true,
+              "selection": {
+                "position": {
+                  "odd": {
+                    "__float__": "1.0"
+                  }
+                },
+                "skipped": [
+                  {
+                    "cause": [
+                      "quota"
+                    ]
+                  },
+                  {},
+                  8,
+                  {
+                    "cause": null
+                  }
+                ]
+              }
+            },
+            "controller_runtime": {
+              "version": false
+            },
+            "target_workflow_version": [
+              2,
+              1
+            ]
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "worker_route": {
+              "role": null,
+              "harness": "",
+              "selection": {
+                "skipped": {
+                  "cause": 1
+                }
+              }
+            },
+            "controller_runtime": []
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "worker_route": {
+              "harness": "codex",
+              "selection": []
+            },
+            "controller_runtime": {
+              "version": "rv"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "worker_route": false,
+            "controller_runtime": "runtime",
+            "target_workflow_version": {
+              "__float__": "-0.0"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.is_courier_job",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "action_id": "a"
+            },
+            "worker_route": {
+              "role": "milestone-plan",
+              "model": "m",
+              "effort": "high",
+              "harness": "codex"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.dimensions",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "action_id": "a"
+            },
+            "worker_route": {
+              "role": "milestone-plan",
+              "model": "m",
+              "effort": "high",
+              "harness": "codex"
+            }
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "id": "c12f-lifecycle",
+  "kind": "function",
+  "note": "Admission, binding, renewal and completion persist in order and charge exactly once.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.snapshot",
+        "args": [],
+        "kwargs": {
+          "now": 90
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 90
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 100,
+          "fixed_token": "00000000000000000000000000000001",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 20,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 10,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000001",
+          "job"
+        ],
+        "kwargs": {
+          "now": 101
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 102,
+          "reservation_seconds": {
+            "__float__": "900.5"
+          }
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 103
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 20,
+              "resets_at": 1000,
+              "observed_at": 109,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 10,
+              "resets_at": 605800,
+              "observed_at": 109,
+              "source": "fixture"
+            }
+          ],
+          "ok"
+        ],
+        "kwargs": {
+          "now": 110
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 111
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 112
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000063",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 113
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000063",
+          "absent"
+        ],
+        "kwargs": {
+          "now": 114
+        }
+      },
+      {
+        "op": "usage.renew",
+        "args": [
+          "00000000000000000000000000000063"
+        ],
+        "kwargs": {
+          "now": 115,
+          "reservation_seconds": 1000
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 116,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000002",
+          null,
+          "not_started"
+        ],
+        "kwargs": {
+          "now": 117
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000002"
+        ],
+        "kwargs": {
+          "now": 118
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

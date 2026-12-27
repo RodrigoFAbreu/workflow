@@ -1,0 +1,333 @@
+{
+  "id": "c12c-derive-and-record-block",
+  "kind": "function",
+  "note": "Older records derive wall times and keep session order. Recorded and courier blocks take precedence.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "created_at": "2026-02-13T04:05:00Z",
+            "worker_streams": {
+              "stdout_path": "job/worker.stdout"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "created_at": "2026-02-13T04:05:00Z",
+            "worker_streams": {
+              "stdout_path": "job/worker.stdout",
+              "events_path": "job/exited.jsonl"
+            },
+            "worker_route": {
+              "harness": "codex",
+              "selection": {
+                "position": 1
+              }
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "created_at": "2026-02-13T04:05:06Z",
+            "worker": {
+              "stdout_path": "job/worker.stdout"
+            },
+            "worker_streams": {
+              "stdout_path": []
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "created_at": "2026-02-13T04:05:00Z",
+            "worker_streams": {
+              "stdout_path": "job/missing"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "created_at": "2026-02-13T04:05:00Z",
+            "worker_streams": {
+              "stdout_path": "job",
+              "events_path": "job/events.jsonl"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "stdout_path": "",
+              "events_path": ""
+            },
+            "worker": {
+              "stdout_path": "job/worker.stdout"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "stdout_path": ""
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "stdout_path": "job/worker.stdout/child"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "stdout_path": "job/worker.stdout",
+              "events_path": "job/worker.stdout/child"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "stdout_path": "job/worker.stdout",
+              "events_path": "job/./"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "stdout_path": "bad\u0000path"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "events_path": "bad\u0000path"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker": {
+              "stdout_path": "error.stdout"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.derive_block",
+        "args": [
+          {
+            "worker_streams": {
+              "stdout_path": "empty"
+            }
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.record_block",
+        "args": [
+          {}
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.record_block",
+        "args": [
+          null
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.record_block",
+        "args": [
+          {
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.record_block",
+        "args": [
+          {
+            "telemetry": {
+              "z": 1,
+              "a": null
+            },
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.record_block",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "action_id": "plan.review.external",
+              "telemetry": {
+                "cost_usd": {
+                  "__float__": "0.0"
+                }
+              }
+            },
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.record_block",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "action_id": "a",
+              "telemetry": []
+            },
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.record_block",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "action_id": 0,
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            "worker": {}
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.record_block",
+        "args": [
+          {
+            "kind": "review",
+            "review": {
+              "action_id": "",
+              "telemetry": {
+                "results": 1,
+                "turns": 5,
+                "tokens": {
+                  "input": 1,
+                  "output": 2,
+                  "cache_creation": 3,
+                  "cache_read": 4
+                },
+                "cost_usd": {
+                  "__float__": "1.125"
+                },
+                "duration_api_ms": 2500,
+                "job_seconds": 360,
+                "worker_seconds": 50
+              }
+            },
+            "telemetry": {}
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

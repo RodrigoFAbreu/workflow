@@ -29,6 +29,8 @@ ALLOW = [
     ("c2-settings-target", rb"/tmp/parity-[^/]+/side-[^/]+/home/s\.json"),
     ("m6-plan-cache-from-home", rb"/tmp/parity-[^/]+/side-[^/]+/cwd/w/home/\.cache/workflow-manager"),
     ("m3-cache-root-home", rb"/tmp/parity-[^/]+/side-[^/]+/home/\.cache/workflow-manager"),
+    ("c11-credentials-files", rb"/tmp/parity-[^/]+/side-[^/]+/home/\.\./cwd/keys/setting"),
+    ("c11-credentials-order", rb"/tmp/parity-[^/]+/side-[^/]+/home/\.config/signalhub"),
     # ~root, from the password database
     ("c2-root-named-user", rb"/root/no-such-c2"),
 ]

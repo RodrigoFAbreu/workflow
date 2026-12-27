@@ -1,0 +1,71 @@
+{
+  "id": "c12f-renewal-interval",
+  "kind": "function",
+  "note": "Renewal cadence preserves fractional leases and the one minute cap.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.renewal_interval",
+        "args": [
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.renewal_interval",
+        "args": [
+          3
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.renewal_interval",
+        "args": [
+          239
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.renewal_interval",
+        "args": [
+          240
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.renewal_interval",
+        "args": [
+          241
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.renewal_interval",
+        "args": [
+          {
+            "__float__": "12.5"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.renewal_interval",
+        "args": [
+          {
+            "__float__": "nan"
+          }
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,133 @@
+{
+  "id": "c12a-rollout-falsy-spawns",
+  "kind": "function",
+  "note": "A later session with an empty object, an empty list, zero, or an empty string for thread_spawn clears the subagent flag.",
+  "function": {
+    "python": "usage_wrappers.batch",
+    "rust_op": "usage.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "usage_record.parse_rollout",
+    [
+      {
+        "args": [
+          [
+            {
+              "type": "session_meta",
+              "payload": {
+                "source": {
+                  "subagent": {
+                    "thread_spawn": {
+                      "ready": 1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "session_meta",
+              "payload": {
+                "source": {
+                  "subagent": {
+                    "thread_spawn": {}
+                  }
+                }
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "args": [
+          [
+            {
+              "type": "session_meta",
+              "payload": {
+                "source": {
+                  "subagent": {
+                    "thread_spawn": {
+                      "ready": 1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "session_meta",
+              "payload": {
+                "source": {
+                  "subagent": {
+                    "thread_spawn": []
+                  }
+                }
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "args": [
+          [
+            {
+              "type": "session_meta",
+              "payload": {
+                "source": {
+                  "subagent": {
+                    "thread_spawn": {
+                      "ready": 1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "session_meta",
+              "payload": {
+                "source": {
+                  "subagent": {
+                    "thread_spawn": 0
+                  }
+                }
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "args": [
+          [
+            {
+              "type": "session_meta",
+              "payload": {
+                "source": {
+                  "subagent": {
+                    "thread_spawn": {
+                      "ready": 1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "session_meta",
+              "payload": {
+                "source": {
+                  "subagent": {
+                    "thread_spawn": ""
+                  }
+                }
+              }
+            }
+          ]
+        ],
+        "kwargs": {}
+      }
+    ]
+  ]
+}

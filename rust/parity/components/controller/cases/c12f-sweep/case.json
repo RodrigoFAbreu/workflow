@@ -1,0 +1,435 @@
+{
+  "id": "c12f-sweep",
+  "kind": "function",
+  "note": "The sweep visits bound live jobs before lapsed jobs, checks terminal state, and replays or releases eligible jobs.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 100,
+          "fixed_token": "00000000000000000000000000000001",
+          "limits": {
+            "reservation_seconds": 10
+          },
+          "readings": [
+            {
+              "provider": "claude",
+              "window": "five_hour",
+              "percent": 10,
+              "resets_at": 1000,
+              "observed_at": 90,
+              "source": "fixture"
+            },
+            {
+              "provider": "claude",
+              "window": "weekly",
+              "percent": 5,
+              "resets_at": 605800,
+              "observed_at": 90,
+              "source": "fixture"
+            }
+          ],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000001",
+          "missing-lapsed"
+        ],
+        "kwargs": {
+          "now": 101
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 102,
+          "fixed_token": "00000000000000000000000000000002",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000002",
+          "missing-live"
+        ],
+        "kwargs": {
+          "now": 103
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 104,
+          "fixed_token": "00000000000000000000000000000003",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000003",
+          "pending"
+        ],
+        "kwargs": {
+          "now": 105
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 106,
+          "fixed_token": "00000000000000000000000000000004",
+          "limits": {
+            "reservation_seconds": 20
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000004",
+          "lapsed-pending"
+        ],
+        "kwargs": {
+          "now": 107
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 108,
+          "fixed_token": "00000000000000000000000000000005",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000005",
+          "done"
+        ],
+        "kwargs": {
+          "now": 109
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 110,
+          "fixed_token": "00000000000000000000000000000006",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000006",
+          "nonterminal"
+        ],
+        "kwargs": {
+          "now": 111
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 112,
+          "fixed_token": "00000000000000000000000000000007",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000007",
+          "unlaunched"
+        ],
+        "kwargs": {
+          "now": 113
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 114,
+          "fixed_token": "00000000000000000000000000000008",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.bind_job",
+        "args": [
+          "00000000000000000000000000000008",
+          "launched"
+        ],
+        "kwargs": {
+          "now": 115
+        }
+      },
+      {
+        "op": "usage.admit",
+        "args": [],
+        "kwargs": {
+          "now": 116,
+          "fixed_token": "00000000000000000000000000000009",
+          "limits": {
+            "reservation_seconds": 7200
+          },
+          "readings": [],
+          "provider": "claude",
+          "role": "implementer",
+          "model": "default",
+          "repository": "one/repo",
+          "run_id": "shared"
+        }
+      },
+      {
+        "op": "usage.settle_pending",
+        "args": [
+          {
+            "pending": {
+              "id": "pending",
+              "terminal": true,
+              "never_launched": true,
+              "usage": {
+                "accounting": "pending",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "lapsed-pending": {
+              "id": "lapsed-pending",
+              "terminal": true,
+              "never_launched": false,
+              "usage": {
+                "accounting": "pending",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "done": {
+              "id": "done",
+              "terminal": true,
+              "never_launched": false,
+              "usage": {
+                "accounting": "done",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "nonterminal": {
+              "id": "nonterminal",
+              "terminal": false,
+              "never_launched": false,
+              "usage": {
+                "accounting": "pending",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "unlaunched": {
+              "id": "unlaunched",
+              "terminal": true,
+              "never_launched": true,
+              "usage": {
+                "accounting": "open",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "launched": {
+              "id": "launched",
+              "terminal": true,
+              "never_launched": false,
+              "usage": {
+                "accounting": "open",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            }
+          }
+        ],
+        "kwargs": {
+          "now": 127
+        }
+      },
+      {
+        "op": "usage.settle_pending",
+        "args": [
+          {
+            "pending": {
+              "id": "pending",
+              "terminal": true,
+              "never_launched": true,
+              "usage": {
+                "accounting": "pending",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "lapsed-pending": {
+              "id": "lapsed-pending",
+              "terminal": true,
+              "never_launched": false,
+              "usage": {
+                "accounting": "pending",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "done": {
+              "id": "done",
+              "terminal": true,
+              "never_launched": false,
+              "usage": {
+                "accounting": "done",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "nonterminal": {
+              "id": "nonterminal",
+              "terminal": false,
+              "never_launched": false,
+              "usage": {
+                "accounting": "pending",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "unlaunched": {
+              "id": "unlaunched",
+              "terminal": true,
+              "never_launched": true,
+              "usage": {
+                "accounting": "open",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            },
+            "launched": {
+              "id": "launched",
+              "terminal": true,
+              "never_launched": false,
+              "usage": {
+                "accounting": "open",
+                "five_hour_end": 31,
+                "end_window_resets_at": 1000
+              }
+            }
+          }
+        ],
+        "kwargs": {
+          "now": 128
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000001"
+        ],
+        "kwargs": {
+          "now": 129
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000003"
+        ],
+        "kwargs": {
+          "now": 129
+        }
+      },
+      {
+        "op": "usage.token_state",
+        "args": [
+          "00000000000000000000000000000005"
+        ],
+        "kwargs": {
+          "now": 129
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

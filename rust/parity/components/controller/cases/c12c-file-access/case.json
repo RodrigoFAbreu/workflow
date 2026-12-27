@@ -1,0 +1,158 @@
+{
+  "id": "c12c-file-access",
+  "kind": "function",
+  "note": "Stdout reads and stat distinguish missing paths, directories, NUL and non-directory parents.",
+  "function": {
+    "python": "telemetry_wrappers.batch",
+    "rust_op": "telemetry.batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "telemetry.read_worker_stdout",
+        "args": [
+          "stdout"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_worker_stdout",
+        "args": [
+          "folder"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_worker_stdout",
+        "args": [
+          "folder/"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_worker_stdout",
+        "args": [
+          "missing"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_worker_stdout",
+        "args": [
+          ""
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_worker_stdout",
+        "args": [
+          "./stdout/no"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.read_worker_stdout",
+        "args": [
+          "bad\u0000path"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "stdout",
+          -1000000001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "stdout",
+          -1
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "stdout",
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "stdout",
+          999999499
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "stdout",
+          999999500
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "stdout",
+          1999999999
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "stdout",
+          951782400123456789
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "folder",
+          1760000000000000000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "missing"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "stdout/child"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          "bad\u0000path"
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "telemetry.mtime_time",
+        "args": [
+          ""
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

@@ -1,0 +1,371 @@
+{
+  "id": "c12e-occurrence",
+  "kind": "function",
+  "note": "Pause identity uses the latest matching line, jitter, cap resets, resumption and a broad exception fallback.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "timed",
+          {
+            "event": "usage_paused",
+            "at": "1970-01-01T00:00:00Z",
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": 1030
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "timed",
+          {
+            "event": "usage_paused",
+            "at": "1970-01-01T00:00:00Z",
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": {
+              "__float__": "1030.000001"
+            }
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "timed",
+          {
+            "event": "usage_paused",
+            "at": "1970-01-01T00:00:00Z",
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": 710
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "old",
+          {
+            "event": "usage_paused",
+            "at": "1970-01-01T00:00:00Z",
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": 900
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "missing",
+          {
+            "event": "usage_paused",
+            "at": "1970-01-01T00:00:00Z",
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": 900
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "timed",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new",
+              1
+            ],
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": "910"
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "timed",
+          {
+            "event": "usage_paused",
+            "at": {
+              "new": 1
+            },
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": true
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "timed",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "run_cap",
+            "repository": "project"
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "timed",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "run_cap",
+            "repository": "project",
+            "window_resets_at": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "overflow",
+          {
+            "event": "usage_paused",
+            "at": [
+              "overflow fallback"
+            ],
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": 910
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "wrong-types",
+          {
+            "event": "usage_paused",
+            "at": "1970-01-01T00:00:00Z",
+            "provider": "claude",
+            "window": "five_hour",
+            "repository": "project",
+            "resume_at": 910
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "wrong-types",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project"
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "cap",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project"
+          },
+          25200
+        ],
+        "kwargs": {
+          "tz": "UTC0"
+        }
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "cap",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project"
+          },
+          {
+            "__float__": "25200.125"
+          }
+        ],
+        "kwargs": {
+          "tz": "UTC0"
+        }
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "resumed",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project"
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "other-resumed",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project"
+          },
+          18000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "reset",
+          {
+            "event": "usage_paused",
+            "at": "1970-01-01T00:00:00Z",
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project",
+            "window_resets_at": 920
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "reset",
+          {
+            "event": "usage_paused",
+            "at": "1970-01-01T00:00:00Z",
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project",
+            "window_resets_at": 921
+          },
+          0
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "reset",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project"
+          },
+          18000
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "reset",
+          {
+            "event": "usage_paused",
+            "at": [
+              "new"
+            ],
+            "provider": "claude",
+            "window": "repository_cap",
+            "repository": "project"
+          },
+          18001
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._occurrence",
+        "args": [
+          "cap",
+          null,
+          0
+        ],
+        "kwargs": {}
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

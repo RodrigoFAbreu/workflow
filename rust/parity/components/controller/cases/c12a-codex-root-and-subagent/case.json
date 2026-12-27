@@ -1,0 +1,51 @@
+{
+  "id": "c12a-codex-root-and-subagent",
+  "kind": "function",
+  "note": "Codex sums disjoint root input and counts only valid subagent totals separately.",
+  "function": {
+    "python": "usage_wrappers.from_codex_rollouts",
+    "rust_op": "usage_record.from_codex_rollouts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      false,
+      {
+        "usage": {
+          "input_tokens": 10,
+          "cached_input_tokens": 2,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6,
+          "reasoning_output_tokens": 2
+        }
+      },
+      {
+        "usage": {
+          "input_tokens": 14,
+          "cached_input_tokens": 8,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6,
+          "reasoning_output_tokens": 2
+        }
+      },
+      {
+        "subagent": "yes",
+        "usage": {
+          "total_tokens": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        }
+      },
+      {
+        "subagent": true,
+        "usage": {
+          "total_tokens": false
+        }
+      }
+    ]
+  ],
+  "kwargs": {
+    "model": "gpt-6.1-sol",
+    "wall_ms": 18
+  }
+}

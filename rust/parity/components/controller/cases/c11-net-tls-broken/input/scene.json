@@ -1,0 +1,97 @@
+{
+  "credentials": {
+    "url": "https://127.0.0.1:@hub@",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 1
+  },
+  "servers": {
+    "hub": [
+      [
+        {
+          "unasked": true
+        },
+        "HTTP/1.1 400 Bad\r\n\r\n"
+      ],
+      [
+        {
+          "unasked": true
+        }
+      ],
+      [
+        {
+          "unasked": true
+        },
+        {
+          "reset": true
+        }
+      ]
+    ]
+  },
+  "env": {
+    "SSL_CERT_FILE": "@certificates@/ca.pem",
+    "SSL_CERT_DIR": "none"
+  },
+  "actions": [
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "plain"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "closed"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "reset"
+          }
+        ]
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ]
+  ]
+}

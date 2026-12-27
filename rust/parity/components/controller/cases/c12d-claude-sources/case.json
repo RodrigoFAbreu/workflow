@@ -1,0 +1,219 @@
+{
+  "id": "c12d-claude-sources",
+  "kind": "function",
+  "note": "Text, bytes, bytearray and paths preserve bytes, types, labels and nanosecond mtime.",
+  "function": {
+    "python": "usage_budget_wrappers.batch",
+    "rust_op": "usage.budget_batch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "text",
+            "one\r\ntwo\ud83d\ude03"
+          ],
+          7
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "bytes",
+            "ff000de9"
+          ],
+          {
+            "__float__": "1.0"
+          }
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "bytearray",
+            "ff000de9"
+          ],
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "bytes",
+            ""
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "text",
+            ""
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "./d//sample"
+          ]
+        ],
+        "kwargs": {
+          "mtime_ns": 951782400123456789
+        }
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "./d//sample"
+          ]
+        ],
+        "kwargs": {
+          "mtime_ns": 1760000000000000123
+        }
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "./d//sample"
+          ]
+        ],
+        "kwargs": {
+          "mtime_ns": 1
+        }
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "./d//sample"
+          ]
+        ],
+        "kwargs": {
+          "mtime_ns": -1
+        }
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "./d//sample"
+          ]
+        ],
+        "kwargs": {
+          "mtime_ns": -1000000001
+        }
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "./d//sample"
+          ]
+        ],
+        "kwargs": {
+          "mtime_ns": 0
+        }
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "d/sample/"
+          ],
+          false
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "d"
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "not-present"
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "d/sample/fail"
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage._claude_source",
+        "args": [
+          [
+            "path",
+            "bad\u0000path"
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.read_claude_stream_span",
+        "args": [
+          [
+            "path",
+            "./d/sample"
+          ]
+        ],
+        "kwargs": {}
+      },
+      {
+        "op": "usage.read_claude_stream",
+        "args": [
+          [
+            "path",
+            "./d/sample"
+          ]
+        ],
+        "kwargs": {
+          "observed_at": {
+            "__float__": "8.5"
+          }
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

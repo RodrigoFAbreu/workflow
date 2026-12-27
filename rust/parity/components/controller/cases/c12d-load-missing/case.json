@@ -1,0 +1,15 @@
+{
+  "id": "c12d-load-missing",
+  "kind": "function",
+  "note": "An absent file and runtime directory return a fresh record.",
+  "function": {
+    "python": "controller.usage.load_record",
+    "rust_op": "usage.load_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "absent"
+  ]
+}

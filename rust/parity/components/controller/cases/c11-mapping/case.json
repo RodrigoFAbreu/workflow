@@ -1,0 +1,322 @@
+{
+  "id": "c11-mapping",
+  "kind": "function",
+  "note": "What `notifications.events` accepts, the text of each refusal, and the order of the ignored names.",
+  "function": {
+    "python": "notify_wrappers.pure",
+    "rust_op": "notify.pure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "validate_events_mapping",
+        null
+      ],
+      [
+        "validate_events_mapping",
+        {}
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": null,
+          "events": null
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": {},
+          "events": {}
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "extra": 1,
+          "events": {
+            "no_such": {
+              "enabled": 3
+            },
+            "step_done": {
+              "colour": "red",
+              "severity": "high",
+              "enabled": false,
+              "size": []
+            },
+            "_note": 1
+          },
+          "kinds": {
+            "weird": {},
+            "state": {
+              "_what": "y",
+              "shade": 1,
+              "category": "completed"
+            }
+          },
+          "_help": [],
+          "another": null,
+          "Kinds": {}
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "user_gate": {
+              "category": "ınfo"
+            },
+            "step_done": {
+              "severity": "ıow"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "user_gate": {
+              "category": "ınfo"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "user_gate": {
+              "category": "action_required"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "user_gate": {
+              "category": "blocKed"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "user_gate": {
+              "category": " INFO"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": {
+              "category": "ﬁ"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        "x"
+      ],
+      [
+        "validate_events_mapping",
+        []
+      ],
+      [
+        "validate_events_mapping",
+        0
+      ],
+      [
+        "validate_events_mapping",
+        false
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": []
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": "x"
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": false
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": null
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": []
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": {
+            "gate": 7
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": {
+              "enabled": "yes"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": {
+              "enabled": 1
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": {
+              "enabled": null
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": {
+              "category": 3
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": {
+              "category": null
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": {
+              "category": "LOW"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": {
+            "state": {
+              "severity": "LOUD"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": {
+            "state": {
+              "severity": [
+                "LOW"
+              ]
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": {
+            "State": {
+              "severity": "LOUD"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "events": {
+            "step_done": {
+              "enabled": "yes"
+            }
+          },
+          "kinds": {
+            "gate": {
+              "severity": "no"
+            }
+          }
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "kinds": {
+            "": {},
+            "a.b": {},
+            "step_done": {}
+          },
+          "events": {
+            "state": {},
+            "": 1
+          },
+          "": 2,
+          "events.step_done": 3
+        }
+      ],
+      [
+        "validate_events_mapping",
+        {
+          "_kinds": 4,
+          "events": {
+            "step_done": {
+              "_enabled": 4
+            }
+          }
+        }
+      ]
+    ]
+  ]
+}

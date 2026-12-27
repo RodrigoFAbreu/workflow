@@ -1,0 +1,13 @@
+[[defect]]
+id = "DIV-USAGE-LINE-NESTING"
+kind = "divergence"
+description = "Python reads usage from a stream or rollout line nested past 1000 containers. Rust skips that line under the shared JSON reader depth limit (D-011), and keeps scanning."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12d-line-nesting"]
+
+[[defect]]
+id = "DIV-USAGE-RECORD-JSON"
+kind = "divergence"
+description = "Python loads the record and discards an extra field that contains a lone surrogate or nests past 1000 containers. The shared Rust JSON reader refuses the document before validation (D-006 and D-011)."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c12d-load-lone-surrogate", "c12d-load-deep-record"]

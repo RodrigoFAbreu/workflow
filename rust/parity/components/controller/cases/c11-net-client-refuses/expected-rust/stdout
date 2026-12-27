@@ -1,0 +1,21 @@
+#json
+{"results":[null,null,true,null,null,true,null,null,true,null,null,true,null,null,true,null,null,true,null,null,true,null,null,true,null,null,true,null,null,true,null,null,true,null,null,true],"sleeps":[],"requests":[],"now":{"__float__":"1000.0"},"logs":{"rt/notifications.jsonl":{"mode":"0o600","lines":["{\"at\": \"2026-10-12T00:00:00Z\", \"detail\": \"internal error: ValueError\", \"event_type\": \"step_done\", \"idempotency_key\": \"wc-step_done-repo-u0\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"detail\": \"internal error: ValueError\", \"event_type\": \"step_done\", \"idempotency_key\": \"wc-step_done-repo-u1\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"detail\": \"internal error: UnicodeEncodeError\", \"event_type\": \"step_done\", \"idempotency_key\": \"wc-step_done-repo-u2\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"detail\": \"internal error: ValueError\", \"event_type\": \"step_done\", \"idempotency_key\": \"wc-step_done-repo-u3\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: gaierror\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-u4\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: gaierror\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-u5\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: gaierror\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-u6\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: gaierror\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-u7\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: gaierror\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-u8\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: str\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-u9\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: str\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-u10\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"HTTP 200\", \"event_type\": \"step_done\", \"http_status\": 200, \"idempotency_key\": \"wc-step_done-repo-u11\", \"status\": \"sent\"}"],"bulk":{}}}}
+{
+ "hub": [
+  "connection",
+  [
+   "POST /a%22%3C%60%3E/api/v1/events HTTP/1.1",
+   {
+    "accept-encoding": "identity",
+    "authorization": "Bearer <KEY>",
+    "connection": "close",
+    "content-length": "189",
+    "content-type": "application/json",
+    "host": "127.0.0.1:@hub@",
+    "idempotency-key": "wc-step_done-repo-u11"
+   },
+   "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"a title\", \"context\": \"repo\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\"}}"
+  ]
+ ]
+}
+keys in: []

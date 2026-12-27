@@ -1,0 +1,23 @@
+#json
+{"results":[null,true,null,true,null,null,true],"sleeps":[],"requests":[],"now":{"__float__":"1000.0"},"logs":{"rt/notifications.jsonl":{"mode":"0o600","lines":["{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: OSError\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-407\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: OSError\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-dropped\", \"status\": \"failed\"}","{\"at\": \"2026-10-12T00:00:00Z\", \"attempts\": 1, \"detail\": \"unreachable: OSError\", \"event_type\": \"step_done\", \"http_status\": null, \"idempotency_key\": \"wc-step_done-repo-socks\", \"status\": \"failed\"}"],"bulk":{}}}}
+{
+ "hub": [
+  "connection",
+  [
+   "CONNECT hub.invalid:80 HTTP/1.1",
+   {
+    "host": "hub.invalid:80"
+   },
+   ""
+  ],
+  "connection",
+  [
+   "CONNECT hub.invalid:80 HTTP/1.1",
+   {
+    "host": "hub.invalid:80"
+   },
+   ""
+  ]
+ ]
+}
+keys in: []
