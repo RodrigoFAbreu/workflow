@@ -19,14 +19,15 @@ use std::os::unix::ffi::OsStrExt;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{ChildStderr, ChildStdout, Command, Stdio};
+use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use serde_json::{json, Map, Value};
 
 use crate::errors::WorkflowError;
 use crate::git::{
-    self, read_all, start_thread, CwdRepr, GitEnv, GitError, GitRunner, PipeThread, SubprocessCall,
-    Timeout,
+    self, read_all, start_thread, CwdRepr, GitEnv, GitError, GitRunner, Job, PipeThread,
+    SubprocessCall, Timeout,
 };
 use crate::pyfmt::datetime::{fromisoformat, Parsed, FIRST_INSTANT, LAST_INSTANT};
 use crate::pyfmt::ops::{py_gt, py_sorted, PySet};
@@ -543,6 +544,17 @@ impl DefaultRun {
         argv: &[Value],
         timeout: Timeout,
     ) -> R<Result<Ran, (&'static str, String)>> {
+        self.execute_with(environ, argv, timeout, &start_thread)
+    }
+
+    /// [`DefaultRun::execute`] with the threads for the pipes made by `start`.
+    fn execute_with(
+        &self,
+        environ: &dyn Environ,
+        argv: &[Value],
+        timeout: Timeout,
+        start: &dyn Fn(Job) -> std::io::Result<JoinHandle<()>>,
+    ) -> R<Result<Ran, (&'static str, String)>> {
         let Some(first) = argv.first() else {
             return Err(Error::builtin("IndexError", "list index out of range"));
         };
@@ -603,7 +615,7 @@ impl DefaultRun {
             }
             list
         };
-        let readers = match Readers::new() {
+        let readers = match Readers::new(start) {
             Ok(readers) => readers,
             Err(e) => return Ok(Err(os_error_text(e.raw_os_error().unwrap_or(11), exe))),
         };
@@ -679,10 +691,10 @@ struct Readers {
 }
 
 impl Readers {
-    fn new() -> std::io::Result<Self> {
+    fn new(start: &dyn Fn(Job) -> std::io::Result<JoinHandle<()>>) -> std::io::Result<Self> {
         Ok(Readers {
-            stdout: PipeThread::new(&start_thread, read_all)?,
-            stderr: PipeThread::new(&start_thread, read_all)?,
+            stdout: PipeThread::new(start, read_all)?,
+            stderr: PipeThread::new(start, read_all)?,
         })
     }
 }
@@ -1256,6 +1268,32 @@ mod tests {
     fn review(id: &str, state: &str, oid: &str, body: &str, association: &str) -> Value {
         json!({"id": id, "state": state, "body": body, "commit": {"oid": oid},
                "author": {"login": "o"}, "authorAssociation": association})
+    }
+
+    #[test]
+    fn nothing_starts_when_a_thread_for_its_pipes_is_refused() {
+        let dir = crate::testdir::TestDir::new("forge-threads");
+        let ran = dir.join("ran");
+        let argv = ["/bin/sh", "-c", "echo done > \"$0\"", ran.to_str().unwrap()].map(Value::from);
+        for allowed in 0..3 {
+            let started = std::cell::Cell::new(0);
+            let done = DefaultRun.execute_with(&SystemEnviron, &argv, Timeout::Int(10), &|job| {
+                if started.replace(started.get() + 1) == allowed {
+                    return Err(std::io::Error::from_raw_os_error(11));
+                }
+                start_thread(job)
+            });
+            // The third thread is never asked for.
+            assert_eq!(ran.exists(), allowed == 2, "{allowed}");
+            match done.unwrap() {
+                Ok(Ran::Done { status, .. }) => assert_eq!((allowed, status), (2, 0)),
+                Ok(Ran::TimedOut) => panic!("{allowed}: timed out"),
+                Err((class, text)) => {
+                    assert_eq!(class, "BlockingIOError");
+                    assert!(text.starts_with("[Errno 11] "), "{text}");
+                }
+            }
+        }
     }
 
     /// `(review_decision, reviewed_head, review_id, findings)` of the fact `derive` answers.

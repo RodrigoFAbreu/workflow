@@ -341,7 +341,7 @@ impl SystemGit {
     }
 }
 
-type Job = Box<dyn FnOnce() + Send>;
+pub(crate) type Job = Box<dyn FnOnce() + Send>;
 
 /// Starts a thread, or says why there is none.
 pub(crate) fn start_thread(job: Job) -> std::io::Result<JoinHandle<()>> {
@@ -1374,6 +1374,55 @@ mod tests {
             SystemGit::with_program("/bin/sh").run(&cmd),
             Err(RunFailure::TimedOut),
         );
+    }
+
+    /// As in Python's `subprocess.run`, whose `stdin` is that of the caller unless it is given.
+    #[test]
+    fn a_program_without_input_shares_ours() {
+        const NAME: &str = "git::tests::a_program_without_input_shares_ours";
+        const INNER: &str = "WF_TEST_SHARED_INPUT";
+        if std::env::var_os(INNER).is_none() {
+            let mut own = Command::new(std::env::current_exe().unwrap());
+            own.args(["--exact", NAME]).env(INNER, "1");
+            let mut own = own.stdin(Stdio::piped()).spawn().unwrap();
+            let mut input = own.stdin.take().unwrap();
+            input.write_all(b"ours").unwrap();
+            drop(input);
+            assert!(own.wait().unwrap().success());
+            return;
+        }
+        let cmd = GitCommand {
+            args: vec!["-c".into(), "cat".into()],
+            cwd: None,
+            cwd_repr: CwdRepr::Str,
+            env_remove: vec![],
+            env_set: vec![],
+            stdin: None,
+            timeout: None,
+        };
+        let out = SystemGit::with_program("/bin/sh").run(&cmd).unwrap();
+        assert_eq!(out.stdout, b"ours");
+    }
+
+    #[test]
+    fn a_program_that_ran_too_long_is_ended() {
+        let name = format!("wf-git-timeout-{}", std::process::id());
+        let file = std::env::temp_dir().join(name);
+        let _ = std::fs::remove_file(&file);
+        let script = format!("sleep 1; echo late > '{}'", file.display());
+        let cmd = GitCommand {
+            args: vec!["-c".into(), script],
+            cwd: None,
+            cwd_repr: CwdRepr::Str,
+            env_remove: vec![],
+            env_set: vec![],
+            stdin: None,
+            timeout: Some(Timeout::Float(0.1)),
+        };
+        let ran = SystemGit::with_program("/bin/sh").run(&cmd);
+        assert_eq!(ran, Err(RunFailure::TimedOut));
+        std::thread::sleep(Duration::from_secs(2));
+        assert!(!file.exists());
     }
 
     #[test]
