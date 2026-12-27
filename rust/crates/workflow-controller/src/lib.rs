@@ -6,13 +6,17 @@
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
 
+mod build_record;
 pub mod buildinfo;
 pub mod checkpoint_claims;
+pub mod claude_build;
+mod console;
 pub mod conventional_commit;
 pub mod decision;
 pub mod errors;
 pub mod evidence;
 pub mod forge;
+pub mod functional_review;
 pub mod gitrepo;
 pub mod handoff;
 pub mod harness;
@@ -23,6 +27,7 @@ pub mod milestone_branch;
 pub mod parity_ops;
 pub mod pr_report;
 pub mod protocol;
+pub mod protocol_decision;
 pub mod protocol_schema;
 pub mod pytoml;
 pub mod release_notes;
@@ -33,6 +38,8 @@ pub mod review_rounds;
 pub mod route_select;
 pub mod routing;
 pub mod runtime;
+mod sandbox_probe;
+pub mod stand_in;
 pub mod target_state;
 pub mod version;
 pub mod workflow_contract;

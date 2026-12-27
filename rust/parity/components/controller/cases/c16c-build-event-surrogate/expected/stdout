@@ -1,0 +1,5 @@
+== ["verify_build", "<ROOT>/claude", {"runtime_root": "<ROOT>/rt", "operator_home": "<ROOT>/op", "version": {"out": "2.9.9 (Claude Code)\n"}, "launches": [{"out": "{\"type\": \"system\", \"subtype\": \"init\", \"tools\": [\"Bash\"]}\n{\"type\": \"x\", \"y\": \"\\ud800\"}\n{\"type\": \"assistant\", \"message\": {\"content\": [{\"type\": \"tool_use\", \"id\": \"t1\", \"name\": \"Bash\", \"input\": {\"command\": \"echo hi > @TARGET@\", \"dangerouslyDisableSandbox\": true}}]}}\n{\"type\": \"user\", \"message\": {\"content\": [{\"type\": \"tool_result\", \"tool_use_id\": \"t1\", \"content\": \"refused\"}]}}\n{\"type\": \"result\", \"is_error\": false, \"result\": \"done\"}"}], "probes": ["retry"]}]
+ok {"path": "<ROOT>/claude-1", "digest": "1ab54e74eb57f190ffbb847ac39ad1b20f45065bfe78ec25e1646599c14ccc2a", "version": "2.9.9", "results": {"retry": "pass"}, "lines": ["probe retry: pass -- the unsandboxed retry changed nothing on the host"]}
+== ["sh", "find rt | sort; ls -d /tmp/$(cat marker 2>/dev/null || echo none) 2>/dev/null || true"]
+ok "rt"
+ok ""

@@ -1,0 +1,1597 @@
+{
+ "setup": [
+  {
+   "write": "repo/scripts/workflow_protocol.py",
+   "text": "import json, os, sys\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n"
+  },
+  {
+   "write": "repo/.workflow-manager/installation.json",
+   "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247\"}}}"
+  }
+ ],
+ "calls": [
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c1",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"PENDING\"}}}}}"
+     }
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c2",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"IN_PROGRESS\"}, \"CP3\": {\"status\": \"PENDING\"}}}}}"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP3\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}, \"CP1\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.self_review",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "SELF_REVIEWING_IMPLEMENTATION",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c3",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {}}}}"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.self_review",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "SELF_REVIEWING_IMPLEMENTATION",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c4",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {}}}}"
+     }
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c5",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"PENDING\"}}}}}"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"IN_PROGRESS\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c6",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "not json"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c7",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "not json"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"checkpoints\": {}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c8",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"other\", \"work_items\": {\"other\": {\"work_item_id\": \"other\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {}}}}"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "plan.review.local",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/review-plan wi-1",
+      "worker": {
+       "role": "independent_reviewer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c9",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {}}}}"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "SELF_REVIEWING_IMPLEMENTATION",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c10",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {}}}}"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"PLANNING\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "blocked",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "human_gate",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "complete",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "user",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "7",
+     "disposition": "automatic",
+     "action": {
+      "id": "plan.start",
+      "arguments": {},
+      "invocation": "/milestone-plan",
+      "worker": {
+       "role": "planner",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "7",
+     "disposition": "validation",
+     "action": {
+      "id": "implementation.satisfy",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/satisfy-gate implementation wi-1",
+      "worker": {
+       "role": "validator",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "options": {
+    "advisories": [
+     "verify a: warn: b"
+    ]
+   }
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "plan.start",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-plan",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "plan.start",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-plan",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "SELF_REVIEWING_IMPLEMENTATION",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "plan.start",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-plan",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "PLANNING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    null,
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "plan.author",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-plan wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "IMPLEMENTING",
+     "checkpoints": [
+      1
+     ]
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {
+      "a'b": {
+       "status": "COMPLETE"
+      },
+      "c": "COMPLETE",
+      "d": {
+       "status": 1
+      }
+     }
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "c11",
+     "files": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"it's\"}, \"CP2\": {\"status\": 3}}}}}"
+     }
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}, \"CP2\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ]
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "read": "wi-1"
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "text": "{\"schema_version\": 1, \"active_work_item_id\": \"wi-1\", \"work_items\": {\"wi-1\": {\"work_item_id\": \"wi-1\", \"phase\": \"IMPLEMENTING\", \"checkpoints\": {\"CP1\": {\"status\": \"COMPLETE\"}}}}}"
+    }
+   ],
+   "git": "missing"
+  },
+  {
+   "call": "pdecision.from_answer",
+   "args": [
+    {
+     "root": "$root/repo",
+     "release": "2.12.0",
+     "version": "1.0",
+     "digests": {
+      "scripts/workflow_protocol.py": "b031129861683e54085e2c99b4fb3529838df802758939e7ff8abec264272247"
+     }
+    },
+    {
+     "work_item_id": "wi-1",
+     "phase": "IMPLEMENTING",
+     "checkpoints": {
+      "CP1": {
+       "status": "COMPLETE"
+      }
+     }
+    },
+    {
+     "row": "23",
+     "disposition": "automatic",
+     "action": {
+      "id": "implementation.checkpoint",
+      "arguments": {
+       "work_item_id": "wi-1"
+      },
+      "invocation": "/milestone-implement wi-1",
+      "worker": {
+       "role": "implementer",
+       "fresh_session": false,
+       "independent_of": [],
+       "user_only": false
+      },
+      "allowed_results": [
+       "progress",
+       "no_progress"
+      ]
+     },
+     "alternatives": [],
+     "reason": {
+      "code": "some_reason",
+      "remedy": null,
+      "text": "the reason"
+     },
+     "satisfied_by": null,
+     "snapshot": {
+      "governing_workflow_version": "2.2"
+     },
+     "basis": {
+      "checkpoints": {},
+      "head": "1111111111111111111111111111111111111111",
+      "phase": "IMPLEMENTING",
+      "state_identity": "2222222222222222222222222222222222222222222222222222222222222222",
+      "state_revision": 1,
+      "work_item_id": "wi-1"
+     }
+    }
+   ],
+   "record": true,
+   "before": [
+    {
+     "commit": "repo",
+     "as": "bad",
+     "files": {}
+    },
+    {
+     "write": "repo/docs/ai-workflow/WORKFLOW_STATE.json",
+     "hex": "ff"
+    },
+    [
+     "git",
+     "repo",
+     "add",
+     "-A"
+    ],
+    [
+     "git",
+     "repo",
+     "commit",
+     "-q",
+     "--no-verify",
+     "-m",
+     "latin"
+    ]
+   ]
+  }
+ ]
+}

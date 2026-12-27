@@ -13,7 +13,10 @@ mod git_isolation;
 mod interpreter;
 mod private_dir;
 
+pub(crate) use git_isolation::PINNED_CONFIG;
+
 use crate::gitrepo::target::program_for;
+pub(crate) use interpreter::first_python;
 use std::cell::OnceCell;
 use std::ffi::{OsStr, OsString};
 use std::os::unix::ffi::OsStrExt;

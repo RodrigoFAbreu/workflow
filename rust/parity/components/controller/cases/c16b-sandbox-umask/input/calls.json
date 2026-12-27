@@ -1,0 +1,18 @@
+{
+  "umask": "002",
+  "calls": [
+    ["sh", "git init -q -b main rp; cd rp; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"],
+    ["capture_candidate", "c", "$root/rp", "HEAD", "t\u00e9/x"],
+    ["sh", "true"],
+    ["build_sandbox", "b", "c", {"runtime_root": "$root/deep/r t/state", "job_id": "j\u00e9", "tmp_roots": ["$root/none", "/tmp"], "work_item_id": "w\u00e9", "operator_home": "/op/./x//", "account_file": "$root/deep/../acc", "python": "python3", "package_parent": "$root/p k'g/."}],
+    ["sh", "find deep \\( -name .git -o -name '*.git' \\) -prune -printf '%M %p\\n' -o -printf '%M %p %l\\n' 2>&1 | LC_ALL=C sort"],
+    ["sh", "cd 'deep/r t/state/functional'/*; cat settings.json bin/ssh; git -C clone status --porcelain -b"],
+    ["check_bound", "b"],
+    ["build_sandbox", "b", "c", {"runtime_root": "$root/deep/r t/state", "job_id": "j\u00e9"}],
+    ["kept_sandboxes", "$root/deep/r t/state", "w\u00e9"],
+    ["sweep_kept", "$root/deep/r t/state", "w\u00e9"],
+    ["sh", "find deep \\( -name .git -o -name '*.git' \\) -prune -printf '%M %p\\n' -o -printf '%M %p %l\\n' 2>&1 | LC_ALL=C sort"],
+    ["build_sandbox", "b", "c", {"runtime_root": "$root/deep/r t/state", "job_id": "j\u00e9", "tmp_roots": ["/tmp"]}],
+    ["remove_sandbox", "$root/deep/r t/state", "j\u00e9"]
+  ]
+}

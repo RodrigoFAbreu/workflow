@@ -1,0 +1,199 @@
+== ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "<ROOT>/repo", "HEAD", "main"]
+ok {"head": "HEAD", "branch": "main", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["sh", "git init -q -b main one; cd one; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; printf '*.txt text eol=crlf\\n' > .gitattributes; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "one", "<ROOT>/one", "HEAD", "main"]
+ok {"head": "HEAD", "branch": "main", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitattributes", "100644", 20, "f7dbdf6de7d9b6b2ca39cec372872982331eb9af71ac616332bca7f19b6cdb8a", "c61b241eb497eb431df825841e808503145600e1", null], [".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_sandbox", "b", "one", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the fresh clone does not match the manifest (a checkout conversion?): differs: src/data.txt", "evidence": {"cause": "clone_mismatch", "differences": ["differs: src/data.txt"]}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["sh", "git init -q -b main many; cd many; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do echo x > f$i.txt; done; printf '*.txt text eol=crlf\\n' > .gitattributes; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "many", "<ROOT>/many", "HEAD"]
+ok {"head": "HEAD", "branch": "functional-test", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitattributes", "100644", 20, "f7dbdf6de7d9b6b2ca39cec372872982331eb9af71ac616332bca7f19b6cdb8a", "c61b241eb497eb431df825841e808503145600e1", null], [".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["f1.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f10.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f11.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f12.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f2.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f3.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f4.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f5.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f6.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f7.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f8.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["f9.txt", "100644", 2, "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac", "587be6b4c3f93f93c489c0111bba5596147a26cb", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_sandbox", "b", "many", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the fresh clone does not match the manifest (a checkout conversion?): differs: f1.txt", "evidence": {"cause": "clone_mismatch", "differences": ["differs: f1.txt", "differs: f10.txt", "differs: f11.txt", "differs: f12.txt", "differs: f2.txt", "differs: f3.txt", "differs: f4.txt", "differs: f5.txt", "differs: f6.txt", "differs: f7.txt"]}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["sh", "mkdir -p rt/functional/job-1; echo mine > rt/functional/job-1/keep"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox <ROOT>/rt/functional/job-1 already exists", "evidence": {"cause": "enforcement"}}
+== ["sh", "cat rt/functional/job-1/keep; rm -r rt/functional; ln -s ../../away rt/functional; true"]
+ok "mine"
+ok ""
+== ["sh", "rm rt/functional; ln -s ../away rt/functional"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/functional/job-1 -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/functional/job-1", "root": "<ROOT>/rt"}}
+== ["sh", "ls away; rm rt/functional; echo > rt/functional"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/rt/functional/job-1'"
+== ["sh", "rm rt/functional; mkdir rt/functional; ln -s none rt/functional/job-1"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/rt/functional/job-1'"
+== ["sh", "rm rt/functional/job-1; ln -s ../../away rt/functional/job-1"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/functional/job-1 -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/functional/job-1", "root": "<ROOT>/rt"}}
+== ["sh", "rm rt/functional/job-1; ls away"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "../job"}]
+ok {"base": "<ROOT>/rt/functional/../job", "writable": ["build"], "writable_links": [["build", "<ROOT>/rt/functional/../job/writable/build"]], "refused": [["*.pyc", "a glob"]], "refs": [["HEAD", "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/remotes/origin/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"]], "git_state": ["HEAD", "config", "index"], "scratch_dirs": ["<ROOT>/rt/functional/../job/home", "/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/../job/fake-logs", "<ROOT>/rt/functional/../job/origin.git"], "read_denies": ["<ROOT>/rt/functional/../job/claude-home/.credentials.json", "<ROOT>/rt/job/claude-home/.credentials.json", "<ROOT>/rt/functional/../job/claude-home/.claude.json", "<ROOT>/rt/job/claude-home/.claude.json", "<ROOT>/rt/functional/../job/claude-home/backups", "<ROOT>/rt/job/claude-home/backups", "/op/.claude", "/op/.claude.json"], "claude_home": "<ROOT>/rt/functional/../job/claude-home", "settings_path": "<ROOT>/rt/functional/../job/settings.json", "settings": {"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": true, "excludedCommands": [], "filesystem": {"allowWrite": ["<ROOT>/rt/functional/../job/out", "<ROOT>/rt/functional/../job/home", "/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/../job/fake-logs", "<ROOT>/rt/functional/../job/origin.git", "<ROOT>/rt/functional/../job/writable/build"], "denyWrite": ["<ROOT>/rt/functional/../job/clone", "<ROOT>/rt/functional/../job/clone/.git"], "denyRead": ["<ROOT>/rt/functional/../job/claude-home/.credentials.json", "<ROOT>/rt/job/claude-home/.credentials.json", "<ROOT>/rt/functional/../job/claude-home/.claude.json", "<ROOT>/rt/job/claude-home/.claude.json", "<ROOT>/rt/functional/../job/claude-home/backups", "<ROOT>/rt/job/claude-home/backups", "/op/.claude", "/op/.claude.json"]}, "network": {"allowedDomains": [], "allowUnixSockets": []}}}, "environment": [["GIT_ALLOW_PROTOCOL", "file"], ["GIT_SSH_COMMAND", "false"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/rt/functional/../job/home"], ["PATH", "<ROOT>/rt/functional/../job/bin:/usr/local/bin:/usr/bin:/bin"], ["PYTHONDONTWRITEBYTECODE", "1"], ["TMPDIR", "/tmp/wcf-<RANDOM>"], ["XDG_CACHE_HOME", "<ROOT>/rt/functional/../job/<HOME>/.cache"], ["XDG_CONFIG_HOME", "<ROOT>/rt/functional/../job/<HOME>/.config"], ["XDG_DATA_HOME", "<ROOT>/rt/functional/../job/<HOME>/.local/share"], ["XDG_STATE_HOME", "<ROOT>/rt/functional/../job/<HOME>/.local/state"]]}
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "../../job"}]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/rt/functional/../../job -- it is outside the permitted root <ROOT>/rt", "evidence": {"path": "<ROOT>/rt/functional/../../job", "root": "<ROOT>/rt"}}
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": ""}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox <ROOT>/rt/functional already exists", "evidence": {"cause": "enforcement"}}
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "."}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox <ROOT>/rt/functional already exists", "evidence": {"cause": "enforcement"}}
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "a/b"}]
+ok {"base": "<ROOT>/rt/functional/a/b", "writable": ["build"], "writable_links": [["build", "<ROOT>/rt/functional/a/b/writable/build"]], "refused": [["*.pyc", "a glob"]], "refs": [["HEAD", "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/remotes/origin/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"]], "git_state": ["HEAD", "config", "index"], "scratch_dirs": ["<ROOT>/rt/functional/a/b/home", "/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/a/b/fake-logs", "<ROOT>/rt/functional/a/b/origin.git"], "read_denies": ["<ROOT>/rt/functional/a/b/claude-home/.credentials.json", "<ROOT>/rt/functional/a/b/claude-home/.claude.json", "<ROOT>/rt/functional/a/b/claude-home/backups", "/op/.claude", "/op/.claude.json"], "claude_home": "<ROOT>/rt/functional/a/b/claude-home", "settings_path": "<ROOT>/rt/functional/a/b/settings.json", "settings": {"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": true, "excludedCommands": [], "filesystem": {"allowWrite": ["<ROOT>/rt/functional/a/b/out", "<ROOT>/rt/functional/a/b/home", "/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/a/b/fake-logs", "<ROOT>/rt/functional/a/b/origin.git", "<ROOT>/rt/functional/a/b/writable/build"], "denyWrite": ["<ROOT>/rt/functional/a/b/clone", "<ROOT>/rt/functional/a/b/clone/.git"], "denyRead": ["<ROOT>/rt/functional/a/b/claude-home/.credentials.json", "<ROOT>/rt/functional/a/b/claude-home/.claude.json", "<ROOT>/rt/functional/a/b/claude-home/backups", "/op/.claude", "/op/.claude.json"]}, "network": {"allowedDomains": [], "allowUnixSockets": []}}}, "environment": [["GIT_ALLOW_PROTOCOL", "file"], ["GIT_SSH_COMMAND", "false"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/rt/functional/a/b/home"], ["PATH", "<ROOT>/rt/functional/a/b/bin:/usr/local/bin:/usr/bin:/bin"], ["PYTHONDONTWRITEBYTECODE", "1"], ["TMPDIR", "/tmp/wcf-<RANDOM>"], ["XDG_CACHE_HOME", "<ROOT>/rt/functional/a/b/<HOME>/.cache"], ["XDG_CONFIG_HOME", "<ROOT>/rt/functional/a/b/<HOME>/.config"], ["XDG_DATA_HOME", "<ROOT>/rt/functional/a/b/<HOME>/.local/share"], ["XDG_STATE_HOME", "<ROOT>/rt/functional/a/b/<HOME>/.local/state"]]}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok "job"
+ok ""
+ok "rt/functional:"
+ok "a"
+ok ""
+== ["remove_short_tmp", "<ROOT>/rt/job"]
+ok "done"
+== ["remove_short_tmp", "<ROOT>/rt/functional/a/b"]
+ok "done"
+== ["sh", "rm -rf rt; mkdir -p rt/functional"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/none", "job_id": "job-1"}]
+ok {"base": "<ROOT>/none/functional/job-1", "writable": ["build"], "writable_links": [["build", "<ROOT>/none/functional/job-1/writable/build"]], "refused": [["*.pyc", "a glob"]], "refs": [["HEAD", "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/remotes/origin/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"]], "git_state": ["HEAD", "config", "index"], "scratch_dirs": ["<ROOT>/none/functional/job-1/home", "/tmp/wcf-<RANDOM>", "<ROOT>/none/functional/job-1/fake-logs", "<ROOT>/none/functional/job-1/origin.git"], "read_denies": ["<ROOT>/none/functional/job-1/claude-home/.credentials.json", "<ROOT>/none/functional/job-1/claude-home/.claude.json", "<ROOT>/none/functional/job-1/claude-home/backups", "/op/.claude", "/op/.claude.json"], "claude_home": "<ROOT>/none/functional/job-1/claude-home", "settings_path": "<ROOT>/none/functional/job-1/settings.json", "settings": {"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": true, "excludedCommands": [], "filesystem": {"allowWrite": ["<ROOT>/none/functional/job-1/out", "<ROOT>/none/functional/job-1/home", "/tmp/wcf-<RANDOM>", "<ROOT>/none/functional/job-1/fake-logs", "<ROOT>/none/functional/job-1/origin.git", "<ROOT>/none/functional/job-1/writable/build"], "denyWrite": ["<ROOT>/none/functional/job-1/clone", "<ROOT>/none/functional/job-1/clone/.git"], "denyRead": ["<ROOT>/none/functional/job-1/claude-home/.credentials.json", "<ROOT>/none/functional/job-1/claude-home/.claude.json", "<ROOT>/none/functional/job-1/claude-home/backups", "/op/.claude", "/op/.claude.json"]}, "network": {"allowedDomains": [], "allowUnixSockets": []}}}, "environment": [["GIT_ALLOW_PROTOCOL", "file"], ["GIT_SSH_COMMAND", "false"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/none/functional/job-1/home"], ["PATH", "<ROOT>/none/functional/job-1/bin:/usr/local/bin:/usr/bin:/bin"], ["PYTHONDONTWRITEBYTECODE", "1"], ["TMPDIR", "/tmp/wcf-<RANDOM>"], ["XDG_CACHE_HOME", "<ROOT>/none/functional/job-1/<HOME>/.cache"], ["XDG_CONFIG_HOME", "<ROOT>/none/functional/job-1/<HOME>/.config"], ["XDG_DATA_HOME", "<ROOT>/none/functional/job-1/<HOME>/.local/share"], ["XDG_STATE_HOME", "<ROOT>/none/functional/job-1/<HOME>/.local/state"]]}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["remove_short_tmp", "<ROOT>/none/functional/job-1"]
+ok "done"
+== ["sh", "ls none; rm -rf none"]
+ok "functional"
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/file", "job_id": "job-1"}]
+raised "NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/file/functional/job-1'"
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1", "tmp_roots": []}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "no short folder for the tester's TMPDIR: Claude's bridge sockets need a path of at most 107 bytes ()", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["sh", "mkdir rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1", "tmp_roots": ["<ROOT>/none", "<ROOT>/file", "<ROOT>/rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"]}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "no short folder for the tester's TMPDIR: Claude's bridge sockets need a path of at most 107 bytes (<ROOT>/none: No such file or directory; <ROOT>/file: Not a directory; <ROOT>/rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr: a socket path would be <N> bytes)", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["sh", "ls -A rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1", "operator_home": "<ROOT>/rt"}]
+raised "ValueError: the write allowance <ROOT>/rt/functional/job-1/out equals or lies below the denied path <ROOT>/rt"
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1", "account_file": "<ROOT>"}]
+raised "ValueError: the write allowance <ROOT>/rt/functional/job-1/out equals or lies below the denied path <ROOT>"
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1", "operator_home": "<ROOT>/rt/functional/job-1/out"}]
+raised "ValueError: the write allowance <ROOT>/rt/functional/job-1/out equals or lies below the denied path <ROOT>/rt/functional/job-1/out"
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["capture_candidate", "x", "<ROOT>/repo", "HEAD", "a..b"]
+ok {"head": "HEAD", "branch": "a..b", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_sandbox", "b", "x", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git checkout -q -B` failed for the sandbox: fatal: 'a..b' is not a valid branch name", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["capture_candidate", "x", "<ROOT>/repo", "HEAD", "-q"]
+ok {"head": "HEAD", "branch": "-q", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_sandbox", "b", "x", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git checkout -q -B` failed for the sandbox: fatal: '-q' is not a valid branch name", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["capture_candidate", "x", "<ROOT>/repo", "HEAD", ""]
+ok {"head": "HEAD", "branch": "functional-test", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_sandbox", "b", "x", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+ok {"base": "<ROOT>/rt/functional/job-1", "writable": ["build"], "writable_links": [["build", "<ROOT>/rt/functional/job-1/writable/build"]], "refused": [["*.pyc", "a glob"]], "refs": [["HEAD", "760f0d5e6b6f625e45604c333b7ee8f5398410145445550fa6c8f581e841a9a0"], ["packed-refs", "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"], ["refs/heads/functional-test", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/heads/main", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"], ["refs/remotes/origin/functional-test", "6984f7367300a40eff965fcba97e2f0307dd448513765982f0912988b45bbc90"]], "git_state": ["HEAD", "config", "index"], "scratch_dirs": ["<ROOT>/rt/functional/job-1/home", "/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/job-1/fake-logs", "<ROOT>/rt/functional/job-1/origin.git"], "read_denies": ["<ROOT>/rt/functional/job-1/claude-home/.credentials.json", "<ROOT>/rt/functional/job-1/claude-home/.claude.json", "<ROOT>/rt/functional/job-1/claude-home/backups", "/op/.claude", "/op/.claude.json"], "claude_home": "<ROOT>/rt/functional/job-1/claude-home", "settings_path": "<ROOT>/rt/functional/job-1/settings.json", "settings": {"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": true, "excludedCommands": [], "filesystem": {"allowWrite": ["<ROOT>/rt/functional/job-1/out", "<ROOT>/rt/functional/job-1/home", "/tmp/wcf-<RANDOM>", "<ROOT>/rt/functional/job-1/fake-logs", "<ROOT>/rt/functional/job-1/origin.git", "<ROOT>/rt/functional/job-1/writable/build"], "denyWrite": ["<ROOT>/rt/functional/job-1/clone", "<ROOT>/rt/functional/job-1/clone/.git"], "denyRead": ["<ROOT>/rt/functional/job-1/claude-home/.credentials.json", "<ROOT>/rt/functional/job-1/claude-home/.claude.json", "<ROOT>/rt/functional/job-1/claude-home/backups", "/op/.claude", "/op/.claude.json"]}, "network": {"allowedDomains": [], "allowUnixSockets": []}}}, "environment": [["GIT_ALLOW_PROTOCOL", "file"], ["GIT_SSH_COMMAND", "false"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/rt/functional/job-1/home"], ["PATH", "<ROOT>/rt/functional/job-1/bin:/usr/local/bin:/usr/bin:/bin"], ["PYTHONDONTWRITEBYTECODE", "1"], ["TMPDIR", "/tmp/wcf-<RANDOM>"], ["XDG_CACHE_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.cache"], ["XDG_CONFIG_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.config"], ["XDG_DATA_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.local/share"], ["XDG_STATE_HOME", "<ROOT>/rt/functional/job-1/<HOME>/.local/state"]]}
+== ["sh", "git -C rt/functional/job-1/clone status -sb"]
+ok "## functional-test...origin/functional-test"
+ok ""
+== ["remove_sandbox", "<ROOT>/rt", "job-1"]
+ok "removed"
+== ["capture_candidate", "x", "<ROOT>/repo", "HEAD", "HEAD"]
+ok {"head": "HEAD", "branch": "HEAD", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_sandbox", "b", "x", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git checkout -q -B` failed for the sandbox: fatal: 'HEAD' is not a valid branch name", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["sh", "chmod 555 rt/functional"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+raised "PermissionError: [Errno 13] Permission denied: '<ROOT>/rt/functional/job-1'"
+== ["sh", "chmod 755 rt/functional; mv repo gone"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git clone -q --no-hardlinks` failed for the sandbox: fatal: repository '<ROOT>/repo' does not exist", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["sh", "rm -rf gone/.git/objects; mv gone repo"]
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "`git clone -q --no-hardlinks` failed for the sandbox: fatal: repository '<ROOT>/repo' does not exist", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""

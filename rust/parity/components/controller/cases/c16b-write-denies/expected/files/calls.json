@@ -1,0 +1,42 @@
+{
+  "files": [
+    {"dir": "clone"},
+    {"dir": "clone/nested"},
+    {"dir": "outside"},
+    {"link": "outside/alias", "to": "../clone"},
+    {"link": "outside/bridge", "to": "../clone/nested"},
+    {"link": "outside/loop", "to": "loop"},
+    {"link": "denial-alias", "to": "clone"}
+  ],
+  "calls": [
+    ["assert_writes_not_below_denies", [], ["/a"], []],
+    ["assert_writes_not_below_denies", ["/a"], [], []],
+    ["assert_writes_not_below_denies", ["/a/b"], ["/a"], []],
+    ["assert_writes_not_below_denies", ["/a"], ["/a"], []],
+    ["assert_writes_not_below_denies", ["/ab"], ["/a"], ["/b"]],
+    ["assert_writes_not_below_denies", ["/a/b"], [], ["/a"]],
+    ["assert_writes_not_below_denies", ["/x", "/a/b"], ["/c"], ["/a"]],
+    ["assert_writes_not_below_denies", ["/a//b/./c/"], ["//a", "/a/b/"], []],
+    ["assert_writes_not_below_denies", ["//a/b"], ["/a"], []],
+    ["assert_writes_not_below_denies", ["//a/b"], ["//a"], []],
+    ["assert_writes_not_below_denies", ["///a/b"], ["/a"], []],
+    ["assert_writes_not_below_denies", ["/a/../b"], ["/a"], []],
+    ["assert_writes_not_below_denies", ["/b/../a/c"], ["/a"], []],
+    ["assert_writes_not_below_denies", ["/a"], ["/"], []],
+    ["assert_writes_not_below_denies", ["//a"], ["/"], []],
+    ["assert_writes_not_below_denies", ["/a"], ["/a/b"], []],
+    ["assert_writes_not_below_denies", ["$root/outside/alias/build"], ["$root/clone"], []],
+    ["assert_writes_not_below_denies", ["$root/outside/bridge/../build"], ["$root/clone"], []],
+    ["assert_writes_not_below_denies", ["$root/outside/bridge"], ["$root/clone"], []],
+    ["assert_writes_not_below_denies", ["$root/clone/build"], ["$root/denial-alias"], []],
+    ["assert_writes_not_below_denies", ["$root/outside/plain"], ["$root/clone"], []],
+    ["assert_writes_not_below_denies", ["$root/outside/loop/x"], ["$root/clone", "$root/outside/loop"], []],
+    ["assert_writes_not_below_denies", ["clone/x"], ["$root/clone"], []],
+    ["assert_writes_not_below_denies", [""], ["."], []],
+    ["assert_writes_not_below_denies", ["outside"], ["clone"], []],
+    ["assert_writes_not_below_denies", ["/a\u0000/b"], ["/a"], []],
+    ["assert_writes_not_below_denies", ["/a/b"], ["/a", "/z\u0000"], []],
+    ["assert_writes_not_below_denies", [{"hex": "2f61ff2f62"}], [{"hex": "2f61ff"}], []],
+    ["assert_writes_not_below_denies", [{"hex": "2f61ff2f62"}], [{"hex": "2f61fe"}], []]
+  ]
+}

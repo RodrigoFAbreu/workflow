@@ -2,15 +2,20 @@
 //! Python call and returning what `py_call.py` prints for it
 //! (`rust/parity/components/controller/README.md`).
 
+mod build;
 mod client;
 mod contract;
 mod decision;
 mod evidence;
 mod forge;
+mod functional;
+mod functional_run;
 mod gitops;
+mod host;
 mod identity;
 mod managed;
 mod milestone_branch;
+mod pdecision;
 mod policy;
 mod release_txn;
 mod review_recorder;
@@ -51,6 +56,9 @@ const GROUPS: &[&[(&str, Op)]] = &[
     evidence::OPS,
     managed::OPS,
     target::OPS,
+    pdecision::OPS,
+    functional::OPS,
+    functional_run::OPS,
 ];
 
 fn ops() -> impl Iterator<Item = &'static (&'static str, Op)> {

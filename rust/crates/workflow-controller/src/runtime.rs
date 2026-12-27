@@ -12,17 +12,19 @@
 //!    link it into place; the temporary name is removed on every path out.
 //!
 //! The functions that must not follow a link at all skip step 3 and open with `O_NOFOLLOW`; what
-//! they check, they check on the open descriptor. All of this is by path, as in Python: a process
-//! of the same user that swaps a directory between two steps is not kept out by either.
+//! they check, they check on the open descriptor. All of this is by path, as in Python.
 
 use std::ffi::{OsStr, OsString};
-use std::fs::{DirBuilder, File, OpenOptions, Permissions};
+use std::fs::{DirBuilder, File, OpenOptions, Permissions, TryLockError};
 use std::io::{self, Read, Write};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use std::thread;
+use std::time::Duration;
+use workflow_core::entropy;
 use workflow_core::errors::WorkflowError;
 use workflow_core::git::{subprocess_run, GitEnv, GitError, SubprocessCall};
 use workflow_core::pyfmt::conv::refuse_nul_path;
@@ -32,6 +34,7 @@ use workflow_core::pyfmt::os::{
     unlink_missing_ok, O_NOFOLLOW,
 };
 use workflow_core::pyfmt::{py_repr_code_points, py_repr_str};
+use workflow_core::sys_access::{effective_user_id, group_of, interrupt_flag};
 
 use crate::errors::{ControllerError, ErrorKind};
 use crate::gitrepo::subprocess::HostGit;
@@ -166,12 +169,9 @@ fn token_hex_8() -> Result<String, WorkflowError> {
 }
 
 /// `secrets.token_hex(bytes)`.
-pub(crate) fn random_hex(bytes: usize) -> Result<String, WorkflowError> {
-    let source = Path::new("/dev/urandom");
+pub fn random_hex(bytes: usize) -> Result<String, WorkflowError> {
     let mut raw = vec![0u8; bytes];
-    File::open(source)
-        .and_then(|mut file| file.read_exact(&mut raw))
-        .map_err(at(source))?;
+    entropy::random_bytes(&mut raw).map_err(|error| oserror(&error, None, None))?;
     Ok(raw.iter().map(|b| format!("{b:02x}")).collect())
 }
 
@@ -185,46 +185,15 @@ pub(crate) fn fix_token(token: &str) {
     FIXED_TOKEN.with(|t| *t.borrow_mut() = Some(token.to_owned()));
 }
 
-/// A field of `/proc/thread-self/status`: the kernel's own view of this thread, which is the
-/// standard library's only way to an id that `getpgrp` and `geteuid` return.
-fn status_field(name: &str, index: impl Fn(&[&str]) -> Option<usize>) -> io::Result<String> {
-    let status = std::fs::read("/proc/thread-self/status")?;
-    let status = String::from_utf8_lossy(&status);
-    let fields: Vec<&str> = status
-        .lines()
-        .find_map(|line| line.strip_prefix(name)?.strip_prefix(':'))
-        .map(|rest| rest.split_ascii_whitespace().collect())
-        .unwrap_or_default();
-    index(&fields)
-        .and_then(|i| fields.get(i))
-        .map(|field| (*field).to_owned())
-        .ok_or_else(|| io::Error::other(format!("/proc/thread-self/status has no {name}")))
-}
-
-/// `os.getpgrp()`, as decimal text. `NSpgid` lists the group's id in each nested pid namespace;
-/// the last is the caller's own, which `getpgrp` returns, whichever namespace mounted `/proc`.
-fn getpgrp() -> io::Result<String> {
-    status_field("NSpgid", |ids| ids.len().checked_sub(1))
-}
-
-/// `os.geteuid()`: the second id of `Uid:` (real, effective, saved, filesystem).
-fn geteuid() -> io::Result<u32> {
-    let id = status_field("Uid", |_| Some(1))?;
-    id.parse().map_err(io::Error::other)
-}
-
 /// Whether `pgid` may be handed to `killpg` with a signal. Group 1 stands for every process of the
 /// user, group 0 is the caller's own, and a negative id is not a group; so only an integer above 1
 /// that is not this process's own group is a worker group.
-///
-/// When the own group cannot be read (no `/proc`), the answer is `false`: no signal is sent.
-/// Python's `getpgrp` cannot fail.
 pub fn signalable_group(pgid: &Value) -> bool {
     let Value::Int(digits) = pgid else {
         return false; // `bool` is a variant of its own
     };
     let above_one = !digits.starts_with('-') && digits != "0" && digits != "1";
-    above_one && getpgrp().is_ok_and(|own| own != *digits)
+    above_one && group_of(0).is_ok_and(|own| own.to_string() != *digits)
 }
 
 /// Whether `path` is inside a Git working tree, by asking Git.
@@ -655,7 +624,7 @@ fn best_effort(runtime_root: &Path, rel_path: &Path, written: Result<PathBuf>) -
     if !BEST_EFFORT_WARNED.swap(true, Ordering::Relaxed) {
         let path = path_text(&py_join(runtime_root, rel_path));
         let line = format!("workflow-controller: warning: could not write {path}: {e}\n");
-        let _ = io::stderr().write_all(line.as_bytes());
+        let _ = crate::console::Stderr.write_all(line.as_bytes());
     }
     false
 }
@@ -736,18 +705,29 @@ impl HeldLock {
         &self.path
     }
 
-    /// `fcntl.flock(fd, LOCK_EX)`: `File::lock` is `flock(2)` on Linux, so this excludes a Python
-    /// Controller too. Blocks, and carries on after a signal.
+    /// `fcntl.flock(fd, LOCK_EX)`: it excludes a Python Controller too. A Ctrl-C ends the wait of the
+    /// main thread with Python's exception for it. The attempts are repeated, because a signal that
+    /// comes just before a call that blocks would not end that call.
     fn take(file: File, path: PathBuf) -> Result<Self> {
+        let is_main = thread::current().name() == Some("main");
         loop {
-            match file.lock() {
-                Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
-                Err(e) => return Err(on_fd(e).into()),
+            match file.try_lock() {
                 Ok(()) => return Ok(HeldLock { path, _file: file }),
+                Err(TryLockError::Error(e)) if e.kind() == io::ErrorKind::Interrupted => {}
+                Err(TryLockError::Error(e)) => return Err(on_fd(e).into()),
+                Err(TryLockError::WouldBlock) => {
+                    if is_main && interrupt_flag().swap(false, Ordering::SeqCst) {
+                        return Err(WorkflowError::builtin("KeyboardInterrupt", "").into());
+                    }
+                    thread::sleep(LOCK_PAUSE);
+                }
             }
         }
     }
 }
+
+/// The pause between two attempts for a lock.
+const LOCK_PAUSE: Duration = Duration::from_millis(20);
 
 /// Hold the lock of the shared usage record for a whole read-modify-write.
 pub fn usage_lock(runtime_root: &Path) -> Result<HeldLock> {
@@ -1053,8 +1033,7 @@ pub fn read_owned_file(path: &Path) -> Result<Vec<u8>> {
     if !info.is_file() {
         return refuse("is not a regular file");
     }
-    // Not to know the effective user is an error here; Python's `geteuid` cannot fail.
-    if info.uid() != geteuid().map_err(|e| WorkflowError::builtin("OSError", e.to_string()))? {
+    if info.uid() != effective_user_id() {
         return refuse("is owned by another user");
     }
     if info.mode() & 0o022 != 0 {

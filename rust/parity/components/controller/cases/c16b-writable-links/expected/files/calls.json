@@ -1,0 +1,31 @@
+{
+  "files": [
+    {"dir": "clone/.git/info"},
+    {"write": "clone/taken", "text": ""},
+    {"write": "clone/.git/info/exclude", "text": "# old"},
+    {"dir": "bare/.git"},
+    {"dir": "w/there"},
+    {"write": "w/file", "text": ""},
+    {"dir": "out"},
+    {"dir": "away/.git"},
+    {"link": "away/.git/info", "to": "/tmp"}
+  ],
+  "calls": [
+    ["make_writable_links", "$root/clone", "$root/w", ["build", "there"]],
+    ["make_writable_links", "clone", "w", ["rel"]],
+    ["make_writable_links", "$root/clone", "$root/w", ["new", "taken", "never"]],
+    ["make_writable_links", "$root/clone", "$root/w", ["file"]],
+    ["make_writable_links", "$root/none", "$root/w", ["other"]],
+    ["make_writable_links", "$root/clone", "$root/w", []],
+    ["make_writable_links", "$root/clone", "$root/deep/er", ["a/b"]],
+    ["exclude_writable_links", "$root", "clone/.git", ["build", "there"]],
+    ["exclude_writable_links", "$root", "clone/.git", ["caf\u00e9"]],
+    ["exclude_writable_links", "$root", "clone/.git", []],
+    ["exclude_writable_links", "$root", "bare/.git", ["x"]],
+    ["exclude_writable_links", "$root", "bare/none", []],
+    ["exclude_writable_links", "$root", "../out", ["x"]],
+    ["exclude_writable_links", "$root", "away/.git", ["x"]],
+    ["sh", "cat clone/.git/info/exclude bare/.git/info/exclude"],
+    ["sh", "rm -f out/x; find . -mindepth 1 -printf '%p %y %m %l\\n' | sort"]
+  ]
+}

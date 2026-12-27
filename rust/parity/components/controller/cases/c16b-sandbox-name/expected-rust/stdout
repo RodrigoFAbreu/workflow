@@ -1,0 +1,32 @@
+== ["sh", "git init -q -b main repo; cd repo; mkdir -p docs src; printf '# M\\n\\n## Functional review checklist\\n\\n| # | Do | Expect |\\n| --- | --- | --- |\\n| A | run | hello |\\n| B | read | one |\\n\\n## Notes\\n' > docs/ACTIVE_MILESTONE.md; printf 'print(1)\\n' > src/app.py; printf 'one\\n' > src/data.txt; printf 'build/\\n*.pyc\\n' > .gitignore; printf '#!/bin/sh\\n' > tool.sh; chmod 755 tool.sh; ln -s src link; git add -A; git commit -q -m one"]
+ok ""
+== ["capture_candidate", "c", "<ROOT>/repo", "HEAD", "main"]
+ok {"head": "HEAD", "branch": "main", "root_gitignore": "build/\n*.pyc\n", "checklist_blob": "d39ec93efd04bc8e06c9537eab1ccd1b65892839", "manifest": [[".gitignore", "100644", 13, "c4defaf9d9e5691c11504de5deb21e6bf26ae233dcd82877c6c326f483620871", "b92d66299da73b0469424fb704da6e59b27e038c", null], ["docs/ACTIVE_MILESTONE.md", "100644", 126, "6535600ca6a9567b71dd41c32e6bda80f801ccfd59207e2bd4a342ca1db4d8c0", "d39ec93efd04bc8e06c9537eab1ccd1b65892839", null], ["link", "120000", 3, "25a6634263c1b1f6fc4697a04e2b9904ea4b042a89af59dc93ec1f5d44848a26", "e8310385c56dc4bbe379f43400f3181f6a59f260", "src"], ["src/app.py", "100644", 9, "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213", "b917a726c93f902e43291d9009d6488385133b67", null], ["src/data.txt", "100644", 4, "2c8b08da5ce60398e1f19af0e5dccc744df274b826abe585eaba68c525434806", "5626abf0f72e58d7a153368ba57db4c673c0e171", null], ["tool.sh", "100755", 10, "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf", "1a2485251c33a70432394c93fb89330ef214bfc9", null]]}
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1", "python": {"hex": "2f70ff"}}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox cannot name the path /p\\udcff, which is not UTF-8", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1", "package_parent": {"hex": "2f70ff"}}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox cannot name the path /p\\udcff, which is not UTF-8", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["build_sandbox", "b", "c", {"runtime_root": "<ROOT>/rt", "job_id": "job-1", "operator_home": {"hex": "2f70ff"}}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox cannot name the path /p\\udcff, which is not UTF-8", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A rt rt/functional 2>&1; true"]
+ok "rt:"
+ok "functional"
+ok ""
+ok "rt/functional:"
+ok ""
+== ["remove_short_tmp", "<ROOT>/rt/functional/job-1"]
+ok "done"
+== ["launcher_script", "gh", "python3", "/p", {"hex": "2f6cff"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox cannot name the path /l\\udcff, which is not UTF-8", "evidence": {"cause": "enforcement"}}

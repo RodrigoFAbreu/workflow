@@ -1,0 +1,69 @@
+== ["make_writable_links", "<ROOT>/clone", "<ROOT>/w", ["build", "there"]]
+ok null
+== ["make_writable_links", "clone", "w", ["rel"]]
+ok null
+== ["make_writable_links", "<ROOT>/clone", "<ROOT>/w", ["new", "taken", "never"]]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/w/taken' -> '<ROOT>/clone/taken'"
+== ["make_writable_links", "<ROOT>/clone", "<ROOT>/w", ["file"]]
+raised "FileExistsError: [Errno 17] File exists: '<ROOT>/w/file'"
+== ["make_writable_links", "<ROOT>/none", "<ROOT>/w", ["other"]]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/w/other' -> '<ROOT>/none/other'"
+== ["make_writable_links", "<ROOT>/clone", "<ROOT>/w", []]
+ok null
+== ["make_writable_links", "<ROOT>/clone", "<ROOT>/deep/er", ["a/b"]]
+raised "FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/deep/er/a/b' -> '<ROOT>/clone/a/b'"
+== ["exclude_writable_links", "<ROOT>", "clone/.git", ["build", "there"]]
+ok null
+== ["exclude_writable_links", "<ROOT>", "clone/.git", ["caf\u00e9"]]
+ok null
+== ["exclude_writable_links", "<ROOT>", "clone/.git", []]
+ok null
+== ["exclude_writable_links", "<ROOT>", "bare/.git", ["x"]]
+ok null
+== ["exclude_writable_links", "<ROOT>", "bare/none", []]
+ok null
+== ["exclude_writable_links", "<ROOT>", "../out", ["x"]]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/../out/info/exclude -- it is outside the permitted root <ROOT>", "evidence": {"path": "<ROOT>/../out/info/exclude", "root": "<ROOT>"}}
+== ["exclude_writable_links", "<ROOT>", "away/.git", ["x"]]
+refused {"class": "RuntimeContainmentError", "code": "RUNTIME_CONTAINMENT_VIOLATION", "message": "refusing to write <ROOT>/away/.git/info/exclude -- it is outside the permitted root <ROOT>", "evidence": {"path": "<ROOT>/away/.git/info/exclude", "root": "<ROOT>"}}
+== ["sh", "cat clone/.git/info/exclude bare/.git/info/exclude"]
+ok "# old"
+ok "/build"
+ok "/there"
+ok "/caf\u00e9"
+ok "/x"
+ok ""
+== ["sh", "rm -f out/x; find . -mindepth 1 -printf '%p %y %m %l\\n' | sort"]
+ok "./away d 755 "
+ok "./away/.git d 755 "
+ok "./away/.git/info l 777 /tmp"
+ok "./bare d 755 "
+ok "./bare/.git d 755 "
+ok "./bare/.git/info d 755 "
+ok "./bare/.git/info/exclude f 644 "
+ok "./bare/none d 755 "
+ok "./bare/none/info d 755 "
+ok "./bare/none/info/exclude f 644 "
+ok "./clone d 755 "
+ok "./clone/.git d 755 "
+ok "./clone/.git/info d 755 "
+ok "./clone/.git/info/exclude f 644 "
+ok "./clone/build l 777 <ROOT>/w/build"
+ok "./clone/new l 777 <ROOT>/w/new"
+ok "./clone/rel l 777 w/rel"
+ok "./clone/taken f 644 "
+ok "./clone/there l 777 <ROOT>/w/there"
+ok "./deep d 755 "
+ok "./deep/er d 755 "
+ok "./deep/er/a d 755 "
+ok "./deep/er/a/b d 755 "
+ok "./out d 755 "
+ok "./w d 755 "
+ok "./w/build d 755 "
+ok "./w/file f 644 "
+ok "./w/new d 755 "
+ok "./w/other d 755 "
+ok "./w/rel d 755 "
+ok "./w/taken d 755 "
+ok "./w/there d 755 "
+ok ""

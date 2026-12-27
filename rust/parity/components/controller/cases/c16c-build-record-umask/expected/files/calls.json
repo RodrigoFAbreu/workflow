@@ -1,0 +1,7 @@
+{
+  "env": {"PATH": "$root/bin:/usr/bin:/bin"}, "files": [{"dir": "rt"}], "umask": "000",
+  "calls": [
+    ["record_verified", "$root/rt", "abababababababababababababababababababababababababababababababab", {}],
+    ["sh", "find rt -printf '%y %m %n %p\\n' | sort"]
+  ]
+}

@@ -1,0 +1,20 @@
+== ["file_digest", "<ROOT>/a"]
+ok "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+== ["file_digest", "<ROOT>/link"]
+ok "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+== ["file_digest", "<ROOT>/loop"]
+ok "no digest"
+== ["file_digest", "<ROOT>/none"]
+ok "no digest"
+== ["file_digest", "<ROOT>/rt"]
+ok "no digest"
+== ["file_digest", "<ROOT>/shut"]
+ok "no digest"
+== ["file_digest", "<ROOT>/empty"]
+ok "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+== ["file_digest", "a"]
+ok "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+== ["file_digest", {"hex": "6100"}]
+raised "ValueError: lstat: embedded null character in path"
+== ["file_digest", "<ROOT>/link/../a"]
+ok "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"

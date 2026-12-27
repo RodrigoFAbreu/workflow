@@ -1,0 +1,74 @@
+== ["validate_results", "o1", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok []
+== ["validate_results", "o2", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o2/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o3", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "failed", "summary": "ok", "reason": "defect", "log_path": "o3/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}, {"flow_id": "flow-2", "status": "failed", "summary": "ok", "reason": "environment", "log_path": "o3/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o4", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-2", "status": "passed", "summary": "ok", "reason": null, "log_path": "o4/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}, {"flow_id": "flow-1", "status": "passed", "summary": "ok", "reason": null, "log_path": "o4/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o5", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: RESULTS.json must be a list of entries", "evidence": {"detail": "RESULTS.json must be a list of entries"}}
+== ["validate_results", "o6", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: RESULTS.json must be a list of entries", "evidence": {"detail": "RESULTS.json must be a list of entries"}}
+== ["validate_results", "o7", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 is not an object", "evidence": {"detail": "entry 0 is not an object"}}
+== ["validate_results", "o8", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 1 is not an object", "evidence": {"detail": "entry 1 is not an object"}}
+== ["validate_results", "o9", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 has unknown key(s) ['a', 'z']", "evidence": {"detail": "entry 0 has unknown key(s) ['a', 'z']", "unknown_keys": ["a", "z"]}}
+== ["validate_results", "o10", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 has unknown key(s) [\"a'b\"]", "evidence": {"detail": "entry 0 has unknown key(s) [\"a'b\"]", "unknown_keys": ["a'b"]}}
+== ["validate_results", "o11", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 lacks ['flow_id', 'log', 'status', 'summary']", "evidence": {"detail": "entry 0 lacks ['flow_id', 'log', 'status', 'summary']", "missing_keys": ["flow_id", "log", "status", "summary"]}}
+== ["validate_results", "o12", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 lacks ['log']", "evidence": {"detail": "entry 0 lacks ['log']", "missing_keys": ["log"]}}
+== ["validate_results", "o13", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 has unknown key(s) ['z']", "evidence": {"detail": "entry 0 has unknown key(s) ['z']", "unknown_keys": ["z"]}}
+== ["validate_results", "o14", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 names 'flow-9', which is no checklist flow", "evidence": {"detail": "entry 0 names 'flow-9', which is no checklist flow", "flow_id": "flow-9"}}
+== ["validate_results", "o15", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 names 1, which is no checklist flow", "evidence": {"detail": "entry 0 names 1, which is no checklist flow", "flow_id": 1}}
+== ["validate_results", "o16", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 names 1.5, which is no checklist flow", "evidence": {"detail": "entry 0 names 1.5, which is no checklist flow", "flow_id": {"__float__": "1.5"}}}
+== ["validate_results", "o17", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 names None, which is no checklist flow", "evidence": {"detail": "entry 0 names None, which is no checklist flow", "flow_id": null}}
+== ["validate_results", "o18", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 names ['flow-1'], which is no checklist flow", "evidence": {"detail": "entry 0 names ['flow-1'], which is no checklist flow", "flow_id": ["flow-1"]}}
+== ["validate_results", "o19", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1 has more than one entry", "evidence": {"detail": "flow-1 has more than one entry", "flow_id": "flow-1"}}
+== ["validate_results", "o20", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: status 'skipped' is neither of ['passed', 'failed']", "evidence": {"detail": "flow-1: status 'skipped' is neither of ['passed', 'failed']", "flow_id": "flow-1"}}
+== ["validate_results", "o21", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: status True is neither of ['passed', 'failed']", "evidence": {"detail": "flow-1: status True is neither of ['passed', 'failed']", "flow_id": "flow-1"}}
+== ["validate_results", "o22", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: status None is neither of ['passed', 'failed']", "evidence": {"detail": "flow-1: status None is neither of ['passed', 'failed']", "flow_id": "flow-1"}}
+== ["validate_results", "o23", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: summary is not a string", "evidence": {"detail": "flow-1: summary is not a string", "flow_id": "flow-1"}}
+== ["validate_results", "o24", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: summary is not a string", "evidence": {"detail": "flow-1: summary is not a string", "flow_id": "flow-1"}}
+== ["validate_results", "o25", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: a failed entry needs a reason, one of ['defect', 'environment']", "evidence": {"detail": "flow-1: a failed entry needs a reason, one of ['defect', 'environment']", "flow_id": "flow-1"}}
+== ["validate_results", "o26", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: a failed entry needs a reason, one of ['defect', 'environment']", "evidence": {"detail": "flow-1: a failed entry needs a reason, one of ['defect', 'environment']", "flow_id": "flow-1"}}
+== ["validate_results", "o27", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: a failed entry needs a reason, one of ['defect', 'environment']", "evidence": {"detail": "flow-1: a failed entry needs a reason, one of ['defect', 'environment']", "flow_id": "flow-1"}}
+== ["validate_results", "o28", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: a failed entry needs a reason, one of ['defect', 'environment']", "evidence": {"detail": "flow-1: a failed entry needs a reason, one of ['defect', 'environment']", "flow_id": "flow-1"}}
+== ["validate_results", "o29", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: a passed entry carries no reason", "evidence": {"detail": "flow-1: a passed entry carries no reason", "flow_id": "flow-1"}}
+== ["validate_results", "o30", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: a passed entry carries no reason", "evidence": {"detail": "flow-1: a passed entry carries no reason", "flow_id": "flow-1"}}
+== ["validate_results", "o31", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1 has more than one entry", "evidence": {"detail": "flow-1 has more than one entry", "flow_id": "flow-1"}}
+== ["validate_results", "o32", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 names 'flow-9', which is no checklist flow", "evidence": {"detail": "entry 0 names 'flow-9', which is no checklist flow", "flow_id": "flow-9"}}
+== ["validate_results", "o33", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: status 'x' is neither of ['passed', 'failed']", "evidence": {"detail": "flow-1: status 'x' is neither of ['passed', 'failed']", "flow_id": "flow-1"}}
+== ["validate_results", "o34", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: summary is not a string", "evidence": {"detail": "flow-1: summary is not a string", "flow_id": "flow-1"}}
+== ["validate_results", "o35", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: flow-1: a passed entry carries no reason", "evidence": {"detail": "flow-1: a passed entry carries no reason", "flow_id": "flow-1"}}
+== ["validate_results", "o36", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+ok [{"flow_id": "flow-1", "status": "passed", "summary": "", "reason": null, "log_path": "o36/f.log", "log_digest": "9b75290f6a6359a2a3471022cbba4b724e45105b313ae8f6c103a2f79e82a857", "log_content": null, "rerun": null}]
+== ["validate_results", "o37", [["flow-1", "A", "One.\nsteps"], ["flow-2", "B", "Two."]]]
+refused {"class": "ResultsInvalid", "code": "results_invalid", "message": "the tester's results cannot be used: entry 0 names inf, which is no checklist flow", "evidence": {"detail": "entry 0 names inf, which is no checklist flow", "flow_id": {"__float__": "inf"}}}

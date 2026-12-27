@@ -1,0 +1,21 @@
+{
+  "env": {"PATH": "$root/bin", "XDG_RUNTIME_DIR": null}, "files": [{"fake": "bwrap"}, {"fake": "socat"}, {"fake": "python3"}, {"dir": "rt"}, {"dir": "op"}, {"write": "op/.credentials.json", "text": "{}"}, {"write": "claude-1", "text": "\u007fELF one"}, {"link": "claude", "to": "claude-1"}],
+  "calls": [
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"out": ""}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"out": " \n"}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"out": "\u00a0"}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"out": "\u001c"}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"out": "  1.2\t3"}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"out": {"hex": "ff20"}}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"out": "x", "exit": 3, "err": "e"}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"err": "x"}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"raise": ["OSError", "t"]}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"raise": ["SubprocessError", "t"]}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"raise": ["TimeoutExpired", "t"]}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"raise": ["ValueError", "t"]}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"raise": ["RuntimeError", "t"]}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"raise": ["ControllerError", "t"]}, "launches": [], "probes": []}],
+    ["verify_build", "$root/claude", {"runtime_root": "$root/rt", "operator_home": "$root/op", "version": {"raise": ["KeyboardInterrupt", "t"]}, "launches": [], "probes": []}],
+    ["sh", "find rt | sort; ls -d /tmp/$(cat marker 2>/dev/null || echo none) 2>/dev/null || true"]
+  ]
+}

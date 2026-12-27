@@ -1,0 +1,13 @@
+== ["sh", "mkdir dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd; mkdir shut; chmod 500 shut; echo > file"]
+ok ""
+== ["short_tmp", "wcv-", "the host listener", ["<ROOT>/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"]]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "no short folder for the host listener: Claude's bridge sockets need a path of at most 107 bytes (<ROOT>/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd: a socket path would be <N> bytes)", "evidence": {"cause": "enforcement"}}
+== ["short_tmp", "wcf-", "the probes' TMPDIR", ["<ROOT>/none", "<ROOT>/shut", "<ROOT>/file", "<ROOT>/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"]]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "no short folder for the probes' TMPDIR: Claude's bridge sockets need a path of at most 107 bytes (<ROOT>/none: No such file or directory; <ROOT>/shut: Permission denied; <ROOT>/file: Not a directory; <ROOT>/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd: a socket path would be <N> bytes)", "evidence": {"cause": "enforcement"}}
+== ["short_tmp", "wcv-", "x", []]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "no short folder for x: Claude's bridge sockets need a path of at most 107 bytes ()", "evidence": {"cause": "enforcement"}}
+== ["sh", "ls -A dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd shut"]
+ok "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd:"
+ok ""
+ok "shut:"
+ok ""

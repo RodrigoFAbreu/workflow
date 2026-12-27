@@ -1,0 +1,38 @@
+== ["host_command_body", "false; echo rc=$?"]
+ok "false"
+== ["host_command_body", "true;echo rc=$?  "]
+ok "true"
+== ["host_command_body", "make test"]
+ok "make test"
+== ["host_command_body", "a; echo rc=$?; b"]
+ok null
+== ["host_command_body", "; echo rc=$?"]
+ok null
+== ["host_command_body", ""]
+ok null
+== ["host_command_body", " "]
+ok null
+== ["host_command_body", "a; echo rc=$?"]
+ok "a"
+== ["host_command_body", "a ;echo  rc=$? "]
+ok "a"
+== ["host_command_body", "a; echo rc=$?; echo rc=$?"]
+ok null
+== ["host_command_body", "; echo rc=$?"]
+ok null
+== ["host_command_body", "echo rc=$?"]
+ok null
+== ["host_command_body", "a; echo \"rc=$?\""]
+ok null
+== ["host_command_body", "a; echo rc=$?\n"]
+ok "a"
+== ["host_command_body", "a;\u00a0echo\u2003rc=$?"]
+ok null
+== ["host_command_body", "a; echo rc=$? b"]
+ok null
+== ["host_command_body", "a && echo rc=$?"]
+ok null
+== ["host_command_body", "rc=$?"]
+ok null
+== ["host_command_body", "a;; echo rc=$?"]
+ok "a;"

@@ -1,0 +1,121 @@
+== ["host_probe"]
+ok null
+== ["sh", "cat log 2>/dev/null; rm -f log"]
+ok "- bwrap"
+ok "  [--ro-bind]"
+ok "  [/]"
+ok "  [/]"
+ok "  [--unshare-net]"
+ok "  [true]"
+ok "  in <ROOT>, PATH=<ROOT>/bin, MARK=from the operator, input:"
+ok "- python3"
+ok "  [-I]"
+ok "  [-c]"
+ok "  [import ctypes,struct,sys"
+ok "libc=ctypes.CDLL(None,use_errno=True)"
+ok "libc.prctl.argtypes=[ctypes.c_int]+[ctypes.c_ulong]*4"
+ok "if libc.prctl(38,1,0,0,0)!=0: sys.exit(2)"
+ok "insn=ctypes.create_string_buffer(struct.pack('HBBI',6,0,0,0x7fff0000),8)"
+ok "prog=ctypes.create_string_buffer(struct.pack('HxxxxxxP',1,ctypes.addressof(insn)),16)"
+ok "sys.exit(0 if libc.prctl(22,2,ctypes.addressof(prog),0,0)==0 else 3)"
+ok "]"
+ok "  in <ROOT>, PATH=<ROOT>/bin, MARK=from the operator, input:"
+ok ""
+== ["static_probe", null]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/bin/claude (sha256 ee99136451c91bced730127c7fd6920db3640fc64aa4deaa3153abf4637aa1dc) is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "<ROOT>/bin/claude", "sha256": "ee99136451c91bced730127c7fd6920db3640fc64aa4deaa3153abf4637aa1dc"}}
+== ["static_probe", "<ROOT>/bin/socat"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/bin/socat (sha256 548e08bd8d0237f8004c36fc7beffb1b83b635d151dde28233863fe98f9acd7a) is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": "<ROOT>/bin/socat", "sha256": "548e08bd8d0237f8004c36fc7beffb1b83b635d151dde28233863fe98f9acd7a"}}
+== ["static_probe", "<ROOT>/none", {"record_note": "ignored"}]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); <ROOT>/none is not one. Run `workflow-controller verify-claude` to check this build and admit it. Note: ignored", "evidence": {"claude": "<ROOT>/none", "sha256": null}}
+== ["sh", "mv bin/claude claude"]
+ok ""
+== ["static_probe", null]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox's Unix-socket blocking needs a verified native claude build (built in: 2.1.303); claude is not one. Run `workflow-controller verify-claude` to check this build and admit it", "evidence": {"claude": null, "sha256": null}}
+== ["sh", "rm log; mv bin/socat socat"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox needs socat on PATH, which is not installed", "evidence": {"missing": ["socat"]}}
+== ["sh", "mv bin/bwrap bwrap"]
+ok ""
+== ["static_probe", null]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox needs bwrap, socat on PATH, which is not installed", "evidence": {"missing": ["bwrap", "socat"]}}
+== ["sh", "cat log 2>/dev/null; rm -f log"]
+ok ""
+== ["sh", "mv socat bin/socat"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox needs bwrap on PATH, which is not installed", "evidence": {"missing": ["bwrap"]}}
+== ["sh", "mkdir bin/bwrap"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox needs bwrap on PATH, which is not installed", "evidence": {"missing": ["bwrap"]}}
+== ["sh", "rmdir bin/bwrap; cp bwrap bin/bwrap; chmod 644 bin/bwrap"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox needs bwrap on PATH, which is not installed", "evidence": {"missing": ["bwrap"]}}
+== ["sh", "cp bin/bwrap.fails bin/bwrap; chmod 755 bin/bwrap"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "bwrap cannot make an unprivileged namespace here: bwrap: No permissions \u00e9", "evidence": {}}
+== ["sh", "cat log 2>/dev/null; rm -f log"]
+ok "- bwrap.fails"
+ok "  [--ro-bind]"
+ok "  [/]"
+ok "  [/]"
+ok "  [--unshare-net]"
+ok "  [true]"
+ok "  in <ROOT>, PATH=<ROOT>/bin, MARK=from the operator, input:"
+ok ""
+== ["sh", "cp many bin/bwrap"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "bwrap cannot make an unprivileged namespace here: \u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9", "evidence": {}}
+== ["sh", "echo 'not a program' > bin/bwrap"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "bwrap cannot be run: [Errno 8] Exec format error: 'bwrap'", "evidence": {}}
+== ["sh", "echo '#!/none/such' > bin/bwrap"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "bwrap cannot be run: [Errno 2] No such file or directory: 'bwrap'", "evidence": {}}
+== ["sh", "printf '#!/bin/sh\\nkill -9 $$\\n' > bin/bwrap"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "bwrap cannot make an unprivileged namespace here: ", "evidence": {}}
+== ["sh", "cp bwrap bin/bwrap; mv bin/python3 python3"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the seccomp filter check cannot be run: [Errno 2] No such file or directory: 'python3'", "evidence": {}}
+== ["sh", "cp bin/python3.fails bin/python3"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the kernel does not accept a seccomp filter here, so the sandbox cannot block Unix sockets", "evidence": {}}
+== ["sh", "echo x > bin/python3"]
+ok ""
+== ["host_probe"]
+refused {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the seccomp filter check cannot be run: [Errno 8] Exec format error: 'python3'", "evidence": {}}
+== ["sh", "rm log; mv python3 bin/python3"]
+ok ""
+== ["host_probe"]
+ok null
+== ["sh", "cat log 2>/dev/null; rm -f log"]
+ok "- bwrap"
+ok "  [--ro-bind]"
+ok "  [/]"
+ok "  [/]"
+ok "  [--unshare-net]"
+ok "  [true]"
+ok "  in <ROOT>, PATH=<ROOT>/bin, MARK=from the operator, input:"
+ok "- python3"
+ok "  [-I]"
+ok "  [-c]"
+ok "  [import ctypes,struct,sys"
+ok "libc=ctypes.CDLL(None,use_errno=True)"
+ok "libc.prctl.argtypes=[ctypes.c_int]+[ctypes.c_ulong]*4"
+ok "if libc.prctl(38,1,0,0,0)!=0: sys.exit(2)"
+ok "insn=ctypes.create_string_buffer(struct.pack('HBBI',6,0,0,0x7fff0000),8)"
+ok "prog=ctypes.create_string_buffer(struct.pack('HxxxxxxP',1,ctypes.addressof(insn)),16)"
+ok "sys.exit(0 if libc.prctl(22,2,ctypes.addressof(prog),0,0)==0 else 3)"
+ok "]"
+ok "  in <ROOT>, PATH=<ROOT>/bin, MARK=from the operator, input:"
+ok ""
