@@ -137,17 +137,6 @@ def changed_stamps(before, after):
         return None  # The change selector treats an unreadable manifest as a global input.
 
 
-def audit_reason(snapshot, manifest):
-    if snapshot == "0":
-        return None
-    if not matches(RUN, snapshot):
-        return "audit-unavailable"
-    source = manifest["source"]
-    if source and int(snapshot) > int(source["run_id"]):
-        return "audit-red"
-    return None
-
-
 def load_manifest(path=MANIFEST):
     return validate_manifest(read_json(path))
 
@@ -158,8 +147,8 @@ def case_digest(case, algorithm):
     return digest.hex()
 
 
-def live_reasons(cases, manifest, fingerprint, algorithm, *, touched=(), force_full=False, audit=None):
-    """Map the cases that need live both to their reason, in shard order."""
+def live_reasons(cases, manifest, fingerprint, algorithm):
+    """Map the cases that no stamp covers to their reason, in shard order."""
     try:
         fid = reported_id(fingerprint)
     except ValueError:
@@ -169,13 +158,7 @@ def live_reasons(cases, manifest, fingerprint, algorithm, *, touched=(), force_f
     reasons = {}
     for case in cases:
         stamp = stamps.get(case.id)
-        if force_full:
-            reason = "forced-full"
-        elif audit:
-            reason = audit
-        elif case.id in touched:
-            reason = "touched"
-        elif not fid or (stamped_ids and fid not in stamped_ids):
+        if not fid or (stamped_ids and fid not in stamped_ids):
             reason = "fingerprint"
         elif stamp is None:
             reason = "unstamped"

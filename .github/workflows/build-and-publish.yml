@@ -43,7 +43,9 @@
 #                    Intact, there is nothing to release; anything else fails
 #                    the run, naming what differs and the supersession
 #                    procedure. A published release is never repaired.
-#   state=pending    warn when `.github/workflows/` differs between `C_V`
+#   state=pending    require a green full live run of the Rust comparison
+#                    (`rust/parity/actions_runs.py release`, which names it in
+#                    the log); warn when `.github/workflows/` differs between `C_V`
 #                    and the checked-out tip (GitHub then likely refuses this
 #                    token the tag `vV` at `C_V`, HTTP 403: docs/RELEASING.md,
 #                    "A tag the release job cannot create"); build `C_V`,
@@ -247,6 +249,17 @@ jobs:
           changed="$(git -c core.quotePath=false diff --name-only "$TARGET" HEAD -- .github/workflows/ | tr '\n' ' ')"
           echo "differ=true" >> "$GITHUB_OUTPUT"
           echo "::warning::v$VERSION will be tagged at $TARGET, whose .github/workflows/ differs from main's tip $(git rev-parse HEAD) ($changed). GitHub may refuse that tag to this job's token (HTTP 403, as for 2.29.18); the publication is attempted anyway (docs/RELEASING.md, \"A tag the release job cannot create\")."
+      # state=pending, dry run or not. The comparison of Rust with Python that this release rests on:
+      # a green full live run on main, on exactly the released tree when the release holds a compiled
+      # program, and otherwise also on the tip's. A push to main whose version is unpublished runs
+      # everything live, so this is normally the run that called this workflow. The step writes the
+      # run's number into the log; its message says how to get a missing one.
+      - name: Require the full live comparison
+        if: steps.decide.outputs.state == 'pending'
+        env:
+          TARGET: ${{ steps.decide.outputs.target }}
+          TIP: ${{ needs.gate.outputs.sha }}
+        run: python3 rust/parity/actions_runs.py release --target "$TARGET" --tip "$TIP"
       - name: Build the package
         env:
           VERSION: ${{ steps.decide.outputs.version }}

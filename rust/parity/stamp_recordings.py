@@ -225,7 +225,7 @@ def refresh(args, manifest, cases, algorithm):
         require_verified(actions, source, PROOF_MARKER, args.component)
     else:
         ensure_new_enough(manifest, source)
-        require(not actions.latest_red(int(source["run_id"]), stamping=True, component=args.component),
+        require(not actions.latest_red(int(source["run_id"]), args.component),
                 "a later red full main run supersedes the source run")
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp)

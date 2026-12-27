@@ -88,7 +88,7 @@ jobs:
               count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" | JOB="$3" STEP="$4" jq '[.jobs[]
                 | select(.name == env.JOB and .conclusion == "success")
                 | select(env.STEP == "" or any(.steps[]; .name == env.STEP and .conclusion == "success"))] | length')"
-              if [ "$count" -gt 0 ]; then return 0; fi
+              if [ "$count" -gt 0 ]; then echo "$1 run $run of $GITHUB_SHA passed $3 $4"; return 0; fi
             done
             echo "::error::no $1 run of $GITHUB_SHA passed $3 $4"
             return 1

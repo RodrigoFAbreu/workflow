@@ -11,12 +11,14 @@ import time
 import traceback
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import NamedTuple
 
 import components
 import fingerprint
+import live_plan
 import oracle
 import parity
-from recordings import (EMPTY, SHA, audit_reason, case_digest, live_reasons,
+from recordings import (EMPTY, SHA, case_digest, live_reasons,
                         load_manifest, matches, read_json, require, require_bytecode_proof, unique_object)
 
 GREEN = {"PASS", "DIVERGED"}
@@ -95,10 +97,6 @@ def run_source(repo, env=os.environ):
             "event": env.get("GITHUB_EVENT_NAME"), "ref": env.get("GITHUB_REF")}
 
 
-def is_full(event, force_full, proof):
-    return event == "schedule" or force_full or proof
-
-
 def printable(text):
     """One line of plain text: a changed path may hold a line break or bytes that are not UTF-8."""
     return "".join(c if c.isprintable() else c.encode("unicode_escape").decode("ascii") for c in text)
@@ -125,48 +123,55 @@ def announce_full_run(component, reasons):
             print(f"WARNING: cannot write the job summary: {exc}", file=sys.stderr)
 
 
-def pull_request_cases(target, cases, every_reasons):
-    """{case id: live reason} for a pull request: every case the broad selector picks. For the
-    Workflow, a change to what every case runs keeps the cases whose own directory changed: its
-    corpus takes hours, so the rest waits for the full dispatch that such a change needs before
-    it merges, and `every_reasons` receives why. Another component runs its whole corpus here."""
-    chosen = dict.fromkeys(parity.changed_own_cases(target, cases, "HEAD^1", "HEAD"), "own-directory")
-    every, reasons, ids, _ = parity.changed_cases(target, "HEAD^1", "HEAD")
+class Diff(NamedTuple):
+    every: bool    # the change reaches what every case runs
+    reasons: list
+    ids: set       # every case that it can affect
+    own: set       # the cases whose own directory changed
+
+
+def fetch_commit(repo, sha, attempts=3):
+    """Make a commit's tree available in a shallow checkout; its history is not needed for a diff."""
+    if not matches(SHA, sha):
+        raise parity.HarnessError(f"not a commit id: {sha!r}")
+    command = ["git", "-C", str(repo)]
+    for attempt in range(attempts + 1):
+        found = subprocess.run([*command, "cat-file", "-e", sha + "^{commit}"], capture_output=True, timeout=60)
+        if found.returncode == 0:
+            return
+        if attempt < attempts:
+            fetched = subprocess.run([*command, "fetch", "--quiet", "--no-tags", "--depth=1", "origin", sha],
+                                     stdin=subprocess.DEVNULL, capture_output=True, timeout=300)
+            if fetched.returncode:
+                print(printable(fetched.stderr.decode("utf-8", "replace").strip()), file=sys.stderr)
+    raise parity.HarnessError(f"commit {sha} could not be fetched")
+
+
+def read_diff(target, cases, event, base):
+    """The Diff from the base tip of a pull request, or from a push's green `base`; None if it failed."""
+    try:
+        if event == "push":
+            fetch_commit(Path(target).resolve(), base)
+        else:
+            base = "HEAD^1"
+        every, reasons, ids, _ = parity.changed_cases(target, base, "HEAD")
+        diff = Diff(every, reasons, set(ids), parity.changed_own_cases(target, cases, base, "HEAD"))
+    except (OSError, ValueError, subprocess.SubprocessError, parity.HarnessError) as exc:
+        print(f"WARNING: parity diff unavailable: {exc}", file=sys.stderr)
+        return None
     for reason in reasons:
         print(printable(reason))
-    if every and cases[0].component.is_workflow:
-        print("every case is affected: unless the main audit selects them all, this run covers live only the "
-              "cases whose own directory changed, and a force_full dispatch is needed before the merge")
-        every_reasons.extend(reasons)
-        return chosen
-    return {**dict.fromkeys(ids, "changed-input"), **chosen}
+    return diff
 
 
-def diff_cases(target, cases, event, every_reasons=None):
-    """The cases the event's diff selects: ids on a push, {id: reason} on a pull request, or None
-    if the pull request's diff failed."""
-    if event not in {"pull_request", "push"}:
-        return set()
-    try:
-        if event == "pull_request":
-            return pull_request_cases(target, cases, [] if every_reasons is None else every_reasons)
-        _, reasons, ids, _ = parity.changed_cases(target, "HEAD^1", "HEAD")
-        for reason in reasons:
-            print(reason)
-        return set(ids)
-    except (OSError, ValueError, parity.HarnessError) as exc:
-        print(f"WARNING: parity diff unavailable: {exc}", file=sys.stderr)
-        if event == "pull_request":
-            return None
-        return {case.id for case in cases}
-
-
-def select_live(cases, manifest, current, algorithm, changed, full, *, event, audit):
-    if event == "pull_request" and not (full or audit):
-        if changed is None:
-            return {case.id: "diff-unavailable" for case in cases}
-        return {case.id: changed[case.id] for case in cases if case.id in changed}
-    return live_reasons(cases, manifest, current, algorithm, touched=changed, force_full=full, audit=audit)
+def select_live(cases, manifest, current, algorithm, changed, whole):
+    """{case id: reason} of the cases to run live. `whole` is the reason for every case, or None;
+    `changed` is what the diff selects, or None when the recording stamps decide."""
+    if whole:
+        return {case.id: whole for case in cases}
+    if changed is None:
+        return live_reasons(cases, manifest, current, algorithm)
+    return {case.id: changed[case.id] for case in cases if case.id in changed}
 
 
 def load_for_selection(path):
@@ -191,15 +196,14 @@ def prepare_bytecode():
     os.environ["PYTHONPYCACHEPREFIX"] = str(prefix)
 
 
-def run_shard(args, cases, source, algorithm, changed, full, *, audit=None, output=None, timings=None):
+def run_shard(args, cases, source, algorithm, changed, whole, *, output=None, timings=None):
     shard, component = args.shard, cases[0].component
     timings = timings or ShardTimings(args.reports, shard, component)
     with timings.phase("live_selection"):
         cases = parity.select_shard(cases, shard)
         current = fingerprint.probe(component=component)
         manifest = load_for_selection(args.manifest)
-        live = select_live(cases, manifest, current, algorithm, changed, full,
-                           event=source["event"], audit=audit)
+        live = select_live(cases, manifest, current, algorithm, changed, whole)
         selected = [case for case in cases if case.id in live]
     if output:
         with output.open("a", encoding="utf-8") as stream:
@@ -291,7 +295,8 @@ def read_reports(directory, shards, commands, source=None, *, ignore_check=False
             live = report["live"]
             require(isinstance(live, dict) and live.keys() == statuses.keys() and all(
                 reason in {"unstamped", "digest", "fingerprint", "touched", "forced-full", "audit-red",
-                           "audit-unavailable", "own-directory", "changed-input", "diff-unavailable"}
+                           "audit-unavailable", "audit-stale", "own-directory", "changed-input",
+                           "diff-unavailable", "no-green-base", "release"}
                 for reason in live.values()
             ), f"{path}: invalid live reasons")
         reports[key] = report, statuses
@@ -321,8 +326,7 @@ def full_coverage(reports, cases, command, *, allow_red=False):
     return combined
 
 
-def verify_verdict(reports, cases, shards, manifest, algorithm, changed, full, *,
-                   scripts_digest, event, audit=None):
+def verify_verdict(reports, cases, shards, manifest, algorithm, changed, whole, *, scripts_digest):
     full_coverage(reports, cases, "check")
     count = 0
     for i in range(1, shards + 1):
@@ -336,7 +340,9 @@ def verify_verdict(reports, cases, shards, manifest, algorithm, changed, full, *
                     f"{shard}: reported scripts digest differs from the verified Python tree")
         owned = parity.select_shard(cases, (i, shards))
         require_coverage(check_statuses, owned, f"check {shard}")
-        live = select_live(owned, manifest, reported, algorithm, changed, full, event=event, audit=audit)
+        live = select_live(owned, manifest, reported, algorithm, changed, whole)
+        if both["live"] == {case.id: "diff-unavailable" for case in owned}:
+            live = both["live"]  # this shard could not read the diff and ran its whole slice
         require_coverage(live_statuses, [case for case in owned if case.id in live], f"both {shard}")
         require(both["live"] == live, f"{shard}: live reasons differ from selection")
         count += len(live)
@@ -380,7 +386,7 @@ def compare_proof(control, warmed, cases):
 
 
 def component_audit(text, name):
-    """A component's watermark in the audit job output, a JSON object keyed by component."""
+    """A component's state in the audit job output, a JSON object keyed by component."""
     try:
         data = json.loads(text, object_pairs_hook=unique_object)
         value = data[name]
@@ -390,12 +396,28 @@ def component_audit(text, name):
 
 
 def selection(args, component, cases, target, source, every_reasons=None):
-    """What decides a component's live cases, the same for its shards and the verdict."""
-    full = is_full(source["event"], args.force_full, args.bytecode_proof)
-    changed = set() if full else diff_cases(target, cases, source["event"], every_reasons)
-    manifest = load_for_selection(args.manifest or component.manifest)
-    audit = None if args.audit is None else component_audit(args.audit, component.name)
-    return changed, full, manifest, audit_reason(audit, manifest)
+    """What decides a component's live cases, the same for its shards and the verdict: (changed,
+    whole, manifest) for `select_live`. `every_reasons` receives why a pull request needs a full run."""
+    inputs = {"event": source["event"], "forced": args.force_full or args.bytecode_proof, "release": args.release,
+              "audit": None if args.audit is None else component_audit(args.audit, component.name),
+              "base": args.base, "workflow": component.is_workflow}
+    which, whole = live_plan.decide(**inputs)
+    diff = None
+    if which == live_plan.CHANGED:
+        diff = read_diff(target, cases, source["event"], args.base)
+        which, whole = live_plan.decide(**inputs, every=diff and diff.every)
+    changed = None
+    if which in (live_plan.CHANGED, live_plan.OWN):
+        changed = dict.fromkeys(diff.own, "own-directory")
+        if which == live_plan.CHANGED:
+            changed = {**dict.fromkeys(diff.ids, "changed-input"), **changed}
+        else:
+            print("every case is affected: this run covers live only the cases whose own directory changed, "
+                  "and a force_full dispatch is needed before the merge")
+            if every_reasons is not None:
+                every_reasons.extend(diff.reasons)
+    print(f"live: {which}" + (f" ({whole})" if whole else ""), flush=True)
+    return changed, whole, load_for_selection(args.manifest or component.manifest)
 
 
 def verdict(args, found, source, algorithm):
@@ -407,17 +429,16 @@ def verdict(args, found, source, algorithm):
         cases = parity.discover(str(target))
         tree = parity.python_tree(component)
         every_reasons = []
-        changed, full, manifest, audit = selection(args, component, cases, target, source, every_reasons)
-        if every_reasons and not audit:  # a red main audit runs every case live anyway
+        changed, whole, manifest = selection(args, component, cases, target, source, every_reasons)
+        if every_reasons:
             announce_full_run(component, every_reasons)
         shards = args.shards or component.shards
         reports = read_reports(args.reports, shards, ("both", "check"), source,
                                component=component.name, known=found)
-        whole = verify_verdict(reports, cases, shards, manifest, algorithm, changed, full,
-                               event=source["event"], audit=audit, scripts_digest=oracle.scripts_digest(
-                                   tree, ignore_bytecode=component.is_workflow
-                                   and oracle.python_tree_mode() == "repo"))
-        complete = complete and whole
+        complete &= verify_verdict(reports, cases, shards, manifest, algorithm, changed, whole,
+                                   scripts_digest=oracle.scripts_digest(
+                                       tree, ignore_bytecode=component.is_workflow
+                                       and oracle.python_tree_mode() == "repo"))
         if args.bytecode_proof and component.is_workflow:
             require(args.warmed is not None, "bytecode proof requires --warmed")
             control = {key: value for key, value in reports.items() if key[0] == "both"}
@@ -444,10 +465,10 @@ def shard(args, component, output):
         source = run_source(parity.REPO)
         algorithm = git(parity.REPO, "rev-parse", "--show-object-format")
     with timings.phase("selection_inputs"):
-        changed, full, _, audit = selection(args, component, cases, args.target, source)
+        changed, whole, _ = selection(args, component, cases, args.target, source)
     args.manifest = args.manifest or component.manifest
     args.bytecode_proof = args.bytecode_proof and component.is_workflow
-    return run_shard(args, cases, source, algorithm, changed, full, audit=audit, output=output, timings=timings)
+    return run_shard(args, cases, source, algorithm, changed, whole, output=output, timings=timings)
 
 
 def main(argv=None):
@@ -461,7 +482,9 @@ def main(argv=None):
     parser.add_argument("--shard", type=parity.parse_shard)
     parser.add_argument("--shards", type=parity.positive_int, help="shard count (default: the component's)")
     parser.add_argument("--jobs", type=parity.positive_int, default=1)
-    parser.add_argument("--audit", help="shared completed audit watermarks, a JSON object keyed by component")
+    parser.add_argument("--audit", help="the state of main's full live runs, a JSON object keyed by component")
+    parser.add_argument("--base", help="a push: the last commit of main whose run ended green (default: none)")
+    parser.add_argument("--release", action="store_true", help="this commit will publish a release")
     parser.add_argument("--force-full", action="store_true")
     parser.add_argument("--bytecode-proof", action="store_true")
     parser.add_argument("--warmed", type=Path, help="bytecode reports for compare")
