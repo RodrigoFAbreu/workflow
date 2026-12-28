@@ -1,10 +1,13 @@
 """Build and inspect a review target through its installed Workflow."""
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tarfile
 from pathlib import Path
+
+from git_settings import NO_TIDYING
 
 WID = "wi-1"
 STATE = "docs/ai-workflow/WORKFLOW_STATE.json"
@@ -19,7 +22,7 @@ SECTIONS = (
 
 
 def run(root, *args):
-    done = subprocess.run(args, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
+    done = subprocess.run(args, cwd=root, env={**os.environ, **NO_TIDYING}, stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
     if done.returncode:
         raise AssertionError(f"{args[0]} exited {done.returncode}:\n{done.stdout!r}\n{done.stderr!r}")
     return done.stdout.decode("utf-8")
@@ -68,6 +71,8 @@ def init(root):
     for key, value in {
         "user.name": "Recorder", "user.email": "recorder@example.invalid", "core.filemode": "true",
         "core.autocrlf": "false", "commit.gpgsign": "false", "core.abbrev": "12",
+        # Also for the commits that the effects of a scene make later, without its variables.
+        "maintenance.auto": "false", "gc.auto": "0",
     }.items():
         git(root, "config", key, value)
 

@@ -55,6 +55,7 @@ import contract_wrappers as base
 import functional_wrappers as shared
 import job_record_wrappers as records
 import py_call
+from git_settings import NO_TIDYING
 
 TOKEN = records.TOKEN
 NOW = 1767323045.0
@@ -441,7 +442,7 @@ def scene_of(root, common, stated):
 def shell(root, script):
     who = {f"GIT_{role}_{key}": value for role in ("AUTHOR", "COMMITTER") for key, value in (
         ("NAME", "t"), ("EMAIL", "t@invalid"), ("DATE", "2026-01-01T00:00:00Z"))}
-    done = subprocess.run(["/bin/sh", "-c", script], cwd=root, env={**os.environ, **who}, capture_output=True)
+    done = subprocess.run(["/bin/sh", "-c", script], cwd=root, env={**os.environ, **who, **NO_TIDYING}, capture_output=True)
     if done.returncode:
         raise SystemExit(f"the script failed: {done.stderr!r}")
     return done.stdout.decode("utf-8", "replace")

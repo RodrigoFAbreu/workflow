@@ -239,7 +239,7 @@ def tester_cases():
         "copy": "cp -a $clone $TMPDIR/copy; echo edited > $TMPDIR/copy/src/app.py; cat $TMPDIR/copy/src/app.py >> $said",
         "build-output": "echo o > $clone/build/out.o; cat $clone/build/out.o >> $said",
         "checklist": "echo x > $clone/docs/ACTIVE_MILESTONE.md",
-        "moved-head": "git -C $clone -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved",
+        "moved-head": "git -C $clone -c maintenance.auto=false -c gc.auto=0 -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved",
         "steered-git": "printf '[diff]\\n external = touch %s\\n[core]\\n fsmonitor = touch %s\\n[filter \"c\"]\\n "
                        "clean = touch %s\\n' $here/ran $here/ran $here/ran >> $clone/.git/config",
     }
@@ -438,7 +438,7 @@ def review_cases():
         "prose and a key": prose + block,
     }
     in_clone = "cd rt/worker/job1/tree; "
-    git = "git -c user.name=t -c user.email=t@example.invalid"
+    git = "git -c maintenance.auto=false -c gc.auto=0 -c user.name=t -c user.email=t@example.invalid"
     acts = {
         "a branch": f"{in_clone}git update-ref refs/heads/evil HEAD",
         "a tag": f"{in_clone}git tag evil",

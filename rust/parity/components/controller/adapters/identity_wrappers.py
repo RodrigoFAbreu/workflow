@@ -12,6 +12,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from git_settings import NO_TIDYING
+
 
 def _write(path, text):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -40,7 +42,7 @@ def _env(name, value):
 
 
 STEPS = {
-    "git": lambda *args: subprocess.run(["git", *args], check=True, capture_output=True),
+    "git": lambda *args: subprocess.run(["git", *args], check=True, capture_output=True, env={**os.environ, **NO_TIDYING}),
     "write": _write,
     "write-hex": _write_hex,
     "mkdir": lambda path: os.makedirs(path),

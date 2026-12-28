@@ -67,12 +67,23 @@ const SHELL_ENVIRONMENT: [(&str, &str); 11] = [
     ("GIT_COMMITTER_DATE", "1700000000 +0000"),
 ];
 
+/// For the Git of a scene, never of the program under test: without these, Git 2.56.1 tidies a repository in the
+/// background, and a scene that copies, lists or removes it meets the lock file.
+pub(super) const NO_TIDYING: [(&str, &str); 5] = [
+    ("GIT_CONFIG_COUNT", "2"),
+    ("GIT_CONFIG_KEY_0", "maintenance.auto"),
+    ("GIT_CONFIG_VALUE_0", "false"),
+    ("GIT_CONFIG_KEY_1", "gc.auto"),
+    ("GIT_CONFIG_VALUE_1", "0"),
+];
+
 /// Runs a script of the scene.
 pub(super) fn shell(script: &str) -> Answer {
     let done = std::process::Command::new("/bin/sh")
         .args(["-c", script])
         .env_clear()
         .envs(SHELL_ENVIRONMENT)
+        .envs(NO_TIDYING)
         .output()
         .map_err(|e| BadRequest(e.to_string()))?;
     if !done.status.success() {

@@ -333,6 +333,8 @@ docs=docs/ai-workflow
 put() { mkdir -p "$(dirname "$1")" && printf '%s\n' "$2" > "$1"; }
 managed() {
   git init -q --initial-branch=trunk "$1" && cp -r workflow/. "$1" && cd "$1" || exit 1
+  # Scripts that the program under test starts commit here, without the settings of this script.
+  git config maintenance.auto false && git config gc.auto 0 || exit 1
   printf '.ai-review/\n__pycache__/\n' > .gitignore
   put $docs/PLAN.md 'plan committed'
   put $docs/registry/wi-1-registry.json '{}'

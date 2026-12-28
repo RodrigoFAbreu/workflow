@@ -12,7 +12,7 @@ ok ended {"ok": null}, called back 1
   credentials: "unchanged"
   telemetry: null
   exit_code: 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -22,7 +22,7 @@ ok "sessions"
 ok "{\"token\": \"secret\"}"
 == ["run_tester", {"change": {"recorded": "<ROOT>/other"}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the launch binary differs from the one the bridge was built with", "evidence": {"check": "binary", "entry": "binary"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "config.toml"
 ok "sessions"
 ok "{\"token\": \"secret\"}"
@@ -38,7 +38,7 @@ ok ended {"ok": null}, called back 1
   credentials: "unchanged"
   telemetry: null
   exit_code: 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -48,37 +48,37 @@ ok "sessions"
 ok "{\"token\": \"secret\"}"
 == ["run_tester", {"change": {"recorded": "<ROOT>/other", "argument": "--x"}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the launch binary differs from the one the bridge was built with", "evidence": {"check": "binary", "entry": "binary"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "config.toml"
 ok "sessions"
 ok "{\"token\": \"secret\"}"
 == ["run_tester", {"change": {"argument": "--extra"}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the recorded command line does not reproduce from the bridge's binary, model and effort", "evidence": {"check": "argv", "entry": "argv"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "config.toml"
 ok "sessions"
 ok "{\"token\": \"secret\"}"
 == ["run_tester", {"change": {"model": "other"}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the recorded command line does not reproduce from the bridge's binary, model and effort", "evidence": {"check": "argv", "entry": "argv"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "config.toml"
 ok "sessions"
 ok "{\"token\": \"secret\"}"
 == ["run_tester", {"change": {"effort": "low"}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the recorded command line does not reproduce from the bridge's binary, model and effort", "evidence": {"check": "argv", "entry": "argv"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "config.toml"
 ok "sessions"
 ok "{\"token\": \"secret\"}"
 == ["run_tester", {"change": {"config": "other"}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the tester's Codex home config.toml differs from the one written", "evidence": {"check": "home", "entry": "config.toml", "source": "<ROOT>/rt/functional/job1/codex-home/config.toml"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "config.toml"
 ok "sessions"
 ok "{\"token\": \"secret\"}"
 == ["run_tester", {"change": {"roots": ["/other"]}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the composed configuration sets permissions.tester.filesystem./bin to 'read', expected '<unset>'", "evidence": {"check": "effective", "key": "permissions.tester.filesystem./bin", "value": "read", "source": {"type": "user", "file": "<ROOT>/rt/functional/job1/codex-home/config.toml", "profile": null}}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -87,7 +87,7 @@ ok "sessions"
 ok "{\"token\": \"secret\"}"
 == ["run_tester", {"before": "printf 'zz   enabled   stdio\\n' > <ROOT>/fake/mcp.txt"}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "`mcp list` reports configured servers", "evidence": {"check": "mcp", "value": "zz   enabled   stdio"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "config.toml"
 ok "sessions"
@@ -96,7 +96,7 @@ ok "{\"token\": \"secret\"}"
 ok ""
 == ["run_tester", {"before": "echo 'x = 1' > <ROOT>/layers/config.toml", "change": {"roots": []}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the configuration layer <ROOT>/layers/config.toml carries content", "evidence": {"check": "layer", "source": "<ROOT>/layers/config.toml"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "config.toml"
 ok "sessions"
 ok "{\"token\": \"secret\"}"
@@ -104,7 +104,7 @@ ok "{\"token\": \"secret\"}"
 ok ""
 == ["run_tester", {"before": "echo '{\"token\": \"new\"}' > <ROOT>/rt/functional/job1/codex-home/auth.json", "change": {"model": "other"}}]
 ok ended {"refused": {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the recorded command line does not reproduce from the bridge's binary, model and effort", "evidence": {"check": "argv", "entry": "argv"}}}, called back 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "config.toml"
 ok "sessions"
 ok "{\"token\": \"new\"}"
@@ -121,7 +121,7 @@ ok ended {"ok": null}, called back 1
   credentials: "unchanged"
   telemetry: null
   exit_code: 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -142,7 +142,7 @@ ok ended {"ok": null}, called back 1
   credentials: "missing"
   telemetry: null
   exit_code: 0
-== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "cat fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -163,7 +163,7 @@ ok ended {"ok": null}, called back 1
   credentials: "missing"
   telemetry: null
   exit_code: 0
-== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -183,7 +183,7 @@ ok ended {"ok": null}, called back 1
   credentials: "missing"
   telemetry: null
   exit_code: 0
-== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -193,7 +193,7 @@ ok "{\"token\": \"new\"}"
 ok ""
 == ["run_tester", {"on_spawn": {"interrupt": true}}]
 ok ended {"raised": "KeyboardInterrupt: "}, called back 1
-== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -203,7 +203,7 @@ ok "{\"token\": \"new\"}"
 ok ""
 == ["run_tester", {"on_spawn": {"error": "no"}}]
 ok ended {"raised": "ValueError: no"}, called back 1
-== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -213,7 +213,7 @@ ok "{\"token\": \"new\"}"
 ok ""
 == ["run_tester", {"on_spawn": {"sh": "rm -f <ROOT>/rt/reviews/codex-auth.lock; mkdir -p <ROOT>/rt/reviews/codex-auth.lock"}}]
 ok ended {"raised": "IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/rt/reviews/codex-auth.lock'"}, called back 1
-== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
@@ -223,7 +223,7 @@ ok "{\"token\": \"new\"}"
 ok ""
 == ["run_tester", {"on_spawn": {"error": "first"}}]
 ok ended {"raised": "ValueError: first"}, called back 1
-== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; rm -rf rt/functional; cat op/codex/auth.json"]
+== ["sh", "grep -v exec fake/log 2>/dev/null || true; rm -f fake/log; ls rt/functional/job1/codex-home; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done; cat op/codex/auth.json"]
 ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"

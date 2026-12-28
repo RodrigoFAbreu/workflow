@@ -280,7 +280,7 @@ ok ""
 ok "rt/functional:"
 ok "checklist"
 ok ""
-== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\nsaid=$here/said; clone=$job/clone\ngit -C $clone -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved\nEND"]
+== ["sh", "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\nsaid=$here/said; clone=$job/clone\ngit -C $clone -c maintenance.auto=false -c gc.auto=0 -c user.name=t -c user.email=t@t commit -q --allow-empty
 ok ""
 == ["launch_functional", {"job_id": "moved-head", "repo": "<ROOT>/repo", "head": "HEAD", "runtime_root": "<ROOT>/rt", "work_item_id": "item-moved-head", "operator_home": "<ROOT>/operator", "binary": "<ROOT>/cbin/claude", "model": "claude-sonnet-5-5", "effort": "medium", "timeout": 60, "system_dir": "<R
 ok ended {"ok": null}, called back 1

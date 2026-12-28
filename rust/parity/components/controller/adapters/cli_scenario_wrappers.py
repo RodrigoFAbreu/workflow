@@ -55,6 +55,10 @@ import quick_git
 import release_recorder
 import release_wrappers as release
 import trunk_wrappers
+from git_settings import NO_TIDYING
+
+#: A script of the case starts the Controller without the settings of such a script.
+UNSET = f"unset {' '.join(NO_TIDYING)}"
 
 KEY = "c24a1-made-up-key"
 #: The file of a sandbox that names its folder for sockets.
@@ -253,7 +257,7 @@ class Scene(steps.Scene):
         python = {"PYTHONPATH": pythonpath, "PYTHONPYCACHEPREFIX": str(self.root.parent / "compiled")} if pythonpath else {}
         lines = [f"export {name}={shlex.quote(value)}" for name, value in self.env(python).items()]
         words = [*program, "--runtime-dir", str(self.runtime)]
-        text = "\n".join(["#!/bin/sh", *lines, f'exec {shlex.join(words)} "$@" < /dev/null']) + "\n"
+        text = "\n".join(["#!/bin/sh", UNSET, *lines, f'exec {shlex.join(words)} "$@" < /dev/null']) + "\n"
         again = self.root / "work/controller"
         if not again.exists() or again.read_text("utf-8") != text:
             again.parent.mkdir(exist_ok=True)

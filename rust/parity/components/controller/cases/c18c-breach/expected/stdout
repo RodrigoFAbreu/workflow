@@ -1,4 +1,4 @@
-== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/app.py; git add -A; git commit -q -m one; git init -q --bar
+== ["sh", "mkdir -p repo/src repo/docs; cd repo; git init -q -b main .; git config maintenance.auto false; git config gc.auto 0; printf '# Active\\n\\n## Functional review checklist\\n\\n1. Run it.\\n' > docs/ACTIVE_MILESTONE.md; printf 'build/\\n*.pyc\\n!keep\\n' > .gitignore; echo 'print(1)' > src/ap
 ok ""
 == ["admit", "<ROOT>/rt", "<ROOT>/p/bin/codex"]
 ok "admitted"
@@ -233,7 +233,7 @@ ok "job1"
 ok ""
 == ["sh", "rm -rf origin.git; cd repo; git remote remove origin"]
 ok ""
-== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncd <ROOT>/repo; git init -q --bare ../origin.git; git remote add origin <ROOT>/origin.git\nEND"]
+== ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncd <ROOT>/repo; git init -q --bare ../origin.git; git -C ../origin.git config receive.autogc false; git remote add origin <ROOT>/origin.git\nEND"]
 ok ""
 == ["launch", {}]
 ok ended {"ok": null}, called back 1

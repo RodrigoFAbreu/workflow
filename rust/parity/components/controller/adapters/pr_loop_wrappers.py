@@ -44,8 +44,9 @@ exec "${0%/*}/../effect" gh "$@"
 """
 #: What `explain` says of the gate and of the next step; the rest of it is in other cases. The record
 #: of the program that it keeps in the runtime root is taken away: the steps have none.
+#: The Controller does not get the settings of the scene's scripts (`git_settings.NO_TIDYING`).
 EXPLAIN = """#!/bin/sh
-cd "${{0%/*}}" && env HOME="$PWD/home" PATH={path} {program} --runtime-dir "$PWD/rt" --workflow-manager "$PWD/bin/workflow-manager" \\
+cd "${{0%/*}}" && env -u GIT_CONFIG_COUNT HOME="$PWD/home" PATH={path} {program} --runtime-dir "$PWD/rt" --workflow-manager "$PWD/bin/workflow-manager" \\
     "$@" explain "$PWD/repo" > explained 2>&1 || {{ cat explained; echo "exit $?"; exit 0; }}
 rm -f rt/identity.json
 {python} -B -E -s - "$@" <<'END'

@@ -6,6 +6,6 @@
 {"note": "a layer of the system refuses the start", "given": {"watch": true}, "files": {"etc/config.toml": "x = 1\n"}},
 {"note": "the program is not there", "given": {"reviewer": {"binary": "$root/bin/none"}}},
 {"note": "the state cannot be asked for the copy", "given": {"watch": true}, "flow": {"next-action": [{}, {"error": {"code": "state_unreadable", "message": "no state", "retryable": false, "native": null}}]}},
-{"note": "the target's folder .agents is a link", "sh": "mkdir agents agents/skills agents/plugins; ln -s ../agents repo/.agents; git -C repo add -A; git -C repo commit -q -m link"},
+{"note": "the target's folder .agents is a link", "sh": "mkdir agents agents/skills agents/plugins; ln -s ../agents repo/.agents; git -C repo add -A; git -C repo -c maintenance.auto=false -c gc.auto=0 commit -q -m link"},
 {"note": "the operator has no home", "given": {"reviewer": {"operator_home": "$root/none"}}}
 ]}
