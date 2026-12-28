@@ -611,23 +611,33 @@ fn a_time_that_no_float_can_hold_is_no_limit() {
     assert!(job.contains("\"status\": \"FINISHED\""), "{job}");
 }
 
-/// Limits of 12 to 14 end like this. Below that no job is recorded yet, above it the worker starts. A file
-/// that the test itself was started with would count too, so it is closed; only Bash closes any number.
+/// The first limit that leaves room for a record of the job is still too low for its worker. Which one that
+/// is depends on the machine and on the files that this test was started with. No lower limit starts anything.
 fn a_step_with_too_few_open_files_is_refused() {
-    let scene = Scene::new(&json!({"claude": "turn; eof\n"}));
-    let script = "for file in /proc/$$/fd/*; do n=${file##*/}; [ $n -le 2 ] || exec {n}>&-; done
-        ulimit -n 13; exec \"$0\" \"$@\"";
-    let mut limited = Command::new("bash");
-    limited.args(["-c", script]).arg(scene.installed());
-    let done = scene.start_as(limited, &["step", "repo"], Stdio::piped());
-    let done = done.wait_with_output().unwrap();
-    assert_eq!(done.status.code(), Some(20), "{}", err(&done));
-    assert!(err(&done).contains("Too many open files"), "{}", err(&done));
-    let job = scene.new_record("jobs", &[]);
-    let job: Json = serde_json::from_slice(&fs::read(job).unwrap()).unwrap();
-    assert_eq!(job["status"], "FAILED", "{job}");
-    assert_eq!(job["worker_process"], Json::Null, "{job}");
-    assert!(!scene.path("work/n").exists());
+    for limit in 8..64 {
+        let scene = Scene::new(&json!({"claude": "turn; eof\n"}));
+        let mut limited = sh(&format!("ulimit -n {limit}; exec \"$0\" \"$@\""));
+        limited.arg(scene.installed());
+        let done = scene.start_as(limited, &["step", "repo"], Stdio::piped());
+        let done = done.wait_with_output().unwrap();
+        assert!(!scene.path("work/n").exists(), "{limit}: {}", err(&done));
+        let recorded = fs::read_dir(scene.path("rt/jobs")).is_ok_and(|mut jobs| {
+            jobs.any(|job| job.unwrap().path().extension() == Some("json".as_ref()))
+        });
+        if !recorded {
+            assert!(!done.status.success(), "{limit}: {}", err(&done));
+            continue;
+        }
+        assert_eq!(done.status.code(), Some(20), "{limit}: {}", err(&done));
+        let told = "Too many open files";
+        assert!(err(&done).contains(told), "{limit}: {}", err(&done));
+        let job = scene.new_record("jobs", &[]);
+        let job: Json = serde_json::from_slice(&fs::read(job).unwrap()).unwrap();
+        assert_eq!(job["status"], "FAILED", "{limit}: {job}");
+        assert_eq!(job["worker_process"], Json::Null, "{limit}: {job}");
+        return;
+    }
+    panic!("no limit left a record of the job");
 }
 
 /// The Controller keeps the lock of its caller. Neither a worker nor a Git has it open, under any number.
