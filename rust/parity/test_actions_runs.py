@@ -23,6 +23,14 @@ ALPHA = components.Component("alpha", Path("/x"), 2, ("a",))
 FOUND = {"workflow": WORKFLOW, "alpha": ALPHA}
 
 
+class Clock(datetime):
+    """A clock that stands at NOW."""
+
+    @classmethod
+    def now(cls, tz=None):
+        return NOW.astimezone(tz)
+
+
 def sha(number):
     return f"{number:040x}"
 
@@ -317,7 +325,8 @@ class PlanTest(unittest.TestCase):
         (self.root / "manifest.json").write_text(json.dumps({"workflow_version": value}))
 
     def plan(self, event="push", ref="refs/heads/main", head=9, forced=False, **env):
-        with contextlib.redirect_stderr(io.StringIO()):
+        # The runs of this file lie before NOW, so the plan is asked at that time too.
+        with contextlib.redirect_stderr(io.StringIO()), patch.object(actions_runs, "datetime", Clock):
             found = plan(self.github, FOUND, {"GITHUB_EVENT_NAME": event, "GITHUB_REF": ref, "GITHUB_SHA": sha(head), **env},
                          self.root, forced=forced)
         self.assertEqual(found.keys(), {"audit", "base", "release", "full"})

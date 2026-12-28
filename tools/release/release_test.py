@@ -16,6 +16,7 @@ import contextlib
 import gzip
 import hashlib
 import io
+import itertools
 import json
 import os
 import re
@@ -3594,11 +3595,12 @@ class RustWorkflowTest(unittest.TestCase):
                       _step_script(self.job("changes"), "List the shards of every parity component"))
         self.assertIn('parallel="$(python3 rust/parity/components.py parallel)"\n',
                       _step_script(self.job("changes"), "List the shards of every parity component"))
-        # The Workflow's shards come first; the ones over the limit wait for a free place.
+        # Each component's shards stay together, whichever starts first; the ones over the limit wait for a free place.
         self.assertEqual([leg for leg in _parity_legs() if leg["component"] == "workflow"], [
             {"component": "workflow", "shard": i, "shards": 10, "label": str(i), "id": str(i)}
             for i in range(1, 11)])
-        self.assertEqual(_parity_legs()[0]["label"], "1")
+        starts = [component for component, _ in itertools.groupby(leg["component"] for leg in _parity_legs())]
+        self.assertEqual(sorted(starts), sorted({leg["component"] for leg in _parity_legs()}))
         self.assertEqual(_matrix_values(job), [leg["label"] for leg in _parity_legs()][:8])  # those that run at once
         self.assertIn("    name: parity (${{ matrix.label }})\n", job)
         self.assertIn("          COMPONENT: ${{ matrix.component }}\n"
