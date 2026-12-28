@@ -1,6 +1,6 @@
 # Common problems
 
-> For: anyone who hit an error or a blocked work item and wants the quick fix. Last checked with: Workflow 2.29.5.
+> For: anyone who hit an error or a blocked work item and wants the quick fix. Last checked with: Workflow 2.29.25.
 
 Each problem has a one-line fix. The exact rules are in the shipped documents
 under `payload/docs/ai-workflow/`. What a script's exit status means is in
@@ -347,6 +347,28 @@ which the runner reports under the class rather than under a planned test.
 "executed more than once" means a planned test started twice within its shard
 (for example a `run()` override that calls `super().run()` twice); remove the
 repeat.
+
+### A Git hook does not find a program of `.venv/bin`
+
+The Workflow starts Git with a `PATH` that has only absolute folders outside the
+repository (since Workflow 2.29.24). A hook that Git then runs gets the same `PATH`,
+so a program that is only in `.venv/bin` of the repository is not found by its name
+alone, also when the virtual environment is active. The commit stops with a message
+such as `ruff: not found`.
+
+Name the program by its path in the hook. A hook such as `pre-commit` or
+`commit-msg` starts in the top folder of its checkout:
+
+```sh
+.venv/bin/ruff check
+```
+
+A linked worktree has no `.venv` of its own unless you make one. A hook that uses the
+one of the main checkout in every worktree names it from the shared Git folder:
+
+```sh
+"$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/ruff" check
+```
 
 ### The backlog file refuses to work (`error: <code>` from `workflow_backlog.py`)
 

@@ -5147,7 +5147,7 @@ class RetentionArchiveReleaseTest(unittest.TestCase):
     """Release 2.21.0 (retention-archive): what stays true of it once a later release
     is current -- the unchanged counts, the record sentences and the release-history
     row. The current version, constant, digests, pages' "Last checked with" lines
-    and posture are pinned by the current release's class (2.29.24)."""
+    and posture are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5195,7 +5195,7 @@ class RetentionRemovalReleaseTest(unittest.TestCase):
     """Release 2.22.0 (retention-removal): what stays true of it once a later release
     is current -- the counts, the record sentences and the release-history row. The
     current version, constant, digests, pages' "Last checked with" lines and posture
-    are pinned by the current release's class (2.29.24)."""
+    are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5290,7 +5290,7 @@ class RetentionPruneReleaseTest(unittest.TestCase):
     """Release 2.24.0 (retention-prune): what stays true of it once a later release
     is current -- the record sentences and the release-history row. The current
     version, constant, counts, digests, pages' "Last checked with" lines and posture
-    are pinned by the current release's class (2.29.24)."""
+    are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5327,7 +5327,7 @@ class PruneArchivesCommandReleaseTest(unittest.TestCase):
     """Release 2.25.0 (retention-prune-command): what stays true of it once a later release
     is current -- the added command record, the record sentences and the release-history
     row. The current version, constant, counts, digests, pages' "Last checked with" lines
-    and posture are pinned by the current release's class (2.29.24)."""
+    and posture are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/COMMAND_FILES.md",
                "docs/ai-workflow/ORCHESTRATION_PROTOCOL.md",
@@ -5372,7 +5372,7 @@ class RetentionLstatErrorsReleaseTest(unittest.TestCase):
     """Release 2.25.1 (retention-lstat-errors): its changed records carry its sentence and
     the release-history row says what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the pages' "Last checked with" lines are pinned by
-    the current release's class (2.29.24)."""
+    the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5410,7 +5410,7 @@ class RetentionPolishReleaseTest(unittest.TestCase):
     """Release 2.25.2 (retention-polish): its changed records carry its sentence and the
     release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/WORKFLOW_V2_1_OPERATOR_REFERENCE.md",
                "scripts/workflow_integration_test.py",
@@ -5454,7 +5454,7 @@ class CiLatestCheckRunReleaseTest(unittest.TestCase):
     """Release 2.25.3 (ci-latest-check-run): its changed records carry its sentence and the
     release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("scripts/workflow_forge.py", "scripts/workflow_gate_policy_test.py",
                "docs/ai-workflow/GATE_POLICY.md",
@@ -5493,7 +5493,7 @@ class CheckTimeByValueReleaseTest(unittest.TestCase):
     """Release 2.25.4 (check-time-by-value): its changed records carry its sentence and the
     release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("scripts/workflow_forge.py", "scripts/workflow_gate_policy_test.py",
                "docs/ai-workflow/GATE_POLICY.md",
@@ -5532,7 +5532,7 @@ class RetentionErrorPathsReleaseTest(unittest.TestCase):
     """Release 2.25.5 (retention-error-paths): its changed records carry its sentence and the
     release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line of the history are
-    pinned by the current release's class (2.29.24); `docs/exit-codes.md` is pinned by it too."""
+    pinned by the current release's class (2.29.25); `docs/exit-codes.md` is pinned by it too."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5571,7 +5571,7 @@ class RetentionReportUnreadableReleaseTest(unittest.TestCase):
     """Release 2.25.6 (retention-report-unreadable): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line of the history are
-    pinned by the current release's class (2.29.24); `docs/RETENTION.md` is pinned by it too."""
+    pinned by the current release's class (2.29.25); `docs/RETENTION.md` is pinned by it too."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5612,7 +5612,7 @@ class UnclassifiedPathMessageReleaseTest(unittest.TestCase):
     """Release 2.25.7 (unclassified-path-message): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line of the history are
-    pinned by the current release's class (2.29.24)."""
+    pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_fingerprint.py",
@@ -5650,7 +5650,7 @@ class AcceptancePlainCommandReleaseTest(unittest.TestCase):
     """Release 2.26.0 (acceptance-plain-command): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" lines are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_gate_policy_test.py",
@@ -5687,7 +5687,7 @@ class AcceptanceCompletionCommandReleaseTest(unittest.TestCase):
     """Release 2.27.0 (acceptance-completion-command): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" lines are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_gate_policy_test.py",
@@ -5724,7 +5724,7 @@ class AcceptanceFindingsFloorReleaseTest(unittest.TestCase):
     """Release 2.28.0 (acceptance-findings-floor): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" lines are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_gate_policy_test.py",
@@ -5872,7 +5872,7 @@ class PlainCommandMalformedStateReleaseTest(unittest.TestCase):
     """Release 2.29.2 (plain-command-malformed-state): the counts, the digests, the rationale
     sentences, the refusal-row wording of docs/exit-codes.md and the release-history row. The
     version, the release constant, the downgrade posture, the suite counts and the pages' "Last
-    checked with" lines are pinned by the current release's class (2.29.24)."""
+    checked with" lines are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_gate_policy_test.py",
@@ -5928,7 +5928,7 @@ class WordingPassPlainCommandsReleaseTest(unittest.TestCase):
     sentences, the corrected wording of the exit-code and common-problems pages, the protocol
     document's constraint and the release-history row. The version, the release constant, the
     downgrade posture, the suite counts and the pages' "Last checked with" lines (the common
-    problems page's excepted) are pinned by the current release's class (2.29.24)."""
+    problems page's excepted) are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "docs/ai-workflow/REVIEW_PROTOCOL.md",
                "docs/ai-workflow/audit/WORKFLOW_DEFECT_LEDGER.md", "scripts/workflow_protocol.py",
@@ -6057,10 +6057,9 @@ class RetentionEngineErrorPathsTwoReleaseTest(unittest.TestCase):
 
 class AcceptanceGateRobustnessReleaseTest(unittest.TestCase):
     """Release 2.29.5 (acceptance-gate-robustness): its changed records carry its sentence, the
-    pages' "Last checked with" lines (the release history's excepted), the protocol document's
-    constraint and the release-history row. The version, the release constant, the counts, the
-    digests, the downgrade posture and the suite counts are pinned by the current release's
-    class (2.29.10)."""
+    protocol document's constraint and the release-history row. The version, the release constant,
+    the counts, the digests, the downgrade posture, the suite counts and the problems page's
+    "Last checked with" line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state.py",
@@ -6086,10 +6085,6 @@ class AcceptanceGateRobustnessReleaseTest(unittest.TestCase):
                   if self.SENTENCE in r["rationale"]]
         self.assertEqual(sorted(others), sorted(self.CHANGED))
 
-    def test_the_pages_carry_their_last_checked_line(self):
-        self.assertIn("Last checked with: Workflow 2.29.5.",
-                      (REPO_ROOT / "docs" / "common-problems.md").read_text())
-
     def test_the_protocol_document_states_the_constraint(self):
         doc = (REPO_ROOT / "payload/docs/ai-workflow/ORCHESTRATION_PROTOCOL.md").read_text()
         self.assertIn("Workflow 2.29.5 changes no flag and no protocol operation either, "
@@ -6108,7 +6103,7 @@ class BundleRevisionSectionsReleaseTest(unittest.TestCase):
     """Release 2.29.6 (bundle-revision-sections): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.24)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "docs/ai-workflow/REVIEW_PROTOCOL.md",
                ".claude/commands/milestone-implement.md",
@@ -6154,7 +6149,7 @@ class RetentionTestPinsReleaseTest(unittest.TestCase):
     """Release 2.29.7 (retention-test-pins): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.24)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -6196,7 +6191,7 @@ class CommandWordingPinsReleaseTest(unittest.TestCase):
     """Release 2.29.8 (command-wording-pins): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.24)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -6243,7 +6238,7 @@ class GatePolicyTestPinsReleaseTest(unittest.TestCase):
     """Release 2.29.9 (gate-policy-test-pins): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.24)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -6288,7 +6283,7 @@ class RetentionIndexFdCloseReleaseTest(unittest.TestCase):
     """Release 2.29.10 (retention-index-fd-close): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.24)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -6331,7 +6326,7 @@ class PayloadTestHardeningOneReleaseTest(unittest.TestCase):
     """Release 2.29.11 (payload-test-hardening-1): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.24)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_integration_test.py",
@@ -6374,7 +6369,7 @@ class PayloadPolishBatchReleaseTest(unittest.TestCase):
     """Release 2.29.12 (payload-polish-batch): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.24)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state.py",
@@ -6419,7 +6414,7 @@ class PayloadPolishTwoReleaseTest(unittest.TestCase):
     regular-file sentence of the retention page, the roadmap row and the release-history row.
     The version, the release constant, the counts, the digests, the downgrade posture, the
     suite counts, the "Last checked with" lines of the history and retention pages and the
-    protocol list line are pinned by the current release's class (2.29.24)."""
+    protocol list line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state.py",
@@ -6481,7 +6476,7 @@ class PayloadPolishThreeReleaseTest(unittest.TestCase):
     checked with" line, the roadmap row and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts, the history
     page's "Last checked with" line and the protocol list line are pinned by the current
-    release's class (2.29.24)."""
+    release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state.py",
@@ -6533,7 +6528,7 @@ class PayloadPolishFourReleaseTest(unittest.TestCase):
     protocol document's constraint, the roadmap row and the release-history row. The version,
     the release constant, the counts, the digests, the downgrade posture, the suite counts, the
     history page's "Last checked with" line and the protocol list line are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -6579,7 +6574,7 @@ class PayloadPolishFiveReleaseTest(unittest.TestCase):
     protocol document's constraint, the roadmap row and the release-history row. The version,
     the release constant, the counts, the digests, the downgrade posture, the suite counts, the
     history page's "Last checked with" line and the protocol list line are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_integration_test.py",
@@ -6625,7 +6620,7 @@ class GuardAndNitsReleaseTest(unittest.TestCase):
     protocol document's constraint, the roadmap row and the release-history row. The version,
     the release constant, the counts, the digests, the downgrade posture, the suite counts, the
     history page's "Last checked with" line and the protocol list line are pinned by the
-    current release's class (2.29.24)."""
+    current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state_test.py")
@@ -6671,7 +6666,7 @@ class ContextFilesContainmentReleaseTest(unittest.TestCase):
     protocol's copy rules and the release-history row. The version, the release constant, the
     counts, the digests, the downgrade posture, the suite counts, the history page's "Last
     checked with" line and the protocol list line are pinned by the current release's class
-    (2.29.24)."""
+    (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "docs/ai-workflow/REVIEW_PROTOCOL.md",
                "scripts/prepare-ai-review.sh", "scripts/workflow_fingerprint_generalization_test.py",
@@ -6719,7 +6714,7 @@ class ReviewAttributionReleaseTest(unittest.TestCase):
     records carry its sentence, the protocol document's constraint, the gate policy guide's
     rule and the release-history row. The version, the release constant, the counts, the
     digests, the downgrade posture, the suite counts, the history page's "Last checked with"
-    line and the protocol list line are pinned by the current release's class (2.29.24)."""
+    line and the protocol list line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/GATE_POLICY.md", "docs/ai-workflow/ORCHESTRATION_PROTOCOL.md",
                "scripts/workflow_acceptance_matrix_test.py", "scripts/workflow_forge.py",
@@ -6770,7 +6765,7 @@ class ReviewHeadAndTokenChecksReleaseTest(unittest.TestCase):
     changed records carry its sentence, the protocol document's constraint, the gate policy
     guide's rule and the release-history row. The version, the release constant, the counts,
     the digests, the downgrade posture, the suite counts, the history page's "Last checked
-    with" line and the protocol list line are pinned by the current release's class (2.29.24)."""
+    with" line and the protocol list line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/GATE_POLICY.md", "docs/ai-workflow/ORCHESTRATION_PROTOCOL.md",
                "scripts/workflow_forge.py", "scripts/workflow_gate_policy_test.py",
@@ -6823,7 +6818,7 @@ class TakeoverJournalBindingReleaseTest(unittest.TestCase):
     changed records carry its sentence, the protocol document's constraint and the
     release-history row. The version, the release constant, the counts, the digests, the
     downgrade posture, the suite counts, the history page's "Last checked with" line and the
-    protocol list line are pinned by the current release's class (2.29.24)."""
+    protocol list line are pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_integration_test.py",
                "scripts/workflow_protocol.py", "scripts/workflow_protocol_test.py",
@@ -6868,7 +6863,7 @@ class TakeoverEvidenceCheckReleaseTest(unittest.TestCase):
     changed records carry its sentence, the protocol document's constraint and the
     release-history row. The version, the release constant, the counts, the digests, the
     downgrade posture, the suite counts and the history page's "Last checked with" line are
-    pinned by the current release's class (2.29.24)."""
+    pinned by the current release's class (2.29.25)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_integration_test.py",
                "scripts/workflow_protocol.py", "scripts/workflow_protocol_test.py",
@@ -6913,7 +6908,7 @@ class ConformanceSparseCheckoutReleaseTest(unittest.TestCase):
     changed records carry its sentence, the protocol document's constraint and the
     release-history row. The version, the release constant, the counts, the digests, the
     downgrade posture, the suite counts and the history page's "Last checked with" line are
-    pinned by the current release's class (2.29.24). The template's checkout inputs are pinned by
+    pinned by the current release's class (2.29.25). The template's checkout inputs are pinned by
     ConformanceTemplate."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
@@ -6963,10 +6958,12 @@ class ConformanceSparseCheckoutReleaseTest(unittest.TestCase):
 
 
 class ProgramLookupAndArchiveOwnerReleaseTest(unittest.TestCase):
-    """Release 2.29.24 (program-lookup-and-archive-owner, a hotfix outside the roadmap): the
-    version, the release constant, the counts, the digests, the record sentences, the downgrade
-    posture, the suite counts, the "Last checked with" lines of the history, retention and
-    exit-code pages, the protocol document's lines and the release-history row."""
+    """Release 2.29.24 (program-lookup-and-archive-owner, a hotfix outside the roadmap): its
+    changed records carry its sentence, the "Last checked with" lines of the retention and
+    exit-code pages, the protocol document's constraint and the release-history row. The version,
+    the release constant, the counts, the digests, the downgrade posture, the suite counts, the
+    history page's "Last checked with" line and the protocol list line are pinned by the current
+    release's class (2.29.25)."""
 
     CHANGED = (
         ".claude/commands/archive-finished-item.md",
@@ -6996,8 +6993,58 @@ class ProgramLookupAndArchiveOwnerReleaseTest(unittest.TestCase):
         return next(line for line in self.history.splitlines()
                     if line.startswith(f"| {version} |"))
 
-    def test_the_release_names_2_29_24_and_adds_no_record(self):
-        self.assertEqual(self.manifest["workflow_version"], "2.29.24")
+    def test_every_record_changed_by_the_release_carries_its_sentence(self):
+        self.assertEqual(sorted(r["target_path"] for r in self.manifest["artifacts"]
+                                if self.SENTENCE in r["rationale"]), sorted(self.CHANGED))
+        self.assertEqual([r["target_path"] for r in self.manifest["templates"]
+                          if self.SENTENCE in r["derivation"]], [])
+
+    def test_the_pages_carry_their_last_checked_line(self):
+        for page in ("RETENTION.md", "exit-codes.md"):
+            with self.subTest(page):
+                self.assertIn("Last checked with: Workflow 2.29.24.", (REPO_ROOT / "docs" / page).read_text())
+
+    def test_the_protocol_document_states_the_constraint(self):
+        doc = (REPO_ROOT / "payload/docs/ai-workflow/ORCHESTRATION_PROTOCOL.md").read_text()
+        self.assertIn("Workflow 2.29.24 changes no flag and no protocol operation either, "
+                      "and the protocol stays `1.5`", doc)
+
+    def test_the_release_history_row_names_the_release_and_the_way_back(self):
+        for needle in ("only in absolute folders of `PATH` that lie outside the checkouts that `git worktree list` names",
+                       "`GIT_INDEX_FILE` stays when it is an index of this repository",
+                       "`foreign` or `unproven`", "`index_problem`", "`archive_foreign` or `archive_unproven`",
+                       "stay until they are removed by hand", "should all use the same Workflow release. Update all of them before",
+                       "gains 24 tests", "`WORKFLOW_RELEASE` becomes 2.29.24", "Orchestration Protocol 1.5",
+                       "Back to 2.29.23", "restores the older files", "nothing needs undoing", "v2.29.24"):
+            self.assertIn(needle, self.row())
+        self.assertNotIn("closes #", self.row())
+        self.assertLess(self.history.index("| 2.29.24 |"), self.history.index("| 2.29.23 |"))
+
+
+class ModuleSearchPathReleaseTest(unittest.TestCase):
+    """Release 2.29.25 (module-search-path, a hotfix outside the roadmap): the
+    version, the release constant, the counts, the digests, the record sentences, the downgrade
+    posture, the suite counts, the "Last checked with" lines of the history and
+    common-problems pages, the protocol document's lines and the release-history row."""
+
+    CHANGED = (
+        "docs/ai-workflow/ORCHESTRATION_PROTOCOL.md",
+        "scripts/prepare-ai-review.sh",
+        "scripts/workflow_fingerprint_generalization_test.py",
+        "scripts/workflow_protocol.py",
+        "scripts/workflow_protocol_test.py")
+    SENTENCE = "module-search-path (workflow-2.29.25)"
+
+    def setUp(self):
+        self.manifest = json.loads((REPO_ROOT / "manifest.json").read_text())
+        self.history = (REPO_ROOT / "docs" / "release-history.md").read_text()
+
+    def row(self, version: str = "2.29.25") -> str:
+        return next(line for line in self.history.splitlines()
+                    if line.startswith(f"| {version} |"))
+
+    def test_the_release_names_2_29_25_and_adds_no_record(self):
+        self.assertEqual(self.manifest["workflow_version"], "2.29.25")
         by_category = {}
         for entry in self.manifest["artifacts"]:
             by_category[entry["category"]] = by_category.get(entry["category"], 0) + 1
@@ -7010,7 +7057,7 @@ class ProgramLookupAndArchiveOwnerReleaseTest(unittest.TestCase):
 
     def test_the_release_constant_is_the_manifest_version(self):
         text = (REPO_ROOT / "payload/scripts/workflow_protocol.py").read_text()
-        self.assertIn('WORKFLOW_RELEASE = "2.29.24"', text)
+        self.assertIn('WORKFLOW_RELEASE = "2.29.25"', text)
         self.assertIn('PROTOCOL_VERSION = "1.5"', text)
 
     def test_every_record_changed_by_the_release_carries_its_sentence(self):
@@ -7028,15 +7075,14 @@ class ProgramLookupAndArchiveOwnerReleaseTest(unittest.TestCase):
         block = self.manifest["manager"]
         self.assertEqual(block["min_manager_version"], "1.13.0")
         posture = block["downgrade_boundary"]["posture"]
-        for needle in ("2.29.24", "2.29.23", "changes how programs are looked up and started and how the "
-                       "retention commands tell whose an archive is, and no state schema",
-                       "absolute PATH folders outside the checkouts that git worktree list names for the repository",
-                       "archive_foreign or archive_unproven", "adds index_problem when the index cannot be used",
-                       "Orchestration Protocol stays 1.5", "workflow-manager update back to 2.29.23",
-                       "archives and index.jsonl keep their form",
+        for needle in ("2.29.25", "2.29.24", "changes the PYTHONPATH that scripts/prepare-ai-review.sh gives to "
+                       "its Python programs, and no state schema",
+                       "gets the installed scripts folder and nothing else",
+                       "found also under PYTHONSAFEPATH", "a PYTHONPATH of the caller is not used",
+                       "Orchestration Protocol stays 1.5", "workflow-manager update back to 2.29.24",
                        "the downgrade loses nothing and nothing needs undoing",
                        "/release-checkpoint-start", "2.14.0",
-                       "The guidance of 2.29.23 and earlier still applies unchanged",
+                       "The guidance of 2.29.24 and earlier still applies unchanged",
                        "The release tooling and the maintainer documents are not part of the installed release."):
             self.assertIn(needle, posture)
         self.assertIsNone(block["downgrade_boundary"]["undetectable"])
@@ -7047,35 +7093,39 @@ class ProgramLookupAndArchiveOwnerReleaseTest(unittest.TestCase):
         self.assertEqual(block["conformance"]["suites"], {
             "workflow_acceptance_matrix_test.py": 453, "workflow_protocol_test.py": 344,
             "workflow_state_test.py": 1252, "workflow_gate_policy_test.py": 467,
-            "workflow_fingerprint_generalization_test.py": 154,
+            "workflow_fingerprint_generalization_test.py": 156,
             "workflow_state_completion_obligations_test.py": 330,
             "workflow_integration_test.py": 399, "workflow_fingerprint_test.py": 283,
             "workflow_test_harness_test.py": 27})
 
     def test_the_pages_carry_their_last_checked_line(self):
-        for page in ("release-history.md", "RETENTION.md", "exit-codes.md"):
+        for page in ("release-history.md", "common-problems.md"):
             with self.subTest(page):
-                self.assertIn("Last checked with: Workflow 2.29.24.", (REPO_ROOT / "docs" / page).read_text())
+                self.assertIn("Last checked with: Workflow 2.29.25.", (REPO_ROOT / "docs" / page).read_text())
+
+    def test_the_common_problems_page_says_how_a_hook_names_its_program(self):
+        text = " ".join((REPO_ROOT / "docs" / "common-problems.md").read_text().split())
+        self.assertIn("### A Git hook does not find a program of `.venv/bin`", text)
+        self.assertIn("Name the program by its path in the hook.", text)
 
     def test_the_protocol_document_states_the_constraint(self):
         doc = (REPO_ROOT / "payload/docs/ai-workflow/ORCHESTRATION_PROTOCOL.md").read_text()
-        self.assertIn("Workflow 2.29.24 changes no flag and no protocol operation either, "
+        self.assertIn("Workflow 2.29.25 changes no flag and no protocol operation either, "
                       "and the protocol stays `1.5`", doc)
-        self.assertIn("**Workflow 2.29.22**, **Workflow 2.29.23** and "
-                      "**Workflow 2.29.24** (all protocol `1.5`)", doc)
-        self.assertIn('"workflow_release": "2.29.24"', doc)
+        self.assertIn("**Workflow 2.29.23**, **Workflow 2.29.24** and "
+                      "**Workflow 2.29.25** (all protocol `1.5`)", doc)
+        self.assertIn('"workflow_release": "2.29.25"', doc)
 
     def test_the_release_history_row_names_the_release_and_the_way_back(self):
-        for needle in ("only in absolute folders of `PATH` that lie outside the checkouts that `git worktree list` names",
-                       "`GIT_INDEX_FILE` stays when it is an index of this repository",
-                       "`foreign` or `unproven`", "`index_problem`", "`archive_foreign` or `archive_unproven`",
-                       "stay until they are removed by hand", "should all use the same Workflow release. Update all of them before",
-                       
-                       "gains 24 tests", "`WORKFLOW_RELEASE` becomes 2.29.24", "Orchestration Protocol 1.5",
-                       "Back to 2.29.23", "restores the older files", "nothing needs undoing", "v2.29.24"):
+        for needle in ("also when `PYTHONSAFEPATH` is set",
+                       "gets `PYTHONPATH` with the installed `scripts` folder and nothing else",
+                       "only in a `PYTHONPATH` of the caller are not used",
+                       "names a program of `.venv/bin` by its path", "the rule for `PATH` is that of 2.29.24",
+                       "gains two tests", "`WORKFLOW_RELEASE` becomes 2.29.25", "Orchestration Protocol 1.5",
+                       "Back to 2.29.24", "restores the older files", "nothing needs undoing", "v2.29.25"):
             self.assertIn(needle, self.row())
         self.assertNotIn("closes #", self.row())
-        self.assertLess(self.history.index("| 2.29.24 |"), self.history.index("| 2.29.23 |"))
+        self.assertLess(self.history.index("| 2.29.25 |"), self.history.index("| 2.29.24 |"))
 
 
 class RoadmapRowPinTest(unittest.TestCase):
