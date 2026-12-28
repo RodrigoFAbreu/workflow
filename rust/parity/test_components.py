@@ -17,6 +17,7 @@ import textwrap
 import unittest
 import zipfile
 from pathlib import Path
+from statistics import median
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -780,6 +781,23 @@ class WorkflowFileTest(unittest.TestCase):
                     loads = [sum(costs.get(cid, usual) for cid in shard) for shard in shards]
                     self.assertLess(max(loads), 1.1 * min(loads))
                     self.assertLess(max(loads) / 4000, 60 * 60)  # four processes, half of the job's time
+
+    def test_the_component_with_the_longest_shards_starts_first(self):
+        found = components.discover()
+        jobs = components.matrix(found)["include"]
+        times = [components.shard_time(found[job["component"]]) for job in jobs]
+        self.assertGreater(min(times), 0)
+        self.assertEqual(times, sorted(times, reverse=True))
+        self.assertEqual(sorted((job["component"], job["shard"]) for job in jobs),
+                         sorted((name, index) for name, c in found.items() for index in c.indexes))
+        # The estimate is the load that parity.py gives a shard.
+        for name, component in found.items():
+            costs = parity._read_shard_costs(component)
+            cases = [SimpleNamespace(id=path.parent.name, component=component)
+                     for path in component.cases.glob("*/case.json")]
+            usual = median(costs.values())
+            first = sum(costs.get(case.id, usual) for case in parity.select_shard(cases, (1, component.shards), costs))
+            self.assertAlmostEqual(components.shard_time(component) / first, 1, delta=0.05, msg=name)
 
     def test_the_shards_take_the_places_that_the_other_jobs_leave(self):
         self.assertEqual(components.parallel(), 8)

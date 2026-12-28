@@ -19,6 +19,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import median
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -203,11 +204,23 @@ def path_owner(path, known, harness=HARNESS + "/"):
 
 # ------------------------------------------------------------------- the matrix
 
+def shard_time(component):
+    """The estimated milliseconds of one shard, as parity.py divides the cases; 0 without measured times."""
+    if not component.costs.is_file():
+        return 0
+    costs = json.loads(component.costs.read_text("utf-8"))
+    usual = median(costs.values())
+    return sum(costs.get(path.parent.name, usual) for path in component.cases.glob("*/case.json")) / component.shards
+
+
 def matrix(found):
-    """One entry per shard job; `label` completes the job name and `id` the artifact name."""
+    """One entry per shard job; `label` completes the job name and `id` the artifact name.
+
+    GitHub starts the jobs in this order, and not all at once. The component with the longest shards
+    is first, so that no long shard starts last."""
     return {"include": [
         {"component": c.name, "shard": i, "shards": c.shards, "label": c.label(i), "id": c.shard_id(i)}
-        for c in found.values() for i in c.indexes]}
+        for c in sorted(found.values(), key=shard_time, reverse=True) for i in c.indexes]}
 
 
 def parallel(jobs=MAX_CI_JOBS):

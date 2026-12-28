@@ -25,7 +25,8 @@ SCENE is {"common": RUN, "runs": [RUN, ...]}. A run is put over the common one, 
     processes  by name, in this order: {"sh": SCRIPT, "tag": TEXT}, a process in a session of its own that nobody waits for.
                It runs `sleep` when no script is stated; TEXT is the ownership tag in its environment. `$tag` is a tag of
                the scene alone, so that no process of another case belongs to its jobs. A script says with
-               `echo ready` that it is at work, and with `echo ready $!` also which process it left. All are ended at the end
+               `echo ready` that it is at work, and with `echo ready $!` also which process it left. "ends" (true) says that
+               it ends by itself, or by what the case does: the report then waits for its end. All are ended at the end
     carry      {"kind", "role", "record", "worked"}: the job `job1` of a carry, which `job_carry_wrappers.py` starts in the
                place `s`; its managed repository and its runtime root are then those of the call
     sh         a script that then runs in the scene
@@ -46,6 +47,7 @@ import signal
 import stat
 import subprocess
 import sys
+import time
 import types
 from pathlib import Path
 
@@ -59,6 +61,8 @@ import py_call
 
 NOW = 1767323045.0
 STOPPED = 97
+#: For how many seconds the report waits for a process that ends.
+ENDS_WITHIN = 30
 TAG = "WORKFLOW_CONTROLLER_OWNERSHIP"
 SCRIPT = "scripts/workflow_protocol.py"
 
@@ -334,6 +338,7 @@ class Scene:
                                        stderr=subprocess.DEVNULL, start_new_session=True)
             process.child = (process.stdout.readline().split()[1:] or [b"none"])[0].decode("ascii")
             if not re.search(rf"\b({process.pid}|{process.child})\b", known):
+                process.ends = stated.get("ends", False)
                 return process
             _end(process)
         raise SystemExit("no process id that is not in the case")
@@ -411,6 +416,11 @@ class Scene:
         return out
 
     def alive(self):
+        # A lock is free some milliseconds before the process that held it has ended. It is only looked at and not
+        # collected: `_end` still needs its number.
+        until = time.monotonic() + ENDS_WITHIN
+        while any(process.ends and _runs(process) for process in self.processes.values()) and time.monotonic() < until:
+            time.sleep(0.01)
         return [f"process {name} {'runs' if _runs(process) else 'has ended'}" for name, process in self.processes.items()]
 
 
