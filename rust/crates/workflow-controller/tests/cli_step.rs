@@ -611,10 +611,14 @@ fn a_time_that_no_float_can_hold_is_no_limit() {
     assert!(job.contains("\"status\": \"FINISHED\""), "{job}");
 }
 
+/// Limits of 12 to 14 end like this. Below that no job is recorded yet, above it the worker starts. A file
+/// that the test itself was started with would count too, so it is closed; only Bash closes any number.
 fn a_step_with_too_few_open_files_is_refused() {
     let scene = Scene::new(&json!({"claude": "turn; eof\n"}));
-    let mut limited = sh("ulimit -n 13; exec \"$0\" \"$@\"");
-    limited.arg(scene.installed());
+    let script = "for file in /proc/$$/fd/*; do n=${file##*/}; [ $n -le 2 ] || exec {n}>&-; done
+        ulimit -n 13; exec \"$0\" \"$@\"";
+    let mut limited = Command::new("bash");
+    limited.args(["-c", script]).arg(scene.installed());
     let done = scene.start_as(limited, &["step", "repo"], Stdio::piped());
     let done = done.wait_with_output().unwrap();
     assert_eq!(done.status.code(), Some(20), "{}", err(&done));
