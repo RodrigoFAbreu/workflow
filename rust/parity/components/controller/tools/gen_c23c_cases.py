@@ -448,7 +448,7 @@ def job_cases():
         f"Ctrl-C: {' '.join(args)}": {"files": record(LOW, mine_of("a")), "processes": {"h": {"sh": holder}},
                                       "calls": [{"args": args, "when": waits, "then": "INT"}]}
         for args in (CHECK, RESERVE, [*USAGE, "--renew", token("a")], [*USAGE, "--release", token("a")], USAGE)
-    } | {"it is released": {"files": record(LOW), "processes": {"h": {"sh": holder}},
+    } | {"it is released": {"files": record(LOW), "processes": {"h": {"sh": holder, "ends": True}},
                             "calls": [{"args": CHECK, "when": waits, "then": "kill -KILL $pid:h"}]}})
     case("output", "Output that nobody reads or that takes nothing.", {
         "the view": {"files": record(LOW), "calls": [{"args": args, "stdout": how} for how in ("closed", "full") for args in both(*USAGE)]},
