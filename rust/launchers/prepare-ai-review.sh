@@ -6,8 +6,23 @@ if [[ ${WORKFLOW_PRIVATE_EXECUTABLE+x} ]]; then
   unset WORKFLOW_PRIVATE_EXECUTABLE
   [[ $bin = /* ]] || bin="$PWD/$bin"
 else
-  root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$PWD
-  bin="$root/scripts/workflow"
+  # The nearest folder at or above the current one with a `.git`, when both belong to this user,
+  # else the current one.
+  root=$PWD
+  # The `x` keeps a newline at the end of the name.
+  if top=$(pwd -P 2>/dev/null && printf x); then
+    top=${top%$'\nx'}
+    top=${top%/}
+    while :; do
+      if [[ -d $top/.git || -f $top/.git ]]; then
+        [[ -O ${top:-/} && -O $top/.git ]] && root=$top
+        break
+      fi
+      [[ $top ]] || break
+      top=${top%/*}
+    done
+  fi
+  bin="${root%/}/scripts/workflow"
 fi
 
 if [[ ! -e $bin ]]; then

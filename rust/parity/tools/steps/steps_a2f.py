@@ -149,7 +149,8 @@ def preview_archive(ctx):
         mode = MODES[1]
     else:
         raise Refusal("RetentionError", "archive and remove previews do not admit an apply mode",
-                      code=ac or rc, evidence=views)
+                      code=rc if rc in ("archive_foreign", "archive_unproven") else ac or rc,
+                      evidence=views)
     ctx.work_item_id, ctx.work_item_source = item, "argument"
     return "preview", {"mode": mode, **views}, None
 

@@ -47,8 +47,8 @@ EVIDENCE = (
     'git ls-files --stage; } > .a2a-git; exit $s'
 )
 NO_FORGE = (
-    'mkdir -p .git/a2e-bin && ln -s "$(command -v git)" .git/a2e-bin/git && '
-    'git remote add origin https://github.com/o/n.git && PATH="$PWD/.git/a2e-bin" '
+    'mkdir -p $HOME/a2e-bin && ln -s "$(command -v git)" $HOME/a2e-bin/git && '
+    'git remote add origin https://github.com/o/n.git && PATH="$HOME/a2e-bin" '
 )
 
 #: The step alone gets a limit of 1024 bytes on the size of a file it writes.

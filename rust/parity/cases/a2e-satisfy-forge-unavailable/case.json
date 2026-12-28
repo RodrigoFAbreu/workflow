@@ -7,7 +7,7 @@
     "python": [
       "sh",
       "-c",
-      "export TMPDIR=\"${PWD%/*}\"; mkdir -p .git/a2e-bin && ln -s \"$(command -v git)\" .git/a2e-bin/git && git remote add origin https://github.com/o/n.git && PATH=\"$PWD/.git/a2e-bin\"  \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed \"s#$PWD#<CWD>#g\" .git/a2e-out; sed \"s#$PWD#<CWD>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2a-git; exit $s",
+      "export TMPDIR=\"${PWD%/*}\"; mkdir -p $HOME/a2e-bin && ln -s \"$(command -v git)\" $HOME/a2e-bin/git && git remote add origin https://github.com/o/n.git && PATH=\"$HOME/a2e-bin\"  \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed \"s#$PWD#<CWD>#g\" .git/a2e-out; sed \"s#$PWD#<CWD>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2a-git; exit $s",
       "sh",
       "{PYTHON}",
       "{PARITY}/tools/steps/step.py",
@@ -23,7 +23,7 @@
     "rust": [
       "sh",
       "-c",
-      "export TMPDIR=\"${PWD%/*}\"; mkdir -p .git/a2e-bin && ln -s \"$(command -v git)\" .git/a2e-bin/git && git remote add origin https://github.com/o/n.git && PATH=\"$PWD/.git/a2e-bin\"  \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed \"s#$PWD#<CWD>#g\" .git/a2e-out; sed \"s#$PWD#<CWD>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2a-git; exit $s",
+      "export TMPDIR=\"${PWD%/*}\"; mkdir -p $HOME/a2e-bin && ln -s \"$(command -v git)\" $HOME/a2e-bin/git && git remote add origin https://github.com/o/n.git && PATH=\"$HOME/a2e-bin\"  \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed \"s#$PWD#<CWD>#g\" .git/a2e-out; sed \"s#$PWD#<CWD>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2a-git; exit $s",
       "sh",
       "{RUST_TARGET}/workflow",
       "--now",

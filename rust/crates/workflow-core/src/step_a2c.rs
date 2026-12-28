@@ -12,9 +12,9 @@ use crate::constants::{
 };
 use crate::errors::{is_workflow_class, Attr, WorkflowError};
 use crate::gate_policy_history::{assert_gate_policy_fields_unchanged_or_tightened, Gp};
-use crate::git::{run_text, GitEnv, SystemGit};
+use crate::git::{run_text, GitEnv};
 use crate::git_state::read_json_at_commit_or_empty;
-use crate::git_transitions::{committed_checkpoint_status, head_sha, system_python_program};
+use crate::git_transitions::{committed_checkpoint_status, head_sha, system_python};
 use crate::git_transitions_5c_claims::{resolve_claim, write_worktree_identity};
 use crate::git_transitions_5d::{
     observe_checkpoint_start_release, owner_mutation, release_checkpoint, OwnerWindow,
@@ -244,7 +244,7 @@ fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     owner_mutation(git, temp, &SystemIds, root, id, token, &window, |_| {
         completion = Some(with_locks(git, temp, root, None, |txn| {
             let paths = ctx.opts.all("--stage-path");
-            let python = SystemGit::with_program(system_python_program());
+            let python = system_python(root);
             let preflight = SystemPreFlight {
                 git,
                 python: &python,
@@ -609,7 +609,7 @@ mod tests {
             return;
         }
         let root = TestDir::new("a2c-start-lifecycle-order");
-        let git = SystemGit::default();
+        let git = crate::git::SystemGit::default();
         let temp = SystemTempRoot;
         run_text(
             &git,

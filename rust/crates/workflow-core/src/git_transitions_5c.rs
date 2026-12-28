@@ -30,7 +30,7 @@ use crate::constants::{
     STATE_WRITER_SURFACE_PREFIXES, VERIFIER_ENTRY,
 };
 use crate::errors::is_workflow_class;
-use crate::git::{hardened_run, hardened_run_bytes, run_text, GitEnv, GitRunner};
+use crate::git::{hardened_run, hardened_run_bytes, run_text, GitEnv, GitFor, GitRunner};
 use crate::git_state::{
     attr_get, blob_mode_and_sha_at_commit, hash_object, read_json_at_commit_or_empty,
     scoped_state_from, Scope, DEFAULT_STATE_PATH,
@@ -1589,6 +1589,10 @@ pub fn materialize_pinned_worktree_at_commit(
         let hooks_dir = py_join(&scratch, Path::new(".git/hooks"));
         rmtree_ignore_errors(&hooks_dir);
         mkdir_parents_exist_ok(&hooks_dir)?;
+        let git = &GitFor {
+            git,
+            root: repo_root,
+        };
         hardened_run(
             git,
             &[

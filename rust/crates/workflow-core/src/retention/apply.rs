@@ -1,4 +1,6 @@
-mod archive;
+pub(super) mod archive;
+#[cfg(test)]
+mod owners;
 mod prune;
 mod remove;
 
@@ -12,7 +14,9 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
 
+use crate::forge::repository_matches;
 use crate::git::{self, Captured, CwdRepr, GitEnv, GitError, SubprocessCall};
+use crate::programs::HostPrograms;
 use crate::pyfmt::os::{errno_name, path_text, py_realpath, strerror};
 use crate::pyfmt::py_repr_str;
 use crate::retention_archive::{self as tar, Record};
@@ -429,6 +433,13 @@ struct Finished {
     dest: Destination,
 }
 
+impl Finished {
+    /// OWNER/NAME of the item's pull request, as the forge answered in this run.
+    fn us(&self) -> Option<&str> {
+        archive::repository_of(&self.pull_request["url"])
+    }
+}
+
 fn select_finished(
     context: &ReportContext<'_>,
     repo: &Path,
@@ -569,11 +580,15 @@ fn git_tracked(context: &ReportContext<'_>, root: &Path, id: &str, verb: &str) -
     Ok(())
 }
 
-fn program(context: &ReportContext<'_>, options: &ApplyOptions<'_>) -> R<OsString> {
+fn program(context: &ReportContext<'_>, root: &Path, options: &ApplyOptions<'_>) -> R<OsString> {
     if let Some(program) = options.zstd.filter(|name| !name.is_empty()) {
         return Ok(program.into());
     }
-    crate::forge::which(context.forge.environ, "zstd")?.ok_or_else(|| {
+    let path = context.forge.environ.get("PATH");
+    let found = HostPrograms::of(root)
+        .map_err(crate::errors::WorkflowError::from)
+        .and_then(|programs| programs.which("zstd", path.as_deref()));
+    found.map_err(PythonError::from)?.ok_or_else(|| {
         refuse(
             "zstd_missing",
             "the zstd program was not found on PATH",

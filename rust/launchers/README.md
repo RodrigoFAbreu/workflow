@@ -45,23 +45,32 @@ usage spelling; under Q-O3, a renamed `.py` launcher uses its own basename in
 Rust usage. The complete Python module and its in-process interface remain in
 place; only the main block is replaced at cutover.
 
+## Checkout root
+
+The state, fingerprint, backlog and prepare-review launchers take the nearest
+folder at or above the current one that has a `.git` (a folder or a file), with
+links resolved. When that folder or its `.git` belongs to another user, or there
+is none, they take the current folder. They read the folders and start no
+program for it. Only the folders count: the `GIT_*` variables, `safe.directory`
+and what is in the `.git` do not change the choice. So a folder inside `.git`
+and a bare repository inside a checkout select that checkout.
+`test_checkout_root.py` pins this.
+
 ## State and fingerprint
 
 The inactive state and fingerprint main blocks select `scripts/workflow` under
-Git's worktree top level for the invocation directory, falling back to the
-current directory when Git cannot supply a top level. The private executable
+the checkout root ("Checkout root", above). The private executable
 handoff takes precedence. An execution failure prints one path and reason on
 stderr, produces no stdout, and exits 1.
 
 Python runs the invoked script's own code. The cutover block runs
-`<Git top level or cwd>/scripts/workflow`. For example, `--help` from a
+`<checkout root>/scripts/workflow`. For example, `--help` from a
 directory outside any Git repository without a `scripts/workflow` prints usage
 under Python but exits 1 through the launcher.
 
 At cutover the full Python modules remain available for in-process imports,
 including the Controller's functions, signatures, constants and source literals;
-only their main blocks change. Git is not consulted when the private handoff is
-set.
+only their main blocks change.
 
 `python3 -I scripts/workflow_state.py` fails with `ModuleNotFoundError` before
 any main block runs, because the module imports `workflow_fingerprint` from its
@@ -75,9 +84,8 @@ module.
 The inactive backlog main block selects the last explicit `--repo-root` accepted
 by the legacy parser, resolving relative roots from cwd. When the full parse fails,
 it still keeps an explicit `--repo-root` so that root's binary reports the usage
-error. Otherwise it uses Git's
-worktree top level, or cwd when Git cannot supply one. The private handoff takes
-precedence. An execution failure writes one path and reason to stderr, emits no
+error. Otherwise it uses the checkout root ("Checkout root", above). The private
+handoff takes precedence. An execution failure writes one path and reason to stderr, emits no
 stdout and exits 1. The full Python module and its in-process interfaces remain
 available; only the main block changes at cutover.
 
@@ -90,8 +98,8 @@ extension) prints `workflow_backlog.py`, where Python prints the invoked name.
 ## Prepare-review launcher
 
 The inactive `prepare-ai-review.sh` selects `WORKFLOW_PRIVATE_EXECUTABLE` first
-and consumes it, otherwise `scripts/workflow` under Git's worktree top level,
-or under the current directory outside a worktree. The selected path is final;
+and consumes it, otherwise `scripts/workflow` under the checkout root
+("Checkout root", above). The selected path is final;
 a failure prints one diagnostic to stderr and exits 1. The exec preserves the
 original launcher spelling for usage; direct invocation prints `workflow
 prepare-review`. The generator declaration `# state_writer: false` is retained.

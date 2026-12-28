@@ -40,9 +40,9 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use dispatch::Command;
-use workflow_core::generator_g1;
 use workflow_core::pyfmt::os::{left_note, oserror_class, oserror_text};
 use workflow_core::sys_access::{keep_exit_codes, keep_open_files, outlive_file_size_limit};
+use workflow_core::{generator_g1, git_environment};
 
 /// What the process writes and exits with. Built whole before anything is written.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -192,7 +192,13 @@ fn main() -> ExitCode {
         // only ENOENT (a removed working directory) is practical, so the one text is the right
         // one (as in workflow-core-protocol-cli and workflow-core-state-cli).
         let cwd = std::env::current_dir().ok();
-        run(argv0.as_deref(), command, cwd.as_deref())
+        let mut out = run(argv0.as_deref(), command, cwd.as_deref());
+        out.stderr.extend(
+            git_environment::unused_repository()
+                .unwrap_or_default()
+                .bytes(),
+        );
+        out
     });
     emit(&out)
 }

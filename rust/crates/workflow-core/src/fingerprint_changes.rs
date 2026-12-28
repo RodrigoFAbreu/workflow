@@ -40,7 +40,7 @@ use crate::fingerprint_manifest::{
     read_manifest_binding_fields, read_manifest_identifiers, read_plan_stage_manifest_fields,
 };
 use crate::fingerprint_staging::{pin_files, previous_findings_text};
-use crate::git::{run_text, GitEnv, GitRunner};
+use crate::git::{run_text, GitEnv, GitFor, GitRunner};
 use crate::git_fingerprint::{pinned_git_diff, read_bytes_at_source};
 use crate::git_transitions_5c::discover_bundle_generation_record_commits;
 use crate::pyfmt::ops::{py_get, py_subscript, PyDict};
@@ -622,6 +622,10 @@ pub fn plan_stage_changes(
         return Ok(names_this.then_some(data));
     }
 
+    let pin_git = GitFor {
+        git,
+        root: repo_root,
+    };
     let mut local = || -> R<Built> {
         if !py_is_file(&old_manifest) {
             return Ok(Built::NoBasis(SECTION_NO_RECORD));
@@ -637,7 +641,7 @@ pub fn plan_stage_changes(
             return Ok(Built::NoBasis(SECTION_NO_RECORD));
         }
         let findings = previous_findings_text(repo_root, work_item_id, Some(previous))?;
-        let diff = plan_pin_diff(git, outgoing_pin_dir, staging_pin_dir)?;
+        let diff = plan_pin_diff(&pin_git, outgoing_pin_dir, staging_pin_dir)?;
         Ok(Built::Basis(ChangesSection::Basis {
             previous_id: Some(previous.to_owned()),
             previous_revision: revision_text(field_str(&old_fields, "plan_revision")),
@@ -665,7 +669,7 @@ pub fn plan_stage_changes(
             previous_revision: revision_text(baseline.field("revision")),
             extra_lines: Vec::new(),
             findings: baseline.verdict_text.trim_end_matches('\n').to_owned(),
-            diff: plan_pin_diff(git, &pin, staging_pin_dir)?,
+            diff: plan_pin_diff(&pin_git, &pin, staging_pin_dir)?,
         }))
     };
     let sections = collect_sections(PLAN_ROLES, &mut [&mut local, &mut manual], warn)?;

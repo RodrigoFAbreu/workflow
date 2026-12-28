@@ -30,7 +30,7 @@ for i, name in enumerate(("newest", "newer", "new", "item", "another")):
     ITEMS[name] = {"phase": "MILESTONE_COMPLETE", "reviewed_implementation_head": commit,
                    "last_transition": f"2025-01-{31-i:02d}"}
     SETTINGS["pulls"][commit] = [{"state": "MERGED", "headRefOid": commit, "number": i+1,
-                                 "url": f"https://example.invalid/pr/{i+1}"}]
+                                 "url": f"https://github.com/owner/project/pull/{i+1}"}]
 ITEMS.update({"open": {"phase": "IN_PROGRESS"},
               "family": {**ITEMS["item"], "parent_work_item_id": "open"},
               "anchor": {"phase": "MILESTONE_COMPLETE"},
@@ -38,10 +38,24 @@ ITEMS.update({"open": {"phase": "IN_PROGRESS"},
               "unmerged": {**ITEMS["item"], "reviewed_implementation_head": "b" * 40},
               "unavailable": {**ITEMS["item"], "reviewed_implementation_head": "c" * 40},
               "bad": 1})
+#: The merged pull requests with an address that is not of github.com. What a command refuses before it asks whose an
+#: archive is does not depend on it.
+ELSEWHERE = {"pulls": {commit: [{**pull, "url": f"https://example.invalid/pr/{pull['number']}"} for pull in pulls]
+                       for commit, pulls in SETTINGS["pulls"].items()}}
 SETTINGS["pulls"]["b" * 40] = [{"state": "OPEN", "headRefOid": "b"*40, "number": 45}]
 SETTINGS["pulls"]["c" * 40] = {"error": "ForgeUnavailableError"}
+ELSEWHERE["pulls"] = {**SETTINGS["pulls"], **ELSEWHERE["pulls"]}
+#: An index line that names no pull request.
+BARE = '{"work_item_id":"item"}\n'
 
 CASES = {}
+
+
+def line(id, number, size=3, files=1):
+    """The index line that `archive` writes for `id`."""
+    pull = {"number": number, "url": f"https://github.com/owner/project/pull/{number}"}
+    return json.dumps({"archived_at": "2025-12-01T00:00:00Z", "bytes": size, "files": files,
+                       "pull_request": pull, "work_item_id": id}, sort_keys=True) + "\n"
 
 
 def tar_sample(contents=b"abc", nested=False, extra=False, root="item"):
@@ -80,7 +94,7 @@ def fixture(in_place=True, archive=False, nested=False, index=None, items=None, 
     if archive:
         data[FINAL] = tar_sample(nested=nested) if archive is True else archive
         if index is None:
-            index = '{"work_item_id":"item"}\n'
+            index = line("item", 4, len(data[FINAL]), 1 + nested)
     if index is not None:
         data[INDEX] = index
     return data
@@ -225,13 +239,13 @@ def prepare():
     command("archive", "apply-folder-changed", apply=True, setup=stamp_plain, fault=failure(
         "archive.rescan", None, actions=[{"write": ITEM + "a", "text": "later"}]))
     # another run ended between the selection and the lock: its archive with its line, its line alone, half a line
-    line = {"write": INDEX, "text": '{"work_item_id":"item"}\n'}
-    for name, actions in (("archived", [{"write": FINAL, "text": "another run's"}, line]), ("indexed", [line]),
+    own_line = {"write": INDEX, "text": BARE}
+    for name, actions in (("archived", [{"write": FINAL, "text": "another run's"}, own_line]), ("indexed", [own_line]),
                           ("half-line", [{"write": INDEX, "text": '{"work_item_id":'}])):
-        command("archive", f"another-run-{name}-before-the-lock", apply=True, setup=stamp_plain,
+        command("archive", f"another-run-{name}-before-the-lock", apply=True, setup=stamp_plain, settings=ELSEWHERE,
                 files=fixture(**{DIR + "keep": ""}), fault=failure("archive.rescan", None, actions=actions))
     # an index that breaks after the check under the lock gets no line, and the archive goes again
-    command("archive", "index-half-line-before-the-append", apply=True, setup=stamp_plain,
+    command("archive", "index-half-line-before-the-append", apply=True, setup=stamp_plain, settings=ELSEWHERE,
             files=fixture(index='{"work_item_id":"old"}\n'), fault=failure(
                 "index.open", None, actions=[{"write": INDEX, "text": '{"work_item_id":"old"}\nhalf'}]))
     command("archive", "apply-index-no-write", apply=True, setup=stamp_plain, files=fixture(index=""),
@@ -325,12 +339,12 @@ def prepare():
         command("remove", f"another-{name}-in-the-moved-place", apply=True, files=fixture(archive=True), fault=failure(
             "remove.examine", None, actions=[{"rename": aside, "from": LEFT.rstrip("/")}, *actions]))
     # an archive is a regular file of the archive directory, not a link to a good one and not a folder
-    good = {name: data for name, data in fixture(archive=True).items() if name != FINAL}
+    good = {name: data for name, data in fixture(archive=True, index=BARE).items() if name != FINAL}
     for name, extra, step in (("link", {"outside/good": tar_sample()}, {"symlink": FINAL, "to": "../../outside/good"}),
                               ("folder", {}, {"mkdir": FINAL})):
         for apply in (False, True):
             command("remove", f"archive-is-a-{name}{'-apply' if apply else ''}", apply=apply, files={**good, **extra},
-                    setup=[step])
+                    setup=[step], settings=ELSEWHERE)
     # a verified file that changed since the comparison stays: other text of the same length, the same text
     # with its old time, a link in its place, and one below a folder
     for name, actions in (("text", [{"write": LEFT + "a", "text": "abd"}, stamp(LEFT + "a")]),
@@ -352,9 +366,10 @@ def prepare():
     command("remove", "reselect-archive-replaced", apply=True, files=fixture(archive=True), fault=failure(
         "remove.reselect", None, actions=[{"rename": "archives/old", "from": DIR.rstrip("/")},
         {"mkdir": DIR}, {"link": FINAL, "from": "archives/old/item.tar.zst"},
-        {"write": INDEX, "text": '{"work_item_id":"item"}\n'}]))
+        {"write": INDEX, "text": line("item", 4)}]))
 
-    old = fixture(in_place=False, index="keep-this-line", **{DIR + "old.tar.zst": "old",
+    index = "".join(line(*row) for row in (("old", 11), ("history", 12, 7), ("item", 4, 1), ("open", 13), ("newest", 1)))
+    old = fixture(in_place=False, index=index, **{DIR + "old.tar.zst": "old",
                     DIR + "history.tar.zst": "history", DIR + "item.tar.zst": "x"})
     old_setup = [stamp(DIR + f"{id}.tar.zst", 31) for id in ("old", "history", "item")]
     for name, age, offset in (("future", 0, DAY), ("minus-second", 30, 1_000_000), ("equal", 30, 0),

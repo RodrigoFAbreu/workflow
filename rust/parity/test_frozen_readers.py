@@ -224,6 +224,12 @@ ALLOWED = {
     ('crates/workflow-pyast/tools/gen_parity_cases.py',
      '"scripts/workflow_state.py"))'):
         _PYAST,
+    ('crates/workflow/tests/commands/mod.rs',
+     '"scripts/prepare-ai-review.sh",'):
+        _FIXTURE_FILE,
+    ('crates/workflow/tests/git_environment.rs',
+     'write_program(&main.join("scripts/prepare-ai-review.sh"), &script);'):
+        _FIXTURE_FILE,
     ('crates/workflow/tests/cli.rs',
      '(Some("/r/scripts/workflow_state.py"), "workflow_state.py"),'):
         _PATH_DATA,

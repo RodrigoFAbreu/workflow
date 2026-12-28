@@ -338,14 +338,13 @@ class ExtractScriptsTest(unittest.TestCase):
 
 
 class PublishedOracleTest(unittest.TestCase):
-    def test_installed_2_29_22_scripts_match_the_oracle(self):
+    def test_installed_2_29_24_scripts_match_the_oracle(self):
         installed = parity.REPO / "scripts"
         protocol = (installed / "workflow_protocol.py").read_text()
         version = re.search(r'^WORKFLOW_RELEASE\s*=\s*"([\d.]+)"', protocol, re.MULTILINE)
         self.assertIsNotNone(version)
-        if tuple(map(int, version[1].split("."))) > (2, 29, 22):
-            self.skipTest(f"installed Workflow {version[1]} has moved past the 2.29.22 parity baseline")
-        self.assertEqual(version[1], "2.29.22")
+        if version[1] != "2.29.24":
+            self.skipTest(f"installed Workflow {version[1]} is not the pinned 2.29.24")
         scripts = oracle.ensure()
         self.assertEqual(oracle.scripts_digest(installed, ignore_bytecode=True),
                          oracle.scripts_digest(scripts))

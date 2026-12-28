@@ -1198,3 +1198,59 @@ fn a_refused_pack_reaps_its_child() {
     assert!(gone(&pid.borrow()));
     assert_eq!(names(&repo.adir()), Vec::<String>::new());
 }
+
+/// The first `zstd` outside the repository, or the one that the caller names.
+#[test]
+fn zstd_is_looked_up_outside_the_repository() {
+    use crate::forge::MapEnviron;
+    use std::os::unix::fs::PermissionsExt;
+
+    let repo = Repo::new("ra-zstd-search");
+    let tool = |name: &str| {
+        let path = repo.base.join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, "").unwrap();
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+        path
+    };
+    let own = tool("repo/bin/zstd");
+    let outside = tool("outside/bin/zstd");
+    fs::create_dir(repo.base.join("links")).unwrap();
+    symlink(&own, repo.base.join("links/zstd")).unwrap();
+    let found = |folders: &[PathBuf], named: Option<&OsStr>| {
+        let environ = MapEnviron(vec![(
+            "PATH".into(),
+            std::env::join_paths(folders).unwrap(),
+        )]);
+        let options = ApplyOptions {
+            archive_root: &repo.archives(),
+            now: NOW,
+            apply: false,
+            zstd: named,
+        };
+        repo.with_context(|context| {
+            let forge = Forge {
+                environ: &environ,
+                ..context.forge
+            };
+            super::super::program(&ReportContext { forge, ..*context }, &repo.root(), &options)
+        })
+    };
+    let entries = [
+        repo.root().join("bin"),
+        repo.base.join("links"),
+        "bin".into(),
+        "".into(),
+    ];
+    let rest = outside.parent().unwrap().to_owned();
+    for entry in entries {
+        let both = [entry.clone(), rest.clone()];
+        assert_eq!(found(&both, None).unwrap(), outside, "{entry:?}");
+        let error = found(&[entry], None).unwrap_err();
+        let missing =
+            matches!(&error, Failure::Report(ReportError::Refused(e)) if e.code == "zstd_missing");
+        assert!(missing, "{error:?}");
+    }
+    let named = Some(own.as_os_str());
+    assert_eq!(found(&[rest], named).unwrap(), own);
+}

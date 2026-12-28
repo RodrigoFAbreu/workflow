@@ -29,6 +29,8 @@ use crate::git::{
     self, read_all, start_thread, CwdRepr, GitEnv, GitError, GitRunner, Job, PipeThread,
     SubprocessCall, Timeout,
 };
+use crate::git_environment;
+use crate::programs::{repository_folders, trusted_path, HostPrograms};
 use crate::pyfmt::datetime::{fromisoformat, Parsed, FIRST_INSTANT, LAST_INSTANT};
 use crate::pyfmt::ops::{py_gt, py_sorted, PySet};
 use crate::pyfmt::os::{oserror_class, path_text, py_realpath, strerror};
@@ -143,6 +145,12 @@ pub type Resolve<'r> = &'r dyn Fn(&Path) -> R<GhLocation>;
 /// values because `gh_argv` puts the caller's `queried_commit` in unchecked.
 pub trait GhRunner {
     fn run(&self, argv: &[Value], timeout: Timeout) -> R<String>;
+
+    /// [`GhRunner::run`] for a query about the repository at `repo_root`.
+    fn run_for(&self, repo_root: &Path, argv: &[Value], timeout: Timeout) -> R<String> {
+        let _ = repo_root;
+        self.run(argv, timeout)
+    }
 }
 
 // ------------------------------------------------------------------ the regular expressions
@@ -399,11 +407,17 @@ pub fn temp_roots(f: &Forge) -> R<Vec<PathBuf>> {
     texts.iter().map(|t| realpath_of(t)).collect()
 }
 
-/// `_worktree_roots(repo_root)` (line 152): the real path of `repo_root`, then of every
-/// `worktree <path>` line of `git worktree list --porcelain` (split with `str.splitlines()`);
-/// a `ForgeError` from git leaves only the first.
+/// `_worktree_roots(repo_root)`: the real path of `repo_root`, then the checkouts that
+/// [`repository_folders`] reads there, then every `worktree <path>` line of
+/// `git worktree list --porcelain` (split with `str.splitlines()`); a `ForgeError` from git
+/// leaves out only the last part.
 pub fn worktree_roots(f: &Forge, repo_root: &Path) -> R<Vec<PathBuf>> {
     let mut roots = vec![realpath_of(repo_root.as_os_str())?];
+    for folder in repository_folders(&roots[0]) {
+        if !roots.contains(&folder) {
+            roots.push(folder);
+        }
+    }
     let listing = match git_text(f, repo_root, &["worktree", "list", "--porcelain"]) {
         Ok(l) => l,
         Err(e) if is_forge_error(&e) => return Ok(roots),
@@ -423,15 +437,18 @@ pub fn which(environ: &dyn Environ, cmd: &str) -> R<Option<OsString>> {
     Ok(crate::pyfmt::shutil::which(environ.get("PATH"), cmd)?)
 }
 
-/// `shutil.which("gh")`.
+/// `shutil.which("gh")` in the absolute folders of `PATH`. One inside the repository is found too:
+/// [`resolve_gh`] refuses it with its path.
 pub fn which_gh(environ: &dyn Environ) -> R<Option<OsString>> {
-    which(environ, "gh")
+    let path = trusted_path(environ.get("PATH").as_deref(), &[]);
+    Ok(crate::pyfmt::shutil::which(path, "gh")?)
 }
 
-/// `resolve_gh(repo_root)` (line 164): `{path, sha256}` of the first `gh` on `PATH`, symlinks
-/// resolved. Not found is `forge_unavailable`; a resolved executable inside the repository or
+/// `resolve_gh(repo_root)` (line 164): `{path, sha256}` of the first `gh` in an absolute folder of
+/// `PATH`, symlinks resolved. Not found is `forge_unavailable`; a resolved executable inside the repository or
 /// a worktree, then inside a temporary directory, then a world-writable executable or
-/// directory, is `forge_undecidable`. The executable is never run here.
+/// directory, is `forge_undecidable`. A repository around `repo_root` counts too. The
+/// executable is never run here.
 pub fn resolve_gh(f: &Forge, repo_root: &Path) -> R<GhLocation> {
     let Some(found) = which_gh(f.environ)? else {
         return Err(unavailable("gh is not installed (not found on PATH)"));
@@ -515,11 +532,27 @@ fn os_error_text(errno: i32, filename: &[u8]) -> (&'static str, String) {
     )
 }
 
+/// What the child does not get from this process as it is.
+#[derive(Default)]
+struct Changes {
+    path: Option<OsString>,
+    dropped: Vec<OsString>,
+}
+
 /// One spawn of `program` with argv[0] `arg0`; the error is the exec errno.
-fn spawn(program: &[u8], arg0: &[u8], args: &[Vec<u8>]) -> std::io::Result<std::process::Child> {
+fn spawn(
+    program: &[u8],
+    arg0: &[u8],
+    args: &[Vec<u8>],
+    changes: &Changes,
+) -> std::io::Result<std::process::Child> {
     let mut c = Command::new(std::ffi::OsStr::from_bytes(program));
     c.arg0(std::ffi::OsStr::from_bytes(arg0));
     c.args(args.iter().map(|a| std::ffi::OsStr::from_bytes(a)));
+    for name in &changes.dropped {
+        c.env_remove(name);
+    }
+    c.envs(changes.path.as_ref().map(|path| ("PATH", path)));
     c.stdin(Stdio::inherit())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
@@ -534,8 +567,9 @@ impl DefaultRun {
         environ: &dyn Environ,
         argv: &[Value],
         timeout: Timeout,
+        changes: &Changes,
     ) -> R<Result<Ran, (&'static str, String)>> {
-        self.execute_with(environ, argv, timeout, &start_thread)
+        self.execute_with(environ, argv, timeout, changes, &start_thread)
     }
 
     /// [`DefaultRun::execute`] with the threads for the pipes made by `start`.
@@ -544,6 +578,7 @@ impl DefaultRun {
         environ: &dyn Environ,
         argv: &[Value],
         timeout: Timeout,
+        changes: &Changes,
         start: &dyn Fn(Job) -> std::io::Result<JoinHandle<()>>,
     ) -> R<Result<Ran, (&'static str, String)>> {
         let Some(first) = argv.first() else {
@@ -586,10 +621,12 @@ impl DefaultRun {
             // are copied (`embedded null byte`). The first exec error that is not ENOENT or
             // ENOTDIR is reported, else the last one.
             args = argv_bytes(argv)?;
-            let path = environ
-                .get("PATH")
+            let searched = changes
+                .path
+                .clone()
+                .or_else(|| environ.get("PATH"))
                 .unwrap_or_else(|| OsString::from(CS_PATH));
-            let list: Vec<Vec<u8>> = path
+            let list: Vec<Vec<u8>> = searched
                 .as_bytes()
                 .split(|b| *b == b':')
                 .map(|dir| {
@@ -621,7 +658,7 @@ impl DefaultRun {
             // here, and those after it are the remaining candidates of this loop, so the
             // outcome is the same. It relies on `environ` being the process environment,
             // which it is for `DefaultRun`.
-            match spawn(candidate, exe, &args[1..]) {
+            match spawn(candidate, exe, &args[1..], changes) {
                 Ok(c) => {
                     child = Some(c);
                     break;
@@ -641,9 +678,15 @@ impl DefaultRun {
         Ok(Ok(communicate(&mut child, readers, timeout)))
     }
 
-    /// `_default_run` with the process environment.
-    pub fn run_with(&self, environ: &dyn Environ, argv: &[Value], timeout: Timeout) -> R<String> {
-        match self.execute(environ, argv, timeout)? {
+    /// `_default_run`; the child gets the environment with the `changes`.
+    fn run_on(
+        &self,
+        environ: &dyn Environ,
+        argv: &[Value],
+        timeout: Timeout,
+        changes: &Changes,
+    ) -> R<String> {
+        match self.execute(environ, argv, timeout, changes)? {
             Err((class, text)) => Err(unavailable(format!(
                 "gh could not run: {}",
                 WorkflowError::builtin(class, text).message()
@@ -671,7 +714,21 @@ impl DefaultRun {
 
 impl GhRunner for DefaultRun {
     fn run(&self, argv: &[Value], timeout: Timeout) -> R<String> {
-        self.run_with(&SystemEnviron, argv, timeout)
+        self.run_for(Path::new("."), argv, timeout)
+    }
+
+    /// `gh` starts `git`, so it gets the environment for the repository.
+    fn run_for(&self, repo_root: &Path, argv: &[Value], timeout: Timeout) -> R<String> {
+        let programs =
+            HostPrograms::of(repo_root).map_err(|error| match GitError::from(error) {
+                GitError::Value(text) => Error::builtin("ValueError", text),
+                error => unavailable(format!("gh could not run: {error}")),
+            })?;
+        let changes = Changes {
+            path: programs.path(SystemEnviron.get("PATH").as_deref()),
+            dropped: git_environment::dropped(repo_root),
+        };
+        self.run_on(&SystemEnviron, argv, timeout, &changes)
     }
 }
 
@@ -1190,9 +1247,10 @@ pub fn query_forge_pr_facts(
         queried_commit,
         &Value::String(gh.path.clone()),
     );
-    let raw = run.run(&argv, Timeout::Int(FORGE_TIMEOUT_SECONDS))?;
+    let raw = run.run_for(repo_root, &argv, Timeout::Int(FORGE_TIMEOUT_SECONDS))?;
     let owner_query = owner_argv(&json!(repository), &json!(gh.path));
-    let owner_raw = match run.run(&owner_query, Timeout::Int(FORGE_TIMEOUT_SECONDS)) {
+    let owner_raw = match run.run_for(repo_root, &owner_query, Timeout::Int(FORGE_TIMEOUT_SECONDS))
+    {
         Ok(text) => Some(text),
         Err(e)
             if is_forge_error(&e)
@@ -1268,12 +1326,18 @@ mod tests {
         let argv = ["/bin/sh", "-c", "echo done > \"$0\"", ran.to_str().unwrap()].map(Value::from);
         for allowed in 0..3 {
             let started = std::cell::Cell::new(0);
-            let done = DefaultRun.execute_with(&SystemEnviron, &argv, Timeout::Int(10), &|job| {
-                if started.replace(started.get() + 1) == allowed {
-                    return Err(std::io::Error::from_raw_os_error(11));
-                }
-                start_thread(job)
-            });
+            let done = DefaultRun.execute_with(
+                &SystemEnviron,
+                &argv,
+                Timeout::Int(10),
+                &Changes::default(),
+                &|job| {
+                    if started.replace(started.get() + 1) == allowed {
+                        return Err(std::io::Error::from_raw_os_error(11));
+                    }
+                    start_thread(job)
+                },
+            );
             // The third thread is never asked for.
             assert_eq!(ran.exists(), allowed == 2, "{allowed}");
             match done.unwrap() {
@@ -1319,7 +1383,12 @@ mod tests {
         for (names, errno) in [(["folder", "loop"], 13), (["loop", "folder"], 40)] {
             let path = std::env::join_paths(names.map(|name| dir.join(name))).unwrap();
             let environ = MapEnviron(vec![("PATH".into(), path)]);
-            let done = DefaultRun.execute(&environ, &["tool".into()], Timeout::Int(10));
+            let done = DefaultRun.execute(
+                &environ,
+                &["tool".into()],
+                Timeout::Int(10),
+                &Changes::default(),
+            );
             let Err((_, text)) = done.unwrap() else {
                 panic!("it ran");
             };
@@ -1343,7 +1412,9 @@ mod tests {
             // Longer each time, should the program not have come to its first step.
             let pid = (1..8).find_map(|n| {
                 let limit = Timeout::Float(0.1 * f64::from(1 << n));
-                let done = DefaultRun.execute(&SystemEnviron, &argv, limit).unwrap();
+                let done = DefaultRun
+                    .execute(&SystemEnviron, &argv, limit, &Changes::default())
+                    .unwrap();
                 assert!(matches!(done, Ok(Ran::TimedOut)), "{script}");
                 let text = std::fs::read_to_string(&file).unwrap_or_default();
                 text.strip_suffix('\n').map(str::to_owned)

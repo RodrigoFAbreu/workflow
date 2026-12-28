@@ -114,7 +114,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 Some(_) => return Err("argument repo_root must be a string".to_owned()),
             };
             let git = SystemGit::default();
-            let python = SystemGit::with_program(crate::git_transitions::system_python_program());
+            let python = crate::git_transitions::system_python(Path::new("."));
             let framed = crate::git_transitions_5c_ops::in_fixed_tmp(|temp| {
                 let pre_flight = ct::SystemPreFlight {
                     git: &git,

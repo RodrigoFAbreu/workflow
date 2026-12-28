@@ -3,8 +3,8 @@
 use std::ffi::OsString;
 
 use workflow_core::backlog_cli::backlog_cli_with_prog;
-use workflow_core::backlog_commands::BacklogSeams;
-use workflow_core::git::{GitRunner, SystemGit};
+use workflow_core::backlog_commands::{run_host_generator, BacklogSeams};
+use workflow_core::git::SystemGit;
 use workflow_core::pyargparse::{can_colorize_stdout, FormatEnv};
 use workflow_core::temp::SystemTempRoot;
 
@@ -20,7 +20,7 @@ pub(crate) fn run(prog: &str, args: Vec<OsString>) -> Outcome {
     }
     let seams = BacklogSeams {
         temp: &SystemTempRoot,
-        run_generator: &|program, cmd| SystemGit::with_program(program).run(cmd),
+        run_generator: &run_host_generator,
     };
     let out = backlog_cli_with_prog(
         &seams,

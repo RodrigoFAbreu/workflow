@@ -14,59 +14,59 @@ from oracle import frozen_scripts
 HIT = re.compile(rb"^\++(\d+):(\d+): ", re.MULTILINE)
 # Bash reports a command substitution containing a heredoc at its closing
 # parentheses. Attribute the command and assignment to their source starts.
-ALIASES = {105: (81, 82), 453: (358, 359)}
+ALIASES = {230: (205, 206), 580: (484, 485)}
 # These command substitutions are reported at the loop's closing delimiter.
-STRUCTURAL_HITS = {625, 699}
+STRUCTURAL_HITS = {753, 828}
 # Selected condition line -> first same-process locations reached in the
 # taken arm or when bypassing it. Use both xtrace process and line numbers.
 BRANCH_WITNESSES = {
-    33: (34, 37),
-    42: (45, 50),
-    50: (51, 55),
-    55: (56, 60),
-    60: (61, 64),
-    66: (67, 80),
-    80: (105, 131),
-    147: (148, 155),
-    161: (162, 164),
-    164: (165, 167),
-    167: (168, None),
-    180: (181, 183),
-    199: (200, 212),
-    202: (203, 201),
-    220: (221, 226),
-    222: (223, 226),
-    236: (237, 252),
-    252: (253, 344),
-    348: (349, 453),
-    350: (353, 355),
-    455: (456, 472),
-    472: (473, 482),
-    485: (486, 483),
-    513: (514, 516),
-    589: (592, 595),
-    612: (613, 616),
-    616: (617, 621),
-    634: (635, 648),
-    649: (650, 729),
-    677: (678, 681),
-    681: (682, 685),
-    685: (686, 689),
-    689: (690, 693),
-    693: (694, 697),
-    730: (731, 734),
-    734: (735, 809),
-    809: (810, 881),
-    881: (882, 897),
-    897: (898, 927),
-    929: (932, 952),
-    1002: (1003, 1037),
-    1015: (1016, 1020),
-    1020: (1021, 1037),
-    1037: (1038, 1045),
+    142: (143, 146),
+    151: (154, 159),
+    159: (160, 164),
+    164: (165, 169),
+    175: (176, 182),
+    190: (191, 204),
+    204: (230, 256),
+    272: (273, 280),
+    286: (287, 289),
+    289: (290, 292),
+    292: (293, None),
+    305: (306, 308),
+    324: (325, 337),
+    327: (328, 326),
+    345: (346, 351),
+    347: (348, 351),
+    361: (362, 377),
+    377: (378, 470),
+    474: (475, 580),
+    476: (479, 481),
+    582: (583, 599),
+    599: (600, 610),
+    613: (614, 611),
+    641: (642, 644),
+    717: (720, 723),
+    740: (741, 744),
+    744: (745, 749),
+    762: (763, 777),
+    778: (779, 858),
+    806: (807, 810),
+    810: (811, 814),
+    814: (815, 818),
+    818: (819, 822),
+    822: (823, 826),
+    859: (860, 863),
+    863: (864, 938),
+    938: (939, 1011),
+    1011: (1012, 1028),
+    1028: (1029, 1059),
+    1061: (1064, 1084),
+    1134: (1135, 1169),
+    1147: (1148, 1152),
+    1152: (1153, 1169),
+    1169: (1170, 1177),
 }
-PYTHON_RANGES = ((83, 104), (254, 275), (360, 452), (474, 480), (547, 559),
-                 (636, 644), (812, 867), (883, 896), (899, 919))
+PYTHON_RANGES = ((207, 229), (379, 401), (486, 579), (601, 608), (675, 687),
+                 (764, 773), (941, 997), (1013, 1027), (1030, 1051))
 
 
 def candidates(script):
@@ -115,7 +115,7 @@ def line_hits(sequences):
 def edges(sequences):
     # git_lists_path runs as a function in the caller's process. Attribute
     # its caller's branch to the first trace after that function returns.
-    calls = range(566, 575)
+    calls = range(694, 703)
     outer = [[line for line in sequence if line not in calls] for sequence in sequences]
     return {(a, b) for sequence in outer
             for a, b in zip(sequence, sequence[1:] + [None])}

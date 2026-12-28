@@ -3,7 +3,7 @@
     "python": [
       "sh",
       "-c",
-      "mkdir -p .git/ll && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; echo \"D=$PWD/.git/ll\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'rev-list --all'\"'\"'*) echo >> \"$D/n\"; if [ \"$(wc -l < \"$D/n\")\" -eq 2 ]; then { \"$REAL\" commit -q -m meanwhile -- docs/ai-workflow/WORKFLOW_STATE.json; } > /dev/null 2>&1 && : > \"$D/done\"; fi;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/ll/git && chmod +x .git/ll/git && PATH=\"$PWD/.git/ll:$PATH\" && \"$@\"; s=$?; [ -f .git/ll/done ] || { echo SETUP-FAILED >&2; exit 97; }; exit $s",
+      "mkdir -p $HOME/ll && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; echo \"D=$HOME/ll\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'rev-list --all'\"'\"'*) echo >> \"$D/n\"; if [ \"$(wc -l < \"$D/n\")\" -eq 2 ]; then { \"$REAL\" commit -q -m meanwhile -- docs/ai-workflow/WORKFLOW_STATE.json; } > /dev/null 2>&1 && : > \"$D/done\"; fi;; esac' 'exec \"$REAL\" \"$@\"'; } > $HOME/ll/git && chmod +x $HOME/ll/git && PATH=\"$HOME/ll:$PATH\" && \"$@\"; s=$?; [ -f $HOME/ll/done ] || { echo SETUP-FAILED >&2; exit 97; }; exit $s",
       "sh",
       "{PYTHON}",
       "{PARITY}/adapters/py_call.py",
@@ -16,7 +16,7 @@
     "rust": [
       "sh",
       "-c",
-      "mkdir -p .git/ll && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; echo \"D=$PWD/.git/ll\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'rev-list --all'\"'\"'*) echo >> \"$D/n\"; if [ \"$(wc -l < \"$D/n\")\" -eq 2 ]; then { \"$REAL\" commit -q -m meanwhile -- docs/ai-workflow/WORKFLOW_STATE.json; } > /dev/null 2>&1 && : > \"$D/done\"; fi;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/ll/git && chmod +x .git/ll/git && PATH=\"$PWD/.git/ll:$PATH\" && \"$@\"; s=$?; [ -f .git/ll/done ] || { echo SETUP-FAILED >&2; exit 97; }; exit $s",
+      "mkdir -p $HOME/ll && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; echo \"D=$HOME/ll\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'rev-list --all'\"'\"'*) echo >> \"$D/n\"; if [ \"$(wc -l < \"$D/n\")\" -eq 2 ]; then { \"$REAL\" commit -q -m meanwhile -- docs/ai-workflow/WORKFLOW_STATE.json; } > /dev/null 2>&1 && : > \"$D/done\"; fi;; esac' 'exec \"$REAL\" \"$@\"'; } > $HOME/ll/git && chmod +x $HOME/ll/git && PATH=\"$HOME/ll:$PATH\" && \"$@\"; s=$?; [ -f $HOME/ll/done ] || { echo SETUP-FAILED >&2; exit 97; }; exit $s",
       "sh",
       "{RUST_TARGET}/workflow-core-parity-shim"
     ]

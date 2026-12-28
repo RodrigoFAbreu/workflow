@@ -214,7 +214,7 @@ pub fn dispatch(
     };
     let git = SystemGit::default();
     let ids = SystemIds;
-    let python = SystemGit::with_program(t::system_python_program());
+    let python = t::system_python(Path::new("."));
     let a = Args { op, args, kwargs };
     let root_str = |i| a.string(i, "repo_root");
     let root = |i| root_str(i).map(Path::new);

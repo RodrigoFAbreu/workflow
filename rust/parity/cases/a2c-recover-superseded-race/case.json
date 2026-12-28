@@ -6,7 +6,7 @@
     "python": [
       "sh",
       "-c",
-      "mkdir -p .git/bin && real=$(command -v git)\ncat > .git/bin/git <<EOF\n#!/bin/sh\nif [ \"\\$*\" = \"rev-parse HEAD\" ] && [ -f .ai-review/runtime/WORKFLOW_STATE.lock ] &&\n    ! flock -n .ai-review/runtime/WORKFLOW_STATE.lock true; then\n    exec \"$real\" rev-parse {{sha:new_head}}\nfi\nexec \"$real\" \"\\$@\"\nEOF\nchmod +x .git/bin/git\nPATH=\"$PWD/.git/bin:$PATH\"\n\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "mkdir -p $HOME/bin && real=$(command -v git)\ncat > $HOME/bin/git <<EOF\n#!/bin/sh\nif [ \"\\$*\" = \"rev-parse HEAD\" ] && [ -f .ai-review/runtime/WORKFLOW_STATE.lock ] &&\n    ! flock -n .ai-review/runtime/WORKFLOW_STATE.lock true; then\n    exec \"$real\" rev-parse {{sha:new_head}}\nfi\nexec \"$real\" \"\\$@\"\nEOF\nchmod +x $HOME/bin/git\nPATH=\"$HOME/bin:$PATH\"\n\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
       "sh",
       "{PYTHON}",
       "{PARITY}/tools/steps/step.py",
@@ -24,7 +24,7 @@
     "rust": [
       "sh",
       "-c",
-      "mkdir -p .git/bin && real=$(command -v git)\ncat > .git/bin/git <<EOF\n#!/bin/sh\nif [ \"\\$*\" = \"rev-parse HEAD\" ] && [ -f .ai-review/runtime/WORKFLOW_STATE.lock ] &&\n    ! flock -n .ai-review/runtime/WORKFLOW_STATE.lock true; then\n    exec \"$real\" rev-parse {{sha:new_head}}\nfi\nexec \"$real\" \"\\$@\"\nEOF\nchmod +x .git/bin/git\nPATH=\"$PWD/.git/bin:$PATH\"\n\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "mkdir -p $HOME/bin && real=$(command -v git)\ncat > $HOME/bin/git <<EOF\n#!/bin/sh\nif [ \"\\$*\" = \"rev-parse HEAD\" ] && [ -f .ai-review/runtime/WORKFLOW_STATE.lock ] &&\n    ! flock -n .ai-review/runtime/WORKFLOW_STATE.lock true; then\n    exec \"$real\" rev-parse {{sha:new_head}}\nfi\nexec \"$real\" \"\\$@\"\nEOF\nchmod +x $HOME/bin/git\nPATH=\"$HOME/bin:$PATH\"\n\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
       "sh",
       "{RUST_TARGET}/workflow",
       "--now",

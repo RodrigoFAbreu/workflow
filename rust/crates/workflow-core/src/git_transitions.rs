@@ -39,12 +39,13 @@ use crate::constants::{
 };
 use crate::git::{
     current_env, hardened_run, hardened_run_bytes, probe, run_bytes, run_text, GitCommand, GitEnv,
-    GitError, GitRunner, RunFailure, Timeout,
+    GitError, GitRunner, RunFailure, SystemGit, Timeout,
 };
 use crate::git_state::{
     attr_get, is_ancestor, read_committed_bytes, read_json_at_commit_or_empty, sha256_hex,
     stage_scoped_state, unpack3, Scope, DEFAULT_STATE_PATH,
 };
+use crate::programs::HostPrograms;
 use crate::pyfmt::ops::{py_get, py_iter, py_key, py_sorted, py_subscript, Hashing};
 use crate::pyfmt::os::oserror;
 use crate::pyfmt::os::{
@@ -1078,6 +1079,7 @@ fn run_driver(
         let out = match python.run(&cmd) {
             Ok(o) => o,
             Err(RunFailure::Spawn(e)) => return Err(GitError::Spawn(e).into()),
+            Err(RunFailure::Value(text)) => return Err(GitError::Value(text).into()),
             Err(RunFailure::TimedOut) => {
                 let mut argv = vec!["python3".to_owned()];
                 argv.extend(cmd.args.iter().cloned());
@@ -1636,17 +1638,15 @@ pub fn head_sha(git: &dyn GitRunner, repo_root: &Path) -> R<String> {
     Ok(py_strip(&out).to_owned())
 }
 
-/// The first `python3` of the inherited `PATH` as an absolute path (Python starts
-/// `sys.executable`, which is absolute), or the bare name when none is found.
-pub fn system_python_program() -> PathBuf {
+/// The first `python3` of the inherited `PATH` outside the repository that holds `place`, as an
+/// absolute path, or the bare name when none is found.
+pub fn system_python(place: &Path) -> SystemGit {
     let path = std::env::var_os("PATH").unwrap_or_default();
-    for dir in std::env::split_paths(&path) {
-        let candidate = dir.join("python3");
-        if candidate.is_file() {
-            return candidate;
-        }
-    }
-    PathBuf::from("python3")
+    let path = HostPrograms::of_shell(place).path_for("python3".as_ref(), Some(&path));
+    let found = std::env::split_paths(&path.unwrap_or_default())
+        .map(|dir| dir.join("python3"))
+        .find(|candidate| candidate.is_file());
+    SystemGit::host_program(found.unwrap_or_else(|| "python3".into()), place)
 }
 
 #[cfg(test)]

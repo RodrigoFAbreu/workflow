@@ -14,6 +14,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use workflow_core::rm::{quoteaf, rm_rf};
 
+use workflow_core::programs::host_command;
+
 impl Shell<'_> {
     pub(super) fn redirect(&mut self, path: &Path, line: usize) -> Step<File> {
         File::create(path).map_err(|error| self.redirect_error(path, line, &error))
@@ -39,8 +41,13 @@ impl Shell<'_> {
         })
     }
 
+    /// The command that starts a program of the host.
+    fn program(&self, name: &str) -> Command {
+        host_command(name, self.cwd.as_deref())
+    }
+
     pub(super) fn mkdir(&mut self, path: &Path, line: usize) -> Step {
-        self.run_mkdir(Command::new("mkdir"), path, line)
+        self.run_mkdir(self.program("mkdir"), path, line)
     }
 
     fn run_mkdir(&mut self, mut command: Command, path: &Path, line: usize) -> Step {
@@ -178,7 +185,7 @@ impl Shell<'_> {
 
     pub(super) fn copy_changed(&mut self, review: &Review<'_>) -> Step {
         self.remove(&[&review.files])?;
-        self.mkdir(&review.files, 579)?;
+        self.mkdir(&review.files, 707)?;
         let diff = self.git_raw(
             &["diff", "--name-status", "-z", &review.base, "--", "."],
             None,
@@ -347,7 +354,7 @@ impl Shell<'_> {
     pub(super) fn write_archive(&mut self, review: &Review<'_>) -> Step<PathBuf> {
         let archive = review.archive_root.join(ARCHIVE);
         let temp = review.archive_root.join("review-bundle.tar.gz.tmp");
-        let mut tar = Command::new("tar");
+        let mut tar = self.program("tar");
         for name in CONFLICTING_PATHSPEC_ENV {
             tar.env_remove(name);
         }
@@ -380,7 +387,7 @@ impl Shell<'_> {
             }
             Err(error) => {
                 self.error(format!(
-                    "{}: line 952: tar: {}",
+                    "{}: line 1084: tar: {}",
                     self.prog.to_string_lossy(),
                     if error.kind() == io::ErrorKind::NotFound {
                         "command not found".into()

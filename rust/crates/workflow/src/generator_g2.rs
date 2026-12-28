@@ -14,8 +14,9 @@ use workflow_core::git::{
     CwdRepr, GitCommand, GitOutput, GitRunner, RunFailure, SpawnError, SystemGit,
     CONFLICTING_PATHSPEC_ENV,
 };
+use workflow_core::git_environment;
+use workflow_core::programs::HostPrograms;
 use workflow_core::pyfmt::os::strerror;
-use workflow_core::pyfmt::shutil::which;
 use workflow_core::sys_access::{close_on_exec, inherited_files, keep_over_exec};
 
 type Step<T = ()> = Result<T, i32>;
@@ -24,9 +25,9 @@ const ARCHIVE: &str = "review-bundle.tar.gz";
 const AMENDMENT: &str = "AMENDMENT_DIFF.patch";
 const CHANGES: &str = "CHANGES_SINCE_REVIEW.md";
 /// The script's line of `git add -N`.
-const INTENT_LINE: usize = 148;
+const INTENT_LINE: usize = 273;
 /// The script's line of the first `echo` of its closing words.
-const CLOSING_LINE: usize = 1045;
+const CLOSING_LINE: usize = 1177;
 const EPIPE: i32 = 32;
 const EFBIG: i32 = 27;
 const SIGXFSZ: i32 = 25;
@@ -35,29 +36,34 @@ const SIGXFSZ: i32 = 25;
 /// that Bash names (in a loop or a group the last one of an inner command) and the text.
 struct Written(usize, &'static str);
 const ADD: Written = Written(
-    149,
+    274,
     r#"git --literal-pathspecs add -N -- "${UNTRACKED_FILES[@]}""#,
 );
-const STAT: Written = Written(509, r#"git diff --stat "$BASE_SHA" -- ."#);
-const NAME_STATUS: Written = Written(509, r#"git diff --name-status "$BASE_SHA" -- ."#);
+const STAT: Written = Written(637, r#"git diff --stat "$BASE_SHA" -- ."#);
+const NAME_STATUS: Written = Written(637, r#"git diff --name-status "$BASE_SHA" -- ."#);
 const LOG: Written = Written(
-    517,
+    645,
     r#"git log --oneline --decorate "${BASE_SHA}..HEAD" > "$COMMITS_FILE""#,
 );
-const DIFF: Written = Written(521, r#"git diff "$BASE_SHA" -- . > "$DIFF_FILE""#);
+const DIFF: Written = Written(649, r#"git diff "$BASE_SHA" -- . > "$DIFF_FILE""#);
 const COPY_MANIFEST: Written = Written(
-    225,
+    350,
     r#"cp -- "$BUNDLE_DIR/MANIFEST.md" "$OUTGOING_DIR/MANIFEST.md""#,
 );
-const COPY_CHANGED: Written = Written(625, r#"cp -- "$path" "$FILES_DIR/$path""#);
-const COPY_CONTEXT: Written = Written(700, r#"cp -P -- "$ctx_path" "$FILES_DIR/$ctx_path""#);
+const COPY_CHANGED: Written = Written(753, r#"cp -- "$path" "$FILES_DIR/$path""#);
+const COPY_CONTEXT: Written = Written(829, r#"cp -P -- "$ctx_path" "$FILES_DIR/$ctx_path""#);
 const FLAT_ITEM: &str = "(none -- flat compatibility layout)";
+/// The programs that the script looks at in each folder of `PATH`.
+const PROGRAMS: [&str; 14] = [
+    "git", "python3", "cp", "date", "diff", "dirname", "grep", "mkdir", "mktemp", "mv", "rm",
+    "sed", "tar", "gzip",
+];
 
 pub(super) fn run(argv0: Option<&OsStr>, args: &[OsString], cwd: Option<&Path>) -> Output {
     let prog = argv0
         .filter(|name| Path::new(name).file_name() == Some("prepare-ai-review.sh".as_ref()))
         .unwrap_or_else(|| OsStr::new("workflow prepare-review"));
-    let git = SystemGit::default();
+    let git = SystemGit::as_a_shell();
     let mut sink = write_streams;
     let mut shell = Shell {
         git: &git,
@@ -70,6 +76,12 @@ pub(super) fn run(argv0: Option<&OsStr>, args: &[OsString], cwd: Option<&Path>) 
     // or the in-process Python ports, which also read the inherited environment.
     for name in CONFLICTING_PATHSPEC_ENV {
         std::env::remove_var(name);
+    }
+    // The script's own `PATH`, which everything that it starts gets: `tar` looks for `gzip` on it.
+    let programs = HostPrograms::of_shell(cwd.unwrap_or(Path::new(".")));
+    let path = std::env::var_os("PATH");
+    if let Some(path) = programs.path_of_script(&PROGRAMS, path.as_deref()) {
+        std::env::set_var("PATH", path);
     }
     shell.out.status = shell.generate(args).err().unwrap_or(0);
     shell.out
@@ -245,14 +257,21 @@ impl Shell<'_> {
             ));
         };
 
+        if self.git_program().is_none() {
+            return Err(
+                self.error("error: no git in an absolute folder of PATH outside this repository")
+            );
+        }
         let root = self.git_raw(&["rev-parse", "--show-toplevel"], None);
         if root.status != 0 {
+            let note = git_environment::unused_repository().unwrap_or_default();
+            self.out.stderr.extend(note.into_bytes());
             return Err(self.error("error: not inside a git repository"));
         }
         let root = PathBuf::from(OsString::from_vec(substitution(root.stdout)));
         if let Err(error) = std::env::set_current_dir(&root) {
             return Err(self.argument_error(
-                &format!("{}: line 64: cd: ", self.prog.to_string_lossy()),
+                &format!("{}: line 188: cd: ", self.prog.to_string_lossy()),
                 root.as_os_str(),
                 &format!(": {}", io_message(&error)),
             ));
@@ -381,7 +400,7 @@ impl Shell<'_> {
 
     fn prepare_dirs(&mut self, review: &mut Review<'_>) -> Step {
         if review.plan() {
-            self.mkdir(&review.root_dir, 200)?;
+            self.mkdir(&review.root_dir, 325)?;
             for prefix in [
                 "current.staging-",
                 ".pin.staging-",
@@ -414,7 +433,7 @@ impl Shell<'_> {
                 self.copy(&manifest, &outgoing.join(MANIFEST), false, &COPY_MANIFEST)?;
             }
         }
-        self.mkdir(&review.files, 226)
+        self.mkdir(&review.files, 351)
     }
 
     fn cleanup(&mut self, review: &Review<'_>) -> Step {
@@ -470,7 +489,7 @@ impl Shell<'_> {
             ] {
                 let path = review.bundle.join(name);
                 if !path.is_file() {
-                    self.redirect(&path, 486)?;
+                    self.redirect(&path, 614)?;
                 }
             }
         }
@@ -539,7 +558,7 @@ impl Shell<'_> {
 
     fn write_git_reports(&mut self, review: &Review<'_>) -> Step {
         let path = review.bundle.join("CHANGED_FILES.txt");
-        let mut changed = self.redirect(&path, 509)?;
+        let mut changed = self.redirect(&path, 637)?;
         self.write(&mut changed, |out| {
             out.write_all(b"branch: ")?;
             out.write_all(&review.branch)?;
@@ -585,7 +604,7 @@ impl Shell<'_> {
                 ],
             )?;
         }
-        let mut patch = self.redirect(&review.bundle.join("DIFF.patch"), 521)?;
+        let mut patch = self.redirect(&review.bundle.join("DIFF.patch"), 649)?;
         self.git_redirect(&mut patch, &DIFF, &["diff", &review.base, "--", "."])
     }
 
@@ -736,7 +755,7 @@ impl Shell<'_> {
 
     fn git_raw(&self, args: &[&str], input: Option<Vec<u8>>) -> GitOutput {
         self.git_run(args, input)
-            .unwrap_or_else(|failure| not_started(&failure))
+            .unwrap_or_else(|failure| self.not_started(&failure))
     }
 
     fn git_run(&self, args: &[&str], input: Option<Vec<u8>>) -> Result<GitOutput, RunFailure> {
@@ -750,6 +769,30 @@ impl Shell<'_> {
             timeout: None,
         };
         self.git.run(&command)
+    }
+
+    /// The `git` that is started.
+    fn git_program(&self) -> Option<OsString> {
+        let place = self.cwd.as_deref().unwrap_or(Path::new("."));
+        let path = std::env::var_os("PATH");
+        let found = HostPrograms::of_shell(place).which("git", path.as_deref());
+        found.ok().flatten()
+    }
+
+    /// What Bash says and answers when it cannot start `git`: a list of arguments that is too long is
+    /// not a missing program.
+    fn not_started(&self, failure: &RunFailure) -> GitOutput {
+        match failure {
+            RunFailure::Spawn(error) if error.errno != SpawnError::ENOENT => {
+                let mut text = self
+                    .git_program()
+                    .unwrap_or_else(|| "git".into())
+                    .into_vec();
+                text.extend_from_slice(format!(": {}\n", strerror(error.errno)).as_bytes());
+                GitOutput::failed(126, &text)
+            }
+            _ => GitOutput::failed(127, b"git: command not found\n"),
+        }
     }
 
     fn git_checked(&mut self, args: &[&str]) -> Step<Vec<u8>> {
@@ -795,7 +838,7 @@ impl Shell<'_> {
             self.git_run(&args, Some(input))
         };
         let result = result.unwrap_or_else(|failure| {
-            let mut result = not_started(&failure);
+            let mut result = self.not_started(&failure);
             let place = format!("{}: line {INTENT_LINE}: ", self.prog.to_string_lossy());
             result.stderr.splice(..0, place.into_bytes());
             result
@@ -817,20 +860,6 @@ fn valid_slug(id: &[u8]) -> bool {
         && id
             .iter()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-'))
-}
-
-/// What Bash says and answers when it cannot start `git`: a list of arguments that is too long is
-/// not a missing program.
-fn not_started(failure: &RunFailure) -> GitOutput {
-    match failure {
-        RunFailure::Spawn(error) if error.errno != SpawnError::ENOENT => {
-            let git = which(std::env::var_os("PATH"), "git").ok().flatten();
-            let mut text = git.unwrap_or_else(|| "git".into()).into_vec();
-            text.extend_from_slice(format!(": {}\n", strerror(error.errno)).as_bytes());
-            GitOutput::failed(126, &text)
-        }
-        _ => GitOutput::failed(127, b"git: command not found\n"),
-    }
 }
 
 fn status(code: i32) -> Step {
@@ -945,7 +974,7 @@ mod output_tests {
             (
                 28,
                 Err(1),
-                "script: line 1045: echo: write error: No space left on device\n",
+                "script: line 1177: echo: write error: No space left on device\n",
             ),
             (EPIPE, Err(141), ""),
             (EFBIG, Err(153), ""),
@@ -972,7 +1001,7 @@ mod output_tests {
         let number = format!("{:>5}", std::process::id());
         assert_eq!(
             stderr.replace(&number, "N"),
-            "script: line 625: N File size limit exceededcp -- \"$path\" \"$FILES_DIR/$path\"\n"
+            "script: line 753: N File size limit exceededcp -- \"$path\" \"$FILES_DIR/$path\"\n"
         );
     }
 
@@ -1002,7 +1031,7 @@ mod output_tests {
             };
             assert_eq!(shell.index_intent("add", &["a".into()]), Err(status));
             let stderr = String::from_utf8(shell.out.stderr).unwrap();
-            assert!(stderr.starts_with("script: line 148: "), "{stderr}");
+            assert!(stderr.starts_with("script: line 273: "), "{stderr}");
             assert!(stderr.ends_with(text), "{stderr}");
         }
     }

@@ -38,7 +38,7 @@ VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 MAX_MB = {"workflow": 15, "workflow-manager": 12, "workflow-controller": 24}
 #: The last Python releases. The Manager compares its own version with a release's
 #: `min_manager_version`, so a lower number would refuse releases that Python accepts.
-LAST_PYTHON = {"workflow": "2.29.23", "workflow-manager": "1.23.3", "workflow-controller": "1.35.1"}
+LAST_PYTHON = {"workflow": "2.29.24", "workflow-manager": "1.23.3", "workflow-controller": "1.35.1"}
 #: No commit of the Rust programs is older: 1 January 2026.
 FIRST_TIME = 1767225600
 #: The message of an overflow check. A build without the checks does not hold it.

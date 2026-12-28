@@ -377,6 +377,13 @@ pub fn render_text(report: &Value) -> String {
     let pending = array(&report["not_finished"]);
     let removing = array(&report["removing"]);
     let archives = array(&report["archives"]);
+    let elsewhere = |id: &str| {
+        archives
+            .iter()
+            .find(|archive| archive["work_item_id"] == id)
+            .map(|archive| text(&archive["item"]))
+            .filter(|class| matches!(*class, "foreign" | "unproven"))
+    };
     let mut out = format!("Retention report for {} ({})\nArchive directory: {}\nTime to live: {} days; the {} most recent merged items are kept\n\nFinished ({}):\n",
         text(&report["repository"]), text(&report["generated_at"]), text(&report["archive_dir"]),
         report["ttl_days"], report["keep_recent"], finished.len());
@@ -396,7 +403,7 @@ pub fn render_text(report: &Value) -> String {
                 archive["age_days"]
             )
         } else if archive["readable"] == false {
-            "archive unreadable".into()
+            format!("archive {}", elsewhere(id).unwrap_or("unreadable"))
         } else {
             "no archive".into()
         };
@@ -486,6 +493,13 @@ pub fn render_text(report: &Value) -> String {
             sized(&archive["bytes"]),
             archive["age_days"],
             text(&archive["item"])
+        )
+        .unwrap();
+    }
+    if let Some(problem) = report["index_problem"].as_str() {
+        writeln!(
+            out,
+            "\nThe index cannot be used, so no archive of a work item is prunable: {problem}"
         )
         .unwrap();
     }

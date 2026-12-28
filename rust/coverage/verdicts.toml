@@ -431,3 +431,13 @@ reason = "the rt3-archive-* cases and the unit tests of retention::apply::archiv
 ["workflow_state_test.py::TestGlobalLockOrderItem372h"]
 verdict = "mirrored"
 reason = "tests/lock_order.rs reads every Rust lock site and compares the order with the plan's table, and its regressions change the sources in memory; step_txn_lock_order.rs shows the step runner's order at run time"
+
+# -- The look-up of programs and whose an archive is (Workflow 2.29.24).
+
+["workflow_gate_policy_test.py::TestProgramStarts"]
+verdict = "mirrored"
+reason = "which program a command starts, with which PATH, variables and index: `workflow/tests/search_path.rs`, `workflow/tests/git_environment.rs`, `workflow-core/tests/host_programs.rs` and `workflow-core/tests/git_environment.rs`, and the exit code when the caller ignores SIGCHLD: `workflow/tests/cli.rs`; not covered: that two Python copies are equal, that the text of the Python and of the script starts no program in another way, a start from a thread and the syntax of Python 3.10, which are about the Python's own source"
+
+["workflow_state_completion_obligations_test.py::RetentionArchiveOwner"]
+verdict = "mirrored"
+reason = "whose an archive is, for the report, prune and remove, before the lock and under it: `workflow-core/src/retention/apply/owners.rs`"

@@ -76,9 +76,13 @@ that is not UTF-8) never fails the query: the owner type is then `None`. The ans
     from a test's map (`MapEnviron`).
 - `GhRunner::run(argv, timeout) -> stdout` is Python's `run` parameter. `argv` holds JSON
   values, because `gh_argv` puts the caller's `queried_commit` in unchecked.
-- `DefaultRun` is `_default_run`, `subprocess.run(argv, capture_output=True, text=True,
-  timeout=30)`:
-  - stdin, the environment and the working directory are inherited.
+- `DefaultRun` is `_default_run`, `run_program(argv, place=repo_root, capture_output=True,
+  text=True, timeout=30)`:
+  - stdin and the working directory are inherited. The environment is that of the repository
+    (docs/rust-port/WORKFLOW_CLI.md); without a repository, that of the working directory.
+    A folder that cannot be resolved is refused first: a deleted working directory as `gh could
+    not run: [Errno 2] No such file or directory`, a NUL as `ValueError('lstat: embedded null
+    character in path')`.
   - With a `/` in argv[0] it mirrors `os.posix_spawn`: a NUL in the path raises
     `ValueError('posix_spawn: embedded null character in path')`. Then each argument in turn
     raises `TypeError('expected str, bytes or os.PathLike object, not <type>')` or
@@ -122,9 +126,10 @@ The checks run in Python's order, and the messages are Python's:
    - No candidate: `ForgeUnavailableError('gh is not installed (not found on PATH)')`.
 2. The candidate is resolved with `os.path.realpath`, and its directory is the resolved
    path's parent.
-3. The roots are built: `_worktree_roots` (the real repository root, plus every `worktree `
-   line of `git worktree list --porcelain`, split with `str.splitlines()`; a `ForgeError`
-   from git keeps only the root), then `_temp_roots` (the real paths of `gettempdir()`,
+3. The roots are built: `_worktree_roots` (the real repository root, the checkouts that
+   `repository_folders` reads there, plus every `worktree ` line of
+   `git worktree list --porcelain`, split with `str.splitlines()`; a `ForgeError` from git
+   leaves out only these lines), then `_temp_roots` (the real paths of `gettempdir()`,
    `$TMPDIR` or `/tmp`, `/tmp`, `/var/tmp`, `/dev/shm`). Both lists are built before either
    is checked.
 4. A resolved path under a worktree root (lexical, by component, as `PurePath.relative_to`)

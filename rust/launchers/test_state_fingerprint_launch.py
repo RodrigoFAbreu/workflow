@@ -123,21 +123,6 @@ class StateFingerprintLaunchTests(unittest.TestCase):
             self.assertEqual((p.returncode, p.stdout), (1, ''))
             self.assertIn(str(missing), p.stderr)
 
-    def test_handoff_does_not_consult_git(self):
-        stub = self.root / 'git'
-        marker = self.root / 'git-called'
-        stub.write_text('#!/bin/sh\ntouch "$(dirname "$0")/git-called"\nexit 1\n')
-        stub.chmod(0o755)
-        env = {'PATH': str(self.root) + os.pathsep + os.environ.get('PATH', '')}
-        for word in INTERFACES:
-            with self.subTest(word=word):
-                marker.unlink(missing_ok=True)
-                p = self.run_driver(word, env={**env, 'WORKFLOW_PRIVATE_EXECUTABLE': str(self.binary)})
-                self.assertEqual(p.returncode, 0, p.stderr)
-                self.assertFalse(marker.exists())
-                self.run_driver(word, env=env)
-                self.assertTrue(marker.exists())
-
     def test_failure_and_decoys(self):
         self.binary.unlink()
         for decoy in (self.private / 'workflow', self.root / 'workflow'):

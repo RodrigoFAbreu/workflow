@@ -1,0 +1,7 @@
+# Pinned by launchers/test_checkout_root.py.
+[[defect]]
+id = "DIV-LAUNCHER-CHECKOUT-ROOT"
+kind = "divergence"
+description = "D-009: the launchers read the checkout root from the folders and start no program for it: the nearest folder at or above the current one with a `.git`, when both belong to this user, else the current one. The Python commands ask Git."
+link = "docs/rust-port/WORKFLOW_CLI.md"
+cases = []

@@ -52,7 +52,7 @@ fn is_root() -> bool {
         .unwrap_or(false)
 }
 
-/// A fresh directory under `target/`, removed on drop.
+/// A fresh directory, removed on drop; [`Scratch::new`] makes one under `target/`.
 struct Scratch(PathBuf);
 
 impl Scratch {
@@ -172,12 +172,15 @@ fn resolve_gh_refusals_outside_the_temporary_directories_equal_python() {
         eprintln!("SKIP: the target directory is under a temporary root");
         return;
     }
-    // a repository of its own, so `git worktree list` does not find the checkout around `target/`
-    let repo = s.0.join("repo");
+    // a repository of its own in the temporary folder: the checkout around `target/` is not around it
+    let repo = std::env::temp_dir().join(format!("forge-resolve-repo-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&repo);
     std::fs::create_dir_all(&repo).unwrap();
+    let holder = Scratch(std::fs::canonicalize(&repo).unwrap());
+    let repo = &holder.0;
     let init = Command::new("git")
         .args(["init", "-q"])
-        .current_dir(&repo)
+        .current_dir(repo)
         .status()
         .unwrap();
     assert!(init.success());
@@ -185,45 +188,45 @@ fn resolve_gh_refusals_outside_the_temporary_directories_equal_python() {
     let ww_dir = s.0.join("ww-dir");
     write_gh(&ww_dir, 0o755);
     std::fs::set_permissions(&ww_dir, std::fs::Permissions::from_mode(0o777)).unwrap();
-    let (rust, python) = both(&repo, &ww_dir);
+    let (rust, python) = both(repo, &ww_dir);
     assert!(python.contains("world-writable"), "{python}");
     assert_eq!(rust, python);
     // a world-writable executable in a private directory
     let ww_file = s.0.join("ww-file");
     write_gh(&ww_file, 0o757);
-    let (rust, python) = both(&repo, &ww_file);
+    let (rust, python) = both(repo, &ww_file);
     assert!(python.contains("world-writable"), "{python}");
     assert_eq!(rust, python);
     // a sticky world-writable directory is still world-writable
     let sticky = s.0.join("sticky");
     write_gh(&sticky, 0o755);
     std::fs::set_permissions(&sticky, std::fs::Permissions::from_mode(0o1777)).unwrap();
-    let (rust, python) = both(&repo, &sticky);
+    let (rust, python) = both(repo, &sticky);
     assert_eq!(rust, python);
     // a symlink in a private directory to a world-writable executable
     let link_dir = s.0.join("link");
     std::fs::create_dir_all(&link_dir).unwrap();
     std::os::unix::fs::symlink(ww_file.join("gh"), link_dir.join("gh")).unwrap();
-    let (rust, python) = both(&repo, &link_dir);
+    let (rust, python) = both(repo, &link_dir);
     assert!(python.contains("ww-file/gh"), "{python}");
     assert_eq!(rust, python);
     // a symlink in a private directory to an executable in a world-writable one
     std::fs::remove_file(link_dir.join("gh")).unwrap();
     std::os::unix::fs::symlink(ww_dir.join("gh"), link_dir.join("gh")).unwrap();
-    let (rust, python) = both(&repo, &link_dir);
+    let (rust, python) = both(repo, &link_dir);
     assert!(python.contains("world-writable"), "{python}");
     assert_eq!(rust, python);
     // a clean location: the path and the sha256
     let clean = s.0.join("clean");
     write_gh(&clean, 0o755);
-    let (rust, python) = both(&repo, &clean);
+    let (rust, python) = both(repo, &clean);
     assert!(python.starts_with("ok "), "{python}");
     assert_eq!(rust, python);
     // executable but unreadable: the OSError of `read_bytes` (root reads anything)
     if !is_root() {
         let unreadable = s.0.join("unreadable");
         write_gh(&unreadable, 0o111);
-        let (rust, python) = both(&repo, &unreadable);
+        let (rust, python) = both(repo, &unreadable);
         assert!(python.starts_with("PermissionError"), "{python}");
         assert_eq!(rust, python);
     }

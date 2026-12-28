@@ -465,7 +465,7 @@ def parse_cases():
     ]:
         add("norepo-" + label, args, "outside a repository: CalledProcessError (%r)" % args,
             form="launcher" if label == "launcher" else "direct")
-    add("cwd-gone", [], "a removed working directory: git fails there", gone=True)
+    add("cwd-gone", [], "a removed working directory", gone=True)
     add("cwd-gone-write", ["--write-manifest", "--work-item-id", WI], "a removed working directory, write path",
         gone=True)
 

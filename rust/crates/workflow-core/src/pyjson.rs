@@ -202,11 +202,13 @@ pub fn loads_bytes(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
 
 /// Read an object whose consumers use only its keys and string values.
 /// Floating-point and non-finite numbers are represented by null.
-pub(crate) fn loads_bytes_without_floats(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
+/// One line of the archive index: a float is read as null, and a key given twice in one object is
+/// an error.
+pub(crate) fn loads_index_line(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
     loads_bytes_impl(bytes, true)
 }
 
-fn loads_bytes_impl(bytes: &[u8], ignore_floats: bool) -> Result<Value, LoadsBytesError> {
+fn loads_bytes_impl(bytes: &[u8], index_line: bool) -> Result<Value, LoadsBytesError> {
     let (text, lone) = match detect_encoding(bytes) {
         Detected::Utf16 { skip, big_endian } => {
             crate::pyfmt::decode_utf16_surrogatepass(bytes, skip, big_endian)
@@ -219,7 +221,8 @@ fn loads_bytes_impl(bytes: &[u8], ignore_floats: bool) -> Result<Value, LoadsByt
         Detected::Utf8 => decode_utf8_sig(bytes)?,
     };
     let mut parser = Parser::new(&text, false);
-    parser.ignore_floats = ignore_floats;
+    parser.ignore_floats = index_line;
+    parser.unique_keys = index_line;
     let value = parser
         .run()
         .map_err(LoadsError::from)
@@ -304,6 +307,7 @@ struct Parser<'a> {
     b: &'a [u8],
     check_bom: bool,
     ignore_floats: bool,
+    unique_keys: bool,
     /// The first refusal of a value Python reads (reported if the scan ends cleanly).
     pending: Option<JsonError>,
 }
@@ -315,6 +319,7 @@ impl<'a> Parser<'a> {
             b: text.as_bytes(),
             check_bom,
             ignore_floats: false,
+            unique_keys: false,
             pending: None,
         }
     }
@@ -430,7 +435,10 @@ impl<'a> Parser<'a> {
                     match frames.last_mut() {
                         Some(Frame::Array(items)) => items.push(done),
                         Some(Frame::Object(map, key)) => {
-                            map.insert(key.take().unwrap_or_default(), done);
+                            let known = map.insert(key.take().unwrap_or_default(), done);
+                            if self.unique_keys && known.is_some() {
+                                return Err(self.decode_error(("Duplicate key", i)));
+                            }
                         }
                         None => {}
                     }

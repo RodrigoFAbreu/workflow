@@ -30,12 +30,12 @@ def changing_git(nth, pattern, change, after=False):
     lines = ['case "$*" in %s) echo >> "$D/n"; if [ "$(wc -l < "$D/n")" -eq %d ]; then %s; fi;; esac'
              % (pattern, nth, change),
              'exec "$REAL" "$@"']
-    return ('mkdir -p .git/ll && REAL=$(command -v git) && { echo "#!/bin/sh"; echo "REAL=$REAL"; echo "D=$PWD/.git/ll"; '
+    return ('mkdir -p $HOME/ll && REAL=$(command -v git) && { echo "#!/bin/sh"; echo "REAL=$REAL"; echo "D=$HOME/ll"; '
             'printf "%s\\n" ' + " ".join(shlex.quote(line) for line in lines)
-            + '; } > .git/ll/git && chmod +x .git/ll/git && PATH="$PWD/.git/ll:$PATH" && ')
+            + '; } > $HOME/ll/git && chmod +x $HOME/ll/git && PATH="$HOME/ll:$PATH" && ')
 
 
-CHECKED = '"$@"; s=$?; [ -f .git/ll/done ] || { echo %s >&2; exit 97; }; exit $s' % SETUP_FAILED
+CHECKED = '"$@"; s=$?; [ -f $HOME/ll/done ] || { echo %s >&2; exit 97; }; exit $s' % SETUP_FAILED
 
 
 class Gen:

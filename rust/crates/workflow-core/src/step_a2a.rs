@@ -24,6 +24,7 @@ use crate::gate_policy::GatePolicy;
 use crate::gate_policy_evidence_git::evaluate_gate;
 use crate::gate_policy_history::Gp;
 use crate::git::{run_text, GitEnv};
+use crate::git_environment;
 use crate::git_state::{read_json_at_commit_or_empty, Scope};
 use crate::git_transitions as t;
 use crate::git_transitions_5b::{head_sha_or_none, validate_technical_approval_commit};
@@ -33,6 +34,7 @@ use crate::git_transitions_5f_policy::{
     technical_approval_gate_status, NativeReviewGateStatus,
 };
 use crate::policy_records_git::build_policy_approval_record;
+use crate::programs::HostPrograms;
 use crate::pure_state::approval::{
     approval_review_content_id, verify_post_approval_manifest_match,
 };
@@ -160,13 +162,21 @@ fn bundle_generate(ctx: &mut Ctx<'_>) -> S<Done> {
         .into());
     };
     let program = "./scripts/prepare-ai-review.sh";
-    let output = Command::new(program)
+    let path = HostPrograms::of(&ctx.repo_root)
+        .map_err(crate::git::GitError::from)?
+        .path(std::env::var_os("PATH").as_deref());
+    let mut command = Command::new(program);
+    for name in git_environment::dropped(&ctx.repo_root) {
+        command.env_remove(name);
+    }
+    let output = command
         .args([
             base_text.as_str(),
             stage.as_str(),
             ctx.work_item_id.as_str(),
         ])
         .current_dir(&ctx.repo_root)
+        .envs(path.map(|path| ("PATH", path)))
         .output()
         .map_err(|e| {
             // `subprocess` names the program as given (`./scripts/...`, not normalised).
