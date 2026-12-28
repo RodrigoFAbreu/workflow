@@ -39,7 +39,8 @@ LEDGER = "docs/rust-port/CONTROLLER_COVERAGE.md"
 NOT_PORTED = "not-ported"
 #: verdict: (whether it needs evidence, its meaning)
 MEANING = {
-    "mirrored": (True, "Rust tests or parity cases cover the class's scenarios (cited)"),
+    "mirrored": (True, "Rust tests or parity cases cover the class's scenarios (cited). A test of something that "
+                       "the port leaves out by decision is named with that decision"),
     "function-covered": (True, "every ported function the class uses has a parity case (cited)"),
     "exempt-candidate": (False, "it checks something the port does not replace; an exemption is the owner's decision"),
     "exempt": (False, "the port does not replace what it checks; the owner exempted it (D-033)"),

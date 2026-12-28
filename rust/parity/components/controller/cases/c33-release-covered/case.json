@@ -1,0 +1,29 @@
+{
+ "id": "c33-release-covered",
+ "kind": "cli",
+ "note": "Later commits of the trunk with the same version: their run publishes at their own commit, or goes on with the tag of the squash commit, and a newer run after a failed one.",
+ "cwd_tree": true,
+ "timeout": 300,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/trunk_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "branch_wrappers.call"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/trunk_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

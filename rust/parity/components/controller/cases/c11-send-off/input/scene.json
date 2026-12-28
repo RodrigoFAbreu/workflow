@@ -1,0 +1,87 @@
+{
+  "credentials": {
+    "url": "http://hub.test/base//",
+    "url_source": "notifications.url",
+    "key": "made-up-key",
+    "key_source": "$SIGNALHUB_API_KEY"
+  },
+  "config": {
+    "attempts": 3,
+    "retry_seconds": 2,
+    "events": {
+      "events": {
+        "step_done": {
+          "enabled": false
+        }
+      }
+    }
+  },
+  "script": [
+    201,
+    201,
+    422
+  ],
+  "actions": [
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "new"
+          }
+        ]
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "made up for"
+          }
+        ],
+        "recovered": true
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "step_done",
+          {
+            "ident": "made up for",
+            "title": "t"
+          }
+        ],
+        "recovered": true,
+        "run_id": "run-1"
+      }
+    ],
+    [
+      "emit",
+      {
+        "event": [
+          "user_gate",
+          {
+            "ident": "on"
+          }
+        ],
+        "recovered": true
+      }
+    ],
+    [
+      "flush",
+      {
+        "timeout": {
+          "__float__": "60.0"
+        }
+      }
+    ],
+    [
+      "counts",
+      {}
+    ]
+  ]
+}

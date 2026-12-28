@@ -194,6 +194,93 @@ work/log [--disallowedTools]
 work/log [CronCreate,CronDelete,RemoteTrigger]
 work/log tag <ID 4>
 work/log task {"type": "user", "message": {"role": "user", "content": "/milestone-plan wi-1"}}
+== explain tells it until then
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c23d-a (LAUNCHED) -- not yet reconciled; clear it with: workflow-controller resume <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ step repo
+stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c23d-a (LAUNCHED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+made rt/runs/<ID 1>.json 644
+   command: "step"
+   controller_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
+   controller_runtime: <RUNTIME>
+   current_job_id: null
+   ended_at: "<NOW>"
+   exit_code: 20
+   job_ids: []
+   max_steps: null
+   run_id: "<ID 1>"
+   schema_version: 1
+   started_at: "<NOW>"
+   state: "ended"
+   target_repo: "<ROOT>/repo"
+   updated_at: "<NOW>"
+made rt/runs/<ID 1>/events.jsonl 600
+   {"at": "<NOW>", "event": "run_started", "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "step_started", "n": 1, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+   {"at": "<NOW>", "event": "run_ended", "exit_code": 20, "run_id": "<ID 1>", "seq": <N>, "v": 1}
+$ resume repo
+c23d-a: FINISHED
+exit 0
+changed rt/jobs/c23d-a.json 644
+   event_seq: <N>
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23d-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23d-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23d-a"
+   seq: <N>
+   status: "FINISHED"
+   v: 1
+$ explain repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+$ --json explain repo
+{"observed_phase": "PLANNING", "evidence": ["protocol row 7: plan_needed (automatic)", "protocol action: plan.author"], "automatic": true, "declined": false, "action": "/milestone-plan wi-1", "task_addendum": null, "reason": "the item needs a plan", "gate": null, "pending_jobs": [], "lifecycle_lock": "free", "controller": "<RUNTIME>", "protocol": {"release": "2.12.0", "protocol_version": "1.0", "row": "7", "disposition": "automatic", "action_id": "plan.author", "state_identity": "sha256:aa", "route": "milestone-plan", "alternatives": []}}
+exit 0
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c23d-a/decision.json", "--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 == several
 $ step repo
 stderr error: refusing to decide or launch for <ROOT>/repo: 3 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c23d-a (PLANNED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`; job c23d-b (LAUNCHED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`; job c23d-c (COMPLETED: not yet reconciled) -- clear it with `workflow-controller resume <ROOT>/repo`

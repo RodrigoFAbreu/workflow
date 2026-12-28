@@ -1,0 +1,154 @@
+{
+ "setup": [
+  {
+   "land": "Policy",
+   "as": "policy",
+   "edit": []
+  },
+  {
+   "bind": "m1"
+  },
+  {
+   "items": {
+    "m1": {
+     "phase": "IMPLEMENTING",
+     "plan_path": "plans/m1.md"
+    }
+   },
+   "active": "m1"
+  },
+  {
+   "commit": "repo",
+   "as": "work",
+   "files": {
+    "plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+   },
+   "message": "Plan m1\n"
+  },
+  [
+   "git",
+   "repo",
+   "push",
+   "-q",
+   "origin",
+   "milestone/m1"
+  ],
+  {
+   "pr": {
+    "title": "feat: add the thing",
+    "checks": [
+     [
+      "ci",
+      "pass"
+     ]
+    ],
+    "body": "The body.\n"
+   }
+  },
+  {
+   "change": "m1",
+   "more": {
+    "state": "PR_OPEN",
+    "pr": {
+     "number": 1,
+     "url": "https://github.com/owner/name/pull/1",
+     "is_draft": true,
+     "head_oid": "$work"
+    },
+    "last_observation": {
+     "tip": "$work",
+     "remote_branch": "$work",
+     "remote_trunk": "$policy",
+     "fresh": true,
+     "behind": 0,
+     "observed_at": "SCENE"
+    }
+   }
+  },
+  {
+   "accept": "m1",
+   "as": "accepted"
+  }
+ ],
+ "variants": {
+  "from the branch": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "merge": 1,
+      "as": "merge"
+     },
+     {
+      "write": "repo/.gitignore",
+      "text": "x\n"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "checkout",
+      "-q",
+      "--",
+      "."
+     ],
+     {
+      "commit": "repo",
+      "as": "more",
+      "files": {
+       "more.txt": "more\n"
+      },
+      "message": "Change more\n"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "branch",
+      "keep",
+      "milestone/m1"
+     ],
+     [
+      "git",
+      "repo",
+      "reset",
+      "-q",
+      "--keep",
+      "$accepted"
+     ]
+    ]
+   }
+  ]
+ }
+}

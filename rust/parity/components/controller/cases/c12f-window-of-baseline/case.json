@@ -1,0 +1,29 @@
+{
+  "id": "c12f-window-of-baseline",
+  "kind": "function",
+  "note": "A reservation that names no window of its own: the charge of an unmeasured job goes to the window that follows the one of its baseline.",
+  "function": {
+    "python": "usage_budget_wrappers.calls",
+    "rust_op": "usage.calls",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "budget",
+    [
+      {
+        "op": "usage.complete",
+        "args": [
+          "00000000000000000000000000000001",
+          null,
+          "ok"
+        ],
+        "kwargs": {
+          "now": 1500
+        }
+      }
+    ]
+  ],
+  "cwd_tree": true
+}

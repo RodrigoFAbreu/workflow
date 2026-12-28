@@ -38,7 +38,7 @@ cases = ["c24j-verify-claude-path-bytes", "c24j-verify-codex-path-bytes"]
 [[defect]]
 id = "DIV-HELP-WIDTH"
 kind = "divergence"
-description = "D-009: the width of help and usage texts. Without COLUMNS, Python asks the terminal at stdout for its width, and wraps at that; the shared parser of the port always wraps at 80 columns then. With COLUMNS, or without a terminal, both are the same. Only the line breaks differ."
+description = "D-009: the width of help and usage texts. Without COLUMNS, Python asks the terminal at stdout for its width, and wraps at that; the shared parser of the port always wraps at 80 columns then. With COLUMNS, or without a terminal, both are the same. Only the line breaks differ, and for them alone the port makes no further system call (D-020)."
 link = "docs/rust-port/DECISIONS.md"
 cases = ["c24j-help-in-terminal", "c24j-usage-in-terminal"]
 

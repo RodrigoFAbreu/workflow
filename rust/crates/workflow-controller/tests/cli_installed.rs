@@ -165,9 +165,11 @@ impl Scene {
         self.is_the_build(&self.json(identity)["controller_runtime"], &Json::Null);
         assert_eq!(self.json(identity)["source_commit"], COMMIT);
 
-        let target = self.told(program, &["--json", "inspect", "repo"]);
-        let target: Json = serde_json::from_str(&target).unwrap();
-        self.is_the_build(&target["controller"], &Json::Null);
+        for command in ["inspect", "explain"] {
+            let target = self.told(program, &["--json", command, "repo"]);
+            let target: Json = serde_json::from_str(&target).unwrap();
+            self.is_the_build(&target["controller"], &Json::Null);
+        }
 
         self.step(program, &[], "state/workflow-controller");
         self.is_the_build(&self.json(identity)["controller_runtime"], &json!(1));

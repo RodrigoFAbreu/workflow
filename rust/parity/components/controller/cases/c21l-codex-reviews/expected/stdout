@@ -187,3 +187,140 @@ file 600 jobs/a/events.jsonl
    {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
 file folder worker/a
 {"tokens": "new"}
+== a record as a review writes it: resume: recording, and nothing moved
+1 records
+   'a' 'INTERRUPTED' None {"reconciled_this_call": true}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "INTERRUPTED"
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "reconciled", "job_id": "a", "observed_phase_after": "PLANNING", "seq": 4, "transition_verified": false, "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+codex-home
+== a record as a review writes it: resume: recording, and the state moved
+1 records
+   'a' 'FINISHED' None {"reconciled_this_call": true}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "reconciled", "job_id": "a", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 4, "transition_verified": true, "v": 1}
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+codex-home
+== a record as a review writes it: resume: recorded, and refused
+1 records
+   'a' 'FAILED' CodexReviewRecordRefused {"reconciled_this_call": true}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"cause": "WorkflowQueryError", "code": "CodexReviewRecordRefused", "result": {"cause": "WorkflowQueryError", "code": "CodexReviewRecordRefused", "message": "timed out"}, "stage": "recorded", "verdict_file": {"mode": "0600", "path": "<ROOT>/rt/reviews/a-verdict.md", "sha256": "665616ca5c42df955ef774b75f5425cdc2494cfded9391e63041a159c3131681"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "event": "reconciled", "job_id": "a", "observed_phase_after": "PLANNING", "seq": 6, "transition_verified": false, "v": 1}
+file 600 reviews/a-verdict.md
+   VERDICT: fine
+codex-home
+== a record as a review writes it: abandon: preparing
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "codex_review": {"stage": "preparing"}, "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+codex-home
+== a record as a review writes it: abandon: recording
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 4
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "LAUNCHED", "code": "OperatorAbandoned", "codex_review": {"stage": "recording"}, "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
+codex-home
+== a record as a review writes it: abandon: recorded
+the record
+   'a' 'FAILED' OperatorAbandoned {}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 6
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"abandoned_status": "COMPLETED", "code": "OperatorAbandoned", "codex_review": {"result": {"cause": null, "code": "CodexReviewRecorded", "message": null, "ok": true, "values": {"status": "APPROVE"}}, "stage": "recorded"}, "validity": null}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"abandoned_status": "COMPLETED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 6, "v": 1}
+codex-home
+== a record as a review writes it: drift: preparing
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "codex_review": {"stage": "preparing"}, "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+codex-home
+== a record as a review writes it: drift: recording
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 4
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "codex_review": {"stage": "recording"}, "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": null, "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 4, "status": "FAILED", "v": 1}
+codex-home
+== a record as a review writes it: drift: recorded
+1 records
+   'a' 'FAILED' TransitionNotObservedError {"reconciled_this_call": true}
+gone worker/a/tree
+file 644 jobs/a.json
+   event_seq: 6
+   observed_phase_after: "PLANNING"
+   reconciled_at: "2026-01-02T03:04:05Z"
+   reconciliation_evidence: {"code": "TransitionNotObservedError", "codex_review": {"result": {"cause": null, "code": "CodexReviewRecorded", "message": null, "ok": true, "values": {"status": "APPROVE"}}, "stage": "recorded"}, "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"]}, "message": "<ROOT>/repo's Workflow installation has drifted and its managed scripts are not the ones the job was decided under; it is not reconciled"}}
+   status: "FAILED"
+   transition_verified: false
+   updated_at: "2026-01-02T03:04:05Z"
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": "TransitionNotObservedError", "event": "reconciled", "job_id": "a", "seq": 6, "status": "FAILED", "v": 1}
+codex-home

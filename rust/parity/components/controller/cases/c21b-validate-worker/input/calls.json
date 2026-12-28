@@ -745,4 +745,20 @@
    {"base": "planned", "set": {"usage_limit": {"resets_at": 1, "window": ["x"]}}},
    {"base": "planned", "set": {"usage_limit": {"resets_at": 1, "window": [[]]}}},
    {"base": "planned", "set": {"usage_limit": {"resets_at": 1, "window": {}}}},
-   {"base": "planned", "set": {"usage_limit": {"resets_at": 1, "window": {"a": 1}}}}]}}]}
+   {"base": "planned", "set": {"usage_limit": {"resets_at": 1, "window": {"a": 1}}}}]}},
+ {"call": "jobrecord.validate", "note": "the facts of the ending, launched", "args": {"root": "$root/repo", "generation": 5, "records": [
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "wakeup_overdue_declared_at": "t"}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "wakeup_overdue_declared_at": "t"}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "command_lifecycle_overdue_declared_at": "t", "command_lifecycle_overdue_command_uuid": "c-1"}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "command_lifecycle_overdue_declared_at": "t", "command_lifecycle_overdue_command_uuid": "c-1"}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "settled_wakeups": ["toolu_1"]}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "settled_wakeups": ["toolu_1"]}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "settled_wakeups": []}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "settled_wakeups": []}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "command_lifecycle_overdue_declared_at": "t", "command_lifecycle_overdue_command_uuid": null}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "command_lifecycle_overdue_declared_at": "t", "command_lifecycle_overdue_command_uuid": ""}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "command_lifecycle_overdue_declared_at": "t", "command_lifecycle_overdue_command_uuid": 7}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "settled_wakeups": ["a", "a"]}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "settled_wakeups": ["a", ""]}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "settled_wakeups": [1]}},
+   {"base": "launched", "set": {"worker_state": {"state": "DRAINING"}, "ending_offset": 4, "settled_wakeups": "a"}}]}}]}

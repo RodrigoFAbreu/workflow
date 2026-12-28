@@ -1,0 +1,32 @@
+== a list
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c25-a (unreadable) -- `resume` cannot reconcile it (its fields could not be read); clear it with: workflow-controller resume --abandon c25-a <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+== an object
+$ explain repo
+pending job files: 1 -- `step`/`run` refuse until each is cleared
+  pending job: c25-a (unreadable) -- `resume` cannot reconcile it (its fields could not be read); clear it with: workflow-controller resume --abandon c25-a <ROOT>/repo
+lifecycle lock: free
+phase: PLANNING
+workflow mode: protocol (Workflow 2.12.0, protocol 1.0)
+  protocol row 7: disposition automatic, action plan.author
+  evidence: protocol row 7: plan_needed (automatic)
+  evidence: protocol action: plan.author
+reason: the item needs a plan
+next automatic action: /milestone-plan wi-1
+exit 0
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": [], "asked": "verify", "args": []}
+flow {"held": [], "asked": "next-action", "args": ["--work-item", "wi-1"]}

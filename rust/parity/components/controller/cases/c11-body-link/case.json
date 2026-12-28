@@ -1,0 +1,104 @@
+{
+  "id": "c11-body-link",
+  "kind": "function",
+  "note": "A link that is no web address never gets into the request body: a path of this computer, a file address, one with a blank in front.",
+  "function": {
+    "python": "notify_wrappers.pure",
+    "rust_op": "notify.pure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "build_event",
+        "user_gate",
+        {
+          "repository": "repo",
+          "ident": "x",
+          "title": "t",
+          "link": "/srv/scene/report.md"
+        },
+        null
+      ],
+      [
+        "build_event",
+        "user_gate",
+        {
+          "repository": "repo",
+          "ident": "x",
+          "title": "t",
+          "link": "file:///srv/scene/report.md"
+        },
+        null
+      ],
+      [
+        "build_event",
+        "user_gate",
+        {
+          "repository": "repo",
+          "ident": "x",
+          "title": "t",
+          "link": "./report.md"
+        },
+        null
+      ],
+      [
+        "build_event",
+        "user_gate",
+        {
+          "repository": "repo",
+          "ident": "x",
+          "title": "t",
+          "link": "~/report.md"
+        },
+        null
+      ],
+      [
+        "build_event",
+        "user_gate",
+        {
+          "repository": "repo",
+          "ident": "x",
+          "title": "t",
+          "link": "//example.test/x"
+        },
+        null
+      ],
+      [
+        "build_event",
+        "user_gate",
+        {
+          "repository": "repo",
+          "ident": "x",
+          "title": "t",
+          "link": " https://example.test/x"
+        },
+        null
+      ],
+      [
+        "build_event",
+        "user_gate",
+        {
+          "repository": "repo",
+          "ident": "x",
+          "title": "t",
+          "link": "https:/example.test"
+        },
+        null
+      ],
+      [
+        "build_event",
+        "user_gate",
+        {
+          "repository": "repo",
+          "ident": "x",
+          "title": "t",
+          "link": "https://example.test/ok"
+        },
+        null
+      ]
+    ]
+  ]
+}

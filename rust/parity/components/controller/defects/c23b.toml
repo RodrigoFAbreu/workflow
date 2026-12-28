@@ -22,6 +22,6 @@ cases = ["c23b-only-python-reads-nesting"]
 [[defect]]
 id = "DIV-CONTROLLER-RARE-VIEWS"
 kind = "divergence"
-description = "D-009: three rare views. A Ctrl-C while `follow` replays a log ends it when the log is read, a few seconds later for hundreds of megabytes, where Python ends at once. For a damaged run record with an empty repository name `status` names `follow .`, where Python leaves the name out. With a TZ of 24 hours from UTC a time is shown as a date with its epoch, where Python shows the epoch only. No case shows them."
+description = "D-009: three rare views. A Ctrl-C while `follow` replays a log ends it when the log is read, a few seconds later for hundreds of megabytes, where Python ends at once. For a damaged run record with an empty repository name `status` names `follow .`, where Python leaves the name out. With a TZ of 24 hours from UTC `follow` shows its events, where Python ends with a ValueError and exit code 1, and the end of a window is shown as a date with its epoch, where Python shows the epoch only. The port reads a log in one piece before it looks for a Ctrl-C again, and the other two come from the types of Rust: no path stands for an empty one, and the time zone of the C library has no such limit. No case and no test shows the Ctrl-C, because it depends on the time that the reading takes."
 link = "docs/rust-port/DECISIONS.md"
-cases = []
+cases = ["c25-rare-views"]

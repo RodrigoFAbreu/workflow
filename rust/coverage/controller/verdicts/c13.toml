@@ -172,7 +172,7 @@ evidence = [
 
 ["test_worker.py::StreamFilesTest"]
 verdict = "mirrored"
-reason = "three tests by their name with a real launch; the fourth tests the fake worker of the Python tests"
+reason = "three tests by their name with a real launch, each of the two files being the one that cannot be opened; the fourth tests the fake worker of the Python tests"
 evidence = [
     "rust/crates/workflow-controller/tests/worker_launch.rs",
 ]

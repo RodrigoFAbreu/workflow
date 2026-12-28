@@ -87,6 +87,21 @@ WITHOUT_LOG = "mkfifo $here/go; (cd $here/.. && exec python3 away.py) > /dev/nul
               "until [ -e $here/ready ]; do sleep 0.01; done; init; words; read go < $here/go; result; eof\n"
 
 
+#: Makes the record of the ended job again what it was before the Controller judged it.
+AGAIN = """import glob, json
+[path] = glob.glob("rt/jobs/*.json")
+record = json.load(open(path))
+print("the step said", record["status"], "| the limit is", "of the record" if "usage_limit" in record else
+      "in the evidence" if "usage_limit" in record.get("reconciliation_evidence", {}) else "not told")
+for key in ("reconciliation_evidence", "usage_limit", "observed_phase_after"):
+    record.pop(key, None)
+record["status"], record["protocol"]["reconcile"] = "COMPLETED", None
+# The times are in whole seconds, and the next one is to differ.
+record["updated_at"] = "2026-01-02T03:04:05Z"
+open(path, "w").write(json.dumps(record, indent=2, sort_keys=True) + "\\n")
+"""
+
+
 def figures():
     """A worker with three tasks in the background, each of whose ends starts a turn: four results with every figure."""
     lines = [TASK.partition("init;")[0].replace("mkfifo $here/go; ", "") + "init; words"]
@@ -164,6 +179,10 @@ def step_cases():
         "a failed job": {"claude": "turn; eof; exit 3\n"},
         "it cannot be written from the first state of the worker to its end": {"claude": WITHOUT_LOG, "files": {"away.py": AWAY}},
     }, {"calls": [STEP], "events": True})
+    case("step-run-record", "A record of the run that nobody can write: the job and the numbers of its events are those of any other "
+         "step, and it is told once.", {
+             "a file has the name of its folder": {"sh": "mkdir -p rt; echo x > rt/runs"},
+         }, {"claude": WORK, "calls": [STEP], "events": True})
     bare = '{"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn",' \
            '"result":"done","num_turns":1,"permission_denials":[]}'
     case("step-figures", "The figures of a job whose worker told none.", {
@@ -297,6 +316,32 @@ def limit_cases():
         "the Workflow sees progress": {"claude": limit, "flow": {"reconcile": [{"result": {}}]}},
         "a worker that ends well all the same": {"claude": f"init; window five_hour rejected {FAR} 1.0; words; result; eof\n"},
     }, {"flow": NO_PROGRESS, "calls": [STEP]})
+    case("limit-stopped", "A worker that names the usage limit and does not end: its time is over, which is no end at the limit.", {
+        "its time is over": {"claude": limit.partition("eof;")[0] + "exec sleep 300\n"},
+    }, {"flow": NO_PROGRESS, "calls": [["--timeout", "4", *STEP]]})
+    again = {"sh": "python3 again.py"}
+    case("limit-resumed", "The same jobs as a Controller finds them that comes after the end of the worker: `resume` decides as the "
+         "step did.", {
+             "nothing changed": {"claude": limit, "calls": [STEP, again, ["resume", "repo"]]},
+             "only the index": {
+                 "sh": "cd repo && echo a >> src.txt && git add src.txt && echo b >> src.txt", "claude": "git add src.txt; " + limit,
+                 "calls": [{"args": STEP, "stale": True}, again, ["resume", "repo"]]},
+             "only the mode": {
+                 "sh": "cd repo && echo a >> src.txt && chmod 755 src.txt", "claude": "chmod 644 src.txt; " + limit,
+                 "calls": [{"args": STEP, "stale": True}, again, ["resume", "repo"]]},
+         }, {"flow": NO_PROGRESS, "files": {"again.py": AGAIN}})
+
+
+    def staged(stages, version):
+        """A script that makes `src.txt` a conflict with these sides; `version` is in the text of each."""
+        lines = "".join(f"printf '100644 %s {number}\\tsrc.txt\\n' $(echo side {number} of {version} | git hash-object -w --stdin); " for number in stages)
+        return "{ printf '0 0000000000000000000000000000000000000000\\tsrc.txt\\n'; " + lines + "} | git update-index --index-info; "
+    stale = [{"args": STEP, "stale": True}, {"sh": "python3 again.py"}, ["resume", "repo"], {"sh": "git -C repo status --porcelain src.txt"}]
+    case("limit-conflicts", "A worker that changed the sides of a conflict and met the usage limit: a failed job for each kind of conflict, "
+         "in the step and in a `resume` after it.", {
+             f"the status {status}": {"sh": "cd repo && " + staged(stages, "before"), "claude": staged(stages, "after") + limit, "calls": stale}
+             for status, stages in {"DD": (1,), "AU": (2,), "UD": (1, 2), "UA": (3,), "DU": (1, 3), "AA": (2, 3), "UU": (1, 2, 3)}.items()},
+         {"flow": NO_PROGRESS, "files": {"again.py": AGAIN}})
 
 
 def rollout(number, percent, helper=None):
@@ -332,6 +377,17 @@ def review_cases():
     scene = {"common": {"given": {"job_id": name, "watch": True}}, "runs": [{"note": note, **run} for note, run in runs.items()]}
     FOUND[name] = spec, scene
 
+    name = "c24c1-review-changes"
+    path, head = "repo/docs/CHANGES_SINCE_REVIEW.md", f"review_content_id: {'d' * 64}\n\n## MANUAL_EXTERNAL_PLAN_REVIEW\n\n"
+    FOUND[name] = {**spec, "id": name, "note": "The file of what changed is named to the reviewer only when it is of this bundle and says "
+                   "something of the round before."}, {
+        "common": {"given": {"job_id": name, "watch": True}, "files": {"bin/run": "verdict APPROVE\n"}}, "runs": [
+            {"note": note, "files": {"bin/run": "verdict APPROVE\n", path: text}, "look": "cat bin/prompt.1"} for note, text in {
+                "a change is told": head + "- a change\n",
+                "there was no round before": head + "not available (no previous round): review the whole bundle.\n",
+                "it is of another bundle": head.replace("d" * 64, "e" * 64) + "- a change\n",
+                "it has no section for this review": head.replace("MANUAL_EXTERNAL", "LOCAL_MODEL") + "- a change\n"}.items()]}
+
     name = "c24c1-review-state-lost"
     common = json.loads((CASES / "c21j-review-claude/input/scene.json").read_text("utf-8"))["common"]
     common["given"].update(job_id=name, watch=True)
@@ -341,11 +397,139 @@ def review_cases():
         {"note": "the state cannot be asked after the run", "flow": {"next-action": [{}, {}, unasked, {}]}}]}
 
 
+#: The process that a worker leaves in its group. It puts a pipe in the place of the log of the job, so that the Controller waits
+#: at the event of the detach until somebody reads it, and tries meanwhile whether the lock of the supervisor is free. Another
+#: event of the supervision can come before that: any process of the machine that `/proc` cannot show for a moment makes one.
+#: So when the detach is far too late, a waiting event goes into the log that was moved away.
+HOLDS = """import fcntl, glob, json, os, select, time
+[record] = glob.glob("../rt/jobs/*.json")
+log, lock = record[:-5] + "/events.jsonl", record[:-5] + "/supervisor.lock"
+def until(true):
+    end = time.monotonic() + 30
+    while not true():
+        assert time.monotonic() < end
+        time.sleep(0.01)
+def is_free():
+    file = os.open(lock, os.O_RDONLY)
+    try:
+        fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return False
+    finally:
+        os.close(file)
+    return True
+def told(line):
+    print(line, file=open("../work/told", "a"))
+def detached():
+    global late
+    if "drain_detached_at" in json.load(open(record)):
+        return True
+    if time.monotonic() > late:
+        # Without a writer this opens and reads nothing.
+        pipe = os.open(log, os.O_RDONLY | os.O_NONBLOCK)
+        if select.select([pipe], [], [], 0.5)[0]:
+            with open("../kept.log", "ab") as kept:
+                kept.write(os.read(pipe, 65536))
+        os.close(pipe)
+        late = time.monotonic() + 1
+    return False
+open("../work/ready", "w").close()
+until(lambda: "worker_draining" in open(log).read())
+os.rename(log, "../kept.log")
+os.mkfifo(log, 0o600)
+late = time.monotonic() + 15
+until(detached)
+time.sleep(0.5)
+job = json.load(open(record))
+told(f"the record says {job['status']}, {job['worker_state']['state']}; the lock of the supervisor is free: {is_free()}")
+with open(log) as pipe, open("../kept.log", "a") as kept:
+    line = pipe.readline()
+    kept.write(line)
+os.rename("../kept.log", log)
+told(f"then the event {json.loads(line)['event']}")
+until(is_free)
+told("then it is free")
+until(lambda: os.path.exists("../work/go"))
+"""
+
+
+def detach_cases():
+    """A case of `job_step_wrappers.py`, where a step can be told after how long it leaves such a job."""
+    name = "c24c1-step-detach"
+    spec = json.loads((CASES / "c21m-step-detach/case.json").read_text("utf-8"))
+    spec.update(id=name, note="A step that leaves a job whose processes do not end: it gives the lock of the supervisor back only after the event.")
+    told = "n=0; until grep -q 'then it is free' work/told || [ $n -ge 3000 ]; do n=$((n + 1)); sleep 0.01; done; cat work/told"
+    FOUND[name] = spec, {"common": {}, "runs": [{
+        "note": "the lock while the event is written", "asks": "checkpoint", "files": {"work/watch.py": HOLDS},
+        "claude": "python3 $here/watch.py > $here/problem 2>&1 < /dev/null & until [ -e $here/ready ]; do pause; done; turn; eof\n",
+        "given": {"drain_detach_seconds": 3, "calls": [
+            ["step"], ["sh", told], ["step"], ["sh", "touch work/go; cat work/problem"], ["resume"]]}}]}
+
+
+def gate_cases():
+    """What one step writes down of a gate, and what the hub of the user is told from that record (`cli_lifecycle_wrappers.py`)."""
+    def lifecycle(label, note, runs, common):
+        case(label, note, runs, common)
+        spec, _scene = FOUND[f"c24c1-{label}"]
+        spec["argv"] = json.loads(json.dumps(spec["argv"]).replace("cli_job_wrappers", "cli_lifecycle_wrappers"))
+
+    phase = "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+    built = {**views.EXTERNAL, "row": "28", "action": action("implementation.review.external", "external"),
+             "satisfied_by": "implementation_review_verdict", "basis": {"phase": phase},
+             "snapshot": {"phase": phase, "review_round": {"implementation_local": 1, "implementation_external": 1}}}
+    building = items(**{"wi-1": item("wi-1", phase, current_bundle_id="b" * 64)})
+
+    def block(row, before):
+        return {"basis": before["basis"], "snapshot": before["snapshot"], "row": row, "disposition": "human_gate", "action": action("review.resolve_block", "user", "/resolve-review-block wi-1", True),
+                "reason": {"code": "review_blocked", "text": "the review has the verdict BLOCK"}, "satisfied_by": None}
+    stopped = {"row": "22", "disposition": "blocked", "action": None, "satisfied_by": None,
+               "reason": {"code": "plan_not_approved", "text": "the plan is not approved"}}
+    hub = {"notifications": {"attempts": 1, "retry_seconds": 1, "timeout_seconds": 2}}
+    codex = {"home/.config/workflow-controller/settings.json": {**hub, "reviewer": {"harness": "codex"}}}
+    ours = {"home/.config/workflow-controller/settings.json": hub}
+    capped = ["step", "--review-external-round-cap", "1", "repo"]
+    lifecycle("notices-reviews", "What the user is told of the gate that a step wrote down: a review that is waited for is no question to "
+              "the user, a verdict that blocks and a stop of the Controller itself at the same gate are, and a blocked item is a blocker.", {
+                  "the review of a plan, and then it blocks": {"flow": next_actions(views.EXTERNAL, block("11", views.EXTERNAL)), "calls": [STEP, STEP]},
+                  "the review of an implementation, and then it blocks": {
+                      "flow": next_actions(built, block("25", built)), "files": {**building, **ours}, "calls": [STEP, STEP]},
+                  "the item is blocked": {"flow": next_actions(stopped)},
+                  "no reviewer of the asked mode": {"files": {**views.AWAITING, **ours}, "calls": [["step", "--review-mode", "cross-model", "repo"]]},
+                  "over the cap, for a plan": {"files": {**views.AWAITING, **codex}, "calls": [capped]},
+                  "over the cap, for an implementation": {"flow": next_actions(built), "files": {**building, **codex}, "calls": [capped]},
+              }, {"claude": "exit 0\n", "hub": True, "flow": next_actions(views.EXTERNAL), "files": {**views.AWAITING, **ours}, "calls": [STEP]})
+
+    commit = {"sh": "cd repo && git add -A && git commit -q -m Checklist"}
+    list_ = {"repo/docs/ACTIVE_MILESTONE.md": views.CHECKLIST, "repo/README.md": "hello\n"}
+
+    def tested(number, **block):
+        return {f"rt/jobs/c24c1-{number}.json": {
+            "schema_version": 2, "kind": "functional_test", "job_id": f"c24c1-{number}", "target_repo": "$root/repo", "work_item_id": "wi-1",
+            "created_at": f"2026-01-01T00:00:0{number}Z", "status": "FINISHED",
+            "functional": {"launched": True, "head": "0" * 40, "checklist_blob": "1" * 40, "outcome": "findings", **block}}}
+    here = {"sh": "cd repo && NOW=$(git rev-parse HEAD) LIST=$(git rev-parse HEAD:docs/ACTIVE_MILESTONE.md) && "
+                  "sed -i \"s/HEAD/$NOW/; s/BLOB/$LIST/\" ../rt/jobs/c24c1-1.json"}
+    see = [["explain", "repo"], STEP]
+    case("explain-then-step", "Where the next step stops before a functional test, `explain` names the same stop before it, and the step "
+         "starts nothing.", {
+             "no flow is recognised": {"files": {"repo/docs/ACTIVE_MILESTONE.md": "# M\n\n## Functional review checklist\n\nNo flows.\n"}},
+             "the bound of its rounds": {"files": {**tested(1), **tested(2), **tested(3)}},
+             "every flow was recorded at this commit": {
+                 "files": tested(1, head="HEAD", checklist_blob="BLOB", outcome="recorded", all_recorded=True), "calls": [commit, here, *see]},
+         }, {"claude": "exit 0\n", "flow": next_actions(views.FUNCTIONAL), "files": {**views.ACCEPTANCE, **list_}, "calls": [commit, *see]})
+    older = {"target_workflow_version": "2.11.0", "protocol__workflow_release": "2.11.0"}
+    case("release-between", "A job that a step of another release of the Workflow left: the first step after the change is refused and "
+         "leaves it as it is, `resume` ends it as failed for that reason, and the step after that has the release of now.", {
+             "a job whose worker has ended": {"records": views.record("c24c1-a", "completed", **older)},
+             "a job that was started": {"records": views.record("c24c1-a", **older)},
+         }, {"claude": WORK, "calls": [STEP, ["resume", "repo"], STEP]})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
     check = parser.parse_args().check
-    for build in (step_cases, route_cases, checkpoint_cases, release_cases, native_cases, limit_cases, review_cases):
+    for build in (step_cases, route_cases, checkpoint_cases, release_cases, native_cases, limit_cases, review_cases, detach_cases, gate_cases):
         build()
     wanted = {}
     for name, (spec, scene) in FOUND.items():

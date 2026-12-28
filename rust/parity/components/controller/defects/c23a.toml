@@ -8,13 +8,13 @@ cases = ["c23a-verify-self-copy", "c23a-version-no-self-copy", "c23b-status-runt
 [[defect]]
 id = "DIV-CONTROLLER-CLOSED-STDERR"
 kind = "divergence"
-description = "D-009: a command that is started with a closed stderr. Python has no `sys.stderr` then, and its `print` puts the text of a refusal and of a warning into stdout, between the output of the command. The Rust Controller writes such a text nowhere. Help with a closed stdout: Python writes it to stderr, the port nowhere. The exit code is the same in both."
+description = "D-009: a command that is started with a closed stderr. Python has no `sys.stderr` then, and its `print` puts the text of a refusal and of a warning into stdout, between the output of the command. The Rust Controller writes such a text nowhere. Help with a closed stdout: Python writes it to stderr, the port nowhere. The exit code is the same in both. A program that reads the output of a command then never takes an error for a part of it."
 link = "docs/rust-port/DECISIONS.md"
 cases = ["c23a-settings-damaged-no-stderr"]
 
 [[defect]]
 id = "DIV-CONTROLLER-STDOUT-BYTES"
 kind = "divergence"
-description = "D-009: a path of an argument or a variable that is not UTF-8, printed to stdout. The port writes its bytes in every locale. Python does so in the C locale and in C.UTF-8, and ends with a UnicodeEncodeError and exit code 1 in another one, such as en_US.UTF-8. No case shows it, because such a locale need not be installed."
+description = "D-009: a path of an argument or a variable that is not UTF-8, printed to stdout. The port writes its bytes in every locale. Python does so in the C locale and in C.UTF-8, and ends with a UnicodeEncodeError and exit code 1 in another one, such as en_US.UTF-8. So the user can copy the path whatever the locale is. No case shows it, because such a locale need not be installed; the test `a_path_is_printed_as_its_bytes_in_every_locale` in tests/cli_restart.rs shows the port's side."
 link = "docs/rust-port/DECISIONS.md"
 cases = []

@@ -1,0 +1,43 @@
+{
+ "common": {
+  "carry": {
+   "kind": "impl",
+   "role": "apply-implementation-review",
+   "worked": true
+  },
+  "lost": 6,
+  "look": ". ./lib.sh; look s; cat s/ops.log"
+ },
+ "runs": [
+  {
+   "note": "resumed",
+   "given": {}
+  },
+  {
+   "note": "given up",
+   "given": {
+    "calls": [
+     [
+      "abandon",
+      "job1"
+     ]
+    ]
+   }
+  },
+  {
+   "note": "drifted since",
+   "given": {
+    "calls": [
+     [
+      "sh",
+      "echo '#' >> s/m/scripts/workflow_state.py"
+     ],
+     [
+      "resume"
+     ]
+    ],
+    "drift": "the installation has drifted"
+   }
+  }
+ ]
+}

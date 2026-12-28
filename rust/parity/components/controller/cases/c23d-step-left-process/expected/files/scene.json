@@ -1,6 +1,7 @@
 {
  "common": {"calls": [["step", "repo"]]},
  "runs": [
-  {"note": "it ends", "claude": "printf '%s\\n' 'import glob, time' 'for _ in range(600):' \\\n    '    if any(\"\\\"DRAINING\\\"\" in open(name).read() for name in glob.glob(\"../rt/jobs/*.json\")): break' \\\n    '    time.sleep(0.05)' > \"$here/left.py\"\nturn; eof\nsetsid python3 \"$here/left.py\" > /dev/null 2>&1 < /dev/null &\nuntil read -r what < /proc/$!/comm && [ \"$what\" = python3 ]; do :; done\n"}
+  {"note": "it ends", "claude": "printf '%s\\n' 'import glob, time' 'for _ in range(600):' \\\n    '    if any(\"\\\"DRAINING\\\"\" in open(name).read() for name in glob.glob(\"../rt/jobs/*.json\")): break' \\\n    '    time.sleep(0.05)' > \"$here/left.py\"\nturn; eof\nsetsid python3 \"$here/left.py\" > /dev/null 2>&1 < /dev/null &\nuntil read -r what < /proc/$!/comm && [ \"$what\" = python3 ]; do :; done\n"},
+  {"note": "a run goes on without it", "claude": "if [ $n = 1 ]; then\nprintf '%s\\n' 'import glob, time' 'for _ in range(600):' \\\n    '    if any(\"\\\"DRAINING\\\"\" in open(name).read() for name in glob.glob(\"../rt/jobs/*.json\")): break' \\\n    '    time.sleep(0.05)' > \"$here/left.py\"\nturn; eof\nsetsid python3 \"$here/left.py\" > /dev/null 2>&1 < /dev/null &\nuntil read -r what < /proc/$!/comm && [ \"$what\" = python3 ]; do :; done\necho $! > \"$here/left\"\nelse\n    read left < \"$here/left\"; i=0\n    while [ -e /proc/$left ] && [ $i -lt 500 ]; do i=$((i + 1)); pause; done\n    if [ -e /proc/$left ]; then echo \"it is still there\" >> \"$here/log\"; else echo \"it is gone\" >> \"$here/log\"; fi\n    turn; eof\nfi\n", "calls": [["run", "--max-steps", "2", "repo"]]}
  ]
 }

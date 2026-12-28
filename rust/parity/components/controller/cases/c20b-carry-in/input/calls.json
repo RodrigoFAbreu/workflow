@@ -1,5 +1,5 @@
 {"calls": [
-  ["sh", "managed m; chmod 600 m/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md; chmod 755 m/.ai-review/wi-1/current/PLAN.md; chmod 444 m/.ai-review/wi-1/current/TEST_RESULTS.md; cd m/.ai-review/wi-1/feedback && printf a > \"$(printf 'x\\377y')\""],
+  ["sh", "managed m; put m/.ai-review/runtime/lock x; chmod 600 m/.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md; chmod 755 m/.ai-review/wi-1/current/PLAN.md; chmod 444 m/.ai-review/wi-1/current/TEST_RESULTS.md; cd m/.ai-review/wi-1/feedback && printf a > \"$(printf 'x\\377y')\""],
   ["compute", "plan", "$root/m", "wi-1", "apply-plan-review", {}],
   ["compute", "impl", "$root/m", "wi-1", "apply-implementation-review", {}],
   ["start_block", "b", "plan", "2510947ba90f6214c1d4231d478f198c7439b990", "2510947ba90f6214c1d4231d478f198c7439b990"],

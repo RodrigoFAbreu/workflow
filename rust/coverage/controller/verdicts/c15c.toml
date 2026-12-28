@@ -28,6 +28,7 @@ verdict = "mirrored"
 reason = "a trunk that is equal, behind, ahead, diverged, unrelated, dirty and detached; covered by parity cases only"
 evidence = [
     "rust/parity/components/controller/cases/c15c-trunk",
+    "rust/parity/components/controller/cases/c33-planned",
 ]
 
 ["test_milestone_branch.py::CrashTest"]
@@ -48,6 +49,7 @@ reason = "every exit of a planned bind and the steps after it; covered by parity
 evidence = [
     "rust/parity/components/controller/cases/c15c-planned",
     "rust/parity/components/controller/cases/c15c-lifecycle",
+    "rust/parity/components/controller/cases/c33-planned",
 ]
 
 ["test_milestone_branch.py::LaterPreflightTest"]
@@ -79,6 +81,7 @@ evidence = [
     "rust/parity/components/controller/cases/c15c-bind-again",
     "rust/parity/components/controller/cases/c15c-stop-bind-again",
     "rust/parity/components/controller/cases/c15c-planned",
+    "rust/parity/components/controller/cases/c33-again",
 ]
 
 ["test_milestone_branch.py::AdoptTest"]
@@ -133,6 +136,7 @@ evidence = [
     "rust/parity/components/controller/cases/c15c-lifecycle",
     "rust/parity/components/controller/cases/c15c-acknowledge",
     "rust/parity/components/controller/cases/c15c-stop-bind-again",
+    "rust/parity/components/controller/cases/c15b-discover-abandoned",
 ]
 
 ["test_pull_request_lifecycle.py::ReadinessTest"]
@@ -143,6 +147,7 @@ evidence = [
     "rust/parity/components/controller/cases/c15b-readiness-acceptance",
     "rust/parity/components/controller/cases/c15b-merge-gates",
     "rust/parity/components/controller/cases/c15c-lifecycle",
+    "rust/parity/components/controller/cases/c33-ready",
 ]
 
 ["test_pull_request_lifecycle.py::CloseOutTest"]
@@ -154,6 +159,8 @@ evidence = [
     "rust/parity/components/controller/cases/c15b-merge-handling",
     "rust/parity/components/controller/cases/c15c-stop-close-out",
     "rust/parity/components/controller/cases/c15c-lifecycle",
+    "rust/parity/components/controller/cases/c33-early",
+    "rust/parity/components/controller/cases/c33-left-commit",
 ]
 
 ["test_pull_request_lifecycle.py::CloseOutFromTrunkTest"]
@@ -173,6 +180,8 @@ evidence = [
     "rust/parity/components/controller/cases/c15c-stop-prless",
     "rust/parity/components/controller/cases/c15c-trunk-planned",
     "rust/parity/components/controller/cases/c15b-lifecycle-prless",
+    "rust/parity/components/controller/cases/c33-early",
+    "rust/parity/components/controller/cases/c15b-create",
 ]
 
 ["test_pull_request_lifecycle.py::RefusalExitTest"]
@@ -182,6 +191,11 @@ evidence = [
     "rust/parity/components/controller/cases/c15c-acknowledge",
     "rust/parity/components/controller/cases/c15c-lifecycle",
     "rust/parity/components/controller/cases/c15c-matrix-trunk",
+    "rust/parity/components/controller/cases/c33-reopened",
+    "rust/parity/components/controller/cases/c33-early",
+    "rust/parity/components/controller/cases/c15c-matrix-branch",
+    "rust/parity/components/controller/cases/c15c-matrix-early",
+    "rust/parity/components/controller/cases/c15b-identity",
 ]
 
 ["test_pull_request_lifecycle.py::SquashTitleTest"]
@@ -192,6 +206,7 @@ evidence = [
     "rust/parity/components/controller/cases/c15b-titles-text",
     "rust/parity/components/controller/cases/c15b-sync-title",
     "rust/parity/components/controller/cases/c15b-lifecycle-squash",
+    "rust/parity/components/controller/cases/c33-titles",
 ]
 
 ["test_pull_request_lifecycle.py::SquashReadinessTest"]
@@ -201,22 +216,26 @@ evidence = [
     "rust/parity/components/controller/cases/c15b-readiness-title",
     "rust/parity/components/controller/cases/c15b-readiness-squash",
     "rust/parity/components/controller/cases/c15b-titles-version",
+    "rust/parity/components/controller/cases/c33-titles",
+    "rust/parity/components/controller/cases/c33-title-none",
     "rust/crates/workflow-controller/tests/milestone_branch.rs",
 ]
 
 ["test_pull_request_lifecycle.py::SquashReleaseNotesTest"]
 verdict = "mirrored"
-reason = "the notes at the acceptance commit from the recorded policy, and each text that refuses; the rules themselves are cases of release_notes"
+reason = "the notes at the acceptance commit from the recorded policy, and each text that refuses; the rules themselves are cases of release_notes; Git itself says in the cases which paragraph is one of trailers"
 evidence = [
     "rust/parity/components/controller/cases/c15b-notes",
     "rust/parity/components/controller/cases/c15c-notes-snapshot",
     "rust/parity/components/controller/cases/c15c-notes-later",
+    "rust/parity/components/controller/cases/c33-notes",
+    "rust/parity/components/controller/cases/c33-notes-long",
     "rust/crates/workflow-controller/tests/release_notes.rs",
 ]
 
 ["test_pull_request_lifecycle.py::SquashCloseOutTest"]
 verdict = "mirrored"
-reason = "the close-out of a squash from both sides, one that is not verified, the comparison with merge-tree, a conflict that was resolved on the forge, and the predictions"
+reason = "the close-out of a squash from both sides, one that is not verified, the comparison with merge-tree, a conflict that was resolved on the forge, and the predictions; the tree of merge-tree, which needs Git 2.38, comes from a stand-in"
 evidence = [
     "rust/parity/components/controller/cases/c15b-close-out-squash",
     "rust/parity/components/controller/cases/c15b-squash-verified",
@@ -224,6 +243,9 @@ evidence = [
     "rust/parity/components/controller/cases/c15c-trunk-squash",
     "rust/parity/components/controller/cases/c15c-lifecycle-squash",
     "rust/parity/components/controller/cases/c15c-predict",
+    "rust/parity/components/controller/cases/c33-squash-again",
+    "rust/parity/components/controller/cases/c23b-status-bindings",
+    "rust/parity/components/controller/cases/c23b-inspect-branches",
 ]
 
 ["test_pull_request_lifecycle.py::MergeModeUnchangedTest"]
@@ -245,7 +267,7 @@ evidence = [
 
 ["test_pull_request_lifecycle.py::AutoMergeTest"]
 verdict = "mirrored"
-reason = "the Controller's merge, each condition that sends nothing, lost answers, lagging reads, refusals, its stops and its predictions; covered by parity cases only"
+reason = "the Controller's merge, each condition that sends nothing, lost answers, lagging reads, refusals, its stops and its predictions; a trunk that moved before the merge, also with a lost answer that is taken from the trunk, with a stand-in for the one Git command that needs Git 2.38; covered by parity cases only"
 evidence = [
     "rust/parity/components/controller/cases/c15b-lifecycle-auto",
     "rust/parity/components/controller/cases/c15b-merge-gates",
@@ -257,6 +279,13 @@ evidence = [
     "rust/parity/components/controller/cases/c15b-stop-merge-refused",
     "rust/parity/components/controller/cases/c15c-acknowledge",
     "rust/parity/components/controller/cases/c15c-predict",
+    "rust/parity/components/controller/cases/c33-merge-held",
+    "rust/parity/components/controller/cases/c33-merge-again",
+    "rust/parity/components/controller/cases/c33-stop-merge-last",
+    "rust/parity/components/controller/cases/c33-merge-switch",
+    "rust/parity/components/controller/cases/c33-merge-moved",
+    "rust/parity/components/controller/cases/c15b-merge-another-pr",
+    "rust/parity/components/controller/cases/c15b-merge-policy-changed",
 ]
 
 ["test_pull_request_lifecycle.py::ReleaseWaitTest"]
@@ -272,6 +301,8 @@ evidence = [
     "rust/parity/components/controller/cases/c15b-stop-release-failed",
     "rust/parity/components/controller/cases/c15c-trunk-release",
     "rust/parity/components/controller/cases/c15c-stop-trunk-release",
+    "rust/parity/components/controller/cases/c33-release",
+    "rust/parity/components/controller/cases/c15b-release-later-draft",
 ]
 
 ["test_pull_request_lifecycle.py::SupersededReleaseTest"]
@@ -279,6 +310,7 @@ verdict = "mirrored"
 reason = "later commits of the trunk that publish the release, or still can; covered by parity cases only"
 evidence = [
     "rust/parity/components/controller/cases/c15b-release-later",
+    "rust/parity/components/controller/cases/c33-release-covered",
 ]
 
 ["test_pull_request_lifecycle.py::ReleaseWaitSkippedTest"]
@@ -288,6 +320,7 @@ evidence = [
     "rust/parity/components/controller/cases/c15b-release-none",
     "rust/parity/components/controller/cases/c15c-trunk-release",
     "rust/parity/components/controller/cases/c15c-trunk-squash",
+    "rust/parity/components/controller/cases/c33-release-rewritten",
 ]
 
 ["test_pull_request_lifecycle.py::ReleaseWaitUnchangedTest"]

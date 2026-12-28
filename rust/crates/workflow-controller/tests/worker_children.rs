@@ -5,10 +5,13 @@
 
 #![deny(unsafe_code)]
 
+mod command_scene;
 #[macro_use]
 mod namespace;
+mod own_home;
 
 use std::collections::BTreeSet;
+use std::ffi::OsStr;
 use std::fs::{self, File, TryLockError};
 use std::io::{self, Read, Write};
 use std::os::fd::AsRawFd;
@@ -17,6 +20,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitCode, Stdio};
 use std::time::{Duration, Instant};
 
+use serde_json::{json, Value as Json};
 use workflow_controller::anchor;
 use workflow_controller::job::{end_group, JobError, JobProcesses, Site};
 use workflow_controller::runtime::Raised;
@@ -33,6 +37,7 @@ use workflow_core::pyfmt::conv::PyInt;
 use workflow_core::sys_access::{self, child_subreaper, group_of, session_of, Signal};
 use workflow_platform::process::{start_launcher_if_asked, Interrupts};
 
+use command_scene::{CommandScene, Done, SETTINGS, STATE};
 use namespace::*;
 
 const TAG: &str = "c13b-children";
@@ -53,6 +58,9 @@ const TESTS: &[(&str, fn())] = tests![
     a_failing_anchor_writes_to_neither_descriptor,
     the_task_is_written_whole_or_to_nobody,
     a_private_supervisor_lock_is_held_and_removed,
+    a_job_beside_the_proc_of_another_namespace_stays_held_until_its_anchor_has_ended,
+    a_lost_controller_beside_the_proc_of_another_namespace_leaves_the_lock_to_the_anchor,
+    a_reviewer_beside_the_proc_of_another_namespace_can_leave_a_process_and_a_warning_says_so,
 ];
 
 fn main() -> ExitCode {
@@ -594,4 +602,213 @@ fn a_private_supervisor_lock_is_held_and_removed() {
     drop(lock);
     assert!(!directory.exists());
     assert!(!anchor::supervisor_attached(&path));
+}
+
+// ---- whole commands with the `/proc` of an outer namespace ----
+
+/// Runs `scene`, a part of the test `name`, in a PID namespace inside this one that keeps this `/proc`. It
+/// is the first process there: it gets every orphan, and reaps none that it does not ask for.
+fn with_the_proc_outside(name: &str, scene: fn()) {
+    if given_number().is_some() {
+        return scene();
+    }
+    // The numbers inside are in use here, by others.
+    use_up_numbers();
+    let mut bystanders: Vec<Child> = (0..3)
+        .map(|_| in_session("exec sleep 115").spawn().unwrap())
+        .collect();
+    inside(name, &bystanders[0]);
+    assert!(bystanders.iter_mut().all(is_untouched));
+}
+
+/// The state letter of the process with the number `pid` in this namespace; `None` when it is gone.
+/// `/proc` shows it under another number, and its number here as the last one of `NSpid`.
+fn state_inside(pid: i32) -> Option<char> {
+    let entries = fs::read_dir(proc()).unwrap();
+    entries.flatten().find_map(|entry| {
+        let status = fs::read_to_string(entry.path().join("status")).ok()?;
+        let field = |name: &str| status.lines().find_map(|line| line.strip_prefix(name));
+        let mut numbers = field("NSpid:")?.split_whitespace().skip(1);
+        let is_it = numbers.next() == Some(&pid.to_string()) && numbers.next().is_none();
+        is_it.then(|| field("State:").unwrap().trim().chars().next())?
+    })
+}
+
+fn runs_inside(pid: i32) -> bool {
+    !matches!(state_inside(pid), None | Some('Z' | 'X'))
+}
+
+/// Ends a process of this namespace that lost its parent. It stays a zombie, as where nobody reaps it.
+fn end_unreaped(pid: i32) {
+    sys_access::signal_process(pid, Signal::Kill).unwrap();
+    until(|| state_inside(pid) == Some('Z'));
+}
+
+/// For a stand-in: it leaves a process in a session of its own, whose number is then in the file `left`.
+const LEAVES: &str = r#"
+setsid sh -c 'echo $$ > "$0.new"; mv "$0.new" "$0"; exec sleep 300' "$here/left" > /dev/null 2>&1 < /dev/null &
+until [ -e "$here/left" ]; do sleep 0.05; done
+"#;
+
+fn number(value: &Json) -> i32 {
+    value.as_i64().unwrap().try_into().unwrap()
+}
+
+#[track_caller]
+fn assert_refused(done: &Done, why: &str) {
+    assert_eq!(done.code, Some(45), "{done:?}");
+    assert!(done.err.contains(why), "{done:?}");
+}
+
+/// The job is as the lost or ended Controller left it.
+#[track_caller]
+fn assert_open(scene: &CommandScene, state: &str) {
+    let job = scene.job().unwrap();
+    assert_eq!(job["status"], "LAUNCHED", "{job}");
+    assert_eq!(job["worker_state"]["state"], state, "{job}");
+}
+
+const HELD: &str = "another Controller or a previous worker holds the lifecycle lock";
+
+fn a_job_beside_the_proc_of_another_namespace_stays_held_until_its_anchor_has_ended() {
+    let name = "a_job_beside_the_proc_of_another_namespace_stays_held_until_its_anchor_has_ended";
+    with_the_proc_outside(name, || {
+        let dir = Dir::new();
+        let worker = format!("{LEAVES}turn; eof\n");
+        let scene = CommandScene::new(&dir.0, &json!({ "claude": worker }));
+        // Its time is over while it waits for what the worker left.
+        let done = scene.run(&["--timeout", "10", "step", "repo"]);
+        assert_refused(&done, "1 owned process(es) are still running after");
+        assert!(done.err.contains("(sleep 300)"), "{done:?}");
+        let left: i32 = scene.text("work/left").trim().parse().unwrap();
+        assert!(runs_inside(left));
+        assert_open(&scene, "DRAINING");
+        let job = scene.job().unwrap();
+        let id = job["job_id"].as_str().unwrap();
+        let anchor = number(&job["worker_anchor"]["pid"]);
+        let abandon = ["resume", "--abandon", id, "repo"];
+
+        let done = scene.run(&["resume", "--drain-timeout", "1", "repo"]);
+        assert_refused(&done, "1 owned process(es) are still running after 1 s");
+        assert_refused(&scene.run(&abandon), "still running");
+        assert!(runs_inside(left) && runs_inside(anchor));
+        assert_open(&scene, "DRAINING");
+
+        // Only the anchor is left.
+        end_unreaped(left);
+        let unreached = "still runs and cannot be reached from here";
+        assert_refused(&scene.run(&["resume", "repo"]), unreached);
+        assert_refused(&scene.run(&abandon), HELD);
+        assert!(runs_inside(anchor));
+        assert_open(&scene, "DRAINING");
+
+        // It has ended, but it is still there for the kernel.
+        end_unreaped(anchor);
+        assert_refused(&scene.run(&["resume", "repo"]), unreached);
+        assert_open(&scene, "DRAINING");
+        let done = scene.run(&abandon);
+        assert_eq!(done.code, Some(0), "{done:?}");
+        assert_eq!(state_inside(anchor), Some('Z'));
+        assert_eq!(scene.job().unwrap()["status"], "FAILED");
+    });
+}
+
+fn a_lost_controller_beside_the_proc_of_another_namespace_leaves_the_lock_to_the_anchor() {
+    let name =
+        "a_lost_controller_beside_the_proc_of_another_namespace_leaves_the_lock_to_the_anchor";
+    with_the_proc_outside(name, || {
+        let dir = Dir::new();
+        let worker = "init; words; until [ -e \"$here/go\" ]; do sleep 0.05; done; result\n";
+        let scene = CommandScene::new(&dir.0, &json!({ "claude": worker }));
+        let path = scene.search(&["bin"]);
+        let mut controller = scene.command(path, &["step", "repo"]).spawn().unwrap();
+        until(|| {
+            let job = scene.job();
+            job.is_some_and(|job| job["worker_state"]["state"] == "RUNNING")
+        });
+        controller.kill().unwrap();
+        controller.wait().unwrap();
+        fs::write(scene.path("work/go"), "").unwrap();
+        let job = scene.job().unwrap();
+        let id = job["job_id"].as_str().unwrap();
+        let worker = number(&job["worker_process"]["pid"]);
+        let anchor = number(&job["worker_anchor"]["pid"]);
+        until(|| state_inside(worker) == Some('Z'));
+
+        let is_orphaned = || {
+            let (worker, tag) = (PyInt::from_i64(worker.into()), OsStr::new(id));
+            let lock = scene.path("rt/jobs").join(id).join("supervisor.lock");
+            anchor::orphaned(proc(), false, &worker, None, tag, &lock).unwrap()
+        };
+        assert!(!is_orphaned(), "the anchor would end itself");
+        let acknowledge = "--acknowledge-unverifiable-worker";
+        let abandon = ["resume", "--abandon", id, acknowledge, "repo"];
+        assert_refused(&scene.run(&["resume", "repo"]), HELD);
+        let unknown = scene.run(&["resume", "--abandon", id, "repo"]);
+        assert_refused(&unknown, "without --acknowledge-unverifiable-worker");
+        assert_refused(&scene.run(&abandon), HELD);
+        assert!(runs_inside(anchor));
+        assert_open(&scene, "RUNNING");
+
+        // Without the anchor the job can be given up, whether or not somebody reaps the worker.
+        end_unreaped(anchor);
+        let held = scene.run(&["resume", "repo"]);
+        assert_refused(&held, "follow it: ");
+        assert_open(&scene, "RUNNING");
+        assert!(!is_orphaned());
+        let done = scene.run(&abandon);
+        assert_eq!(done.code, Some(0), "{done:?}");
+        assert_eq!(scene.job().unwrap()["status"], "FAILED");
+        assert!(sys_access::reap(worker).unwrap());
+        assert!(is_orphaned(), "a reaped worker is gone");
+    });
+}
+
+fn a_reviewer_beside_the_proc_of_another_namespace_can_leave_a_process_and_a_warning_says_so() {
+    let name =
+        "a_reviewer_beside_the_proc_of_another_namespace_can_leave_a_process_and_a_warning_says_so";
+    if given_number().is_none() {
+        // The rules of this machine for Codex: this namespace shows none.
+        let script = "[ ! -e /etc/codex ] || mount -t tmpfs none /etc/codex";
+        assert!(sh(script).status().unwrap().success());
+    }
+    with_the_proc_outside(name, || {
+        let dir = Dir::new();
+        let phase = "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW";
+        let gate = json!({
+            "row": "14", "disposition": "external_gate", "satisfied_by": "plan_review_verdict",
+            "action": {"id": "plan.review.external", "invocation": null, "worker": {"role": "external"}},
+            "basis": {"phase": phase}, "reason": {"code": "awaiting_external_review", "text": "awaiting it"},
+            "policy": {"source": "policy.json", "digest": "3", "gate": "acceptance", "mode": "automatic"},
+            "snapshot": {"phase": phase, "review_round": {"plan_local": 1, "plan_external": 1}}});
+        let state = json!({"schema_version": 1, "active_work_item_id": null, "work_items": {"wi-1": {
+            "work_item_id": "wi-1", "phase": phase, "governing_workflow_version": "2.2",
+            "checkpoints": {"CP1": {"status": "COMPLETE"}}}}});
+        let bundle =
+            "# Bundle\n\nbundle_id: b\nbase_commit: c\nwork_item_id: wi-1\nreview_content_id: d\n\
+                      plan_revision: 3\nimplementation_revision: 2\n\n## Files\n";
+        let scene = CommandScene::new(
+            &dir.0,
+            &json!({
+                "flow": {"next-action": [{"result": gate}]}, "claude": "exit 0\n",
+                "codex": format!("{LEAVES}verdict APPROVE\n"), "files": {
+                    (STATE): state, (SETTINGS): {"reviewer": {"harness": "codex"}},
+                    "repo/docs/bundle/MANIFEST.md": bundle, "repo/docs/feedback/plan.md": "none\n",
+                    "home/.codex/auth.json": "{\"tokens\": {\"refresh_token\": \"t\"}}"}}),
+        );
+        let done = scene.run(&["step", "repo"]);
+        let left = scene.text("bin/left");
+        let left: i32 = left.trim().parse().unwrap_or_else(|_| panic!("{done:?}"));
+        assert!(runs_inside(left), "{done:?}");
+        let warning =
+            "warning: 1 process(es) that this run started still run and cannot be ended from here";
+        assert!(done.err.contains(warning), "{done:?}");
+        // The review itself has its end.
+        let job = scene.job().unwrap();
+        assert_eq!(
+            (done.code, &job["status"]),
+            (Some(0), &json!("FINISHED")),
+            "{job}"
+        );
+    });
 }

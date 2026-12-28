@@ -430,9 +430,10 @@ file 600 jobs/a/events.jsonl
    {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
 file folder reviews/a
 newer
-== a review of claude with new credentials
+== a review of claude with new credentials, and a private state beside them
 1 records
    'a' 'INTERRUPTED' ReviewInterrupted {"reconciled_this_call": true}
+gone reviews/a/claude-home/.claude.json
 gone reviews/a/claude-home/.credentials.json
 file 644 jobs/a.json
    event_seq: 4
@@ -446,6 +447,8 @@ file 644 jobs/a.json
 file 600 jobs/a/events.jsonl
    {"at": "2026-01-02T03:04:06Z", "code": "ReviewInterrupted", "event": "reconciled", "job_id": "a", "seq": 4, "status": "INTERRUPTED", "v": 1}
 file folder reviews/a
+.credentials.json
+auth.json
 {"claudeAiOauth": {"accessToken": "new", "refreshToken": "r", "expiresAt": 1}}
 == a review with new credentials of codex
 1 records

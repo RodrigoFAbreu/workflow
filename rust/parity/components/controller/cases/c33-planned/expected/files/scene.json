@@ -1,0 +1,246 @@
+{
+ "setup": [
+  {
+   "land": "Policy",
+   "as": "policy",
+   "edit": []
+  }
+ ],
+ "variants": {
+  "the trunk moved back, then the exit": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "bind": "m1",
+      "switch": false,
+      "more": {
+       "state": "BRANCH_PLANNED"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "reset",
+      "-q",
+      "--hard",
+      "HEAD~"
+     ],
+     {
+      "items": {
+       "m1": {
+        "phase": "PLANNING",
+        "plan_path": "plans/m1.md",
+        "base_commit": "$policy"
+       }
+      },
+      "active": "m1"
+     },
+     {
+      "write": "repo/plans/m1.md",
+      "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "-c",
+      "milestone/m1",
+      "$policy"
+     ]
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   }
+  ],
+  "given up with the plan in the working tree": [
+   {
+    "call": "acknowledge",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     "m1",
+     "abandon"
+    ],
+    "before": [
+     {
+      "bind": "m1",
+      "switch": false,
+      "more": {
+       "state": "BRANCH_PLANNED"
+      }
+     },
+     {
+      "items": {
+       "m1": {
+        "phase": "PLANNING",
+        "plan_path": "plans/m1.md",
+        "base_commit": "$policy"
+       }
+      },
+      "active": "m1"
+     },
+     {
+      "write": "repo/plans/m1.md",
+      "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   }
+  ],
+  "given up with the plan committed alone": [
+   {
+    "call": "acknowledge",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     "m1",
+     "abandon"
+    ],
+    "before": [
+     {
+      "bind": "m1",
+      "switch": false,
+      "more": {
+       "state": "BRANCH_PLANNED"
+      }
+     },
+     {
+      "items": {
+       "m1": {
+        "phase": "PLANNING",
+        "plan_path": "plans/m1.md",
+        "base_commit": "$policy"
+       }
+      },
+      "active": "m1"
+     },
+     {
+      "write": "repo/plans/m1.md",
+      "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+     },
+     {
+      "commit": "repo",
+      "as": "approved",
+      "files": {},
+      "message": "Approve m1\n"
+     },
+     {
+      "items": {
+       "m1": null
+      },
+      "active": null
+     }
+    ]
+   }
+  ],
+  "on its branch, without a plan": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "bind": "m1",
+      "switch": false,
+      "more": {
+       "state": "BRANCH_PLANNED"
+      }
+     },
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "-c",
+      "milestone/m1"
+     ]
+    ]
+   },
+   {
+    "call": "acknowledge",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     "m1",
+     "abandon"
+    ]
+   }
+  ],
+  "a detached head without a record": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     [
+      "git",
+      "repo",
+      "switch",
+      "-q",
+      "--detach"
+     ]
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "items": {
+       "m1": {
+        "phase": "PLANNING",
+        "plan_path": "plans/m1.md",
+        "base_commit": "$policy"
+       }
+      },
+      "active": "m1"
+     },
+     {
+      "write": "repo/plans/m1.md",
+      "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "c33-release",
+ "kind": "cli",
+ "note": "What the wait finds about the squash commit: a higher version, a tag off the trunk, a tag that shows late or never, a trunk that went back, so that the fetch is refused, and a commit that is not on the trunk.",
+ "cwd_tree": true,
+ "timeout": 300,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/trunk_wrappers.py",
+   "scene.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "branch_wrappers.call"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/trunk_wrappers.py",
+   "scene.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

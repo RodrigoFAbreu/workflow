@@ -1014,7 +1014,7 @@ evidence = [
 # every test | c6d-tables: a phase that is missing or added is a difference
 ["test_target_state.py::KnownPhaseSetEqualityTest"]
 verdict = "mirrored"
-reason = "the port's phases are those of the Python Controller, which this class compares with each release"
+reason = "the port's phases are those of the Python Controller, which this class compares with each release. test_equals_every_admitted_release_known_phases and test_terminal_phases_equal_every_admitted_release ask Workflow 2.5.1 and 2.6.0, which the port leaves out (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c6d-tables",
 ]
@@ -2263,7 +2263,7 @@ evidence = [
 # test_the_copies_equal_the_workflows_own | guards-ready-phases, c24d-workflow-*-ready-phases; tests/review_rounds.rs, each count at its ready phase
 ["test_review_rounds.py::ReadyPhasesPinTest"]
 verdict = "mirrored"
-reason = "the phases are those of the published scripts of 2.29.22, 2.12.0, 2.9.0 and 2.7.0, asked for every phase that they know. Left out: 2.6.0, which the Rust Controller refuses (D-031), and Python's second copy in evidence.py, which Rust does not have"
+reason = "the phases are those of the published scripts of 2.29.22, 2.12.0, 2.9.0 and 2.7.0, asked for every phase that they know. Left out of test_the_copies_equal_the_workflows_own: 2.6.0, which the Rust Controller refuses (D-031), and Python's second copy in evidence.py, which Rust does not have"
 evidence = [
     "rust/parity/components/controller/cases/guards-ready-phases",
     "rust/parity/components/controller/cases/c24d-workflow-2.12.0-ready-phases",

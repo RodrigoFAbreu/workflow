@@ -2779,7 +2779,8 @@ $ --runtime-dir $root/rt2 --routing-config $root/missing.json step repo
 stderr error: the routing config <ROOT>/missing.json cannot be used: it cannot be read ([Errno 2] No such file or directory: '<ROOT>/missing.json')
 exit 20
 HEAD main <HEAD>
-$ for top in rt rt2; do (cd $top && find . -type f | grep -v '^./source/\|^./binary/' | sed 's/[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}/ID/' | sort); done
+$ for top in rt rt2; do (cd $top && find . -mindepth 1 | grep -v '^./source\|^./binary' | sed 's/[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}/ID/' | sort); done
+./jobs
 ./identity.json
 origin.git: HEAD refs/heads/main
 origin.git: ref refs/heads/main <HEAD>

@@ -39,3 +39,86 @@ made rt/jobs/c23b-a/events.jsonl 600
 $ --json resume repo
 [{"controller_generation": 1, "controller_runtime": {"kind": "release", "version": "1.35.1"}, "created_at": "2026-01-02T03:00:00Z", "event_seq": 6, "expected_transition": {"from": "PLANNING", "to_any_of": []}, "handoff_pending": false, "human_gate_pending": null, "job_id": "c23b-a", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "observed_phase_before": "PLANNING", "ownership_tag": "<TAG>", "pre_state": {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}, "protocol": {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}, "reconciled_at": "<NOW>", "schema_version": 1, "selected_action": {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}, "status": "FINISHED", "target_repo": "<ROOT>/repo", "target_workflow_version": "2.12.0", "transition_verified": true, "updated_at": "<NOW>", "work_item_id": "wi-1", "worker_outcome": "SUCCESS", "worker_route": {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}}]
 exit 0
+== the installation is damaged, and comes back
+$ cp repo/.workflow-manager/installation.json kept; echo '{not json' > repo/.workflow-manager/installation.json
+$ resume repo
+stderr error: <ROOT>/repo/.workflow-manager/installation.json could not be read/parsed as JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ mv kept repo/.workflow-manager/installation.json
+$ resume repo
+c23b-a: FINISHED
+c23b-b: FINISHED
+exit 0
+changed rt/jobs/c23b-a.json 644
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 6
+   status: "FINISHED"
+   v: 1
+changed rt/jobs/c23b-b.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-b/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-b/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-b"
+   seq: 4
+   status: "FINISHED"
+   v: 1
+== it is gone while a job is launched
+$ mv repo/.workflow-manager/installation.json kept
+$ resume repo
+stderr error: <ROOT>/repo has no .workflow-manager/installation.json -- not a Workflow-managed repository
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+$ mv kept repo/.workflow-manager/installation.json
+$ resume repo
+c23b-a: FINISHED
+exit 0
+changed rt/jobs/c23b-a.json 644
+   event_seq: 4
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "<NOW>"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "<NOW>"
+made rt/jobs/c23b-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c23b-a/events.jsonl 600
+   at: "<NOW>"
+   code: null
+   event: "reconciled"
+   job_id: "c23b-a"
+   seq: 4
+   status: "FINISHED"
+   v: 1

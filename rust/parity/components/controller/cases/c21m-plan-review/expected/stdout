@@ -72,6 +72,19 @@ asked describe []
 asked verify []
 asked next-action ["--work-item", "wi-1"]
 asked verify []
+== the mode auto with such settings, and the policy lowers nothing
+plan: "gate"
+work_item_id: "wi-1"
+observed_phase: "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+selected_action: as before
+protocol: as before
+pre_state: as before
+binding: null
+gate: {"reason": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW: awaiting_external_review: awaiting the external review", "human_gate": {"repository": "<ROOT>/repo", "work_item_id": "wi-1", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "what_is_required": "awaiting the external review; action: plan.review.external; satisfied by: plan_review_verdict", "artifact_path": null, "safe_resume_command": "workflow-controller --work-item wi-1 explain <ROOT>/repo"}, "protocol_gate": {"row": "14", "disposition": "external_gate", "action_id": "plan.review.external", "reason_code": "awaiting_external_review", "code": null}}
+asked describe []
+asked verify []
+asked next-action ["--work-item", "wi-1"]
+asked verify []
 == one provider, and the policy allows it
 plan: "review"
 work_item_id: "wi-1"

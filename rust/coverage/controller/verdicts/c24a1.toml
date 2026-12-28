@@ -13,6 +13,8 @@
 # digest in the record of the verified builds, and `bwrap` and `socat` do nothing. The stand-in of the tester obeys the
 # settings that the Controller writes for it, as the stand-in of Python does; that a real Claude obeys them is not shown.
 #
+# In c24a1-limit-waits the time of the usage budget comes from a folder, where each pause is written down (adapters/cli_usage_clock.py).
+#
 # In the c24a1-milestone*, c24a1-branch-views and c24a1-killed-{branch,starting} cases `repo` is a clone of a real bare repository, and `gh` answers from a
 # model of GitHub. A kill is a SIGKILL from the `git` that the Controller calls last before, or first after, a file is written.
 #
@@ -112,7 +114,7 @@ evidence = ["rust/parity/components/controller/cases/c24a1-gates"]
 
 ["test_scenarios.py::Scenario_scenario_worker_failure_fails_closed"]
 verdict = "mirrored"
-reason = "A worker that fails (30), or that runs out of time (the job is INTERRUPTED, 40), ends a run with one job and one worker, and the next run starts exactly one more; a worker that fails is a failed job also when the Workflow would see work. One that ends well and moves nothing is no failure when the Workflow decides: a run starts it twice and stops at the gate no_progress_repeated, and the next run starts none; that Python calls such a job FAILED belongs to the table of transitions of Workflow 2.5.1 (D-031)."
+reason = "A worker that fails (30), or that runs out of time (the job is INTERRUPTED, 40), ends a run with one job and one worker, and the next run starts exactly one more; a worker that fails is a failed job also when the Workflow would see work. One that ends well and moves nothing is no failure when the Workflow decides: a run starts it twice and stops at the gate no_progress_repeated, and the next run starts none; that Python calls such a job FAILED, a part of test_scenario, belongs to the table of transitions of Workflow 2.5.1 (D-031)."
 evidence = ["rust/parity/components/controller/cases/c24a1-worker-fails", "rust/parity/components/controller/cases/c23d-step-ends", "rust/parity/components/controller/cases/c23d-options"]
 
 ["test_scenarios_negative.py::Mutation_scenario_worker_failure_fails_closed_advancing_worker"]
@@ -122,8 +124,8 @@ evidence = ["rust/parity/components/controller/cases/c24a1-worker-fails", "rust/
 
 ["test_scenarios.py::Scenario_scenario_usage_limit_mid_job_waits_and_repeats"]
 verdict = "mirrored"
-reason = "A job that meets the limit: a step ends with 17, a run waits and repeats it as its one step, a wait over the bound does not sleep, three in a row stop the run, and nothing holds the lock in the wait."
-evidence = ["rust/parity/components/controller/cases/c23d-limit", "rust/parity/components/controller/cases/c24a1-limit-lock", "rust/parity/components/controller/cases/c24a1-worker-fails"]
+reason = "A job that meets the limit: a step ends with 17, a run waits and repeats it as its one step, a wait over the bound does not sleep, three in a row stop the run, also with the budget off, and nothing holds the lock in the wait. The length of each pause, to the end of the window and the grace, is in c24a1-limit-waits."
+evidence = ["rust/parity/components/controller/cases/c24a1-limit-waits", "rust/parity/components/controller/cases/c23d-limit", "rust/parity/components/controller/cases/c24a1-limit-lock", "rust/parity/components/controller/cases/c24a1-worker-fails"]
 
 ["test_scenarios_negative.py::Mutation_scenario_usage_limit_mid_job_waits_and_repeats_plain_failure"]
 verdict = "mirrored"
@@ -132,7 +134,7 @@ evidence = ["rust/parity/components/controller/cases/c23d-limit", "rust/parity/c
 
 ["test_scenarios.py::Scenario_scenario_notifications_never_steer"]
 verdict = "mirrored"
-reason = "The same run with a hub that takes the events, answers 500, never answers, does not listen or is not set: the same exit and workers; the events in order, each with its own key and the login; the key in no file and no output."
+reason = "The same run with a hub that takes the events, answers 500, never answers, does not listen or is not set: the same exit and workers; the events in order, each with its own key and the login; the key in no file, no output and, but for its own header, in nothing that the hub was sent."
 evidence = ["rust/parity/components/controller/cases/c24a1-hub"]
 
 ["test_scenarios_negative.py::Mutation_scenario_notifications_never_steer_steering_hub"]
@@ -152,7 +154,7 @@ evidence = ["rust/parity/components/controller/cases/c24a1-budget-row", "rust/pa
 
 ["test_scenarios.py::Scenario_scenario_read_only_commands_change_nothing"]
 verdict = "mirrored"
-reason = "status, explain, inspect and follow change no file of the target, the runtime folder or the home folder, before and after each step up to a gate; and at each phase of a milestone on a branch, up to the gate before the merge, also no commit, no branch of the target or of its origin and no pull request. Not compared are the files of locks, the times of the files and Git's index."
+reason = "status, explain, inspect and follow change no file of the target, the runtime folder or the home folder, before and after each step up to a gate; and before and after each step of a milestone on a branch, up to the gate before the merge, also no commit, no branch of the target or of its origin and no pull request. Not compared are the files of locks, the times of the files and Git's index."
 evidence = ["rust/parity/components/controller/cases/c24a1-branch-views", "rust/parity/components/controller/cases/c24a1-views"]
 
 ["test_scenarios_negative.py::Mutation_scenario_read_only_commands_change_nothing_step_as_status"]
@@ -162,13 +164,13 @@ evidence = ["rust/parity/components/controller/cases/c24a1-views"]
 
 ["test_scenarios.py::Scenario_scenario_settings_file_effect"]
 verdict = "mirrored"
-reason = "show and path write nothing, clean makes or cleans the file and refuses a newer one, a step fills the file and keeps the value of the user, and a file that is no JSON stops step and run with 20, unchanged."
-evidence = ["rust/parity/components/controller/cases/c24a1-settings", "rust/parity/components/controller/cases/c24a1-views", "rust/parity/components/controller/cases/c23a-settings-show-missing-json", "rust/parity/components/controller/cases/c23a-settings-show-changed-json", "rust/parity/components/controller/cases/c23a-settings-show-overrides-json", "rust/parity/components/controller/cases/c23a-settings-path-json", "rust/parity/components/controller/cases/c23a-settings-clean-missing", "rust/parity/components/controller/cases/c23a-settings-clean-unknown-json", "rust/parity/components/controller/cases/c23a-settings-clean-newer"]
+reason = "show and path write nothing, with and without a file; clean makes the folder, the file and its lock, takes out a key that nobody knows, and refuses the file of a newer release with 20, unchanged; the first step makes the same three, a step fills in every default and keeps the value of the user; and a file that is no JSON stops step and run with 20, unchanged."
+evidence = ["rust/parity/components/controller/cases/c24a1-settings", "rust/parity/components/controller/cases/c24a1-views", "rust/parity/components/controller/cases/c23a-settings-show-missing-json", "rust/parity/components/controller/cases/c23a-settings-show-changed-json", "rust/parity/components/controller/cases/c23a-settings-show-overrides-json", "rust/parity/components/controller/cases/c23a-settings-path-json", "rust/parity/components/controller/cases/c23a-settings-clean-missing", "rust/parity/components/controller/cases/c23a-settings-clean-unknown-json"]
 
 ["test_scenarios_negative.py::Mutation_scenario_settings_file_effect_show_writes"]
 verdict = "mirrored"
 reason = "The mutation breaks that clean, unlike show, writes the file; the cases record it on both sides."
-evidence = ["rust/parity/components/controller/cases/c24a1-settings", "rust/parity/components/controller/cases/c24a1-views", "rust/parity/components/controller/cases/c23a-settings-show-missing-json", "rust/parity/components/controller/cases/c23a-settings-show-changed-json", "rust/parity/components/controller/cases/c23a-settings-show-overrides-json", "rust/parity/components/controller/cases/c23a-settings-path-json", "rust/parity/components/controller/cases/c23a-settings-clean-missing", "rust/parity/components/controller/cases/c23a-settings-clean-unknown-json", "rust/parity/components/controller/cases/c23a-settings-clean-newer"]
+evidence = ["rust/parity/components/controller/cases/c24a1-settings", "rust/parity/components/controller/cases/c24a1-views", "rust/parity/components/controller/cases/c23a-settings-show-missing-json", "rust/parity/components/controller/cases/c23a-settings-show-changed-json", "rust/parity/components/controller/cases/c23a-settings-show-overrides-json", "rust/parity/components/controller/cases/c23a-settings-path-json", "rust/parity/components/controller/cases/c23a-settings-clean-missing", "rust/parity/components/controller/cases/c23a-settings-clean-unknown-json"]
 
 ["test_scenarios.py::Scenario_scenario_kill_and_resume_job_after"]
 verdict = "mirrored"
@@ -230,22 +232,22 @@ reason = "It tests the scripted stand-in worker of Python's lifecycle tests; tes
 
 ["test_lifecycle_orchestration.py::WaitingWorkerRegressionTest"]
 verdict = "mirrored"
-reason = "2 tests: a worker whose turn ended while its task runs is waited for and finishes on the next turn; with its anchor killed in the wait the job fails and the lock is free. Both as the command step."
+reason = "2 tests: a worker whose turn ended while its task runs is waited for and finishes on the next turn; with its anchor killed in the wait the job fails and the lock is free. Both as the command step. Not ported (D-031): the apply view of test_r12_a_worker_waiting_on_its_verification_finishes_on_the_continuation_turn and the relaunch bound that test_r12d_the_anchor_killed_mid_wait_fails_closed meets at its next step, both of the decisions for Workflow 2.5.1"
 evidence = ["rust/parity/components/controller/cases/c24a1-waits", "rust/crates/workflow-controller/tests/worker_supervision.rs"]
 
 ["test_lifecycle_orchestration.py::LifecycleLockLifetimeTest"]
 verdict = "mirrored"
-reason = "1 test: the lock is held while the worker waits (a second step ends with 45), stays held by the anchor after the Controller is killed, and is free after resume ended the job."
+reason = "1 test: the lock is held while the worker waits (a second step ends with 45), stays held after the Controller is killed, by the anchor and by the worker, which both have the folder of the lock open, and is free after resume ended the job."
 evidence = ["rust/parity/components/controller/cases/c24a1-waits", "rust/parity/components/controller/cases/c24a1-killed"]
 
 ["test_lifecycle_orchestration.py::NextActionWaitsForOwnedWorkTest"]
 verdict = "mirrored"
-reason = "2 tests: the second worker of a run starts only after the task of the first one ended (c24a1-waits). A process that the worker left in a session of its own is waited for before its job, and with it the step, ends (c23d-step-left-process, one step; the tests of worker_supervision.rs); that a run then starts the next worker after it follows from the first and is not shown for such a process."
+reason = "2 tests: the second worker of a run starts only after the task of the first one ended, and only after a process ended that the first one left in a session of its own (both c24a1-waits; the latter for one step in c23d-step-left-process, and in the tests of worker_supervision.rs)."
 evidence = ["rust/parity/components/controller/cases/c24a1-waits", "rust/parity/components/controller/cases/c23d-step-left-process", "rust/crates/workflow-controller/tests/worker_supervision.rs"]
 
 ["test_lifecycle_orchestration.py::ResumeReconciliationTest"]
 verdict = "mirrored"
-reason = "1 test: a started job whose worker moved nothing becomes interrupted at resume, with 40 once. The other 2 tests judge jobs of Workflow 2.5.1 by the table of transitions and the apply bundle, which is not ported (D-031)."
+reason = "1 test: a started job whose worker moved nothing becomes interrupted at resume, with 40 once (test_a_launched_record_with_nothing_changed_reconciles_interrupted, whose first step fails by the old table, which is not ported). The other 2 tests, test_launched_and_completed_records_of_every_row_reconcile_finished and test_an_orphaned_apply_worker_that_commits_t_without_a_bundle, judge jobs of Workflow 2.5.1 by the table of transitions and the apply bundle, which is not ported (D-031)."
 evidence = ["rust/parity/components/controller/cases/c24a1-resumed", "rust/parity/components/controller/cases/c21l-judged"]
 
 # The reviews of the scenarios of Codex are whole steps and runs with the stand-in of Codex of c17d-codex. What Python asserts of
@@ -263,7 +265,7 @@ evidence = ["rust/parity/components/controller/cases/c24a1-round-cap"]
 
 ["test_scenarios.py::Scenario_scenario_codex_review_plan_stage"]
 verdict = "mirrored"
-reason = "A hold starts nothing; each check before a review refuses it; a wrong header is tried once more and ends FAILED, as does a second verdict of another status; a review that changes the repository is void (35); and a right verdict is given to the Workflow, with the words, the folder and the whole environment of each program of Codex shown, no copy left, the renewed login copied back, and the next run at the gate."
+reason = "A hold starts nothing; each check before a review refuses it; a wrong header is tried once more and ends FAILED, as does a second verdict of another status, in both directions; a review that changes a file of the repository or makes a new one is void (35); and a right verdict is given to the Workflow, with the words, the folder and the whole environment of each program of Codex shown, no copy left, the renewed login copied back, and the next run at the gate."
 evidence = ["rust/parity/components/controller/cases/c24a1-review", "rust/parity/components/controller/cases/c24a1-review-ends", "rust/parity/components/controller/cases/c24a1-review-refused", "rust/parity/components/controller/cases/c17d-codex-refused", "rust/parity/components/controller/cases/c23d-external"]
 
 ["test_scenarios_negative.py::Mutation_scenario_codex_review_plan_stage_no_header_check"]

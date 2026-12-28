@@ -1,0 +1,9 @@
+{
+ "common": {"given": {"job_id": "c24c1-review-changes", "watch": true}, "files": {"bin/run": "verdict APPROVE\n"}},
+ "runs": [
+  {"note": "a change is told", "files": {"bin/run": "verdict APPROVE\n", "repo/docs/CHANGES_SINCE_REVIEW.md": "review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n\n## MANUAL_EXTERNAL_PLAN_REVIEW\n\n- a change\n"}, "look": "cat bin/prompt.1"},
+  {"note": "there was no round before", "files": {"bin/run": "verdict APPROVE\n", "repo/docs/CHANGES_SINCE_REVIEW.md": "review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n\n## MANUAL_EXTERNAL_PLAN_REVIEW\n\nnot available (no previous round): review the whole bundle.\n"}, "look": "cat bin/prompt.1"},
+  {"note": "it is of another bundle", "files": {"bin/run": "verdict APPROVE\n", "repo/docs/CHANGES_SINCE_REVIEW.md": "review_content_id: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n\n## MANUAL_EXTERNAL_PLAN_REVIEW\n\n- a change\n"}, "look": "cat bin/prompt.1"},
+  {"note": "it has no section for this review", "files": {"bin/run": "verdict APPROVE\n", "repo/docs/CHANGES_SINCE_REVIEW.md": "review_content_id: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n\n## LOCAL_MODEL_PLAN_REVIEW\n\n- a change\n"}, "look": "cat bin/prompt.1"}
+ ]
+}

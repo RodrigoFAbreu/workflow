@@ -1,6 +1,8 @@
 {
  "common": {"calls": [["resume", "repo"], ["--json", "resume", "repo"]]},
  "runs": [
-  {"note": "the installation is gone, and comes back", "records": {"c23b-a": {"base": "completed", "set": {}}}, "calls": [{"sh": "mv repo/.workflow-manager/installation.json kept"}, ["resume", "repo"], ["--json", "resume", "repo"], {"sh": "mv kept repo/.workflow-manager/installation.json"}, ["resume", "repo"], ["--json", "resume", "repo"]]}
+  {"note": "the installation is gone, and comes back", "records": {"c23b-a": {"base": "completed", "set": {}}}, "calls": [{"sh": "mv repo/.workflow-manager/installation.json kept"}, ["resume", "repo"], ["--json", "resume", "repo"], {"sh": "mv kept repo/.workflow-manager/installation.json"}, ["resume", "repo"], ["--json", "resume", "repo"]]},
+  {"note": "the installation is damaged, and comes back", "records": {"c23b-a": {"base": "completed", "set": {}}, "c23b-b": {"base": "launched", "set": {}}}, "calls": [{"sh": "cp repo/.workflow-manager/installation.json kept; echo '{not json' > repo/.workflow-manager/installation.json"}, ["resume", "repo"], {"sh": "mv kept repo/.workflow-manager/installation.json"}, ["resume", "repo"]]},
+  {"note": "it is gone while a job is launched", "records": {"c23b-a": {"base": "launched", "set": {}}}, "calls": [{"sh": "mv repo/.workflow-manager/installation.json kept"}, ["resume", "repo"], {"sh": "mv kept repo/.workflow-manager/installation.json"}, ["resume", "repo"]]}
  ]
 }

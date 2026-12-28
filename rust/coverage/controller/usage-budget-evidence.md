@@ -126,7 +126,7 @@ Case names refer to Controller parity cases. Rust test names refer to the usage 
 | `test_the_usage_block_supplies_only_the_end_figures` | `completion_uses_only_end_figures_from_legacy_block` |
 | `test_not_started_releases_with_no_ledger_spend_or_settled_entry` | `c12f-lifecycle`, `completion_noops_ignore_the_job_block` |
 | `test_complete_on_a_lapsed_token_writes_the_entry_exactly_once` | `c12g-notify-lifecycle`, `repeated_completion_ignores_new_end_readings` |
-| `test_stream_start_lowers_the_baseline` | `c12f-replay` |
+| `test_stream_start_lowers_the_baseline` | `replay_matches_stream_completion` (reading of 20, stream start of 10, end of 25: charged 15) |
 | `test_the_first_job_after_a_reset_is_measured_from_its_first_reading` | `c12f-reset`, `first_stream_reading_after_reset` |
 | `test_a_job_admitted_before_the_reset_keeps_the_conservative_accounting` | `c12f-reset`, `first_stream_reading_after_reset` |
 | `test_the_repository_total_is_per_window` | `c12e-charges`, `repository_spend_is_per_window` |
@@ -215,3 +215,13 @@ Case names refer to Controller parity cases. Rust test names refer to the usage 
 | --- | --- |
 | `test_codex_home_is_the_isolated_directory` | codex_empty_and_incomplete_rollouts (empty explicit home), CLI environment resolution and the Python suite guard are pending |
 | `test_a_subprocess_inherits_it` | Python suite environment inheritance is pending |
+
+## Behaviour that no Python test claims
+
+| What | Evidence |
+| --- | --- |
+| An admission merges its readings before it moves the other reservations to a new window | `c12f-window-moves` |
+| A reservation that lapsed before a reset is based on the new window when it is revived | `c12f-window-moves` |
+| The state of a lapsed token is `present` | `c12f-window-moves` |
+| A first reading of the stream above the baseline changes nothing | `c12f-window-moves` |
+| A reservation without a window of its own is charged in the window that follows the one of its baseline | `c12f-window-of-baseline` |

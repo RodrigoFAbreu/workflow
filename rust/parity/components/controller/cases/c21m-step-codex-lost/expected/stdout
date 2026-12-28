@@ -174,7 +174,7 @@ commands:6a291c01af9c56c92d032dedac798b43dd0b525b
 init:<HEAD>
 codex-home
 tree
-== lost before the clone
+== lost before the clone, and the Workflow has not moved
 the Controller is lost
 gone jobs
 file 644 jobs/<JOB>.json
@@ -229,14 +229,13 @@ then refused PendingJobReconciliationError: refusing to decide or launch for <RO
 then    pending_jobs: [{"job_id": "<JOB>", "status": "LAUNCHED", "clearing_command": "workflow-controller resume <ROOT>/repo"}]
 then said
 then 1 records
-then    '<JOB>' 'FINISHED' None {"reconciled_this_call": true}
+then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
 then file 644 jobs/<JOB>.json
 then    event_seq: <N>
-then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
-then    protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+then    observed_phase_after: "PLANNING"
+then    protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
 then    reconciled_at: "<TIME>"
-then    status: "FINISHED"
-then    transition_verified: true
+then    status: "INTERRUPTED"
 then    usage.accounting: "done"
 then    usage.charged: 8
 then    usage.delta: "unknown"
@@ -247,7 +246,7 @@ then    usage.weekly_after_reset: null
 then file 600 jobs/<JOB>/events.jsonl
 then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
 then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
-then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "FINISHED", "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "INTERRUPTED", "v": 1}
 then    {"action": "unknown", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
 then file 644 usage.json
 then    lapsed: {}
@@ -262,6 +261,93 @@ flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
 flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
+commands:6a291c01af9c56c92d032dedac798b43dd0b525b
+init:<HEAD>
+== lost before the block of its worker is recorded
+the Controller is lost
+gone jobs
+file 644 jobs/<JOB>.json
+   controller_generation: 5
+   controller_runtime: as before
+   controller_source_commit: null
+   controller_source_tree_digest: null
+   created_at: "<TIME>"
+   event_seq: 2
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "<JOB>"
+   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<JOB>"
+   pre_state: as before
+   protocol: as before
+   schema_version: 1
+   selected_action: as before
+   status: "LAUNCHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   updated_at: "<TIME>"
+   usage: as before
+   work_item_id: "wi-1"
+   worker_route: as before
+   worker_state: {"since": "<TIME>", "state": "STARTING"}
+   worker_streams: as before
+file 600 jobs/<JOB>/events.jsonl
+   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
+file 600 jobs/<JOB>/worker.stderr
+file 600 jobs/<JOB>/worker.stdout
+file 644 usage.json
+   lapsed: {}
+   ledger: []
+   readings: {}
+   reservations: as before
+   settled: {}
+   spend: {"repository": {}, "run": {}}
+   version: 2
+file 600 verified-codex-builds.json
+   {
+     "builds": {
+       "2edd76588c51549f29760305a5561a8cfb24d057a5db49d22b8fc34c4fc39af6": {}
+     },
+     "schema_version": 1
+   }
+then refused PendingJobReconciliationError: as before
+then    pending_jobs: [{"job_id": "<JOB>", "status": "LAUNCHED", "clearing_command": "workflow-controller resume <ROOT>/repo"}]
+then said
+then 1 records
+then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
+then file 644 jobs/<JOB>.json
+then    event_seq: <N>
+then    observed_phase_after: "PLANNING"
+then    protocol.reconcile: as before
+then    reconciled_at: "<TIME>"
+then    status: "INTERRUPTED"
+then    usage.accounting: "done"
+then    usage.charged: 8
+then    usage.delta: "unknown"
+then    usage.five_hour: null
+then    usage.five_hour_after_reset: null
+then    usage.weekly: null
+then    usage.weekly_after_reset: null
+then file 600 jobs/<JOB>/events.jsonl
+then    {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
+then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": <N>, "status": "INTERRUPTED", "v": 1}
+then    {"action": "unknown", "at": "<TIME>", "event": "usage_accounted", "job_id": "<JOB>", "seq": <N>, "token": "0123456789abcdef", "v": 1}
+then file 644 usage.json
+then    lapsed: {}
+then    ledger: as before
+then    readings: {}
+then    reservations: {}
+then    settled: {"0123456789abcdef": 1767323045.0}
+then    spend: as before
+then    version: 2
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
 commands:6a291c01af9c56c92d032dedac798b43dd0b525b
@@ -327,7 +413,7 @@ then    '<JOB>' 'FINISHED' CodexCloneKept {"reconciled_this_call": true}
 then file 644 jobs/<JOB>.json
 then    event_seq: <N>
 then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
-then    protocol.reconcile: as before
+then    protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
 then    reconciled_at: "<TIME>"
 then    reconciliation_evidence: {"clone": "<ROOT>/rt/worker/<JOB>/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}
 then    status: "FINISHED"

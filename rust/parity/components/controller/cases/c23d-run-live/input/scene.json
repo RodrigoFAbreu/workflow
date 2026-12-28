@@ -1,6 +1,6 @@
 {
  "common": {"claude": "turn; eof\n"},
  "runs": [
-  {"note": "a second run", "sh": "mkfifo end", "claude": "init; echo go > $root/go; [ $n = 2 ] || read end < $root/end; words; result; eof\n", "calls": [{"args": ["run", "--max-steps", "2", "repo"], "when": "[ -e go ] && grep -q worker_running rt/jobs/*/events.jsonl", "then": "cp rt/runs/*.json seen; grep -E '\"(state|exit_code)\"' seen > look; echo > end"}, {"sh": "cat look"}]}
+  {"note": "a second run", "sh": "mkfifo end", "claude": "init; echo go > $root/go; [ $n = 2 ] || read end < $root/end; words; result; eof\n", "calls": [{"args": ["run", "--max-steps", "2", "repo"], "when": "[ -e go ] && grep -q worker_running rt/jobs/*/events.jsonl", "then": "cp rt/runs/*.json seen; grep -A1 -E '\"(state|exit_code|job_ids|current_job_id)\"' seen > look; grep -h -E '\"(job_id|run_id|status)\"' rt/jobs/*.json >> look; echo > end"}, {"sh": "cat look"}]}
  ]
 }

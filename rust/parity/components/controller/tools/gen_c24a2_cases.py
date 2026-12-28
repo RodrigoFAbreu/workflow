@@ -232,7 +232,7 @@ def branch_cases():
         "no binding": {"branch": [POLICY], "calls": [
             of("wi-1", *binding, "--abandon", "repo"),
             {"args": ["--runtime-dir", "$root/rt2", "--routing-config", "$root/missing.json", *STEP], "runtime_dir": False},
-            {"sh": "for top in rt rt2; do (cd $top && find . -type f | grep -v '^./source/\\|^./binary/' | sed 's/[0-9]\\{8\\}T[0-9]\\{6\\}Z-[0-9a-f]\\{8\\}/ID/' | sort); done"}]},
+            {"sh": "for top in rt rt2; do (cd $top && find . -mindepth 1 | grep -v '^./source\\|^./binary' | sed 's/[0-9]\\{8\\}T[0-9]\\{6\\}Z-[0-9a-f]\\{8\\}/ID/' | sort); done"}]},
     }, {"branch": PLANNED, "claude": WORK}, timeout=900)
     # A person merged; the step sees it, and a Ctrl-C comes while it goes back to the trunk. The merge is still told.
     stopped = {"at": ["git", "switch", "--no-guess", "main"], "signal": "INT", "hang": 3}

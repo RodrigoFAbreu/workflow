@@ -1,0 +1,23 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+policy = e11ffb7b948d7f382ad3c2580c345a9f492189a5
+work = 6d2fc5af5eb5387c9a0efc2a86aca99699f9b6eb
+accepted = 21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04
+==== another valid policy
+== step ["$root/repo", "$root/runtime", "m1"]
+#refusal {"class":"BranchBindingError","code":"BRANCH_BINDING_REFUSED","message":"the policy snapshot of the m1 binding is damaged","evidence":{"work_item_id":"m1","branch":null,"exits":[]}}
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "1", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}", "refs/heads/milestone/m1", "refs/heads/milestone/m1^{}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/milestone/m1:refs/remotes/origin/milestone/m1"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/milestone/m1^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04", "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04", "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "e11ffb7b948d7f382ad3c2580c345a9f492189a5", "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--left-right", "--count", "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04...e11ffb7b948d7f382ad3c2580c345a9f492189a5"] stdin=null
+   -milestones/m1.json: {"accepted_head": "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "e11ffb7b948d7f382ad3c2580c345a9f492189a5", "last_observation": {"behind": 0, "fresh": true, "observed_at": "SCENE", "remote_branch": "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04", "remote_trunk": "e11ffb7b948d7f382ad3c2580c345a9f492189a5", "tip": "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04"}, "merged_head": null, "policy": "200142294d51857d", "pr": {"head_oid": "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04", "is_draft": false, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "/elsewhere/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "https://github.com/owner/name.git", "worktree_root": "/elsewhere"}, "schema_version": 1, "state": "READY", "superseded_prs": [], "trunk": "main", "updated_at": "SCENE", "work_item_id": "m1", "workflow_base_commit": "e11ffb7b948d7f382ad3c2580c345a9f492189a5"}
+   +milestones/m1.json: {"accepted_head": "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04", "binding_generation": 1, "branch": "milestone/m1", "branch_point": "e11ffb7b948d7f382ad3c2580c345a9f492189a5", "last_observation": {"behind": 0, "fresh": true, "observed_at": "2026-01-01T00:00:01Z", "remote_branch": "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04", "remote_trunk": "e11ffb7b948d7f382ad3c2580c345a9f492189a5", "tip": "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04"}, "merged_head": null, "policy": "200142294d51857d", "pr": {"head_oid": "21fcbd027084cb9b9e1ef80b9b01bedd2ae99e04", "is_draft": false, "number": 1, "url": "https://github.com/owner/name/pull/1"}, "repository": {"common_dir": "/elsewhere/.git", "forge_repository": "owner/name", "remote": "origin", "remote_url": "https://github.com/owner/name.git", "worktree_root": "/elsewhere"}, "schema_version": 1, "state": "READY", "superseded_prs": [], "trunk": "main", "updated_at": "2026-01-01T00:00:03Z", "work_item_id": "m1", "workflow_base_commit": "e11ffb7b948d7f382ad3c2580c345a9f492189a5"}

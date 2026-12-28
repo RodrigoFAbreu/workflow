@@ -1,0 +1,49 @@
+{
+  "lapsed": {},
+  "ledger": [
+    {
+      "charged": 8,
+      "delta": "unknown",
+      "end_window_resets_at": null,
+      "finished_at": 1500,
+      "five_hour": null,
+      "five_hour_after_reset": null,
+      "id": "00000000000000000000000000000001",
+      "model": "default",
+      "provider": "claude",
+      "repository": "one/repo",
+      "reserved_five_hour": 8,
+      "reserved_weekly": 1,
+      "role": "implementer",
+      "run_id": "a",
+      "start_window_resets_at": 1000,
+      "started_at": 100,
+      "weekly": null,
+      "weekly_after_reset": null
+    }
+  ],
+  "readings": {},
+  "reservations": {},
+  "settled": {
+    "00000000000000000000000000000001": 1500
+  },
+  "spend": {
+    "repository": {
+      "claude": {
+        "one/repo": {
+          "charged": 8,
+          "window_resets_at": 19000
+        }
+      }
+    },
+    "run": {
+      "claude": {
+        "a": {
+          "charged": 8.0,
+          "updated_at": 1500
+        }
+      }
+    }
+  },
+  "version": 2
+}

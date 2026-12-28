@@ -1,0 +1,56 @@
+== a damaged run
+$ status
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: none
+handoff: none
+active:
+  run c25-r (run, target , started 2026-01-02T03:00:00Z): controller pid <c> active
+    follow: workflow-controller --runtime-dir <ROOT>/rt follow
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+$ --json status
+{"active": {"jobs": [], "runs": [{"command": "run", "controller_pid": <c>, "follow": "workflow-controller --runtime-dir <ROOT>/rt follow ", "liveness": "active", "run_id": "c25-r", "started_at": "2026-01-02T03:00:00Z", "target_repo": ""}]}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 0, "recent": []}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+process c runs
+== the times of a log
+$ follow --run c25-r repo (env {'TZ': 'AAA23'})
+04:00:01 run    run c25-r started
+04:00:01 run    run ended: exit 17
+exit 0
+$ follow --run c25-r repo (env {'TZ': 'AAA24'})
+stderr ValueError: offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24), not datetime.timedelta(days=-1)
+exit 1
+$ follow --run c25-r repo (env {'TZ': 'AAA-24'})
+stderr ValueError: offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24), not datetime.timedelta(days=1)
+exit 1
+process c runs
+== the end of a window
+$ resume repo (env {'TZ': 'AAA24'})
+c25-a: INTERRUPTED
+stderr workflow-controller: job c25-a reached the usage limit and changed nothing; the reset is at epoch 1767330000; a new `step` or `run` repeats it
+exit 40
+made home/.config/workflow-controller/settings.json 644
+changed rt/jobs/c25-a.json 644
+   event_seq: <N>
+   observed_phase_after: "PLANNING"
+   protocol.reconcile: {"class": "no_progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}
+   reconciled_at: "<NOW>"
+   reconciliation_evidence: {"code": "UsageLimitReached", "observed_phase": "PLANNING", "usage_limit": {"rate_limit_type": "five_hour", "resets_at": 1767330000, "window": "5h"}}
+   status: "INTERRUPTED"
+   updated_at: "<NOW>"
+   usage_limit: {"rate_limit_type": "five_hour", "resets_at": 1767330000, "window": "5h"}
+made rt/jobs/c25-a/decision.json 644
+   basis: {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}
+made rt/jobs/c25-a/events.jsonl 600
+   at: "<NOW>"
+   code: "UsageLimitReached"
+   event: "reconciled"
+   job_id: "c25-a"
+   seq: <N>
+   status: "INTERRUPTED"
+   v: 1
+process c runs
+flow {"held": [], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/c25-a/decision.json", "--work-item", "wi-1"]}

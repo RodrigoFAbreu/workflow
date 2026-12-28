@@ -7,6 +7,7 @@
   {"note": "figures of other types", "records": {"c23b-a": {"base": "finished", "set": {"telemetry": {"json": {"results": "1", "cost_usd": "x", "turns": true, "tokens": [], "job_seconds": 1.5}}}}}},
   {"note": "what the Workflow said", "records": {"c23b-a": {"base": "finished", "set": {"status": "FAILED", "protocol.reconcile": {"class": "invalid", "invalid_reasons": [{"code": "bundle_missing", "text": "no bundle"}, "x", {}]}}}}},
   {"note": "no command and no item", "records": {"c23b-a": {"base": "completed", "set": {"selected_action": {"absent": true}, "work_item_id": {"absent": true}, "protocol": {"absent": true}}}}},
-  {"note": "a review and a test", "records": {"c23b-a": {"base": "review", "set": {}}, "c23b-b": {"base": "functional", "set": {}}}}
+  {"note": "a review and a test", "records": {"c23b-a": {"base": "review", "set": {}}, "c23b-b": {"base": "functional", "set": {}}}},
+  {"note": "a job that is recorded while it starts", "records": {"c23b-a": {"base": "finished", "set": {}}}, "sh": "mkfifo slow", "calls": [{"args": ["--settings", "slow", "status"], "when": "[ -e rt/identity.json ]", "then": "sed s/c23b-a/c23b-b/ rt/jobs/c23b-a.json > rt/jobs/c23b-b.json; echo {} > slow"}, {"sh": "rm rt/jobs/c23b-b.json"}, {"args": ["--settings", "slow", "--json", "status"], "when": "[ -e rt/identity.json ]", "then": "sed s/c23b-a/c23b-b/ rt/jobs/c23b-a.json > rt/jobs/c23b-b.json; echo {} > slow"}, {"sh": "rm rt/jobs/c23b-b.json"}]}
  ]
 }

@@ -1,0 +1,29 @@
+{
+ "id": "c33-carry-landed",
+ "kind": "cli",
+ "note": "The Controller is lost after the commits of the implementer were landed and before their files are carried: given up, or under an installation that has drifted since, nothing is carried and the clone is kept.",
+ "cwd_tree": true,
+ "timeout": 600,
+ "argv": {
+  "python": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_resume_wrappers.py",
+   "calls.json",
+   "--",
+   "{PYTHON}",
+   "{COMPONENT}/adapters/py_call.py",
+   "--path",
+   "{ORACLE}",
+   "--path",
+   "{COMPONENT}/adapters",
+   "job_resume_wrappers.run"
+  ],
+  "rust": [
+   "{PYTHON}",
+   "{COMPONENT}/adapters/job_resume_wrappers.py",
+   "calls.json",
+   "--",
+   "{RUST_TARGET}/workflow-controller-parity-shim"
+  ]
+ }
+}

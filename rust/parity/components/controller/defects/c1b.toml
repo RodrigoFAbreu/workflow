@@ -3,6 +3,6 @@
 [[defect]]
 id = "DIV-CONTROLLER-ROUND-PHASE"
 kind = "divergence"
-description = "D-009: a job record whose phase is a list or an object counts as one that was not ready for a plan review, where Python ends with a TypeError because it cannot hash the phase."
+description = "D-009: a job record whose phase is a list or an object counts as one that was not ready for a plan review, where Python ends with a TypeError because it cannot hash the phase. No Controller writes such a phase, and a damaged record should not end the command with an internal error."
 link = "docs/rust-port/DECISIONS.md"
 cases = ["c1b-current-round-phase-list"]

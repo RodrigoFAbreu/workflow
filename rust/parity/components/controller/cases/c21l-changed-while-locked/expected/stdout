@@ -1,0 +1,46 @@
+== a link to the same record takes the place of the file: abandon
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: <ROOT>/rt/jobs/a.json is no longer a regular file
+   job_id: "a"
+file 120000 jobs/a.json
+process h has ended
+== a tool that runs is recorded: abandon
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume --abandon a <ROOT>/repo`.
+   job_id: "a"
+   owned_processes: [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "recorded", "cmdline": "sleep 300"}]
+file 644 jobs/a.json
+   worker_state.owned_processes: [{"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": <start_ticks of w>}]
+process w runs
+process h has ended
+== the job is brought to its end: abandon
+refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FINISHED) -- it is history, not a pending job
+   job_id: "a"
+   status: "FINISHED"
+file 644 jobs/a.json
+   event_seq: 5
+   status: "FINISHED"
+   transition_verified: true
+   worker_outcome: "SUCCESS"
+process h has ended
+== the job is brought to its end: resume
+1 records
+   'a' 'FINISHED' None {}
+file 644 jobs/a.json
+   event_seq: 5
+   status: "FINISHED"
+   transition_verified: true
+   worker_outcome: "SUCCESS"
+process w runs
+process h has ended
+== the worker is recorded as ended: resume
+1 records
+   'a' 'COMPLETED' None {"resume_marked": {"outcome": "owned_work_active", "reason": "Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "group", "cmdline": "sleep 300"}]}}
+file 644 jobs/a.json
+   event_seq: 5
+   status: "COMPLETED"
+   worker_outcome: "SUCCESS"
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": 1}
+   worker_state.since: "2026-01-02T03:00:09Z"
+   worker_state.state: "ENDED"
+   worker_streams: {"stderr_path": "<ROOT>/err", "stdout_path": "<ROOT>/out"}
+process w runs
+process h has ended

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""`python -m controller` with the time of the usage budget from a folder, for the cases of `usage` (`c23c-*`)
-and `c23d-budget-run`.
+"""`python -m controller` with the time of the usage budget from a folder, for the cases of `usage` (`c23c-*`),
+`c23d-budget-run` and `c24a1-limit-waits`.
 
     cli_usage_clock.py ARG ...
 

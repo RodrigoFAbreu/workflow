@@ -523,7 +523,7 @@ the record
    '<JOB>' 'FINISHED' None {}
 gone jobs
 file 644 jobs/<JOB>.json
-   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": null, "clone_kept": false, "commits": ["78b615460997e5c4353cd95edfcd480ae92c817d", "da79973bbc4c72a3279fc2cfd2ea331c1d3189ed"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "da79973bbc4c72a3279fc2cfd2ea331c1d3189ed"}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
+   codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": [], "workflow_metadata": true}, "path": "<ROOT>/rt/worker/<JOB>/tree"}, "implementer": true, "landing": {"base": "6a291c01af9c56c92d032dedac798b43dd0b525b", "branch": "main", "cause": null, "clone_kept": false, "commits": ["3214294b1483804b84a252129f89e13fcb4a8f92", "aac13832b5df7fc39a58f84028c2c5d8cc2d5ca7"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "aac13832b5df7fc39a58f84028c2c5d8cc2d5ca7"}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
    controller_generation: 5
    controller_runtime: as before
    controller_source_commit: null
@@ -563,7 +563,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>", "seq": 4, "v": 1}
    {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 5, "v": 1}
    {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": 6, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
-   {"at": "<TIME>", "event": "codex_landing_started", "job_id": "<JOB>", "seq": 7, "tip": "da79973bbc4c72a3279fc2cfd2ea331c1d3189ed", "v": 1}
+   {"at": "<TIME>", "event": "codex_landing_started", "job_id": "<JOB>", "seq": 7, "tip": "aac13832b5df7fc39a58f84028c2c5d8cc2d5ca7", "v": 1}
    {"at": "<TIME>", "commits": 2, "event": "codex_landed", "job_id": "<JOB>", "seq": 8, "v": 1}
    {"at": "<TIME>", "event": "finished", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 9, "transition_verified": true, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
@@ -588,8 +588,8 @@ flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi
 flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
 flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>/decision.json", "--work-item", "wi-1"]}
-b:da79973bbc4c72a3279fc2cfd2ea331c1d3189ed
-a:78b615460997e5c4353cd95edfcd480ae92c817d
+b:aac13832b5df7fc39a58f84028c2c5d8cc2d5ca7
+a:3214294b1483804b84a252129f89e13fcb4a8f92
 commands:6a291c01af9c56c92d032dedac798b43dd0b525b
 init:<HEAD>
 codex-home

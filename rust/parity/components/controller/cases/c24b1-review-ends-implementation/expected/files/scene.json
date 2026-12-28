@@ -1,0 +1,248 @@
+{
+ "common": {},
+ "runs": [
+  {
+   "note": "its answer is also in what it prints, and the reviewer got a brief",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "grep -c \"Look hard at the migration\" \"$here/prompt\" >&2\ncat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone. VERDICT-MARKER-4f1c9\n\n## Required acceptance criteria\n\nNone.\nEND\ncat \"$say\"; { echo \"the log of Codex\"; cat \"$say\"; } >&2\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    },
+    "reviewer": {
+     "harness": "codex",
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/p/bin/codex",
+     "brief": "Look hard at the migration."
+    }
+   }
+  },
+  {
+   "note": "its answer has a private key",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "cat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone. -----BEGIN OPENSSH PRIVATE KEY-----\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  },
+  {
+   "note": "it fails after it printed its answer",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "cat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone. VERDICT-MARKER-4f1c9\n\n## Required acceptance criteria\n\nNone.\nEND\ncat \"$say\"; { echo \"the log of Codex\"; cat \"$say\"; } >&2\nexit 3\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  },
+  {
+   "note": "it meets the usage limit",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "echo partial > \"$say\"\ncp \"$here/limit-full.jsonl\" \"$here/main.jsonl\"; cp \"$here/main.jsonl\" \"$day/rollout-1.jsonl\"; exit 1\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  },
+  {
+   "note": "it changes a hook of its clone",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "mkdir -p .git/hooks; echo x > .git/hooks/post-merge\ncat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  },
+  {
+   "note": "the state changes meanwhile",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "sed -i \"s/\\\"work_item_id\\\": \\\"wi-1\\\"/\\\"later\\\": 1, &/\" \"$here/../repo\"/docs/ai-workflow/WORKFLOW_STATE.json\ncat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  },
+  {
+   "note": "a script of the Workflow changes meanwhile",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "echo '# more' >> \"$here/../repo\"/scripts/workflow_state.py\ncat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  },
+  {
+   "note": "the Workflow cannot write the feedback",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "mkdir -p \"$here/../repo\"/.ai-review/wi-1/feedback; chmod 555 \"$here/../repo\"/.ai-review/wi-1/feedback\ncat > \"$say\" <<'END'\nStatus: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone. VERDICT-MARKER-4f1c9\n\n## Required acceptance criteria\n\nNone.\nEND\ncat \"$say\"; { echo \"the log of Codex\"; cat \"$say\"; } >&2\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  },
+  {
+   "note": "Git is locked when the Workflow commits",
+   "asks": "checkpoint",
+   "target": "implementation",
+   "look": "chmod -R u+w repo/.ai-review; cd repo; git log --format=%s; git status --short; find .ai-review -type f -path '*feedback*' | LC_ALL=C sort | xargs -r head -n 12; ls -A ../rt/worker/* ../rt/reviews 2>/dev/null; grep -rl VERDICT-MARKER-4f1c9 ../rt | LC_ALL=C sort; cat ../rt/jobs/*/worker.stderr; true",
+   "codex": "touch \"$here/../repo\"/.git/index.lock\ncat > \"$say\" <<'END'\nStatus: REVISE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\n- I1: The test is missing.\n\n## Optional findings\n\nNone.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\nEND\n",
+   "files": {},
+   "given": {
+    "routes": {
+     "schema_version": 1,
+     "roles": {
+      "review-implementation": {
+       "harness": "codex",
+       "model": "gpt-6.1-sol",
+       "effort": "high"
+      }
+     }
+    },
+    "admit": "$root/p/bin/codex",
+    "run": {
+     "run_id": "run-1",
+     "command": "run",
+     "max_steps": 3
+    }
+   }
+  }
+ ]
+}

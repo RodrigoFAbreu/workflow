@@ -78,6 +78,21 @@
    }
   },
   {
+   "note": "the mode auto with such settings, and the policy lowers nothing",
+   "asks": "external-plan",
+   "given": {
+    "same_provider": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5",
+     "effort": "high",
+     "timeout_seconds": 60,
+     "operator_home": "$root/operator",
+     "binary": "$root/bin/x",
+     "brief": "Be strict."
+    }
+   }
+  },
+  {
    "note": "one provider, and the policy allows it",
    "asks": "external-plan",
    "given": {

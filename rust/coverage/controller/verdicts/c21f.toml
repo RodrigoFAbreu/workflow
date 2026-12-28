@@ -81,10 +81,11 @@ evidence = [
 
 ["test_usage_gate.py::ReattachAccountingTest"]
 verdict = "mirrored"
-reason = "a reservation that lapsed, is gone or was settled, and a usage record that a newer Controller wrote"
+reason = "a reservation that lapsed, is gone, was settled, or was charged as abandoned and then forgotten, and a usage record that a newer Controller wrote"
 evidence = [
     "rust/parity/components/controller/cases/c21f-supervise-usage",
     "rust/parity/components/controller/cases/c21c-unreadable",
+    "rust/parity/components/controller/cases/c21c-account",
     "rust/parity/components/controller/cases/c21c-dispatch",
     "rust/parity/components/controller/cases/c21c-crash-points",
 ]

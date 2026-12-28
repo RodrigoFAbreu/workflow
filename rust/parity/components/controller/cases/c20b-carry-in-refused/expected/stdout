@@ -122,7 +122,26 @@ ok ""
 ok {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "preparing", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {}, "intent_to_add": [], "managed": {}, "writes": {}}
 == ["carry_in", "b14", {"root": "<ROOT>/m14", "runtime": "<ROOT>/r14", "set": "plan", "faults": [{"when": "for-each-ref", "before": "echo later > m14/docs/ai-workflow/PLAN.md; echo new > m14/.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md; rm m14/docs/ai-workflow/registry/wi-1-registry.json"}]}]
 ok {"result": {"refused": {"class": "CarryError", "code": "CarryError", "message": "the managed repository's members changed while they were carried in: .ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md, docs/ai-workflow/PLAN.md, docs/ai-workflow/registry/wi-1-registry.json", "evidence": {"paths": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", "docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json"], "cause": "carry_managed_changed"}}}, "block": {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "preparing", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {}, "intent_to_add": [], "managed": {}, "writes": {}, "clone": {"path": "<ROOT>/r14/worker/job1/tree", "branch": "trunk", "base": "2510947ba90f6214c1d4231d478f198c7439b990", "guard": ["alternates", "entries", "git", "roots", "special"], "head": "2510947ba90f6214c1d4231d478f198c7439b990", "refs": ["refs/heads/trunk"]}}, "stored": [{"block": {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "preparing", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {}, "intent_to_add": [], "managed": {}, "writes": {}}}]}
-== ["sh", ". ./lib.sh; ls -A r14/worker/job1 2>/dev/null; true"]
+== ["sh", ". ./lib.sh; ls -A r14/worker/job1 2>/dev/null; list m14"]
+ok "644 ./.ai-review/wi-1/.pin/pinned.txt pin|"
+ok "644 ./.ai-review/wi-1/CHANGES_SINCE_REVIEW.md changes|"
+ok "644 ./.ai-review/wi-1/current/CONTEXT_FILES.txt current context|"
+ok "644 ./.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md summary|"
+ok "644 ./.ai-review/wi-1/current/MANIFEST.md manifest|"
+ok "644 ./.ai-review/wi-1/current/PLAN.md current plan|"
+ok "644 ./.ai-review/wi-1/current/REVIEW_REQUEST.md current request|"
+ok "644 ./.ai-review/wi-1/current/TEST_RESULTS.md current results|"
+ok "644 ./.ai-review/wi-1/current/files/a.txt a|"
+ok "644 ./.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md feedback|"
+ok "644 ./.ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt context|"
+ok "644 ./.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md new|"
+ok "644 ./.ai-review/wi-1/plan-inputs/TEST_RESULTS.md results|"
+ok "644 ./.gitignore .ai-review/|__pycache__/|"
+ok "644 ./docs/ai-workflow/PLAN.md later|"
+ok "644 ./docs/ai-workflow/WORKFLOW_STATE.json {|  \"schema_version\": 1,|  \"active_work_item_id\": \"wi-1\",|  "
+ok "644 ./docs/ai-workflow/registry/wi-1-artifacts.json {}|"
+ok "644 ./docs/ai-workflow/requirements/wi-1-mapping.json {}|"
+ok "644 ./src.txt one|"
 ok ""
 == ["sh", ". ./lib.sh; cp -a m m15"]
 ok ""
@@ -172,7 +191,31 @@ ok ""
 ok {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "preparing", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {}, "intent_to_add": [], "managed": {}, "writes": {}}
 == ["carry_in", "b20", {"root": "<ROOT>/m20", "runtime": "<ROOT>/r20", "set": "plan"}]
 ok {"result": {"refused": {"class": "CarryError", "code": "CarryError", "message": "the managed repository has uncommitted paths outside the carry set: src.txt", "evidence": {"paths": ["src.txt"], "count": 1, "cause": "carry_foreign_dirt"}}}, "block": {"role": "apply-plan-review", "work_item_id": "wi-1", "stage": "preparing", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "base_commit": "2510947ba90f6214c1d4231d478f198c7439b990", "set": {"role": "apply-plan-review", "work_item_id": "wi-1", "named": ["docs/ai-workflow/PLAN.md", "docs/ai-workflow/registry/wi-1-registry.json", "docs/ai-workflow/requirements/wi-1-mapping.json", "docs/ai-workflow/registry/wi-1-artifacts.json", "docs/ai-workflow/WORKFLOW_STATE.json"], "item_root": ".ai-review/wi-1", "out_members": [".ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md", ".ai-review/wi-1/plan-inputs/TEST_RESULTS.md", ".ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt"]}, "members": {}, "in_digests": {}, "intent_to_add": [], "managed": {}, "writes": {}}, "stored": []}
-== ["sh", ". ./lib.sh; ls -A | grep r20; true"]
+== ["sh", ". ./lib.sh; ls -A | grep r20; list m20; git -C m20 status --porcelain"]
+ok "644 ./.ai-review/wi-1/.pin/pinned.txt pin|"
+ok "644 ./.ai-review/wi-1/CHANGES_SINCE_REVIEW.md changes|"
+ok "644 ./.ai-review/wi-1/current/CONTEXT_FILES.txt current context|"
+ok "644 ./.ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md summary|"
+ok "644 ./.ai-review/wi-1/current/MANIFEST.md manifest|"
+ok "644 ./.ai-review/wi-1/current/PLAN.md current plan|"
+ok "644 ./.ai-review/wi-1/current/REVIEW_REQUEST.md current request|"
+ok "644 ./.ai-review/wi-1/current/TEST_RESULTS.md current results|"
+ok "644 ./.ai-review/wi-1/current/files/a.txt a|"
+ok "644 ./.ai-review/wi-1/feedback/REVIEW_FEEDBACK.md feedback|"
+ok "644 ./.ai-review/wi-1/plan-inputs/CONTEXT_FILES.txt context|"
+ok "644 ./.ai-review/wi-1/plan-inputs/REVIEW_REQUEST.md request|"
+ok "644 ./.ai-review/wi-1/plan-inputs/TEST_RESULTS.md results|"
+ok "644 ./.gitignore .ai-review/|__pycache__/|"
+ok "644 ./docs/ai-workflow/PLAN.md plan revised|"
+ok "644 ./docs/ai-workflow/WORKFLOW_STATE.json {|  \"schema_version\": 1,|  \"active_work_item_id\": \"wi-1\",|  "
+ok "644 ./docs/ai-workflow/registry/wi-1-artifacts.json {}|"
+ok "644 ./docs/ai-workflow/registry/wi-1-registry.json {}|"
+ok "644 ./docs/ai-workflow/requirements/wi-1-mapping.json {}|"
+ok "644 ./src.txt x|"
+ok " M docs/ai-workflow/PLAN.md"
+ok " M docs/ai-workflow/WORKFLOW_STATE.json"
+ok " A docs/ai-workflow/registry/wi-1-artifacts.json"
+ok " M src.txt"
 ok ""
 == ["sh", ". ./lib.sh; cp -a m m21; git -C m21 -c core.hooksPath=/dev/null commit -q --allow-empty -m more"]
 ok ""

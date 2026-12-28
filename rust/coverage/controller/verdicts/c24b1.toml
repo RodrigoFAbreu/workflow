@@ -86,7 +86,7 @@
 #   test_after_the_operator_reads_the_range_and_regenerates_the_next_review_preconditions_pass | real-impl
 #   test_a_worker_killed_before_its_end_is_recorded_ends_interrupted_on_resume | c21h-stages-impl, c21l-carries
 #   test_a_kill_at_preparing_is_recovered_as_not_started_and_the_rerun_launches_from_the_kept_commit | lost-stages (the
-#     commit stays and the job is ended); impl-ends (a job from a head with nothing to commit); c20b-commit-pending
+#     commit stays, the job is ended, and the next step starts from that commit and makes no second one); c20b-commit-pending
 #   test_the_usage_gate_is_asked_with_the_codex_provider_on_the_single_route_and_the_chain | apply-gate
 # PlanEndingsTest
 #   test_carry_foreign_dirt_at_carry_in_is_worker_not_started_with_no_codex_and_no_clone,
@@ -128,7 +128,9 @@
 #
 # test_job_codex_review.py
 # ImplementationJobTests, and the same tests of PlanJobTests: the map of c21i.toml for the job, and for the step
-#   c21m-step-review-plan, c21m-step-review-impl
+#   c21m-step-review-plan, c21m-step-review-impl, and for each end that is no plain verdict review-ends-plan,
+#   review-ends-implementation: a limit, a refused answer, a change of the clone, the state or the Workflow, a Workflow that
+#   cannot write the feedback, where the text of the answer is kept, and the brief in the prompt
 #   test_the_single_route_asks_the_gate_with_the_codex_provider_and_is_accounted | c21m-step-review-plan,
 #     c21m-step-review-impl (with a reservation), c21i-usage
 #   test_the_chain_path_asks_the_gate_with_the_codex_provider, test_a_claude_route_keeps_the_unchanged_gate_call,
@@ -341,6 +343,7 @@ evidence = [
 verdict = "mirrored"
 reason = "the review of an implementation by Codex: each end of the job, and the budget that is asked for the provider of Codex"
 evidence = [
+    "rust/parity/components/controller/cases/c24b1-review-ends-implementation",
     "rust/parity/components/controller/cases/c21m-step-review-impl",
     "rust/parity/components/controller/cases/c21m-step-review-plan",
     "rust/parity/components/controller/cases/c24b1-review-gate",
@@ -358,8 +361,9 @@ evidence = [
 
 ["test_job_codex_review.py::PlanJobTests"]
 verdict = "mirrored"
-reason = "the review of a plan by Codex: each end of the job, the budget, a Controller that was lost at each stage, and a review that is given up, also while its process runs"
+reason = "the review of a plan by Codex: each end of the job, the budget, a Controller that was lost at each stage, and a review that is given up, also while its process runs. test_an_exception_after_the_terminal_write_is_never_recovered_again lets the call that tells the run raise; in the port it cannot fail: after the write of `end_job`, `run_codex_review` calls only `tell`, that is `RunRecord::job_ended` and `notify_job_record`, which return nothing and whose writes are best-effort"
 evidence = [
+    "rust/parity/components/controller/cases/c24b1-review-ends-plan",
     "rust/parity/components/controller/cases/c21m-step-review-plan",
     "rust/parity/components/controller/cases/c21m-step-review-impl",
     "rust/parity/components/controller/cases/c21i-plan-recorded",

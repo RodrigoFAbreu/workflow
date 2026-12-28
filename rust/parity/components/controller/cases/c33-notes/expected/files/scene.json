@@ -1,0 +1,299 @@
+{
+ "setup": [
+  {
+   "land": "Policy",
+   "as": "policy",
+   "edit": [
+    [
+     [
+      "milestone_branches",
+      "pull_request",
+      "merge_method"
+     ],
+     "squash"
+    ],
+    [
+     [
+      "milestone_branches",
+      "pull_request",
+      "release_notes"
+     ],
+     {
+      "path": "notes/{work_item_id}.md",
+      "heading": "Release notes"
+     }
+    ]
+   ]
+  },
+  {
+   "bind": "m1"
+  },
+  {
+   "items": {
+    "m1": {
+     "phase": "IMPLEMENTING",
+     "plan_path": "plans/m1.md"
+    }
+   },
+   "active": "m1"
+  },
+  {
+   "commit": "repo",
+   "as": "work",
+   "files": {
+    "plans/m1.md": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+   },
+   "message": "Plan m1\n"
+  },
+  [
+   "git",
+   "repo",
+   "push",
+   "-q",
+   "origin",
+   "milestone/m1"
+  ],
+  {
+   "pr": {
+    "title": "feat: add the thing",
+    "checks": [
+     [
+      "ci",
+      "pass"
+     ]
+    ],
+    "body": "The body.\n"
+   }
+  },
+  {
+   "change": "m1",
+   "more": {
+    "state": "PR_OPEN",
+    "pr": {
+     "number": 1,
+     "url": "https://github.com/owner/name/pull/1",
+     "is_draft": true,
+     "head_oid": "$work"
+    },
+    "last_observation": {
+     "tip": "$work",
+     "remote_branch": "$work",
+     "remote_trunk": "$policy",
+     "fresh": true,
+     "behind": 0,
+     "observed_at": "SCENE"
+    }
+   }
+  }
+ ],
+ "variants": {
+  "a paragraph of trailers": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0a496e74726f2e0a0a46697865733a20746865207468696e670a427265616b696e672d4368616e67653a206e6f6e650a0a4f7574726f2e0a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ],
+  "a paragraph of one line": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0a496e74726f2e0a0a4e6f74653a20746869732072656c65617365206368616e676573207468652064656661756c742e0a0a4f7574726f2e0a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ],
+  "73 bytes": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0a6f6b0a787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878780a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ],
+  "72 characters, 73 bytes": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0ac3a978787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878780a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ],
+  "a space at an end": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0a61206c696e65200a6e6578740a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ],
+  "a tab": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0a6109620a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ],
+  "carriage returns": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310d0a0d0a23232052656c65617365206e6f7465730d0a0d0a6f6e650d0a74776f0d0a0d0a232320416674657277617264730d0a0d0a4d6f72652e0d0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ],
+  "a marker": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0a736565203c212d2d20776f726b666c6f772d636f6e74726f6c6c65723a2078202d2d3e0a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ],
+  "ordinary shapes": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0a4120636f6c6f6e3a20696e736964652070726f73652e0a0a2d2061206c6973740a46697865733a20746865207468696e670a0a55706772616465206e6f74653a2072656164207468652067756964652e0a0a2a2a427265616b696e673a2a2a206e6f6e650a0a7c2061207c2062207c0a7c2d2d2d7c2d2d2d7c0a7c2031207c2032207c0a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   },
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ]
+   }
+  ],
+  "72 bytes": [
+   {
+    "call": "preflight",
+    "args": [
+     "$root/repo",
+     "$root/runtime",
+     null
+    ],
+    "before": [
+     {
+      "write": "repo/notes/m1.md",
+      "hex": "23206d310a0a23232052656c65617365206e6f7465730a0a7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878780a0a232320416674657277617264730a0a4d6f72652e0a"
+     },
+     {
+      "accept": "m1",
+      "as": "accepted"
+     }
+    ]
+   }
+  ]
+ }
+}

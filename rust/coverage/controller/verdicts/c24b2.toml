@@ -49,10 +49,12 @@
 #
 # test_job_codex_worker_landing.py::LandedTest
 #   test_a_legacy_worker_that_commits_the_expected_transition_ends_finished_and_verified,
-#   test_the_usage_of_the_run_is_unchanged_by_the_landing | worker-runs "it says something, and its command line", c21m-step-codex
+#   test_the_usage_of_the_run_is_unchanged_by_the_landing | worker-runs "it says something, and its command line", c21m-step-codex;
+#     that the record is valid | worker-runs "it says something, and then a resume reads its record", which would mark it
 #   test_the_intent_is_written_before_the_fetch_and_the_final_block_replaces_it | c21g-stops-land, c21m-step-codex-lost
 #     "lost when it has ended"
-#   test_a_worker_that_commits_nothing_keeps_the_ordinary_failure_and_the_tree_is_removed | c21m-step-codex-ends "it changes nothing"
+#   test_a_worker_that_commits_nothing_keeps_the_ordinary_failure_and_the_tree_is_removed | c21m-step-codex-ends "it changes nothing";
+#     the failure itself, "phase_not_in_to_any_of", is of the table of transitions, which is not ported (D-031)
 #   test_an_ordinary_worker_failure_with_a_clean_range_is_landed_and_judged_by_the_reconciliation
 #     | c21m-step-codex-ends "it fails after its commit"
 #   test_a_failed_removal_of_the_tree_is_recorded_as_tree_left_and_ends_the_job_as_it_would_have
@@ -121,7 +123,7 @@
 # test_job_codex_worker_usage.py::AccountingTest
 #   test_an_admitted_job_is_accounted_from_its_own_home_with_a_claude_shaped_block,
 #   test_a_second_admission_after_a_finished_job_sees_its_end_percent | c21m-step-codex "with a reservation"
-#   test_the_reservation_is_bound_to_the_job_before_the_launch | c21m-step-codex-lost "lost before the clone"
+#   test_the_reservation_is_bound_to_the_job_before_the_launch | c21m-step-codex-lost "lost before the clone, and the Workflow has not moved"
 #   test_the_reservation_is_renewed_while_the_process_runs_and_the_ticker_is_stopped
 #     | worker-runs "its reservation is renewed while it runs", "no renewal comes after its end: the reservation is put back,
 #     with an old time"
@@ -142,7 +144,7 @@
 #   test does nothing when it is run by itself
 #
 # test_job_codex_worker_resume.py::RecordTest
-#   test_the_block_is_persisted_before_the_tree_is_prepared_and_validates | c21m-step-codex-lost "lost before the clone"
+#   test_the_block_is_persisted_before_the_tree_is_prepared_and_validates | c21m-step-codex-lost "lost before the clone, and the Workflow has not moved"
 #   test_the_clone_block_is_in_the_record_before_the_spawn_and_validates_whatever_its_shape
 #     | c21m-step-codex-lost "lost before it starts", validate-clone
 #   test_a_run_through_the_launcher_carries_the_block_and_the_same_operator_home | worker-runs
@@ -235,7 +237,7 @@
 
 ["test_job_codex_worker.py::CleanRunTest"]
 verdict = "mirrored"
-reason = "a whole step of a worker of Codex gives the same record, streams, command line, credentials and figures on both sides, and the same reason when its figures cannot be made"
+reason = "a whole step of a worker of Codex gives the same record, streams, command line, credentials and figures on both sides, and the same reason when its figures cannot be made. Of test_a_clean_run_on_a_legacy_target_is_recorded_in_the_claude_shape the failure by the table of transitions for Workflow 2.5.1 and 2.6.0 is not ported (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c24b2-worker-runs",
     "rust/parity/components/controller/cases/c21m-step-codex",
@@ -254,7 +256,7 @@ evidence = [
 
 ["test_job_codex_worker.py::OutcomeTest"]
 verdict = "mirrored"
-reason = "a worker whose time is over, one at a usage limit with no window, and one that broke out while the Workflow sees progress end the same way on both sides"
+reason = "a worker whose time is over, one at a usage limit with no window, and one that broke out while the Workflow sees progress end the same way on both sides. Of test_a_timeout_run_is_failed_with_an_interrupted_outcome_and_the_timeout_subtype the end as failed is the old table's: the port ends such a job as interrupted (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c24b2-worker-runs",
     "rust/parity/components/controller/cases/c21m-step-codex-ends",
@@ -291,7 +293,7 @@ evidence = [
 
 ["test_job_codex_worker_landing.py::LandedTest"]
 verdict = "mirrored"
-reason = "the commits of a worker land, a worker with none lands nothing, and a clone that cannot be removed is named, the same on both sides in a whole step"
+reason = "the commits of a worker land, a worker with none lands nothing, and a clone that cannot be removed is named, the same on both sides in a whole step; a later resume finds the record of a landed job valid; of test_a_worker_that_commits_nothing_keeps_the_ordinary_failure_and_the_tree_is_removed the failure is not ported: it is of the table of transitions for Workflow 2.5.1 and 2.6.0 (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c24b2-other-route",
     "rust/parity/components/controller/cases/c24b2-worker-runs",

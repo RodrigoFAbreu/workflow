@@ -647,6 +647,177 @@
       "record": false
     },
     {
+      "call": "job_gates.external_review_stage",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "answer": {
+            "row": "14",
+            "disposition": "external_gate",
+            "action": {
+              "id": "plan.review.external",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": null,
+              "worker": {
+                "role": "reviewer",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {
+              "phase": "AWAITING_PLAN_APPROVAL"
+            },
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "AWAITING_PLAN_APPROVAL",
+              "head": null,
+              "checkpoints": {}
+            }
+          }
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.external_review_stage",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "answer": {
+            "row": "28",
+            "disposition": "external_gate",
+            "action": {
+              "id": "implementation.review.external",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": null,
+              "worker": {
+                "role": "reviewer",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {
+              "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+            },
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+              "head": null,
+              "checkpoints": {}
+            }
+          }
+        }
+      ],
+      "record": false
+    },
+    {
+      "call": "job_gates.external_review_stage",
+      "args": [
+        {
+          "repo": {
+            "root": "$root/repo",
+            "release": "2.12.0",
+            "version": "1.0"
+          },
+          "item": {
+            "work_item_id": "demo",
+            "phase": "PLANNING",
+            "checkpoints": {}
+          },
+          "answer": {
+            "row": "28",
+            "disposition": "external_gate",
+            "action": {
+              "id": "implementation.review.external",
+              "arguments": {
+                "work_item_id": "demo"
+              },
+              "invocation": null,
+              "worker": {
+                "role": "reviewer",
+                "fresh_session": false,
+                "independent_of": [],
+                "user_only": false
+              },
+              "allowed_results": [
+                "progress",
+                "no_progress"
+              ]
+            },
+            "alternatives": [],
+            "reason": {
+              "code": "some_reason",
+              "remedy": null,
+              "text": "the reason"
+            },
+            "satisfied_by": null,
+            "snapshot": {
+              "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+            },
+            "basis": {
+              "work_item_id": "demo",
+              "state_identity": "state",
+              "state_revision": 1,
+              "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW",
+              "head": null,
+              "checkpoints": {}
+            }
+          }
+        }
+      ],
+      "record": false
+    },
+    {
       "call": "job_gates.choose_review",
       "args": [
         {

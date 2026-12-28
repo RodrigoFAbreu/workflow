@@ -1,6 +1,8 @@
 //! Which programs the commands start that they look up on `PATH`, as whole processes. Every
 //! `claude`, `codex` and other tool is a stand-in that notes its start and fails.
 
+mod command_scene;
+mod own_home;
 mod program;
 mod scratch_repo;
 
@@ -9,8 +11,10 @@ use std::os::unix::fs::symlink;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
+use command_scene::CommandScene;
 use program::write_program;
 use scratch_repo::{git, Folder};
+use serde_json::{json, Value as Json};
 
 const PROGRAM: &str = env!("CARGO_BIN_EXE_workflow-controller-parity-cli");
 const SHIM: &str = env!("CARGO_BIN_EXE_workflow-controller-parity-shim");
@@ -223,6 +227,9 @@ fn a_command_without_a_repository_leaves_out_the_one_it_runs_in() {
         let own = scene.at("plain/tools/codex");
         let is_named = said.contains(own.to_str().unwrap());
         assert!(!ran.is_empty() || is_named, "{args:?}: {said}");
+        let (ran, said) = scene.call("plain", &["=tools", "host"], args);
+        assert_eq!(ran, [""; 0], "{args:?}: {said}");
+        assert!(!said.contains("/codex\n"), "{args:?}: {said}");
     }
 }
 
@@ -280,4 +287,110 @@ fn a_script_of_the_target_runs_with_no_python_of_its_worktrees() {
     }
     let (ran, said) = ask("main", &["host", "plain/tools"]);
     assert_eq!(ran, ["plain/tools/python3"], "{said}");
+}
+
+// ---- in a repository that a Manager and a Workflow manage ----
+
+/// Folders of a [`CommandScene`] that lie in the repository, in a linked worktree of it, that hold links
+/// into that worktree, and that are not absolute.
+const IN_THE_CHECKOUTS: [&str; 4] = ["repo/.ai-review/tools", "wt/tools", "links", "=wt/tools"];
+/// The one of them that stays on the `PATH` of the tool.
+const KEPT: &str = "links";
+
+/// A managed repository `repo` with the linked worktree `wt`. Each folder of [`IN_THE_CHECKOUTS`] has a
+/// `tool` that notes its start, and so has `bin`, whose one then goes on with `answer`. `host` has what
+/// the Controller needs besides, and nothing else.
+fn managed(folder: &Folder, run: &Json, tool: &str, answer: &str) -> CommandScene {
+    let scene = CommandScene::new(folder.path(), run);
+    scene.shell(
+        "git -C repo worktree add -q --detach ../wt
+         mkdir -p repo/.ai-review/tools wt/tools links host
+         for name in git python3 tr; do ln -s \"$(command -v $name)\" host/$name; done",
+    );
+    let ran = scene.path("ran");
+    let ran = ran.display();
+    for (place, then) in [
+        ("repo/.ai-review/tools", "exit 1"),
+        ("wt/tools", "exit 1"),
+        ("bin", answer),
+    ] {
+        let text = format!("#!/bin/sh\necho \"$0 $PATH\" >> '{ran}'\n{then}\n");
+        write_program(&scene.path(place).join(tool), &text);
+    }
+    symlink(
+        scene.path("wt/tools").join(tool),
+        scene.path("links").join(tool),
+    )
+    .unwrap();
+    scene
+}
+
+/// `PATH` with these folders of the scene and `host`, and with nothing of this machine.
+fn only(scene: &CommandScene, names: &[&str]) -> String {
+    let names: Vec<&str> = names.iter().copied().chain(["host"]).collect();
+    let path = scene.search(&names);
+    let end = format!(":{}", std::env::var("PATH").unwrap());
+    path.strip_suffix(&end).unwrap().to_owned()
+}
+
+/// The tool of `bin` ran, no other did, and it got these folders.
+#[track_caller]
+fn assert_only_that_of_bin_ran(scene: &CommandScene, tool: &str, done: &command_scene::Done) {
+    let ran = scene.text("ran");
+    let own = scene.path("bin").join(tool);
+    let expected = format!("{} {}", own.display(), only(scene, &[KEPT, "bin"]));
+    assert!(!ran.is_empty(), "{done:?}");
+    assert!(ran.lines().all(|line| line == expected), "{ran}\n{done:?}");
+}
+
+#[test]
+fn a_command_starts_the_manager_of_the_host() {
+    let (folder, tool) = (Folder::new(), "workflow-manager");
+    let scene = managed(&folder, &json!({}), tool, "exit 0");
+    let done = scene.run_with(only(&scene, &IN_THE_CHECKOUTS), &["inspect", "repo"]);
+    assert_eq!((done.code, scene.text("ran")), (Some(20), String::new()));
+    let none = "no workflow-manager executable found";
+    assert!(done.err.contains(none), "{done:?}");
+
+    let path = only(&scene, &[&IN_THE_CHECKOUTS[..], &["bin"]].concat());
+    let done = scene.run_with(path, &["inspect", "repo"]);
+    assert_eq!(done.code, Some(0), "{done:?}");
+    assert_only_that_of_bin_ran(&scene, tool, &done);
+}
+
+#[test]
+fn a_command_starts_the_gh_of_the_host() {
+    let url = "https://github.com/owner/name/pull/12";
+    let run = json!({"claude": "exit 0\n", "binding": {"state": "PR_CLOSED_UNMERGED",
+        "pr": {"number": 12, "url": url, "is_draft": false, "head_oid": "$head"}}});
+    let closed = json!({
+        "number": 12, "state": "CLOSED", "isDraft": false, "headRefName": "milestone/wi-1",
+        "headRefOid": "0000000000000000000000000000000000000000", "baseRefName": "main",
+        "isCrossRepository": false, "url": url, "mergedAt": null, "mergeCommit": null, "title": "t",
+        "body": "b", "mergeStateStatus": "CLEAN"});
+    let folder = Folder::new();
+    let scene = managed(&folder, &run, "gh", &format!("echo '{closed}'"));
+    let all = [&IN_THE_CHECKOUTS[..], &["bin"]].concat();
+
+    scene.shell("mv bin/gh kept");
+    let done = scene.run_with(only(&scene, &all), &["step", "repo"]);
+    assert_eq!((done.code, scene.text("ran")), (Some(20), String::new()));
+    assert!(done.err.contains("gh could not run"), "{done:?}");
+
+    scene.shell("mv kept bin/gh");
+    let done = scene.run_with(only(&scene, &all), &["step", "repo"]);
+    // The answer was taken: the step stops at a closed pull request.
+    assert_eq!(done.code, Some(10), "{done:?}");
+    assert_only_that_of_bin_ran(&scene, "gh", &done);
+}
+
+#[test]
+fn the_worker_gets_the_whole_path() {
+    let folder = Folder::new();
+    let run = json!({"claude": "printf '%s' \"$PATH\" > \"$here/path\"; turn; eof\n"});
+    let scene = managed(&folder, &run, "other", "exit 1");
+    let path = scene.search(&[&IN_THE_CHECKOUTS[..], &["bin"]].concat());
+    let done = scene.run_with(&path, &["step", "repo"]);
+    assert_eq!(done.code, Some(0), "{done:?}");
+    assert_eq!(scene.text("work/path"), path);
 }

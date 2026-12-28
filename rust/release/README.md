@@ -167,4 +167,6 @@ The tests use stand-ins for `gh` and GitHub. These points need GitHub itself:
 - The minimum glibc (2.35 is assumed).
 - Whether target repositories commit the `workflow` program.
 - The GitHub settings above, and the commit of the attestation action (`SHA-TO-FILL-IN`).
-- `shipped_cases.json` covers only the Manager. The Controller has no cases for its shipped program.
+- `shipped_cases.json` covers the Manager and the Controller, not `workflow`.
+- The Controller's set admits one Workflow release, 2.29.22, with a stand-in for the Manager. No
+  recorded case runs a packed Manager and a packed Controller together.

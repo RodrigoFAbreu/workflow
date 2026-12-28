@@ -71,7 +71,8 @@
 #
 # ResumeWorkerHoldExitTest
 # test_an_active_worker_exits_45_naming_its_group | resume-held
-# test_an_unverifiable_worker_exits_45_naming_no_group_and_abandon_clears_it | resume-held, abandon
+# test_an_unverifiable_worker_exits_45_naming_no_group_and_abandon_clears_it | resume-held, abandon (nobody can check it, and
+#   a resume after that)
 #
 # LifecycleLockReportTest | inspect-target, explain-jobs
 #
@@ -83,12 +84,15 @@
 #   test_a_quiet_terminal_job_adds_no_last_job_block | explain-jobs
 #
 # FollowCommandTest
-# the two tests of a running run, the two of an orphan job | follow-live
+# the two tests of a running run | follow-live
+# the two tests of an orphan job | follow-live, follow-ended (its worker said no state)
 # test_a_running_run_whose_controller_is_gone_is_not_chosen, test_nothing_active,
-#   test_the_repo_defaults_to_the_working_directory, test_a_nonexistent_runtime_dir_is_not_created | follow-nothing
+#   test_the_repo_defaults_to_the_working_directory, test_a_nonexistent_runtime_dir_is_not_created | follow-nothing (the last run,
+#   from a folder of the repository)
 # test_explicit_run_and_job | follow-ended
 # test_a_target_mismatch_or_an_unknown_id_exits_20 | follow-refused
-# test_a_stdout_whose_reader_is_gone_exits_0_without_a_traceback | follow-ended, follow-nothing (the outputs)
+# test_a_stdout_whose_reader_is_gone_exits_0_without_a_traceback | follow-ended (the outputs, a long log),
+#   follow-nothing
 # test_follow_writes_nothing, test_follow_never_pins_materialises_or_locks |
 #   the_commands_that_look_change_nothing_and_take_no_lock (tests/cli_views.rs), follow-nothing
 #
@@ -96,14 +100,14 @@
 #
 # StatusJobsTest
 # test_the_count_and_the_ten_newest, test_json | status-jobs
-# test_a_job_recorded_after_the_process_started_is_not_reported | status-identity: the state is read before the own
-#   identity is written, and only the jobs named then are shown (src/cli/status.rs)
+# test_a_job_recorded_after_the_process_started_is_not_reported | status-jobs (a job that is recorded while it starts)
 # test_json_without_runtime_state | status-nothing
 #
 # UnreadableJobFileCliTest | explain-jobs (a file that may not be read)
-# ResumeWithUnreadableManifestTest | resume-installation (the installation is gone, and comes back)
+# ResumeWithUnreadableManifestTest | resume-installation (the installation is gone or damaged, for a job that is
+#   launched and one that is completed, and comes back)
 # InspectRepositoryBlockTest | inspect-target; the older release is dropped-releases (D-031)
-# CliResumeDriftTest | resume-drift: the scripts changed, the same scripts
+# CliResumeDriftTest | resume-drift: the scripts changed (and none of them runs), the same scripts
 # ResumeJsonTest | resume-ends (keys of its usage)
 #
 # PresentationTest
@@ -127,7 +131,7 @@
 # test_the_caps_a_run_uses_equal_the_lines_shown | explain-bounds; both come from one function
 #
 # ProcessDefaultsTest
-# test_main_applies_the_files_values | follow-nothing (a settings file that is not complete), tests/settings.rs
+# test_main_applies_the_files_values | inspect-timeout, follow-nothing (a settings file that is not complete), tests/settings.rs
 # the others | tests/settings.rs, c14-*; that one function gives the process its values holds by construction
 
 ["test_cli.py::StatusFirstLineTest"]
@@ -141,21 +145,23 @@ evidence = [
 
 ["test_cli.py::InspectCommandTest"]
 verdict = "mirrored"
-reason = "the report in text and JSON, a target without a work item, and each refusal; Workflow 2.6.0 is refused by name (D-031)"
+reason = "the report in text and JSON, a target without a work item, and each refusal; test_2_6_0_target_text_and_json_reports_name_the_release is not ported: Workflow 2.6.0 is refused by name (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c23b-inspect-items",
     "rust/parity/components/controller/cases/c23b-inspect-refused",
     "rust/parity/components/controller/cases/c23b-dropped-releases",
+    "rust/crates/workflow-controller/tests/cli_installed.rs",
 ]
 
 ["test_cli.py::ExplainCommandTest"]
 verdict = "mirrored"
-reason = "an action, a gate and a target without a work item in text and JSON; the two decisions of Workflow 2.5.1 are not ported (D-031)"
+reason = "an action, a gate and a target without a work item in text and JSON; test_implementing_without_a_current_plan_approval_reports_the_gate and test_declined_phase_reports_the_declined_action are not ported: they are decisions of Workflow 2.5.1, and only the decisions for Workflow 2.5.1 and 2.6.0 make a declined decision (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c23b-explain-decisions",
     "rust/parity/components/controller/cases/c23b-explain-branches",
     "rust/parity/components/controller/cases/c23b-dropped-releases",
     "rust/crates/workflow-controller/tests/cli_views.rs",
+    "rust/crates/workflow-controller/tests/cli_installed.rs",
 ]
 
 ["test_cli.py::RoutingOptionsParserTest"]
@@ -234,12 +240,12 @@ evidence = ["rust/parity/components/controller/cases/c23b-explain-jobs"]
 
 ["test_cli.py::ResumeWithUnreadableManifestTest"]
 verdict = "mirrored"
-reason = "without the installation file nothing is reconciled, and with it again the job is"
+reason = "without the installation file, or with a damaged one, nothing is reconciled, and with it again the job is"
 evidence = ["rust/parity/components/controller/cases/c23b-resume-installation"]
 
 ["test_protocol_lifecycle.py::InspectRepositoryBlockTest"]
 verdict = "mirrored"
-reason = "the mode, the protocol and the digests; Workflow 2.6.0 is refused by name (D-031)"
+reason = "the mode, the protocol and the digests; of test_only_a_protocol_target_gains_the_mode_and_the_digest_map the half with Workflow 2.6.0 is not ported: that release is refused by name (D-031)"
 evidence = [
     "rust/parity/components/controller/cases/c23b-inspect-target",
     "rust/parity/components/controller/cases/c23b-dropped-releases",
@@ -304,6 +310,7 @@ evidence = [
 verdict = "mirrored"
 reason = "each value reaches its reader, and a command that only reads never completes the file"
 evidence = [
-    "rust/crates/workflow-controller/tests/settings.rs",
     "rust/parity/components/controller/cases/c23b-follow-nothing",
+    "rust/parity/components/controller/cases/c23b-inspect-timeout",
+    "rust/crates/workflow-controller/tests/settings.rs",
 ]

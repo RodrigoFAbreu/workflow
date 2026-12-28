@@ -223,6 +223,119 @@
    ]
   },
   {
+   "note": "a person decides at this gate: nothing is asked for and nothing is reported",
+   "asks": "pr",
+   "given": {
+    "any_gh": true
+   },
+   "branch": [
+    {
+     "land": "Policy",
+     "as": "policy",
+     "edit": []
+    },
+    {
+     "commit": "repo",
+     "as": "reviewed",
+     "files": {},
+     "message": "Reviewed\n"
+    },
+    {
+     "bind": "wi-1"
+    },
+    {
+     "items": {
+      "wi-1": {
+       "work_item_id": "wi-1",
+       "phase": "AWAITING_FUNCTIONAL_REVIEW",
+       "governing_workflow_version": "2.2",
+       "checkpoints": {
+        "CP1": {
+         "status": "PENDING"
+        }
+       },
+       "plan_path": "plans/wi-1.md",
+       "base_commit": "$policy",
+       "reviewed_implementation_head": "$reviewed"
+      }
+     },
+     "active": "wi-1"
+    },
+    {
+     "write": "repo/plans/wi-1.md",
+     "text": "# Plan\n\nPull request title: `feat: add the thing`\n\nThe plan.\n"
+    },
+    {
+     "commit": "repo",
+     "as": "work",
+     "files": {},
+     "message": "Work\n"
+    },
+    [
+     "git",
+     "repo",
+     "push",
+     "-q",
+     "origin",
+     "milestone/wi-1"
+    ],
+    {
+     "pr": {
+      "title": "feat: add the thing",
+      "checks": [
+       [
+        "ci",
+        "pass"
+       ]
+      ],
+      "body": "The body.\n",
+      "isDraft": true,
+      "headRefName": "milestone/wi-1"
+     }
+    },
+    {
+     "change": "wi-1",
+     "more": {
+      "state": "PR_OPEN",
+      "pr": {
+       "number": 1,
+       "url": "https://github.com/owner/name/pull/1",
+       "is_draft": true,
+       "head_oid": "$work"
+      },
+      "last_observation": {
+       "tip": "$work",
+       "remote_branch": "$work",
+       "remote_trunk": "$policy",
+       "fresh": true,
+       "behind": 0,
+       "observed_at": "SCENE"
+      }
+     }
+    }
+   ],
+   "look": "cd repo; git log --format=%s; git status --short; git branch -a",
+   "outside": "report",
+   "on": [
+    {
+     "at": [
+      "gh",
+      "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"
+     ],
+     "out": "[]"
+    }
+   ],
+   "flow": {
+    "next-action": [
+     {
+      "result": {
+       "disposition": "human_gate"
+      }
+     }
+    ]
+   }
+  },
+  {
    "note": "the forge fails",
    "asks": "pr",
    "given": {

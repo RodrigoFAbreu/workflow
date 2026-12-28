@@ -345,10 +345,13 @@
    },
    "codex": "worked x impl; cd \"$clone\"\necho done > \"$say\"\n",
    "look": "cd repo\necho \"on $(git symbolic-ref HEAD): $(git log --format=%s | tr '\\n' '|')\"\ngit for-each-ref --format='ref %(refname) %(objectname)'\necho \"index $(git ls-files -s | git hash-object --stdin)\"\ngit status --porcelain=v1 --untracked-files=all --ignored | LC_ALL=C sort\nfind .ai-review docs scripts .workflow-manager src.txt .gitignore -not -type d 2>/dev/null | LC_ALL=C sort | while read -r one; do\n  if [ -L \"$one\" ]; then echo \"link $one -> $(readlink \"$one\")\"\n  elif [ -f \"$one\" ]; then echo \"$(stat -c %a \"$one\") $one $(git hash-object \"$one\" | cut -c1-12)\"\n  else echo \"special $one\"; fi; done\necho \"hooks: $(ls .git/hooks 2>/dev/null | tr '\\n' ' ')\"\ncd ..\nfor one in rt/worker/*; do [ -e \"$one\" ] || continue; echo \"worker: $(ls -A \"$one\" | tr '\\n' ' ')\"\n  [ ! -d \"$one/codex-home\" ] || echo \"home: $(ls -A \"$one/codex-home\" | tr '\\n' ' ')\"; done\nfor one in outside.txt marker ran; do [ ! -e \"$one\" ] || echo \"$one: $(cat \"$one\")\"; done\n[ ! -e outside.txt ] || [ ! repo/src.txt -ef outside.txt ] || echo \"outside.txt is src.txt\"\nfor one in $(find repo/.ai-review repo/docs -type f); do [ ! \"$one\" -ef repo/src.txt ] || echo \"$one is src.txt\"; done\ntrue\n",
-   "late": ". ./lib.sh; cd repo; state $state_file \"i['pending_entry'] = 'REVISE'\"; cat > .git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\ngit commit -q -am 'pending entry'; git rev-parse HEAD\nEOF\n",
+   "late": ". ./lib.sh; cd repo; state $state_file \"i['pending_entry'] = 'REVISE'\"; cat > .git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\nrm .git/pending.sh; sed -i 's#worker/$job/#worker/$job-2/#g' ../fake/composed.json; git commit -q -am 'pending entry'; git rev-parse HEAD\nEOF\n",
    "then": [
     [
      "resume"
+    ],
+    [
+     "step"
     ]
    ],
    "flow": {
@@ -361,7 +364,8 @@
         "state_identity": "sha256:aa"
        }
       }
-     }
+     },
+     {}
     ]
    }
   },

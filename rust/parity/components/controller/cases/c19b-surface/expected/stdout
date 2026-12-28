@@ -328,3 +328,75 @@ ok "refs/heads/trunk"
 ok "refs/heads/trunk 2289d93584f762279bd07a9d096728e316b64689"
 ok "tree"
 ok ""
+== ["sh", "cp -r t s32"]
+ok ""
+== ["prepare", "s32", "<ROOT>/s32/m", "<ROOT>/s32/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s32/rt/worker/job1/tree && for one in .workflow-manager/installation.json .claude/settings.json .codex/config.toml scripts/a.py; do echo changed > $one; done && git add -A && git commit -q -m changed"]
+ok ""
+== ["sh", "cd s32/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s32/m", "s32", "<ROOT>/s32/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "7cd2e3b5c61b8edb963fecaaf0fe54f2fe6eb051", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 4 path(s) outside what a checkpoint may land: ['M .claude/settings.json', 'M .codex/config.toml', 'M .workflow-manager/installation.json', 'M scripts/a.py']"}, "intents": []}
+== ["sh", "cd s32/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "2289d93584f762279bd07a9d096728e316b64689"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 2289d93584f762279bd07a9d096728e316b64689"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s33"]
+ok ""
+== ["prepare", "s33", "<ROOT>/s33/m", "<ROOT>/s33/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s33/rt/worker/job1/tree && git rm -q .workflow-manager/installation.json .claude/settings.json .codex/config.toml && git commit -q -m removed"]
+ok ""
+== ["sh", "cd s33/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s33/m", "s33", "<ROOT>/s33/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "24cd4610820c63a9a5726ed99352d54efef032de", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 3 path(s) outside what a checkpoint may land: ['D .claude/settings.json', 'D .codex/config.toml', 'D .workflow-manager/installation.json']"}, "intents": []}
+== ["sh", "cd s33/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "2289d93584f762279bd07a9d096728e316b64689"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 2289d93584f762279bd07a9d096728e316b64689"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s34"]
+ok ""
+== ["prepare", "s34", "<ROOT>/s34/m", "<ROOT>/s34/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s34/rt/worker/job1/tree && chmod +x src.txt && git add -A && git commit -q -m x"]
+ok ""
+== ["sh", "cd s34/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s34/m", "s34", "<ROOT>/s34/rt", "job1", {"work_item": "wi-1"}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "0a86ebbbb763a81f726efe8e6a61ab63acab9d8b", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['M src.txt']"}, "intents": []}
+== ["sh", "cd s34/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "2289d93584f762279bd07a9d096728e316b64689"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 2289d93584f762279bd07a9d096728e316b64689"
+ok "tree"
+ok ""
+== ["sh", "cp -r t s35"]
+ok ""
+== ["prepare", "s35", "<ROOT>/s35/m", "<ROOT>/s35/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true]
+ok null
+== ["sh", "cd s35/rt/worker/job1/tree && echo x > scripts/evil.py && git add -A && git commit -q -m evil"]
+ok ""
+== ["sh", "cd s35/m && cp .git/index .git/config .."]
+ok ""
+== ["land", "<ROOT>/s35/m", "s35", "<ROOT>/s35/rt", "job1", {"work_item": "wi-1", "self_review": true}]
+ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "ded18538aa3d51b026d1bf964a19959896219818", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['A scripts/evil.py']"}, "intents": []}
+== ["sh", "cd s35/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
+ok "same index"
+ok "same config"
+ok "2289d93584f762279bd07a9d096728e316b64689"
+ok "refs/heads/trunk"
+ok "refs/heads/trunk 2289d93584f762279bd07a9d096728e316b64689"
+ok "tree"
+ok ""

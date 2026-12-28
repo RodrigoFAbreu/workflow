@@ -4,6 +4,8 @@
   {"note": "its header names another item, twice", "codex": "verdict APPROVE 's/^Work item:.*/Work item: another/'\n", "calls": [["step", "repo"], ["step", "repo"]]},
   {"note": "its header names another item, once", "codex": "if [ $n = 1 ]; then verdict APPROVE 's/^Work item:.*/Work item: another/'; else verdict APPROVE; fi\n"},
   {"note": "its second verdict has another status", "codex": "if [ $n = 1 ]; then verdict APPROVE 's/^Work item:.*/Work item: another/'; else verdict REVISE; fi\n"},
+  {"note": "its first verdict asks for changes, and the second one approves", "codex": "if [ $n = 1 ]; then verdict REVISE 's/^Work item:.*/Work item: another/'; else verdict APPROVE; fi\n"},
+  {"note": "it makes a new file in the repository", "codex": "verdict APPROVE; echo made > \"$here/../repo/escaped.txt\"\n"},
   {"note": "it changes the repository", "codex": "verdict APPROVE; echo more >> \"$here/../repo/docs/feedback/plan.md\"\n"},
   {"note": "it fails", "codex": "exit 1\n", "calls": [["step", "repo"], ["step", "repo"]]},
   {"note": "it writes no verdict", "codex": "true\n"}

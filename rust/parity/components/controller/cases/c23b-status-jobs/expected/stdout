@@ -108,3 +108,64 @@ exit 0
 $ --json status
 {"active": {"jobs": [{"activity": "no worker recorded", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-a", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}, {"activity": "no worker recorded", "command": "/milestone-plan wi-1", "follow": "workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo", "job_id": "c23b-b", "liveness": null, "started_at": "2026-01-02T03:00:00Z", "status": "LAUNCHED", "target_repo": "<ROOT>/repo", "work_item_id": "wi-1"}], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 2, "recent": [{"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "job_id": "c23b-b", "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}, {"age_seconds": <AGE>, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": false, "job_id": "c23b-a", "status": "LAUNCHED", "wall_seconds": null, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
 exit 0
+== a job that is recorded while it starts
+$ --settings slow status (then sed s/c23b-a/c23b-b/ rt/jobs/c23b-a.json > rt/jobs/c23b-b.json; echo {} > slow)
+<RUNTIME>
+pinned identity: none recorded yet
+jobs: 1 recorded
+  c23b-a FINISHED /milestone-plan wi-1 (work item wi-1): wall 0 s
+handoff: none
+active: none
+runtime root: <ROOT>/rt (ladder row 1)
+exit 0
+made rt/jobs/c23b-b.json 644
+   controller_generation: 1
+   controller_runtime: {"kind": "release", "version": "1.35.1"}
+   created_at: "2026-01-02T03:00:00Z"
+   event_seq: 5
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "c23b-b"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<TAG>"
+   pre_state: {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol: {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   schema_version: 1
+   selected_action: {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "2026-01-02T03:00:00Z"
+   work_item_id: "wi-1"
+   worker_outcome: "SUCCESS"
+   worker_route: {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}
+$ rm rt/jobs/c23b-b.json
+$ --settings slow --json status (then sed s/c23b-a/c23b-b/ rt/jobs/c23b-a.json > rt/jobs/c23b-b.json; echo {} > slow)
+{"active": {"jobs": [], "runs": []}, "bindings": [], "controller": "<RUNTIME>", "handoff": null, "jobs": {"count": 1, "recent": [{"age_seconds": null, "command": "/milestone-plan wi-1", "cost_usd": null, "created_at": "2026-01-02T03:00:00Z", "finished": true, "invalid_reasons": [], "job_id": "c23b-a", "reconcile_class": null, "status": "FINISHED", "wall_seconds": 0, "work_item_id": "wi-1"}]}, "ladder_row": 1, "last_job_telemetry": null, "pinned_identity": null, "runtime_root": "<ROOT>/rt", "runtime_state": true}
+exit 0
+made rt/jobs/c23b-b.json 644
+   controller_generation: 1
+   controller_runtime: {"kind": "release", "version": "1.35.1"}
+   created_at: "2026-01-02T03:00:00Z"
+   event_seq: 5
+   expected_transition: {"from": "PLANNING", "to_any_of": []}
+   handoff_pending: false
+   human_gate_pending: null
+   job_id: "c23b-b"
+   observed_phase_before: "PLANNING"
+   ownership_tag: "<TAG>"
+   pre_state: {"governing_workflow_version": "2.2", "phase": "PLANNING", "pre_work_item_keys": ["wi-1"], "target_head": "<HEAD>", "tracked_changes": {}}
+   protocol: {"action_id": "plan.create", "decided_ns": 1, "decision": {"basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}}, "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_protocol.py": "<SCRIPT>"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+   schema_version: 1
+   selected_action: {"command": "/milestone-plan wi-1", "declined": false, "routing_role": "planner"}
+   status: "FINISHED"
+   target_repo: "<ROOT>/repo"
+   target_workflow_version: "2.12.0"
+   transition_verified: true
+   updated_at: "2026-01-02T03:00:00Z"
+   work_item_id: "wi-1"
+   worker_outcome: "SUCCESS"
+   worker_route: {"effort": "high", "harness": "claude", "model": "m", "role": "planner"}
+$ rm rt/jobs/c23b-b.json

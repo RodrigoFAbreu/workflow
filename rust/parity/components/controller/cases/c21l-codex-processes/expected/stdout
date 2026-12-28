@@ -111,6 +111,14 @@ file 600 jobs/a/events.jsonl
 process w has ended
 workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
 workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}
+== only a process with the tag runs, and the job is to be given up
+refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's 1 process(es) it owns are still running: pid <w> (sleep 300). `workflow-controller resume <ROOT>/repo` ends them (it ends a Codex worker it finds); or end them yourself (`kill <w>`) and then run `workflow-controller resume --abandon a <ROOT>/repo`.
+   job_id: "a"
+   owned_processes: [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "tag", "cmdline": "sleep 300"}]
+process w runs
+{"tokens": "old"}
+codex-home
+tree
 == another machine, given up
 refused LifecycleWorkerUnverifiableError: `resume --abandon 'a'` refused without --acknowledge-unverifiable-worker: Job a's recorded worker cannot be verified from here: the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here. Recorded context: hostname='other', machine_id='m', boot_id='b', pid_namespace='pid:[1]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon a --acknowledge-unverifiable-worker <ROOT>/repo`.
    job_id: "a"
