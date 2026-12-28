@@ -195,7 +195,7 @@ ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_u
 == ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
 ok "job1"
 ok ""
-== ["sh", "rm -r in/functional; mkdir -p in/functional/job1; ln -s <ROOT>/in in/functional/job1/tree"]
+== ["sh", "for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf in/functional && break; sleep 0.1; done; mkdir -p in/functional/job1; ln -s <ROOT>/in in/functional/job1/tree"]
 ok ""
 == ["launch", {"root": "<ROOT>/in"}]
 ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the runtime root <ROOT>/rt/functional/job1/scratch/out lies inside the tester's tree folder, where the record of verified codex builds could be written by the tester", "evidence": {"cause": "enforcement"}}}, called back 0
@@ -237,7 +237,7 @@ ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_u
 == ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
 ok "job1"
 ok ""
-== ["sh", "rm -r in/functional; mv in/verified-codex-builds.json rt; rm -r rt/functional in; mkdir -p rt/functional/job1; echo mine > rt/functional/job1/marker"]
+== ["sh", "for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf in/functional && break; sleep 0.1; done; mv in/verified-codex-builds.json rt; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional in && break; sleep 0.1; done; mkdir -p rt/functional/job1; echo mine > rt/functional/job1/marker"]
 ok ""
 == ["launch", {}]
 ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_unavailable", "message": "the sandbox <ROOT>/rt/functional/job1 already exists", "evidence": {"cause": "enforcement"}}}, called back 0
@@ -258,7 +258,7 @@ ok ended {"refused": {"class": "TesterUnavailable", "code": "functional_tester_u
 == ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true; cat fake/log 2>/dev/null || true; rm -f fake/log"]
 ok "job1"
 ok ""
-== ["sh", "cat rt/functional/job1/marker; rm -r rt/functional"]
+== ["sh", "cat rt/functional/job1/marker; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional && break; sleep 0.1; done"]
 ok "mine"
 ok ""
 == ["sh", "mv op/codex/auth.json auth"]

@@ -61,7 +61,7 @@
       {
         "launch": {
           "message": "Status: APPROVE\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n",
-          "sh": "cd rt/worker/job1/tree; git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x"
+          "sh": "cd rt/worker/job1/tree; git -c maintenance.auto=false -c gc.auto=0 -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x"
         }
       }
     ],

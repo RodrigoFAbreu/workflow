@@ -5,6 +5,11 @@ has tests of its own.
 """
 import re
 
+#: Without these, Git 2.56.1 tidies a repository in the background after a commit or a fetch, and a scene that copies,
+#: lists or removes it meets the lock file. A script that needs the tidying unsets GIT_CONFIG_COUNT.
+NO_TIDYING = {"GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "maintenance.auto", "GIT_CONFIG_VALUE_0": "false",
+              "GIT_CONFIG_KEY_1": "gc.auto", "GIT_CONFIG_VALUE_1": "0"}
+
 SHOWN = ("GIT_ALLOW_PROTOCOL", "GIT_AUTHOR_", "GIT_CEILING_DIRECTORIES", "GIT_COMMITTER_", "GIT_CONFIG_GLOBAL",
          "GIT_CONFIG_NOSYSTEM", "GIT_DIR", "GIT_INDEX_FILE", "GIT_LITERAL_PATHSPECS", "GIT_SSH_COMMAND", "GIT_TERMINAL_PROMPT",
          "GIT_WORK_TREE")

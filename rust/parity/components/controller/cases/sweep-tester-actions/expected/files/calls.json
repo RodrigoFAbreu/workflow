@@ -252,7 +252,7 @@
     ],
     [
       "sh",
-      "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\nsaid=$here/said; clone=$job/clone\ngit -C $clone -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved\nEND"
+      "cat > cbin/run <<'END'\ninit \"\\\"Bash\\\"\" claude-sonnet-5-5; window five_hour allowed 1900000000 0.25; result \"All flows ran.\" \"$thought\"\nsaid=$here/said; clone=$job/clone\ngit -C $clone -c maintenance.auto=false -c gc.auto=0 -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved\nEND"
     ],
     [
       "launch_functional",

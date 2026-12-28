@@ -239,7 +239,7 @@ def scene_of(root, common, stated):
         "workflow_version": "2.12.0", "managed": {script: {"sha256": digest}}}})
     quiet = "git -c maintenance.auto=false -c gc.auto=0"
     external.shell(root, f"git init -q -b main repo && cd repo && git add -A && {quiet} commit -q -m init"
-                         f" && git clone -q --bare . ../origin.git && git remote add origin ../origin.git")
+                         f" && git clone -q --bare . ../origin.git && git -C ../origin.git config receive.autogc false && git remote add origin ../origin.git")
     for more in (common.get("sh"), stated.get("sh")):
         if more is not None:
             external.shell(root, fill(more))

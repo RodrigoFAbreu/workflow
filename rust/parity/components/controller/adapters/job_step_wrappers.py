@@ -251,6 +251,9 @@ def run(given):
 #: A worker of Claude. It keeps its command line and its task in `work`, and then runs `work/run`, whose functions these are.
 CLAUDE = r'''#!/bin/sh
 here=${0%/*} job=${WORKFLOW_CONTROLLER_OWNERSHIP##*:}
+# A commit of a worker must not start Git's tidying, also where the Controller's clone does not say so.
+k=${GIT_CONFIG_COUNT:-0}
+export GIT_CONFIG_KEY_$k=maintenance.auto GIT_CONFIG_VALUE_$k=false GIT_CONFIG_KEY_$((k+1))=gc.auto GIT_CONFIG_VALUE_$((k+1))=0 GIT_CONFIG_COUNT=$((k+2))
 { echo "- claude in $PWD"; for arg in "$@"; do echo "[$arg]"; done; echo "tag $WORKFLOW_CONTROLLER_OWNERSHIP"; } >> "$here/log"
 say() { printf '%s\n' "$1"; }
 init() { say '{"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}'; }
