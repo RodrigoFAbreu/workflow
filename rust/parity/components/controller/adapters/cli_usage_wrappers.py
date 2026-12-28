@@ -31,6 +31,10 @@ import job_external_wrappers as external
 import job_resume_wrappers as resumed
 import notify_wrappers
 import usage_probe_wrappers as probes
+from git_settings import NO_TIDYING
+
+#: A script of the case starts the Controller without the settings of such a script.
+UNSET = f"unset {' '.join(NO_TIDYING)}"
 
 NOW = 1767323045.0
 KEY = "c23c-made-up"
@@ -56,7 +60,7 @@ class Scene(commands.Scene):
         env = self.env({})
         words = [*PROGRAM["words"], "--runtime-dir", str(self.runtime)]
         lines = [f"export {name}={shlex.quote(value)}" for name, value in env.items()]
-        text = "\n".join(["#!/bin/sh", *lines, f"exec {shlex.join(words)} \"$@\""]) + "\n"
+        text = "\n".join(["#!/bin/sh", UNSET, *lines, f"exec {shlex.join(words)} \"$@\""]) + "\n"
         shared.act(self.root, {"write": "controller", "text": text, "mode": "755"})
         if "fakes" in self.run:
             self.fakes()

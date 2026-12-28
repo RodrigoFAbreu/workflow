@@ -46,6 +46,8 @@ import sys
 import time
 from pathlib import Path
 
+from git_settings import NO_TIDYING
+
 FAILED = 97
 CONSTANTS = ("QUIET_READ_OPTIONS", "DELETED_MARKER", "LANDING_CONFIG", "LANDING_FETCH_CONFIG",
              "LANDING_REF_PREFIX", "NO_COMMIT_GRAPH")
@@ -98,7 +100,7 @@ class Scene:
 
     def git(self, folder, *args, check=True, more=None):
         # The mark lets a filter of a case tell these calls from the ones it is there to see.
-        env = {**os.environ, "GIT_OPTIONAL_LOCKS": "0", "SCENE_ITSELF": "1"}
+        env = {**os.environ, **NO_TIDYING, "GIT_OPTIONAL_LOCKS": "0", "SCENE_ITSELF": "1"}
         # One minute per stored commit, so that equal trees still give different commits.
         env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = f"{946684800 + 60 * len(self.names)} +0000"
         env.update(more or {})
@@ -146,7 +148,12 @@ class Scene:
 
     def start(self):
         self.git(".", "init", "-q", "--bare", "--initial-branch=main", "origin.git")
+        # A push starts the tidying of the receiving repository, and Git gives that side none of NO_TIDYING.
+        self.git("origin.git", "config", "receive.autogc", "false")
         self.git(".", "init", "-q", "--initial-branch=main", "repo")
+        # For the fetches and merges of the program under test, which gets none of NO_TIDYING.
+        self.git("repo", "config", "maintenance.auto", "false")
+        self.git("repo", "config", "gc.auto", "0")
         self.git("repo", "remote", "add", "origin", "../origin.git")
         # Git 2.48 and later would add `refs/remotes/origin/HEAD` on a fetch.
         self.git("repo", "config", "remote.origin.followRemoteHEAD", "never")
@@ -201,6 +208,7 @@ class Scene:
 
 SHIM = """#!{python} -I
 import runpy, sys
+sys.path.insert(0, {folder!r})
 sys.argv[1:1] = ["--shim", {control!r}]
 runpy.run_path({script!r}, run_name="__main__")
 """
@@ -270,7 +278,7 @@ def install(scene, call_spec):
     if kind == "missing":
         return
     texts = {"recorded": SHIM.format(python=sys.executable, control=str(scene.root / "control.json"),
-                                     script=str(Path(__file__).resolve())),
+                                     script=str(Path(__file__).resolve()), folder=str(Path(__file__).resolve().parent)),
              "denied": "#!/bin/sh\n", "no-shebang": "echo ran\n", "bad-interpreter": "#!/no/such/file\n"}
     target.write_text(texts[kind], "utf-8")
     target.chmod(0o644 if kind == "denied" else 0o755)
@@ -319,7 +327,7 @@ def perform(scene, spec, command, out):
     if spec.get("options"):
         out.append(f"   {json.dumps(spec['options'], ensure_ascii=False)}")
     out.append(tag.decode() + " " + readable(payload))
-    import git_settings  # the recording `git` runs this file alone
+    import git_settings  # the recording `git`, which runs this file alone, has this folder on its path (`SHIM`)
     last = None
     for line in log.read_text("utf-8").splitlines() if log.exists() else []:
         entry = json.loads(line)

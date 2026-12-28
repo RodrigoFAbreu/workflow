@@ -41,7 +41,7 @@ ok "lrwxrwxrwx rt/functional/job-1/clone/dist <ROOT>/rt/functional/job-1/writabl
 ok "lrwxrwxrwx rt/functional/job-1/clone/link src"
 ok "lrwxrwxrwx rt/functional/job-1/clone/src <ROOT>/rt/functional/job-1/writable/src"
 ok ""
-== ["sh", "cd rt/functional/job-1; cat ITEM; echo; cat TMPDIR; echo; stat -c %a \"$(cat TMPDIR)\"; cat settings.json; cat bin/gh; git config --file clone/.git/config --list; git -C origin.git for-each-ref; git -C clone status --porcelain; git -C clone log --format='%H %D'; tail -n 3 clone/.git/info/exclude; ls clone/.git/objects/info; find clone origin.git -type f -links +1"]
+== ["sh", "cd rt/functional/job-1; cat ITEM; echo; cat TMPDIR; echo; stat -c %a \"$(cat TMPDIR)\"; cat settings.json; cat bin/gh; git config --file clone/.git/config --list; git -C origin.git for-each-ref; git -C clone status --porcelain; git -C clone log --format='%H %D'; tail -n 3 clone/.git/info/exclude; ls clone/.git/objects/info; find clone origin.git -ignore_readdir_race -type f -links +1"]
 ok "item-1"
 ok "/var/tmp/wcf-<RANDOM>"
 ok "700"

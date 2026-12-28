@@ -342,6 +342,8 @@ place() {
   echo $was > was; touch ops.log
   cd m || exit 1
   git init -q --initial-branch=trunk --template= . && printf '.ai-review/\n__pycache__/\n' > .gitignore
+  # Scripts that the program under test starts commit here, without the settings of this script.
+  git config maintenance.auto false && git config gc.auto 0 || exit 1
   echo 'the plan' > $docs/PLAN.md; echo "$registry" > $docs/registry/wi-1-registry.json; echo one > src.txt
   echo '{}' > $docs/requirements/wi-1-mapping.json
   chmod 755 scripts/prepare-ai-review.sh && git add -A && git commit -q -m root && base=$(git rev-parse HEAD) || exit 1

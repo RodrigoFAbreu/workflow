@@ -164,7 +164,10 @@ fn prepare(step: &Step) -> Result<bool, BadRequest> {
     let done = match step.name {
         "git" => {
             let args = step.args.iter().map(text).collect::<Result<Vec<_>, _>>()?;
-            let done = Command::new("git").args(&args).output();
+            let done = Command::new("git")
+                .args(&args)
+                .envs(super::functional_run::NO_TIDYING)
+                .output();
             done.and_then(|done| match done.status.success() {
                 true => Ok(()),
                 false => Err(std::io::Error::other(format!("git {args:?} failed"))),

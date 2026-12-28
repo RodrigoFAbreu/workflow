@@ -357,7 +357,7 @@ ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
 ok ""
-== ["sh", "ls rt/away/job1; rm -r rt/functional rt/away"]
+== ["sh", "ls rt/away/job1; for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional rt/away && break; sleep 0.1; done"]
 ok "ITEM"
 ok "bin"
 ok "check.git"
@@ -393,7 +393,7 @@ ok "mcp list"
 ok "features list"
 ok "app-server --strict-config"
 ok ""
-== ["sh", "rm -r rt/functional rt/away"]
+== ["sh", "for n in 1 2 3 4 5 6 7 8 9 10; do rm -rf rt/functional rt/away && break; sleep 0.1; done"]
 ok ""
 == ["launch", {"on_spawn": {"sh": "echo [] > <ROOT>/rt/functional/job1/codex-home/auth.json"}}]
 ok ended {"ok": null}, called back 1
