@@ -80,6 +80,10 @@ const TESTS: &[(&str, fn())] = &[
         "a_tester_that_ends_with_an_error_gives_no_results",
         a_tester_that_ends_with_an_error_gives_no_results,
     ),
+    (
+        "the_record_names_a_release_that_changed_before_the_start",
+        the_record_names_a_release_that_changed_before_the_start,
+    ),
 ];
 
 fn main() -> ExitCode {
@@ -501,6 +505,24 @@ fn a_refused_defect_puts_the_earlier_findings_back() {
 }
 
 /// Also when it wrote valid ones before.
+fn the_record_names_a_release_that_changed_before_the_start() {
+    let scene = Scene::new();
+    let mut flow: serde_json::Value =
+        serde_json::from_slice(&fs::read(scene.path("flow.json")).unwrap()).unwrap();
+    for answer in flow["next-action"].as_array_mut().unwrap() {
+        answer["sh"] = json!("echo '# another' >> repo/scripts/workflow_protocol.py");
+    }
+    fs::write(scene.path("flow.json"), flow.to_string()).unwrap();
+    let ended = scene.run(&Interrupts::never()).0;
+    assert!(ended.is_err(), "{ended:?}");
+    let record = scene.json("rt/jobs/c21k-stopped.json");
+    assert_eq!(text(&record, &["status"]), STATUS_FAILED);
+    let message = text(&record, &["reconciliation_evidence", "message"]);
+    let told = "are not the ones this operation is bound to (scripts/workflow_protocol.py)";
+    assert!(message.contains(told), "{message}");
+    assert!(record.get("worker_process").is_none());
+}
+
 fn a_tester_that_ends_with_an_error_gives_no_results() {
     let scene = Scene::new();
     let run = scene.path("cbin/run");

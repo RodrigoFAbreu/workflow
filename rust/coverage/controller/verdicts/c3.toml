@@ -27,7 +27,14 @@ evidence = ["rust/parity/components/controller/cases/c3-static-version", "rust/p
 ["test_version_authority.py::TagVersionTest"]
 verdict = "mirrored"
 reason = "The highest reachable release tag of either kind, the ignored names, an unborn HEAD, the refusals, no git, a foreign GIT_DIR, and the version of a local build."
-evidence = ["rust/parity/components/controller/cases/c3-tag-version", "rust/parity/components/controller/cases/c3-tag-version-roots", "rust/parity/components/controller/cases/c3-tag-version-git-env", "rust/parity/components/controller/cases/c3-git-missing", "rust/parity/components/controller/cases/c3-resolve-untracked"]
+evidence = [
+    "rust/parity/components/controller/cases/c3-tag-version",
+    "rust/parity/components/controller/cases/c3-tag-version-roots",
+    "rust/parity/components/controller/cases/c3-tag-version-git-env",
+    "rust/parity/components/controller/cases/c3-git-missing",
+    "rust/parity/components/controller/cases/c3-resolve-untracked",
+    "rust/crates/workflow-controller/tests/evidence.rs",
+]
 
 ["test_version_authority.py::HandoffVersionTest"]
 verdict = "mirrored"

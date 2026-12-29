@@ -1082,3 +1082,22 @@ fn without_the_folder_the_plain_abandon_is_named() {
         assert_eq!(scene.command(1).0, O, "{kind}");
     }
 }
+
+#[test]
+fn without_the_folder_a_group_that_cannot_be_judged_needs_the_word_of_the_operator() {
+    let _alone = alone();
+    let mut scene = Scene::new("worker");
+    scene.write(&bare(ALL, "gone, with a group"));
+    fs::rename(scene.path("repo"), scene.path("moved")).unwrap();
+    let _limit = Limit::start("a group without the folder".to_owned());
+    let (result, text) = scene.command(1);
+    assert_eq!(result, R);
+    let root = scene.path("repo");
+    let told = format!(
+        "run `workflow-controller resume --abandon a {}`",
+        root.display()
+    );
+    assert!(text.contains(&told), "{text}");
+    assert_eq!(scene.command(2).0, O);
+    assert!(scene.foreign.iter().all(|pid| runs(*pid)));
+}

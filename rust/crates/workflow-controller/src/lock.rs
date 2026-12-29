@@ -653,6 +653,15 @@ mod tests {
             "could not be taken: the directory was replaced 5 times while it was being locked";
         assert!(error.message.ends_with(expected), "{}", error.message);
         assert_eq!(error.evidence[1], ("operation".to_owned(), text("stat")));
+        // It is gone when the lock is held.
+        let remove = |file: &File| {
+            std::fs::rename(&git_dir, dir.0.join("gone")).unwrap();
+            file.try_lock()
+        };
+        let Err(Raised::Refusal(error)) = acquire_with(&dir.0, remove) else {
+            panic!("no refusal");
+        };
+        assert_eq!(error.kind, ErrorKind::LifecycleLockError);
     }
 
     #[test]

@@ -171,16 +171,23 @@ fn a_command_on_a_repository_starts_none_of_its_programs() {
 #[test]
 fn a_deleted_working_folder_is_no_repository() {
     let scene = Scene::new();
-    let script =
-        "/usr/bin/mkdir gone && cd gone && /usr/bin/rmdir ../gone && \"$@\" 2>&1; echo \"exit $?\"";
+    // The repository that the caller's variable names is not told either: nobody can say whether it is the target.
+    let script = format!(
+        "export GIT_DIR='{}'; /usr/bin/mkdir gone && cd gone && /usr/bin/rmdir ../gone && \"$@\" 2>&1; \
+         echo \"exit $?\"",
+        scene.at("main/.git").display()
+    );
     for (args, place) in [
         (&["inspect", "."][..], "."),
+        (&["explain", "."], "."),
+        (&["run", ".."], ".."),
         (&["resume", "."], "."),
         (&["follow"], "."),
+        (&["telemetry", "."], "."),
         (&["step", "../sub"], "../sub"),
     ] {
         let mut command = Command::new("/bin/sh");
-        command.args(["-c", script, "sh", PROGRAM]);
+        command.args(["-c", &script, "sh", PROGRAM]);
         command.arg("--runtime-dir").arg(scene.at("rt")).args(args);
         let (ran, said) = scene.run("main", &["main/tools", "host"], command);
         assert_eq!(ran, [""; 0], "{args:?}: {said}");

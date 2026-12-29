@@ -293,6 +293,9 @@ _TARGET_REPO_LINES = {
         '("scripts/workflow_protocol.py", PROTOCOL),',
         '("scripts/workflow_state.py", "STATE = 1\\n"),',
     ),
+    'crates/workflow-controller/tests/job_functional.rs': (
+        'answer["sh"] = json!("echo \'# another\' >> repo/scripts/workflow_protocol.py");',
+    ),
     'crates/workflow-controller/tests/protocol.rs': (
         'const STATE: &str = "scripts/workflow_state.py";',
         'assert_eq!(keys, ["scripts/a.py", "scripts/b.py", "scripts/workflow"]);',

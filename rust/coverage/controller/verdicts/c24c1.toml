@@ -568,6 +568,8 @@ evidence = [
     "rust/parity/components/controller/cases/c21a-resolution-release",
     "rust/parity/components/controller/cases/c21m-step-not-started",
     "rust/parity/components/controller/cases/c24c1-release-moves",
+    "rust/crates/workflow-controller/tests/managed_repo.rs",
+    "rust/crates/workflow-controller/tests/cli_search.rs",
 ]
 
 ["test_protocol_job.py::IdentityRecheckTest"]
@@ -611,6 +613,7 @@ evidence = [
     "rust/parity/components/controller/cases/c21k-applies",
     "rust/parity/components/controller/cases/c23d-functional",
     "rust/parity/components/controller/cases/c21m-step-functional",
+    "rust/crates/workflow-controller/tests/job_functional.rs",
 ]
 
 ["test_protocol_job.py::OutcomesFailureTest"]
@@ -783,6 +786,9 @@ evidence = [
     "rust/parity/components/controller/cases/c21l-abandon-refused",
     "rust/parity/components/controller/cases/c17d-verdicts",
     "rust/parity/components/controller/cases/c21f-pending-records",
+    "rust/crates/workflow-controller/tests/job_resume.rs",
+    "rust/crates/workflow-controller/tests/job_processes.rs",
+    "rust/crates/workflow-controller/tests/job_functional.rs",
 ]
 
 ["test_review_job.py::RoundPromptWiringTest"]

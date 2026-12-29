@@ -69,6 +69,7 @@ evidence = [
     "rust/parity/components/controller/cases/c21f-supervise-worker",
     "rust/parity/components/controller/cases/c21f-supervise-lock",
     "rust/parity/components/controller/cases/c21f-figures",
+    "rust/crates/workflow-controller/src/job/figures.rs",
 ]
 
 ["test_usage_record_job.py::ReattachRecordTest"]
@@ -77,6 +78,7 @@ reason = "the usage record of a job that was followed again, and both failures w
 evidence = [
     "rust/parity/components/controller/cases/c21f-supervise-worker",
     "rust/parity/components/controller/cases/c21f-figures",
+    "rust/crates/workflow-controller/src/job/figures.rs",
 ]
 
 ["test_usage_gate.py::ReattachAccountingTest"]

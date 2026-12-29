@@ -184,5 +184,10 @@ mod tests {
         let events = found.unwrap();
         assert_eq!(events.len(), 1);
         assert_eq!(events[0].get("event"), Some(&string("beside")));
+        // Nor is the number of a stream opened.
+        let streams = Value::Dict(vec![("stdout_path".to_owned(), Value::int(number))]);
+        let none = Value::Dict(vec![]);
+        let block = telemetry_block(&none, &streams, &Value::None, Ran::Before);
+        assert_eq!(block.get("failed"), Some(&Value::Bool(true)));
     }
 }

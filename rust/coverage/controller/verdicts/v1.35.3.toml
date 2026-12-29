@@ -1,0 +1,67 @@
+# The test classes that are new in v1.35.3.
+
+# test_git_is_not_taken_from_the_folder_that_the_command_names | a_git_of_the_folder_itself_is_not_asked
+# test_a_working_folder_that_is_gone | a_deleted_working_folder_is_no_repository
+["test_host_programs.py::NoRepositoryFoundTest"]
+verdict = "mirrored"
+reason = "a Git of the named folder is not asked, and a working folder that is gone is told as such, with exit 20"
+evidence = ["rust/crates/workflow-controller/tests/cli_search.rs"]
+
+# test_no_program_starts_when_the_working_folder_is_gone | a_deleted_working_folder_is_no_repository
+# test_the_version_of_the_checkout_is_read_with_a_git_outside_the_target | none
+["test_host_programs.py::SourceCheckoutTest"]
+verdict = "mirrored"
+reason = "no program starts when the working folder is gone; the version of a source checkout has no counterpart, because the shipped program has the version of its build (D-032)"
+evidence = ["rust/crates/workflow-controller/tests/cli_search.rs"]
+
+["test_job_codex_apply.py::GenerationRecordAtTest"]
+verdict = "mirrored"
+reason = "both tests: an id with characters of a pattern is found by its exact text under each grep.patternType, and a revision is no option"
+evidence = ["rust/crates/workflow-controller/src/job/carry_handover.rs"]
+
+# test_review, test_tester, test_codex_worker, test_claude_worker | the_processes_of_a_*, with the same cells
+# test_no_step_starts_a_second_worker_beside_a_member_of_the_first_ones_group | c21f-pending-activity: each open
+#   record refuses the next step
+# test_a_number_that_got_a_signal_is_forgotten_with_its_process | the same name in worker/liveness.rs
+# test_a_process_that_no_signal_ends_is_refused_with_what_a_person_can_do | in parts:
+#   shown: the refusal and its text for processes that do not end (c21g-end-group-stuck) and for one that gets no
+#     signal (no_number_of_another_namespace_gets_a_signal in worker_children.rs)
+#   not shown: a signal that the system refuses (EPERM) in the program's own call, and the way on from there: the
+#     flag is refused too, and `resume` closes the record when the process has ended
+# the other three | the same names in job_processes.rs
+["test_job_processes.py::TableTest"]
+verdict = "mirrored"
+reason = "the whole table for each kind of job, with real processes: what each command ends, closes and refuses; not complete: no test makes the system refuse a signal, and the refusal is shown only for processes that do not end or that get no signal"
+evidence = [
+    "rust/crates/workflow-controller/tests/job_processes.rs",
+    "rust/crates/workflow-controller/src/worker/liveness.rs",
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+    "rust/parity/components/controller/cases/c21f-pending-activity",
+    "rust/parity/components/controller/cases/c21g-end-group-stuck",
+]
+
+["test_lock.py::ReplacedGitDirectoryTest"]
+verdict = "mirrored"
+reason = "a_lock_on_a_directory_that_was_replaced_does_not_count: the lock is on the directory that is there, and one that keeps being replaced is refused"
+evidence = ["rust/crates/workflow-controller/src/lock.rs"]
+
+["test_observe.py::NameTest"]
+verdict = "mirrored"
+reason = "an id that is a path reads no record, and the notices of a run with such an id are in no log of a run"
+evidence = [
+    "rust/crates/workflow-controller/src/observe/records.rs",
+    "rust/crates/workflow-controller/tests/job_notices.rs",
+]
+
+["test_resume.py::AnchorWithoutAStartTimeTest"]
+verdict = "mirrored"
+reason = "an_abandon_ends_no_anchor_by_its_number_alone: refused without the operator's word, and with it the other process still runs"
+evidence = ["rust/crates/workflow-controller/tests/job_resume.rs"]
+
+["test_worker.py::ProcessNameTest"]
+verdict = "mirrored"
+reason = "a stat line whose name has a parenthesis and is not UTF-8, for the worker and for the anchor"
+evidence = [
+    "rust/crates/workflow-controller/src/worker/identity.rs",
+    "rust/crates/workflow-controller/tests/anchor.rs",
+]

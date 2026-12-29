@@ -68,12 +68,18 @@ fn complete(target: &Target, is_committed: bool) {
 
 /// Only a text names the folder of a run.
 #[test]
-fn the_outcome_for_a_run_id_that_is_a_number_is_in_the_log_of_no_run() {
+fn the_outcome_for_a_run_id_that_names_no_run_is_in_the_log_of_no_run() {
     let _turn = TURN.lock().unwrap_or_else(PoisonError::into_inner);
+    for id in ["5", r#""../jobs/plain""#] {
+        outcome_in_the_log_of_no_run(id);
+    }
+}
+
+fn outcome_in_the_log_of_no_run(id: &str) {
     let (target, hub) = (Target::new(), Hub::new());
     let runtime = target.dir.join("runtime");
     let record = format!(
-        r#"{{"job_id": "job-1", "run_id": 5, "status": "FINISHED", "work_item_id": "wi-1",
+        r#"{{"job_id": "job-1", "run_id": {id}, "status": "FINISHED", "work_item_id": "wi-1",
             "selected_action": {{"command": "/satisfy-gate wi-1"}}, "target_repo": "{}",
             "observed_phase_before": "A", "observed_phase_after": "B"}}"#,
         target.text()
@@ -83,7 +89,7 @@ fn the_outcome_for_a_run_id_that_is_a_number_is_in_the_log_of_no_run() {
         job::notify_job_record(&record, Some("run-1"))
     });
     assert!(!seen.is_empty());
-    assert!(!runtime.join("runs/5").exists());
+    assert!(!runtime.join("runs/5").exists() && !runtime.join("jobs/plain").exists());
     let log = fs::read_to_string(runtime.join("notifications.jsonl")).unwrap();
     let is_told = |seen: &Seen| log.contains(&seen.headers["idempotency-key"]);
     assert!(seen.iter().all(is_told), "{log}");
