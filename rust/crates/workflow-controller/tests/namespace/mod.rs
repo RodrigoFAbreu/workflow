@@ -220,8 +220,10 @@ pub fn given_number() -> Option<i32> {
 const GIVEN_NUMBER: &str = "WC_TEST_NUMBER";
 
 /// Run the test `name` once more, in a PID namespace inside this one that keeps this `/proc`.
-/// There [`given_number`] is the number that `child` has here.
+/// There [`given_number`] is the number that `child` has here, once that runs its `sleep`.
 pub fn inside(name: &str, child: &Child) {
+    let read = |name| fs::read(format!("/proc/{}/{name}", id(child))).unwrap();
+    until(|| read("comm").starts_with(b"sleep") && !read("environ").is_empty());
     let mut command = Command::new("unshare");
     command.args(["--pid", "--fork", "--kill-child"]).arg(exe());
     command.args(["inside", name]);

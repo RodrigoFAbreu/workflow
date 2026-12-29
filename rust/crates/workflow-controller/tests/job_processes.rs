@@ -18,7 +18,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
 use own_home::OwnHome;
-use processes::{is_zombie, stat, wait_until, Proc};
+use processes::{has_started, is_zombie, stat, wait_until, Proc};
 use scratch_repo::Folder;
 use serde_json::{json, Value as Json};
 use workflow_controller::errors::ErrorKind;
@@ -471,10 +471,8 @@ impl Scene {
         let is_gone = state.starts_with("gone");
         let is_hidden = state.contains("unreadable");
         let tag = self.record["ownership_tag"].as_str().unwrap().to_owned();
-        let mark = match is_hidden || state.contains("marked") {
-            true => format!("{OWNERSHIP_VAR}={tag} "),
-            false => String::new(),
-        };
+        let mark = (is_hidden || state.contains("marked")).then_some(tag.as_str());
+        let set = mark.map_or(String::new(), |tag| format!("{OWNERSHIP_VAR}={tag} "));
         let kind = if is_hidden { "unreadable" } else { "readable" };
         let then = if is_gone {
             "exec true"
@@ -483,18 +481,19 @@ impl Scene {
         };
         let member = self.path("member.py");
         fs::write(&member, MEMBER).unwrap();
-        let script = format!("{mark}python3 -B '{}' {kind} & {then}", member.display());
+        let script = format!("{set}python3 -B '{}' {kind} & {then}", member.display());
         let group = self.start(&script, false);
         if is_gone {
             self.started.last_mut().unwrap().0.wait().unwrap();
+        } else {
+            wait_until("the leader runs", || has_started(group, "sleep", None));
         }
         let member = member_of(group);
         wait_until("the member is ready", || {
-            let environ = fs::read(format!("/proc/{member}/environ"));
-            let is_python = fs::read_to_string(format!("/proc/{member}/comm"))
-                .unwrap()
-                .starts_with("python");
-            is_python && environ.map_or(is_hidden, |found| !is_hidden && !found.is_empty())
+            if is_hidden {
+                return runs(member) && fs::read(format!("/proc/{member}/environ")).is_err();
+            }
+            has_started(member, "python", mark)
         });
         (group, member)
     }
@@ -520,6 +519,14 @@ impl Scene {
         pid
     }
 
+    /// A process that runs its last program, and has the job's mark or none.
+    fn start_sleep(&mut self, is_marked: bool) -> i32 {
+        let pid = self.start("exec sleep 60", is_marked);
+        let mark = self.record["ownership_tag"].as_str().filter(|_| is_marked);
+        wait_until("the process runs", || has_started(pid, "sleep", mark));
+        pid
+    }
+
     fn block(pid: i32) -> Json {
         let process = capture_worker_process(Path::new("/proc"), pid).to_dict();
         serde_json::from_str(&dumps(&process).unwrap()).unwrap()
@@ -527,7 +534,6 @@ impl Scene {
 
     /// The block of a recorded process in `state`.
     fn recorded(&mut self, state: &str, is_anchor: bool) -> Json {
-        const SLEEP: &str = "exec sleep 60";
         let mut nobody = Self::block(std::process::id().try_into().unwrap());
         nobody["start_ticks"] = json!(1);
         let mut number = |pid: i32| {
@@ -545,7 +551,7 @@ impl Scene {
                 return block;
             }
             "gone, with a zombie in its group" => {
-                let group = self.start(SLEEP, false);
+                let group = self.start_sleep(false);
                 let mut member = Command::new("true");
                 let member = Proc(member.process_group(group).spawn().unwrap());
                 wait_until("a zombie", || is_zombie(member.pid()));
@@ -582,7 +588,7 @@ impl Scene {
                 return block;
             }
             state if state.starts_with("runs") || state == "a foreign /proc" => {
-                let pid = self.start(SLEEP, false);
+                let pid = self.start_sleep(false);
                 let mut block = Self::block(pid);
                 match state {
                     "a foreign /proc" => {
@@ -599,14 +605,16 @@ impl Scene {
                 let group = self.start("sleep 60 & exec sleep 0.2", false);
                 let mut block = Self::block(group);
                 wait_until("the end of the leader", || is_zombie(group));
-                self.own.push(member_of(group));
+                let member = member_of(group);
+                wait_until("the member runs", || has_started(member, "sleep", None));
+                self.own.push(member);
                 self.leaders.push(group);
                 self.set_other_number(state, &mut block);
                 return block;
             }
             _ => {}
         }
-        let pid = self.start(SLEEP, false);
+        let pid = self.start_sleep(false);
         self.foreign.push(pid);
         let mut block = Self::block(pid);
         let other = json!("00000000-0000-0000-0000-000000000000");
@@ -636,7 +644,7 @@ impl Scene {
             block["pgid"] = Json::Null;
         }
         if state.contains("another pgid") {
-            let other = self.start("exec sleep 60", false);
+            let other = self.start_sleep(false);
             self.foreign.push(other);
             block["pgid"] = json!(other);
         }
@@ -682,7 +690,7 @@ impl Scene {
         record["worker_process"] = self.recorded(cell.worker, false);
         let mut named = json!([]);
         if cell.others != "none" {
-            let pid = self.start("exec sleep 60", cell.others == "marked");
+            let pid = self.start_sleep(cell.others == "marked");
             let is_doubtful = ["boot", "namespace"]
                 .iter()
                 .any(|word| cell.worker.contains(word))

@@ -21,7 +21,7 @@ use workflow_controller::worker::{capture_worker_process, OWNERSHIP_VAR};
 use workflow_core::clock::SystemClock;
 use workflow_platform::process::Interrupts;
 
-use processes::{is_zombie, start, stat, wait_until, Proc, Scratch};
+use processes::{has_started, is_zombie, start, stat, wait_until, Proc, Scratch};
 
 const START: &str = concat!(
     r#"{"type":"system","subtype":"init","cwd":"/r","model":"fake","tools":[],"session_id":"s"}"#,
@@ -395,6 +395,10 @@ fn the_refusal_of_the_lifecycle_lock_names_what_an_ended_worker_left() {
         process["pid"] = json!(leader.id());
         let said = leader.wait_with_output().unwrap().stdout;
         let child = String::from_utf8(said).unwrap().trim().to_owned();
+        let mark = is_marked.then_some(id);
+        wait_until("the child runs", || {
+            has_started(child.parse().unwrap(), "sleep", mark)
+        });
         let record = json!({
             "schema_version": 1, "job_id": id, "ownership_tag": id, "status": "LAUNCHED",
             "target_repo": repo, "worker_process": process,

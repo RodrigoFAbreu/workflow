@@ -449,8 +449,11 @@ impl Orphans {
         };
         let worker = tagged(Command::new("sleep").arg("60").process_group(0));
         let child = tagged(Command::new("setsid").args(["sleep", "60"]));
-        processes::wait_until("the session of the child", || {
-            stat(child.pid()).is_some_and(|(_, group, _)| group == child.pid())
+        let mark = record["ownership_tag"].as_str();
+        processes::wait_until("the processes run", || {
+            [worker.pid(), child.pid()]
+                .iter()
+                .all(|pid| processes::has_started(*pid, "sleep", mark))
         });
         let process = capture_worker_process(Path::new("/proc"), worker.pid()).to_dict();
         record["worker_process"] = serde_json::from_str(&dumps(&process).unwrap()).unwrap();
