@@ -237,7 +237,11 @@ class IsolationTest(RepositoryTest):
     def test_a_change_in_alpha_selects_only_alpha(self):
         repo = self.repo
         repo.component("beta", ["beta-crate"])
+        repo.ensure("alpha")
         base = repo.commit("add beta")
+        everything, partly = (True, ["alpha-1", "alpha-2"]), {
+            "defects/base.toml": (False, []), "component.json": (False, []),  # only a line break: the same content
+            "tools/gen.py": (False, []), "fixtures/side.py": (False, ["alpha-1", "alpha-2"])}
         fields = {"adapters/new.py": "adapters_and_wrappers", "normalizers.py": "parity_and_normalizers",
                   "defects/base.toml": "defects", "oracle.json": "harness_and_gate",
                   "component.json": "harness_and_gate", "tools/gen.py": "harness_and_gate",
@@ -248,6 +252,7 @@ class IsolationTest(RepositoryTest):
                 if path == "oracle.json":
                     repo.wheel("alpha", "def greet(who):\n    return 'other'\n")
                     repo.commit("repin")
+                    repo.ensure("alpha")
                 else:
                     text = (repo.harness / "components/alpha" / path)
                     repo.change(f"rust/parity/components/alpha/{path}",
@@ -256,7 +261,7 @@ class IsolationTest(RepositoryTest):
                 changed = {(name, key) for name in after for key in after[name] if after[name][key] != before[name][key]}
                 self.assertEqual(changed, {("alpha", field)} | (
                     {("alpha", "oracle_scripts")} if path == "oracle.json" else set()))
-                self.assertEqual(repo.selected(base, "alpha"), (True, ["alpha-1", "alpha-2"]))
+                self.assertEqual(repo.selected(base, "alpha"), partly.get(path, everything))
                 self.assertEqual(repo.selected(base, "workflow"), (False, []))
                 self.assertEqual(repo.selected(base, "beta"), (False, []))
                 base = repo.head()

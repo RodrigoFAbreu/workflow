@@ -48,6 +48,7 @@ import unicodedata
 from pathlib import Path
 from statistics import median
 
+import component_uses
 import components
 import fingerprint
 import oracle
@@ -2544,42 +2545,71 @@ def _case_directory(path, cases_rel, head_dirs, base_dirs):
     return parent
 
 
-def select_component_changed(paths, cases_rel, head_dirs, base_dirs, stamps=None, known=()):
-    """`select_changed` for a component other than the Workflow: its own case files select their
-    cases, a changed manifest the cases of its changed stamps, and anything else in its folder
-    every case (README.md and test_*.py: none). `known` names the component folders: a path in
-    another one, or one the Workflow owns, selects nothing. Any other file of the harness
-    directory (but its README.md and test_*.py) and `components.CI_INPUTS` select every case."""
+def select_component_changed(paths, cases_rel, head_dirs, base_dirs, stamps=None, known=(), defects=None,
+                             helpers=None, inert=()):
+    """`select_changed` for a component other than the Workflow. Within its folder the rules are
+    the same, and `helpers` maps every changed file of `component_uses.FOLDERS` to (cases, why)
+    from `helper_selection`, and may map a changed file of a case to the cases that read it as
+    well; a helper it lacks, or maps to (None, why), affects every case, as does any other file of
+    the folder except `README.md`, `test_*.py` and the paths in `inert`. `known` names the component
+    folders: a path in another one, or one the Workflow owns, selects nothing. Any other file of the
+    harness directory (but its README.md and test_*.py) and `components.CI_INPUTS` select every case."""
     folder = cases_rel.rsplit("/", 1)[0] + "/"
     harness = folder[:-1].rsplit("/", 2)[0] + "/"
-    case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
-    every, ids, from_stamps = [], set(), set()
+    shared, own = [], []
     for path in paths:
-        inside = path.startswith(folder)
-        rest = path[len(folder if inside else harness):]
-        if path in components.CI_INPUTS:
-            every.append(path)
-        elif path.startswith(cases_rel + "/"):
-            parent = _case_directory(path, cases_rel, head_dirs, base_dirs)
-            if parent == cases_rel:
-                every.append(path)
-            elif parent in head_dirs:
-                ids.add(case_of[parent])
-        elif inside and rest == "recording-env.json" and stamps is not None:
-            from_stamps = stamps & set(case_of.values())
-        elif path.startswith(harness) and rest != "README.md" and not HARNESS_INERT_RX.fullmatch(rest):
-            if inside or components.path_owner(path, known, harness) is None:
-                every.append(path)
-    if every:
-        return True, ["%s changes what every case runs" % p for p in every], sorted(case_of.values())
-    reasons = ["%d case(s) whose own files changed" % len(ids)]
-    if from_stamps:
-        reasons.append("%d case(s) with changed recording stamps" % len(from_stamps))
-    return False, reasons, sorted(ids | from_stamps)
+        if path in inert:
+            continue
+        if path.startswith(folder) or path in components.CI_INPUTS:
+            own.append(path)
+        elif path.startswith(harness) and components.path_owner(path, known, harness) is None:
+            rest = path[len(harness):]
+            if rest != "README.md" and not HARNESS_INERT_RX.fullmatch(rest):
+                shared.append(path)
+    every, reasons, ids = select_changed(own, cases_rel, head_dirs, base_dirs, defects, helpers, stamps,
+                                         helper_folders=component_uses.FOLDERS)
+    if not shared:
+        return every, reasons, ids
+    return (True, ["%s changes what every case runs" % p for p in shared] + (reasons if every else []),
+            sorted(d.rsplit("/", 1)[-1] for d in head_dirs))
+
+
+def helper_selection(path, base_src, head_src, uses, shadowed):
+    """(cases, why): the cases that a change to `path`, a helper file of a component, can affect;
+    None for every case. `base_src` and `head_src` are its bytes at each side (None: absent) and
+    `uses` is the component's `component_uses.Uses` at the head.
+
+    A deleted file affects every case, as does an importable module with the name of a standard
+    library module or of one of `shadowed`, and an adapter or a fixture that no case uses. When a
+    module of `adapters/` only appends (`appended_names`), those of its cases that run nothing but
+    another name of it are left out, except one canary."""
+    if head_src is None:
+        return None, "a deleted file"
+    name = path.rsplit("/", 1)[-1]
+    if name.endswith(".py") and not path.startswith("tools/"):
+        for module in path[:-3].split("/")[1:]:
+            if module in sys.stdlib_module_names or module in shadowed:
+                return None, "a module that shadows %s" % module
+    users = uses.users(path)
+    if not users:
+        if path.startswith("tools/"):
+            return users, "a tool that no case runs"
+        return None, "no case names it"
+    if base_src is None or not (path.startswith("adapters/") and path.endswith(".py")):
+        return users, "every case that uses it"
+    try:
+        appended, why = appended_names(base_src.decode("utf-8"), head_src.decode("utf-8"), name[:-3])
+    except UnicodeDecodeError:
+        return None, "not UTF-8"
+    if appended is None:
+        return users, "every case that uses it: %s" % why
+    calls = {case: called for case, called in uses.only_calling(path).items() if case in users}
+    unaffected = {case for case, called in calls.items() if called not in appended}
+    return users - unaffected | ({min(unaffected)} if unaffected else set()), "%s, plus a canary case" % why
 
 
 def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None, stamps=None, step_cases=None,
-                   known=()):
+                   known=(), helper_folders=("adapters/",)):
     """The cases `both` must run for a change to `paths` (repository-relative):
     (every, reasons, ids). `every` is True when a path the live Python side or the
     harness reads changed; otherwise `ids` are the cases whose directory holds a
@@ -2593,7 +2623,8 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     `step_cases` is the set of ids of the cases whose Python argv names the reference steps
     (`_step_cases_at`): a path under `tools/steps/` selects them, and every case when it is None.
     `known` names the other components' folders (`components.known_at`): a path inside one selects
-    nothing, any other path under components/ every case."""
+    nothing, any other path under components/ every case.
+    `helper_folders` are the folders whose files `adapters` speaks for."""
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
     defects_rel, defects_dir, register_done = harness + "defects.toml", harness + "defects/", False
     adapters = adapters or {}
@@ -2601,6 +2632,7 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     from_steps = []
     case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
     from_stamps = set()
+    helpers = tuple(harness + folder for folder in helper_folders)
     for path in paths:
         if any(path.startswith(k) if k.endswith("/") else path == k for k in EVERY_CASE_INPUTS):
             every.append(path)
@@ -2612,6 +2644,11 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
             elif parent == cases_rel:
                 every.append(path)  # not a case's file: a helper the cases share (_sio/), .gitignore
             # else: a file of a case the change deletes: nothing to run
+            if path in adapters:  # other cases read it too
+                if adapters[path][0] is None:
+                    every.append("%s (%s)" % (path, adapters[path][1]))
+                else:
+                    from_adapters[path] = (adapters[path][0] & set(case_of.values()), adapters[path][1])
             continue
         if harness and path.startswith(harness + components.FOLDER + "/"):
             if components.path_owner(path, known, harness) is None:
@@ -2627,10 +2664,10 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
                 by_entry.extend(changed[1])
                 register_done = True
             continue
-        if path.startswith(harness + "adapters/") and (adapters.get(path) or (None,))[0] is not None:
+        if path.startswith(helpers) and (adapters.get(path) or (None,))[0] is not None:
             from_adapters[path] = (adapters[path][0] & set(case_of.values()), adapters[path][1])
             continue
-        if path.startswith(harness + "adapters/"):
+        if path.startswith(helpers):
             every.append("%s (%s)" % (path, (adapters.get(path) or (None, "unknown"))[1]))
             continue
         if path == harness + "recording-env.json" and stamps is not None:
@@ -2656,7 +2693,8 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
         reasons.append("%d case(s) listed by the changed defect register entries %s" % (
             len(from_defects), ", ".join(map(str, by_entry))))
     for path, (chosen, why) in sorted(from_adapters.items()):
-        reasons.append("%d function case(s) for %s (%s)" % (len(chosen), path, why))
+        reasons.append("%d %scase(s) for %s (%s)" % (
+            len(chosen), "function " if helper_folders == ("adapters/",) else "", path, why))
     if from_steps:
         reasons.append("%d step case(s) run the reference steps changed in %s" % (
             len(step_cases & set(case_of.values())), ", ".join(from_steps)))
@@ -2705,6 +2743,51 @@ def _changed_stamps_at(repo, base, head, harness, paths):
     return changed_stamps(_text_at(repo, base, manifest), _text_at(repo, head, manifest))
 
 
+def _same_but_shards(base, head):
+    """Whether two texts of a component.json differ in nothing but the number of shards."""
+    try:
+        sides = [json.loads(text) for text in (base, head)]
+    except (TypeError, ValueError):
+        return False
+    if not all(isinstance(side, dict) and type(side.get("shards")) is int for side in sides):
+        return False
+    return {**sides[0], "shards": 0} == {**sides[1], "shards": 0}
+
+
+def _bytes_at(repo, rev, path):
+    return _git_out(repo, "show", "%s:%s" % (rev, path)) if _exists_at(repo, rev, path) else None
+
+
+def _helper_selections(repo, base, head, component, harness, paths, base_dirs):
+    """{path: (cases, why)} for `select_component_changed`: every changed helper of the component,
+    and every changed case file that a helper may read for another case."""
+    changed = [p for p in paths if p.startswith(tuple(harness + f for f in component_uses.FOLDERS))]
+    of_cases = [p for p in paths if p.startswith(harness + "cases/")]
+    if not changed and not of_cases:
+        return {}
+    if harness + "oracle.json" in paths:
+        return {}  # every case runs, and the pin at the head may not be the one on this machine
+    try:
+        uses = component_uses.read(repo, head, harness, {d.rsplit("/", 1)[-1] for d in base_dirs})
+    except component_uses.Unreadable as exc:
+        return {p: (None, str(exc)) for p in changed + of_cases}
+    chosen = {}
+    if changed:
+        modules = any(p.endswith(".py") and not p.startswith(harness + "tools/") for p in changed)
+        shadowed = {entry.name.split(".")[0] for entry in python_tree(component).iterdir()} if modules else ()
+        for p in changed:
+            chosen[p] = helper_selection(p[len(harness):], _bytes_at(repo, base, p), _bytes_at(repo, head, p),
+                                         uses, shadowed)
+    readers = {}
+    for p in of_cases:
+        for part in p[len(harness + "cases/"):].split("/")[:-1]:
+            if part not in readers:
+                readers[part] = uses.readers(part)
+            if readers[part]:
+                chosen[p] = (readers[part], "a helper names the case %s" % part)
+    return chosen
+
+
 def changed_cases(target, base, head):
     """(every, reasons, ids, corpus size): `select_changed` for the change from the
     revision `base` to `head` of the git work tree holding the cases directory
@@ -2722,13 +2805,18 @@ def changed_cases(target, base, head):
             known = components.known_at(repo, (base, head), shared)
         except ValueError as exc:
             raise HarnessError(str(exc)) from exc
-    if not component.is_workflow:
-        every, reasons, ids = select_component_changed(
-            paths, cases_rel, head_dirs, base_dirs, _changed_stamps_at(repo, base, head, harness, paths), known)
-        return every, reasons, ids, len(head_dirs)
     defects = None
     if any(p == harness + "defects.toml" or p.startswith(harness + "defects/") for p in paths):
         defects = (_register_at(repo, base, harness), _register_at(repo, head, harness))
+    if not component.is_workflow:
+        spec, inert = harness + components.SPEC, ()
+        if spec in paths and _same_but_shards(_text_at(repo, base, spec), _text_at(repo, head, spec)):
+            inert = (spec,)
+        every, reasons, ids = select_component_changed(
+            paths, cases_rel, head_dirs, base_dirs, _changed_stamps_at(repo, base, head, harness, paths), known,
+            None if any(p.startswith(harness + "defects/") and not _exists_at(repo, head, p) for p in paths)
+            else defects, _helper_selections(repo, base, head, component, harness, paths, base_dirs), inert)
+        return every, reasons, ids, len(head_dirs)
     adapters, changed_adapters = {}, [p for p in paths if p.startswith(harness + "adapters/")]
     if changed_adapters and "rust/parity/oracle.json" not in paths:
         modules = _wrapper_modules_at(repo, head, head_dirs)
