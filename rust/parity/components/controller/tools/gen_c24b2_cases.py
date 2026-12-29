@@ -47,11 +47,19 @@ def given(**more):
     return {**COMMON["given"], **more}
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "adopted-policy",
+))
+
+
 def case(label, note, runs, common=None):
     name = f"c24b2-{label}"
     assert name not in FOUND, name
     spec = {"id": name, "kind": "cli", "note": note, "cwd_tree": True,
             "argv": {"python": [*START, *PYTHON], "rust": [*START, *RUST]}}
+    if label in LIMITED:
+        spec["timeout"] = 300
     own = {**COMMON, **(common or {})}
     shown = []
     for note_, run in runs.items():

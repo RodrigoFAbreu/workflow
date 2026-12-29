@@ -17,6 +17,10 @@ Compares the Rust Controller with the published Controller v1.35.3, commit
 5. Ledger: `rust/coverage/controller/verdicts/<slice>.toml`, then
    `python3 rust/coverage/controller/controller_ledger.py --write`.
 
+A slow case (a cost above 53000 in `shard-costs.json`: a side of more than about
+40 s) needs `"timeout": 300` or more in its `case.json`, written by its generator
+if it has one; `test_limits.py` fails without it.
+
 ## Frames
 
 | Frame | Meaning |

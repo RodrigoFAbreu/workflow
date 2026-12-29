@@ -26,6 +26,14 @@ CLOCK = ["--pythonpath", "{ORACLE}", "--", "{PYTHON}", "-s", "-S", "-B", "-P", "
 FOUND = {}
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "branches-wait", "budget-run", "budget-step", "external", "limit", "options", "routing-config", "run-ends",
+    "run-pause-file", "run-refused", "settings", "step-ends", "step-names", "step-pending", "step-refused",
+    "step-stops",
+))
+
+
 def case(label, note, runs, common=None, defect=None, python=PYTHON):
     name = f"c23d-{label}"
     assert name not in FOUND, name
@@ -33,6 +41,8 @@ def case(label, note, runs, common=None, defect=None, python=PYTHON):
             "argv": {"python": [*START, *python], "rust": [*START, *RUST]}}
     if defect:
         spec["defect"] = defect
+    if label in LIMITED:
+        spec["timeout"] = 300
     text = json.dumps({"common": common or {}, "runs": [{"note": note, **run} for note, run in runs.items()]})
     FOUND[name] = spec, json.loads(text.replace("c23b-", "c23d-"))
 

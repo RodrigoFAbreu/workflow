@@ -1,4 +1,5 @@
 """The processes of a scene in adapters/job_resume_wrappers.py, and what the scene says of them at its end."""
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -8,6 +9,7 @@ from unittest import mock
 ADAPTERS = Path(__file__).resolve().parent / "adapters"
 sys.path.insert(0, str(ADAPTERS))
 try:
+    import job_codex_review_wrappers as review
     import job_resume_wrappers as wrappers
 finally:
     sys.path.remove(str(ADAPTERS))
@@ -41,6 +43,24 @@ class Processes(unittest.TestCase):
         self.start()
         with mock.patch.object(wrappers.time, "sleep", side_effect=AssertionError("it waits")):
             self.assertEqual(self.scene.alive(), ["process h runs"])
+
+
+class LeftByARun(unittest.TestCase):
+    """What `job_codex_review_wrappers.py` ends after a side."""
+
+    def test_only_the_sleep_of_the_folder(self):
+        with tempfile.TemporaryDirectory() as top:
+            scene, other = Path(top).resolve() / "scene", Path(top).resolve() / "other"
+            started = []
+            for folder, argv in ((scene, ["sleep", "300"]), (other, ["sleep", "300"]), (scene, ["sleep", "299"])):
+                folder.mkdir(exist_ok=True)
+                process = subprocess.Popen(argv, cwd=folder, start_new_session=True)
+                self.addCleanup(process.wait)
+                self.addCleanup(process.kill)
+                started.append(process)
+            review.end_left(scene)
+            self.assertEqual(started[0].wait(timeout=10), -9)
+            self.assertEqual([process.poll() for process in started[1:]], [None, None])
 
 
 if __name__ == "__main__":

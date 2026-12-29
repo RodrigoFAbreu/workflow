@@ -108,7 +108,10 @@ Timing records do not participate in selection or verdict verification.
 full-mode run, the generator adds each case's `both` and `check` timings,
 then takes the median across the runs that measured that case. Use the same
 runner type for the input runs. The tables of the Workflow and the Manager use the
-two `main` runs below, the Controller's uses the full run 52156016908.
+two `main` runs below, the Controller's uses the full run 52358029722. Its
+cases that are newer than that run have estimates: a local `both` plus `check`,
+times what the run took for their family over the local time (about 1.6).
+`--check` reports those as drift until a later run has measured them.
 
 ```bash
 reports_dir=/path/to/downloaded-reports
