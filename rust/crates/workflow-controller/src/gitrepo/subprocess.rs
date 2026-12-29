@@ -22,14 +22,14 @@ use std::time::{Duration, Instant};
 use workflow_core::git::{
     CwdRepr, GitCommand, GitError, GitOutput, GitRunner, RunFailure, SpawnError, SystemGit, Timeout,
 };
-use workflow_core::git_environment::{self, is_kept};
-use workflow_core::programs::{repository_folders, resolved};
+use workflow_core::git_environment::is_kept;
+use workflow_core::programs::resolved;
 use workflow_core::pyfmt::py_repr_str;
 use workflow_core::sys_access::interrupt_flag;
 use workflow_platform::process::coerced_ctype;
 
 use super::environment::{added, Work, PARAMETERS};
-use super::target::{path_for, program_for, trusted, which, which_outside};
+use super::target::{path_for, program_for, trusted};
 
 /// How long a child may take to end by the Ctrl-C that it got too, before it is killed.
 const INTERRUPT_GRACE: Duration = Duration::from_millis(250);
@@ -117,20 +117,17 @@ impl GitRunner for HostGit {
 }
 
 /// The line that follows a refusal when no repository is at `place` and the caller has a variable
-/// that names one, as `workflow_core` words it for every program of the Workflow.
+/// that names one. It is asked with the Git of the Controller, which lies outside the target; where there is
+/// none, there is no line.
 pub(crate) fn unused_repository(place: &Path) -> Option<String> {
-    // Without one there is nothing to say, and Git is not asked.
-    ["GIT_DIR", "GIT_WORK_TREE"]
-        .iter()
-        .find_map(std::env::var_os)?;
-    // `workflow_core` leaves out the repository of `place` only. Where that would take another Git
-    // than the Controller does, the target holds it, and nothing is asked.
-    if which_outside("git", &repository_folders(place)).ok()? != which("git").ok()? {
+    let names = ["GIT_DIR", "GIT_WORK_TREE"];
+    let names = names
+        .into_iter()
+        .filter(|name| std::env::var_os(name).is_some());
+    let names = names.collect::<Vec<_>>().join(" and ");
+    if names.is_empty() || !place.is_dir() {
         return None;
     }
-    // An earlier failure of this process is another command's place.
-    drop(git_environment::unused_repository());
-    // A failure of this runner is what `unused_repository` tells about.
     let asked = GitCommand {
         args: vec!["rev-parse".to_owned(), "--absolute-git-dir".to_owned()],
         cwd: Some(place.to_owned()),
@@ -140,8 +137,14 @@ pub(crate) fn unused_repository(place: &Path) -> Option<String> {
         stdin: Some(Vec::new()),
         timeout: None,
     };
-    SystemGit::default().run(&asked).ok()?;
-    git_environment::unused_repository()
+    let is_found = HostGit::default().run(&asked).ok()?.status == 0;
+    let place = place.canonicalize().ok()?;
+    (!is_found).then(|| {
+        format!(
+            "note: no Git repository at or above {}; {names} of the environment is not used\n",
+            place.display()
+        )
+    })
 }
 
 /// The standard input of a call.

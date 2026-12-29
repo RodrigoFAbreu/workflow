@@ -218,7 +218,7 @@ const STARTS: &[Allowed] = &[
     (
         "gitrepo/subprocess.rs",
         "unused_repository",
-        "SystemGit",
+        "HostGit",
         "asks whether a repository is where a command was refused, for the note about a variable",
     ),
     (
@@ -488,18 +488,6 @@ const PROGRAM_NAMES: &[Allowed] = &[
         "run",
         "git",
         "the program of HostGit, looked up outside the target",
-    ),
-    (
-        "gitrepo/subprocess.rs",
-        "unused_repository",
-        "git",
-        "looked up outside the repository that the note is about",
-    ),
-    (
-        "gitrepo/subprocess.rs",
-        "unused_repository",
-        "git",
-        "looked up outside the target: the two must be the same file",
     ),
     (
         "gitrepo/unseen.rs",

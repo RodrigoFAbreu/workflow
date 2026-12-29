@@ -242,6 +242,31 @@ fn a_git_of_the_folder_itself_is_not_asked() {
     }
 }
 
+/// The same `plain`, with the Git of the host behind it: that one is asked, also for the note.
+#[test]
+fn the_note_about_a_variable_is_told_with_the_git_of_the_host() {
+    let scene = Scene::new();
+    std::fs::create_dir(scene.at("one")).unwrap();
+    symlink(scene.at("plain/tools/git"), scene.at("one/git")).unwrap();
+    let plain = scene.at("plain").display().to_string();
+    for (variable, value) in [("GIT_DIR", "main/.git"), ("GIT_WORK_TREE", "main")] {
+        let set = format!("{variable}={}", scene.at(value).display());
+        let note = format!(
+            "note: no Git repository at or above {plain}; {variable} of the environment is not used\n"
+        );
+        for first in ["plain/tools", "one"] {
+            for place in [".", &plain] {
+                let mut command = Command::new("/usr/bin/env");
+                command.args([&set, PROGRAM, "--runtime-dir"]);
+                command.arg(scene.at("rt")).args(["inspect", place]);
+                let (ran, said) = scene.run("plain", &[first, "host"], command);
+                assert_eq!(ran, [""; 0], "{variable} {first} {place}: {said}");
+                assert!(said.ends_with(&note), "{variable} {first} {place}: {said}");
+            }
+        }
+    }
+}
+
 #[test]
 fn an_empty_git_folder_below_does_not_hide_the_repository() {
     let scene = Scene::new();
@@ -264,6 +289,12 @@ fn a_command_without_a_repository_leaves_out_the_one_it_runs_in() {
             assert!(
                 !said.contains("/codex\n"),
                 "{args:?} {folder} {entry}: {said}"
+            );
+            let told =
+                "/codex is not used: it lies in the repository, or its PATH entry is not absolute)";
+            assert!(
+                args[0] != "verify-codex" || said.contains(told),
+                "{folder} {entry}: {said}"
             );
         }
         let (ran, said) = scene.call("plain", &["plain/tools", "host"], args);
