@@ -331,7 +331,7 @@ flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
-== a script changes after the last look: the worker runs, and the job fails
+== a script changes after the last look: no worker starts, and the job fails
 refused WorkflowReleaseChangedError: as before
    reason: "protocol_script_changed"
    operation: "next-action"

@@ -293,19 +293,31 @@ def given_up_cases():
         return record(name, worker_process={"process": process, "with": other} if other else {"process": process}, **HELD_LOCK)
     there = {"boot_id": "boot-there", "hostname": "host-b", "machine_id": "m-b"}
     both = {"w": WORKER["processes"]["w"], "d": DEAD["processes"]["w"]}
+    # A process that carries the mark of the job holds it, whatever the boot or the machine of the record. Without the mark
+    # the boot and the machine decide.
+    plain = {"processes": {"w": {key: value for key, value in WORKER["processes"]["w"].items() if key != "tag"}}}
+    unmarked = ", and its process has no mark"
+
+    def twice(name, scene):
+        """The scene with a process that carries the mark, and the same with one that does not."""
+        bare = {**scene, "processes": {**scene["processes"], **plain["processes"]}}
+        return {name: scene, name + unmarked: bare}
     case("other-boots", "The worker of a record is looked for only when the record is of this boot of this machine.", {
-        "another boot": {**WORKER, "records": {**worker("c24c2-a", boot_id="boot-old"), **worker("c24c2-b", boot_id="boot-old")},
-                         "calls": [give("c24c2-b"), RESUME, STEP]},
-        "no boot in the record": {"processes": both, "records": {**worker("c24c2-a", boot_id=None), **worker("c24c2-d", "d", boot_id=None)},
-                                  "calls": [RESUME, give(), give("c24c2-a", SURE), RESUME]},
-        "another machine": {**WORKER, "records": worker("c24c2-a", **there), "calls": [STEP, RESUME, give(), give("c24c2-a", SURE), STEP]},
+        **twice("another boot", {**WORKER, "records": {**worker("c24c2-a", boot_id="boot-old"), **worker("c24c2-b", boot_id="boot-old")},
+                                 "calls": [give("c24c2-b"), RESUME, STEP]}),
+        **twice("no boot in the record", {
+            "processes": both, "records": {**worker("c24c2-a", boot_id=None), **worker("c24c2-d", "d", boot_id=None)},
+            "calls": [RESUME, give(), give("c24c2-a", SURE), RESUME]}),
+        **twice("another machine", {**WORKER, "records": worker("c24c2-a", **there),
+                                    "calls": [STEP, RESUME, give(), give("c24c2-a", SURE), STEP]}),
     }, {"claude": WORK, "flow": NO_PROGRESS})
     case("other-machines", "A machine is its name and its id together; and a refusal names the group of a worker only when it is "
          "known to be of this boot.", {
-        "another machine id": {**WORKER, "records": worker("c24c2-a", boot_id="boot-old", machine_id="m-b"), "calls": [RESUME, give()]},
-        "no machine id in the record": {**WORKER, "records": worker("c24c2-a", boot_id="boot-old", machine_id=None), "calls": [RESUME, give()]},
-        "the lock is held, after another boot": {"processes": {**WORKER["processes"], "h": LIFECYCLE},
-                                                 "records": worker("c24c2-a", boot_id="boot-old"), "calls": [STEP, RESUME, give()]},
+        **twice("another machine id", {**WORKER, "records": worker("c24c2-a", boot_id="boot-old", machine_id="m-b"), "calls": [RESUME, give()]}),
+        **twice("no machine id in the record", {**WORKER, "records": worker("c24c2-a", boot_id="boot-old", machine_id=None),
+                                                "calls": [RESUME, give()]}),
+        **twice("the lock is held, after another boot", {"processes": {**WORKER["processes"], "h": LIFECYCLE},
+                                                         "records": worker("c24c2-a", boot_id="boot-old"), "calls": [STEP, RESUME, give()]}),
         "the lock is held, and the worker runs": {"processes": {**WORKER["processes"], "h": LIFECYCLE}, "records": worker("c24c2-a"),
                                                   "calls": [STEP, RESUME, give()]},
     }, {"claude": WORK, "flow": NO_PROGRESS})

@@ -395,7 +395,7 @@ PENDING = ("cd repo; state $state_file \"i['pending_entry'] = 'REVISE'\"; cat > 
            "GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\n%s\nEOF\n")
 COMMITS = "git commit -q -am 'pending entry'; git rev-parse HEAD"
 #: The entry is committed once, and the stand-in of Codex then answers for the job after the lost one.
-ONCE = "rm .git/pending.sh; sed -i 's#worker/$job/#worker/$job-2/#g' ../fake/composed.json; " + COMMITS
+ONCE = "rm .git/pending.sh; sed -i 's#worker/$job/#worker/$job-2/#g; s#\"$job\"#\"$job-2\"#g' ../fake/composed.json; " + COMMITS
 
 
 #: From the moment that the record says `preparing`, the first Git command of the Controller finds a new commit.

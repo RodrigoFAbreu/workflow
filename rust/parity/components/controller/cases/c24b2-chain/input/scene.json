@@ -68,7 +68,7 @@
      ],
      [
       "sh",
-      "cd $root; sed -i \"s|/worker/$job|/worker/$job-2|g\" fake/composed.json; grep -c \"/worker/$job-2\" fake/composed.json"
+      "cd $root; sed -i \"s|/worker/$job|/worker/$job-2|g; s|\\\"$job\\\"|\\\"$job-2\\\"|g\" fake/composed.json; grep -c \"/worker/$job-2\" fake/composed.json"
      ],
      [
       "step"

@@ -307,7 +307,7 @@ def read_cases():
 
 
 #: The stand-in for Codex says that its folders are those of one job. This makes it say those of the second.
-BOUND = 'cd $root; sed -i "s|/worker/$job|/worker/$job-2|g" fake/composed.json; grep -c "/worker/$job-2" fake/composed.json'
+BOUND = 'cd $root; sed -i "s|/worker/$job|/worker/$job-2|g; s|\\"$job\\"|\\"$job-2\\"|g" fake/composed.json; grep -c "/worker/$job-2" fake/composed.json'
 
 
 def chain_cases():
