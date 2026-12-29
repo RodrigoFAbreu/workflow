@@ -427,6 +427,8 @@ class Scene(plans.Scene):
         actions = json.loads((functional.CASES / "c19c-launch/input/calls.json").read_text("utf-8"))["files"]
         text = json.dumps(actions).replace("$root/rt/worker/job1", f"$root/rt/{area}/{self.names['$job']}")
         text = text.replace('"role": "worker"', f'"role": "{role}"')
+        if role == "tester":  # its last message has another name than that of a worker
+            text = text.replace("/../last-message.md", "/../verdict.md")
         for action in sandboxes.expanded(self.fill(json.loads(text))):
             if action.get("dir") != "rt" and not action.get("write", "").endswith(("/new.sh", "thing.md", "only.md")):
                 shared.act(root, action)
