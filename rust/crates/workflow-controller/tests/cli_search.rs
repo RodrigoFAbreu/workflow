@@ -73,7 +73,6 @@ impl Scene {
             scene.stand_in(&format!("host/{tool}"), 0);
         }
         symlink("/usr/bin/git", scene.at("host/git")).unwrap();
-        std::fs::copy("/usr/bin/false", scene.at("build")).unwrap();
         scene
     }
 
@@ -126,14 +125,12 @@ impl Scene {
         })
     }
 
-    /// `verify-claude` of a build that answers nothing.
+    /// `verify-claude` of a program of our own in place of a build: without a request it fails.
     fn verify(&self, folder: &str, path: &[&str]) -> (Vec<String>, String) {
-        let build = self.at("build");
-        let binary = build.to_str().unwrap();
         self.call(
             folder,
             path,
-            &["--claude-binary", binary, "verify-claude", "--force"],
+            &["--claude-binary", SHIM, "verify-claude", "--force"],
         )
     }
 }
