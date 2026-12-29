@@ -392,6 +392,11 @@ fn is_full_id(text: &str) -> bool {
     (40..=64).contains(&text.len()) && text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
+/// The full id of an object: `re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", text)`.
+pub(crate) fn is_object_id(text: &str) -> bool {
+    is_full_id(text) && matches!(text.len(), 40 | 64)
+}
+
 /// A Python dict with text keys: insertion order, and a repeated key keeps its first position
 /// and takes the last value.
 struct Dict<V> {
@@ -972,7 +977,7 @@ pub fn merge_tree(
     let (out, stderr) = (text(&result.stdout), stripped(&result.stderr));
     let lines = lines(&out);
     let tree = lines.first().copied().unwrap_or("");
-    let shaped = is_full_id(tree) && matches!(tree.len(), 40 | 64) && stderr.is_empty();
+    let shaped = is_object_id(tree) && stderr.is_empty();
     // A conflict is exit 1 with the merged tree and the conflicted paths; an unmergeable argument
     // is exit 1 too, with only a message.
     if result.status == 1 && shaped && lines.len() > 1 {

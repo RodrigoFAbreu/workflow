@@ -54,7 +54,8 @@ time.sleep(60)
 /// A number that no process has.
 const FREE: i32 = 4_194_400;
 
-/// A leader and a member of its group, both children of a tracer, which holds the member back at its exit.
+/// A leader and a member of its group, both children of a tracer, which holds the member back at its exit: until the
+/// file of the second argument is there, or for a while.
 const SLOW_GROUP: &str = r#"
 import ctypes, os, sys, time
 libc = ctypes.CDLL(None, use_errno=True)
@@ -77,7 +78,12 @@ with open(sys.argv[1] + ".new", "w") as said:
 os.rename(sys.argv[1] + ".new", sys.argv[1])
 os.waitpid(leader, 0)
 os.waitpid(member, 0)
-time.sleep(0.4)
+if sys.argv[2:]:
+    limit = time.monotonic() + 60
+    while not os.path.exists(sys.argv[2]) and time.monotonic() < limit:
+        time.sleep(0.01)
+else:
+    time.sleep(0.4)
 libc.ptrace(7, member, None, None)  # PTRACE_CONT
 os.waitpid(member, 0)
 "#;
@@ -638,10 +644,19 @@ impl Scene {
 
     /// The leader and the member of a group. The member needs 0.4 s to go away after its SIGKILL.
     fn start_slow_group(&mut self) -> (i32, i32) {
+        self.start_traced("exec python3 -B slow.py slow")
+    }
+
+    /// The same, but the member goes away only after the file `go` is there.
+    fn start_held_group(&mut self) -> (i32, i32) {
+        self.start_traced("exec python3 -B slow.py slow go")
+    }
+
+    fn start_traced(&mut self, line: &str) -> (i32, i32) {
         let said = self.path("slow");
         let _ = fs::remove_file(&said);
         fs::write(self.path("slow.py"), SLOW_GROUP).unwrap();
-        self.start("exec python3 -B slow.py slow", false);
+        self.start(line, false);
         wait_until("the slow group", || said.exists());
         let said = fs::read_to_string(said).unwrap();
         let (leader, member) = said.split_once(' ').unwrap();
@@ -1004,6 +1019,48 @@ fn a_marked_process_that_exits_is_the_jobs_although_its_mark_is_gone() {
     let _limit = Limit::start("a marked process that exits".to_owned());
     job::end_group(&record, &processes, &site).unwrap();
     assert!(!runs(member));
+}
+
+/// What got a signal is looked at before the record. Here the last member of the group ends within the look at the
+/// record, after its liveness was judged: that look finds something undecided, which is over by then. Only when the
+/// member was still seen before that look is there another one, which finds nothing.
+#[test]
+fn what_got_a_signal_is_looked_at_before_the_record() {
+    let _alone = alone();
+    let mut scene = Scene::new("worker");
+    scene.write(&bare(ALL, "none"));
+    let (leader, member) = scene.start_held_group();
+    scene.record_worker(Scene::block(leader));
+    let record = job::read_job_record(&scene.path("rt/jobs/a.json")).unwrap();
+    let go = scene.path("go");
+    let scans = std::cell::Cell::new(0);
+    let scan = |_: &Value| {
+        scans.set(scans.get() + 1);
+        match scans.get() {
+            // The first scan of the second look: the group got its signal.
+            2 => wait_until("the end of the leader", || stat(leader).is_none()),
+            // The second scan of it comes after the last question about the group.
+            3 => {
+                assert!(runs(member));
+                fs::write(&go, "").unwrap();
+                wait_until("the end of the member", || stat(member).is_none());
+            }
+            _ => {}
+        }
+        Ok((vec![], true))
+    };
+    let processes = JobProcesses {
+        on: &Processes::system(),
+        scan: &scan,
+        guidance: &|_| Ok("a look at the record that is over".to_owned()),
+    };
+    let clock = FixedClock::from_stamp("2026-01-02T03:04:05Z").unwrap();
+    let (root, runtime, interrupts) = (scene.path("repo"), scene.path("rt"), Interrupts::never());
+    let site = Site::new(&root, &runtime, &clock, &interrupts);
+    let _limit = Limit::start("the order of the looks".to_owned());
+    let ended = job::end_group(&record, &processes, &site);
+    assert!(ended.is_ok(), "{ended:?}");
+    assert_eq!(scans.get(), 4);
 }
 
 #[test]

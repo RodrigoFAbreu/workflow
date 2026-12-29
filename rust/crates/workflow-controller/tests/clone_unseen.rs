@@ -303,6 +303,53 @@ fn a_clone_that_cannot_be_read_is_left_with_the_reason() {
     assert_eq!(landing(&gone, &block), (None, vec![]));
 }
 
+/// `branch` and `base` name a commit in full. A `tip` that is there does too; without one there was nothing to land.
+#[test]
+fn the_block_of_a_landing_is_read_in_full() {
+    let scene = Scene::of("");
+    let look = |name: &str, value: Option<&str>| {
+        let Prepared { base, branch, .. } = &scene.prepared;
+        let mut block = vec![
+            ("base".to_owned(), Value::Str(base.clone())),
+            ("branch".to_owned(), Value::Str(branch.clone())),
+            ("tip".to_owned(), Value::Str(base.clone())),
+        ];
+        block.retain(|(key, _)| key != name);
+        block.extend(value.map(|value| (name.to_owned(), loads(value).unwrap())));
+        let (clone, never) = (scene.clone(), Interrupts::never());
+        let block = Value::Dict(block);
+        unseen_work_with(clone, &scene.runtime, "job1", &block, &runner, &never).unwrap()
+    };
+    let digits = |count: usize| format!("\"{}\"", "a".repeat(count));
+    for tip in ["null", "\"\"", "0", "0.0", "false", "[]", "{}"] {
+        assert_eq!(look("tip", Some(tip)), (None, vec![]), "{tip}");
+    }
+    assert_eq!(look("tip", None), (None, vec![]));
+
+    let lengths = [1, 39, 41, 50, 63, 65].map(digits);
+    let mut refused: Vec<(&str, Option<&str>)> = vec![("base", None), ("branch", None)];
+    refused.extend(["1", "true", "[0]", "\"main\"", "\" \""].map(|tip| ("tip", Some(tip))));
+    refused.extend(["null", "\"\"", "0"].map(|base| ("base", Some(base))));
+    refused.extend(["null", "\"\"", "0"].map(|branch| ("branch", Some(branch))));
+    for name in ["base", "tip"] {
+        refused.extend(lengths.iter().map(|id| (name, Some(id.as_str()))));
+    }
+    let upper = digits(40).to_uppercase();
+    refused.push(("tip", Some(&upper)));
+    let wanted = Value::Str("the landing block is malformed".to_owned());
+    for (name, value) in refused {
+        let (found, tools) = look(name, value);
+        let said = found.as_ref().and_then(|found| found.get("unreadable"));
+        assert_eq!(said, Some(&wanted), "{name}: {value:?}");
+        assert_eq!(tools, [""; 0]);
+    }
+    // An id of either length is one. No commit has this one, so the branch is at something else.
+    for id in [40, 64].map(digits) {
+        let (found, _) = look("tip", Some(&id));
+        assert!(found.unwrap().get("refs").is_some(), "{id}");
+    }
+}
+
 #[test]
 fn nothing_of_the_look_stays() {
     let scene = Scene::of("");

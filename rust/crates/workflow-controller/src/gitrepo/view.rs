@@ -16,7 +16,7 @@ use workflow_core::git::{GitError, GitOutput};
 use workflow_core::pyfmt::os::oserror;
 
 use super::{
-    config_probe, is_full_id, nul_fields, refused, single_line, string, text, unseen, Res, Runner,
+    config_probe, is_object_id, nul_fields, refused, single_line, string, text, unseen, Res, Runner,
 };
 
 /// The settings that `git clone` makes from what the file system can do. They have a say in what counts as
@@ -68,7 +68,7 @@ impl Basis {
         let (status, head) = unseen::read(clone, &args, runner, 1)?;
         let head = (status == 0).then(|| single_line(&text(&head), "git rev-parse HEAD"));
         let head = head.transpose()?;
-        if let Some(head) = head.as_deref().filter(|head| !is_full_id(head)) {
+        if let Some(head) = head.as_deref().filter(|head| !is_object_id(head)) {
             let message = format!("HEAD of the clone is {head}, not a full commit id");
             return Err(refused(message, &[("commit", string(head))]));
         }

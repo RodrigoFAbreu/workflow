@@ -101,7 +101,7 @@ fn malformed(message: impl Into<String>) -> Stop {
     WorkflowError::builtin("ValueError", message).into()
 }
 
-/// The text of a full commit id.
+/// The text of a commit id in a record of an interrupted landing: 40 to 64 digits.
 fn commit_id(value: Option<&Value>) -> Option<&str> {
     let is_digit = |byte: u8| matches!(byte, b'0'..=b'9' | b'a'..=b'f');
     match value {
@@ -371,13 +371,19 @@ fn unseen_of(
     ceiling: &Path,
     landing: &Value,
 ) -> Result<(Option<Counts>, Vec<String>)> {
-    let base = commit_id(landing.get("base"));
-    let (Some(base), Some(Value::Str(branch))) = (base, landing.get("branch")) else {
+    let base = landing.get("base");
+    // Without a tip there was nothing to land.
+    let tip = landing.get("tip").filter(|tip| tip.truthy()).or(base);
+    let (Some(Value::Str(base)), Some(Value::Str(tip)), Some(Value::Str(branch))) =
+        (base, tip, landing.get("branch"))
+    else {
         return Err(malformed("the landing block is malformed"));
     };
+    let are_ids = [base, tip].into_iter().all(|id| gitrepo::is_object_id(id));
+    if branch.is_empty() || !are_ids {
+        return Err(malformed("the landing block is malformed"));
+    }
     let (view, basis) = view_of(steps, clone, ceiling)?;
-    // Without a tip there was nothing to land.
-    let tip = commit_id(landing.get("tip")).unwrap_or(base);
     let refs = steps.run(|runner| gitrepo::other_refs(clone, branch, base, tip, Some(runner)))?;
     let unwatched = steps.run(|runner| {
         let on_view = |argv: &[OsString]| view.run(runner, argv);

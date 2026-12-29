@@ -221,7 +221,10 @@ fn check(
             .collect();
         let first = head(&unwatched);
         let message = "the clone's index does not watch every tracked path";
-        let evidence = vec![("paths", strings(&first))];
+        let evidence = vec![
+            ("paths", strings(&first)),
+            ("count", Value::int(unwatched.len() as i64)),
+        ];
         return Err(refused(Cause::IndexChanged, message, evidence));
     }
     let digests = index(block, "in_digests")?;

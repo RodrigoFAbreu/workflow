@@ -416,5 +416,7 @@ fn an_index_that_leaves_a_path_out_is_refused() {
             "{}",
             error.message
         );
+        let count = error.evidence.iter().find(|(name, _)| name == "count");
+        assert_eq!(count, Some(&("count".to_owned(), Value::int(1))));
     }
 }

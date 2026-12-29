@@ -1,10 +1,6 @@
 //! What a parity case cannot show of the supervision that a later Controller goes on with: real
 //! workers and real holders of the locks, and a Ctrl-C at every point where it counts.
 
-#[allow(dead_code)] // `answers` and `report` are for other test files
-#[path = "../../workflow-pyvalue/tests/python/mod.rs"]
-mod python;
-
 mod processes;
 
 use std::fs;
@@ -316,7 +312,7 @@ fn holder(target: &Path) -> Proc {
         .stdout(Stdio::piped())
         .spawn()
         .map(Proc)
-        .unwrap();
+        .expect("python3, which holds the lock, starts");
     let mut line = String::new();
     let mut said = BufReader::new(child.stdout.take().unwrap());
     said.read_line(&mut line).unwrap();
@@ -344,9 +340,6 @@ fn proc_shows_own_numbers() -> bool {
 
 #[test]
 fn the_refusal_of_the_lifecycle_lock_names_the_run_that_waits() {
-    if !python::available() {
-        return;
-    }
     let dir = Scratch::new();
     let repo = repository(&dir);
     let runtime = dir.path().join("runtime");
@@ -377,9 +370,10 @@ fn the_refusal_of_the_lifecycle_lock_names_the_run_that_waits() {
 /// with the command that ends it, without one it is only named.
 #[test]
 fn the_refusal_of_the_lifecycle_lock_names_what_an_ended_worker_left() {
-    if !python::available() || !proc_shows_own_numbers() {
-        return;
-    }
+    assert!(
+        proc_shows_own_numbers(),
+        "/proc is that of another PID namespace; this test needs its own, as `unshare --pid --fork --mount-proc` gives"
+    );
     let dir = Scratch::new();
     let repo = repository(&dir);
     let runtime = dir.path().join("runtime");
