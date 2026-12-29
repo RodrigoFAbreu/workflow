@@ -39,7 +39,12 @@ pub(crate) fn telemetry_block(
     let block = || -> Read<Value> {
         let stdout = match streams.get("stdout_path") {
             Some(Value::Str(path)) => Path::new(path),
-            _ => return Err(WorkflowError::builtin("KeyError", "'stdout_path'")),
+            Some(other) => {
+                let kind = other.type_name();
+                let message = format!("expected str, bytes or os.PathLike object, not {kind}");
+                return Err(WorkflowError::builtin("TypeError", message));
+            }
+            None => return Err(WorkflowError::builtin("KeyError", "'stdout_path'")),
         };
         let mut block = telemetry::session_block(&telemetry::read_worker_stdout(stdout)?)?;
         let drain = record.get("worker_group_drain");
@@ -185,9 +190,17 @@ mod tests {
         assert_eq!(events.len(), 1);
         assert_eq!(events[0].get("event"), Some(&string("beside")));
         // Nor is the number of a stream opened.
-        let streams = Value::Dict(vec![("stdout_path".to_owned(), Value::int(number))]);
-        let none = Value::Dict(vec![]);
-        let block = telemetry_block(&none, &streams, &Value::None, Ran::Before);
-        assert_eq!(block.get("failed"), Some(&Value::Bool(true)));
+        let failure = |streams: Vec<(String, Value)>| {
+            let (none, streams) = (Value::Dict(vec![]), Value::Dict(streams));
+            telemetry_block(&none, &streams, &Value::None, Ran::Before)
+        };
+        let failed =
+            |class, message: &str| telemetry::failed_block(&WorkflowError::builtin(class, message));
+        let of = |value| failure(vec![("stdout_path".to_owned(), value)]);
+        let text = "expected str, bytes or os.PathLike object, not ";
+        for (value, kind) in [(Value::int(number), "int"), (Value::None, "NoneType")] {
+            assert_eq!(of(value), failed("TypeError", &format!("{text}{kind}")));
+        }
+        assert_eq!(failure(vec![]), failed("KeyError", "'stdout_path'"));
     }
 }
