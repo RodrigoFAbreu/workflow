@@ -57,7 +57,7 @@ fn value_error(message: impl Into<String>) -> WorkflowError {
 }
 
 /// `netloc` without the user information.
-fn host_and_port(netloc: &str) -> &str {
+pub(crate) fn host_and_port(netloc: &str) -> &str {
     netloc.rsplit_once('@').map_or(netloc, |(_, host)| host)
 }
 

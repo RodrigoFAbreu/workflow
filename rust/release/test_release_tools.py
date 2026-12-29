@@ -282,7 +282,7 @@ class Checking(unittest.TestCase):
         check.check_newer("workflow-manager", "2.10.1", tags)
         self.refused("not above 2.10.0", check.check_newer, "workflow-manager", "2.9.1", tags)
         self.refused("is published", check.check_newer, "workflow-manager", "2.10.0", tags)
-        self.refused("not above 1.23.3", check.check_newer, "workflow-manager", "1.0.0", [])
+        self.refused("not above 1.23.4", check.check_newer, "workflow-manager", "1.0.0", [])
         self.refused("not X.Y.Z", check.check_newer, "workflow-manager", "v3.0.0", [])
         check.check_newer("workflow", "2.30.0", tags)
         # Below on purpose: only with the newest number, and never a number that is published.

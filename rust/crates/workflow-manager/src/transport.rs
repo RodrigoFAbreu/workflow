@@ -137,7 +137,7 @@ impl Transport for UrlTransport<'_> {
             read_capped(stream, cap, url, deadline)
         });
         read.map_err(|error| {
-            if !error.is_a("OSError") && !error.is_a("ValueError") {
+            if !error.is_of_a_fetch() {
                 return error;
             }
             if deadline.is_some_and(|deadline| deadline.remaining().is_zero()) {
@@ -266,8 +266,7 @@ fn detail(error: &Error) -> String {
     words.unwrap_or(text)
 }
 
-/// What Python raises where the client gives `error`. `http.client`'s own exceptions are neither
-/// an `OSError` nor a `ValueError`, so nothing of the Manager catches them.
+/// What Python raises where the client gives `error`.
 fn failure(error: &Error, url: &str) -> SourceError {
     if let Some(refusal) = error.redirect() {
         return refused_redirect(error, refusal);

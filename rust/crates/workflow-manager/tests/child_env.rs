@@ -14,8 +14,8 @@ const STARTS: [(&str, &str, &str); 5] = [
     ),
     (
         "retention.rs",
-        "child_env(root)",
-        "a verified release's script",
+        "&env",
+        "the Python that is looked up for a verified release's script, asked for its version and started",
     ),
     (
         "parity_install.rs",
@@ -243,7 +243,11 @@ fn starts(code: &str) -> Result<Vec<usize>, String> {
         }
         let full = resolve(&imports, &path);
         let text = full.join("::");
-        for hidden in ["workflow_core::sys_access::execute", "workflow_core::git"] {
+        for hidden in [
+            "workflow_core::sys_access::execute",
+            "workflow_core::git",
+            "workflow_core::programs::host_command",
+        ] {
             if text == hidden || text.starts_with(&format!("{hidden}::")) {
                 return Err(text);
             }
@@ -328,7 +332,8 @@ fn every_program_is_started_with_the_cleaned_environment() {
             }
             let given = code[at..].split(';').next().unwrap();
             assert!(
-                given.starts_with("communicate(&argv, &env, "),
+                given.starts_with("communicate(repo, &argv, &env, ")
+                    || given.starts_with("communicate(target, &argv, &env, "),
                 "{file}: {given}"
             );
             let made = before.rfind("let env = ").map(|from| &before[from..]);
@@ -350,6 +355,17 @@ fn every_program_is_started_with_the_cleaned_environment() {
 
     let facts = code(&root.join("compatibility.rs"));
     assert!(facts.contains("hermetic(child_env(target), extra_config, drop_config_parameters)"));
+    // Where each program is looked up.
+    assert!(facts.contains("Process::new(program(&argv[0], env, target))"));
+    let retention = code(&root.join("retention.rs"));
+    for part in [
+        "let env = child_env(root);",
+        "let command = |program: &Path| {\n        Command::new(program)",
+        "folders: &target_folders(root),",
+        "command(&python.path)",
+    ] {
+        assert!(retention.contains(part), "{part}");
+    }
 
     // A release's script gets `child_env` of the root its caller names, so each caller is listed
     // with that root, and so are the callers of the phases that start the script.
@@ -424,6 +440,7 @@ fn a_start_is_found_however_it_is_named() {
         "extern crate std as other;",
         "use workflow_core::git::SystemGit;\nfn f() { SystemGit::locate(); }",
         "use workflow_core::sys_access; fn f() { sys_access::execute(a, b); }",
+        "use workflow_core::programs::host_command; fn f() { host_command(\"git\", None); }",
         "use crate::compatibility::communicate as other;",
         "use crate::retention_run::run::run;",
     ] {

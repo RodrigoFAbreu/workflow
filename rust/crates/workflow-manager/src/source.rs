@@ -36,7 +36,7 @@ use crate::pyops::{concatenated, require_hashable, subscript, text, truthy, type
 use crate::release::{
     read_json, sha256, version_key, Release, ReleaseError, ReleaseIntegrityError, VersionPart,
 };
-use crate::url::{is_loopback, quote, urlsplit};
+use crate::url::{host_and_port, is_loopback, quote, urlsplit};
 
 /// The pin file that this Manager is built with. Only `main` and the parity shim name it.
 pub const PUBLISHED_RELEASES: &str = include_str!("published_releases.json");
@@ -198,6 +198,13 @@ impl SourceError {
     /// Whether this is one of Python's own exceptions, of class `ancestor` or below.
     pub(crate) fn is_a(&self, ancestor: &str) -> bool {
         matches!(self, SourceError::Release(ReleaseError::Python(e)) if e.is_a(ancestor))
+    }
+
+    /// `FETCH_ERRORS`: what a fetch that failed raises. A broken answer is an `HTTPException`, which
+    /// is neither of the other two.
+    pub(crate) fn is_of_a_fetch(&self) -> bool {
+        let http = ["BadStatusLine", "IncompleteRead", "InvalidURL"];
+        self.is_a("OSError") || self.is_a("ValueError") || http.iter().any(|class| self.is_a(class))
     }
 
     /// The same failure as a [`ReleaseUnavailableError`] when it is an `OSError`.
@@ -435,9 +442,16 @@ fn oldest_first(versions: impl IntoIterator<Item = String>) -> Result<Vec<String
 
 // -------------------------------------------------------------------- source
 
-/// Refuses all but `https://`, `file://`, and `http://` to a loopback host.
+/// Refuses all but `https://`, `file://`, and `http://` to a loopback host, and a host with an escaped
+/// character.
 pub(crate) fn check_url(url: &str) -> Result<()> {
     let parts = urlsplit(url)?;
+    if parts.scheme != "file" && host_and_port(&parts.netloc).contains('%') {
+        let shown = py_repr_str(url);
+        let message =
+            format!("refusing release source {shown}: the host holds an escaped character");
+        return Err(unavailable(message, None));
+    }
     match parts.scheme.as_str() {
         "https" | "file" => Ok(()),
         "http" if is_loopback(parts.hostname.as_deref()) => Ok(()),
@@ -554,7 +568,7 @@ impl<'a> ReleaseSource<'a> {
     }
 
     fn cannot_fetch(&self, version: &str, location: &str, error: SourceError) -> SourceError {
-        if !error.is_a("OSError") && !error.is_a("ValueError") {
+        if !error.is_of_a_fetch() {
             return error;
         }
         let (kind, source) = match &self.directory {

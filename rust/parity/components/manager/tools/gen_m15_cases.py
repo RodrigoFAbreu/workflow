@@ -25,7 +25,7 @@ MANAGER = "{RUST_TARGET}/workflow-manager"
 PYTHON = ["{PYTHON}", "-s", "-S", "-B", "{COMPONENT}/adapters/manager_cli.py"]
 PINS = "{COMPONENT}/fixtures/pins.json"
 NO_PINS = "{COMPONENT}/fixtures/m9a_no_pins.json"
-VERSION = "1.23.3"
+VERSION = "1.23.4"
 FOUND = {}
 
 STATE = "docs/ai-workflow/WORKFLOW_STATE.json"
@@ -470,6 +470,8 @@ def operator_ux_cases():
 
 #: Git behind fixtures/m15_shim, which is outside every repository.
 SHIM = "PATH={COMPONENT}/fixtures/m15_shim:/usr/bin:/bin"
+#: A `git`, `gh` and `zstd` outside every repository: what comes after an entry that is passed over.
+OUTSIDE = "{COMPONENT}/fixtures/m15_outside"
 
 
 def status_block():
@@ -1196,7 +1198,8 @@ def inside(entry):
 
 
 def planted_programs():
-    """A `git`, `gh` and `zstd` of the target, reached by every form of a PATH entry."""
+    """A `git`, `gh` and `zstd` of the target, reached by every form of a PATH entry. After it come those of
+    OUTSIDE."""
     setup = [*OLD, *mkdir("bin"), *step("link", "link", "target/bin")]
     for folder in ("target", "target/bin"):
         for name in ("git", "gh", "zstd"):
@@ -1207,8 +1210,8 @@ def planted_programs():
     for label, entry in entries.items():
         # An absolute entry is the operator's own for `--version`, which has no target.
         version = [["--version"]] if label in ("empty", "dot", "relative") else []
-        case(f"planted-{label}", [*setup, *inside(entry)], ["doctor", "."], ["update", ".", "--dry-run"], *version,
-             pins=NO_PINS)
+        case(f"planted-{label}", [*setup, *inside(f"{entry}:{OUTSIDE}")], ["doctor", "."],
+             ["update", ".", "--dry-run"], *version, pins=NO_PINS)
 
 
 # ------------------------------------------------------------------- tests/test_retention_status.py

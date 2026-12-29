@@ -309,8 +309,8 @@ evidence = ["rust/parity/components/manager/cases/m15-package-build", "rust/pari
 
 ["test_child_env.py::TestEveryChild"]
 verdict = "mirrored"
-reason = "planted git, gh and zstd reached by each form of a PATH entry: the Manager's Git and the release script's PATH in child_env_planted.rs, doctor, the dry run and --version in the m15-planted-* cases; the Git of the cleanup and of the command line by the source scan in child_env.rs, which allows no start without the cleaned environment"
-evidence = ["rust/crates/workflow-manager/tests/child_env_planted.rs", "rust/crates/workflow-manager/tests/child_env.rs", "rust/parity/components/manager/cases/m15-planted-absolute", "rust/parity/components/manager/cases/m15-planted-dot", "rust/parity/components/manager/cases/m15-planted-empty", "rust/parity/components/manager/cases/m15-planted-link", "rust/parity/components/manager/cases/m15-planted-relative"]
+reason = "planted git, gh, zstd and Pythons in the target, its linked worktree and the repository around it, reached by each form of a PATH entry: the Manager's Git, the script's Python and its PATH in child_env_planted.rs; the shared look-up cases on both starts in program_cases.rs; doctor, the dry run and --version in the m15-planted-* cases; the Git of the cleanup and of the command line by the source scan in child_env.rs, which allows no start without the cleaned environment; a git that is a link into the target, and a GIT_DIR of the environment, are in child_env_planted.rs too"
+evidence = ["rust/crates/workflow-manager/tests/child_env_planted.rs", "rust/crates/workflow-manager/tests/program_cases.rs", "rust/crates/workflow-manager/tests/child_env.rs", "rust/parity/components/manager/cases/m15-planted-absolute", "rust/parity/components/manager/cases/m15-planted-dot", "rust/parity/components/manager/cases/m15-planted-empty", "rust/parity/components/manager/cases/m15-planted-link", "rust/parity/components/manager/cases/m15-planted-relative"]
 
 ["test_child_env.py::TestNoChildIsForgotten"]
 verdict = "mirrored"
@@ -425,3 +425,27 @@ reason = "it tests what package build writes, and the Rust Manager does not buil
 verdict = "exempt"
 reason = "the recorded top help lists adopt-retention-policy with its usage line, its recorded help has Exit and --confirm, and a global option after it is refused; the rest reads docs/retention.md and docs/exit-codes.md; the checks of the pages go on in Python's tests (D-033, condition 2)"
 evidence = ["rust/parity/components/manager/cases/m9a-help-top-200", "rust/parity/components/manager/cases/m9a-help-adopt-retention-policy-200", "rust/parity/components/manager/cases/m15-adopt-global-after-release-version"]
+
+["test_child_env.py::TestExitCodes"]
+verdict = "mirrored"
+reason = "a caller that ignores the end of its children: the_signal_settings_of_the_caller_change_nothing in cli_interrupts.rs, where doctor and its Git calls say the same as usual"
+evidence = ["rust/crates/workflow-manager/tests/cli_interrupts.rs"]
+
+["test_programs.py::TableTest"]
+verdict = "mirrored"
+reason = "the same table of cases, on the rules themselves and on the git and python3 that the Manager starts: program_cases.rs of both crates; a link that ends nowhere and a name that cannot be read: program_places.rs"
+evidence = ["rust/crates/workflow-core/tests/program_cases.rs", "rust/crates/workflow-manager/tests/program_cases.rs", "rust/crates/workflow-manager/tests/program_places.rs"]
+
+["test_programs.py::StartTest"]
+verdict = "mirrored"
+reason = "no entry left, a missing PATH and the home folder: the tests in programs.rs and the shared cases; the variables read at the call: child_env.rs; a name with a slash and a pipe in place of a file of Git: program_places.rs. No program of the Manager gets a variable beyond the shared list"
+evidence = ["rust/crates/workflow-core/src/programs.rs", "rust/crates/workflow-manager/src/child_env.rs", "rust/crates/workflow-manager/tests/program_cases.rs", "rust/crates/workflow-manager/tests/program_places.rs"]
+
+["test_programs.py::GitTest"]
+verdict = "mirrored"
+reason = "the worktrees that Git makes and the options of a reading command: program_places.rs; the folder decides which repository is read: child_env_planted.rs and the variables in git_environment.rs; a setting of the environment: child_env.rs. The line about a repository of the environment is only the Workflow's: git_environment.rs of its crate"
+evidence = ["rust/crates/workflow-manager/tests/program_places.rs", "rust/crates/workflow-manager/tests/child_env_planted.rs", "rust/crates/workflow-manager/src/child_env.rs", "rust/crates/workflow-core/tests/git_environment.rs", "rust/crates/workflow/tests/git_environment.rs"]
+
+["test_programs.py::SourceTest"]
+verdict = "exempt"
+reason = "the imports and the syntax of a Python file, which the port does not have (D-033)"

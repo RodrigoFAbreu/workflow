@@ -5,7 +5,6 @@
 //! [`launch_script`] too.
 
 use std::ffi::{OsStr, OsString};
-use std::io;
 use std::path::Path;
 use std::time::Duration;
 
@@ -17,10 +16,11 @@ use workflow_core::pyfmt::os::{
 };
 use workflow_core::pyfmt::{is_decimal, py_strip, splitlines};
 use workflow_platform::process::{Command, Error, Interrupts, Place, StartError, StartPart, Stop};
+use workflow_platform::python::{Problem, Search, Unavailable, Version};
 use workflow_pyvalue::pynum::format_fixed;
 use workflow_pyvalue::value::{loads, LoadsError, Value};
 
-use crate::child_env::child_env;
+use crate::child_env::{child_env, target_folders};
 use crate::compatibility::version_key;
 use crate::pyops::{returncode, shell_quoted};
 use crate::release::Natural;
@@ -56,13 +56,12 @@ pub const STEP_RATE_LIMITED: &str =
 pub const STEP_INCOMPLETE: &str = "fix what is named, then run the command again";
 /// Not in Python, which runs the script with its own interpreter.
 pub const STEP_PYTHON: &str =
-    "install Python 3.11 or later as `python3` on the PATH, then run the command again";
+    "install Python 3.11 or later as `python3` on the PATH, or beside an older `python3` as \
+     `python3.14`, `python3.13`, `python3.12` or `python3.11`, then run the command again";
 
-const PYTHON: &str = "python3";
 const OWN_PROGRAM: &str = "/proc/self/exe";
 /// The Python that the Manager's own package requires.
-const OLDEST_PYTHON: (u32, u32) = (3, 11);
-const ASK_VERSION: &str = "import sys; print('%d.%d' % sys.version_info[:2])";
+const OLDEST_PYTHON: Version = (3, 11);
 const VERSION_TIMEOUT: Duration = Duration::from_secs(10);
 const GRACE: Duration = Duration::from_secs(2);
 
@@ -152,7 +151,7 @@ pub enum LaunchError {
     Interrupted,
     /// The script did not finish within its time.
     Timeout,
-    /// The script did not start: there is no usable `python3`.
+    /// The script did not start: there is no usable Python.
     NoPython(NotAvailable),
     /// The script did not start: `str()` of the `OSError`.
     NotStarted(String),
@@ -160,8 +159,9 @@ pub enum LaunchError {
     Lost(String),
 }
 
-/// Run `script`, a verified release's copy, once: `python3 -I -B SCRIPT ARGS` in the script's
-/// own folder, with the environment of [`child_env`] and a session of its own.
+/// Run `script`, a verified release's copy, once: `PYTHON -I -B SCRIPT ARGS` in the script's own
+/// folder, with the environment of [`child_env`] and a session of its own. The Python is the one that
+/// [`Search`] finds outside the repository of `root`.
 ///
 /// A script that ended before the Ctrl-C was seen counts; the caller's next check sees it.
 pub fn launch_script(
@@ -173,13 +173,24 @@ pub fn launch_script(
 ) -> Result<Finished, LaunchError> {
     let script = py_normalize(script);
     let folder = py_parent(&script);
-    let python = Command::new(PYTHON)
-        .args(["-I", "-B"])
-        .env(child_env(root))
-        .directory(&folder)
-        .place(Place::OwnSession(Stop::Terminate { grace: GRACE }));
-    require_python(&python, &folder, interrupts)?;
-    let started = python.arg(&script).args(args).spawn(interrupts);
+    let env = child_env(root);
+    let command = |program: &Path| {
+        Command::new(program)
+            .env(&env)
+            .directory(&folder)
+            .place(Place::OwnSession(Stop::Terminate { grace: GRACE }))
+    };
+    let path = std::env::var_os("PATH");
+    let search = Search {
+        oldest: OLDEST_PYTHON,
+        path: path.as_deref(),
+        folders: &target_folders(root),
+        limit: VERSION_TIMEOUT,
+    };
+    let python = search.find(command, interrupts);
+    let python = python.map_err(|error| no_python(error, &folder, own_program_is_shown()))?;
+    let command = command(&python.path).args(["-I", "-B"]);
+    let started = command.arg(&script).args(args).spawn(interrupts);
     let done = started
         .map_err(|error| failure(error, &folder))?
         .finish(interrupts, Some(timeout))
@@ -194,50 +205,35 @@ pub fn launch_script(
     })
 }
 
-/// Refuse a `python3` that is missing or older than [`OLDEST_PYTHON`].
-fn require_python(
-    python: &Command,
-    folder: &Path,
-    interrupts: &Interrupts,
-) -> Result<(), LaunchError> {
-    let refused = |cause: String| Err(LaunchError::NoPython(NotAvailable::new(cause, STEP_PYTHON)));
-    let ask = python.clone().args(["-c", ASK_VERSION]);
-    let done = ask.timeout(VERSION_TIMEOUT).run(interrupts);
-    let done = done.map_err(|error| failure(error, folder))?;
-    if done.timed_out {
-        let limit = VERSION_TIMEOUT.as_secs();
-        return refused(format!(
-            "the `{PYTHON}` on the PATH did not tell its version within {limit} seconds"
-        ));
+/// `folder` is where the program was to start, and `shown` tells whether `/proc` leads to this binary.
+fn no_python(error: Unavailable, folder: &Path, shown: bool) -> LaunchError {
+    match error {
+        Unavailable::Error(error) => explained(error, folder, shown),
+        Unavailable::Refused(Problem::NotStarted { .. }) if !shown => no_proc(),
+        Unavailable::Refused(problem) => {
+            LaunchError::NoPython(NotAvailable::new(problem.to_string(), STEP_PYTHON))
+        }
     }
-    let printed = std::str::from_utf8(&done.stdout).unwrap_or_default();
-    let version = printed
-        .trim_end()
-        .split_once('.')
-        .and_then(|(major, minor)| {
-            let number = |text: &str| text.parse::<u32>().ok();
-            Some((number(major)?, number(minor)?))
-        });
-    let (major, minor) = OLDEST_PYTHON;
-    match version.filter(|_| done.success()) {
-        Some(found) if found >= OLDEST_PYTHON => Ok(()),
-        Some((old_major, old_minor)) => refused(format!(
-            "the `{PYTHON}` on the PATH is Python {old_major}.{old_minor}; the retention script \
-             needs {major}.{minor} or later"
-        )),
-        None => refused(format!(
-            "the `{PYTHON}` on the PATH did not tell its version (exit status {})",
-            returncode(done.status)
-        )),
-    }
+}
+
+/// The program is started through this binary's own link in `/proc`.
+fn no_proc() -> LaunchError {
+    LaunchError::NotStarted(
+        "/proc does not show this process, and a program cannot get a session of its own without \
+         that"
+            .to_owned(),
+    )
+}
+
+fn own_program_is_shown() -> bool {
+    Path::new(OWN_PROGRAM).exists()
 }
 
 /// `folder` is where the program was to start.
 fn failure(error: Error, folder: &Path) -> LaunchError {
-    explained(error, folder, Path::new(OWN_PROGRAM).exists())
+    explained(error, folder, own_program_is_shown())
 }
 
-/// `shown` tells whether `/proc` leads to this binary.
 fn explained(error: Error, folder: &Path, shown: bool) -> LaunchError {
     let StartError { part, error } = match error {
         Error::Interrupted => return LaunchError::Interrupted,
@@ -251,19 +247,11 @@ fn explained(error: Error, folder: &Path, shown: bool) -> LaunchError {
     match part {
         StartPart::Directory => LaunchError::NotStarted(oserror_text(&error, Some(folder), None)),
         StartPart::Launcher => LaunchError::NotStarted(oserror_text(&error, None, None)),
-        // The program is started through this binary's own link in `/proc`.
-        StartPart::Program if !shown => LaunchError::NotStarted(
-            "/proc does not show this process, and a program cannot get a session of its own \
-             without that"
-                .to_owned(),
-        ),
+        StartPart::Program if !shown => no_proc(),
+        // The Python that told its version just before.
         StartPart::Program => {
-            let cause = if error.kind() == io::ErrorKind::NotFound {
-                format!("there is no `{PYTHON}` on the PATH that the script gets")
-            } else {
-                let error = oserror_text(&error, None, None);
-                format!("the `{PYTHON}` on the PATH cannot start: {error}")
-            };
+            let error = oserror_text(&error, None, None);
+            let cause = format!("the Python on the PATH cannot start: {error}");
             LaunchError::NoPython(NotAvailable::new(cause, STEP_PYTHON))
         }
     }
@@ -372,7 +360,7 @@ pub fn shown(value: &Value) -> String {
     )
 }
 
-fn validate(report: &Value) -> Checked<()> {
+pub(crate) fn validate(report: &Value) -> Checked<()> {
     need_bool(report, "complete", "")?;
     for entry in need_list(report, "read_errors", "")? {
         need_str(entry, "path", "read_errors[]", Some(PATH_LIMIT))?;
@@ -889,6 +877,8 @@ pub fn section(
 
 #[cfg(test)]
 mod tests {
+    use std::io;
+
     use super::*;
 
     #[test]
@@ -908,25 +898,31 @@ mod tests {
 
     #[test]
     fn a_missing_proc_is_not_a_missing_python() {
-        let told = |shown| {
-            let (part, error) = (StartPart::Program, io::Error::from_raw_os_error(2));
-            explained(
-                Error::Start(StartError { part, error }),
-                Path::new("/f"),
-                shown,
-            )
+        let error = || io::Error::from_raw_os_error(2);
+        let folder = Path::new("/f");
+        let asked = |shown| {
+            let (name, program) = ("python3".to_owned(), "/bin/python3".into());
+            let error = error();
+            let problem = Problem::NotStarted {
+                name,
+                program,
+                error,
+            };
+            no_python(Unavailable::Refused(problem), folder, shown)
         };
-        let LaunchError::NoPython(missing) = told(true) else {
-            panic!("{:?}", told(true));
+        let started = |shown| {
+            let (part, error) = (StartPart::Program, error());
+            explained(Error::Start(StartError { part, error }), folder, shown)
         };
-        let cause = "there is no `python3` on the PATH that the script gets";
-        assert_eq!((&*missing.cause, &*missing.step), (cause, STEP_PYTHON));
-        let LaunchError::NotStarted(text) = told(false) else {
-            panic!("{:?}", told(false));
-        };
-        assert!(
-            text.starts_with("/proc does not show this process"),
-            "{text}"
-        );
+        let why = "cannot start: [Errno 2] No such file or directory";
+        for (told, named) in [
+            (asked(true), "python3"),
+            (started(true), "the Python on the PATH"),
+        ] {
+            let missing = NotAvailable::new(format!("{named} {why}"), STEP_PYTHON);
+            assert_eq!(told, LaunchError::NoPython(missing));
+        }
+        assert_eq!(asked(false), no_proc());
+        assert_eq!(started(false), no_proc());
     }
 }

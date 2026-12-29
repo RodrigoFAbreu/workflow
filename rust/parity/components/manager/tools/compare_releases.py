@@ -60,7 +60,7 @@ RUST = COMPONENT.parent.parent.parent
 sys.path.insert(0, str(COMPONENT / "fixtures"))
 import run_case  # noqa: E402
 
-VERSION = "1.23.3"
+VERSION = "1.23.4"
 PINS = RUST / "crates/workflow-manager/src/published_releases.json"
 RECORD = ".workflow-manager/installation.json"
 STATE = "docs/ai-workflow/WORKFLOW_STATE.json"

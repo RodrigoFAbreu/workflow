@@ -1,27 +1,50 @@
-//! Port of `workflow_manager/child_env.py`: the environment of every program the Manager starts.
+//! Port of `workflow_manager/child_env.py`: the environment of every program the Manager starts, and where
+//! the program is looked up. The rules are those of `workflow_core::programs` and
+//! `workflow_core::git_environment`; here is what the Manager applies them to.
 
 use std::collections::BTreeSet;
 use std::ffi::{OsStr, OsString};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
-use workflow_platform::process::{coerced_ctype, trusted_path};
+use workflow_core::git_environment::is_kept;
+use workflow_core::programs::{is_home_folder, program_for, repository_folders, trusted_path};
+use workflow_core::pyfmt::os::py_realpath;
+use workflow_platform::process::coerced_ctype;
 
 use crate::compatibility::Environment;
 
-/// This process's environment, with the `LC_CTYPE` of [`coerced_ctype`] and the `PATH` that
-/// [`trusted_path`] gives for `target`.
-pub fn child_env(target: &Path) -> Environment {
-    for_child(environ().into_iter().collect(), target)
+/// The folders that no program is taken from: every checkout of the repositories that hold `target`,
+/// and `target` itself. The home folder is never one of them.
+pub fn target_folders(target: &Path) -> Vec<PathBuf> {
+    let place = py_realpath(target).unwrap_or_else(|_| target.to_owned());
+    let mut folders = repository_folders(&place);
+    if !folders.contains(&place) && !is_home_folder(&place) {
+        folders.push(place);
+    }
+    folders
 }
 
-fn for_child(mut env: Environment, target: &Path) -> Environment {
+/// This process's environment for a program that works on `target`: the `PATH` that [`trusted_path`]
+/// leaves outside [`target_folders`], of the `GIT_*` variables those that [`is_kept`] names, and the
+/// `LC_CTYPE` of [`coerced_ctype`].
+pub fn child_env(target: &Path) -> Environment {
+    for_child(environ().into_iter().collect(), &target_folders(target))
+}
+
+/// What to start for the program `name` with the environment `env` of [`child_env`]: the name, or a
+/// file when the `PATH` would first find one that leads into [`target_folders`].
+pub fn program(name: &OsStr, env: &Environment, target: &Path) -> OsString {
+    program_for(name, env.get(OsStr::new("PATH")), &target_folders(target))
+}
+
+fn for_child(mut env: Environment, folders: &[PathBuf]) -> Environment {
+    env.retain(|name, _| is_kept(name.as_bytes()));
     if let Some(value) = coerced_ctype(|name| env.get(OsStr::new(name))) {
         env.insert("LC_CTYPE".into(), value.into());
     }
     let path = env.get(OsStr::new("PATH"));
-    let roots = [target.to_path_buf()];
-    if let Some(path) = trusted_path(path.map(|path| path.as_os_str()), &roots) {
+    if let Some(path) = trusted_path(path.map(|path| path.as_os_str()), folders) {
         env.insert("PATH".into(), path);
     }
     env
@@ -77,7 +100,28 @@ mod tests {
         let given = environment(&[("LANG", "C"), ("PATH", "bin:/bin"), ("X", "1")]);
         let mut expected = environment(&[("LC_CTYPE", "C.UTF-8"), ("PATH", "/bin")]);
         expected.extend(environment(&[("LANG", "C"), ("X", "1")]));
-        assert_eq!(for_child(given, Path::new("/nowhere")), expected);
+        assert_eq!(for_child(given, &["/nowhere".into()]), expected);
+    }
+
+    #[test]
+    fn a_child_gets_the_git_variables_of_the_list() {
+        let kept = [
+            ("GIT_ASKPASS", "a"),
+            ("GIT_AUTHOR_NAME", "b"),
+            ("GIT_CONFIG_COUNT", "1"),
+            ("GIT_CONFIG_KEY_0", "c.d"),
+            ("GIT_CONFIG_VALUE_0", "e"),
+            ("GIT_CONFIG_PARAMETERS", "'f.g=h'"),
+            ("LC_ALL", "C"),
+        ];
+        let mut given = environment(&kept);
+        given.extend(environment(&[
+            ("GIT_DIR", "/x"),
+            ("GIT_EXTERNAL_DIFF", "x"),
+            ("GIT_EXEC_PATH", "/x"),
+            ("GIT_A_LATER_ONE", "x"),
+        ]));
+        assert_eq!(for_child(given, &[]), environment(&kept));
     }
 
     #[test]

@@ -48,7 +48,7 @@
    "--inside",
    "target",
    "--path",
-   "{CWD}/target/bin",
+   "{CWD}/target/bin:{COMPONENT}/fixtures/m15_outside",
    "--env",
    "WORKFLOW_MANAGER_RELEASE_SOURCE=../source",
    "--env",
@@ -117,7 +117,7 @@
    "--inside",
    "target",
    "--path",
-   "{CWD}/target/bin",
+   "{CWD}/target/bin:{COMPONENT}/fixtures/m15_outside",
    "--env",
    "WORKFLOW_MANAGER_RELEASE_SOURCE=../source",
    "--env",
@@ -134,7 +134,7 @@
    "--pins",
    "{COMPONENT}/fixtures/m9a_no_pins.json",
    "--manager-version",
-   "1.23.3",
+   "1.23.4",
    "status",
    "nothing"
   ]

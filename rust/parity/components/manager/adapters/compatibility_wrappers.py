@@ -149,8 +149,8 @@ def git_argv(repo, args):
 
 @_in_world
 def git_env(target, extra_config, drop_config_parameters):
-    env = _module().git_env(_path(target), tuple(tuple(pair) for pair in extra_config), drop_config_parameters)
-    return dict(sorted(env.items()))
+    options = _module().git_options(_path(target), tuple(tuple(pair) for pair in extra_config), drop_config_parameters)
+    return dict(sorted(options["env"].items()))
 
 
 @_in_world

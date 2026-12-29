@@ -10,6 +10,7 @@
 use std::ffi::OsStr;
 use std::fs;
 use std::ops::Deref;
+use std::os::unix::fs::symlink;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
@@ -31,6 +32,8 @@ use workflow_platform::process::{start_launcher_if_asked, Interrupts};
 use workflow_pyvalue::value::{dumps, loads, Value};
 
 const LONG: Duration = Duration::from_secs(60);
+/// The programs of the host that the scripts start.
+const TOOLS: [&str; 3] = ["cat", "setsid", "sleep"];
 /// A child that ignores SIGTERM, and the ids of both processes in `pids`.
 const FAMILY: &str = "(trap '' TERM; exec sleep 60) &\necho $! $$ >> \"$1/pids\"\n";
 
@@ -47,6 +50,7 @@ const TESTS: &[(&str, Test)] = tests![
     every_check_ends_the_call,
     a_process_that_left_the_group,
     the_version_of_python,
+    a_python_with_its_version_in_its_name,
     a_ctrl_c_passes_every_boundary,
     nothing_is_asked_unless_the_policy_alerts,
     the_copy_lasts_as_long_as_the_script_is_held,
@@ -91,7 +95,8 @@ impl Drop for Scratch {
 }
 
 impl Scratch {
-    /// A target and a stand-in `python3`, which says that it is 3.11.
+    /// A target and a stand-in `python3`, which says that it is 3.11. The `PATH` is its folder alone,
+    /// with links to the tools: a Python of the host would be found beside one that is too old.
     fn new(name: &str) -> Scratch {
         let id = std::process::id();
         let base = std::env::temp_dir().join(format!("wm-retention-{id}-{name}"));
@@ -100,9 +105,15 @@ impl Scratch {
         fs::create_dir_all(own.parent().unwrap()).unwrap();
         fs::write(own, "").unwrap();
         fs::create_dir_all(scratch.script().parent().unwrap()).unwrap();
-        scratch.python("echo 3.11");
-        let entries = [scratch.0.join("bin"), "/usr/bin".into(), "/bin".into()];
-        std::env::set_var("PATH", std::env::join_paths(entries).unwrap());
+        scratch.python(&told("3.11"));
+        let bin = scratch.0.join("bin");
+        for tool in TOOLS {
+            let mut places = ["/usr/bin", "/bin"]
+                .map(|folder| Path::new(folder).join(tool))
+                .into_iter();
+            symlink(places.find(|file| file.exists()).unwrap(), bin.join(tool)).unwrap();
+        }
+        std::env::set_var("PATH", bin);
         scratch
     }
 
@@ -124,6 +135,7 @@ impl Scratch {
         let done = Command::new("/bin/sh")
             .args(["-c", write, "sh"])
             .args([file.as_os_str(), OsStr::new(body)])
+            .env("PATH", "/usr/bin:/bin")
             .status();
         assert!(done.unwrap().success());
     }
@@ -172,6 +184,11 @@ impl Scratch {
     fn ran(&self) -> bool {
         self.0.join("ran").exists()
     }
+}
+
+/// The answer of a stand-in that is Python `version`.
+fn told(version: &str) -> String {
+    format!("printf '{version}\\n%s' \"$0\"")
 }
 
 /// Whether `pid` runs. A zombie does not.
@@ -263,28 +280,27 @@ fn a_process_that_left_the_group(scratch: &Scratch, interrupts: &Interrupts) {
 
 fn the_version_of_python(scratch: &Scratch, interrupts: &Interrupts) {
     for good in ["3.11", "3.14", "3.100", "4.0"] {
-        scratch.python(&format!("echo {good}"));
+        scratch.python(&told(good));
         let done = scratch.launch("echo $#; exit 3", LONG, interrupts);
         let done = done.unwrap();
         assert_eq!((done.returncode, done.stdout), (3, b"1\n".to_vec()));
     }
     let old = |version| {
         format!(
-            "the `python3` on the PATH is Python {version}; the retention script needs 3.11 or \
-             later"
+            "python3 is Python {version}; there is no python3.14, python3.13, python3.12 or \
+             python3.11 on the PATH"
         )
     };
-    let silent =
-        |code| format!("the `python3` on the PATH did not tell its version (exit status {code})");
+    let silent = |how| format!("python3 did not tell its version ({how})");
     let cases = [
         ("echo 3.10", old("3.10")),
         ("echo 3.9", old("3.9")),
         ("echo 2.7", old("2.7")),
-        ("echo 3.14; exit 1", silent("1")),
-        ("echo 3.14; kill -9 $$", silent("-9")),
-        ("echo 3", silent("0")),
-        ("echo Python 3.14", silent("0")),
-        (":", silent("0")),
+        ("echo 3.14; exit 1", silent("exit status: 1")),
+        ("echo 3.14; kill -9 $$", silent("signal: 9 (SIGKILL)")),
+        ("echo 3", silent("exit status: 0")),
+        ("echo Python 3.14", silent("exit status: 0")),
+        (":", silent("exit status: 0")),
     ];
     for (answer, cause) in cases {
         scratch.python(answer);
@@ -297,6 +313,20 @@ fn the_version_of_python(scratch: &Scratch, interrupts: &Interrupts) {
     }
 }
 
+/// Beside a `python3` that is too old, and with the script started by the program's own path.
+fn a_python_with_its_version_in_its_name(scratch: &Scratch, interrupts: &Interrupts) {
+    scratch.python("echo 3.10");
+    let named = scratch.0.join("bin/python3.13");
+    let body = "#!/bin/sh\nif [ \"$3\" = -c ]; then printf '3.13\\n%s' \"$0\"; exit; fi\n\
+                echo \"$0\" \"$1\" \"$2\"\n";
+    scratch.executable(&named, body);
+    let done = scratch.launch("", LONG, interrupts).unwrap();
+    assert_eq!(
+        String::from_utf8(done.stdout).unwrap(),
+        format!("{} -I -B\n", named.display())
+    );
+}
+
 fn no_python_on_the_path(scratch: &Scratch, _: &Interrupts) {
     let ran = scratch.0.join("ran");
     let other = format!("#!/bin/sh\necho x > '{}'\n", ran.display());
@@ -306,10 +336,14 @@ fn no_python_on_the_path(scratch: &Scratch, _: &Interrupts) {
     let entries = [&inside, Path::new(""), Path::new("."), Path::new("bin")];
     std::env::set_var("PATH", std::env::join_paths(entries).unwrap());
     let refusal = scratch.refusal();
-    let cause = "there is no `python3` on the PATH that the script gets";
+    let cause = format!(
+        "there is no python3, python3.14, python3.13, python3.12 or python3.11 on the PATH ({} is \
+         not used: it lies in the repository, or its PATH entry is not absolute)",
+        inside.join("python3").display()
+    );
     assert_eq!(
         (&refusal.cause[..], &refusal.step[..]),
-        (cause, STEP_PYTHON)
+        (&cause[..], STEP_PYTHON)
     );
     assert!(!scratch.ran());
 }

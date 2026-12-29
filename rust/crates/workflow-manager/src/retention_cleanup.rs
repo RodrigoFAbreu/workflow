@@ -51,6 +51,7 @@ pub const PROBLEM_LIMIT: usize = 5;
 pub const REASON_TRACKED: &str = "Git tracks files under its review folder (the engine archives \
                                   untracked folders only)";
 pub const REASON_ID: &str = "its id is not one the engine accepts";
+pub const REASON_ARCHIVE: &str = "the index does not show that its archive is of this repository";
 pub const BY_HAND: &str =
     "by hand, one item at a time: the Workflow's user-only `/archive-finished-item ID`; for an \
      item that is already archived, `python3 -I scripts/workflow_retention.py remove ID --apply` \
@@ -100,7 +101,7 @@ fn git(
 ) -> Result<Communicated, Stop<Failure>> {
     let env = git_env(target, config, true);
     let argv = git_argv(target, args);
-    communicate(&argv, &env, None, GIT_TIMEOUT, interrupts).map_err(|error| match error {
+    communicate(target, &argv, &env, None, GIT_TIMEOUT, interrupts).map_err(|error| match error {
         NotRun::Interrupted => Stop::Raised(Failure::Interrupted),
         NotRun::Exception(class) => Stop::Refusal(refusal(
             format!("retention cleanup: Git could not be asked ({class})"),
@@ -365,8 +366,8 @@ pub fn preflight<R, E: From<Failure>>(
     if flag != ScriptState::Ok {
         return refuse(format!("retention cleanup: {cause}"), step);
     }
-    // Not in Python. The script finds the archive store by HOME alone: no argument of the
-    // Manager's names one. An empty HOME is the root folder there.
+    // The script finds the archive store by HOME alone: no argument of the Manager's names one.
+    // An empty HOME is the root folder there.
     let home = std::env::var_os("HOME").filter(|home| !home.is_empty());
     if home.is_some_and(|home| !Path::new(&home).is_absolute()) {
         return refuse(
@@ -526,12 +527,22 @@ fn at_limit(numbers: &Numbers, thresholds: &Numbers, keys: &[&'static str]) -> V
 }
 
 /// Why an entry may not be planned.
-fn ineligible(entry: &Value) -> Option<&'static str> {
+fn ineligible(report: &Value, entry: &Value) -> Option<&'static str> {
     if !plannable_id(id(entry)) {
         return Some(REASON_ID);
     }
     let folder = entry.get("review_folder").unwrap_or(&Value::None);
-    (number_of(folder, "tracked_files") > 0).then_some(REASON_TRACKED)
+    if number_of(folder, "tracked_files") > 0 {
+        return Some(REASON_TRACKED);
+    }
+    // One item that the engine refuses would stop the run before the others.
+    let elsewhere = |archive: &&Value| {
+        string_of(archive, "work_item_id") == id(entry) && string_of(archive, "item") != "finished"
+    };
+    members(report, "archives")
+        .iter()
+        .find(elsewhere)
+        .map(|_| REASON_ARCHIVE)
 }
 
 fn id(entry: &Value) -> &str {
@@ -615,7 +626,7 @@ pub fn select(state: &PolicyState, report: &Value) -> Plan {
         if kept.contains(&own) {
             continue;
         }
-        match ineligible(entry) {
+        match ineligible(report, entry) {
             None => eligible.push(entry),
             Some(REASON_ID) => {
                 let named = shown(&Value::Str(own.to_owned()));
@@ -854,4 +865,82 @@ pub fn preview_lines(plan: &Plan, target: &Path, extra: &[String]) -> Vec<String
     ));
     lines.push(format!("  {BY_HAND}"));
     lines
+}
+
+#[cfg(test)]
+mod tests {
+    use workflow_pyvalue::value::loads;
+
+    use super::*;
+    use crate::retention::validate;
+    use crate::retention_prune::{self, Limits};
+
+    /// A report of four finished items, oldest last: one with an archive, one with an archive that
+    /// the engine does not show as this repository's, one with none, and one with only an archive.
+    fn report(class: &str) -> Value {
+        let item = |id: &str, folder: bool, present: bool, readable: bool| {
+            format!(
+                r#"{{"work_item_id":"{id}","last_transition":"2026-01-01T00:00:00Z",
+                "review_folder":{{"present":{folder},"tracked_files":0,"bytes":10}},
+                "archive":{{"present":{present},"readable":{readable}}}}}"#
+            )
+        };
+        let archive = |id: &str, class: &str| {
+            format!(
+                r#"{{"name":"{id}.tar.zst","work_item_id":"{id}","bytes":3,"age_days":90,
+                "modified":"2026-01-01T00:00:00Z","prunable":false,"item":"{class}"}}"#
+            )
+        };
+        let finished = [
+            item("only-archive", false, true, true),
+            item("none", true, false, true),
+            item("elsewhere", true, false, false),
+            item("archived", true, true, true),
+        ];
+        let archives = [
+            archive("only-archive", "finished"),
+            archive("elsewhere", class),
+            archive("older", class),
+        ];
+        let text = format!(
+            r#"{{"complete":true,"read_errors":[],"repository":"owner/app","archive_dir":"/a/app",
+            "ttl_days":30,"keep_recent":3,"finished":[{}],"kept_recent":[],"not_finished":[],
+            "removing":[],"archives":[{}],"index_problem":"index.jsonl is not usable",
+            "totals":{{"finished":4,"finished_folder_bytes":30,"archives":3,"prunable":0}}}}"#,
+            finished.join(","),
+            archives.join(",")
+        );
+        loads(&text).unwrap()
+    }
+
+    #[test]
+    fn a_cleanup_passes_over_an_archive_that_is_not_shown_as_this_repositorys() {
+        let mut state = PolicyState::new(State::Adopted);
+        state.policy = Some(loads(r#"{"thresholds":{"finished_items":1}}"#).unwrap());
+        for class in ["foreign", "unproven", "a-later-class"] {
+            let report = report(class);
+            validate(&report).unwrap();
+            let plan = select(&state, &report);
+            let planned = plan
+                .items
+                .iter()
+                .map(|i| (i.work_item_id.as_str(), i.action));
+            let expected = [
+                ("archived", Action::RemoveOnly),
+                ("none", Action::ArchiveThenRemove),
+            ];
+            assert_eq!(planned.collect::<Vec<_>>(), expected, "{class}");
+            assert_eq!(plan.skipped, [("elsewhere".to_owned(), REASON_ARCHIVE)]);
+            assert_eq!(plan.outcome, Some(Outcome::Exhausted));
+
+            let limits = Limits {
+                ttl_days: 30,
+                cap: 5,
+            };
+            let plan = retention_prune::select(&report, limits, "").unwrap();
+            let pruned = plan.entries.iter().map(|entry| entry.id.as_str());
+            assert_eq!(pruned.collect::<Vec<_>>(), ["only-archive"], "{class}");
+            assert_eq!(plan.skipped, []);
+        }
+    }
 }

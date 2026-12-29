@@ -123,8 +123,8 @@ impl Scratch {
         );
         fs::write(folder.join("retention-adoption.json"), record).unwrap();
         // `sh` writes it: a child could still have a descriptor of ours when it is started.
-        let python =
-            "#!/bin/sh\n[ \"$3\" = -c ] && { echo 3.11; exit; }\nshift 2\nexec /bin/sh \"$@\"\n";
+        let python = "#!/bin/sh\n[ \"$3\" = -c ] && { printf '3.11\\n%s' \"$0\"; exit; }\n\
+                      shift 2\nexec /bin/sh \"$@\"\n";
         let write = "mkdir \"$1\"; printf %s \"$2\" > \"$1/python3\"; chmod 755 \"$1/python3\"";
         let bin = scratch.0.join("bin");
         let done = Command::new("/bin/sh")
@@ -409,7 +409,7 @@ fn no_python_on_the_path(scratch: &Scratch, interrupts: &Interrupts) {
     std::env::set_var("PATH", scratch.0.join("t"));
     let done = scratch.run(NEVER, Settings::default(), interrupts, |_| ());
     let line = "  1. a: stopped at archive: the script could not be started (there is no \
-                `python3` on the PATH that the script gets)";
+                python3, python3.14, python3.13, python3.12 or python3.11 on the PATH)";
     assert_eq!(done.lines[1], line);
     assert!(done.lines[3].contains("; a was not archived and its folder is untouched"));
     assert_eq!((done.report.exit_code, done.calls.len()), (1, 0));

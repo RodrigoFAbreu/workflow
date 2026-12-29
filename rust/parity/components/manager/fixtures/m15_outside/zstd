@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stands outside the repository, after the entry that an m15-planted-* case looks at: no command there needs it.
+echo "$0 $*" >> ran-outside
+exit 97

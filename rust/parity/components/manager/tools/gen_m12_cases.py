@@ -491,8 +491,7 @@ def refusal_cases():
 def home_cases():
     """A HOME that is no absolute path, and an empty one."""
     for label, arguments in (("", ["target"]), ("-confirmed", ["target", "--confirm", OF_TWO])):
-        command(f"home-relative{label}", arguments, [*installed(TWO), "--env", "HOME=home", "--listed", "target"],
-                defect="DIV-HOME-NOT-ABSOLUTE")
+        command(f"home-relative{label}", arguments, [*installed(TWO), "--env", "HOME=home", "--listed", "target"])
     # The script check comes first.
     command("home-relative-and-script", ["target"], [*installed(TWO), *REFUSALS["script"], "--env", "HOME=home", "--still",
                                                      "--discard", "target"])

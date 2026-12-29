@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stands outside the repository, after the entry that an m15-planted-* case looks at: runs the Git that comes next.
+PATH=${PATH#*"${0%/*}:"} exec git "$@"

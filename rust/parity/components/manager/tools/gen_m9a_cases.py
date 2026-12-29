@@ -20,7 +20,7 @@ PYTHON = ["{PYTHON}", "-s", "-S", "-B", "{COMPONENT}/adapters/manager_cli.py"]
 PINS = "{COMPONENT}/fixtures/pins.json"
 NO_PINS = "{COMPONENT}/fixtures/m9a_no_pins.json"
 #: The version of the published Manager, which the Python side reports.
-VERSION = "1.23.3"
+VERSION = "1.23.4"
 FOUND = {}
 #: Where a case's output holds the temporary directory it ran in, as its recording showed.
 TEMPORARY = json.loads(Path(__file__).with_name("m9a_temporary.json").read_text("utf-8"))
