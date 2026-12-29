@@ -394,6 +394,9 @@ in the daily run, instead of in the push. No required check changes its name.
   - Manager, the Python tests' own tools, and the names and runs of tests, 16 tests: `TestTestsStayHermetic` and `TestTheDescriptorProbe` (`test_discovery.py`), `TestClosedDefectCensus` (`test_workflow_2_6_0_hardening_disposable_repo.py`).
   - Manager, `package build`, which is not ported (D-035), 19 tests: `TestDeterministicBuild`, `TestPackageCommand` and `TestSha256Sums` (`test_release_source.py`).
   - Controller, 2 tests: `CodexHomeIsolationTest` (`test_usage.py`). It guards the environment of the Python test suite.
+- On 2026-12-28 the owner exempted four more classes (19 tests), under the same two conditions:
+  - Workflow, 15 tests: `TestGoverningVersionSweepEarlyCommandConformance` and `TestDeclarationCoverageEarlyCommandConformance` (`workflow_integration_test.py`). They check the text of the commands and of `PLAN_REVIEW_WORKFLOW.md`; the cutover requirement below keeps these checks.
+  - Manager, 2 tests, and Controller, 2 tests: `SourceTest` (`test_programs.py` of each). It checks the imports and the syntax of a Python file, which the port does not have.
 - An exemption can be reversed.
 - Cutover requirement: the exemption covers the Rust port, not the wording these classes check. The Python tests may be deleted only when something else makes these checks on the command and document texts:
   - All of the 24 text classes of the first part and the 14 of the second part, listed below.

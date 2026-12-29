@@ -13,9 +13,9 @@ in its own setting, so it needs its own verdict.
 | `mirrored` | 880 | 4705 | Rust tests or parity cases cover the class's scenarios (cited). A test of something that the port leaves out by decision is named with that decision |
 | `function-covered` | 85 | 531 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 0 | 0 | it checks something the port does not replace; an exemption is the owner's decision |
-| `exempt` | 230 | 1174 | the port does not replace what it checks; the owner exempted it (D-033) |
+| `exempt` | 231 | 1176 | the port does not replace what it checks; the owner exempted it (D-033) |
 | `dropped` | 112 | 574 | it tests only Workflow 2.5.1 or 2.6.0, whose support the owner dropped (D-031) |
-| `not-ported` | 54 | 148 | open: its slice has not landed, or left it for later |
+| `not-ported` | 53 | 146 | open: its slice has not landed, or left it for later |
 | Total | 1361 | 7132 | 155 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -761,7 +761,7 @@ in its own setting, so it needs its own verdict.
 | `test_pr_report.py` | `WaitBudgetTest` | 4 | 0 | `mirrored` | the wait for green checks: none, its length, its end, and no checks at all `rust/parity/components/controller/cases/c21j-report-wait` |
 | `test_pr_report.py` | `WaitReportsTest` | 3 | 0 | `mirrored` | pending checks that are reported at once `rust/parity/components/controller/cases/c21j-report-wait` |
 | `test_programs.py` | `GitTest` | 5 | 0 | `not-ported` |  |
-| `test_programs.py` | `SourceTest` | 2 | 0 | `not-ported` |  |
+| `test_programs.py` | `SourceTest` | 2 | 0 | `exempt` | the imports and the syntax of a Python file, which the port does not have (D-033) |
 | `test_programs.py` | `StartTest` | 6 | 0 | `not-ported` |  |
 | `test_programs.py` | `TableTest` | 5 | 0 | `not-ported` |  |
 | `test_protocol.py` | `EnvelopeHandlingTest` | 16 | 0 | `mirrored` | every answer, exit status, version and start failure that is accepted or refused `rust/parity/components/controller/cases/c8-protocol-envelope`, `rust/parity/components/controller/cases/c8-protocol-no-document`, `rust/crates/workflow-controller/tests/protocol.rs` |

@@ -2564,6 +2564,11 @@ evidence = [
 verdict = "exempt"
 reason = "it reads the imports and words of one Python source file"
 
+# SourceTest
+["test_programs.py::SourceTest"]
+verdict = "exempt"
+reason = "the imports and the syntax of a Python file, which the port does not have (D-033)"
+
 # LaunchTests
 # test_the_build_whose_digest_is_recorded_is_launched_and_the_same_build_unrecorded_is_not,
 #   test_a_malformed_record_does_not_admit_and_the_stop_text_says_it_was_ignored,

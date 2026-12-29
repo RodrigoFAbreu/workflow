@@ -114,13 +114,13 @@ one):
 | fingerprint_generalization | 19 / 154 | 1 / 3 | 18 / 151 | - | - | - | - |
 | fingerprint | 44 / 283 | 5 / 10 | 38 / 272 | - | 1 / 1 | - | - |
 | gate_policy | 57 / 467 | 2 / 50 | 53 / 410 | - | 2 / 7 | - | - |
-| integration | 65 / 399 | - | 21 / 168 | - | 42 / 216 | 2 / 15 | - |
+| integration | 65 / 399 | - | 21 / 168 | - | 44 / 231 | - | - |
 | protocol | 55 / 344 | 39 / 231 | 14 / 108 | - | 2 / 5 | - | - |
 | state_completion_obligations | 32 / 330 | 5 / 67 | 26 / 260 | - | 1 / 3 | - | - |
 | state_demo | 7 / 47 | - | 7 / 47 | - | - | - | - |
 | state | 187 / 1252 | 4 / 24 | 178 / 1202 | - | 5 / 26 | - | - |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - | - |
-| **total** | 528 / 3663 | 61 / 424 | 404 / 2937 | - | 61 / 287 | 2 / 15 | - |
+| **total** | 528 / 3663 | 61 / 424 | 404 / 2937 | - | 63 / 302 | - | - |
 
 ## Summary by category
 
@@ -128,11 +128,11 @@ one):
 |---|---|---|---|---|---|---|---|
 | behaviour | 336 / 2235 | 28 / 143 | 284 / 1992 | - | 24 / 100 | - | - |
 | doc-text | 45 / 296 | 1 / 31 | 14 / 114 | - | 30 / 151 | - | - |
-| generator | 110 / 780 | 25 / 163 | 76 / 566 | - | 7 / 36 | 2 / 15 | - |
+| generator | 110 / 780 | 25 / 163 | 76 / 566 | - | 9 / 51 | - | - |
 | backlog | 17 / 140 | 3 / 23 | 14 / 117 | - | - | - | - |
 | retention | 11 / 150 | 4 / 64 | 7 / 86 | - | - | - | - |
 | live-repo | 9 / 62 | - | 9 / 62 | - | - | - | - |
-| **total** | 528 / 3663 | 61 / 424 | 404 / 2937 | - | 61 / 287 | 2 / 15 | - |
+| **total** | 528 / 3663 | 61 / 424 | 404 / 2937 | - | 63 / 302 | - | - |
 
 ## Needs a verdict
 
@@ -361,8 +361,8 @@ None.
 | `TestGoldenCommandFileHashes` | 1 | doc-text | exempt | manual: command and document text: the command files in the test's list match their recorded SHA-256 (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files; calls no ported function) |
 | `TestUserOnlyCommandLineWidth` | 1 | doc-text | exempt | manual: command and document text: no prose line of the nine user-only command files is longer than 90 columns (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `accept-milestone.md`, `adopt-gate-policy.md`, `approve-review.md` (+6 more); calls no ported function) |
 | `TestCheckpointAnchorsEarlyCommandConformance` | 8 | doc-text | exempt | manual: command and document text: the plan commands check the checkpoint anchors before they publish and bind, and name each refusal (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `apply-plan-review.md`, `milestone-plan.md`, `request-plan-amendment.md`; calls no ported function) |
-| `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | exempt-candidate | manual: command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep (computed: needs-verdict, references no function of a ported module) |
-| `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | exempt-candidate | manual: command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-declaration and g2-plan-sweep-before-declaration (computed: needs-verdict, references no function of a ported module) |
+| `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | exempt | manual: command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep (computed: needs-verdict, references no function of a ported module) |
+| `TestDeclarationCoverageEarlyCommandConformance` | 8 | generator | exempt | manual: command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-declaration and g2-plan-sweep-before-declaration (computed: needs-verdict, references no function of a ported module) |
 | `TestRetiredDefaultCommandConformance` | 3 | doc-text | exempt | manual: command and document text: milestone-plan.md, apply-functional-review.md and apply-pr-review.md refuse a retired default version before they write (computed: exempt-candidate, command or document text (the name contains `Command`): reads the command files, `apply-functional-review.md`, `apply-pr-review.md`, `milestone-plan.md`; calls no ported function) |
 | `TestFunctionalFixCommitOrderConformance` | 4 | generator | exempt | manual: command text: the order of the commits apply-functional-review.md states (computed: needs-verdict, references no function of a ported module) |
 | `TestReviewStageWriteCommitRuleConformance` | 3 | doc-text | exempt | manual: command and document text: the review commands say which review-stage writes are committed and which stay uncommitted (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads the command files, `apply-implementation-review.md`, `apply-plan-review.md`, `record-manual-implementation-review.md` (+3 more); calls no ported function) |
