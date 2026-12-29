@@ -10,6 +10,7 @@
 use std::ffi::OsStr;
 use std::fs;
 use std::ops::Deref;
+use std::os::unix::fs::symlink;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
@@ -31,6 +32,8 @@ use workflow_platform::process::{start_launcher_if_asked, Interrupts};
 use workflow_pyvalue::value::{dumps, loads, Value};
 
 const LONG: Duration = Duration::from_secs(60);
+/// The programs of the host that the scripts start.
+const TOOLS: [&str; 3] = ["cat", "setsid", "sleep"];
 /// A child that ignores SIGTERM, and the ids of both processes in `pids`.
 const FAMILY: &str = "(trap '' TERM; exec sleep 60) &\necho $! $$ >> \"$1/pids\"\n";
 
@@ -92,7 +95,8 @@ impl Drop for Scratch {
 }
 
 impl Scratch {
-    /// A target and a stand-in `python3`, which says that it is 3.11.
+    /// A target and a stand-in `python3`, which says that it is 3.11. The `PATH` is its folder alone,
+    /// with links to the tools: a Python of the host would be found beside one that is too old.
     fn new(name: &str) -> Scratch {
         let id = std::process::id();
         let base = std::env::temp_dir().join(format!("wm-retention-{id}-{name}"));
@@ -102,8 +106,14 @@ impl Scratch {
         fs::write(own, "").unwrap();
         fs::create_dir_all(scratch.script().parent().unwrap()).unwrap();
         scratch.python(&told("3.11"));
-        let entries = [scratch.0.join("bin"), "/usr/bin".into(), "/bin".into()];
-        std::env::set_var("PATH", std::env::join_paths(entries).unwrap());
+        let bin = scratch.0.join("bin");
+        for tool in TOOLS {
+            let mut places = ["/usr/bin", "/bin"]
+                .map(|folder| Path::new(folder).join(tool))
+                .into_iter();
+            symlink(places.find(|file| file.exists()).unwrap(), bin.join(tool)).unwrap();
+        }
+        std::env::set_var("PATH", bin);
         scratch
     }
 
@@ -125,6 +135,7 @@ impl Scratch {
         let done = Command::new("/bin/sh")
             .args(["-c", write, "sh"])
             .args([file.as_os_str(), OsStr::new(body)])
+            .env("PATH", "/usr/bin:/bin")
             .status();
         assert!(done.unwrap().success());
     }
