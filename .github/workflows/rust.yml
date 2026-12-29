@@ -212,16 +212,19 @@ jobs:
         run: cargo fmt --all --check
       - name: cargo clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # One failure hides no other test program, and the log shows what a test prints, so also why
+      # one was skipped.
       - name: cargo test
         env:
+          RUST_TEST_NOCAPTURE: "1"
           ALL: ${{ needs.changes.outputs.all }}
           PACKAGES: ${{ needs.changes.outputs.packages }}
         run: |
           if [ "$ALL" = true ]; then
-            cargo test --workspace --locked
+            cargo test --workspace --locked --no-fail-fast
           else
             read -r -a packages <<< "$PACKAGES"
-            cargo test --locked "${packages[@]}"
+            cargo test --locked --no-fail-fast "${packages[@]}"
           fi
 
   # The Python tests of the port: the harness, its components, the launchers, the release tools,
