@@ -517,35 +517,61 @@ fn a_stash_a_replacement_and_a_head_elsewhere() {
     }
 }
 
-/// The variable that has [`a_clone_under_settings_that_name_a_filter`] do its work.
+/// The variables that have [`a_clone_under_settings_that_name_a_filter`] do its work: the file in which
+/// each filter that ran is named, and the filters that Git starts for a checkout and for a look at a file.
 const FILTER_MARK: &str = "CLONE_UNSEEN_FILTER_MARK";
+const FILTERS: &str = "CLONE_UNSEEN_FILTERS";
 
-/// The repository holds a pointer file as Git LFS writes it, and the person's own settings name a
-/// filter for it. The settings are read from the environment, so the look runs in a process of its own.
+/// The repository holds a pointer file as Git LFS writes it, and settings name a filter for it: those of the
+/// system or the person's own, as two programs, or with a `process`, which Git then starts in place of both.
+/// The files of the settings are the test's, so this computer's have no say, and each scene runs in a
+/// process of its own, because the settings are read from the environment.
 #[test]
 fn settings_that_name_a_filter_are_not_run_for_a_clone() {
-    let folder = Folder::new();
-    let (settings, mark) = (
-        folder.path().join("settings"),
-        folder.path().join("filtered"),
-    );
-    let path = mark.display();
-    let filter = format!(
-        "[filter \"lfs\"]\nclean = \"touch '{path}'; cat\"\nsmudge = \"touch '{path}'; echo data\"\nrequired = true\n"
-    );
-    fs::write(&settings, filter).unwrap();
-    let done = Command::new(std::env::current_exe().unwrap())
-        .args([
-            "--exact",
-            "a_clone_under_settings_that_name_a_filter",
-            "--nocapture",
-        ])
-        .env("GIT_CONFIG_GLOBAL", &settings)
-        .env(FILTER_MARK, &mark)
-        .output()
-        .unwrap();
-    let said = String::from_utf8_lossy(&[done.stdout, done.stderr].concat()).into_owned();
-    assert!(done.status.success() && said.contains("1 passed"), "{said}");
+    let mut problems = String::new();
+    for place in ["GIT_CONFIG_SYSTEM", "GIT_CONFIG_GLOBAL"] {
+        for (with_process, filters) in [(false, "smudge clean"), (true, "process process")] {
+            let folder = Folder::new();
+            let mark = folder.path().join("filtered");
+            let ran = |filter: &str| format!("echo {filter} >> '{}'", mark.display());
+            let mut settings = format!(
+                "[filter \"lfs\"]\nclean = \"{}; cat\"\nsmudge = \"{}; echo data\"\nrequired = true\n",
+                ran("clean"),
+                ran("smudge")
+            );
+            if with_process {
+                // It does not speak the protocol: Git has to start it to find that out.
+                settings += &format!("process = \"{}; exit 1\"\n", ran("process"));
+            }
+            let settings = folder.write("settings", settings);
+            let mut own = Command::new(std::env::current_exe().unwrap());
+            own.args([
+                "--exact",
+                "a_clone_under_settings_that_name_a_filter",
+                "--nocapture",
+            ]);
+            for name in [
+                "GIT_CONFIG_NOSYSTEM",
+                "GIT_CONFIG_COUNT",
+                "GIT_CONFIG_PARAMETERS",
+            ] {
+                own.env_remove(name);
+            }
+            let done = own
+                .env("GIT_CONFIG_SYSTEM", "/dev/null")
+                .env("GIT_CONFIG_GLOBAL", "/dev/null")
+                .env(place, &settings)
+                .env(FILTER_MARK, &mark)
+                .env(FILTERS, filters)
+                .output()
+                .unwrap();
+            let said = String::from_utf8_lossy(&[done.stdout, done.stderr].concat()).into_owned();
+            if !done.status.success() || !said.contains("1 passed") {
+                problems += &format!("{place}, {filters}: {said}\n");
+            }
+        }
+    }
+    assert!(problems.is_empty(), "{problems}");
 }
 
 /// Does nothing on its own: [`settings_that_name_a_filter_are_not_run_for_a_clone`] runs it.
@@ -554,33 +580,58 @@ fn a_clone_under_settings_that_name_a_filter() {
     let Some(mark) = std::env::var_os(FILTER_MARK).map(PathBuf::from) else {
         return;
     };
+    let filters = std::env::var(FILTERS).unwrap();
+    let (for_a_checkout, for_a_look) = filters.split_once(' ').unwrap();
+    let none_ran = |what: &str| {
+        let ran = fs::read_to_string(&mark).unwrap_or_default();
+        assert!(ran.is_empty(), "{what}: a filter ran: {ran}");
+    };
+    // The same settings do start the filter for a Git of the person, so the scene is one where it could run.
+    let runs_for_the_person = |args: &[&OsStr], filter: &str| {
+        let mut own = Command::new("git");
+        let done = own.args(args).env("GIT_OPTIONAL_LOCKS", "0").output();
+        let ran = fs::read_to_string(&mark).unwrap_or_default();
+        let problem = String::from_utf8_lossy(&done.unwrap().stderr).into_owned();
+        let is_it = !ran.is_empty() && ran.lines().all(|line| line == filter);
+        assert!(is_it, "{args:?}: not {filter}, but {ran:?}: {problem}");
+        fs::remove_file(&mark).unwrap();
+    };
+
     let scene = Scene::of(
         "printf '*.bin filter=lfs diff=lfs merge=lfs -text\\n' > .gitattributes
         printf 'version https://git-lfs.github.com/spec/v1\\noid sha256:%064d\\nsize 4\\n' 0 > a.bin",
     );
-    let pointer = fs::read(scene.folder.path().join("managed/a.bin")).unwrap();
+    none_ran("the clone is made");
+    let managed = scene.folder.path().join("managed");
+    let pointer = fs::read(managed.join("a.bin")).unwrap();
     assert_eq!(fs::read(scene.clone().join("a.bin")).unwrap(), pointer);
-    scene.assert_none(None);
-    assert!(!mark.exists(), "the filter ran");
+    let own = scene.folder.path().join("own");
+    let clone = ["clone".as_ref(), "-q".as_ref(), managed.as_os_str()];
+    runs_for_the_person(&[&clone[..], &[own.as_os_str()]].concat(), for_a_checkout);
 
-    // A clone whose `.git` is a file that points elsewhere is kept.
+    // At another time, a look has to read the file again.
+    scene.shell("touch -d 2001-01-01 a.bin");
+    scene.assert_none(None);
+    none_ran("the look at the clone");
+    let place = scene.clone().as_os_str();
+    let status = ["-C".as_ref(), place, "status".as_ref()];
+    runs_for_the_person(&status, for_a_look);
+
+    // A clone with a change is kept. The size is the same, so Git has to read the file.
+    scene.shell("sed -i 's/size 4/size 5/' a.bin; touch -d 2001-01-02 a.bin");
+    let is_kept = || scene.unfinished().is_some() && scene.unseen(None).0.is_some();
+    assert!(is_kept(), "a change");
+    none_ran("the look at a clone that is kept");
+    runs_for_the_person(&status, for_a_look);
+
+    // So is one whose `.git` is a file that points elsewhere, before Git looks at any file.
     fs::rename(
         scene.clone().join(".git"),
         scene.clone().join("../elsewhere"),
     )
     .unwrap();
     fs::write(scene.clone().join(".git"), "gitdir: ../elsewhere\n").unwrap();
-    let (found, _) = scene.unseen(None);
-    assert!(found.is_some() || scene.unfinished().is_some(), "not kept");
-    assert!(!mark.exists(), "the filter ran");
-
-    // The settings do name a program: a checkout of the person's own runs it.
-    let own = scene.folder.path().join("own");
-    let done = Command::new("git")
-        .args(["clone", "-q"])
-        .arg(scene.folder.path().join("managed"))
-        .arg(own)
-        .output()
-        .unwrap();
-    assert!(mark.exists(), "{}", String::from_utf8_lossy(&done.stderr));
+    assert!(is_kept(), "a file as `.git`");
+    none_ran("a clone with a file as `.git`");
+    runs_for_the_person(&status, for_a_look);
 }
