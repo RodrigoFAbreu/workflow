@@ -3,6 +3,7 @@
   "kind": "cli",
   "note": "Every refusal before a Codex review, and those between the two runs, with what ran until then.",
   "cwd_tree": true,
+  "normalize": [{"name": "git-fsmonitor-off", "where": "stdout:re:core\\.fsmonitor="}],
   "argv": {
     "python": [
       "{PYTHON}",

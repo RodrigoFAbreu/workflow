@@ -141,7 +141,7 @@ def waiting_cases():
         owned_processes=[{"process": "t", "with": {"source": "adopted", "cmdline": "sleep 300"}}]))
     case("lost-detached", "A process outlives the worker for longer than the bound: `resume` leaves the job to it, a second one "
          "waits again and leaves it again, and a third ends the job once the process is gone." + LOCKS, {
-             "a tool of the worker": {**views.attached(tool), "calls": [
+             "a tool of the worker": {**views.anchored(tool), "calls": [
                  short, see("seen"), ["status"], STEP, short, see("seen", "log", "owned"), RESUME]},
              "a process that the worker let go": {
                  **let_go, "calls": [STEP, short, see("seen"), {"sh": "python3 lost.py end $pid:t"}, RESUME]},

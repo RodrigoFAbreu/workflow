@@ -316,7 +316,8 @@ def script_cases():
               {"commit": "repo", "as": "wf", "files": {}}], [
                  identity,
                  {**identity, "before": [{"write": "repo/scripts/extra.py", "text": "A = 1\n"}]},
-                 {**identity, "before": [{"write": "repo/scripts/workflow_state.py", "text": "A = 1\n\n# edited\n"}]},
+                 {**identity, "before": [{"install": "repo", "scripts": {**fake, "scripts/workflow_state.py": "A = 1\n\n# edited\n",
+                                                                         "scripts/workflow": native}}]},
                  {**identity, "before": [{"install": "repo", "scripts": {
                      **fake, "scripts/workflow_state.py": "A = 1\n", "scripts/workflow": changed}}]},
                  {"call": "protocol.run", "args": ["$root/repo", "next-action", []], "options": {"expected_digests": admitted},

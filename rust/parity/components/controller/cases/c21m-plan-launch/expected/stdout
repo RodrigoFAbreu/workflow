@@ -227,7 +227,7 @@ task: "/milestone-implement wi-1"
 entry route: as before
 entry launcher_error: null
 entry argv: ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--model", "claude-opus-5-5", "--effort", "xhigh", "--append-system-prompt", "Workflow Controller worker lifecycle: the Controller keeps this session open while you own background work and delivers every background-task, Monitor and subagent notification to you as a new turn. Do not schedule fallback wakeups (ScheduleWakeup) in case a notification never arrives, and cancel any wakeup you no longer need (ScheduleWakeup with stop: true) before ending your final turn. In a background command use `command rm -f` and `command cp -f`, never plain `rm` or `cp`: the operator's shell may alias them to `rm -i` / `cp -i`, which wait for an answer nobody gives.", "--disallowedTools", "CronCreate,CronDelete,RemoteTrigger"]
-entry environment: ["A", "WORKFLOW_CONTROLLER_OWNERSHIP"]
+entry environment: ["A", "PATH", "WORKFLOW_CONTROLLER_OWNERSHIP"]
 asked describe []
 asked verify []
 asked next-action ["--work-item", "wi-1"]

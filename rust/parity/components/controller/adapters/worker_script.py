@@ -18,6 +18,7 @@ import contextlib
 import os
 import subprocess
 from datetime import datetime, timezone
+from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
@@ -230,9 +231,26 @@ RECORD = ("worker_process", "anchor", "ownership_tag", "state", "owned_processes
           "command_lifecycle_overdue_command_uuid", "settled_wakeups", "classify", "drain_detach_seconds")
 
 
+@contextlib.contextmanager
+def own_namespace(proc):
+    """The folder `proc` numbers the processes of this namespace: its `self` names this one."""
+    link = Path(proc) / "self"
+    link.symlink_to(str(os.getpid()))
+    try:
+        yield
+    finally:
+        link.unlink()
+
+
+def _boot_of_the_scenes():
+    """What the recorded processes of the scenes name."""
+    return mock.patch.object(worker, "read_process_context", lambda: {
+        "boot_id": "b", "pid_namespace": "n", "hostname": "h", "machine_id": None})
+
+
 def reattach(settings, *helpers):
     """`reattach` with the values of `record`. The end of its anchor is a signal to it."""
-    with _scripted(settings, *helpers) as script:
+    with _scripted(settings, *helpers) as script, _boot_of_the_scenes():
         record = {"worker_process": None, "anchor": None, "ownership_tag": None, **settings["record"]}
         if not set(record) <= set(RECORD):
             raise SystemExit("an unknown value of the record")
@@ -242,7 +260,7 @@ def reattach(settings, *helpers):
 
 
 def scan_recorded(entries, tag, process, anchor, owned, *helpers):
-    with _scripted({"tree": entries}, *helpers):
+    with _scripted({"tree": entries}, *helpers), _boot_of_the_scenes():
         return worker.scan_recorded_owned_processes(ownership_tag=tag, worker_process=process, anchor=anchor,
                                                     owned_processes=owned)
 

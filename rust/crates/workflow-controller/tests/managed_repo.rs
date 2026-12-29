@@ -352,3 +352,23 @@ mod installed_workflow_version_test {
         assert_eq!(read(&target), "MalformedInstallationManifestError");
     }
 }
+
+/// A step was admitted, and then a script of the Workflow changed.
+#[test]
+fn a_changed_script_is_named_in_the_text_of_the_change() {
+    let (target, manager) = managed("2.7.0", "full");
+    let found = inspect(&target, &manager).json();
+    target.write(PROTOCOL, format!("{DESCRIBE}# another\n"));
+    let root = canonical(&target.root);
+    let admitted =
+        json!({"version": "2.7.0", "release": "2.7.0", "digests": found["script_digests"]});
+    let args = json!(["refuse_changed_release", root, {"action": "none"}, [], admitted]);
+    let (class, message, evidence) = target.call("job.call", args, json!({})).refusal();
+    assert_eq!(class, "WorkflowReleaseChangedError");
+    let start = format!(
+        "{root}'s Workflow identity changed since this step was admitted under Workflow 2.7.0; managed \
+         scripts changed: {PROTOCOL} (the Workflow script {PROTOCOL} differs"
+    );
+    assert!(message.starts_with(&start), "{message}");
+    assert_eq!(evidence["changed_scripts"], json!([PROTOCOL]));
+}

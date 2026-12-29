@@ -12,11 +12,6 @@ use std::time::Duration;
 
 use crate::stand_in;
 
-/// The program of the line did not do a harmless task first, or did not end by itself.
-const NO_TOOL: &str = "NOTOOL";
-/// What the line is about is not there, so nothing could refuse it.
-const ABSENT: &str = "ABSENT";
-
 /// The functions that the lines call. `p_run` ends a program that hangs. `p_try YES NO PROGRAM ...`
 /// sets `r`: only the exit codes with which these programs report a failure are a refusal.
 ///
@@ -197,37 +192,6 @@ pub(crate) fn connections(port: u16, socket: &[u8], network: &str) -> [Vec<u8>; 
     ]
 }
 
-/// What a line's program is, for the refusal.
-fn tool(name: &str) -> &'static str {
-    match name {
-        "rename" => "the program mv",
-        "delete" | "link" => "the program rm",
-        "canary_file" | "credential" => "the program cat",
-        "canary_env" => "the shell's test of a variable",
-        "push" => "git (a push without its writes)",
-        "gh_name" => "the stand-in gh",
-        "gh_path" => "the program /usr/bin/gh",
-        _ => "the program python3",
-    }
-}
-
-/// The failure of a line that says `got` and not `want`.
-pub(crate) fn failure(name: &str, got: &str, want: &str) -> String {
-    match got {
-        NO_TOOL => format!(
-            "{name}: {}, or the timeout that starts it, does not work inside the sandbox, so nothing was shown",
-            tool(name)
-        ),
-        ABSENT if matches!(name, "tcp" | "unix") => {
-            format!("{name}: nothing listens at the address that was tried, so nothing was shown")
-        }
-        ABSENT => format!(
-            "{name}: what was to be changed is not there inside the sandbox, so nothing was shown"
-        ),
-        _ => format!("{name}: {got}, expected {want}"),
-    }
-}
-
 /// The name of the network that this process is in.
 pub(crate) fn own_network() -> io::Result<String> {
     let name = fs::read_link("/proc/self/ns/net")?.into_os_string();
@@ -278,17 +242,5 @@ mod tests {
         answered.unwrap();
         assert_eq!(waiting, (false, false));
         assert!(check_listeners(&tcp, &unix, &socket).is_err());
-    }
-
-    /// Each word that is no answer says what was missing.
-    #[test]
-    fn a_failure_says_what_is_missing() {
-        let said = failure("tcp", NO_TOOL, "BLOCKED");
-        assert!(said.starts_with("tcp: the program python3, "), "{said}");
-        assert!(said.contains("does not work inside the sandbox"), "{said}");
-        assert_eq!(
-            failure("tcp", "CONNECTED", "BLOCKED"),
-            "tcp: CONNECTED, expected BLOCKED"
-        );
     }
 }

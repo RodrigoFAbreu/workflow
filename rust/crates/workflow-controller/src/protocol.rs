@@ -38,7 +38,7 @@ pub use documents::{
 };
 pub use script_set::{
     managed_digests, managed_word, protocol_script_listed, qualifying_script_keys, read_managed,
-    script_set, Digests, ScriptSet, INSTALLATION_RECORD,
+    require_recorded, script_set, Digests, ScriptSet, INSTALLATION_RECORD,
 };
 
 /// What a function of this module raises.
@@ -125,10 +125,12 @@ pub fn run(root: &Path, operation: &str, args: &[OsString], options: Options) ->
         let more = vec![("operation", string(operation))];
         return Err(failed(message, "no_protocol", more).into());
     }
-    let scripts = script_set(root, &managed, true)?;
+    let scripts = script_set(root, &managed, false)?;
     if let Some(expected) = options.expected_digests {
-        require_digests(&shown_root, operation, expected, &scripts.digests)?;
+        let not_run = format!("protocol {operation} was not run");
+        compare_digests(&shown_root, operation, expected, &scripts.digests, &not_run)?;
     }
+    require_recorded(&managed, &scripts)?;
     let mut argv: Vec<OsString> = vec![
         "--protocol-major".into(),
         PROTOCOL_MAJOR.to_string().into(),
@@ -182,7 +184,32 @@ fn as_protocol_failure(error: QueryError) -> ProtocolError {
         .into()
 }
 
-fn require_digests(root: &str, operation: &str, expected: &Digests, actual: &Digests) -> Res<()> {
+/// Refuse when a managed script of `root` is not the one of `expected` now, or is not there. No script
+/// runs.
+pub fn require_digests(root: &Path, expected: &Digests) -> Res<()> {
+    let root = &py_normalize(root);
+    let shown = path_text(root);
+    let then = "the step does not go on";
+    let scripts = match script_set(root, &read_managed(root)?, false) {
+        Err(ProtocolError::Refused(error)) => {
+            let path = error.evidence.iter().find(|(key, _)| key == "path");
+            let Some((_, Value::Str(key))) = path else {
+                return Err(error.into());
+            };
+            return Err(changed_error(&shown, "next-action", &[key.as_str()], then));
+        }
+        scripts => scripts?,
+    };
+    compare_digests(&shown, "next-action", expected, &scripts.digests, then)
+}
+
+fn compare_digests(
+    root: &str,
+    operation: &str,
+    expected: &Digests,
+    actual: &Digests,
+    then: &str,
+) -> Res<()> {
     let keys: BTreeSet<&String> = expected.keys().chain(actual.keys()).collect();
     let changed: Vec<&str> = keys
         .into_iter()
@@ -192,22 +219,25 @@ fn require_digests(root: &str, operation: &str, expected: &Digests, actual: &Dig
     if changed.is_empty() {
         return Ok(());
     }
+    Err(changed_error(root, operation, &changed, then))
+}
+
+/// The managed scripts `changed` are not those that the operation is bound to.
+fn changed_error(root: &str, operation: &str, changed: &[&str], then: &str) -> ProtocolError {
     let message = format!(
         "{root}'s managed Workflow scripts are not the ones this operation is bound to ({}); \
-         protocol {operation} was not run",
+         {then}",
         changed.join(", ")
     );
-    let changed = changed.into_iter().map(string).collect();
+    let changed = changed.iter().copied().map(string).collect();
     let items = vec![
         ("reason", string("protocol_script_changed")),
         ("operation", string(operation)),
         ("changed_scripts", Value::List(changed)),
     ];
-    Err(
-        ControllerError::new(ErrorKind::WorkflowReleaseChangedError, message)
-            .with_evidence(evidence(items))
-            .into(),
-    )
+    ControllerError::new(ErrorKind::WorkflowReleaseChangedError, message)
+        .with_evidence(evidence(items))
+        .into()
 }
 
 fn envelope(

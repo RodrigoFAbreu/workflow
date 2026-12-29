@@ -389,7 +389,7 @@
     },
     "progress": {
      "preparing": {
-      "sh": "echo '# x' >> target/scripts/workflow_state.py"
+      "sh": "echo '# x' >> target/scripts/workflow_state.py\npython3 -c 'import hashlib, json, pathlib\nroot, name = pathlib.Path(\"target\"), \"scripts/workflow_state.py\"\npath = root / \".workflow-manager/installation.json\"\nrecord = json.loads(path.read_text())\nrecord[\"managed\"][name][\"sha256\"] = hashlib.sha256((root / name).read_bytes()).hexdigest()\npath.write_text(json.dumps(record))'"
      }
     }
    }

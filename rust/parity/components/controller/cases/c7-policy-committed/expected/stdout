@@ -163,7 +163,7 @@ base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
    env unchanged
    git ["-C", "<ROOT>/no/such", "ls-tree", "-z", "HEAD", "--", ".workflow-controller/policy.json"] stdin=b''
 == ["repo_policy.read_committed_policy", "$root/repo\u0000"]
-   {"raised": "ValueError: embedded null byte"}
+   {"raised": "ValueError: lstat: embedded null character in path"}
 == ["repo_policy.read_committed_policy", "$root/unborn"]
    {"refused": {"class": "InvalidRepositoryPolicyError", "code": "INVALID_REPOSITORY_POLICY", "message": ".workflow-controller/policy.json: cannot list .workflow-controller/policy.json at HEAD: <stderr of git ls-tree>", "evidence": {"path": ".workflow-controller/policy.json", "field": null, "problem": "cannot list .workflow-controller/policy.json at HEAD: <stderr of git ls-tree>", "rev": "HEAD", "git_exit": 128}}}
    env unchanged

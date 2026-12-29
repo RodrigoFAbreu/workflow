@@ -41,7 +41,7 @@ base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
 == ref_commit ["repo", "a\u0000b"]
 #exception ValueError: embedded null byte
 == landing_merge ["re\u0000po", "0000000000000000000000000000000000000000"]
-#exception ValueError: embedded null byte
+#exception ValueError: lstat: embedded null character in path
 == create_annotated_tag ["repo", "big", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "<200000 times x>"]
 #refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git tag could not run: [Errno 7] Argument list too long: 'git'","evidence":{"argv":["git","-C","repo","tag","-a","--no-sign","--cleanup=verbatim","-m","<200000 times x>\n","--","big","4a4e43ab05a2d6712ee75f46a592e617fa85e497"]}}
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C

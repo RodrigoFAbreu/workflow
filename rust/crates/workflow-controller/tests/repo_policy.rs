@@ -469,6 +469,9 @@ fn test_admissible_branch_formats() {
 fn test_trunk_must_be_a_valid_branch() {
     let document = Document::legacy().set("trunk.branch", "\"a..b\"");
     document.refuses("trunk.branch", &["not a valid branch name"]);
+    // Git would take it for the branch that was checked out before.
+    let document = Document::legacy().set("trunk.branch", "\"@{-1}\"");
+    document.refuses("trunk.branch", &["not a valid branch name"]);
     let document = Document::legacy().set("trunk.remote", "\"-o\"");
     document.refuses("trunk.remote", &["not a remote name"]);
 }
@@ -493,6 +496,8 @@ fn test_tag_format_must_render_a_valid_tag() {
         "v{version}.lock",
         "v{version}/",
         "v{version}~",
+        "-v{version}",
+        "--{version}",
     ] {
         let document = Document::legacy().set("release.tag_format", &quoted(format));
         document.refuses("release.tag_format", &["not a valid tag name"]);

@@ -84,8 +84,11 @@ fn entry(items: [(&str, Value); 4]) -> Value {
 }
 
 /// Whether the environment of `pid` lists `tag` in its first [`OWNERSHIP_VAR`]. One that cannot
-/// be read does not.
+/// be read does not. An empty tag is the tag of no job.
 pub(crate) fn carries_tag(proc_root: &Path, pid: i32, tag: &str) -> bool {
+    if tag.is_empty() {
+        return false;
+    }
     let environ = std::fs::read(proc_root.join(pid.to_string()).join("environ"));
     let environ = environ.unwrap_or_default();
     let tags = environ.split(|byte| *byte == 0).find_map(|item| {

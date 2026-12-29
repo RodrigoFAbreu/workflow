@@ -353,6 +353,7 @@ in the daily run, instead of in the push. No required check changes its name.
   - Since 2026-12-24: v1.23.3, a hotfix that the owner approved and that is also ported; commit `fea77c8999e609c20032ca51ac98b66f1f2a3dc3`, wheel sha256 `b00806a9c28838c9732a4b57741c1c4ac4d372ce2435b1a932ecedf832dd529c`. Its wheel holds the commit's `src/workflow_manager` file by file.
   - Then v1.23.4, the next hotfix, also ported. Its digests are in `rust/parity/components/manager/oracle.json` and its commit in `rust/coverage/manager/manager_ledger.py`.
 - Controller: v1.35.1, commit `aec88d3d37630575edfa839e96d5b883fdcaa4df`, wheel sha256 `405ab3624287d9da8e8521d20a24b42f5249b913281ca46f5a1f623b7bc4bde5`. Since v1.35.0 it can run the native `workflow` executable, which the cutover needs. v1.35.1 changes only `controller/notify.py` in the package. From here on only severe hotfixes move it, as in D-019.
+  - Since 2026-12-28: v1.35.3, a release of repairs that is also ported; commit `ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c`, wheel sha256 `c39f10664b65418bb047d2ad27f73bbcd46ac50f0a7798afcf970c216a0678b2`.
 - The commit and the digest are the pin, because a tag or a release asset can be replaced.
 - Interpreter: CPython 3.14.10 for both.
 

@@ -3,6 +3,7 @@
   "kind": "cli",
   "note": "A landing's fetch, merge and ref delete with the hardened options; no hook runs.",
   "cwd_tree": true,
+  "normalize": [{"name": "git-fsmonitor-off", "where": "stdout:re:core\\.fsmonitor="}],
   "argv": {
     "python": [
       "{PYTHON}",

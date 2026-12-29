@@ -878,7 +878,8 @@ pub(crate) fn snapshot_ids(snapshot: &Value) -> Res<Vec<Value>> {
 
 /// Whether the decision, as received, is still what the Workflow answers. With a state identity,
 /// `next-action` must take it and answer the same; without one (`plan.start`), the answer and the
-/// ids of the work items must be the same.
+/// ids of the work items must be the same. Last, the scripts are read once more: the answer took time,
+/// and a script that changed meanwhile is a `WorkflowReleaseChangedError`.
 pub fn check_currency(
     repo: &Repo,
     decision: &Decision,
@@ -912,6 +913,7 @@ pub fn check_currency(
         if differs(info, &answer) {
             return Ok(checked(false, Some("answer_changed"), Some(answer)));
         }
+        require_admitted_scripts(repo)?;
         return Ok(checked(true, None, Some(answer)));
     };
     let work_item_id = match basis.get("work_item_id") {
@@ -937,7 +939,15 @@ pub fn check_currency(
     if differs(info, &answer) {
         return Ok(checked(false, Some("answer_changed"), Some(answer)));
     }
+    require_admitted_scripts(repo)?;
     Ok(checked(true, None, Some(answer)))
+}
+
+fn require_admitted_scripts(repo: &Repo) -> Res<()> {
+    match repo.script_digests {
+        Some(admitted) => protocol::require_digests(repo.root, admitted),
+        None => Ok(()),
+    }
 }
 
 /// A protocol refusal with the code `stale_decision`.

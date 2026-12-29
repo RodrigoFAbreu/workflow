@@ -10,7 +10,9 @@ use workflow_core::pyfmt::conv::PyInt;
 use workflow_core::pyfmt::os::oserror;
 use workflow_core::sys_access::{self, Signal};
 
-use super::identity::{c_int, identity_alive, int_of, proc_numbers_own_namespace, WorkerProcess};
+use super::identity::{
+    c_int, identity_alive, int_of, proc_numbers_own_namespace, start_recorded, WorkerProcess,
+};
 use super::liveness::{process_test, NOT_LIVE};
 use crate::runtime::signalable_group;
 use crate::value::Value;
@@ -86,12 +88,18 @@ pub(crate) fn kill_if_signalable(
     }
 }
 
+/// The `pgid` of a followed worker whose recorded group number says nothing.
+pub(crate) const NO_GROUP: i32 = -1;
+
 /// Whether the worker's group is empty once its leader was reaped, and its running members. Only
-/// [`NOT_LIVE`] is empty. Without a `/proc` no member is known.
+/// [`NOT_LIVE`] is empty. Without a `/proc` no member is known. [`NO_GROUP`] has none.
 pub fn group_members(
     proc_root: &Path,
     worker: &WorkerProcess,
 ) -> Result<(bool, Vec<PyInt>), WorkflowError> {
+    if worker.pgid == Some(NO_GROUP) {
+        return Ok((true, Vec::new()));
+    }
     let pid = PyInt::from_i64(worker.pid.into());
     let answer = process_test(proc_root, &pid, &pid, worker.start_ticks.as_ref())?;
     Ok((answer.answer == NOT_LIVE, answer.members))
@@ -109,7 +117,8 @@ pub fn end_drained_group(proc_root: &Path, worker: &WorkerProcess) -> Result<(),
 }
 
 /// SIGKILL the recorded process `{"pid", "start_ticks"}` and wait for at most `settle` until it is
-/// gone or a zombie: whether it is. Not known is `false`.
+/// gone or a zombie: whether it is. Not known is `false`. Without a recorded start time nothing is
+/// signalled.
 pub fn end_recorded_process(
     proc_root: &Path,
     identity: &Value,
@@ -134,7 +143,8 @@ pub(crate) fn end_recorded_with(
     let field = |name| identity.get(name).unwrap_or(&Value::None);
     let (pid, start_ticks) = (field("pid"), field("start_ticks"));
     let alive = || identity_alive(proc_root, pid, start_ticks);
-    if let (Some(true), Some(pid)) = (alive(), int_of(pid)) {
+    let is_running = start_recorded(identity) && alive() == Some(true);
+    if let (true, Some(pid)) = (is_running, int_of(pid)) {
         unless_gone_or_refused(kill(c_int(&pid)?), ()).map_err(|e| oserror(&e, None, None))?;
     }
     let started = Instant::now();

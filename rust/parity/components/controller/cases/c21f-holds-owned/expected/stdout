@@ -114,10 +114,10 @@
    [null, [], true]
 == jobscan.holds: a stat that cannot be read
 #json, a list
-   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
-   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
-   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
-   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
    [null, [], false]
 == jobscan.holds: a stat that cannot be read beside other work
 #json, a list
@@ -127,9 +127,9 @@
    [null, [], true]
 == jobscan.holds: /proc cannot be listed
 #json, a list
-   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
-   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
-   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
 == jobscan.holds: /proc cannot be listed, a generator too
 #json, a list
-   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]
+   [{"outcome": "worker_unverifiable", "reason": "Job job-1's owned processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone. Run `workflow-controller resume <ROOT>/repo` again once /proc is readable."}, [], false]

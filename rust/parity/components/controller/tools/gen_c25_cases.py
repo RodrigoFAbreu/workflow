@@ -76,10 +76,10 @@ def main():
          "those of an English Git with /usr on the root file system: a translation, or /usr as a mount of its own, reads differently.", {
         "the root": {"calls": [["inspect", "/"], ["explain", "/"], ["step", "/"]]},
         "a folder with programs": {"calls": [["inspect", "/usr"], ["inspect", "/usr/bin"]]},
-    })
+    }, defect="DIV-CONTROLLER-NO-FOLDER-NAMED")
     case("no-folder", "The working directory is deleted.", {
         "a step": {"calls": [["inspect", "."], ["inspect", "repo"], ["step", "."]]},
-    }, under=["/bin/sh", "-c", 'mkdir gone && cd gone && rmdir ../gone; exec "$0" "$@"'])
+    }, under=["/bin/sh", "-c", 'mkdir gone && cd gone && rmdir ../gone; exec "$0" "$@"'], defect="DIV-CONTROLLER-NO-FOLDER-NAMED")
     case("explain-status", "A damaged job record whose status is no text.", {
         kind: {"records": record("c25-a", "completed", status={"json": value}), "calls": [["explain", "repo"]]}
         for kind, value in (("a list", ["LAUNCHED"]), ("an object", {"a": 1}))

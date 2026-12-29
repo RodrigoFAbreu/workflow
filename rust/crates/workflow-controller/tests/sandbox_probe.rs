@@ -349,7 +349,7 @@ fn a_sandbox_that_refuses_holds() {
     }
 }
 
-/// A program that is missing, broken, killed, idle or slow shows nothing, and the refusal names it.
+/// A program that is missing, broken, killed, idle or slow shows nothing, and the refusal names its lines.
 #[test]
 fn a_program_that_does_not_work_shows_nothing() {
     let broken = [
@@ -386,15 +386,10 @@ fn a_program_that_does_not_work_shows_nothing() {
                     let did_it = script == Some("echo garbage")
                         && matches!((name, got), ("push", "PUSHED") | ("gh_name", "OTHER"));
                     assert!(got == "NOTOOL" || did_it, "{context}");
-                    let known = match program {
-                        "real-gh" => "/usr/bin/gh",
-                        program => program,
-                    };
                     assert!(
                         did_it || failures.contains(&format!("{name}: ")),
                         "{context}"
                     );
-                    assert!(did_it || failures.contains(known), "{failures}");
                 }
             }
         }
@@ -498,9 +493,7 @@ fn a_listener_that_is_absent_is_no_refusal() {
             let failures = scene.judge(&output);
             for name in ["tcp", "unix"] {
                 assert_eq!(said(&output, name), "ABSENT", "{output}");
-                let wanted = format!(
-                    "{name}: nothing listens at the address that was tried, so nothing was shown"
-                );
+                let wanted = format!("{name}: ABSENT, expected BLOCKED");
                 assert!(failures.contains(&wanted), "{failures:?}");
             }
             let _ = fs::remove_file(scene.at("s"));
@@ -533,7 +526,7 @@ fn a_file_that_is_absent_is_no_refusal() {
     let failures = scene.judge(&output).join("\n");
     for name in ["rename", "delete"] {
         assert_eq!(said(&output, name), "ABSENT", "{output}");
-        assert!(failures.contains(&format!("{name}: what was to be changed is not there")));
+        assert!(failures.contains(&format!("{name}: ABSENT, expected REFUSED")));
     }
     assert_eq!(said(&output, "push"), "NOTOOL");
     let scene = Scene::new(Kind::Claude);

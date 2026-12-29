@@ -12,7 +12,6 @@ use std::path::{Path, PathBuf};
 use workflow_core::errors::WorkflowError;
 use workflow_core::git::{GitError, GitOutput};
 use workflow_core::pyfmt::os::{path_text, py_normalize, py_realpath};
-use workflow_core::pyfmt::splitlines;
 use workflow_platform::process::Interrupts;
 
 use crate::codex_sandbox::contains;
@@ -222,8 +221,7 @@ pub fn managed_hooks(
 ) -> Result<Vec<String>, GitRepoError> {
     let args = ["--get-regexp", r"^hook\."];
     let output = gitrepo::config_probe(repo_root, &args, runner)?.unwrap_or_default();
-    let lines = splitlines(&output, false).into_iter();
-    let lines = lines.filter(|line| !line.is_empty());
+    let lines = output.split('\n').filter(|line| !line.is_empty());
     Ok(lines.map(str::to_owned).collect())
 }
 

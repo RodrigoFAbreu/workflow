@@ -306,24 +306,39 @@ fn a_ctrl_c_in_an_abandon_is_made_good_by_the_next_one() {
     assert!(states >= 6, "{states}");
 }
 
-/// The record is refused by its own name, and no file changes, whatever the record says.
+/// The record is refused by the name of its file, and no file changes, whatever the record says. An
+/// `--abandon` of that name ends it.
 #[test]
-fn an_open_record_whose_job_id_names_no_job_file_is_refused() {
+fn an_open_record_of_another_job_is_refused_and_can_be_given_up() {
     let _alone = alone();
     for base in ["planned", "review", "functional"] {
-        for id in [json!(""), json!(7), json!({"absent": true})] {
+        for (id, status) in [
+            (json!(""), None),
+            (json!(7), None),
+            (json!({"absent": true}), None),
+            (json!("../identity"), None),
+            (json!("another-job"), None),
+            // The status is damaged too.
+            (json!("another-job"), Some(json!({"json": []}))),
+            (json!("another-job"), Some(json!({"json": {}}))),
+        ] {
+            let mut set = json!({"job_id": id});
+            if let Some(status) = &status {
+                set["status"] = status.clone();
+            }
             let scene = Scene::new(&json!({
-                "records": {"a": {"base": base, "set": {"job_id": id}}},
+                "files": {"rt/identity.json": "the identity"},
+                "records": {"a": {"base": base, "set": set}},
             }));
             let interrupts = Interrupts::never();
             let before = scene.shown();
             let Err(JobError::Refused(error)) = scene.with(&interrupts, |on| on.resume()) else {
                 panic!("{base}, {id}: not refused");
             };
+            assert_eq!(error.kind, ErrorKind::StaleJobRecordError);
             assert!(
-                error
-                    .message
-                    .contains("jobs/a.json: its `job_id` names no job file"),
+                error.message.contains("jobs/a.json holds a record of job ")
+                    && error.message.contains(", not of 'a': it was copied"),
                 "{error}"
             );
             assert_eq!(scene.shown(), before, "{base}, {id}");
@@ -331,13 +346,17 @@ fn an_open_record_whose_job_id_names_no_job_file_is_refused() {
             let ended = scene.with(&interrupts, |resuming| {
                 resuming.abandon(OsStr::new("a"), false)
             });
-            if base == "planned" {
-                assert!(ended.is_ok(), "{id}");
-                assert!(scene.shell("cat rt/jobs/a.json").contains("FAILED"), "{id}");
-            } else {
-                assert!(matches!(ended, Err(JobError::Refused(_))), "{base}, {id}");
-                assert_eq!(scene.shown(), before, "{base}, {id}");
-            }
+            let ended = ended.unwrap_or_else(|error| panic!("{base}, {id}: {error:?}"));
+            assert_eq!(ended.get("job_id"), Some(&Value::Str("a".to_owned())));
+            let left = scene.shell("cat rt/jobs/a.json");
+            let status = ["INTERRUPTED", "FAILED"][usize::from(base == "planned")];
+            assert!(
+                left.contains(&format!("\"status\": \"{status}\"")),
+                "{base}, {id}: {left}"
+            );
+            assert_eq!(scene.shell("cat rt/identity.json"), "the identity");
+            assert_eq!(scene.shell("ls rt/jobs/*.json"), "rt/jobs/a.json\n");
+            scene.with(&interrupts, |on| on.resume()).unwrap();
             scene.assert_lock_is_free();
         }
     }
@@ -350,10 +369,13 @@ fn a_ctrl_c_leaves_a_worker_alone_and_every_lock_free() {
     let run = json!({"records": {"a": {"base": "launched"}, "b": {"base": "launched"}}});
     let scene = Scene::new(&run);
     let worker = start(&["sleep", "60"], 0);
+    let anchor = start(&["sleep", "60"], 0);
     let process = capture_worker_process(Path::new("/proc"), worker.pid()).to_dict();
     let file = scene.path("rt/jobs/a.json");
     let mut record: Json = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
     record["worker_process"] = serde_json::from_str(&dumps(&process).unwrap()).unwrap();
+    let process = capture_worker_process(Path::new("/proc"), anchor.pid()).to_dict();
+    record["worker_anchor"] = serde_json::from_str(&dumps(&process).unwrap()).unwrap();
     record["worker_state"] = json!({"state": "RUNNING", "since": "2026-01-02T03:00:00Z"});
     let out = |name: &str| {
         fs::write(scene.path(name), "").unwrap();
@@ -406,7 +428,7 @@ impl Orphans {
         Orphans::of("worker")
     }
 
-    /// `base` says what the job is: a worker of Codex, or its review.
+    /// `base` says what the job is: a worker of Codex, its review, an external review or a tester.
     fn of(base: &str) -> Self {
         let run = json!({"records": {"a": {"base": base, "set": {
             "ownership_tag": "$tag-a", "worker_state": {"state": "RUNNING", "since": "2026-01-02T03:00:05Z"},
@@ -418,6 +440,9 @@ impl Orphans {
         let scene = Scene::new(&run);
         let file = scene.path("rt/jobs/a.json");
         let mut record: Json = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
+        if ["review", "functional"].contains(&base) {
+            record.as_object_mut().unwrap().remove("worker_state");
+        }
         let tagged = |command: &mut Command| {
             let command = command.env(OWNERSHIP_VAR, record["ownership_tag"].as_str().unwrap());
             Proc(command.spawn().unwrap())
@@ -436,6 +461,9 @@ impl Orphans {
             let link = unlistable.join(pid.to_string());
             std::os::unix::fs::symlink(format!("/proc/{pid}"), link).unwrap();
         }
+        // It counts as one of this namespace.
+        let own = std::process::id().to_string();
+        std::os::unix::fs::symlink(own, unlistable.join("self")).unwrap();
         fs::set_permissions(&unlistable, fs::Permissions::from_mode(0o111)).unwrap();
         assert!(fs::read_dir(&unlistable).is_err(), "this user can list it");
         Orphans {
@@ -446,6 +474,33 @@ impl Orphans {
         }
     }
 
+    /// The recorded leader has ended, and `member` is in a group with its number.
+    fn lose_leader(&mut self) -> Member {
+        self.worker.kill().unwrap();
+        self.worker.wait().unwrap();
+        let member = Member::new();
+        let file = self.scene.path("rt/jobs/a.json");
+        let record: Json = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
+        let mut process = record["worker_process"].clone();
+        process["pid"] = json!(member.group);
+        process["pgid"] = json!(member.group);
+        self.set("worker_process", process);
+        member
+    }
+
+    fn abandon(&self, acknowledge: bool) -> Result<Value, JobError> {
+        let never = Interrupts::never();
+        let id = OsStr::new("a");
+        self.scene.with(&never, |on| on.abandon(id, acknowledge))
+    }
+
+    fn set(&self, field: &str, value: Json) {
+        let file = self.scene.path("rt/jobs/a.json");
+        let mut record: Json = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
+        record[field] = value;
+        fs::write(&file, record.to_string()).unwrap();
+    }
+
     /// What a resume must not change: the record, the copy of the credentials, and those of the operator.
     fn files(&self) -> String {
         let files = "cat rt/jobs/a.json rt/worker/a/codex-home/auth.json operator/auth.json";
@@ -453,7 +508,7 @@ impl Orphans {
     }
 
     /// A resume that cannot list the processes is refused, and changes no file.
-    fn assert_refused(&self) {
+    fn assert_refused(&self, why: &str) {
         let before = self.files();
         let processes = Processes::new(&self.unlistable, read_process_context());
         let ended = self
@@ -466,7 +521,7 @@ impl Orphans {
             matches!(error.kind, ErrorKind::LifecycleWorkerUnverifiableError),
             "{error}"
         );
-        assert!(error.message.contains("none is assumed gone"), "{error}");
+        assert!(error.message.contains(why), "{error}");
         assert_eq!(self.files(), before);
         assert!(before.contains("LAUNCHED") && before.contains("\"new\""));
         self.scene.assert_lock_is_free();
@@ -495,6 +550,38 @@ impl Drop for Orphans {
     }
 }
 
+/// A process in a group whose leader has ended. It has no tag.
+struct Member {
+    group: i32,
+    pid: i32,
+}
+
+impl Member {
+    fn new() -> Self {
+        let mut leader = Command::new("sh");
+        leader.args(["-c", "sleep 60 >/dev/null & echo $!"]);
+        let leader = leader.process_group(0).env_remove(OWNERSHIP_VAR);
+        let leader = leader.stdout(std::process::Stdio::piped()).spawn().unwrap();
+        let group = i32::try_from(leader.id()).unwrap();
+        let said = leader.wait_with_output().unwrap().stdout;
+        let pid = String::from_utf8(said).unwrap().trim().parse().unwrap();
+        assert!(stat(group).is_none() && stat(pid).unwrap().1 == group);
+        Member { group, pid }
+    }
+
+    fn runs(&self) -> bool {
+        stat(self.pid).is_some_and(|(_, group, _)| group == self.group) && !is_zombie(self.pid)
+    }
+}
+
+impl Drop for Member {
+    fn drop(&mut self) {
+        if self.runs() {
+            let _ = Command::new("kill").arg(self.pid.to_string()).status();
+        }
+    }
+}
+
 fn runs(process: &Proc) -> bool {
     stat(process.pid()).is_some() && !is_zombie(process.pid())
 }
@@ -504,7 +591,8 @@ fn runs(process: &Proc) -> bool {
 fn a_resume_that_cannot_list_the_processes_ends_the_worker_and_reconciles_nothing() {
     let _alone = alone();
     let orphans = Orphans::new();
-    orphans.assert_refused();
+    // The worker is a zombie then.
+    orphans.assert_refused("cannot tell a running member of the recorded group from a zombie");
     assert!(!runs(&orphans.worker), "its group was not ended");
     assert!(runs(&orphans.child), "nobody could find it");
     orphans.assert_reconciled();
@@ -518,7 +606,7 @@ fn a_resume_that_cannot_list_the_processes_of_an_ended_worker_reconciles_nothing
         process.kill().unwrap();
         process.wait().unwrap();
     }
-    orphans.assert_refused();
+    orphans.assert_refused("none is assumed gone");
     orphans.assert_reconciled();
 }
 
@@ -538,10 +626,201 @@ fn a_resume_that_cannot_list_the_processes_leaves_a_stranger_with_the_number_of_
     record["worker_process"] = serde_json::from_str(&dumps(&process).unwrap()).unwrap();
     record["worker_process"]["boot_id"] = json!("00000000-0000-4000-8000-000000000000");
     fs::write(&file, record.to_string()).unwrap();
-    orphans.assert_refused();
+    orphans.assert_refused("none is assumed gone");
     assert!(runs(&stranger), "the refused resume ended a stranger");
     orphans.assert_reconciled();
     assert!(runs(&stranger), "the resume ended a stranger");
+}
+
+/// How the number of the worker of a job can name a stranger.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Reused {
+    /// The record has no start time: it cannot tell the two apart.
+    WithoutStartTime,
+    /// The host was started again since.
+    EarlierBoot,
+    /// The number was given out again.
+    OtherStartTime,
+}
+
+/// The number of an ended worker, or of its group, is that of a stranger. A resume ends nothing by it.
+#[test]
+fn a_resume_leaves_a_stranger_with_the_number_of_the_worker_alone() {
+    let _alone = alone();
+    for base in ["worker", "codex_review"] {
+        for reused in [
+            Reused::WithoutStartTime,
+            Reused::EarlierBoot,
+            Reused::OtherStartTime,
+        ] {
+            let mut orphans = Orphans::of(base);
+            if reused != Reused::WithoutStartTime {
+                orphans.worker.kill().unwrap();
+                orphans.worker.wait().unwrap();
+            }
+            let mut stranger = processes::sleeper();
+            let process = capture_worker_process(Path::new("/proc"), stranger.pid()).to_dict();
+            let mut process: Json = serde_json::from_str(&dumps(&process).unwrap()).unwrap();
+            match reused {
+                Reused::WithoutStartTime => process["start_ticks"] = Json::Null,
+                Reused::EarlierBoot => {
+                    process["boot_id"] = json!("00000000-0000-4000-8000-000000000000");
+                }
+                Reused::OtherStartTime => {
+                    process["start_ticks"] = json!(process["start_ticks"].as_i64().unwrap() - 1);
+                }
+            }
+            orphans.set("worker_process", process);
+            let resume = || {
+                let never = Interrupts::never();
+                orphans.scene.with(&never, |on| on.resume())
+            };
+            let mut ended = resume();
+            assert!(runs(&stranger), "{base}, {reused:?}: a stranger was ended");
+            // What has the mark of the job is ended all the same.
+            assert!(!runs(&orphans.worker) && !runs(&orphans.child));
+            if reused == Reused::WithoutStartTime {
+                let Err(JobError::Refused(error)) = &ended else {
+                    panic!("{base}: {ended:?}");
+                };
+                assert_eq!(error.kind, ErrorKind::LifecycleWorkerUnverifiableError);
+                let text =
+                    "job a's Codex worker processes cannot be judged from here: Job a's recorded \
+                            worker cannot be verified from here: ";
+                assert!(error.message.starts_with(text), "{base}: {error}");
+                assert!(
+                    error.message.contains("--acknowledge-unverifiable-worker"),
+                    "{error}"
+                );
+                assert!(!error.message.contains("kill "), "{error}");
+                assert!(orphans.files().contains("LAUNCHED"));
+                stranger.kill().unwrap();
+                stranger.wait().unwrap();
+                ended = resume();
+            }
+            let ended = ended.unwrap();
+            assert_eq!(ended.len(), 1);
+            let status = ended[0].get("status").cloned();
+            assert_eq!(status, Some(Value::Str(job::STATUS_INTERRUPTED.to_owned())));
+        }
+    }
+}
+
+/// The recorded leader has ended, and a process without the mark runs in its group: it may be the job's or
+/// another program's. It gets no signal, and the operator can close the record.
+#[test]
+fn a_group_without_its_recorded_leader_gets_no_signal_and_the_operator_closes_the_record() {
+    let _alone = alone();
+    for (base, label, end) in [
+        ("worker", "Codex worker", job::STATUS_FAILED),
+        ("codex_review", "Codex worker", job::STATUS_FAILED),
+        ("review", "Codex review", job::STATUS_INTERRUPTED),
+        ("functional", "Claude review", job::STATUS_INTERRUPTED),
+    ] {
+        let mut orphans = Orphans::of(base);
+        let member = orphans.lose_leader();
+        let root = fs::canonicalize(orphans.scene.path("repo")).unwrap();
+        let (root, pid) = (root.display().to_string(), member.pid);
+        let why = format!(
+            "Job a's recorded worker cannot be verified from here: the recorded leader has ended, and running \
+             process(es) {pid} have the number of its process group without a readable mark of the job, so they \
+             may be the job's or another program's. They get no signal. Look at them (`ps -o \
+             pid,pgid,lstart,args -p {pid}`). When they have ended, run `workflow-controller resume {root}`. If \
+             they are not the job's, state so with `workflow-controller resume --abandon a \
+             --acknowledge-unverifiable-worker {root}`."
+        );
+        let never = Interrupts::never();
+        let refused = orphans.scene.with(&never, |on| on.resume());
+        let Err(JobError::Refused(error)) = refused else {
+            panic!("{base}: {refused:?}");
+        };
+        let head = format!("job a's {label} processes cannot be judged from here: ");
+        assert_eq!(error.message, head + &why, "{base}");
+        assert_eq!(error.kind, ErrorKind::LifecycleWorkerUnverifiableError);
+        assert!(member.runs(), "{base}: the group was ended");
+        assert!(!runs(&orphans.child), "{base}: what has the mark runs");
+        let refused = orphans.abandon(false);
+        let Err(JobError::Refused(error)) = refused else {
+            panic!("{base}: {refused:?}");
+        };
+        assert!(error.message.ends_with(&why), "{base}: {error}");
+        let file = orphans.scene.path("rt/jobs/a.json");
+        assert!(fs::read_to_string(&file).unwrap().contains("LAUNCHED"));
+
+        let closed = orphans.abandon(true).unwrap();
+        let status = closed.get("status").cloned();
+        assert_eq!(status, Some(Value::Str(end.to_owned())), "{base}");
+        let liveness = closed.get("worker_liveness").unwrap();
+        assert_eq!(liveness.get("acknowledged"), Some(&Value::Bool(true)));
+        assert!(member.runs(), "{base}: the group was ended");
+    }
+}
+
+/// While something runs that is surely the job's, no word of the operator closes the record.
+#[test]
+fn the_word_of_the_operator_closes_no_record_whose_own_processes_run() {
+    let _alone = alone();
+    for base in ["worker", "codex_review", "review", "functional"] {
+        for has_leader in [true, false] {
+            let mut orphans = Orphans::of(base);
+            let member = (!has_leader).then(|| orphans.lose_leader());
+            let refused = orphans.abandon(true);
+            let Err(JobError::Refused(error)) = refused else {
+                panic!("{base}: {refused:?}");
+            };
+            assert_eq!(error.kind, ErrorKind::LifecycleWorkerActiveError);
+            assert!(error.message.contains("no flag overrides it"), "{error}");
+            if !has_leader {
+                let pid = orphans.child.pid();
+                let child = match base {
+                    "review" | "functional" => format!("processes run (pids {pid})"),
+                    _ => format!("1 process(es) it owns are still running: pid {pid} "),
+                };
+                assert!(error.message.contains(&child), "{base}: {error}");
+            }
+            assert!(runs(&orphans.child) && runs(&orphans.worker) == has_leader);
+            assert!(member.is_none_or(|member| member.runs()));
+        }
+    }
+}
+
+/// An anchor that was recorded without its start time gets no signal. Whether it is gone is for the
+/// operator to say.
+#[test]
+fn an_abandon_ends_no_anchor_by_its_number_alone() {
+    let _alone = alone();
+    let mut orphans = Orphans::new();
+    for process in [&mut orphans.worker, &mut orphans.child] {
+        process.kill().unwrap();
+        process.wait().unwrap();
+    }
+    let stranger = processes::sleeper();
+    let anchor = json!({"pid": stranger.pid(), "start_ticks": null});
+    orphans.set("worker_anchor", anchor);
+    let abandon = |acknowledge| {
+        let never = Interrupts::never();
+        orphans
+            .scene
+            .with(&never, |on| on.abandon(OsStr::new("a"), acknowledge))
+    };
+    let refused = abandon(false);
+    assert!(runs(&stranger), "a stranger was ended");
+    let Err(JobError::Refused(error)) = refused else {
+        panic!("{refused:?}");
+    };
+    assert_eq!(error.kind, ErrorKind::LifecycleWorkerUnverifiableError);
+    let text = format!(
+        "`resume --abandon 'a'` refused without --acknowledge-unverifiable-worker: Job a's recorded stdin \
+         anchor (pid {}) cannot be verified from here: a process with that number may be another program's, \
+         so it gets no signal. The stdin anchor ends itself within 60 s of the last process that carries the \
+         job's mark, and holds the lifecycle lock until then. ",
+        stranger.pid()
+    );
+    assert!(error.message.starts_with(&text), "{error}");
+    let ended = abandon(true).unwrap();
+    let status = ended.get("status").cloned();
+    assert_eq!(status, Some(Value::Str(job::STATUS_FAILED.to_owned())));
+    assert!(runs(&stranger), "a stranger was ended");
 }
 
 /// A job whose record names no worker can have left processes, which only its tag shows. When the
@@ -570,7 +849,7 @@ fn an_abandon_that_cannot_list_the_processes_needs_the_word_of_the_operator() {
         panic!("not refused");
     };
     assert_eq!(error.kind, ErrorKind::LifecycleWorkerUnverifiableError);
-    let named = "a's owned processes cannot be verified from here";
+    let named = "a's processes cannot be verified from here";
     assert!(error.message.contains(named), "{error}");
     assert_eq!(orphans.files(), before);
     orphans.scene.assert_lock_is_free();
@@ -665,7 +944,7 @@ fn a_resume_that_cannot_list_the_processes_leaves_a_review_of_codex_its_files() 
     let _alone = alone();
     let orphans = Orphans::of("codex_review");
     let clone = orphans.scene.path("rt/worker/a/tree");
-    orphans.assert_refused();
+    orphans.assert_refused("cannot tell a running member of the recorded group from a zombie");
     assert!(clone.exists(), "the clone went before the processes");
     let never = Interrupts::never();
     let ended = orphans.scene.with(&never, |on| on.resume()).unwrap();
@@ -674,4 +953,46 @@ fn a_resume_that_cannot_list_the_processes_leaves_a_review_of_codex_its_files() 
     assert!(!clone.exists());
     let operator = fs::read_to_string(orphans.scene.path("operator/auth.json")).unwrap();
     assert!(operator.contains("\"new\""), "{operator}");
+}
+
+/// The record of the job `g` after a resume of it, with `left` done in its clone once its Controller was
+/// lost after the merge.
+fn resumed_with(left: &str) -> (Scene, Json) {
+    let mut job = landing("g");
+    job["set"]["codex_worker.implementer"] = json!(true);
+    let records = json!({"records": {"e": {"base": "review"}, "f": {"base": "functional"}, "g": job},
+                         "sh": LANDED});
+    let scene = Scene::new(&records);
+    scene.shell(&format!("cd rt/worker/g/tree; {left}"));
+    let ended = scene.with(&Interrupts::never(), |resuming| resuming.resume());
+    assert_eq!(ended.unwrap().len(), 3);
+    let record = fs::read_to_string(scene.path("rt/jobs/g.json")).unwrap();
+    let record = serde_json::from_str(&record).unwrap();
+    (scene, record)
+}
+
+#[test]
+fn a_resume_keeps_a_clone_with_work_that_does_not_show_and_removes_one_with_a_folder_of_a_tool() {
+    let _alone = alone();
+    let (scene, record) =
+        resumed_with("git update-index --skip-worktree src.txt; echo changed > src.txt");
+    let landing = &record["codex_worker"]["landing"];
+    assert_eq!(landing["outcome"], "landed", "{record}");
+    assert_eq!(landing["clone_kept"], true, "{record}");
+    let left = &landing["tree_left"];
+    assert_eq!(left["reason"], "unseen_work", "{record}");
+    assert_eq!(left["unwatched"], 1, "{record}");
+    let kept = fs::read_to_string(scene.path("rt/worker/g/tree/src.txt")).unwrap();
+    assert_eq!(kept, "changed\n");
+    assert_eq!(
+        record["reconciliation_evidence"]["clone"], left["path"],
+        "{record}"
+    );
+
+    let (scene, record) =
+        resumed_with("mkdir env; echo home > env/pyvenv.cfg; echo '*' > env/.gitignore");
+    let landing = &record["codex_worker"]["landing"];
+    assert_eq!(landing["clone_kept"], false, "{record}");
+    assert_eq!(landing["tool_folders"], json!(["env"]), "{record}");
+    assert!(!scene.path("rt/worker/g/tree").exists());
 }

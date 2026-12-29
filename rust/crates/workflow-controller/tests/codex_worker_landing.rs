@@ -15,7 +15,7 @@ use workflow_controller::codex_worker_landing::{
     Landing, Outcome, Recovery, Request,
 };
 use workflow_controller::codex_worker_sandbox::WorkerLayout;
-use workflow_controller::codex_worker_tree::{prepare, Options, Prepared};
+use workflow_controller::codex_worker_tree::{managed_hooks, prepare, Options, Prepared};
 use workflow_controller::gitrepo::Runner;
 use workflow_controller::review::ReviewError;
 use workflow_controller::value::Value;
@@ -377,4 +377,66 @@ fn a_forged_commit_graph_does_not_hide_a_merge() {
     assert!(intents.is_empty());
     assert_eq!(scene.head(), scene.prepared.base);
     assert!(!scene.refs().contains(LANDING_REF));
+}
+
+/// The ref stays when Git cannot delete it. The block says so, and how to delete it, beside the words that
+/// it has anyway.
+#[test]
+fn a_landing_ref_that_stays_is_named_with_the_command_that_deletes_it() {
+    let left = format!(
+        "the landing ref could not be deleted; delete it with `git update-ref -d {LANDING_REF}`"
+    );
+    for merges in [true, false] {
+        let scene = Scene::new();
+        scene.commit("work.txt");
+        let fails = |argv: &[OsString]| has(argv, "update-ref") || (!merges && has(argv, "merge"));
+        let wrap = |real: &Runner, argv: &[OsString]| match fails(argv) {
+            true => GitOutput::failed(1, b"denied"),
+            false => plain(real, argv),
+        };
+        let landing = scene.land(&wrap, &Interrupts::never()).0.unwrap();
+        assert_eq!(landing.moved, merges);
+        assert_eq!(landing.left_ref.as_deref(), Some(LANDING_REF));
+        if merges {
+            assert_eq!(landing.message, left);
+        } else {
+            assert!(
+                landing.message.starts_with("the merge "),
+                "{}",
+                landing.message
+            );
+            assert!(landing.message.ends_with(&format!("; {left}")));
+        }
+        assert!(scene.refs().contains(LANDING_REF));
+    }
+}
+
+/// The name of a hook can hold what ends a line elsewhere.
+#[test]
+fn a_hook_whose_name_holds_a_line_separator_is_one_hook() {
+    let runner = |_: &[OsString]| Ok(GitOutput::ok(b"hook.a\x0cb.event post-merge\n"));
+    let hooks = managed_hooks(Path::new("/none"), Some(&runner)).unwrap();
+    assert_eq!(hooks, ["hook.a\x0cb.event post-merge"]);
+}
+
+/// A branch whose commit is lost is there, but it cannot be read.
+#[test]
+fn a_branch_without_its_commit_is_not_called_missing() {
+    let scene = Scene::new();
+    let base = &scene.prepared.base;
+    let object = format!(".git/objects/{}/{}", &base[..2], &base[2..]);
+    fs::remove_file(scene.root.join(object)).unwrap();
+    let recovery = scene.recover(None);
+    assert_eq!(recovery.cause, Some(Cause::LandingUnreadable));
+    let expected = format!("the commit {base} of the branch trunk cannot be read");
+    assert!(recovery.message.contains(&expected), "{}", recovery.message);
+
+    let scene = Scene::new();
+    git(&scene.root, &["update-ref", "-d", "refs/heads/trunk"]);
+    let message = scene.recover(None).message;
+    assert!(
+        message.ends_with("the branch trunk cannot be read"),
+        "{message}"
+    );
+    assert!(!message.contains("the commit"), "{message}");
 }

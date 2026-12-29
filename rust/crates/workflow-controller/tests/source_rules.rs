@@ -193,6 +193,12 @@ const STARTS: &[Allowed] = &[
     ),
     (
         "evidence.rs",
+        "commit_trailers",
+        "HostGit",
+        "reads the trailers of a commit as bytes",
+    ),
+    (
+        "evidence.rs",
         "run_git",
         "HostGit",
         "reads the target's commits and state",
@@ -204,22 +210,16 @@ const STARTS: &[Allowed] = &[
         "only asks for the temporary folders, to vet gh",
     ),
     (
-        "forge.rs",
-        "worktree_listing",
-        "HostGit",
-        "lists the worktrees, to vet gh",
-    ),
-    (
-        "forge.rs",
-        "worktree_listing",
-        "subprocess_run",
-        "lists the worktrees, to vet gh",
-    ),
-    (
         "gitrepo/subprocess.rs",
         "run",
         "SystemGit",
         "the runner behind HostGit",
+    ),
+    (
+        "gitrepo/subprocess.rs",
+        "unused_repository",
+        "SystemGit",
+        "asks whether a repository is where a command was refused, for the note about a variable",
     ),
     (
         "gitrepo/subprocess.rs",
@@ -268,6 +268,12 @@ const STARTS: &[Allowed] = &[
         "git",
         "HostGit",
         "reads the tags of the Controller's own checkout",
+    ),
+    (
+        "version.rs",
+        "run_git_bytes",
+        "subprocess_run",
+        "the same reader without the text mode, for the trailers of a commit",
     ),
     (
         "version.rs",
@@ -407,12 +413,6 @@ const PROGRAM_NAMES: &[Allowed] = &[
     ),
     (
         "forge.rs",
-        "worktree_listing",
-        "git",
-        "lists the worktrees, to vet gh",
-    ),
-    (
-        "forge.rs",
         "new",
         "gh",
         "the only place that names gh as a program",
@@ -448,6 +448,18 @@ const PROGRAM_NAMES: &[Allowed] = &[
         "parses a text in an empty folder",
     ),
     (
+        "identity.rs",
+        "source_probe_failure",
+        "git",
+        "a name in the text of a refusal, no command",
+    ),
+    (
+        "managed_repo.rs",
+        "no_git_for",
+        "git",
+        "a name in the text of a refusal, no command",
+    ),
+    (
         "managed_repo.rs",
         "resolve_repository_root",
         "git",
@@ -464,6 +476,30 @@ const PROGRAM_NAMES: &[Allowed] = &[
         "run",
         "git",
         "the program of HostGit, looked up outside the target",
+    ),
+    (
+        "gitrepo/subprocess.rs",
+        "unused_repository",
+        "git",
+        "looked up outside the repository that the note is about",
+    ),
+    (
+        "gitrepo/subprocess.rs",
+        "unused_repository",
+        "git",
+        "looked up outside the target: the two must be the same file",
+    ),
+    (
+        "gitrepo/unseen.rs",
+        "read",
+        "git",
+        "reads the clone of a worker, with the caller's runner",
+    ),
+    (
+        "gitrepo/unseen.rs",
+        "newly_ignored_paths",
+        "git",
+        "the name of a scratch folder",
     ),
     (
         "gitrepo/target.rs",
@@ -502,10 +538,9 @@ const PROGRAM_NAMES: &[Allowed] = &[
         "git",
         "asks whether a folder is in a repository",
     ),
-    ("sandbox_probe.rs", "tool", "gh", "the text of a refusal"),
     (
         "version.rs",
-        "run_git_with",
+        "call_of",
         "git",
         "reads commits, tags and the state",
     ),
@@ -552,7 +587,7 @@ const SETTINGS: [&str; 5] = [
     "script_environ",
 ];
 
-/// The files that name Git only as a text.
+/// The files that name Git only as a text, or in the arguments for a runner.
 const NO_CALL_OF_GIT: &[&str] = &[
     "codex_carry/member.rs",
     "codex_carry/outward.rs",
@@ -560,6 +595,7 @@ const NO_CALL_OF_GIT: &[&str] = &[
     "codex_worker_sandbox/guard.rs",
     "functional_review/probe.rs",
     "gitrepo/target.rs",
+    "gitrepo/unseen.rs", // Its commands go to the runner of its caller.
     "release_txn.rs",
 ];
 
@@ -829,6 +865,8 @@ const COMMANDS: &[Allowed] = &[
 /// The commands in repositories of the Controller's own.
 const PRIVATE_COMMANDS: &[Allowed] = &[
     ("gitrepo.rs", "checkout_branch_at", "-c core.hooksPath=/dev/null -c gc.auto=0 -c maintenance.auto=false checkout -q -B * * --", "in the private clone of a worker, its only caller; see the test below"),
+    ("gitrepo/unseen.rs", "changed_paths", "read-tree *", "fills an index in a scratch folder beside the clone of a worker"),
+    ("gitrepo/unseen.rs", "changed_paths", "status --porcelain=v1 -z --untracked-files=no --no-renames", "reads with that index, which it may write"),
     ("codex_worker_tree.rs", "make_clone", "git clone --no-checkout --no-local --no-hardlinks --no-tags --single-branch --branch * -c core.hooksPath=/dev/null -c gc.auto=0 -c maintenance.auto=false --", "makes the private clone of a worker"),
     ("codex_worker_tree.rs", "make_clone", "git -C *", "starts a command in the private clone of a worker"),
     ("codex_worker_tree.rs", "make_clone", "remote remove origin", "in the private clone of a worker"),
@@ -1417,6 +1455,9 @@ const WRITES: &[Allowed] = &[
     ("functional_review/host_rerun.rs", "rerun", "mkdir_parents_exist_ok", "the rerun's folder, checked by its caller"),
     ("functional_review/launchers.rs", "write_launchers", "chmod", "the script that write_bytes has just made"),
     ("functional_review/sandbox.rs", "fill_sandbox", "mkdir_parents_exist_ok", "the sandbox's folder, checked by its caller"),
+    ("gitrepo/unseen.rs", "lay_out", "create_dir_all write", "a scratch folder beside the clone of a job, made anew"),
+    ("gitrepo/unseen.rs", "place", "create_dir_all", "in that folder, only below it"),
+    ("gitrepo/unseen.rs", "stand_in", "create_dir_all write", "in that folder, only below it"),
     ("gitrepo/view.rs", "make", "create create_dir symlink write", "a new folder beside the clone of a job"),
     ("gitrepo/view.rs", "remove", "remove_dir_all", "that folder"),
     ("functional_review/sandbox.rs", "make_private_dir", "create mkdir_parents_exist_ok", "the sandbox's folder, checked by its callers"),
@@ -1557,6 +1598,8 @@ const LIBRARY: &[(&str, &str)] = &[
         "git",
         "the runner of Git and its results; its uses are in STARTS",
     ),
+    ("git_environment", "which variables reach Git"),
+    ("programs", "where a program of the host is looked up"),
     ("pure_state", "the digest of a blob"),
     ("pyargparse", "the command line"),
     (

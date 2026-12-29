@@ -336,11 +336,19 @@ fn check_ref_format(args: &[String], invalid: (i32, Option<&str>)) -> Res<bool> 
 }
 
 fn valid_branch(name: &str) -> Res<bool> {
+    // `--branch` expands `@{-1}` to another name, which is the branch of the moment.
+    if name.contains("@{") {
+        return Ok(false);
+    }
     let invalid = (128, Some("is not a valid branch name"));
     check_ref_format(&["--branch".to_owned(), name.to_owned()], invalid)
 }
 
 fn valid_tag(name: &str) -> Res<bool> {
+    // Valid in a ref, but it reads as an option: `git tag` refuses it too.
+    if name.starts_with('-') {
+        return Ok(false);
+    }
     check_ref_format(&[format!("refs/tags/{name}")], (1, None))
 }
 

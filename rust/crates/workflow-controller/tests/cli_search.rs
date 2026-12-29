@@ -8,13 +8,14 @@ mod scratch_repo;
 
 use std::ffi::OsString;
 use std::os::unix::fs::symlink;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use command_scene::CommandScene;
 use program::write_program;
 use scratch_repo::{git, Folder};
 use serde_json::{json, Value as Json};
+use workflow_core::programs::{leads_into, trusted_path};
 
 const PROGRAM: &str = env!("CARGO_BIN_EXE_workflow-controller-parity-cli");
 const SHIM: &str = env!("CARGO_BIN_EXE_workflow-controller-parity-shim");
@@ -166,6 +167,28 @@ fn a_command_on_a_repository_starts_none_of_its_programs() {
     assert_eq!(ran.first().unwrap(), "plain/tools/git", "{said}");
 }
 
+/// The place of the command is gone, so nothing can be looked up from it.
+#[test]
+fn a_deleted_working_folder_is_no_repository() {
+    let scene = Scene::new();
+    let script =
+        "/usr/bin/mkdir gone && cd gone && /usr/bin/rmdir ../gone && \"$@\" 2>&1; echo \"exit $?\"";
+    for (args, place) in [
+        (&["inspect", "."][..], "."),
+        (&["resume", "."], "."),
+        (&["follow"], "."),
+        (&["step", "../sub"], "../sub"),
+    ] {
+        let mut command = Command::new("/bin/sh");
+        command.args(["-c", script, "sh", PROGRAM]);
+        command.arg("--runtime-dir").arg(scene.at("rt")).args(args);
+        let (ran, said) = scene.run("main", &["main/tools", "host"], command);
+        assert_eq!(ran, [""; 0], "{args:?}: {said}");
+        let told = format!("{place} is not a Git repository: the working folder does not exist any more\nexit 20\n");
+        assert!(said.ends_with(&told), "{args:?}: {said}");
+    }
+}
+
 /// `plain` is no repository and holds the only `git`: as a file, and through links to programs of the
 /// host.
 #[test]
@@ -178,8 +201,12 @@ fn a_git_of_the_folder_itself_is_not_asked() {
     std::fs::create_dir(scene.at("plain/link")).unwrap();
     symlink("/usr/bin/git", scene.at("plain/link/git")).unwrap();
     let usual =
-        "is not a Git repository (or none of its parents is): fatal: not a git repository (or any \
-                 of the parent directories): .git\nexit 20\n";
+        "git is not used: it lies in the repository, or its PATH entry is not absolute)\nexit 20\n";
+    let told = format!(
+        "cannot tell whether {folder} is in a Git repository: git was not found on PATH outside that \
+         folder ({folder}/"
+    );
+    let main_git = scene.at("main/.git").display().to_string();
     // The harness of an unknown model is looked up before the repository.
     let no_model = "with the harness.models setting\nexit 20\n";
     let commands: [(&[&str], &str); 3] = [
@@ -189,12 +216,21 @@ fn a_git_of_the_folder_itself_is_not_asked() {
     ];
     for (args, end) in commands {
         for entry in ["plain/tools", "plain/env", "plain/link"] {
-            let mut command = Command::new("/bin/sh");
-            command.args(["-c", "\"$@\" 2>&1; echo \"exit $?\"", "sh", PROGRAM]);
-            command.arg("--runtime-dir").arg(scene.at("rt")).args(args);
-            let (ran, said) = scene.run("home", &[entry], command);
-            assert_eq!(ran, [""; 0], "{args:?} {entry}: {said}");
-            assert!(said.ends_with(end), "{args:?} {entry}: {said}");
+            // The note about a variable of the caller asks no Git of the folder either.
+            for variable in [String::new(), "GIT_DIR=".to_owned() + &main_git] {
+                let script = "[ -z \"$0\" ] || export \"$0\"; \"$@\" 2>&1; echo \"exit $?\"";
+                let mut command = Command::new("/bin/sh");
+                command.args(["-c", script, &variable, PROGRAM]);
+                command.arg("--runtime-dir").arg(scene.at("rt")).args(args);
+                let (ran, said) = scene.run("home", &[entry], command);
+                assert_eq!(ran, [""; 0], "{args:?} {entry}: {said}");
+                assert!(said.ends_with(end), "{args:?} {entry}: {said}");
+                assert_eq!(
+                    said.contains(&told),
+                    end == usual,
+                    "{args:?} {entry}: {said}"
+                );
+            }
         }
     }
 }
@@ -393,4 +429,49 @@ fn the_worker_gets_the_whole_path() {
     let done = scene.run_with(&path, &["step", "repo"]);
     assert_eq!(done.code, Some(0), "{done:?}");
     assert_eq!(scene.text("work/path"), path);
+}
+
+/// The look-up of `workflow_core` that the Controller uses: a link that leads to itself is no folder
+/// of the repository, and a name with a NUL cannot be compared, so it counts as inside.
+#[test]
+fn a_link_loop_stays_and_a_name_with_a_nul_counts_as_inside() {
+    let scene = Scene::new();
+    let repository = [scene.at("main")];
+    symlink(scene.at("loop"), scene.at("loop")).unwrap();
+    let path = [scene.at("loop"), scene.at("plain")].map(PathBuf::into_os_string);
+    let path = path.join(":".as_ref());
+    let kept = trusted_path(Some(&path), &repository);
+    assert_eq!(kept.as_deref(), Some(path.as_os_str()));
+    assert!(!leads_into(&scene.at("loop"), &repository));
+    assert!(leads_into(Path::new("a\0b"), &repository));
+}
+
+/// The Workflow answers for the third time just before the worker starts.
+#[test]
+fn a_script_that_changes_or_goes_during_the_last_check_starts_no_worker() {
+    for change in ["echo '# another' >>", "rm"] {
+        let folder = Folder::new();
+        let scene = CommandScene::new(folder.path(), &json!({ "claude": "touch started\n" }));
+        let mut flow: Json = serde_json::from_str(&scene.text("flow.json")).unwrap();
+        let answer = flow["next-action"][0].clone();
+        let mut last = answer.clone();
+        last["sh"] = json!(format!("{change} repo/scripts/workflow_protocol.py"));
+        flow["next-action"] = json!([answer, answer, last]);
+        std::fs::write(scene.path("flow.json"), flow.to_string()).unwrap();
+        let done = scene.run(&["step", "repo"]);
+        assert_eq!(done.code, Some(20), "{done:?}");
+        let told = "are not the ones this operation is bound to (scripts/workflow_protocol.py); the step does \
+                    not go on";
+        assert!(done.err.contains(told), "{done:?}");
+        let asked = scene.text("flow.log");
+        assert_eq!(asked.matches("\"next-action\"").count(), 3, "{asked}");
+        assert!(!scene.path("work/log").exists());
+        let job = scene.job().unwrap();
+        assert_eq!(job["status"], "FAILED", "{job}");
+        assert_eq!(
+            job["reconciliation_evidence"]["code"], "WorkerNotStarted",
+            "{job}"
+        );
+        assert!(job["worker_process"].is_null(), "{job}");
+    }
 }

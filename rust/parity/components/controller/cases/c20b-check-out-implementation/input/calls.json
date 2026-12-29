@@ -1,7 +1,7 @@
 {"calls": [
   ["sh", "managed m; clean m"],
   ["compute", "impl", "$root/m", "wi-1", "apply-implementation-review", {}],
-  ["start_block", "b", "impl", "2510947ba90f6214c1d4231d478f198c7439b990", "2510947ba90f6214c1d4231d478f198c7439b990"],
+  ["start_block", "b", "impl", "27b2a19796915c14e94870be18301d0ad3a997fa", "27b2a19796915c14e94870be18301d0ad3a997fa"],
   ["carry_in", "b", {"root": "$root/m", "runtime": "$root/r", "set": "impl"}],
   ["sh", "cd r/worker/job1/tree && echo w > worker.txt && git add worker.txt && git commit -q -m worker && git branch extra && echo 'summary 2' > .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md && echo forged > .ai-review/wi-1/current/MANIFEST.md && echo new > .ai-review/wi-1/current/files/new.txt"],
   ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "impl"}],

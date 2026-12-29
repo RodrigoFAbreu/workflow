@@ -1,0 +1,325 @@
+== ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
+ok ""
+== ["sh", "echo 'nothing'; cp -r t s1"]
+ok "nothing"
+ok ""
+== ["prepare", "s1", "<ROOT>/s1/m", "<ROOT>/s1/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s1/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s1/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s1/rt/worker/job1/tree && true"]
+ok ""
+== ["reconcile", "<ROOT>/s1/m", "<ROOT>/s1/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s1/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s1"}, "im
+ok {"status": "FINISHED", "evidence": null, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "recovered": true}}
+== ["show", "<ROOT>/s1/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s1/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 5, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:05Z", "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s1/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:05Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}]}
+== ["sh", "cd s1 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok ""
+== ["sh", "echo 'a branch at another commit'; cp -r t s2"]
+ok "a branch at another commit"
+ok ""
+== ["prepare", "s2", "<ROOT>/s2/m", "<ROOT>/s2/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s2/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s2/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s2/rt/worker/job1/tree && git branch other HEAD~1"]
+ok ""
+== ["reconcile", "<ROOT>/s2/m", "<ROOT>/s2/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s2/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s2"}, "im
+ok {"status": "FINISHED", "evidence": null, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "recovered": true}}
+== ["show", "<ROOT>/s2/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s2/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 5, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:07Z", "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s2/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:07Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:08Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}]}
+== ["sh", "cd s2 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok ""
+== ["sh", "echo 'a tag at another commit'; cp -r t s3"]
+ok "a tag at another commit"
+ok ""
+== ["prepare", "s3", "<ROOT>/s3/m", "<ROOT>/s3/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s3/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s3/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s3/rt/worker/job1/tree && git tag old HEAD~1"]
+ok ""
+== ["reconcile", "<ROOT>/s3/m", "<ROOT>/s3/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s3/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s3"}, "im
+ok {"status": "FINISHED", "evidence": null, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "recovered": true}}
+== ["show", "<ROOT>/s3/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s3/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 5, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:09Z", "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s3/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:09Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:10Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}]}
+== ["sh", "cd s3 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok ""
+== ["sh", "echo 'a branch at the tip'; cp -r t s4"]
+ok "a branch at the tip"
+ok ""
+== ["prepare", "s4", "<ROOT>/s4/m", "<ROOT>/s4/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s4/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s4/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s4/rt/worker/job1/tree && git branch same"]
+ok ""
+== ["reconcile", "<ROOT>/s4/m", "<ROOT>/s4/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s4/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s4"}, "im
+ok {"status": "FINISHED", "evidence": null, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "recovered": true}}
+== ["show", "<ROOT>/s4/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s4/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 5, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:11Z", "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s4/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:11Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:12Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}]}
+== ["sh", "cd s4 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok ""
+== ["sh", "echo 'a stash'; cp -r t s5"]
+ok "a stash"
+ok ""
+== ["prepare", "s5", "<ROOT>/s5/m", "<ROOT>/s5/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s5/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s5/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s5/rt/worker/job1/tree && echo c > src.txt && git stash -q"]
+ok ""
+== ["reconcile", "<ROOT>/s5/m", "<ROOT>/s5/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s5/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s5"}, "im
+ok {"status": "FINISHED", "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/s5/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tree_left": {"reason": "unseen_work", "path": "<ROOT>/s5/rt/worker/job1/tree", "refs": ["refs/stash"], "unwatched": 0, "changed": 0, "ignored": 0}}}
+== ["show", "<ROOT>/s5/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s5/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": true, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tree_left": {"changed": 0, "ignored": 0, "path": "<ROOT>/s5/rt/worker/job1/tree", "reason": "unseen_work", "refs": ["refs/stash"], "unwatched": 0}}}, "event_seq": 6, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:13Z", "reconciliation_evidence": {"clone": "<ROOT>/s5/rt/worker/job1/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s5/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:15Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:14Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}, {"at": "2026-01-02T03:04:16Z", "clone": "<ROOT>/s5/rt/worker/job1/tree", "event": "codex_clone_named", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cd s5 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok "tree"
+ok ""
+== ["sh", "echo 'a path that the index does not watch'; cp -r t s6"]
+ok "a path that the index does not watch"
+ok ""
+== ["prepare", "s6", "<ROOT>/s6/m", "<ROOT>/s6/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s6/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s6/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s6/rt/worker/job1/tree && git update-index --skip-worktree src.txt && echo c > src.txt"]
+ok ""
+== ["reconcile", "<ROOT>/s6/m", "<ROOT>/s6/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s6/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s6"}, "im
+ok {"status": "FINISHED", "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/s6/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tree_left": {"reason": "unseen_work", "path": "<ROOT>/s6/rt/worker/job1/tree", "refs": [], "unwatched": 1, "changed": 0, "ignored": 0}}}
+== ["show", "<ROOT>/s6/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s6/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": true, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tree_left": {"changed": 0, "ignored": 0, "path": "<ROOT>/s6/rt/worker/job1/tree", "reason": "unseen_work", "refs": [], "unwatched": 1}}}, "event_seq": 6, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:17Z", "reconciliation_evidence": {"clone": "<ROOT>/s6/rt/worker/job1/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s6/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:19Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:18Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}, {"at": "2026-01-02T03:04:20Z", "clone": "<ROOT>/s6/rt/worker/job1/tree", "event": "codex_clone_named", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cd s6 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok "tree"
+ok ""
+== ["sh", "echo 'a path that the index does not watch, unchanged'; cp -r t s7"]
+ok "a path that the index does not watch, unchanged"
+ok ""
+== ["prepare", "s7", "<ROOT>/s7/m", "<ROOT>/s7/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s7/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s7/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s7/rt/worker/job1/tree && git update-index --assume-unchanged src.txt"]
+ok ""
+== ["reconcile", "<ROOT>/s7/m", "<ROOT>/s7/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s7/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s7"}, "im
+ok {"status": "FINISHED", "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/s7/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tree_left": {"reason": "unseen_work", "path": "<ROOT>/s7/rt/worker/job1/tree", "refs": [], "unwatched": 1, "changed": 0, "ignored": 0}}}
+== ["show", "<ROOT>/s7/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s7/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": true, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tree_left": {"changed": 0, "ignored": 0, "path": "<ROOT>/s7/rt/worker/job1/tree", "reason": "unseen_work", "refs": [], "unwatched": 1}}}, "event_seq": 6, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:21Z", "reconciliation_evidence": {"clone": "<ROOT>/s7/rt/worker/job1/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s7/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:23Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:22Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}, {"at": "2026-01-02T03:04:24Z", "clone": "<ROOT>/s7/rt/worker/job1/tree", "event": "codex_clone_named", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cd s7 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok "tree"
+ok ""
+== ["sh", "echo 'a rule of the worker'; cp -r t s8"]
+ok "a rule of the worker"
+ok ""
+== ["prepare", "s8", "<ROOT>/s8/m", "<ROOT>/s8/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s8/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s8/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s8/rt/worker/job1/tree && echo '*.log' > .git/info/exclude && echo x > a.log && mkdir d && echo x > d/b.log"]
+ok ""
+== ["reconcile", "<ROOT>/s8/m", "<ROOT>/s8/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s8/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s8"}, "im
+ok {"status": "FINISHED", "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/s8/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tree_left": {"reason": "unseen_work", "path": "<ROOT>/s8/rt/worker/job1/tree", "refs": [], "unwatched": 0, "changed": 0, "ignored": 2}}}
+== ["show", "<ROOT>/s8/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s8/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": true, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tree_left": {"changed": 0, "ignored": 2, "path": "<ROOT>/s8/rt/worker/job1/tree", "reason": "unseen_work", "refs": [], "unwatched": 0}}}, "event_seq": 6, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:25Z", "reconciliation_evidence": {"clone": "<ROOT>/s8/rt/worker/job1/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s8/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:27Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:26Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}, {"at": "2026-01-02T03:04:28Z", "clone": "<ROOT>/s8/rt/worker/job1/tree", "event": "codex_clone_named", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cd s8 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok "tree"
+ok ""
+== ["sh", "echo 'a rule of the worker in a file that is ignored too'; cp -r t s9"]
+ok "a rule of the worker in a file that is ignored too"
+ok ""
+== ["prepare", "s9", "<ROOT>/s9/m", "<ROOT>/s9/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s9/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s9/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s9/rt/worker/job1/tree && mkdir d && printf '*\\n' > d/.gitignore && echo x > d/a"]
+ok ""
+== ["reconcile", "<ROOT>/s9/m", "<ROOT>/s9/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s9/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s9"}, "im
+ok {"status": "FINISHED", "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/s9/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tree_left": {"reason": "unseen_work", "path": "<ROOT>/s9/rt/worker/job1/tree", "refs": [], "unwatched": 0, "changed": 0, "ignored": 2}}}
+== ["show", "<ROOT>/s9/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s9/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": true, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tree_left": {"changed": 0, "ignored": 2, "path": "<ROOT>/s9/rt/worker/job1/tree", "reason": "unseen_work", "refs": [], "unwatched": 0}}}, "event_seq": 6, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:29Z", "reconciliation_evidence": {"clone": "<ROOT>/s9/rt/worker/job1/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s9/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:31Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:30Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}, {"at": "2026-01-02T03:04:32Z", "clone": "<ROOT>/s9/rt/worker/job1/tree", "event": "codex_clone_named", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cd s9 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok "tree"
+ok ""
+== ["sh", "echo 'a rule of the base'; cp -r t s10"]
+ok "a rule of the base"
+ok ""
+== ["prepare", "s10", "<ROOT>/s10/m", "<ROOT>/s10/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s10/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s10/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s10/rt/worker/job1/tree && mkdir ign && echo x > ign/f"]
+ok ""
+== ["reconcile", "<ROOT>/s10/m", "<ROOT>/s10/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s10/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s10"},
+ok {"status": "FINISHED", "evidence": null, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "recovered": true}}
+== ["show", "<ROOT>/s10/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s10/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25"}}, "event_seq": 5, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:33Z", "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s10/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:33Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:34Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}]}
+== ["sh", "cd s10 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok ""
+== ["sh", "echo 'a tagged folder'; cp -r t s11"]
+ok "a tagged folder"
+ok ""
+== ["prepare", "s11", "<ROOT>/s11/m", "<ROOT>/s11/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s11/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s11/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s11/rt/worker/job1/tree && mkdir cache && printf 'Signature: 8a477f597d28d172789f06886806bc55\\n' > cache/CACHEDIR.TAG && echo '*' > cache/.gitignore && echo x > cache/a"]
+ok ""
+== ["reconcile", "<ROOT>/s11/m", "<ROOT>/s11/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s11/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s11"},
+ok {"status": "FINISHED", "evidence": null, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tool_folders": ["cache"]}}
+== ["show", "<ROOT>/s11/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s11/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tool_folders": ["cache"]}}, "event_seq": 5, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:35Z", "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s11/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:35Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:36Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}]}
+== ["sh", "cd s11 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok ""
+== ["sh", "echo 'a tagged folder that git holds a path of'; cp -r t s12"]
+ok "a tagged folder that git holds a path of"
+ok ""
+== ["prepare", "s12", "<ROOT>/s12/m", "<ROOT>/s12/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s12/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s12/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s12/rt/worker/job1/tree && mkdir cache && printf 'Signature: 8a477f597d28d172789f06886806bc55\\n' > cache/CACHEDIR.TAG && echo '*' > cache/.gitignore && echo x > cache/a && echo x > .git/info/other"]
+ok ""
+== ["reconcile", "<ROOT>/s12/m", "<ROOT>/s12/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s12/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s12"},
+ok {"status": "FINISHED", "evidence": null, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tool_folders": ["cache"]}}
+== ["show", "<ROOT>/s12/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s12/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tool_folders": ["cache"]}}, "event_seq": 5, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:37Z", "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s12/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:37Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:38Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}]}
+== ["sh", "cd s12 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok ""
+== ["sh", "echo 'a tag that is a link'; cp -r t s13"]
+ok "a tag that is a link"
+ok ""
+== ["prepare", "s13", "<ROOT>/s13/m", "<ROOT>/s13/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s13/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s13/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s13/rt/worker/job1/tree && mkdir cache && ln -s ../src.txt cache/CACHEDIR.TAG && echo '*' > cache/.gitignore && echo x > cache/a"]
+ok ""
+== ["reconcile", "<ROOT>/s13/m", "<ROOT>/s13/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s13/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s13"},
+ok {"status": "FINISHED", "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/s13/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tree_left": {"reason": "unseen_work", "path": "<ROOT>/s13/rt/worker/job1/tree", "refs": [], "unwatched": 0, "changed": 0, "ignored": 3}}}
+== ["show", "<ROOT>/s13/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s13/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": true, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tree_left": {"changed": 0, "ignored": 3, "path": "<ROOT>/s13/rt/worker/job1/tree", "reason": "unseen_work", "refs": [], "unwatched": 0}}}, "event_seq": 6, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:39Z", "reconciliation_evidence": {"clone": "<ROOT>/s13/rt/worker/job1/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s13/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:41Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:40Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}, {"at": "2026-01-02T03:04:42Z", "clone": "<ROOT>/s13/rt/worker/job1/tree", "event": "codex_clone_named", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cd s13 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok "tree"
+ok ""
+== ["sh", "echo 'a settings file of the clone'; cp -r t s14"]
+ok "a settings file of the clone"
+ok ""
+== ["prepare", "s14", "<ROOT>/s14/m", "<ROOT>/s14/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s14/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s14/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s14/rt/worker/job1/tree && echo '*.log' > ../rules && git config core.excludesFile \"$PWD/../rules\" && echo x > a.log"]
+ok ""
+== ["reconcile", "<ROOT>/s14/m", "<ROOT>/s14/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s14/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s14"},
+ok {"status": "FINISHED", "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/s14/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tree_left": {"reason": "unfinished_work", "path": "<ROOT>/s14/rt/worker/job1/tree", "tracked": 0, "untracked": 1}}}
+== ["show", "<ROOT>/s14/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s14/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": true, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tree_left": {"path": "<ROOT>/s14/rt/worker/job1/tree", "reason": "unfinished_work", "tracked": 0, "untracked": 1}}}, "event_seq": 6, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:43Z", "reconciliation_evidence": {"clone": "<ROOT>/s14/rt/worker/job1/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s14/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:45Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:44Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}, {"at": "2026-01-02T03:04:46Z", "clone": "<ROOT>/s14/rt/worker/job1/tree", "event": "codex_clone_named", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cd s14 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok "tree"
+ok ""
+== ["sh", "echo 'several'; cp -r t s15"]
+ok "several"
+ok ""
+== ["prepare", "s15", "<ROOT>/s15/m", "<ROOT>/s15/rt", "job1", "cffcbf3aea75a450a4c020d98743c10e7696ba48"]
+ok null
+== ["sh", "cd s15/rt/worker/job1/tree && echo w > work.txt && git add work.txt && git commit -q -m work"]
+ok ""
+== ["sh", "cd s15/m && git fetch -q --no-tags ../rt/worker/job1/tree trunk:refs/controller/landing/job1 && git merge -q --ff-only refs/controller/landing/job1"]
+ok ""
+== ["sh", "cd s15/rt/worker/job1/tree && git tag old HEAD~1 && git update-index --skip-worktree src.txt && echo c > src.txt && echo '*.log' > .git/info/exclude && echo x > a.log"]
+ok ""
+== ["reconcile", "<ROOT>/s15/m", "<ROOT>/s15/rt", {"schema_version": 1, "job_id": "job1", "status": "COMPLETED", "work_item_id": "item-1", "target_repo": "<ROOT>/s15/m", "event_seq": 4, "updated_at": "2026-01-01T00:00:00Z", "usage": {"accounting": "pending"}, "codex_worker": {"clone": {"clone": "s15"},
+ok {"status": "FINISHED", "evidence": {"code": "CodexCloneKept", "clone": "<ROOT>/s15/rt/worker/job1/tree", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": true, "moved": true, "ref_left": false, "dirty": [], "recovered": true, "tree_left": {"reason": "unseen_work", "path": "<ROOT>/s15/rt/worker/job1/tree", "refs": [], "unwatched": 1, "changed": 0, "ignored": 1}}}
+== ["show", "<ROOT>/s15/rt", "job1"]
+ok {"record": {"codex_worker": {"clone": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "guard": "<GUARD>", "path": "<ROOT>/s15/rt/worker/job1/tree"}, "implementer": true, "landing": {"base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "branch": "trunk", "cause": null, "clone_kept": true, "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "dirty": [], "moved": true, "outcome": "landed", "recovered": true, "ref_left": false, "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "tree_left": {"changed": 0, "ignored": 1, "path": "<ROOT>/s15/rt/worker/job1/tree", "reason": "unseen_work", "refs": [], "unwatched": 1}}}, "event_seq": 6, "job_id": "job1", "protocol": {}, "reconciled_at": "2026-01-02T03:04:47Z", "reconciliation_evidence": {"clone": "<ROOT>/s15/rt/worker/job1/tree", "code": "CodexCloneKept", "message": "the Codex worker's clone is kept on disk; remove it with rm -rf of exactly this path when its commits no longer matter"}, "schema_version": 1, "status": "FINISHED", "target_repo": "<ROOT>/s15/m", "transition_verified": true, "updated_at": "2026-01-02T03:04:49Z", "usage": {"accounting": "pending"}, "work_item_id": "item-1"}, "events": [{"at": "2026-01-02T03:04:48Z", "code": null, "event": "reconciled", "job_id": "job1", "seq": 5, "status": "FINISHED", "v": 1}, {"at": "2026-01-02T03:04:50Z", "clone": "<ROOT>/s15/rt/worker/job1/tree", "event": "codex_clone_named", "job_id": "job1", "seq": 6, "v": 1}]}
+== ["sh", "cd s15 && ls rt/worker rt/worker/job1 2>&1 | sort"]
+ok ""
+ok "job1"
+ok "rt/worker/job1:"
+ok "rt/worker:"
+ok "tree"
+ok ""

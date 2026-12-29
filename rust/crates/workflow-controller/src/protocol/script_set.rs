@@ -112,8 +112,15 @@ pub fn read_managed(root: &Path) -> Res<Value> {
     })
 }
 
-/// Hold the native executable to the digest that the installation record has for it.
-fn check_executable_record(managed: &Value, key: &str, digest: &str) -> Res<()> {
+/// Refuse a script set whose bytes are not those that the installation record names. A caller that is
+/// bound to earlier digests compares those first: a release that changed has its own answer.
+pub fn require_recorded(managed: &Value, scripts: &ScriptSet) -> Res<()> {
+    let mut digests = scripts.digests.iter();
+    digests.try_for_each(|(key, digest)| check_record(managed, key, digest))
+}
+
+/// Hold a script that is about to run to the digest that the installation record has for it.
+fn check_record(managed: &Value, key: &str, digest: &str) -> Res<()> {
     let recorded = match managed.get(key).and_then(|entry| entry.get("sha256")) {
         Some(Value::Str(recorded)) if is_sha256(recorded) => recorded,
         _ => {
@@ -128,7 +135,9 @@ fn check_executable_record(managed: &Value, key: &str, digest: &str) -> Res<()> 
     }
     let message = format!(
         "the Workflow script {key} differs from the installation record (record {recorded}, file \
-         {digest}); nothing was run"
+         {digest}); nothing was run. If the file is the release's own, the record is wrong: \
+         `workflow-manager --release-version VERSION update TARGET` with the installed release writes it \
+         again, and refuses when a file was edited"
     );
     let evidence = vec![
         ("path", string(key)),
@@ -144,8 +153,8 @@ fn is_sha256(text: &str) -> bool {
 
 /// Read each qualifying file of `managed` once and digest it. A listed file that is missing or
 /// not a regular file is refused by name; nothing else in the target is looked at. With
-/// `verify_record`, which every caller that runs the bytes uses, the native executable must have
-/// the digest of the record.
+/// `verify_record` every file must have the digest of the record; a caller that runs the bytes uses
+/// that, or [`require_recorded`] later.
 pub fn script_set(root: &Path, managed: &Value, verify_record: bool) -> Res<ScriptSet> {
     let mut set = ScriptSet::default();
     for key in qualifying_script_keys(managed) {
@@ -166,11 +175,11 @@ pub fn script_set(root: &Path, managed: &Value, verify_record: bool) -> Res<Scri
         file.read_to_end(&mut data)
             .map_err(|e| because("read", e))?;
         let digest = sha256_hex(&data);
-        if verify_record && key == NATIVE_EXECUTABLE_KEY {
-            check_executable_record(managed, &key, &digest)?;
-        }
         set.sources.push((key.clone(), data));
         set.digests.insert(key, digest);
+    }
+    if verify_record {
+        require_recorded(managed, &set)?;
     }
     Ok(set)
 }

@@ -252,9 +252,16 @@ impl Steps<'_> {
         Ok(changes)
     }
 
+    /// The commit of a local branch, `None` when there is no such branch. One whose commit is not in the
+    /// object store cannot be read, which is an error: it is not a missing one.
     fn branch_commit(&self, root: &Path, branch: &str) -> Result<Option<String>> {
         let name = format!("refs/heads/{branch}");
-        self.finish(|runner| gitrepo::ref_commit(root, &name, Some(runner), true))
+        let commit = self.finish(|runner| gitrepo::ref_commit(root, &name, Some(runner), true))?;
+        if commit.is_none() {
+            let what = format!("the branch {branch}");
+            self.finish(|runner| gitrepo::check_ref_object(root, &name, &what, Some(runner)))?;
+        }
+        Ok(commit)
     }
 
     /// Why the move of the managed branch to `tip` does not hold; `None` when it does: `HEAD` is the
@@ -297,6 +304,18 @@ impl Steps<'_> {
 /// `repr(items[:20])`, as the messages show a list.
 fn first_of(items: &[String]) -> String {
     py_repr_list(&items[..items.len().min(20)])
+}
+
+/// The ref of a landing that could not be deleted, and `message` with the command that deletes it.
+pub fn ref_left(message: &str, job_id: &str) -> (String, String) {
+    let name = format!("{}{job_id}", gitrepo::LANDING_REF_PREFIX);
+    let left =
+        format!("the landing ref could not be deleted; delete it with `git update-ref -d {name}`");
+    let message = match message {
+        "" => left,
+        _ => format!("{message}; {left}"),
+    };
+    (name, message)
 }
 
 fn or_none(text: Option<&str>) -> &str {

@@ -16,9 +16,8 @@ use std::sync::{PoisonError, RwLock};
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::forge::{temp_roots, under, world_writable, SystemEnviron};
-use workflow_core::git::{
-    subprocess_run, Captured, CwdRepr, GitEnv, GitError, GitOutput, SubprocessCall, Timeout,
-};
+use workflow_core::git::{GitError, GitOutput};
+use workflow_core::programs::{self, trusted_path};
 use workflow_core::pyfmt::conv::PyInt;
 use workflow_core::pyfmt::os::{path_text, py_normalize, py_parent, py_realpath};
 use workflow_core::pyfmt::{
@@ -30,7 +29,7 @@ use workflow_core::wferr;
 use crate::errors::{ControllerError, ErrorKind};
 use crate::gitrepo::subprocess::HostGit;
 use crate::gitrepo::target;
-use crate::gitrepo::{subprocess_runner, Runner};
+use crate::gitrepo::{program_environ, subprocess_runner, Runner};
 use crate::value::{loads, Value};
 
 /// What a function of this module raises: a `ForgeError` or one of its kinds, or another Python
@@ -441,10 +440,10 @@ fn pull_request_url(url: &str) -> Option<(String, &str)> {
 // Which `gh` may answer for the Workflow.
 // ---------------------------------------------------------------------------
 
-/// `shutil.which(gh)`, outside the target: a name with a `/` is not searched for, only checked.
-fn find_program(gh: &str) -> Result<Option<OsString>, wferr::Error> {
+/// `shutil.which(gh)`, outside the `folders`: a name with a `/` is not searched for, only checked.
+fn find_program(gh: &str, folders: &[PathBuf]) -> Result<Option<OsString>, wferr::Error> {
     if !gh.contains('/') {
-        return Ok(target::which(gh)?);
+        return Ok(target::which_outside(gh, folders)?);
     }
     let path = Path::new(gh);
     let usable = std::fs::metadata(path).is_ok_and(|meta| !meta.is_dir())
@@ -452,53 +451,38 @@ fn find_program(gh: &str) -> Result<Option<OsString>, wferr::Error> {
     Ok(usable.then(|| gh.into()))
 }
 
-/// `git worktree list` of `repo_root`; nothing when Git cannot run or takes too long.
-fn worktree_listing(repo_root: &Path) -> Result<String, wferr::Error> {
-    let mut argv = vec!["git".to_owned()];
-    // The seam's arguments are text, so a path that is not UTF-8 goes in as the directory.
-    let cwd = match repo_root.to_str() {
-        Some(root) => {
-            argv.extend(["-C".to_owned(), root.to_owned()]);
-            None
-        }
-        None => Some((repo_root.to_owned(), CwdRepr::Str)),
-    };
-    argv.extend(["worktree", "list", "--porcelain"].map(str::to_owned));
-    let call = SubprocessCall {
-        argv,
-        cwd,
-        env: GitEnv::Inherit,
-        input: None,
-        text: true,
-        check: false,
-        timeout: Some(Timeout::Int(30)),
-    };
-    match subprocess_run(&HostGit::default(), &call) {
-        Ok(done) => Ok(match done.stdout {
-            Captured::Text(listing) => listing,
-            Captured::Bytes(_) => unreachable!("text mode"),
-        }),
-        Err(GitError::Spawn(_) | GitError::Timeout { .. }) => Ok(String::new()),
-        Err(error) => Err(error.into()),
-    }
+/// Refuses a `gh` that the Workflow's own resolver would refuse: one that lies, links resolved, in
+/// the repository, one of its worktrees, a checkout around it or a temporary directory, or that everybody
+/// can write. Otherwise the report would hold whatever a program of the repository printed. The files of the
+/// repository name its checkouts; Git is not asked.
+pub fn vet_gh(gh: &str, repo_root: &Path) -> Res<()> {
+    vet_gh_among(gh, repo_root, target::folders_around)
 }
 
-/// Refuses a `gh` that the Workflow's own resolver would refuse: one that lies, links resolved, in
-/// the repository, one of its worktrees or a temporary directory, or that everybody can write.
-/// Otherwise the report would hold whatever a program of the repository printed.
-pub fn vet_gh(gh: &str, repo_root: &Path) -> Res<()> {
+/// [`vet_gh`] with the checkouts that the files of a repository name. For a test, whose own files lie in a
+/// checkout.
+#[doc(hidden)]
+pub fn vet_gh_among(gh: &str, repo_root: &Path, folders: Folders) -> Res<()> {
     let argv: Vec<OsString> = [gh, "pr", "list"].map(OsString::from).into();
     let refuse = |message: String| Err(undecidable(message, &argv, None, Vec::new()));
     let repo_root = py_normalize(repo_root);
-    let (resolved, roots, temporary) = match locations(gh, &repo_root) {
+    // A path that cannot be resolved names no checkout, so nothing could be compared with it.
+    py_realpath(&repo_root).map_err(|error| ForgeFailure::Raised(error.into()))?;
+    let folders = folders(&repo_root);
+    let found = match locations(gh, &folders) {
         Ok(Some(found)) => found,
-        Ok(None) => return refuse("gh is not installed (not found on PATH)".to_owned()),
+        Ok(None) => {
+            let left_out = target::left_out(gh, &folders);
+            let left_out = left_out.map_err(|error| ForgeFailure::Raised(error.into()))?;
+            return refuse(format!("gh is not installed (not found on PATH){left_out}"));
+        }
         Err(error) => return Err(ForgeFailure::Raised(error)),
     };
+    let resolved = found.resolved;
     let shown = py_repr_str(&path_text(&resolved));
     for (label, places) in [
-        ("the repository or a worktree", roots),
-        ("the temporary directory", temporary),
+        ("the repository or a worktree", found.named),
+        ("the temporary directory", found.temporary),
     ] {
         if places.iter().any(|place| under(&resolved, place)) {
             return refuse(format!("the resolved gh {shown} is inside {label}"));
@@ -513,40 +497,64 @@ pub fn vet_gh(gh: &str, repo_root: &Path) -> Res<()> {
     Ok(())
 }
 
-/// The resolved `gh`, the roots of the repository and its worktrees, and the temporary ones.
-type Locations = (PathBuf, Vec<PathBuf>, Vec<PathBuf>);
+/// The checkouts that the files of a repository name: those around it, and the worktrees of each.
+pub type Folders = fn(&Path) -> Vec<PathBuf>;
 
-fn locations(gh: &str, repo_root: &Path) -> Result<Option<Locations>, wferr::Error> {
-    let Some(found) = find_program(gh)? else {
+struct Locations {
+    /// `gh`, links resolved.
+    resolved: PathBuf,
+    /// [`Folders`]
+    named: Vec<PathBuf>,
+    temporary: Vec<PathBuf>,
+}
+
+fn locations(gh: &str, folders: &[PathBuf]) -> Result<Option<Locations>, wferr::Error> {
+    let Some(found) = find_program(gh, folders)? else {
         return Ok(None);
     };
     let resolved = py_realpath(Path::new(&found))?;
-    let mut roots = vec![py_realpath(repo_root)?];
-    for line in splitlines(&worktree_listing(repo_root)?, false) {
-        if let Some(path) = line.strip_prefix("worktree ") {
-            roots.push(py_realpath(Path::new(path))?);
-        }
-    }
+    let named = folders.iter().map(|folder| py_realpath(folder));
+    let named = named.collect::<Result<_, _>>()?;
     let temporary = temp_roots(&workflow_core::forge::Forge {
         git: &HostGit::default(),
         temp: &SystemTempRoot,
         environ: &SystemEnviron,
     })?;
-    Ok(Some((resolved, roots, temporary)))
+    Ok(Some(Locations {
+        resolved,
+        named,
+        temporary,
+    }))
 }
 
 // ---------------------------------------------------------------------------
 // The implementation over `gh`.
 // ---------------------------------------------------------------------------
 
+/// Runs the real `gh`, looked up as [`vet_gh`] looks it up.
+fn start(argv: &[OsString], vet_root: Option<&Path>) -> Result<GitOutput, GitError> {
+    let folders = vet_root.map_or_else(target::target, target::folders_around);
+    let mut env = program_environ();
+    let path = trusted_path(
+        env.get(OsStr::new("PATH")).map(OsString::as_os_str),
+        &folders,
+    );
+    let mut argv = argv.to_vec();
+    argv[0] = programs::program_for(&argv[0], path.as_ref(), &folders);
+    env.extend(path.map(|path| ("PATH".into(), path)));
+    subprocess_runner(Some(env), None)(&argv)
+}
+
 /// [`Forge`] over the `gh` program.
 pub struct GhForge<'a> {
     repository: String,
-    runner: Box<Runner<'a>>,
+    /// `None` for [`start`].
+    runner: Option<Box<Runner<'a>>>,
     gh: String,
     /// The checkout that [`Forge::query_pull_requests`] vets `gh` against ([`vet_gh`]): the one
     /// read whose output is reported to the Workflow as evidence.
     pub vet_root: Option<PathBuf>,
+    vet_folders: Folders,
 }
 
 impl<'a> GhForge<'a> {
@@ -554,15 +562,24 @@ impl<'a> GhForge<'a> {
     pub fn new(repository: impl Into<String>, runner: Option<Box<Runner<'a>>>) -> Self {
         GhForge {
             repository: repository.into(),
-            runner: runner.unwrap_or_else(|| Box::new(subprocess_runner(None, None))),
+            runner,
             gh: "gh".to_owned(),
             vet_root: None,
+            vet_folders: target::folders_around,
         }
     }
 
     /// Runs `gh` under another name.
     pub fn with_gh(mut self, gh: impl Into<String>) -> Self {
         self.gh = gh.into();
+        self
+    }
+
+    /// See [`vet_gh_among`].
+    #[doc(hidden)]
+    #[must_use]
+    pub fn with_vet_folders(mut self, folders: Folders) -> Self {
+        self.vet_folders = folders;
         self
     }
 
@@ -580,7 +597,11 @@ impl<'a> GhForge<'a> {
 
     /// Runs `argv`; Python catches `OSError` and `TimeoutExpired` there, and nothing else.
     fn run(&self, argv: &[OsString]) -> Res<GitOutput> {
-        (self.runner)(argv).map_err(|error| match error {
+        let ran = match &self.runner {
+            Some(runner) => runner(argv),
+            None => start(argv, self.vet_root.as_deref()),
+        };
+        ran.map_err(|error| match error {
             GitError::Spawn(_) | GitError::Timeout { .. } => {
                 undecidable(format!("gh could not run: {error}"), argv, None, Vec::new())
             }
@@ -621,6 +642,16 @@ impl<'a> GhForge<'a> {
         }
         Ok(identity)
     }
+}
+
+/// Refuses a tag that `gh` would read as an option or as no tag.
+fn check_tag(tag: &str) -> Res<()> {
+    if !tag.is_empty() && !tag.starts_with('-') {
+        return Ok(());
+    }
+    let message = format!("{} is not a tag that gh can be given", py_repr_str(tag));
+    let evidence = vec![("tag", string(tag))];
+    Err(refused(ErrorKind::ForgeError, message, evidence))
 }
 
 /// The output of a call that exited 0. The refusal names the two words after `gh`.
@@ -859,7 +890,7 @@ impl Forge for GhForge<'_> {
             REPORT_QUERY_FIELDS,
         ]);
         if let Some(root) = &self.vet_root {
-            vet_gh(&self.gh, root)?;
+            vet_gh_among(&self.gh, root, self.vet_folders)?;
         }
         let result = self.run(&argv)?;
         succeeded(argv, &result).map(|(_, out)| out)
@@ -899,6 +930,7 @@ impl Forge for GhForge<'_> {
     }
 
     fn view_release(&self, tag: &str) -> Res<Option<Release>> {
+        check_tag(tag)?;
         let (argv, result) = self.call(&["release", "view", tag, "--json", RELEASE_FIELDS])?;
         let out = text(&result.stdout);
         if result.status == 1
@@ -935,6 +967,7 @@ impl Forge for GhForge<'_> {
     }
 
     fn create_release(&self, tag: &str, files: &[&Path], title: &str, notes: &str) -> Res<()> {
+        check_tag(tag)?;
         let mut args: Vec<OsString> = ["release", "create", tag].map(OsString::from).into();
         args.extend(paths(files));
         args.extend(["--verify-tag", "--title", title, "--notes", notes].map(OsString::from));
@@ -964,11 +997,13 @@ impl Forge for GhForge<'_> {
     }
 
     fn publish_draft(&self, tag: &str) -> Res<()> {
+        check_tag(tag)?;
         self.ok(&["release", "edit", tag, "--draft=false"])
             .map(drop)
     }
 
     fn download_assets(&self, tag: &str, directory: &Path) -> Res<()> {
+        check_tag(tag)?;
         let mut args: Vec<OsString> = ["release", "download", tag, "--dir"]
             .map(OsString::from)
             .into();

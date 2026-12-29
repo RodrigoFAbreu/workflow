@@ -23,6 +23,7 @@ use crate::buildinfo::{
 };
 use crate::errors::{ControllerError, ErrorKind};
 use crate::gitrepo::subprocess::HostGit;
+use crate::gitrepo::target;
 use crate::runtime::{evidence, git_exception, read_json, Raised};
 use crate::value::{loads, Value};
 use crate::version::{
@@ -274,8 +275,9 @@ pub fn source_probe_failure(code_root: &Path) -> Result<Option<String>, Workflow
     };
     match probe() {
         Err(e) if e.is_a("OSError") => Ok(Some(format!(
-            "git could not be run to confirm {shown} is a source checkout ({})",
-            e.message()
+            "git could not be run to confirm {shown} is a source checkout ({}){}",
+            e.message(),
+            target::left_out("git", &target::folders_around(&code_root))?
         ))),
         answer => answer,
     }

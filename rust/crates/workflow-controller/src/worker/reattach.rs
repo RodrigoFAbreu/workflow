@@ -17,8 +17,10 @@ use super::supervision::{
     World, STARTING, WORKER_STATES,
 };
 use super::{
-    anchor_is_ready, c_int, identity_alive, int_of, int_text, process_test, reaper, OwnedProcess,
-    Ownership, ProcessContext, Reaper, WorkerProcess, NOT_LIVE,
+    anchor_is_ready, assess_in_context, c_int, group_members, identity_alive, int_of, int_text,
+    read_process_context, reaper, recorded_anchor_state, recorded_group, split_recorded_entries,
+    start_recorded, OwnedProcess, Ownership, ProcessContext, Reaper, WorkerProcess, ACTIVE,
+    NOT_LIVE, NO_GROUP,
 };
 use crate::anchor::ANCHOR_ORPHAN_SECONDS;
 use crate::errors::{ControllerError, ErrorKind};
@@ -96,31 +98,47 @@ pub fn reattach<C: Caller>(
     record: &Reattach<'_>,
     caller: &mut C,
 ) -> Result<Option<Supervised>, C::Error> {
-    reattach_in(record, caller, reaper(), System).map_err(Stop::into_error)
+    reattach_in(record, &read_process_context(), caller, reaper(), System).map_err(Stop::into_error)
 }
 
 pub(crate) fn reattach_in<C: Caller, H: Host>(
     record: &Reattach<'_>,
+    context: &ProcessContext,
     caller: &mut C,
     reaper: &Arc<Reaper>,
     host: H,
 ) -> Result<Option<Supervised>, Stop<C::Error>> {
-    let worker = recorded_worker_process(record.worker_process);
-    let (anchor_pid, _) = identity(record.anchor);
+    let proc_root = reaper.proc_root();
+    let raised = Raised::Exception;
+    let found =
+        assess_in_context(proc_root, record.worker_process, context.clone()).map_err(raised)?;
+    let mut worker = recorded_worker_process(record.worker_process);
+    worker.pgid = Some(recorded_group(&found).unwrap_or(NO_GROUP));
+    let (owned, _) = split_recorded_entries(proc_root, record.owned_processes, Some(&found));
+    // A number of another boot, or one that is used again, is followed as gone.
+    let anchor = recorded_anchor_state(proc_root, record.anchor, record.worker_process, context);
+    let anchor = match anchor.map_err(raised)? {
+        NOT_LIVE => &Value::None,
+        _ => record.anchor,
+    };
+    let (anchor_pid, _) = identity(anchor);
     let anchor_pid = int_of(anchor_pid).and_then(|pid| c_int(&pid).ok());
     let ownership = recorded_ownership(
         record.ownership_tag,
         &worker,
         anchor_pid.filter(|pid| *pid > 0),
-        record.owned_processes,
+        &owned,
         record.owned_processes_seen_count,
     )?;
     let (stdout, stderr) = (record.stdout_path, record.stderr_path);
     let mut world = Followed {
         host,
         job: Job::new(worker, ownership, reaper, stdout, stderr)?,
-        worker: record.worker_process,
-        anchor: record.anchor,
+        worker: match found.verdict {
+            ACTIVE => record.worker_process,
+            _ => &Value::None,
+        },
+        anchor,
     };
     let settled = record.settled_wakeups.iter();
     let settled = settled.filter(|id| matches!(id, Value::Str(id) if !id.is_empty()));
@@ -158,8 +176,10 @@ pub fn replay_stream(data: &[u8], settled_wakeups: &[Value]) -> Result<WorkerStr
 }
 
 /// Look once for what the worker of a record still owns, without supervising it: the processes,
-/// and whether every process of this user could be judged. Without that, an empty list does not
-/// mean that none is left.
+/// and whether every process of this user could be judged and every recorded number be decided. Without
+/// that, an empty list does not mean that none is left. The worker's group counts while its recorded
+/// leader is matched. It is so for each `/proc` that has the numbers of another PID namespace:
+/// they name other processes here.
 pub fn scan_recorded_owned_processes(
     ownership_tag: Option<&str>,
     worker_process: &Value,
@@ -167,21 +187,40 @@ pub fn scan_recorded_owned_processes(
     owned_processes: &[Value],
 ) -> Result<(Vec<OwnedProcess>, bool), Raised> {
     let of = (ownership_tag, worker_process, anchor, owned_processes);
-    scan_recorded_in(of, reaper())
+    scan_recorded_in(of, reaper(), &read_process_context())
 }
 
 pub(crate) fn scan_recorded_in(
     (tag, worker_process, anchor, owned): (Option<&str>, &Value, &Value, &[Value]),
     reaper: &Arc<Reaper>,
+    context: &ProcessContext,
 ) -> Result<(Vec<OwnedProcess>, bool), Raised> {
-    let worker = recorded_worker_process(worker_process);
+    if !reaper.numbers_own_namespace() {
+        return Ok((Vec::new(), false));
+    }
+    let (proc_root, raised) = (reaper.proc_root(), Raised::Exception);
+    let found = match worker_process {
+        Value::Dict(_) => {
+            Some(assess_in_context(proc_root, worker_process, context.clone()).map_err(raised)?)
+        }
+        _ => None,
+    };
+    let led = found.as_ref().filter(|found| found.verdict == ACTIVE);
+    let mut worker = recorded_worker_process(led.map_or(&Value::None, |_| worker_process));
+    worker.pgid = Some(led.and_then(recorded_group).unwrap_or(NO_GROUP));
+    let anchor_state = recorded_anchor_state(proc_root, anchor, worker_process, context);
     let anchor_pid = match identity(anchor).0 {
+        _ if anchor_state.map_err(raised)? == NOT_LIVE => None,
         pid @ (Value::Int(_) | Value::Bool(_)) => small_int(pid),
         _ => None,
     };
-    let mut ownership = recorded_ownership(tag, &worker, anchor_pid, owned, &Value::None)?;
+    let (named, undecided) = split_recorded_entries(proc_root, owned, found.as_ref());
+    let mut ownership = recorded_ownership(tag, &worker, anchor_pid, &named, &Value::None)?;
     ownership.scan(reaper);
-    Ok((ownership.entries(), ownership.verifiable()))
+    let entries = ownership.entries();
+    let is_found = |pid: &PyInt| entries.iter().any(|entry| entry.pid == *pid);
+    let is_verifiable = ownership.verifiable() && undecided.iter().all(is_found);
+    Ok((entries, is_verifiable))
 }
 
 /// The id and the start ticks of a recorded process.
@@ -288,15 +327,18 @@ impl<H: Host> Followed<'_, H> {
         Ok(())
     }
 
-    /// Only to a process that is surely the anchor. An error when it may run and cannot be signalled
-    /// from here: a wait for its end would never end, and without one the job would look over.
+    /// Only to a process that is surely the anchor: its start time is recorded and still the same. An
+    /// error when it may run and cannot be signalled from here: a wait for its end would never end, and
+    /// without one the job would look over.
     fn signal_anchor(&self, signal: Signal) -> Result<(), Raised> {
         let proc_root = self.job.reaper.proc_root();
         let alive = self.alive(self.anchor);
         let Some(pid) = int_of(identity(self.anchor).0) else {
             return Ok(());
         };
+        let is_nameless = alive == Some(true) && !start_recorded(self.anchor);
         let is_sent = match alive {
+            Some(true) if is_nameless => false,
             Some(true) => unless_gone(self.host.signal(proc_root, c_int(&pid)?, signal), true)?,
             Some(false) => true,
             None => self.job.reaper.numbers_own_namespace(),
@@ -304,9 +346,15 @@ impl<H: Host> Followed<'_, H> {
         if is_sent {
             return Ok(());
         }
+        let why = if is_nameless {
+            "was recorded without its start time: the process with that number may be another \
+             program's and got no signal"
+        } else {
+            "still runs and cannot be reached from here: /proc shows the process numbers of another \
+             PID namespace"
+        };
         let message = format!(
-            "the stdin anchor (pid {}) still runs and cannot be reached from here: /proc shows the \
-             process numbers of another PID namespace. It ends itself {} s after the last process \
+            "the stdin anchor (pid {}) {why}. It ends itself {} s after the last process \
              of the job; then run this again",
             int_text(&pid),
             ANCHOR_ORPHAN_SECONDS
@@ -328,12 +376,8 @@ impl<H: Host> World for Followed<'_, H> {
         &mut self.job
     }
 
-    /// With the recorded number, also when no process can have it: Python's error for it is kept.
     fn group_members(&self) -> Result<(bool, Vec<PyInt>), WorkflowError> {
-        let pid = int_of(identity(self.worker).0).unwrap_or(PyInt::from_i64(-1));
-        let start_ticks = self.job.worker.start_ticks.as_ref();
-        let answer = process_test(self.job.reaper.proc_root(), &pid, &pid, start_ticks)?;
-        Ok((answer.answer == NOT_LIVE, answer.members))
+        group_members(self.job.reaper.proc_root(), &self.job.worker)
     }
 
     fn worker_ended(&mut self) -> bool {

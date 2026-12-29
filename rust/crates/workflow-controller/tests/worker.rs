@@ -179,7 +179,7 @@ fn test_recorded_pid_with_different_start_ticks_reads_inactive_although_killpg_s
 }
 
 #[test]
-fn test_exited_leader_with_a_running_member_reads_active_by_member_scan() {
+fn test_a_group_whose_leader_is_gone_is_not_judged() {
     // The member outlives the shell that started it, and ends when this test drops the pipe.
     let script = "exec 3<&0; cat <&3 >/dev/null 2>&1 & echo $!";
     let mut command = Command::new("sh");
@@ -200,24 +200,18 @@ fn test_exited_leader_with_a_running_member_reads_active_by_member_scan() {
     assert_eq!(group, pid);
     assert_ne!(state, "Z");
     let assessment = assess(Path::new(PROC), pid, Some(ticks));
-    assert_eq!(assessment.verdict, worker::ACTIVE);
-    let expected = answer(worker::LIVE, "member_scan", &[member]);
+    assert_eq!(assessment.verdict, worker::UNVERIFIABLE);
+    let expected = answer(worker::POSSIBLY_LIVE, "leader_gone", &[member]);
     assert_eq!(assessment.process, Some(expected));
-
     drop(pipe);
-    // One look at a time: `assess` compares two, and the member can end between them.
-    let recorded = record(pid, Some(ticks), &worker::read_process_context());
-    wait_until("the member ends", || {
-        worker::classify_worker_liveness(Path::new(PROC), &recorded).unwrap() == worker::INACTIVE
-    });
 }
 
 #[test]
-fn test_null_start_ticks_falls_to_the_member_scan_where_proc_is_available() {
+fn test_a_process_with_the_number_of_a_leader_without_a_start_time_is_not_judged() {
     let sleeper = sleeper();
     let assessment = assess(Path::new(PROC), sleeper.pid(), None);
-    assert_eq!(assessment.verdict, worker::ACTIVE);
-    let expected = answer(worker::LIVE, "member_scan", &[sleeper.pid()]);
+    assert_eq!(assessment.verdict, worker::UNVERIFIABLE);
+    let expected = answer(worker::POSSIBLY_LIVE, "leader_start_unknown", &[]);
     assert_eq!(assessment.process, Some(expected));
 }
 
@@ -284,6 +278,24 @@ fn a_captured_process_is_recognised_until_it_ends() {
     assert_eq!((verdict(), alive()), (worker::INACTIVE, Some(false)));
     sleeper.wait().unwrap();
     assert_eq!((verdict(), alive()), (worker::INACTIVE, Some(false)));
+}
+
+/// The numbers of a `/proc` of another namespace name other processes, so it says nothing of a recorded one.
+#[test]
+fn a_proc_of_another_namespace_judges_no_recorded_process() {
+    let (pid, ticks) = (Value::int(4321), Value::int(100));
+    let fake = FakeProc::foreign().process(4321, "S", 4321, 100);
+    assert_eq!(worker::identity_alive(fake.root(), &pid, &ticks), None);
+    assert_eq!(
+        worker::identity_alive(fake.root(), &pid, &Value::int(99)),
+        None
+    );
+    let own = FakeProc::new().process(4321, "S", 4321, 100);
+    assert_eq!(worker::identity_alive(own.root(), &pid, &ticks), Some(true));
+    assert_eq!(
+        worker::identity_alive(own.root(), &pid, &Value::int(99)),
+        Some(false)
+    );
 }
 
 #[test]
@@ -718,10 +730,7 @@ fn test_malformed_worker_process_is_unverifiable() {
     for recorded in [
         with("pid", Value::None),
         Value::Dict(Vec::new()),
-        with("pgid", Value::None),
         with("pid", Value::Bool(true)),
-        with("pgid", Value::int(1)),
-        with("pgid", s(&sleeper.pid().to_string())),
         with("start_ticks", s("100")),
         with("start_ticks", Value::Bool(true)),
     ] {

@@ -11,7 +11,7 @@ use workflow_platform::process::{Input, Interrupts, Place};
 
 use super::policy::{COPY_EXCLUDED_NAMES, SYSTEM_PATH};
 use super::{refuse, JobLayout, Result, ReviewError, CLAUDE_HOME_NAME};
-use crate::gitrepo::{settle, Environment, Work};
+use crate::gitrepo::{settle, Environment, Work, NO_REPLACE_OBJECTS};
 use crate::runtime::{copy_tree, relative_to, remove_tree};
 use crate::value::Value;
 use crate::workflow_contract::{execute, Unfinished};
@@ -113,6 +113,7 @@ pub fn git_env(ceiling: &Path) -> Environment {
         ("GIT_CEILING_DIRECTORIES", ceiling),
         ("GIT_CONFIG_NOSYSTEM", "1".into()),
         ("GIT_TERMINAL_PROMPT", "0".into()),
+        (NO_REPLACE_OBJECTS.0, NO_REPLACE_OBJECTS.1.into()),
     ];
     variables.map(|(name, value)| (name.into(), value)).into()
 }

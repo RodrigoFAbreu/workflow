@@ -79,6 +79,8 @@ const END_WAIT: Duration = Duration::from_secs(2);
 pub(super) struct Watcher {
     stop: Arc<AtomicBool>,
     seen: Arc<Mutex<Vec<String>>>,
+    /// The names of the files.
+    names: String,
     thread: Option<JoinHandle<()>>,
     /// Closed when the thread ends.
     ended: Receiver<()>,
@@ -89,6 +91,8 @@ impl Watcher {
         paths: Vec<PathBuf>,
         original: &'static [u8],
     ) -> Result<Self, WorkflowError> {
+        let names: Vec<String> = paths.iter().map(|path| path_text(path)).collect();
+        let names = names.join(", ");
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = Arc::clone(&stop);
         let seen = Arc::<Mutex<Vec<String>>>::default();
@@ -120,12 +124,13 @@ impl Watcher {
         Ok(Watcher {
             stop,
             seen,
+            names,
             thread: Some(thread),
             ended,
         })
     }
 
-    /// Ends the watch: what it saw.
+    /// Ends the watch: what it saw, and that it did not end when a file holds it up.
     pub(super) fn finish(mut self) -> Vec<String> {
         self.end()
     }
@@ -140,7 +145,14 @@ impl Watcher {
             return vec!["the watch of the tracked files ended early".to_owned()];
         }
         let seen = self.seen.lock().unwrap_or_else(PoisonError::into_inner);
-        seen.clone()
+        let mut seen = seen.clone();
+        if is_held_up {
+            let names = &self.names;
+            seen.push(format!(
+                "the watcher of {names} did not end, so it could not tell"
+            ));
+        }
+        seen
     }
 }
 
@@ -206,7 +218,9 @@ mod tests {
         let seen = waited.recv_timeout(Duration::from_secs(20));
         // Lets the thread go on, whatever came of it.
         drop(std::fs::write(&fifo, ""));
-        assert_eq!(seen.unwrap(), [format!("{} differs", first.display())]);
+        let (first, fifo) = (first.display(), fifo.display());
+        let not_ended = format!("the watcher of {first}, {fifo} did not end, so it could not tell");
+        assert_eq!(seen.unwrap(), [format!("{first} differs"), not_ended]);
         std::fs::remove_dir_all(folder).unwrap();
     }
 

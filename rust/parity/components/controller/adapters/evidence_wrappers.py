@@ -113,13 +113,14 @@ def perform(scene, spec, command, out):
         raise SystemExit(f"{spec['call']}: the side exited {done.returncode}")
     tag, _, payload = done.stdout.partition(b"\n")
     out.append(f"== {spec['call']} {json.dumps(spec.get('args', []), ensure_ascii=False)}")
-    out.append(tag.decode() + " " + gitops.readable(payload))
+    out.append(tag.decode() + " " + git_settings.of_answer(gitops.readable(payload), git_settings.is_port(command)))
     for line in log.read_text("utf-8").splitlines() if log.exists() else []:
         entry = json.loads(line)
         changed = git_settings.line(entry)
         note = f" env {changed}" if changed else ""
         note += "" if entry["cwd"] == str(root) else f" (in {entry['cwd']})"
-        out.append(f"   git {json.dumps(entry['argv'], ensure_ascii=False)} stdin={entry['stdin']}{note}")
+        argv, remark = git_settings.settled(entry, git_settings.is_port(command))
+        out.append(f"   git {json.dumps(argv, ensure_ascii=False)} stdin={entry['stdin']}{note}{remark}")
 
 
 def main(argv):

@@ -9,8 +9,9 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 use scratch_repo::{git, Folder};
@@ -20,7 +21,7 @@ use workflow_controller::functional_review::{HostCommand, Ran, RerunReport, Revi
 use workflow_controller::value::Value;
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::os::py_realpath;
-use workflow_platform::process::{self, Interrupts};
+use workflow_platform::process::{self, Input, Interrupts};
 
 const JOB: &str = "job-123";
 const OWNER: &str = "OWN_VAR";
@@ -63,22 +64,22 @@ fn limited(n: u32) -> fr::Entry {
     entry(n, "failed", Some("environment"))
 }
 
-/// The marker of a script.
-fn nonce(script: &str) -> Option<&str> {
-    let (_, rest) = script.split_once("printf '\\n")?;
-    let (nonce, _) = rest.split_once(":%s\\n'")?;
-    let hex = |b: u8| b.is_ascii_digit() || (b'a'..=b'f').contains(&b);
-    (nonce.len() == 32 && nonce.bytes().all(hex)).then_some(nonce)
-}
-
 #[derive(Clone, Debug)]
 struct Call {
     argv: Vec<OsString>,
     cwd: PathBuf,
     env: BTreeMap<OsString, OsString>,
+    stdin: Option<String>,
 }
 
 impl Call {
+    /// The token of the script, which is all of its input.
+    fn nonce(&self) -> Option<&str> {
+        let nonce = self.stdin.as_deref()?.strip_suffix('\n')?;
+        let hex = |b: u8| b.is_ascii_digit() || (b'a'..=b'f').contains(&b);
+        (nonce.len() == 32 && nonce.bytes().all(hex)).then_some(nonce)
+    }
+
     fn script(&self) -> &str {
         self.argv.last().unwrap().to_str().unwrap()
     }
@@ -121,6 +122,7 @@ impl<'a> FakeRun<'a> {
             argv: command.argv.to_vec(),
             cwd: command.cwd.to_owned(),
             env: command.env.clone(),
+            stdin: command.stdin.map(str::to_owned),
         };
         self.calls.borrow_mut().push(call.clone());
         let mut ran = said(&call, 0);
@@ -128,12 +130,24 @@ impl<'a> FakeRun<'a> {
         Ok(ran)
     }
 
+    fn nonces(&self) -> Vec<String> {
+        let calls = self.calls.borrow();
+        let nonces = calls.iter().filter_map(Call::nonce);
+        nonces.map(str::to_owned).collect()
+    }
+
+    /// The scripts of the commands, without the start that each has.
     fn scripts(&self) -> Vec<String> {
         let calls = self.calls.borrow();
         let scripts = calls.iter().map(Call::script);
         scripts
             .filter(|script| *script != "true")
-            .map(str::to_owned)
+            .map(|script| {
+                script
+                    .strip_prefix(fr::HOST_SCRIPT_START)
+                    .unwrap()
+                    .to_owned()
+            })
             .collect()
     }
 
@@ -143,7 +157,7 @@ impl<'a> FakeRun<'a> {
 }
 
 fn said(call: &Call, status: i64) -> Ran {
-    let mark = nonce(call.script()).map(|nonce| format!("\n{nonce}:{status}\n"));
+    let mark = call.nonce().map(|nonce| format!("\n{nonce}:{status}\n"));
     Ran {
         exit_code: Some(status),
         timed_out: false,
@@ -160,7 +174,14 @@ fn real_sh(call: &Call, ran: &mut Ran) -> fr::Result<()> {
     use std::os::unix::process::ExitStatusExt;
     let mut shell = Command::new("/bin/sh");
     shell.args(["-c", call.script()]).current_dir(&call.cwd);
-    let done = shell.env_clear().envs(&call.env).output().unwrap();
+    shell.stdin(Stdio::piped()).stdout(Stdio::piped());
+    shell.stderr(Stdio::piped()).env_clear().envs(&call.env);
+    let mut shell = shell.spawn().unwrap();
+    let mut input = shell.stdin.take().unwrap();
+    let given = call.stdin.as_deref().unwrap_or_default();
+    input.write_all(given.as_bytes()).unwrap();
+    drop(input);
+    let done = shell.wait_with_output().unwrap();
     let signal = done.status.signal().map(|signal| -signal);
     *ran = Ran {
         exit_code: done.status.code().or(signal).map(i64::from),
@@ -279,9 +300,9 @@ fn test_a_passing_command_replaces_the_failed_entry_with_a_host_pass_and_its_log
     assert_eq!(fs::read(&log).unwrap(), content);
     let shown = Value::Str(log.to_str().unwrap().to_owned());
     assert_eq!(report.flows[0].get("log"), Some(&shown));
-    let scripts = run.scripts();
+
     let text = String::from_utf8(content).unwrap();
-    assert!(!text.contains(nonce(&scripts[0]).unwrap()), "{text}");
+    assert!(!text.contains(run.nonces()[0].as_str()), "{text}");
     let of = fr::Run {
         head: "h",
         checklist_blob: "b",
@@ -453,13 +474,13 @@ fn test_the_script_ends_with_a_fresh_nonce_sentinel_and_a_guessed_sentinel_does_
         f.rerun_with(&flows, &[limited(1)], &run, Some(&["S=1"]));
     }
     let scripts = run.scripts();
-    let nonces: std::collections::HashSet<_> = scripts.iter().map(|s| nonce(s).unwrap()).collect();
+    let nonces: std::collections::HashSet<_> = run.nonces().into_iter().collect();
     assert_eq!((scripts.len(), nonces.len()), (4, 4));
-    let first = nonce(&scripts[0]).unwrap();
     let setup = ["S=1".to_owned()];
-    assert_eq!(scripts[0], fr::host_script(&setup, "a", first));
-    let tail = "; __ft2=$?; printf '\\nNONCE:%s\\n' \"$__ft2\"; exit \"$__ft2\"";
-    assert!(scripts[0].ends_with(&tail.replace("NONCE", first)));
+    let whole = fr::host_script(&setup, "a");
+    assert_eq!(whole, format!("{}{}", fr::HOST_SCRIPT_START, scripts[0]));
+    let tail = "; __ft2=$?; printf '\\n%s:%s\\n' \"$__ft2n\" \"$__ft2\"; exit \"$__ft2\"";
+    assert!(scripts[0].ends_with(tail));
     for output in ["\nabc:0\n", ""] {
         let run = FakeRun::changed(|_, ran| {
             ran.stdout = output.into();
@@ -480,7 +501,7 @@ fn test_a_sentinel_that_reports_a_failure_or_is_repeated_is_a_failure() {
         "\nNONCE:0\n\nNONCE:0\n",
     ] {
         let run = FakeRun::changed(|call, ran| {
-            let nonce = nonce(call.script()).unwrap_or_default();
+            let nonce = call.nonce().unwrap_or_default();
             ran.stdout = tail.replace("NONCE", nonce).into();
             Ok(())
         });
@@ -510,6 +531,32 @@ fn test_a_real_shell_passes_a_passing_command_and_never_passes_a_swallowing_setu
         let (out, _) = f.rerun_with(&flows, &[limited(1)], &run, Some(&[setup]));
         assert_eq!(out[0].status, status, "{setup}; {body}");
         assert_eq!(run.scripts().len(), 1);
+    }
+}
+
+#[test]
+fn a_program_of_a_command_cannot_see_the_token_and_gets_no_input() {
+    let f = Fixture::new();
+    let look = f.dir.write(
+        "look.sh",
+        "tr '\\0' '\\n' < /proc/$PPID/cmdline
+tr '\\0' '\\n' < /proc/$PPID/environ
+env
+echo \"input:$(cat)\"
+exit 3
+",
+    );
+    let look = look.to_str().unwrap();
+    for setup in [&[][..], &["set -a"]] {
+        let run = FakeRun::changed(real_sh);
+        let flows = [flow(&block(&[&format!("/bin/sh {look}")]), 1)];
+        let (out, report) = f.rerun_with(&flows, &[limited(1)], &run, Some(setup));
+        let said = String::from_utf8(out[0].log_content.clone().unwrap()).unwrap();
+        assert!(said.contains(look) && said.contains(OWNER), "{said}");
+        assert!(said.contains("input:\n"), "{said}");
+        assert!(!said.contains(&run.nonces()[0]), "{said}");
+        let commands = report.flows[0].get("commands").unwrap();
+        assert!(format!("{commands:?}").contains("exit 3"), "{commands:?}");
     }
 }
 
@@ -740,6 +787,11 @@ fn spawn(command: &HostCommand) -> fr::Result<Ran> {
         .args(&command.argv[1..])
         .env(command.env)
         .directory(command.cwd)
+        .input(
+            command
+                .stdin
+                .map_or(Input::Null, |text| Input::Bytes(text.into())),
+        )
         .timeout(command.timeout)
         .run(&Interrupts::never());
     let done = done.map_err(|e| WorkflowError::stdlib("OSError", format!("{e:?}")))?;

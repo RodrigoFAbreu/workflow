@@ -1,5 +1,6 @@
 //! What happened to a landing that was interrupted, and whether a clone has work that no commit has.
 
+use std::collections::BTreeSet;
 use std::ffi::{OsStr, OsString};
 use std::path::Path;
 
@@ -11,6 +12,7 @@ use super::range::range_commits;
 use super::{runner, string, strings, Cause, Result, Runners, Steps, Stop};
 use crate::codex_worker_sandbox::{check_nested, WorkerLayout};
 use crate::gitrepo::{self, Basis, Runner, View, LANDING_CONFIG};
+use crate::review::private_git_environ;
 use crate::runtime::evidence;
 use crate::usage::index;
 use crate::value::Value;
@@ -244,15 +246,18 @@ fn judge(
     })
 }
 
-/// The name of the [`View`] in the folder of the job. The clean-up of the job removes one that is left.
+/// The names of the folders that a look at a clone makes in the folder of the job. The clean-up of the job
+/// removes one that is left.
 const VIEW: &str = "clone-view";
+const INDEX: &str = "clone-index";
+const RULES: &str = "clone-rules";
 
 /// The clone without its settings. A clone with another repository in it is refused: what is in that one
 /// would not be told.
-fn view_of(steps: &Steps, clone: &Path, folder: &Path) -> Result<View> {
+fn view_of(steps: &Steps, clone: &Path, folder: &Path) -> Result<(View, Basis)> {
     check_nested(clone)?;
     let basis = steps.run(|runner: &Runner| Basis::read(clone, LANDING_CONFIG, Some(runner)))?;
-    Ok(View::new(&folder.join(VIEW), clone, &basis)?)
+    Ok((View::new(&folder.join(VIEW), clone, &basis)?, basis))
 }
 
 fn landing_config() -> Vec<String> {
@@ -305,7 +310,7 @@ pub fn unfinished_work_with(
         interrupts,
     };
     let counts = || {
-        let view = view_of(&steps, clone, &ceiling)?;
+        let (view, _) = view_of(&steps, clone, &ceiling)?;
         steps.run(|runner| {
             let on_view = |argv: &[OsString]| view.run(runner, argv);
             gitrepo::status_counts(clone, &landing_config(), Some(&on_view))
@@ -322,10 +327,12 @@ pub fn unfinished_work_with(
 }
 
 /// Whether the clone holds something that neither the commits of the `landing` block nor
-/// [`unfinished_work`] show, so that it is kept too: `path`, the `refs` at something
-/// other than what landed, how many tracked paths the index does not watch (`unwatched`), and how many are `ignored`
-/// by a rule that the base does not have. When it cannot be read, `unreadable` says why. `None` for a clone
-/// without any, and where there is no clone.
+/// [`unfinished_work`] show, so that it is kept too: `path`, the `refs` at something other than what landed,
+/// how many tracked paths the index does not watch (`unwatched`), how many others are `changed` although the
+/// index says that they are not, and how many are `ignored` by a rule that the base does not have. When it
+/// cannot be read, `unreadable` says why. `None` for a clone without any, and where there is no clone.
+///
+/// Besides, the folders that a tool marked as its own and only such a rule ignores: they do not count.
 pub fn unseen_work_with(
     clone: &Path,
     runtime_root: &Path,
@@ -333,9 +340,9 @@ pub fn unseen_work_with(
     landing: &Value,
     runners: &Runners,
     interrupts: &Interrupts,
-) -> Result<Option<Value>, Interrupted> {
+) -> Result<(Option<Value>, Vec<String>), Interrupted> {
     if !py_is_dir(clone) {
-        return Ok(None);
+        return Ok((None, Vec::new()));
     }
     let ceiling = WorkerLayout::new(runtime_root, OsStr::new(job_id)).base();
     let read = runners(&ceiling, false);
@@ -343,33 +350,59 @@ pub fn unseen_work_with(
         runner: &*read,
         interrupts,
     };
-    let look = || {
-        let base = commit_id(landing.get("base"));
-        let (Some(base), Some(Value::Str(branch))) = (base, landing.get("branch")) else {
-            return Err(malformed("the landing block is malformed"));
-        };
-        let view = view_of(&steps, clone, &ceiling)?;
-        // Without a tip there was nothing to land.
-        let tip = commit_id(landing.get("tip")).unwrap_or(base);
-        let refs =
-            steps.run(|runner| gitrepo::other_refs(clone, branch, base, tip, Some(runner)))?;
-        let unwatched = steps.run(|runner| gitrepo::unwatched_paths(clone, Some(runner)))?;
-        let ignored = steps.run(|runner| {
-            let on_view = |argv: &[OsString]| view.run(runner, argv);
-            gitrepo::newly_ignored_paths(clone, base, tip, &landing_config(), Some(&on_view))
-        })?;
-        Ok((refs, unwatched.len(), ignored.len()))
-    };
     let path = ("path", string(path_text(clone)));
-    let block = match look() {
-        Ok((refs, 0, 0)) if refs.is_empty() => return Ok(None),
-        Ok((refs, unwatched, ignored)) => vec![
-            path,
-            ("refs", strings(&refs)),
-            ("unwatched", Value::Int(unwatched.to_string())),
-            ("ignored", Value::Int(ignored.to_string())),
-        ],
-        Err(stop) => vec![path, ("unreadable", Value::Str(stop.text()?))],
+    let (counts, tools) = match unseen_of(&steps, clone, &ceiling, landing) {
+        Ok((None, tools)) => return Ok((None, tools)),
+        Ok((Some(counts), tools)) => (counts, tools),
+        Err(stop) => {
+            let reason = ("unreadable", Value::Str(stop.text()?));
+            (vec![reason], Vec::new())
+        }
     };
-    Ok(Some(Value::Dict(evidence(block))))
+    let block = std::iter::once(path).chain(counts).collect();
+    Ok((Some(Value::Dict(evidence(block))), tools))
+}
+
+type Counts = Vec<(&'static str, Value)>;
+
+fn unseen_of(
+    steps: &Steps,
+    clone: &Path,
+    ceiling: &Path,
+    landing: &Value,
+) -> Result<(Option<Counts>, Vec<String>)> {
+    let base = commit_id(landing.get("base"));
+    let (Some(base), Some(Value::Str(branch))) = (base, landing.get("branch")) else {
+        return Err(malformed("the landing block is malformed"));
+    };
+    let (view, basis) = view_of(steps, clone, ceiling)?;
+    // Without a tip there was nothing to land.
+    let tip = commit_id(landing.get("tip")).unwrap_or(base);
+    let refs = steps.run(|runner| gitrepo::other_refs(clone, branch, base, tip, Some(runner)))?;
+    let unwatched = steps.run(|runner| {
+        let on_view = |argv: &[OsString]| view.run(runner, argv);
+        gitrepo::unwatched_paths(clone, Some(&on_view))
+    })?;
+    let mut changed =
+        steps.run(|runner| gitrepo::changed_paths(clone, &basis, &ceiling.join(INDEX), runner))?;
+    let not_watched: BTreeSet<&OsString> = unwatched.iter().collect();
+    changed.retain(|path| !not_watched.contains(path));
+    let asker = gitrepo::input_runner(Some(private_git_environ(ceiling)), None);
+    let ask = |argv: &[OsString], data: &[u8]| asker(argv, Some(data));
+    let ignored = steps.run(|runner| {
+        let on_view = |argv: &[OsString]| view.run(runner, argv);
+        gitrepo::newly_ignored_paths(clone, base, &ceiling.join(RULES), &on_view, &ask)
+    })?;
+    let (ignored, tools) = gitrepo::without_tools(clone, &ignored);
+    if refs.is_empty() && unwatched.is_empty() && changed.is_empty() && ignored == 0 {
+        return Ok((None, tools));
+    }
+    let count = |count: usize| Value::Int(count.to_string());
+    let found = vec![
+        ("refs", strings(&refs)),
+        ("unwatched", count(unwatched.len())),
+        ("changed", count(changed.len())),
+        ("ignored", count(ignored)),
+    ];
+    Ok((Some(found), tools))
 }

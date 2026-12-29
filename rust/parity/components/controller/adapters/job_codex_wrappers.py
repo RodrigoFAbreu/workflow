@@ -69,7 +69,7 @@ class Watch:
         self.scripts = iter(options.get("clock", []))
 
     def runner(self, real, ceiling, fetch):
-        def run(argv):
+        def run(argv, **given):
             words = iter(argv[1:])
             for word in words:
                 if word in ("-C", "-c"):
@@ -89,9 +89,9 @@ class Watch:
             if fault.get("missing"):
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), "git")
             if "exit" not in fault:
-                return real(argv)
+                return real(argv, **given)
             if fault.get("after"):
-                real(argv)
+                real(argv, **given)
                 scenes.shell(fault["after"])
             return subprocess.CompletedProcess(argv, fault["exit"], fault.get("stdout", "").encode(),
                                                fault.get("stderr", "").encode())

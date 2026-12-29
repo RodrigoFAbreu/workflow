@@ -1,0 +1,54 @@
+== no variable
+$ inspect plain (env {})
+stderr error: plain is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+== the folder of the repository
+$ inspect plain (env {'GIT_DIR': '$root/repo/.git'})
+stderr error: plain is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr note: no Git repository at or above <ROOT>/plain; GIT_DIR of the environment is not used
+exit 20
+$ --json inspect plain (env {'GIT_DIR': '$root/repo/.git'})
+stderr error: plain is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr note: no Git repository at or above <ROOT>/plain; GIT_DIR of the environment is not used
+exit 20
+$ step plain (env {'GIT_DIR': '$root/repo/.git'})
+stderr error: plain is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr note: no Git repository at or above <ROOT>/plain; GIT_DIR of the environment is not used
+exit 20
+made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
+== the work tree
+$ inspect plain (env {'GIT_WORK_TREE': '$root/repo'})
+stderr error: plain is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr note: no Git repository at or above <ROOT>/plain; GIT_WORK_TREE of the environment is not used
+exit 20
+== both
+$ inspect plain (env {'GIT_DIR': '$root/repo/.git', 'GIT_WORK_TREE': '$root/repo'})
+stderr error: plain is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr note: no Git repository at or above <ROOT>/plain; GIT_DIR and GIT_WORK_TREE of the environment is not used
+exit 20
+== empty
+$ inspect plain (env {'GIT_DIR': ''})
+stderr error: plain is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr note: no Git repository at or above <ROOT>/plain; GIT_DIR of the environment is not used
+exit 20
+== other variables of Git
+$ inspect plain (env {'GIT_INDEX_FILE': '$root/repo/.git/index', 'GIT_COMMON_DIR': '$root/repo/.git'})
+stderr error: plain is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+exit 20
+== no such folder
+$ inspect nowhere (env {'GIT_DIR': '$root/repo/.git'})
+stderr error: nowhere is not a Git repository (or none of its parents is): fatal: cannot change to 'nowhere': No such file or directory
+exit 20
+== a refusal in a repository
+$ inspect repo (env {'GIT_DIR': '$root/repo/.git'})
+stderr error: <ROOT>/repo has no .workflow-manager/installation.json -- not a Workflow-managed repository
+exit 20
+== a command that names no repository
+$ settings show (cwd plain) (env {'GIT_DIR': '$root/repo/.git', 'WORKFLOW_CONTROLLER_SETTINGS': '$root/plain/broken.json'})
+stderr error: the settings file <ROOT>/plain/broken.json cannot be used: it is not JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+stderr note: no Git repository at or above <ROOT>/plain; GIT_DIR of the environment is not used
+exit 20

@@ -30,7 +30,8 @@ const TESTS: &[(&str, fn())] = tests![
     the_child_is_its_own_session_leader_and_gets_the_given_environment_only,
     what_is_left_after_an_ordinary_end_is_killed,
     a_signal_and_a_status_after_the_deadline,
-    only_the_exact_tag_is_killed,
+    only_the_processes_of_the_run_are_killed,
+    a_run_of_another_job_with_the_same_id_goes_on,
     without_a_tag_no_other_session_is_killed,
     no_number_of_another_namespace_is_killed,
     much_input_and_output_at_once,
@@ -254,8 +255,39 @@ fn no_number_of_another_namespace_is_killed() {
     assert!(is_untouched(&mut tagged));
 }
 
-fn only_the_exact_tag_is_killed() {
+/// Two state folders can hold a job of the same id.
+fn a_run_of_another_job_with_the_same_id_goes_on() {
+    let (sender, started) = std::sync::mpsc::channel();
+    let other = std::thread::spawn(move || {
+        let env = env(Some("outer:job1"));
+        let bounds = bounds(&env, LONG, None);
+        let mut on_spawn = |_: i32, _: i32| {
+            sender.send(()).unwrap();
+            Ok(())
+        };
+        let script = command("sleep 2; echo done");
+        run_bounded(&script, &bounds, Some(&mut on_spawn), &Interrupts::never()).unwrap()
+    });
+    started.recv().unwrap();
+    let script = format!("printf %s \"${OWNERSHIP_VAR}\"");
+    let result = run(&script, Some("outer:job1"), LONG);
+    // `resume` finds the processes of a job by its id.
+    let tag = String::from_utf8(result.stdout).unwrap();
+    let mark = tag.strip_prefix("outer:job1:run-").unwrap();
+    assert!(
+        mark.len() == 16 && mark.bytes().all(|b| b.is_ascii_hexdigit()),
+        "{tag}"
+    );
+    let other = other.join().unwrap();
+    assert_eq!(
+        (other.exit_code, &other.stdout[..]),
+        (Some(0), &b"done\n"[..])
+    );
+}
+
+fn only_the_processes_of_the_run_are_killed() {
     let tags = [
+        TAG,
         "review-run2",
         "review-ru",
         "outer:review-run",
@@ -264,17 +296,21 @@ fn only_the_exact_tag_is_killed() {
     ];
     let others: Vec<Child> = tags.iter().map(|tag| sleeper(Some(tag))).collect();
     let untagged = sleeper(None);
-    let same = sleeper(Some(TAG));
-    for child in others.iter().chain([&untagged, &same]) {
+    for child in others.iter().chain([&untagged]) {
         let name = format!("/proc/{}/comm", id(child));
         until(|| fs::read_to_string(&name).is_ok_and(|name| name == "sleep\n"));
     }
-    let result = run("exit 0", Some(TAG), LONG);
+    let script = "setsid sleep 60 >/dev/null 2>&1 & echo $!";
+    let result = run(script, Some(TAG), LONG);
     assert_eq!(result.exit_code, Some(0));
-    until(|| !runs(id(&same)));
-    for mut child in others.into_iter().chain([untagged, same]) {
-        let is_same = !runs(id(&child));
-        assert_eq!(is_same, child.try_wait().unwrap().is_some());
+    let own = String::from_utf8(result.stdout)
+        .unwrap()
+        .trim()
+        .parse()
+        .unwrap();
+    until(|| !runs(own));
+    for mut child in others.into_iter().chain([untagged]) {
+        assert!(runs(id(&child)) && child.try_wait().unwrap().is_none());
         child.kill().unwrap();
         child.wait().unwrap();
     }

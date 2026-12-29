@@ -33,6 +33,7 @@ const TESTS: &[(&str, fn())] = tests![
     another_program_of_the_same_generation_changes_nothing,
     an_older_program_is_refused,
     a_review_that_meets_its_limit_ends_with_35,
+    a_review_whose_scripts_go_before_the_start_ends_with_20,
     a_tester_gets_stand_ins_that_run_as_the_stored_copy,
     a_display_that_nobody_reads_changes_nothing_of_the_run,
     the_display_of_a_step_ends_with_its_exit_code,
@@ -42,6 +43,11 @@ const TESTS: &[(&str, fn())] = tests![
     a_time_that_no_float_can_hold_is_no_limit,
     a_step_with_too_few_open_files_is_refused,
     no_program_gets_a_file_that_the_caller_left_open,
+    a_hook_of_another_repository_starts_a_step_and_its_programs_see_the_target,
+    the_work_of_a_worker_lands_in_the_target,
+    a_commit_whose_hook_starts_a_step_is_made,
+    the_plan_of_a_step_names_the_git_variables_that_a_worker_gets,
+    a_worker_goes_on_in_the_target_under_another_controller,
 ];
 
 const RELEASE: &str = env!("CARGO_BIN_EXE_workflow-controller-parity-cli");
@@ -116,10 +122,20 @@ impl Scene {
 
     /// `program` is the start of the command.
     fn start_as(&self, mut program: Command, args: &[&str], stderr: Stdio) -> Child {
-        let path = std::env::var("PATH").unwrap();
-        program
+        self.surround(&mut program)
             .args(["--runtime-dir", "rt"])
             .args(args)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(stderr)
+            .spawn()
+            .unwrap()
+    }
+
+    /// The folder and the environment of a command.
+    fn surround<'a>(&self, program: &'a mut Command) -> &'a mut Command {
+        let path = std::env::var("PATH").unwrap();
+        program
             .current_dir(self.path(""))
             .own_home(self.path("home"))
             .env("PATH", format!("{}:{path}", self.path("bin").display()))
@@ -127,11 +143,6 @@ impl Scene {
             .env("WORKFLOW_CONTROLLER_TEST_HOOKS", "1")
             .env_remove("CODEX_HOME")
             .env_remove("CLAUDE_CONFIG_DIR")
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(stderr)
-            .spawn()
-            .unwrap()
     }
 
     fn json(&self, name: &str) -> Json {
@@ -163,7 +174,7 @@ impl Scene {
         .collect()
     }
 
-    /// Replaces the installed program by version 1.35.2 of `generation`, as an update does.
+    /// Replaces the installed program by version 1.35.3 of `generation`, as an update does.
     fn update(&self, generation: &str) {
         let mut bytes = fs::read(self.installed()).unwrap();
         let mark = b"\"generation\":1}";
@@ -181,8 +192,8 @@ impl Scene {
             .rposition(|found| found == b"{\"build\":");
         let block = &mut bytes[block.unwrap()..place];
         for at in 0..block.len() - 6 {
-            if &block[at..at + 6] == b"1.35.1" {
-                block[at + 5] = b'2';
+            if &block[at..at + 6] == b"1.35.3" {
+                block[at + 5] = b'3';
             }
         }
         // Another program, whatever its generation.
@@ -242,8 +253,8 @@ fn a_newer_program_ends_a_run_between_two_steps() {
     let commit = &scene.json("rt/identity.json")["source_commit"];
     assert!(commit.is_string(), "{commit}");
     let side = |generation, version| json!({"generation": generation, "commit": commit, "version": version});
-    assert_eq!(record["running"], side(1, "1.35.1"));
-    assert_eq!(record["approved"], side(2, "1.35.2"));
+    assert_eq!(record["running"], side(1, "1.35.3"));
+    assert_eq!(record["approved"], side(2, "1.35.3"));
     let installed = scene.installed();
     assert_eq!(record["source_root"], installed.to_str().unwrap());
     assert_eq!(record["jobs_complete"], json!(["c23d-a", "c23d-b"]));
@@ -353,6 +364,32 @@ fn state(phase: &str) -> Json {
 
 const STATE: &str = "repo/docs/ai-workflow/WORKFLOW_STATE.json";
 const SETTINGS: &str = "home/.config/workflow-controller/settings.json";
+
+/// The Workflow answers once more just before the reviewer starts, when the job is recorded.
+fn a_review_whose_scripts_go_before_the_start_ends_with_20() {
+    without_system_layers();
+    let phase = "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW";
+    let gate = ("14", "awaiting_external_review");
+    let mut flow = external("plan.review.external", "plan_review_verdict", phase, gate);
+    flow["next-action"][0]["sh"] =
+        json!("! ls rt/jobs/*.json >&2 || rm -f repo/scripts/workflow_protocol.py");
+    let scene = Scene::new(&json!({
+        "flow": flow, "claude": "exit 0\n", "codex": "exit 1\n", "files": {
+            (STATE): state(phase), (SETTINGS): {"reviewer": {"harness": "codex"}},
+            "repo/docs/bundle/MANIFEST.md": BUNDLE, "repo/docs/feedback/plan.md": "none\n",
+            "home/.codex/auth.json": "{\"tokens\": {\"refresh_token\": \"t\"}}"}}));
+    let done = scene.start(&["step", "repo"]).wait_with_output().unwrap();
+    let record = fs::read_to_string(scene.new_record("jobs", &[])).unwrap();
+    assert_eq!(done.status.code(), Some(20), "{} {record}", err(&done));
+    let record: Json = serde_json::from_str(&record).unwrap();
+    let message = &record["reconciliation_evidence"]["message"];
+    let message = message.as_str().unwrap();
+    assert!(
+        message.ends_with("the step does not go on"),
+        "{message}: {}",
+        err(&done)
+    );
+}
 
 fn a_review_that_meets_its_limit_ends_with_35() {
     without_system_layers();
@@ -675,4 +712,266 @@ fn no_program_gets_a_file_that_the_caller_left_open() {
         assert!(files.contains(" 0 -> "), "{name}: {files}");
         assert!(!files.contains("callers-lock"), "{name}: {files}");
     }
+}
+
+// ---- Git variables of the caller ----
+
+const SHIM: &str = env!("CARGO_BIN_EXE_workflow-controller-parity-shim");
+
+const PERSON: [(&str, &str); 4] = [
+    ("GIT_AUTHOR_NAME", "t"),
+    ("GIT_AUTHOR_EMAIL", "t@example.invalid"),
+    ("GIT_COMMITTER_NAME", "t"),
+    ("GIT_COMMITTER_EMAIL", "t@example.invalid"),
+];
+
+/// The commits, the indexes and the files of the repository `other` and its worktree `linked`.
+const ALL_OF_OTHER: &str = "git -C other log --all --format='%H %D'
+for place in other linked; do git -C $place ls-files -s; git -C $place status --porcelain; done";
+
+/// What a worker does that commits its work.
+const COMMITS: &str = "echo work >> src.txt; git add -A && git commit -q -m work || exit 7
+turn; eof
+";
+
+impl Scene {
+    /// Runs a script in the scene, with `git` as a person has it. It gives the output.
+    fn script(&self, text: &str) -> Output {
+        self.surround(&mut sh(text)).envs(PERSON).output().unwrap()
+    }
+
+    fn told(&self, text: &str) -> String {
+        let done = self.script(text);
+        assert!(done.status.success(), "{text}: {}", err(&done));
+        String::from_utf8(done.stdout).unwrap()
+    }
+
+    /// The repository `other` with a staged file, and its linked worktree `linked`.
+    fn with_other(self) -> Self {
+        self.told(
+            "git init -q -b main other && cd other && echo b > b.txt && git add b.txt &&
+             git commit -q -m other && git worktree add -q -b linked ../linked &&
+             echo staged > staged.txt && git add staged.txt",
+        );
+        self
+    }
+
+    /// A command that has these variables besides.
+    fn step_with(&self, command: &str, variables: &[(&str, &str)]) -> Child {
+        let mut program = Command::new(self.installed());
+        program.envs(PERSON);
+        let place = |value: &str| self.path(value);
+        program.envs(variables.iter().map(|(name, value)| (name, place(value))));
+        self.start_as(program, &[command, "repo"], Stdio::piped())
+    }
+
+    /// The worker's commit is the last one of the target, holds its files, and left nothing behind.
+    fn has_the_work(&self, why: &str) {
+        let files = self.told("git -C repo show --format=%s --name-only HEAD");
+        assert_eq!(files, "work\n\nsrc.txt\n", "{why}");
+        assert_eq!(self.told("git -C repo status --porcelain"), "", "{why}");
+    }
+}
+
+/// `src.txt` is what a worker commits. `gh`, the Workflow Manager and a command of a policy say in which
+/// repository Git works for them.
+fn a_hook_of_another_repository_starts_a_step_and_its_programs_see_the_target() {
+    let merges = json!([
+        [["milestone_branches", "enabled"], true],
+        [
+            ["milestone_branches", "pull_request", "merge_method"],
+            "squash"
+        ],
+        [["milestone_branches", "pull_request", "auto_merge"], true]
+    ]);
+    let pull = json!({"number": 12, "url": "https://github.com/owner/name/pull/12", "is_draft": false,
+                      "head_oid": "$head"});
+    let scene = Scene::new(&json!({
+        "claude": "exit 0\n", "policy": merges,
+        "binding": {"state": "READY", "accepted_head": "$head", "pr": pull}}))
+    .with_other();
+    scene.told(
+        r#"git clone -q --bare repo origin.git && git -C repo remote add origin ../origin.git || exit
+        here=$PWD
+        say='echo "$NAME $(git rev-parse --show-toplevel) $(git rev-parse --git-path index)" >> '"$here/seen"
+        printf '%s\n' '#!/bin/sh' 'NAME=gh' "$say" "case \$2 in view) cat $here/pull ;; checks) cat $here/checks ;; *) exit 9 ;; esac" > bin/gh
+        printf '%s\n' '#!/bin/sh' 'NAME=manager' "$say" > bin/workflow-manager
+        printf '%s\n' '#!/bin/sh' 'NAME=policy' "$say" > bin/build
+        chmod +x bin/gh bin/workflow-manager bin/build
+        echo '[{"name": "ci", "state": "S", "bucket": "pending"}]' > checks
+        head=$(git -C repo rev-parse HEAD)
+        printf '%s' '{"number": 12, "state": "OPEN", "isDraft": false, "headRefName": "milestone/wi-1", "headRefOid": "'$head'",
+            "baseRefName": "main", "isCrossRepository": false, "url": "https://github.com/owner/name/pull/12", "mergedAt": null,
+            "mergeCommit": null, "title": "feat: it", "body": "", "mergeStateStatus": "CLEAN"}' > pull"#,
+    );
+    let root = scene.path("").canonicalize().unwrap();
+    let request = json!({"op": "release_txn.call", "args": ["run_command", ["build"], {}, root.join("repo")]});
+    fs::write(scene.path("request"), request.to_string()).unwrap();
+    let hook = format!(
+        "#!/bin/sh\nenv > ../hook\ncd ../repo && {{ ../bin/workflow-controller --runtime-dir ../rt step . ; {SHIM} < ../request; }} > ../out 2>&1\nexit 0\n"
+    );
+    fs::write(scene.path("hook-text"), hook).unwrap();
+    scene.told("cp hook-text other/.git/hooks/pre-commit && chmod +x other/.git/hooks/pre-commit");
+    scene.told("cd linked && echo more >> b.txt && git commit -q -a -m more");
+
+    let given = fs::read_to_string(scene.path("hook")).unwrap();
+    for name in ["GIT_DIR=", "GIT_INDEX_FILE="] {
+        assert!(given.lines().any(|line| line.starts_with(name)), "{given}");
+    }
+    let out = fs::read_to_string(scene.path("out")).unwrap();
+    let seen = fs::read_to_string(scene.path("seen")).unwrap_or_else(|_| panic!("{out}"));
+    let repo = root.join("repo");
+    for name in ["gh", "manager", "policy"] {
+        let of_it: Vec<&str> = seen.lines().filter(|line| line.starts_with(name)).collect();
+        assert!(!of_it.is_empty(), "{name}: {out}");
+        let want = format!("{name} {} .git/index", repo.display());
+        assert!(of_it.iter().all(|line| *line == want), "{seen}");
+    }
+}
+
+fn the_work_of_a_worker_lands_in_the_target() {
+    let settings: [&[(&str, &str)]; 4] = [
+        &[("GIT_DIR", "other/.git")],
+        &[("GIT_WORK_TREE", "other")],
+        &[("GIT_DIR", "other/.git"), ("GIT_WORK_TREE", "other")],
+        &[("GIT_INDEX_FILE", "other/.git/index")],
+    ];
+    for variables in settings {
+        let scene = Scene::new(&json!({"claude": COMMITS})).with_other();
+        let before = scene.told(ALL_OF_OTHER);
+        let done = scene.step_with("step", variables).wait_with_output();
+        let done = done.unwrap();
+        assert_eq!(done.status.code(), Some(0), "{variables:?} {}", err(&done));
+        scene.has_the_work(&format!("{variables:?}"));
+        assert_eq!(scene.told(ALL_OF_OTHER), before, "{variables:?}");
+    }
+}
+
+fn a_commit_whose_hook_starts_a_step_is_made() {
+    for place in ["other", "linked"] {
+        let scene = Scene::new(&json!({"claude": COMMITS})).with_other();
+        fs::write(
+            scene.path("hook-text"),
+            "#!/bin/sh\nenv > ../hook\ncd ../repo && ../bin/workflow-controller --runtime-dir ../rt step . > ../out 2>&1\necho $? >> ../code\n",
+        )
+        .unwrap();
+        scene.told(
+            "cp hook-text other/.git/hooks/pre-commit && chmod +x other/.git/hooks/pre-commit",
+        );
+        let commit = format!("cd {place} && echo more >> b.txt && git commit -q -a -m more");
+        let done = scene.script(&commit);
+        let out = fs::read_to_string(scene.path("out")).unwrap_or_default();
+        assert!(done.status.success(), "{place}: {} {out}", err(&done));
+        let given = fs::read_to_string(scene.path("hook")).unwrap();
+        assert!(given.contains("GIT_INDEX_FILE="), "{given}");
+        assert_eq!(given.contains("GIT_DIR="), place == "linked", "{given}");
+        assert_eq!(
+            fs::read_to_string(scene.path("code")).unwrap(),
+            "0\n",
+            "{out}"
+        );
+        scene.has_the_work(place);
+        let made = scene.told(&format!("git -C {place} show --format=%s --name-only HEAD"));
+        let staged = if place == "other" { "staged.txt\n" } else { "" };
+        assert_eq!(made, format!("more\n\nb.txt\n{staged}"), "{out}");
+        assert_eq!(
+            scene.told(&format!("git -C {place} status --porcelain")),
+            ""
+        );
+    }
+}
+
+fn the_plan_of_a_step_names_the_git_variables_that_a_worker_gets() {
+    let names = [
+        "GIT_DIR",
+        "GIT_EDITOR",
+        "GIT_EXEC_PATH",
+        "GIT_PAGER",
+        "GIT_SSH_COMMAND",
+        "GIT_TRACE",
+    ];
+    let scene = Scene::new(&json!({"claude": "env > \"$here/env\"; turn; eof\n"}));
+    let script = "scripts/workflow_protocol.py";
+    let digest = scene.told(&format!("sha256sum repo/{script} | cut -d' ' -f1"));
+    let root = scene.path("").canonicalize().unwrap();
+    let environment: serde_json::Map<_, _> = names
+        .iter()
+        .map(|name| (name.to_string(), json!("0")))
+        .collect();
+    let given = json!({
+        "root": root.join("repo"), "runtime_root": root.join("rt"), "workflow_version": "2.12.0",
+        "digests": {script: digest.trim()}, "work_item_id": null, "preflight": {"proceed": {}},
+        "preflight_events": [], "mode": "auto", "mode_source": "default", "permission_mode": "auto",
+        "claude_bin": null, "codex_bin": root.join("bin/codex"), "job_id": "plan-names",
+        "environment": environment});
+    let request = json!({"op": "jobplan.call", "args": [given], "kwargs": {}});
+    fs::write(scene.path("request"), request.to_string()).unwrap();
+    let plan = scene.told(&format!("{SHIM} < request"));
+    let named = names
+        .iter()
+        .filter(|name| plan.contains(&format!("\"{name}\"")));
+
+    let done = scene.step_with("step", &names.map(|name| (name, "0")));
+    let done = done.wait_with_output().unwrap();
+    assert_eq!(done.status.code(), Some(0), "{}", err(&done));
+    let env = fs::read_to_string(scene.path("work/env")).unwrap();
+    let got = names
+        .iter()
+        .filter(|name| env.contains(&format!("\n{name}=")));
+    let got: Vec<_> = got.collect();
+    assert_eq!(
+        got,
+        [&"GIT_EDITOR", &"GIT_PAGER", &"GIT_SSH_COMMAND"],
+        "{env}"
+    );
+    assert_eq!(named.collect::<Vec<_>>(), got, "{plan}");
+}
+
+/// The first Controller is lost while its worker runs. Nothing that it started has the variables, and the
+/// Controller that goes on with the job has others.
+fn a_worker_goes_on_in_the_target_under_another_controller() {
+    let waits = format!("init; touch \"$here/ready\"; {GO}\n{COMMITS}");
+    let scene = Scene::new(&json!({"claude": waits})).with_other();
+    let before = scene.told(ALL_OF_OTHER);
+    let variables = [("GIT_DIR", "other/.git"), ("GIT_WORK_TREE", "other")];
+    let mut lost = scene.step_with("step", &variables);
+    let log = |name: &str| {
+        let jobs = fs::read_dir(scene.path("rt/jobs")).into_iter().flatten();
+        let mut logs = jobs.map(|entry| entry.unwrap().path().join("events.jsonl"));
+        logs.any(|log| fs::read_to_string(log).is_ok_and(|log| log.contains(name)))
+    };
+    until(|| scene.path("work/ready").exists() && log("worker_running"));
+    lost.kill().unwrap();
+    lost.wait().unwrap();
+    let mut left = 0;
+    for entry in fs::read_dir(proc()).unwrap() {
+        let entry = entry.unwrap().path();
+        let Ok(environ) = fs::read(entry.join("environ")) else {
+            continue;
+        };
+        let is_ours = |line: &[u8]| line.starts_with(b"WORKFLOW_CONTROLLER_OWNERSHIP=");
+        let mut lines = environ.split(|byte| *byte == 0);
+        left += usize::from(lines.clone().any(is_ours));
+        let named =
+            lines.any(|line| line.starts_with(b"GIT_DIR=") || line.starts_with(b"GIT_WORK_TREE="));
+        assert!(!named, "{entry:?}");
+    }
+    assert!(left > 0);
+
+    let variables = [
+        ("GIT_INDEX_FILE", "other/.git/index"),
+        ("GIT_DIR", "other/.git"),
+    ];
+    let resumed = scene.step_with("resume", &variables);
+    // It watches the worker once it holds the lock of the job.
+    until(|| {
+        let mut free = sh("flock -n rt/jobs/*/supervisor.lock true");
+        let free = free.current_dir(scene.path("")).status().unwrap();
+        !free.success()
+    });
+    fs::write(scene.path("work/go"), "").unwrap();
+    let done = resumed.wait_with_output().unwrap();
+    assert_eq!(done.status.code(), Some(0), "{}", err(&done));
+    scene.has_the_work(&err(&done));
+    assert_eq!(scene.told(ALL_OF_OTHER), before);
 }

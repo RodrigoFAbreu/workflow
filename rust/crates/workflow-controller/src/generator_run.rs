@@ -252,9 +252,12 @@ pub fn run(
         stage.name().into(),
         work_item_id.into(),
     ];
+    // As `check_tree` found it.
+    let scripts = root.join("scripts");
     let options = InPlace {
         ownership_tag: generation.ownership_tag,
         executable_path: executable.as_deref(),
+        module_dir: Some(&scripts),
     };
     let ran = run_in_place(
         root,

@@ -7,6 +7,7 @@ use std::path::Path;
 use workflow_core::pyfmt::os::{path_text, py_normalize};
 
 use super::{quoted_path, toml_string, Role, SandboxLayout};
+use crate::anchor::OWNERSHIP_VAR;
 use crate::gitrepo::Environment;
 use crate::review::command::{check_banned, check_pins, refused, value_of};
 use crate::review::{
@@ -59,7 +60,8 @@ pub fn child_environment<R: Role>(
     env
 }
 
-/// The whole environment of the commands in the sandbox. The stand-ins come first on the `PATH`.
+/// The whole environment of the commands in the sandbox. The stand-ins come first on the `PATH`. By the mark
+/// of the job `resume` finds them.
 pub fn command_environment<R: Role>(layout: &SandboxLayout<R>) -> Vec<(&'static str, OsString)> {
     let mut path = layout.bin().into_os_string();
     path.push(":");
@@ -76,6 +78,7 @@ pub fn command_environment<R: Role>(layout: &SandboxLayout<R>) -> Vec<(&'static 
             .iter()
             .map(|(name, value)| (*name, value.into())),
     );
+    env.push((OWNERSHIP_VAR, layout.job.job_id.clone()));
     env
 }
 

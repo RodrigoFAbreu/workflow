@@ -57,6 +57,7 @@ import job_resume_wrappers as resumed
 import lifecycle_effects as effects
 import notify_wrappers
 import quick_git
+import git_settings
 import release_recorder
 import release_wrappers as release
 import review_recorder_fixture as fixture
@@ -255,6 +256,7 @@ class Scene(steps.Scene):
         for entry in release_recorder.read_log(log):
             words = entry["argv"]
             if self.run.get("seen") == "all" or entry["program"] == "gh" or release.gitops.subcommand(words) in MOVES:
+                words = git_settings.without_read_options(words)
                 out.append(f"   {entry['program']} {json.dumps(words, ensure_ascii=False)}")
         log.unlink(missing_ok=True)
         head = self.trunk.git("repo", "rev-parse", "--abbrev-ref", "HEAD", check=False).strip()
@@ -346,7 +348,7 @@ def perform(root, common, stated, program, pythonpath):
                     break
                 place = json.loads(places[0])
                 assert place not in skip and len(killed) < 200, place
-                killed.append(f"killed {scene.run['stops']} {place[0]} {json.dumps(place[1])} at {json.dumps(place[3])}"
+                killed.append(f"killed {scene.run['stops']} {place[0]} {json.dumps(git_settings.without_read_options(place[1]))} at {json.dumps(place[3])}"
                               + ("" if scene.started() == workers else ", AND A WORKER WAS STARTED"))
             if "on" in call or killed:
                 scene.control()

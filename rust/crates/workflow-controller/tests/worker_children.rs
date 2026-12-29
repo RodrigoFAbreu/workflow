@@ -22,14 +22,15 @@ use std::time::{Duration, Instant};
 
 use serde_json::{json, Value as Json};
 use workflow_controller::anchor;
-use workflow_controller::job::{end_group, JobError, JobProcesses, Site};
+use workflow_controller::job::{end_group, JobError, JobProcesses, Processes, Site};
 use workflow_controller::runtime::Raised;
 use workflow_controller::value::Value;
 use workflow_controller::worker::{
     capture_worker_process, catches_sigusr1, end_anchor, end_drained_group, end_recorded_process,
-    group_members, kill_drained_group, kill_process_group, reaper, reattach, spawn_anchor,
-    write_task, Caller, ChildSubreaper, LaunchChildren, OwnedProcess, Ownership,
-    PrivateSupervisorLock, Reattach, Timing, WorkerProcess, KILL_SETTLE, OWNERSHIP_VAR,
+    group_members, kill_drained_group, kill_process_group, reaper, reattach,
+    scan_recorded_owned_processes, spawn_anchor, write_task, Caller, ChildSubreaper,
+    LaunchChildren, OwnedProcess, Ownership, PrivateSupervisorLock, Reattach, Timing,
+    WorkerProcess, KILL_SETTLE, OWNERSHIP_VAR,
 };
 use workflow_core::clock::SystemClock;
 use workflow_core::errors::WorkflowError;
@@ -326,6 +327,23 @@ fn only_the_recorded_process_is_ended() {
     };
     assert!(end_recorded_process(proc(), &identity(ticks + 1), KILL_SETTLE).unwrap());
     assert!(runs(process.pid));
+    // A number without a start time is nobody's.
+    for start_ticks in [
+        Value::None,
+        Value::Str(ticks.to_string()),
+        Value::Bool(true),
+    ] {
+        let pid = ("pid".to_owned(), Value::int(process.pid.into()));
+        let recorded = Value::Dict(vec![pid, ("start_ticks".to_owned(), start_ticks)]);
+        let is_unknown = recorded.get("start_ticks") == Some(&Value::None);
+        let has_ended = end_recorded_process(proc(), &recorded, Duration::ZERO).unwrap();
+        assert!(runs(process.pid), "{recorded:?}");
+        assert_eq!(has_ended, !is_unknown, "{recorded:?}");
+        if is_unknown {
+            let gone = identity(ticks + 1);
+            follow_without_reaching_the_anchor(&recorded, &gone, &mut sleeper);
+        }
+    }
     let settle = LIMIT / 2;
     // A zombie counts as gone.
     assert!(end_recorded_process(proc(), &identity(ticks), settle).unwrap());
@@ -380,6 +398,7 @@ fn no_number_of_another_namespace_gets_a_signal() {
     let processes = JobProcesses {
         scan: &|_| Ok((vec![left.clone()], true)),
         guidance: &|_| Ok(String::new()),
+        on: &Processes::system(),
     };
     let record = Value::Dict(vec![("job_id".to_owned(), Value::Str("job".to_owned()))]);
     let (clock, never) = (SystemClock, Interrupts::never());
@@ -530,16 +549,9 @@ fn a_failing_anchor_writes_to_neither_descriptor() {
     let mut command = sh("echo $$; read line");
     command.stdin(Stdio::piped());
     let (mut worker, _) = listing(command);
-    // The anchor ends with an error at its first check: the worker's name is not UTF-8. A mount shows
-    // that to this namespace alone. Every other scan of the machine would find a real name.
-    let line = dir.0.join("stat");
-    fs::write(&line, b"1 (\xff) S 1 1 1\n").unwrap();
-    let stat = proc().join(worker.id().to_string()).join("stat");
-    let mut mount = Command::new("mount");
-    let mounted = mount.arg("--bind").args([&line, &stat]).status();
-    assert!(mounted.unwrap().success());
+    // No time to wait between two checks: the anchor ends with an error.
     let timing = Timing {
-        anchor_poll_seconds: 0.05,
+        anchor_poll_seconds: -1.0,
         ..Timing::default()
     };
     let process = WorkerProcess {
@@ -686,27 +698,43 @@ fn a_job_beside_the_proc_of_another_namespace_stays_held_until_its_anchor_has_en
         let job = scene.job().unwrap();
         let id = job["job_id"].as_str().unwrap();
         let anchor = number(&job["worker_anchor"]["pid"]);
+        // A later command that judges the record finds no process by a number of that `/proc`, nor by
+        // the tag: it cannot tell.
+        let recorded = scan_recorded_owned_processes(Some(id), &Value::None, &Value::None, &[]);
+        let (found, is_verifiable) = recorded.unwrap();
+        assert!(found.is_empty() && !is_verifiable, "{found:?}");
         let abandon = ["resume", "--abandon", id, "repo"];
+        let acknowledged = [
+            "resume",
+            "--abandon",
+            id,
+            "--acknowledge-unverifiable-worker",
+            "repo",
+        ];
+        let unknown = "without --acknowledge-unverifiable-worker";
+        // The start time of the anchor could not be read, so nothing is followed.
+        let unusable = "was recorded without its start time";
 
-        let done = scene.run(&["resume", "--drain-timeout", "1", "repo"]);
-        assert_refused(&done, "1 owned process(es) are still running after 1 s");
-        assert_refused(&scene.run(&abandon), "still running");
+        assert_refused(&scene.run(&["resume", "repo"]), unusable);
+        assert_refused(&scene.run(&abandon), unknown);
+        assert_refused(&scene.run(&acknowledged), HELD);
         assert!(runs_inside(left) && runs_inside(anchor));
         assert_open(&scene, "DRAINING");
 
         // Only the anchor is left.
         end_unreaped(left);
-        let unreached = "still runs and cannot be reached from here";
-        assert_refused(&scene.run(&["resume", "repo"]), unreached);
-        assert_refused(&scene.run(&abandon), HELD);
+        assert_refused(&scene.run(&["resume", "repo"]), unusable);
+        assert_refused(&scene.run(&abandon), unknown);
+        assert_refused(&scene.run(&acknowledged), HELD);
         assert!(runs_inside(anchor));
         assert_open(&scene, "DRAINING");
 
         // It has ended, but it is still there for the kernel.
         end_unreaped(anchor);
-        assert_refused(&scene.run(&["resume", "repo"]), unreached);
+        assert_refused(&scene.run(&["resume", "repo"]), unusable);
         assert_open(&scene, "DRAINING");
-        let done = scene.run(&abandon);
+        assert_refused(&scene.run(&abandon), unknown);
+        let done = scene.run(&acknowledged);
         assert_eq!(done.code, Some(0), "{done:?}");
         assert_eq!(state_inside(anchor), Some('Z'));
         assert_eq!(scene.job().unwrap()["status"], "FAILED");

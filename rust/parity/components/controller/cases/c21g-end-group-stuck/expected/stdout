@@ -1,7 +1,7 @@
 == ["end_group", {"job_id": "job1", "codex_worker": {}}, {"scan": [[{"pid": 4194400, "start_ticks": 5, "source": "group", "cmdline": "codex"}, {"pid": 4194401, "start_ticks": 5, "source": "tag", "cmdline": "codex"}], true]}]
 refused {"class": "LifecycleWorkerActiveError", "code": "LIFECYCLE_WORKER_ACTIVE", "message": "job job1's Codex worker process group could not be ended (pids 4194400, 4194401); nothing was reconciled", "evidence": {"job_id": "job1", "owned_processes": [{"pid": 4194400, "start_ticks": 5, "source": "group", "cmdline": "codex"}, {"pid": 4194401, "start_ticks": 5, "source": "tag", "cmdline": "codex"}]}}
 == ["end_group", {"job_id": "job1", "codex_review": {}}, {"scan": [[], false]}]
-refused {"class": "LifecycleWorkerUnverifiableError", "code": "LIFECYCLE_WORKER_UNVERIFIABLE", "message": "job job1's Codex review processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone", "evidence": {"job_id": "job1"}}
+refused {"class": "LifecycleWorkerUnverifiableError", "code": "LIFECYCLE_WORKER_UNVERIFIABLE", "message": "job job1's Codex review processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone", "evidence": {"job_id": "job1"}}
 == ["sh", "git init -q --initial-branch=trunk t/m && cd t/m && echo one > src.txt && echo ign/ > .gitignore && git add -A && git commit -q -m init"]
 ok ""
 == ["sh", "cp -r t s1"]

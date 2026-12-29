@@ -25,7 +25,8 @@ use workflow_controller::gitrepo::Environment;
 use workflow_controller::identity::ControllerIdentity;
 use workflow_controller::job::{
     run_functional_job, FunctionalStep, PreState, RunRecord, RunStart, Tested, Tester, TesterHost,
-    TesterProgram, Writer, STATUS_FINISHED, STATUS_INCOMPLETE, STATUS_LAUNCHED, STATUS_PLANNED,
+    TesterProgram, Writer, STATUS_FAILED, STATUS_FINISHED, STATUS_INCOMPLETE, STATUS_LAUNCHED,
+    STATUS_PLANNED,
 };
 use workflow_controller::managed_repo::{ManagedRepository, ManagerRun, TargetProtocol};
 use workflow_controller::protocol;
@@ -66,6 +67,18 @@ const TESTS: &[(&str, fn())] = &[
     (
         "a_command_of_the_checklist_gets_the_whole_path",
         a_command_of_the_checklist_gets_the_whole_path,
+    ),
+    (
+        "findings_that_cannot_be_written_hand_over_no_result",
+        findings_that_cannot_be_written_hand_over_no_result,
+    ),
+    (
+        "a_refused_defect_puts_the_earlier_findings_back",
+        a_refused_defect_puts_the_earlier_findings_back,
+    ),
+    (
+        "a_tester_that_ends_with_an_error_gives_no_results",
+        a_tester_that_ends_with_an_error_gives_no_results,
     ),
 ];
 
@@ -317,7 +330,8 @@ impl Scene {
             "{point}"
         );
         assert!(flows.is_empty() || has_process, "{point}");
-        assert!(!has_findings || flows.len() == 2, "{point}");
+        // A failed flow without its findings is a gate that nothing opens.
+        assert!(has_findings || flows.is_empty(), "{point}");
         // Only the end says that the results are recorded, and gives the reservation back.
         let is_finished = status == STATUS_FINISHED;
         assert_eq!(is_finished, !is_met, "{point}: {status}");
@@ -440,6 +454,66 @@ fn stopped_at_each_change(part: u32) {
             open.push((middle, high));
         }
     }
+}
+
+const FINDINGS: &str = "repo/docs/FUNCTIONAL_REVIEW.md";
+
+fn findings_that_cannot_be_written_hand_over_no_result() {
+    let scene = Scene::new();
+    fs::create_dir_all(scene.path(FINDINGS)).unwrap();
+    let ended = scene.run(&Interrupts::never()).0;
+    assert!(matches!(ended, Err(ReviewError::Raised(_))), "{ended:?}");
+    assert_eq!(scene.handed_over(), [""; 0]);
+    let record = scene.json("rt/jobs/c21k-stopped.json");
+    assert_eq!(text(&record, &["status"]), STATUS_FAILED);
+}
+
+/// The first flow is recorded, and the one with the defect is not.
+fn a_refused_defect_puts_the_earlier_findings_back() {
+    for earlier in [None, Some("# the findings of an earlier round\n")] {
+        let scene = Scene::new();
+        let mut flow: serde_json::Value =
+            serde_json::from_slice(&fs::read(scene.path("flow.json")).unwrap()).unwrap();
+        let taken = flow["record-external-result"][0].clone();
+        let refused = json!({
+            "sh": "cp repo/docs/FUNCTIONAL_REVIEW.md seen",
+            "error": {"code": "refused", "message": "not now", "retryable": false, "native": null}});
+        flow["record-external-result"] = json!([taken, refused]);
+        if let Some(earlier) = earlier {
+            // It comes after the tester: a step that finds it would not test.
+            let place = &mut flow["resolve-artifact functional_review"][0];
+            place["sh"] = json!(format!("printf '{earlier}' > {FINDINGS}"));
+        }
+        fs::write(scene.path("flow.json"), flow.to_string()).unwrap();
+        scene.run(&Interrupts::never()).0.unwrap();
+        assert_eq!(scene.handed_over(), ["flow-1", "flow-2"]);
+        let seen = fs::read_to_string(scene.path("seen")).unwrap();
+        assert!(seen.contains("flow-2"), "{seen}");
+        let record = scene.json("rt/jobs/c21k-stopped.json");
+        let block = field(&record, &["functional"]);
+        assert_eq!(text(block, &["gate"]), "recording_refused", "{block:?}");
+        let recorded = Value::List(vec![Value::Str("flow-1".to_owned())]);
+        assert_eq!(field(block, &["recorded"]), &recorded);
+        assert_eq!(field(block, &["findings_path"]), &Value::None);
+        let left = fs::read_to_string(scene.path(FINDINGS)).ok();
+        assert_eq!(left.as_deref(), earlier);
+    }
+}
+
+/// Also when it wrote valid ones before.
+fn a_tester_that_ends_with_an_error_gives_no_results() {
+    let scene = Scene::new();
+    let run = scene.path("cbin/run");
+    let script = fs::read_to_string(&run).unwrap();
+    fs::write(&run, format!("{script}\nexit 3\n")).unwrap();
+    scene.run(&Interrupts::never()).0.unwrap();
+    let record = scene.json("rt/jobs/c21k-stopped.json");
+    assert_eq!(text(&record, &["status"]), STATUS_FAILED);
+    assert_eq!(text(&record, &["functional", "outcome"]), "error");
+    let evidence = field(&record, &["reconciliation_evidence"]);
+    assert_eq!(text(evidence, &["code"]), "FunctionalFailed");
+    assert_eq!(scene.handed_over(), [""; 0]);
+    assert!(!scene.path("repo/docs/FUNCTIONAL_REVIEW.md").exists());
 }
 
 // ---- a whole step ----

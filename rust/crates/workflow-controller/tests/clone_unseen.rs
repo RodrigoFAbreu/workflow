@@ -1,0 +1,524 @@
+//! What a clone holds that neither its commits nor its `git status` show, and the folders of tools that do
+//! not count.
+
+mod scratch_repo;
+
+use std::ffi::{OsStr, OsString};
+use std::fs;
+use std::os::unix::ffi::OsStrExt;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+use scratch_repo::{git, Folder};
+use workflow_controller::codex_worker_landing::{runner, unfinished_work, unseen_work_with};
+use workflow_controller::codex_worker_sandbox::WorkerLayout;
+use workflow_controller::codex_worker_tree::{prepare, Options, Prepared};
+use workflow_controller::gitrepo::{clone_refs, newly_ignored_paths};
+use workflow_controller::value::{loads, Value};
+use workflow_core::git::GitOutput;
+use workflow_platform::process::Interrupts;
+
+const TAG: &str = "Signature: 8a477f597d28d172789f06886806bc55\n";
+
+/// A clean clone of a repository with one commit, whose rules are `ign/`.
+struct Scene {
+    folder: Folder,
+    runtime: PathBuf,
+    prepared: Prepared,
+}
+
+type Unseen = (Option<Value>, Vec<String>);
+
+impl Scene {
+    /// `lines` run in the repository before its commit.
+    fn of(lines: &str) -> Self {
+        let folder = Folder::new();
+        let (root, runtime) = (folder.path().join("managed"), folder.path().join("rt"));
+        folder.write("managed/src.txt", "one\n");
+        folder.write("managed/.gitignore", "ign/\n");
+        git(&root, &["init", "-q", "--initial-branch=trunk"]);
+        shell(&root, lines);
+        git(&root, &["add", "-A"]);
+        git(&root, &["commit", "-q", "--allow-empty", "-m", "init"]);
+        let base = git(&root, &["rev-parse", "HEAD"]);
+        let layout = WorkerLayout::new(&runtime, OsStr::new("job1"));
+        let (options, never) = (Options::default(), Interrupts::never());
+        let prepared = prepare(&root, &layout, &base, &options, &never).unwrap();
+        Scene {
+            folder,
+            runtime,
+            prepared,
+        }
+    }
+
+    fn clone(&self) -> &Path {
+        &self.prepared.path
+    }
+
+    fn shell(&self, lines: &str) {
+        shell(self.clone(), lines);
+    }
+
+    /// Commits what is changed, and gives the commit.
+    fn commit(&self) -> String {
+        git(self.clone(), &["add", "-A"]);
+        git(self.clone(), &["commit", "-q", "-m", "more"]);
+        git(self.clone(), &["rev-parse", "HEAD"])
+    }
+
+    fn unfinished(&self) -> Option<Value> {
+        let never = Interrupts::never();
+        unfinished_work(self.clone(), &self.runtime, "job1", &never).unwrap()
+    }
+
+    /// `tip` is what landed; `None` when there was nothing to land.
+    fn unseen(&self, tip: Option<&str>) -> Unseen {
+        let text = |text: &str| Value::Str(text.to_owned());
+        let landing = Value::Dict(vec![
+            ("base".into(), text(&self.prepared.base)),
+            ("branch".into(), text(&self.prepared.branch)),
+            ("tip".into(), tip.map_or(Value::None, text)),
+        ]);
+        let (clone, never) = (self.clone(), Interrupts::never());
+        unseen_work_with(clone, &self.runtime, "job1", &landing, &runner, &never).unwrap()
+    }
+
+    fn assert_none(&self, tip: Option<&str>) {
+        assert_eq!(self.unfinished(), None);
+        assert_eq!(self.unseen(tip), (None, vec![]));
+    }
+
+    /// `left` is what the record says besides the path. A status shows nothing of it.
+    fn assert_left(&self, tip: Option<&str>, left: &str, tools: &[&str], why: &str) {
+        assert_eq!(self.unfinished(), None, "{why}");
+        let (found, named) = self.unseen(tip);
+        let path = self.clone().display();
+        let wanted = loads(&format!(r#"{{"path": "{path}", {left}}}"#)).unwrap();
+        assert_eq!(found, Some(wanted), "{why}");
+        assert_eq!(named, tools, "{why}");
+    }
+}
+
+fn shell(place: &Path, lines: &str) {
+    let done = Command::new("sh")
+        .args(["-ec", lines])
+        .current_dir(place)
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .output()
+        .unwrap();
+    let problem = String::from_utf8_lossy(&done.stderr);
+    assert!(done.status.success(), "{lines}: {problem}");
+}
+
+/// Changes `src.txt` and writes its new times and size into the index, beside the old content.
+const FORGED: &str = r#"
+import hashlib, os, struct
+name = "src.txt"
+with open(name, "w") as handle:
+    handle.write("two\n")
+os.utime(name, (1, 1))
+now = os.stat(name)
+with open(".git/index", "rb") as handle:
+    index = bytearray(handle.read()[:-20])
+entry = index.index(name.encode()) - 62
+values = (now.st_ctime_ns // 10**9, now.st_ctime_ns % 10**9, now.st_mtime_ns // 10**9, now.st_mtime_ns % 10**9,
+          now.st_dev, now.st_ino, 0o100644, now.st_uid, now.st_gid, now.st_size)
+struct.pack_into(">10I", index, entry, *(value & 0xffffffff for value in values))
+with open(".git/index", "wb") as handle:
+    handle.write(index + hashlib.sha1(index).digest())
+"#;
+
+fn forge(scene: &Scene) {
+    let mut python = Command::new("python3");
+    let done = python.args(["-B", "-c", FORGED]).current_dir(scene.clone());
+    assert!(done.status().unwrap().success());
+}
+
+#[test]
+fn a_change_that_the_index_describes_as_none() {
+    let scene = Scene::of("");
+    scene.assert_none(None);
+    forge(&scene);
+    let left = r#""refs": [], "unwatched": 0, "changed": 1, "ignored": 0"#;
+    scene.assert_left(None, left, &[], "forged");
+    // A path that is not watched is told once.
+    git(
+        scene.clone(),
+        &["update-index", "--assume-unchanged", "src.txt"],
+    );
+    let left = r#""refs": [], "unwatched": 1, "changed": 0, "ignored": 0"#;
+    scene.assert_left(None, left, &[], "not watched");
+}
+
+#[test]
+fn a_clean_clone_with_every_kind_of_file_holds_none() {
+    let scene = Scene::of(
+        r"printf 'one\r\ntwo\r\n' > crlf.txt; printf '$Id$\n' > ident.txt
+        printf '\377\376o\000\n\000' > utf16.txt; printf '\377\000' > 'a name	'
+        printf '#!/bin/sh\n' > run.sh; chmod +x run.sh; ln -s src.txt link
+        printf 'version https://git-lfs.github.com/spec/v1\n' > a.bin
+        git -c core.autocrlf=false add .
+        git -c user.name=t -c user.email=t@invalid commit -q -m files
+        printf '* text=auto\nident.txt ident\nutf16.txt text working-tree-encoding=UTF-16\n' > .gitattributes
+        printf '*.bin filter=lfs -text\n' >> .gitattributes; git add .gitattributes
+        git rm -q --cached utf16.txt; git add utf16.txt
+        git -c user.name=t -c user.email=t@invalid commit -q -m attributes; git() { :; }",
+    );
+    let ident = fs::read(scene.clone().join("ident.txt")).unwrap();
+    assert!(ident.starts_with(b"$Id: "));
+    scene.assert_none(None);
+}
+
+#[test]
+fn a_file_that_a_rule_of_the_worker_ignores() {
+    let left = |count| format!(r#""refs": [], "unwatched": 0, "changed": 0, "ignored": {count}"#);
+    for (lines, count) in [
+        (
+            "mkdir -p .git/info; echo /a.txt > .git/info/exclude; echo a > a.txt",
+            1,
+        ),
+        (
+            "mkdir notes; echo '*' > notes/.gitignore; echo a > notes/a.txt",
+            2,
+        ),
+        // The rule of the base stands in another file now, where it means more.
+        (
+            "mkdir -p sub/ign; echo a > sub/ign/a; echo 'a.*' > sub/.gitignore; echo sub/.gitignore >> .git/info/exclude; echo a > sub/a.x",
+            2,
+        ),
+    ] {
+        let scene = Scene::of("");
+        scene.shell(lines);
+        scene.assert_left(None, &left(count), &[], lines);
+    }
+    let scene = Scene::of("");
+    scene.shell("echo '*.log' >> .gitignore");
+    let tip = scene.commit();
+    scene.shell("echo a > a.log");
+    scene.assert_left(Some(&tip), &left(1), &[], "a committed rule");
+}
+
+/// The base ignores a file by the rules as Git takes them together, not by one of their lines.
+#[test]
+fn an_exception_that_was_removed_counts_as_a_rule_of_the_worker() {
+    let scene = Scene::of("printf '*.log\\n!keep.log\\n' >> .gitignore");
+    scene.shell("echo o > other.log");
+    scene.assert_none(None);
+    scene.shell("printf 'ign/\\n*.log\\n' > .gitignore");
+    let tip = scene.commit();
+    scene.shell("echo k > keep.log");
+    let left = r#""refs": [], "unwatched": 0, "changed": 0, "ignored": 1"#;
+    scene.assert_left(Some(&tip), left, &[], "removed");
+}
+
+#[test]
+fn what_the_rules_of_the_base_ignore_does_not_count() {
+    let scene = Scene::of(
+        "printf '__pycache__/\\n.venv/\\nnode_modules/\\n*.o\\n' > .gitignore; mkdir web; echo dist > web/.gitignore",
+    );
+    scene.shell(
+        "for name in __pycache__/a.pyc pkg/__pycache__/b.pyc .venv/pyvenv.cfg .venv/.gitignore \
+         node_modules/left/index.js node_modules/left/.gitignore web/dist/a.js 'web/x y.o' \"$(printf '\\303\\251\\t.o')\" \
+         \"$(printf 'n\\377.o')\" \"$(printf 'line\\nbreak.o')\"; do \
+         mkdir -p \"$(dirname \"$name\")\"; echo '*' > \"$name\"; done",
+    );
+    scene.assert_none(None);
+}
+
+#[test]
+fn a_commit_that_did_not_land() {
+    let scene = Scene::of("");
+    scene.shell("echo w > work.txt");
+    let tip = scene.commit();
+    git(scene.clone(), &["branch", "extra"]);
+    scene.assert_none(Some(&tip));
+    git(scene.clone(), &["checkout", "-q", "extra"]);
+    scene.shell("echo m > more.txt");
+    scene.commit();
+    git(scene.clone(), &["checkout", "-q", &scene.prepared.branch]);
+    let left = r#""refs": ["refs/heads/extra"], "unwatched": 0, "changed": 0, "ignored": 0"#;
+    scene.assert_left(Some(&tip), left, &[], "another branch");
+}
+
+#[test]
+fn a_folder_that_a_tool_marked_does_not_count_and_is_named() {
+    let scene = Scene::of("");
+    let tools = format!(
+        "mkdir -p env/lib sub/.cache/v; echo home > env/pyvenv.cfg; echo '*' > env/.gitignore; echo a > env/lib/a.py
+         printf '{TAG}' > sub/.cache/CACHEDIR.TAG; echo '*' > sub/.cache/.gitignore; echo c > sub/.cache/v/c"
+    );
+    scene.shell(&tools);
+    assert_eq!(scene.unfinished(), None);
+    let named = ["env", "sub/.cache"];
+    assert_eq!(scene.unseen(None), (None, named.map(str::to_owned).into()));
+    scene
+        .shell("mkdir other; echo 'not the tag' > other/CACHEDIR.TAG; echo '*' > other/.gitignore");
+    let left = r#""refs": [], "unwatched": 0, "changed": 0, "ignored": 2"#;
+    scene.assert_left(None, left, &named, "another tag");
+}
+
+/// The place that a tool marked lies in the clone, and not behind a link of the worker.
+#[test]
+fn a_link_to_a_folder_of_a_tool_counts() {
+    let scene = Scene::of("");
+    let elsewhere = scene.folder.write("elsewhere/pyvenv.cfg", "home\n");
+    std::os::unix::fs::symlink(elsewhere.parent().unwrap(), scene.clone().join("env")).unwrap();
+    scene.shell("mkdir -p .git/info; echo /env > .git/info/exclude");
+    let left = r#""refs": [], "unwatched": 0, "changed": 0, "ignored": 1"#;
+    scene.assert_left(None, left, &[], "a link");
+}
+
+#[test]
+fn more_paths_than_one_command_gets() {
+    let scene = Scene::of("");
+    scene.shell("mkdir many; echo '*' > many/.gitignore");
+    for number in 0..1500 {
+        fs::write(scene.clone().join(format!("many/{number}")), "").unwrap();
+    }
+    let left = r#""refs": [], "unwatched": 0, "changed": 0, "ignored": 1501"#;
+    scene.assert_left(None, left, &[], "many");
+}
+
+#[test]
+fn a_clone_that_cannot_be_read_is_left_with_the_reason() {
+    let scene = Scene::of("");
+    fs::write(scene.clone().join(".git/index"), "garbage").unwrap();
+    let (found, tools) = scene.unseen(None);
+    let of = |found: Option<Value>| found.unwrap().get("unreadable").unwrap().py_str().unwrap();
+    let said = "git failed in the clone (exit 128): ";
+    assert!(of(found).starts_with(said));
+    assert_eq!(tools, [""; 0]);
+    fs::remove_dir_all(scene.clone().join(".git")).unwrap();
+    assert!(of(scene.unfinished()).starts_with(said));
+
+    let landing = |place: &Path, block: &Value| {
+        let never = Interrupts::never();
+        unseen_work_with(place, &scene.runtime, "job1", block, &runner, &never).unwrap()
+    };
+    let block = loads(r#"{"base": null, "branch": "trunk"}"#).unwrap();
+    let (found, _) = landing(scene.clone(), &block);
+    assert_eq!(of(found), "the landing block is malformed");
+    let gone = scene.folder.path().join("gone");
+    assert_eq!(landing(&gone, &block), (None, vec![]));
+}
+
+#[test]
+fn nothing_of_the_look_stays() {
+    let scene = Scene::of("");
+    scene.shell("mkdir env; echo home > env/pyvenv.cfg; echo '*' > env/.gitignore");
+    let managed = scene.folder.path().join("managed");
+    let status = || git(&managed, &["status", "--porcelain", "--ignored"]);
+    let before = status();
+    assert_eq!(scene.unfinished(), None);
+    scene.unseen(None);
+    assert_eq!(status(), before);
+    let beside = fs::read_dir(scene.clone().parent().unwrap()).unwrap();
+    let beside: Vec<_> = beside.map(|entry| entry.unwrap().file_name()).collect();
+    assert_eq!(beside, ["tree"]);
+}
+
+/// Names that hold what separates the fields of an answer of Git.
+const NAMES: [&[u8]; 10] = [
+    b"run.log",
+    b"run-12:30:45.log",
+    b"d:5:x/run.log",
+    b"e/.gitignore:1:*.log",
+    b"a\tb.log",
+    b":1:\tb.log",
+    b"a\nb.log",
+    b"!lead.log",
+    b"\xff:3:x.log",
+    "a\u{2028}:4:b.log".as_bytes(),
+];
+
+fn put(scene: &Scene, name: &[u8]) {
+    let path = scene.clone().join(OsStr::from_bytes(name));
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    fs::write(path, "x\n").unwrap();
+}
+
+#[test]
+fn a_name_never_makes_a_file_look_ignored_by_the_base() {
+    let left = r#""refs": [], "unwatched": 0, "changed": 0, "ignored": 1"#;
+    for name in NAMES {
+        let scene = Scene::of("");
+        scene.shell("printf 'ign/\\n*.log\\n' > .gitignore");
+        let tip = scene.commit();
+        put(&scene, name);
+        scene.assert_left(Some(&tip), left, &[], &String::from_utf8_lossy(name));
+    }
+}
+
+#[test]
+fn a_name_never_makes_a_file_that_the_base_ignores_count() {
+    let scene =
+        Scene::of("echo '*.log' >> .gitignore; mkdir p:4:q; echo '*.tmp' > p:4:q/.gitignore");
+    for name in NAMES
+        .iter()
+        .chain([&&b"p:4:q/a.tmp"[..], &&b"p:4:q/a:1:!b.tmp"[..]])
+    {
+        put(&scene, name);
+    }
+    scene.assert_none(None);
+}
+
+#[test]
+fn an_exception_of_the_base_with_colons_in_a_name() {
+    let left = r#""refs": [], "unwatched": 0, "changed": 0, "ignored": 1"#;
+    for (folder, exception, name) in [
+        (".", "keep*", "keep-1:2:3.log"),
+        (".", "k:3:z.log", "k:3:z.log"),
+        ("p:4:q", "keep.log", "p:4:q/keep.log"),
+        (".gitignore:1:q", "keep.log", ".gitignore:1:q/keep.log"),
+    ] {
+        let rules =
+            format!("mkdir -p {folder}; printf '*.log\\n!{exception}\\n' > {folder}/.gitignore");
+        let scene = Scene::of(&rules);
+        scene.assert_none(None);
+        scene.shell(&format!("echo '*.log' > {folder}/.gitignore"));
+        let tip = scene.commit();
+        put(&scene, name.as_bytes());
+        scene.assert_left(Some(&tip), left, &[], name);
+    }
+}
+
+#[test]
+fn a_ref_with_a_line_separator_in_its_name_is_one_ref() {
+    let scene = Scene::of("");
+    git(scene.clone(), &["branch", "a\u{2028}b"]);
+    scene.assert_none(None);
+    let refs = clone_refs(scene.clone(), None).unwrap();
+    let own = format!("refs/heads/{}", scene.prepared.branch);
+    assert!(refs.contains(&"refs/heads/a\u{2028}b".to_owned()) && refs.contains(&own));
+    assert_eq!(refs.len(), 2, "{refs:?}");
+    scene.shell("echo w > work.txt");
+    let tip = scene.commit();
+    git(scene.clone(), &["checkout", "-q", "a\u{2028}b"]);
+    scene.shell("echo m > more.txt");
+    scene.commit();
+    git(scene.clone(), &["checkout", "-q", &scene.prepared.branch]);
+    let left =
+        "\"refs\": [\"refs/heads/a\u{2028}b\"], \"unwatched\": 0, \"changed\": 0, \"ignored\": 0";
+    scene.assert_left(Some(&tip), left, &[], "another commit on it");
+}
+
+/// An answer that does not name each path in its place says nothing about any.
+#[test]
+fn an_answer_for_another_path_is_refused() {
+    let scene = Scene::of("");
+    scene.shell("echo '*' > .git/info/exclude; echo x > run.log");
+    let layout = WorkerLayout::new(&scene.runtime, OsStr::new("job1"));
+    let run = runner(&layout.base(), false);
+    let folder = layout.base().join("rules");
+    let said = |out: &'static [u8]| {
+        let ask = move |_: &[OsString], _: &[u8]| {
+            Ok(GitOutput {
+                status: 0,
+                stdout: out.to_vec(),
+                stderr: Vec::new(),
+            })
+        };
+        newly_ignored_paths(scene.clone(), &scene.prepared.base, &folder, &*run, &ask)
+    };
+    assert_eq!(said(b"\0\0\0./run.log\0").unwrap(), ["run.log"]);
+    assert_eq!(said(b".gitignore\x001\0*\0./run.log\0").unwrap(), [""; 0]);
+    for short in [&b""[..], b"\0\0\0./other\0", b"\0\0./run.log\0"] {
+        assert!(said(short).is_err(), "{short:?}");
+    }
+}
+
+#[test]
+fn a_stash_a_replacement_and_a_head_elsewhere() {
+    let git = "git -c user.name=t -c user.email=t@invalid";
+    for (lines, named) in [
+        (
+            format!("echo changed > src.txt; {git} stash -q"),
+            "refs/stash",
+        ),
+        (
+            "git replace -f $(git hash-object -w .gitignore) HEAD:src.txt".to_owned(),
+            "refs/replace/",
+        ),
+        ("git checkout -q --detach".to_owned(), "refs/heads/"),
+    ] {
+        let scene = Scene::of("");
+        scene.assert_none(None);
+        scene.shell(&lines);
+        let (found, _) = scene.unseen(None);
+        let found = found.expect(&lines);
+        let Some(Value::List(refs)) = found.get("refs") else {
+            panic!("{lines}: {found:?}");
+        };
+        let first = refs.first().expect(&lines).py_str().unwrap();
+        assert!(first.starts_with(named), "{lines}: {found:?}");
+    }
+}
+
+/// The variable that has [`a_clone_under_settings_that_name_a_filter`] do its work.
+const FILTER_MARK: &str = "CLONE_UNSEEN_FILTER_MARK";
+
+/// The repository holds a pointer file as Git LFS writes it, and the person's own settings name a
+/// filter for it. The settings are read from the environment, so the look runs in a process of its own.
+#[test]
+fn settings_that_name_a_filter_are_not_run_for_a_clone() {
+    let folder = Folder::new();
+    let (settings, mark) = (
+        folder.path().join("settings"),
+        folder.path().join("filtered"),
+    );
+    let path = mark.display();
+    let filter = format!(
+        "[filter \"lfs\"]\nclean = \"touch '{path}'; cat\"\nsmudge = \"touch '{path}'; echo data\"\nrequired = true\n"
+    );
+    fs::write(&settings, filter).unwrap();
+    let done = Command::new(std::env::current_exe().unwrap())
+        .args([
+            "--exact",
+            "a_clone_under_settings_that_name_a_filter",
+            "--nocapture",
+        ])
+        .env("GIT_CONFIG_GLOBAL", &settings)
+        .env(FILTER_MARK, &mark)
+        .output()
+        .unwrap();
+    let said = String::from_utf8_lossy(&[done.stdout, done.stderr].concat()).into_owned();
+    assert!(done.status.success() && said.contains("1 passed"), "{said}");
+}
+
+/// Does nothing on its own: [`settings_that_name_a_filter_are_not_run_for_a_clone`] runs it.
+#[test]
+fn a_clone_under_settings_that_name_a_filter() {
+    let Some(mark) = std::env::var_os(FILTER_MARK).map(PathBuf::from) else {
+        return;
+    };
+    let scene = Scene::of(
+        "printf '*.bin filter=lfs diff=lfs merge=lfs -text\\n' > .gitattributes
+        printf 'version https://git-lfs.github.com/spec/v1\\noid sha256:%064d\\nsize 4\\n' 0 > a.bin",
+    );
+    let pointer = fs::read(scene.folder.path().join("managed/a.bin")).unwrap();
+    assert_eq!(fs::read(scene.clone().join("a.bin")).unwrap(), pointer);
+    scene.assert_none(None);
+    assert!(!mark.exists(), "the filter ran");
+
+    // A clone whose `.git` is a file that points elsewhere is kept.
+    fs::rename(
+        scene.clone().join(".git"),
+        scene.clone().join("../elsewhere"),
+    )
+    .unwrap();
+    fs::write(scene.clone().join(".git"), "gitdir: ../elsewhere\n").unwrap();
+    let (found, _) = scene.unseen(None);
+    assert!(found.is_some() || scene.unfinished().is_some(), "not kept");
+    assert!(!mark.exists(), "the filter ran");
+
+    // The settings do name a program: a checkout of the person's own runs it.
+    let own = scene.folder.path().join("own");
+    let done = Command::new("git")
+        .args(["clone", "-q"])
+        .arg(scene.folder.path().join("managed"))
+        .arg(own)
+        .output()
+        .unwrap();
+    assert!(mark.exists(), "{}", String::from_utf8_lossy(&done.stderr));
+}

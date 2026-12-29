@@ -3,6 +3,7 @@
 
 use std::cell::{Cell, RefCell};
 use std::ffi::OsString;
+use std::io::Write;
 use std::time::Duration;
 
 use workflow_core::errors::WorkflowError;
@@ -74,14 +75,23 @@ fn answer(given: &Value, command: &fr::HostCommand) -> Answer<fr::Ran> {
     }
     if field(given, "shell").truthy() {
         let script = command.argv.last().cloned().unwrap_or_default();
-        let done = std::process::Command::new("/bin/sh")
+        let mut child = std::process::Command::new("/bin/sh")
             .arg("-c")
             .arg(script)
             .current_dir(command.cwd)
             .env_clear()
             .envs(command.env)
-            .stdin(std::process::Stdio::null())
-            .output()
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .map_err(|e| BadRequest(e.to_string()))?;
+        if let (Some(mut input), Some(text)) = (child.stdin.take(), command.stdin) {
+            // A shell that ends first takes nothing.
+            let _ = input.write_all(text.as_bytes());
+        }
+        let done = child
+            .wait_with_output()
             .map_err(|e| BadRequest(e.to_string()))?;
         use std::os::unix::process::ExitStatusExt;
         let signal = done.status.signal().map(|signal| -signal);
@@ -217,7 +227,7 @@ pub(super) fn call(name: &str, args: &[Value], calls: &Calls) -> Answer {
         "host_launcher" => {
             fr::host_launcher()?.map_or(Value::None, |launcher| all_shown(&launcher))
         }
-        "host_script" => string(fr::host_script(&list(any(0))?, arg(1)?, arg(2)?)),
+        "host_script" => string(fr::host_script(&list(any(0))?, arg(1)?)),
         "host_rerun_env" => {
             let search: OsString = path(any(1))?.into();
             let env: Environment = fr::host_rerun_env(&path(any(0))?, &search, (arg(2)?, arg(3)?));

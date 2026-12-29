@@ -497,14 +497,15 @@ fn the_commands_of_a_rerun() {
             cwd: &scene.path("repo"),
             env: &env,
             timeout,
+            stdin: Some("given\n"),
         };
         review::run_on_host(&command, interrupts)
     };
-    let ran = run("ls; echo no >&2; exit 3", LONG, &never).unwrap();
+    let ran = run("ls; cat; echo no >&2; exit 3", LONG, &never).unwrap();
     assert_eq!((ran.exit_code, ran.timed_out), (Some(3), false));
     assert_eq!(
         (&ran.stdout[..], &ran.stderr[..]),
-        (&b"docs\n"[..], &b"no\n"[..])
+        (&b"docs\ngiven\n"[..], &b"no\n"[..])
     );
     let late = run("sleep 60", Duration::from_millis(200), &never).unwrap();
     assert!(late.timed_out);

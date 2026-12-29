@@ -374,11 +374,16 @@ pub struct InPlace<'a> {
     pub ownership_tag: Option<&'a str>,
     /// The checked native executable that the launchers start.
     pub executable_path: Option<&'a Path>,
+    /// The folder whose files the caller has checked. It is `PYTHONPATH` in place of the empty one, because
+    /// a script of the Workflow may import the one beside it, and `PYTHONSAFEPATH` keeps the folder of a
+    /// script off `sys.path`.
+    pub module_dir: Option<&'a Path>,
 }
 
 /// Run `argv` in the target itself, with an interpreter configuration that loads nothing the
 /// target could have written. The caller has checked the files that the interpreter will load. The
-/// run has a session of its own, and a timeout or a Ctrl-C ends all of it.
+/// run has a session of its own, and a timeout or a Ctrl-C ends all of it. `PYTHONPATH` separates its folders
+/// with `:`, so a `root` with one in its path is refused before anything starts.
 pub fn run_in_place(
     root: &Path,
     argv: &[OsString],
@@ -387,6 +392,17 @@ pub fn run_in_place(
     options: InPlace,
     interrupts: &Interrupts,
 ) -> Res<Completed> {
+    if root.as_os_str().as_encoded_bytes().contains(&b':') {
+        let message = format!(
+            "{} was not run: the repository's path {} holds a ':', which separates the folders of PYTHONPATH; move \
+             the repository to a path without it",
+            context.query(),
+            path_text(root)
+        );
+        return Err(context
+            .error(message, "query_root_unusable", Vec::new())
+            .into());
+    }
     let python = interpreter::find(root, context, interrupts)?;
     private_dir::with(context, |private_dir, context| {
         let limit = Limit::starting_now(timeout);
@@ -396,6 +412,9 @@ pub fn run_in_place(
         })?;
         let env = git_isolation::environment(root, private_dir, context, limit, true, interrupts)?;
         let mut env = interpreter_environment(env, private_dir);
+        if let Some(folder) = options.module_dir {
+            env.insert("PYTHONPATH".into(), folder.into());
+        }
         if let Some(tag) = options.ownership_tag.filter(|tag| !tag.is_empty()) {
             let mut tags = env.remove(OsStr::new(OWNERSHIP_VAR)).unwrap_or_default();
             if !tags.is_empty() {

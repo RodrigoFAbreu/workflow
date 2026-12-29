@@ -15,7 +15,7 @@ use workflow_core::entropy;
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::conv::refuse_nul_path;
 use workflow_core::pyfmt::os::{oserror, oserror_text};
-use workflow_core::pyfmt::py_repr_str;
+use workflow_core::pyfmt::{py_repr_str, shutil};
 use workflow_core::state_reader::py_repr_path;
 use workflow_core::sys_access::{self, Signal};
 use workflow_platform::process::{self, StartError, StartPart, Streams};
@@ -30,7 +30,7 @@ use super::{
     ChildSubreaper, LaunchChildren, Ownership, PrivateSupervisorLock, KILL_SETTLE, OWNERSHIP_VAR,
 };
 use crate::errors::{ControllerError, ErrorKind};
-use crate::gitrepo::inherited_environ;
+use crate::gitrepo::{inherited_environ, reaches_a_worker, target};
 use crate::runtime::Raised;
 use crate::value::Value;
 
@@ -106,6 +106,7 @@ fn start<C: Caller>(launch: &Launch<'_>, caller: &mut C) -> Result<Supervised, S
     assert_not_user_only(launch.task)?;
     let bin = launch.claude_bin.filter(|bin| !bin.is_empty());
     let bin = bin.unwrap_or("claude");
+    let program = worker_program(bin, launch.cwd)?;
     let tag = match launch.ownership_tag.filter(|tag| !tag.is_empty()) {
         Some(tag) => tag.to_owned(),
         None => new_tag().map_err(os_error)?,
@@ -128,7 +129,7 @@ fn start<C: Caller>(launch: &Launch<'_>, caller: &mut C) -> Result<Supervised, S
 
     let (stdin, mut write_end) = io::pipe().map_err(os_error)?;
     caller.check_interrupt().map_err(Stop::Caller)?;
-    let (command, [stdout, stderr]) = worker_command(launch, bin, &tag)?;
+    let (command, [stdout, stderr]) = worker_command(launch, (bin, &program), &tag)?;
     let held = reaper.hold();
     let spawned = command.hand_over(Streams {
         input: stdin.as_fd(),
@@ -228,11 +229,34 @@ fn new_tag() -> io::Result<String> {
     Ok(format!("launch-{}", hex.concat()))
 }
 
-/// The worker's program with the Controller's own environment, without `PYTHONPATH` and with the
-/// tag, and the files for its output.
+/// What to start for the worker's program `bin`. A name is looked up outside the repository, although the
+/// worker itself has the whole `PATH`: the name stays when it leads to the same file there. A path stays as
+/// it is.
+fn worker_program(bin: &str, cwd: &Path) -> Result<OsString, Raised> {
+    if bin.contains('/') {
+        return Ok(bin.into());
+    }
+    let folders = target::folders_around(cwd);
+    let Some(found) = target::which_outside(bin, &folders)? else {
+        let shown = py_repr_str(bin);
+        let left_out = target::left_out(bin, &folders)?;
+        let message = format!(
+            "could not launch the Claude worker ({shown}): it was not found on PATH{left_out}"
+        );
+        return Err(anchor_error(bin, message, "not found on PATH"));
+    };
+    let first = shutil::which(std::env::var_os("PATH"), bin)?;
+    Ok(match first.as_ref() == Some(&found) {
+        true => bin.into(),
+        false => found,
+    })
+}
+
+/// The worker's program with the Controller's own environment, and the files for its output. It gets the
+/// tag, but neither `PYTHONPATH` nor the `GIT_*` variables that [`reaches_a_worker`] does not name.
 fn worker_command(
     launch: &Launch<'_>,
-    bin: &str,
+    (bin, program): (&str, &OsStr),
     tag: &str,
 ) -> Result<(process::Command, [File; 2]), Raised> {
     let open = |path: &Path| {
@@ -261,10 +285,13 @@ fn worker_command(
         return Err(e.into());
     }
     // An entry that starts with `=` has an empty name here, which no program can look up.
-    let kept = |name: &OsString| name != "PYTHONPATH" && name != OWNERSHIP_VAR && !name.is_empty();
+    let kept = |name: &OsString| {
+        let is_own = name == "PYTHONPATH" || name == OWNERSHIP_VAR || name.is_empty();
+        !is_own && reaches_a_worker(name.as_bytes())
+    };
     let env = inherited_environ().into_iter();
     let env = env.filter(|(name, _)| kept(name));
-    let command = process::Command::new(&argv[0])
+    let command = process::Command::new(program)
         .args(&argv[1..])
         .directory(launch.cwd)
         .env(env.chain([(OWNERSHIP_VAR.into(), tags)]));

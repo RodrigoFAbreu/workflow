@@ -1,11 +1,10 @@
 == a step
 $ inspect .
-stderr error: . is not a Git repository (or none of its parents is): fatal: Unable to read current working directory: No such file or directory
-exit 20
+stderr FileNotFoundError: [Errno 2] No such file or directory
+exit 1
 $ inspect repo
-stderr error: repo is not a Git repository (or none of its parents is): fatal: cannot change to 'repo': No such file or directory
-exit 20
+stderr FileNotFoundError: [Errno 2] No such file or directory
+exit 1
 $ step .
-stderr error: . is not a Git repository (or none of its parents is): fatal: Unable to read current working directory: No such file or directory
-exit 20
-made home/.config/workflow-controller/settings.json 644
+stderr FileNotFoundError: [Errno 2] No such file or directory
+exit 1

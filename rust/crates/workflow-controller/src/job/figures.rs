@@ -84,20 +84,15 @@ fn add_dimensions(block: &mut Value, record: &Value) -> Read<()> {
     Ok(())
 }
 
-/// The events of the job's log: at the recorded path, or beside the stream.
+/// The events of the job's log: at the recorded path, or beside the stream when that is no text.
 fn recorded_events(streams: &Value, stdout: &Path) -> Read<Vec<Value>> {
     let recorded = streams.get("events_path").unwrap_or(&Value::None);
     let path = match recorded {
         Value::Str(path) if !path.is_empty() => path.clone(),
-        other if !other.truthy() => path_text(&py_join(
+        _ => path_text(&py_join(
             &py_parent(&py_normalize(stdout)),
             Path::new("events.jsonl"),
         )),
-        other => {
-            let name = other.type_name();
-            let message = format!("expected str, bytes or os.PathLike object, not {name}");
-            return Err(WorkflowError::builtin("TypeError", message));
-        }
     };
     telemetry::read_events(Path::new(&path))
 }
@@ -177,8 +172,17 @@ mod tests {
 
     #[test]
     fn the_path_of_a_log_is_a_text() {
-        let stdout = Path::new("/none/stdout");
-        let streams = Value::Dict(vec![("events_path".to_owned(), Value::int(5))]);
-        assert!(recorded_events(&streams, stdout).is_err());
+        let folder = std::env::temp_dir().join(format!("wc-c45-log-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join("events.jsonl"), "{\"event\": \"beside\"}\n").unwrap();
+        // The number of an open file.
+        let other = std::fs::File::open(folder.join("events.jsonl")).unwrap();
+        let number = std::os::fd::AsRawFd::as_raw_fd(&other).into();
+        let streams = Value::Dict(vec![("events_path".to_owned(), Value::int(number))]);
+        let found = recorded_events(&streams, &folder.join("stdout"));
+        std::fs::remove_dir_all(&folder).unwrap();
+        let events = found.unwrap();
+        assert_eq!(events.len(), 1);
+        assert_eq!(events[0].get("event"), Some(&string("beside")));
     }
 }

@@ -818,6 +818,49 @@ mod run_in_place {
     }
 
     #[test]
+    fn a_script_imports_the_one_beside_it_from_the_folder_that_the_caller_checked() {
+        let target = fixture();
+        target.write("scripts/beside.py", "VALUE = 'found'");
+        let start = target.write(
+            "scripts/start.py",
+            "import json, os, sys, beside\nprint(json.dumps([beside.VALUE, '' in sys.path, os.environ['PYTHONPATH']]))",
+        );
+        let argv = ["python3", start.to_str().unwrap()];
+        let alone = target.in_place(&argv, json!({}));
+        assert!(
+            format!("{alone:?}").contains("No module named 'beside'"),
+            "{alone:?}"
+        );
+        let scripts = target.root.join("scripts");
+        let shown = target
+            .in_place(&argv, json!({ "module_dir": scripts }))
+            .stdout();
+        let shown: Json = serde_json::from_str(&shown).unwrap();
+        assert_eq!(shown, json!(["found", false, scripts]));
+        assert!(!scripts.join("__pycache__").exists());
+    }
+
+    #[test]
+    fn a_repository_whose_path_holds_a_colon_is_refused_before_anything_starts() {
+        let target = fixture();
+        let root = target.dir.join("a:b");
+        fs::create_dir(&root).unwrap();
+        let args = json!(["run_in_place", root, ["bash", "-c", "touch started"]]);
+        let answer = target.call(
+            "contract.call",
+            args,
+            json!({ "module_dir": root.join("scripts") }),
+        );
+        let shown = format!("{answer:?}");
+        assert!(shown.contains("query_root_unusable"), "{shown}");
+        assert!(
+            shown.contains("move the repository to a path without it"),
+            "{shown}"
+        );
+        assert!(!root.join("started").exists());
+    }
+
+    #[test]
     fn the_run_is_in_the_target_and_nothing_is_written_to_its_bytecode_cache() {
         let target = fixture();
         target.write("scripts/mod.py", "X = 1");

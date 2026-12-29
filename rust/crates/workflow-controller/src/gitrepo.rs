@@ -32,20 +32,18 @@ use workflow_core::errors::WorkflowError;
 use workflow_core::git::{GitError, GitOutput, Timeout};
 use workflow_core::pyfmt::digest::sha256_hex;
 use workflow_core::pyfmt::os::{oserror, py_join, py_normalize, py_parent};
-use workflow_core::pyfmt::{
-    int_of_digits, is_digit, is_space, py_repr_str, py_split_ws, py_strip, splitlines,
-};
+use workflow_core::pyfmt::{int_of_digits, is_digit, is_space, py_repr_str, py_split_ws, py_strip};
 use workflow_core::temp::{SystemTempRoot, TempRoot};
 use workflow_core::wferr;
 
 use crate::errors::{ControllerError, ErrorKind};
 use crate::value::Value;
 
-pub(crate) use environment::script_environ;
 pub use environment::{git_environ, settle, Work, NO_REPLACE_OBJECTS, READ_CONFIG};
+pub(crate) use environment::{policy_environ, program_environ, reaches_a_worker, script_environ};
 pub use subprocess::{environ, inherited_environ, Environment};
 use subprocess::{shown, Call, Input};
-pub use unseen::{newly_ignored_paths, other_refs, unwatched_paths};
+pub use unseen::{changed_paths, newly_ignored_paths, other_refs, unwatched_paths, without_tools};
 pub use view::{run_in_clone, Basis, View};
 
 /// Runs an argv and returns its exit status and output bytes, or the exception `subprocess.run`
@@ -108,13 +106,22 @@ pub fn timeout_seconds() -> Timeout {
 }
 
 /// A runner that executes an argv for real, with standard input closed, `LC_ALL=C` and no
-/// credential or terminal prompt. `env` replaces the process's own environment as the base.
+/// credential or terminal prompt. `env` replaces the environment of `gh` as the base.
 /// `timeout` `None` is [`timeout_seconds`], read when the runner runs.
 pub fn subprocess_runner(
     env: Option<Environment>,
     timeout: Option<Timeout>,
 ) -> impl Fn(&[OsString]) -> Result<GitOutput, GitError> + Send + Sync {
-    let mut base = env.unwrap_or_else(environ);
+    let run = input_runner(env, timeout);
+    move |argv| run(argv, None)
+}
+
+/// [`subprocess_runner`] for a command that may read data from its standard input.
+pub(crate) fn input_runner(
+    env: Option<Environment>,
+    timeout: Option<Timeout>,
+) -> impl Fn(&[OsString], Option<&[u8]>) -> Result<GitOutput, GitError> + Send + Sync {
+    let mut base = env.unwrap_or_else(program_environ);
     for (name, value) in [
         ("LC_ALL", "C"),
         ("GIT_TERMINAL_PROMPT", "0"),
@@ -122,12 +129,12 @@ pub fn subprocess_runner(
     ] {
         base.insert(name.into(), value.into());
     }
-    move |argv| {
+    move |argv, data| {
         subprocess::run(&Call {
             argv,
             env: &base,
             cwd: None,
-            input: Input::Null,
+            input: data.map_or(Input::Null, Input::Data),
             timeout: timeout.unwrap_or_else(timeout_seconds),
             is_the_users: false,
         })
@@ -236,8 +243,9 @@ pub(crate) fn failed(what: &str, argv: &[OsString], result: &GitOutput) -> GitRe
 
 /// Options of a read that must not run anything of the repository's own: `git
 /// status` refreshes the index opportunistically, which fires a `post-index-change` hook, and a
-/// `core.fsmonitor` program runs on a status.
-pub const QUIET_READ_OPTIONS: &[&str] = &["-c", "core.fsmonitor=false"];
+/// `core.fsmonitor` program runs on a status. The value is empty, because Git before 2.36 takes `false` for
+/// the name of a program.
+pub const QUIET_READ_OPTIONS: &[&str] = &["-c", "core.fsmonitor="];
 
 /// `git -C <root> <options> <args>`, and the refusal of a call that could not run: Python catches
 /// `OSError` and `TimeoutExpired` there, and nothing else.
@@ -331,8 +339,18 @@ fn probe_absent(
     Err(failed(args[0], &argv, &result))
 }
 
+/// The lines of `output`, ended by a line feed only: the name of a ref, a key of the configuration or a
+/// trailer can hold any other separator.
+fn lines(output: &str) -> Vec<&str> {
+    let mut lines: Vec<&str> = output.split('\n').collect();
+    if lines.last() == Some(&"") {
+        lines.pop();
+    }
+    lines
+}
+
 fn single_line(output: &str, argv_hint: &str) -> Res<String> {
-    match splitlines(output, false)[..] {
+    match lines(output)[..] {
         [line] if !line.is_empty() => Ok(line.to_owned()),
         _ => Err(refused(
             format!(
@@ -463,6 +481,27 @@ pub fn ref_commit(
         None => Ok(None),
         Some(out) => single_line(&out, &format!("git rev-parse {name}")).map(Some),
     }
+}
+
+/// Refuses when `name` exists and names an object that this repository cannot read. Nothing happens for a
+/// ref that does not exist.
+pub fn check_ref_object(
+    repo_root: &Path,
+    name: &str,
+    what: &str,
+    runner: Option<&Runner>,
+) -> Res<()> {
+    let args = ["rev-parse", "-q", "--verify", "--end-of-options", name];
+    let Some(out) = probe(repo_root, &args, runner, Mode::Quiet)? else {
+        return Ok(());
+    };
+    let oid = single_line(&out, &format!("git rev-parse {name}"))?;
+    let (argv, result) = run(repo_root, &["cat-file", "-e", &oid], runner, Mode::Quiet)?;
+    if result.status != 0 {
+        let message = format!("the commit {oid} of {what} cannot be read");
+        return Err(failure(message, &argv, Some(&result), &[]));
+    }
+    Ok(())
 }
 
 /// The commit the local tag `tag` points at (peeled), or `None`.
@@ -906,7 +945,7 @@ pub fn git_version(repo_root: &Path, runner: Option<&Runner>) -> Res<(u64, u64, 
 pub fn merge_drivers(repo_root: &Path, runner: Option<&Runner>) -> Res<Vec<String>> {
     let args = ["config", "--get-regexp", r"^merge\..*\.driver$"];
     let out = probe(repo_root, &args, runner, Mode::Read)?.unwrap_or_default();
-    let lines = splitlines(&out, false).into_iter();
+    let lines = lines(&out).into_iter();
     Ok(lines
         .filter(|line| !line.is_empty())
         .map(|line| line.split(' ').next().unwrap_or(line).to_owned())
@@ -931,7 +970,7 @@ pub fn merge_tree(
     ];
     let (argv, result) = run(repo_root, &args, runner, Mode::Read)?;
     let (out, stderr) = (text(&result.stdout), stripped(&result.stderr));
-    let lines = splitlines(&out, false);
+    let lines = lines(&out);
     let tree = lines.first().copied().unwrap_or("");
     let shaped = is_full_id(tree) && matches!(tree.len(), 40 | 64) && stderr.is_empty();
     // A conflict is exit 1 with the merged tree and the conflicted paths; an unmergeable argument
@@ -1063,7 +1102,7 @@ pub fn ls_remote_tags(
 fn peeled_listing(out: &str) -> Res<Vec<(String, String)>> {
     let mut direct: Dict<String> = Dict::new();
     let mut peeled: HashMap<&str, &str> = HashMap::new();
-    for line in splitlines(out, false) {
+    for line in lines(out) {
         match line.split_once('\t') {
             Some((oid, name)) if matches!(length(oid), 40 | 64) => match name.strip_suffix("^{}") {
                 Some(name) => {
@@ -1153,7 +1192,7 @@ pub fn commit_trailers(
     let args = ["show", "-s", format, "--end-of-options", commit];
     let out = git(repo_root, &args, runner, Mode::Read)?;
     let mut trailers = Vec::new();
-    for line in splitlines(&out, false) {
+    for line in lines(&out) {
         if line.is_empty() {
             continue;
         }
@@ -1226,7 +1265,7 @@ pub fn remote_tag_message(
         runner,
         Mode::Read,
     )?;
-    let direct: Vec<&str> = splitlines(&out, false)
+    let direct: Vec<&str> = lines(&out)
         .into_iter()
         .filter_map(|line| line.split_once('\t'))
         .filter(|(_, found)| *found == name)
@@ -1591,7 +1630,7 @@ pub const LANDING_CONFIG: &[&str] = &[
     "-c",
     "core.hooksPath=/dev/null",
     "-c",
-    "core.fsmonitor=false",
+    "core.fsmonitor=",
     "-c",
     "gc.auto=0",
     "-c",
@@ -1837,8 +1876,9 @@ pub fn diff_name_status(
 pub fn clone_refs(repo_root: &Path, runner: Option<&Runner>) -> Res<Vec<String>> {
     let args = ["for-each-ref", "--format=%(refname)"];
     let out = clone_git(repo_root, &args, runner)?;
-    let mut names: Vec<String> = splitlines(&out, false)
-        .into_iter()
+    // A name can hold what other lines end with.
+    let mut names: Vec<String> = out
+        .split('\n')
         .filter(|line| !line.is_empty())
         .map(str::to_owned)
         .collect();
@@ -1894,7 +1934,7 @@ pub fn range_commits(
     ];
     let out = clone_git(repo_root, &args, runner)?;
     let mut commits = Vec::new();
-    for line in splitlines(&out, false) {
+    for line in lines(&out) {
         if let Some((commit, parents)) = py_split_ws(line).split_first() {
             let parents = parents.iter().map(|parent| (*parent).to_owned()).collect();
             commits.push(((*commit).to_owned(), parents));
@@ -1988,31 +2028,6 @@ pub fn diff_raw(
         }
     }
     Ok(changes)
-}
-
-/// The name in `^filter\.(?P<name>.+)\.(?P<variable>[^.]+)$`, where `.` is any character but a
-/// newline.
-fn filter_name(key: &str) -> Option<&str> {
-    let (name, variable) = key.strip_prefix("filter.")?.rsplit_once('.')?;
-    (!name.is_empty() && !name.contains('\n') && !variable.is_empty()).then_some(name)
-}
-
-/// The `-c` options that switch off every filter driver the configuration that `repo_root` is read
-/// in names: each driver's `process`, `clean` and `smudge` set empty, which Git reads as no
-/// filter, and `required` false. One read, in the combined context `git status` itself uses; any
-/// failure refuses. The names are the clone's, so every one is passed as an argument, never
-/// through a shell. The Controller itself reads a clone through a [`View`], which has no driver at all.
-pub fn filter_disabling_config(repo_root: &Path, runner: Option<&Runner>) -> Res<Vec<String>> {
-    let args = ["config", "--includes", "--name-only", "--list", "-z"];
-    let out = git(repo_root, &args, runner, Mode::Quiet)?;
-    let names: BTreeSet<&str> = out.split('\0').filter_map(filter_name).collect();
-    let mut options = Vec::with_capacity(names.len() * 8);
-    for name in names {
-        for setting in ["process=", "clean=", "smudge=", "required=false"] {
-            options.extend(["-c".to_owned(), format!("filter.{name}.{setting}")]);
-        }
-    }
-    Ok(options)
 }
 
 /// `(tracked, untracked)`: how many tracked paths differ from `HEAD` (staged or in the work tree,

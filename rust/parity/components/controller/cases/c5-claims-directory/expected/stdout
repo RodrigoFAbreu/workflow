@@ -54,7 +54,7 @@ first = 9cf1e26cb1a94643ccc8636ceeb12c8721e5292c
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
 == checkpoint_claims.check ["re\u0000po", "wi-1"]
-#exception ValueError: embedded null byte
+#exception ValueError: lstat: embedded null character in path
 == checkpoint_claims.check ["none", "wi-1"]
 #refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_unreadable: the managed repository's common directory cannot be read (git rev-parse failed (exit 128): fatal: cannot change to 'none'); inspect and repair the claim path by hand, or route the role to `claude-code`","evidence":{"argv":["git","-C","none","rev-parse","--path-format=absolute","--git-common-dir"],"exit_code":128,"stderr":"fatal: cannot change to 'none'","cause":"managed_claim_unreadable"}}
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C

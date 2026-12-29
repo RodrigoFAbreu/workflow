@@ -19,10 +19,10 @@ use workflow_controller::{cli, embed_build_information};
 use workflow_platform::process::{Interrupted, Interrupts};
 
 embed_build_information!(Given {
-    version: Some("1.35.1"),
-    commit: Some("aec88d3d37630575edfa839e96d5b883fdcaa4df"),
+    version: Some("1.35.3"),
+    commit: Some("ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"),
     dirty: Some("false"),
-    release_tag: Some("v1.35.1"),
+    release_tag: Some("v1.35.3"),
 });
 
 /// Names the folder of a [`Script`].

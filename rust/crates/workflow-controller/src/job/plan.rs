@@ -23,7 +23,7 @@ use super::{
 use crate::codex_worker_sandbox::{self as sandbox, Launch, WorkerLayout};
 use crate::decision::{phase_to_wire, Decision};
 use crate::errors::{ControllerError, ErrorKind};
-use crate::gitrepo::Environment;
+use crate::gitrepo::{reaches_a_worker, Environment};
 use crate::harness;
 use crate::managed_repo::ManagedRepository;
 use crate::milestone_branch::{Gate, Outcome};
@@ -351,7 +351,8 @@ fn names<'a>(environment: impl Iterator<Item = &'a OsString>) -> Value {
 
 /// Whether a worker of Claude gets this variable of the Controller.
 fn is_kept(name: &OsString) -> bool {
-    name != "PYTHONPATH" && !name.as_encoded_bytes().contains(&b'=')
+    let bytes = name.as_encoded_bytes();
+    name != "PYTHONPATH" && !bytes.contains(&b'=') && reaches_a_worker(bytes)
 }
 
 impl StepPlan {

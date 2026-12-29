@@ -3,6 +3,7 @@
   "kind": "cli",
   "note": "Every Git command of a landing in its order, with the content of the range judged and not, with nothing to land, and none after a breach.",
   "cwd_tree": true,
+  "normalize": [{"name": "git-fsmonitor-off", "where": "stdout:re:core\\.fsmonitor="}],
   "argv": {
     "python": [
       "{PYTHON}",

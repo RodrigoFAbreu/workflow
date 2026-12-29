@@ -285,3 +285,21 @@ fn only_the_recorded_process_outside_the_group_is_killed() {
         assert_eq!(done.is_err(), escapes);
     }
 }
+
+#[test]
+fn no_process_carries_an_empty_tag() {
+    let root = workflow_core::temp::make_dir_in(Path::new("/tmp"), "wct-").unwrap();
+    std::fs::create_dir(root.join("7")).unwrap();
+    let carries = |tags: &str, tag: &str| {
+        let environ = format!("A=b\0{OWNERSHIP_VAR}={tags}\0");
+        std::fs::write(root.join("7/environ"), environ).unwrap();
+        carries_tag(&root, 7, tag)
+    };
+    let found = [
+        carries("one:two", "two"),
+        carries("", ""),
+        carries("one::two", ""),
+    ];
+    std::fs::remove_dir_all(&root).unwrap();
+    assert_eq!(found, [true, false, false]);
+}

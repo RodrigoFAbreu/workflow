@@ -908,6 +908,10 @@ def real_cases():
                 step["files"]["outside.txt"] = "CANARY\n"
                 runs.append(step)
         case(f"real-{kind}", f"The real Workflow and its generator, from a worker of the kind {kind} to the next review.", runs)
+    for kind, stage in (("plan", "plan"), ("impl", "implementation")):
+        case(f"real-{kind}-2.29.24", f"The generator of Workflow 2.29.24, one of whose scripts imports the one beside it, after a worker of "
+             f"the kind {kind}.", [real(f"{kind}: the bundle is generated, and the next review can start", kind,
+                                        ["sh", f"cd repo; python3 -B ../wf.py ../next.py {stage}"], release="2.29.24")])
     check = ["sh", "cd repo; python3 -B ../wf.py ../next.py implementation"]
     case("real-self", "The real Workflow and its generator, from a self-review by Codex to the next review.", [
         real("the bundle is generated, and the next review can start", "self", check),

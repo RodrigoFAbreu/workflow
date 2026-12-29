@@ -15,8 +15,8 @@ def fits(rule, program, argv):
 def subcommand(argv):
     """The Git command among the arguments, as in `gitops_wrappers.py`."""
     rest = list(argv)
-    while len(rest) > 1 and rest[0] in ("-C", "-c"):
-        rest = rest[2:]
+    while rest[:1] == ["--no-optional-locks"] or len(rest) > 1 and rest[0] in ("-C", "-c"):
+        rest = rest[1 if rest[0] == "--no-optional-locks" else 2:]
     return rest[0] if rest else ""
 
 

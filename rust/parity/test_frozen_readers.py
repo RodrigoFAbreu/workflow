@@ -277,6 +277,13 @@ ALLOWED = {
 #: Files of a target repository that these tests make in a temporary directory; `real_scripts` in
 #: `protocol.rs` fills one from the frozen tree.
 _TARGET_REPO_LINES = {
+    'crates/workflow-controller/tests/cli_search.rs': (
+        'last["sh"] = json!(format!("{change} repo/scripts/workflow_protocol.py"));',
+    ),
+    'crates/workflow-controller/tests/cli_step.rs': (
+        'let script = "scripts/workflow_protocol.py";',
+        'json!("! ls rt/jobs/*.json >&2 || rm -f repo/scripts/workflow_protocol.py");',
+    ),
     'crates/workflow-controller/tests/codex_carry.rs': (
         'for name in ["scripts/a.py", "scripts/b.py", NATIVE_EXECUTABLE_KEY] {',
     ),
@@ -324,6 +331,9 @@ _TARGET_REPO_LINES = {
         'let scripts = json!(target.root.join("scripts"));',
         'target.write("scripts/mod.py", "X = 1");',
         'assert!(!target.root.join("scripts/__pycache__").exists());',
+        '"scripts/start.py",',
+        'json!({ "module_dir": root.join("scripts") }),',
+        'target.write("scripts/beside.py", "VALUE = \'found\'");',
     ),
 }
 ALLOWED.update(((path, line), _PATH_DATA) for path, lines in _TARGET_REPO_LINES.items() for line in lines)

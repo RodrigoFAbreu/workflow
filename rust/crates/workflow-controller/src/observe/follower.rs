@@ -14,6 +14,7 @@ use workflow_core::pyfmt::{
 
 use crate::{
     job::{self, JobError, Result},
+    runtime::plain_name,
     value::{dict_from_pairs, Value},
     worker,
 };
@@ -132,14 +133,21 @@ impl<'a> Follower<'a> {
         )
     }
 
+    /// Follows a run, unless its ID is a path.
     pub(super) fn add_run(&mut self, run_id: &str) {
+        if !plain_name(run_id) {
+            return;
+        }
         let folder = self.folder("runs", run_id);
         self.logs
             .push(Log::new(Source::Run, None, &folder, "events.jsonl"));
     }
 
-    /// Follows a job too, unless it is followed already.
+    /// Follows a job too, unless it is followed already or its ID is a path.
     pub(super) fn add_job(&mut self, job_id: &str) {
+        if !plain_name(job_id) {
+            return;
+        }
         if self
             .logs
             .iter()

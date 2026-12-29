@@ -224,8 +224,8 @@ fn make_gate(
 }
 
 /// `fields`, the end of a job, ended at the gate instead. The Workflow's answer stays in `protocol`. `None`
-/// when no gate can be made, also because the state of the target cannot be read: the caller then keeps
-/// the end that it has.
+/// when no gate can be made, also because the state of the target cannot be read: the caller then ends the
+/// job as failed.
 pub(super) fn gate_fields(
     fields: &Fields,
     record: &Value,
@@ -256,6 +256,7 @@ pub(super) fn gate_fields(
     let mut ended = fields.clone();
     ended.retain(|(key, _)| key != "reconciliation_evidence");
     set(&mut ended, "status", string(STATUS_GATE_BLOCKED));
+    set(&mut ended, "transition_verified", Value::Bool(false));
     let pending = gate.gate.as_ref().map_or(Value::None, human_gate_dict);
     set(&mut ended, "human_gate_pending", pending);
     set(&mut ended, "reconciliation_evidence", evidence);

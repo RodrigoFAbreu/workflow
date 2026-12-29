@@ -154,27 +154,46 @@ pub(crate) fn run_git_with(
     args: &[&str],
     input: Option<&str>,
 ) -> Result<GitText, GitError> {
-    let root = path_text(root);
-    let argv = ["git", "-C", &root].into_iter().chain(args.iter().copied());
-    let call = SubprocessCall {
-        argv: argv.map(ToOwned::to_owned).collect(),
-        cwd: None,
-        env: GitEnv::Inherit,
-        input: input.map(|text| text.as_bytes().to_vec()),
-        text: true,
-        check: false,
-        timeout: None,
-    };
+    let input = input.map(|text| text.as_bytes().to_vec());
+    let done = subprocess_run(runner, &call_of(root, args, input, true))?;
     let text = |captured| match captured {
         Captured::Text(text) => text,
         Captured::Bytes(_) => unreachable!("text mode"),
     };
-    let done = subprocess_run(runner, &call)?;
     Ok(GitText {
         returncode: done.returncode,
         stdout: text(done.stdout),
         stderr: text(done.stderr),
     })
+}
+
+/// [`run_git_with`] without the text mode, which would end a line at a carriage return too: the exit
+/// status and the standard output.
+pub(crate) fn run_git_bytes(
+    runner: &dyn GitRunner,
+    root: &Path,
+    args: &[&str],
+    input: Option<Vec<u8>>,
+) -> Result<(i64, Vec<u8>), GitError> {
+    let done = subprocess_run(runner, &call_of(root, args, input, false))?;
+    match done.stdout {
+        Captured::Bytes(stdout) => Ok((done.returncode.into(), stdout)),
+        Captured::Text(_) => unreachable!("not text mode"),
+    }
+}
+
+fn call_of(root: &Path, args: &[&str], input: Option<Vec<u8>>, text: bool) -> SubprocessCall {
+    let root = path_text(root);
+    let argv = ["git", "-C", &root].into_iter().chain(args.iter().copied());
+    SubprocessCall {
+        argv: argv.map(ToOwned::to_owned).collect(),
+        cwd: None,
+        env: GitEnv::Inherit,
+        input,
+        text,
+        check: false,
+        timeout: None,
+    }
 }
 
 /// Git without the caller's `GIT_*` variables: `GIT_DIR` would point it at another repository.
@@ -253,7 +272,8 @@ pub fn tag_version(root: &Path, rev: &str) -> Result<String> {
         )));
     }
     let mut highest: Option<(Vec<String>, &str)> = None;
-    for name in splitlines(&listed.stdout, false) {
+    // A tag name can hold every other separator.
+    for name in listed.stdout.split('\n') {
         let Some(version) = name.strip_prefix('v').filter(|v| is_semver(v)) else {
             continue;
         };

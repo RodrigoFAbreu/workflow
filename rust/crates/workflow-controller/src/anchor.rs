@@ -28,7 +28,6 @@ use std::time::{Duration, Instant};
 
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::conv::{py_int_from_str, PyInt};
-use workflow_core::pyfmt::os::{read_text, ReadTextFail};
 use workflow_core::pyfmt::py_split_ws;
 use workflow_core::sys_access::{self, user_id, PollFd};
 
@@ -86,20 +85,13 @@ pub fn read_cmdline(proc_root: &Path, pid: &str) -> Vec<String> {
 }
 
 /// The state and start ticks of a process; `None` when it is gone, cannot be read or its line does
-/// not parse. A line that is not UTF-8 is an exception.
-fn stat(proc_root: &Path, pid: &str) -> Result<Option<(String, PyInt)>, WorkflowError> {
-    let text = match read_text(&proc_root.join(pid).join("stat")) {
-        Ok(text) => text,
-        Err(ReadTextFail::Os(_)) => return Ok(None),
-        Err(ReadTextFail::Decode(e)) => {
-            return Err(WorkflowError::builtin("UnicodeDecodeError", e.to_string()))
-        }
-    };
+/// not parse. The name in it may be any bytes.
+fn stat(proc_root: &Path, pid: &str) -> Option<(String, PyInt)> {
+    let line = std::fs::read(proc_root.join(pid).join("stat")).ok()?;
+    let text = String::from_utf8_lossy(&line);
     let fields = py_split_ws(text.rsplit_once(')').map_or(&*text, |(_, rest)| rest));
-    Ok(fields.first().and_then(|state| {
-        let start_ticks = py_int_from_str(fields.get(19)?).ok()?;
-        Some(((*state).to_owned(), start_ticks))
-    }))
+    let start_ticks = py_int_from_str(fields.get(19)?).ok()?;
+    Some((fields[0].to_owned(), start_ticks))
 }
 
 /// Whether the recorded worker no longer runs. A zombie is gone, and so is what `/proc` does not
@@ -113,25 +105,29 @@ pub fn worker_gone(
     numbers_own: bool,
     pid: &PyInt,
     start_ticks: Option<&PyInt>,
-) -> Result<bool, WorkflowError> {
+) -> bool {
     if !numbers_own {
-        return Ok(c_int(pid).is_ok_and(|pid| matches!(sys_access::group_exists(pid), Ok(false))));
+        return c_int(pid).is_ok_and(|pid| matches!(sys_access::group_exists(pid), Ok(false)));
     }
-    Ok(match stat(proc_root, &int_text(pid))? {
+    match stat(proc_root, &int_text(pid)) {
         Some((state, found)) if !has_ended(&state) => start_ticks.is_some_and(|t| *t != found),
         _ => true,
-    })
+    }
 }
 
 /// Whether a running process of this user carries `tag` in its [`OWNERSHIP_VAR`], recognised
 /// daemons and this process aside. One whose environment cannot be read does not count; when
 /// `/proc` cannot be listed the answer is yes, so that nothing ends on a missing answer. Without
-/// `numbers_own` our own number is somebody else's there and is looked at like the others.
+/// `numbers_own` our own number is somebody else's there and is looked at like the others. An empty tag is
+/// the tag of no job.
 pub fn tagged_process_alive(
     proc_root: &Path,
     numbers_own: bool,
     tag: &OsStr,
 ) -> Result<bool, WorkflowError> {
+    if tag.is_empty() {
+        return Ok(false);
+    }
     let Ok(ids) = list_ids(proc_root) else {
         return Ok(true);
     };
@@ -154,7 +150,7 @@ pub fn tagged_process_alive(
                 .is_some_and(|tags| tags.split(|b| *b == b':').any(|t| t == tag.as_bytes()))
         });
         if tagged
-            && stat(proc_root, &id)?.is_some_and(|(state, _)| !has_ended(&state))
+            && stat(proc_root, &id).is_some_and(|(state, _)| !has_ended(&state))
             && daemon_pattern(&read_cmdline(proc_root, &id)).is_none()
         {
             return Ok(true);
@@ -186,7 +182,7 @@ pub fn orphaned(
     tag: &OsStr,
     supervisor_lock: &Path,
 ) -> Result<bool, WorkflowError> {
-    Ok(worker_gone(proc_root, numbers_own, pid, start_ticks)?
+    Ok(worker_gone(proc_root, numbers_own, pid, start_ticks)
         && !tagged_process_alive(proc_root, numbers_own, tag)?
         && !supervisor_attached(supervisor_lock))
 }

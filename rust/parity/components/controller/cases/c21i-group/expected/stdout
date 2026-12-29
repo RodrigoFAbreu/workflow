@@ -46,7 +46,7 @@ ok ""
 == ["reconcile", {"ctrl_c": true, "scan": [[], false]}]
 refused class "LifecycleWorkerUnverifiableError"
 refused code "LIFECYCLE_WORKER_UNVERIFIABLE"
-refused message "job job1's Codex review processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone"
+refused message "job job1's Codex review processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone"
 refused evidence job_id "job1"
 == ["sh", "python3 show.py brief"]
 ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"

@@ -9,8 +9,8 @@ use workflow_platform::process::{Interrupted, Interrupts};
 
 use super::range::{check_clone, check_managed, check_range};
 use super::{
-    or_none, refused, runner, string, strings, unverified, Cause, Refusal, Result, Runners, Steps,
-    Stop, Surface,
+    or_none, ref_left, refused, runner, string, strings, unverified, Cause, Refusal, Result,
+    Runners, Steps, Stop, Surface,
 };
 use crate::codex_worker_sandbox::WorkerLayout;
 use crate::codex_worker_tree::Prepared;
@@ -177,7 +177,7 @@ pub fn land_with(
         moved: false,
         dirty: Vec::new(),
         message: String::new(),
-        left_ref: is_left.then(|| format!("{LANDING_REF_PREFIX}{}", request.job_id)),
+        left_ref: None,
     };
     match ended {
         Ok(outcome) => {
@@ -199,6 +199,10 @@ pub fn land_with(
     }
     if landing.moved {
         landing.commits = progress.commits;
+    }
+    if is_left {
+        let (name, message) = ref_left(&landing.message, request.job_id);
+        (landing.left_ref, landing.message) = (Some(name), message);
     }
     Ok(landing)
 }

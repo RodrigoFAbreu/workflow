@@ -150,6 +150,17 @@ impl World {
         )
     }
 
+    /// Lets the request of [`World::hung`] end and waits for its line. The sender writes that after the
+    /// answer, and would make the folder anew when it is removed before.
+    fn let_go(&self, release: Sender<()>) {
+        drop(release);
+        let started = Instant::now();
+        while self.lines(None).is_empty() {
+            assert!(started.elapsed() < Duration::from_secs(20), "no line");
+            std::thread::sleep(Duration::from_millis(5));
+        }
+    }
+
     fn lines(&self, run_id: Option<&str>) -> Vec<Value> {
         let folder = run_id.map_or(self.root.0.clone(), |id| self.root.0.join("runs").join(id));
         let text = std::fs::read_to_string(folder.join(NOTIFICATIONS_LOG)).unwrap_or_default();
@@ -598,7 +609,7 @@ fn a_full_queue_drops_the_new_event_with_one_line() {
 fn a_flush_ends_at_its_deadline_and_writes_no_line() {
     let world = World::new();
     let started = Instant::now();
-    let (notifier, _release) = world.hung(move || started.elapsed().as_secs_f64());
+    let (notifier, release) = world.hung(move || started.elapsed().as_secs_f64());
     notifier.emit(event("hung"), None, false);
     assert!(!notifier.flush(Some(0.1), false, &Interrupts::never()));
     assert!(started.elapsed() >= Duration::from_millis(100));
@@ -606,6 +617,7 @@ fn a_flush_ends_at_its_deadline_and_writes_no_line() {
     assert!(!notifier.flush(Some(3600.0), false, &Interrupts::never()));
     assert!(world.lines(None).is_empty());
     assert_eq!(notifier.counts(), [("pending", 1)]);
+    world.let_go(release);
 }
 
 #[test]
@@ -615,13 +627,14 @@ fn an_interrupt_in_one_flush_bounds_the_later_ones() {
     let counted = Arc::clone(&looks);
     // Each look at the clock is half a second later.
     let clock = move || f64::from(counted.fetch_add(1, Ordering::Relaxed)) * 0.5;
-    let (notifier, _release) = world.hung(clock);
+    let (notifier, release) = world.hung(clock);
     notifier.emit(event("hung"), None, false);
     assert!(!notifier.flush(None, false, &Interrupts::at_checks(&[2])));
     let before = looks.load(Ordering::Relaxed);
     assert!(!notifier.flush(None, false, &Interrupts::never()));
     // Two seconds of looks, not the 30 that are left.
     assert_eq!(looks.load(Ordering::Relaxed) - before, 5);
+    world.let_go(release);
 }
 
 #[test]
@@ -876,6 +889,26 @@ fn the_kill_switch_and_the_warning_about_an_open_key_file() {
 
     assert_eq!(redact_url("https://user:pw@host/x"), "https://host/x");
     assert_eq!(redact_url("http://host:80/x"), "http://host:80/x");
+    for (url, shown) in [
+        ("HTTPS://user:pw@host/x", "HTTPS://host/x"),
+        ("https://user:p@w@host/x", "https://host/x"),
+        ("https://user:pw@host", "https://host"),
+        ("https://user:pw@host?a=1", "https://host?a=1"),
+        ("https://é/x", "https://é/x"),
+    ] {
+        assert_eq!(redact_url(url), shown);
+    }
+    let not_shown = "(not shown: it has an @ outside the user part)";
+    for url in [
+        "https://user:p/w@host/x",
+        "https://user:p?w@host/x",
+        "https://user:p#w@host/x",
+        "ftp://user:pw@host/x",
+        "user:pw@host/x",
+        "https://host/x@y",
+    ] {
+        assert_eq!(redact_url(url), not_shown, "{url}");
+    }
 }
 
 // ---------------------------------------------------------------------------

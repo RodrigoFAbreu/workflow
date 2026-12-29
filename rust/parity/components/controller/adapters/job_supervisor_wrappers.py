@@ -39,6 +39,7 @@ time.sleep(float(sys.argv[2]))
 def call(name, given, interrupt_at=None):
     from unittest import mock
 
+    import worker_script
     from controller import job, lock, worker
 
     if name == "probe":
@@ -46,7 +47,8 @@ def call(name, given, interrupt_at=None):
     if name == "judge":
         shown = given["answer"], tuple(given["holders"])
         with mock.patch.object(lock, "probe_file_lock", lambda path: shown), \
-                mock.patch.object(worker, "_proc_root", lambda: Path(given["proc"])):
+                mock.patch.object(worker, "_proc_root", lambda: Path(given["proc"])), \
+                worker_script.own_namespace(given["proc"]):
             return [job.supervisor_probe(Path("/runtime"), record) for record in given["records"]]
     if name == "lock":
         def look():

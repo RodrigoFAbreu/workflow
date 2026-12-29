@@ -1,0 +1,32 @@
+== ["sh", "sh new.sh; mkdir -p a:b; rm -rf a:b/repo; mv repo a:b/repo"]
+ok ""
+== ["run", {"root": "<ROOT>/a:b/repo", "stage": "plan"}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "generator_failed: the review bundle generator was not run: the repository's path <ROOT>/a:b/repo holds a ':', which separates the folders of PYTHONPATH; move the repository to a path without it"
+ended refused evidence reason "query_root_unusable"
+ended refused evidence stdout_tail ""
+ended refused evidence stderr_tail ""
+ended refused evidence cause "generator_failed"
+ended refused evidence detail "the review bundle generator was not run: the repository's path <ROOT>/a:b/repo holds a ':', which separates the folders of PYTHONPATH; move the repository to a path without it"
+event "checked"
+event "started"
+== ["sh", "cd a:b/repo; ls -A .ai-review; git status --porcelain"]
+ok "keep"
+ok "wi-1"
+ok ""
+== ["run", {"root": "<ROOT>/a:b/repo", "stage": "implementation"}]
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "generator_failed: the review bundle generator was not run: the repository's path <ROOT>/a:b/repo holds a ':', which separates the folders of PYTHONPATH; move the repository to a path without it"
+ended refused evidence reason "query_root_unusable"
+ended refused evidence stdout_tail ""
+ended refused evidence stderr_tail ""
+ended refused evidence cause "generator_failed"
+ended refused evidence detail "the review bundle generator was not run: the repository's path <ROOT>/a:b/repo holds a ':', which separates the folders of PYTHONPATH; move the repository to a path without it"
+event "checked"
+event "started"
+== ["sh", "cd a:b/repo; ls -A .ai-review; git status --porcelain"]
+ok "keep"
+ok "wi-1"
+ok ""

@@ -11,6 +11,7 @@ use workflow_controller::evidence::{
     committed_work_item, uncommitted_implementation_state, RecordRole, Trailers,
     MILESTONE_IMPLEMENT_PHASES, STATE_REL_PATH,
 };
+use workflow_controller::gitrepo;
 use workflow_controller::value::{loads, Value};
 
 use target_repo::Target;
@@ -224,6 +225,51 @@ mod bundle_generation_record_role_test {
         assert_eq!(bundle_generation_record_role(found.as_ref(), "wi-2"), None);
         assert_eq!(read("HEAD^"), Some(Trailers::new()));
         assert_eq!(read("no-such-rev"), None);
+    }
+
+    /// Only a line feed ends a line of what Git writes.
+    #[test]
+    fn a_separator_in_a_trailer_is_a_part_of_its_value() {
+        let target = Target::new();
+        for separator in ["\u{2028}", "\u{85}", "\x0b", "\x0c", "\x1c", "\r"] {
+            let value = format!("wi-1{separator}{}: wi-1/1", RECORD.0);
+            let message = format!("Subject\n\n{}: {value}\n", ITEM.0);
+            let commit = ["commit", "-q", "--allow-empty", "--cleanup=verbatim", "-m"];
+            target.git(&[&commit[..], &[&message]].concat());
+            let expected = Trailers::from([(ITEM.0.to_owned(), value.clone())]);
+            let found = commit_trailers(&target.root, "HEAD").unwrap();
+            assert_eq!(found, Some(expected), "{separator:?}");
+            let found = gitrepo::commit_trailers(&target.root, "HEAD", None).unwrap();
+            assert_eq!(found, [(ITEM.0.to_owned(), value)], "{separator:?}");
+        }
+        let message = format!(
+            "Subject\r\n\r\n{}: {}\r\n{}: {}\r\n",
+            RECORD.0, RECORD.1, ITEM.0, ITEM.1
+        );
+        target.git(&[
+            "commit",
+            "-q",
+            "--allow-empty",
+            "--cleanup=verbatim",
+            "-m",
+            &message,
+        ]);
+        let expected = [RECORD, ITEM].map(|(key, value)| (key.to_owned(), value.to_owned()));
+        let found = commit_trailers(&target.root, "HEAD").unwrap();
+        assert_eq!(found, Some(Trailers::from(expected)));
+    }
+
+    #[test]
+    fn a_separator_in_the_name_of_a_tag_starts_no_other_name() {
+        let target = Target::new();
+        target.git(&["tag", "v1.0.0"]);
+        for separator in ["\u{2028}", "\u{2029}", "\u{85}"] {
+            target.git(&["tag", &format!("other{separator}v9.9.9")]);
+        }
+        let found = workflow_controller::version::tag_version(&target.root, "HEAD");
+        assert_eq!(found.unwrap(), "1.0.0");
+        let tags = gitrepo::ls_remote_tags(&target.root, ".", None).unwrap();
+        assert_eq!(tags.len(), 4);
     }
 }
 

@@ -69,10 +69,11 @@ impl Repository<'_> {
     }
 
     /// The commits of a range, along first parents and newest first; none when Git cannot say.
+    /// `more` are options; the range, which may come from a record, is never one.
     fn commits(&self, more: &[&str], range: &str) -> Result<Vec<String>> {
         let mut args = vec!["log", "--first-parent", "--format=%H"];
         args.extend(more);
-        args.push(range);
+        args.extend(["--end-of-options", range, "--"]);
         let listed = self.git(&args)?;
         Ok(match listed.returncode {
             0 => words(&listed.stdout),
@@ -88,10 +89,11 @@ impl Repository<'_> {
         self.read(|root| evidence::commit_trailers(root, commit))
     }
 
-    /// The work item's generation record that was the current one at a commit.
+    /// The work item's generation record that was the current one at a commit. The text is searched as it
+    /// is written, whatever `grep.patternType` says.
     fn record_at(&self, work_item_id: &str, commit: &str) -> Result<Option<String>> {
         let named = format!("Workflow-Bundle-Generation-Record: {work_item_id}/");
-        for commit in self.commits(&["--grep", &named], commit)? {
+        for commit in self.commits(&["--fixed-strings", "--grep", &named], commit)? {
             let trailers = self.trailers(&commit)?;
             if evidence::bundle_generation_record_role(trailers.as_ref(), work_item_id).is_some() {
                 return Ok(Some(commit));
@@ -267,4 +269,68 @@ fn is_raised(before: Option<&Value>, after: Option<&Value>) -> bool {
     let before = integer(before).unwrap_or_else(|| Num::from(0));
     let is_above = |after: Num| after.compare(&before) == Some(std::cmp::Ordering::Greater);
     integer(after).is_some_and(is_above)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A repository with a commit for each of these messages.
+    fn with_repository(settings: &[&str], messages: &[String], look: impl FnOnce(Repository)) {
+        let name = format!("wc-c45-records-{}", std::process::id());
+        let root = std::env::temp_dir().join(name);
+        std::fs::create_dir_all(&root).unwrap();
+        let git = |args: &[&str]| {
+            let who = [
+                "-c",
+                "user.name=t",
+                "-c",
+                "user.email=t@t",
+                "-c",
+                "commit.gpgSign=false",
+            ];
+            let done = evidence::run_git(&root, &[&who[..], args].concat(), None).unwrap();
+            assert_eq!(done.returncode, 0, "{}", done.stderr);
+        };
+        git(&["init", "-q"]);
+        git(&[&["config"][..], settings].concat());
+        for message in messages {
+            git(&[
+                "commit",
+                "-q",
+                "--allow-empty",
+                "--no-verify",
+                "-m",
+                message,
+            ]);
+        }
+        look(Repository {
+            root: &root,
+            interrupts: &Interrupts::never(),
+        });
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    fn message(id: &str) -> String {
+        format!("record\n\nWorkflow-Bundle-Generation-Record: {id}/1\nWorkflow-Work-Item: {id}")
+    }
+
+    #[test]
+    fn a_record_is_searched_by_its_exact_text_and_a_revision_is_no_option() {
+        let ids = ["a[b", "a*b", "a+b", "a.b", "wi-1"];
+        let messages: Vec<String> = ids.map(message).to_vec();
+        for kind in ["default", "extended", "perl"] {
+            with_repository(&["grep.patternType", kind], &messages, |repository| {
+                let commits = repository.commits(&[], "HEAD").unwrap();
+                for (id, commit) in ids.iter().zip(commits.iter().rev()) {
+                    let found = repository.record_at(id, "HEAD").unwrap();
+                    assert_eq!(found.as_ref(), Some(commit), "{kind} {id}");
+                }
+                let written = repository.root.join("written");
+                let option = format!("--output={}", written.display());
+                assert!(repository.commits(&[], &option).unwrap().is_empty());
+                assert!(!written.exists());
+            });
+        }
+    }
 }

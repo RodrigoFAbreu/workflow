@@ -17,7 +17,7 @@
   {"note": "a planned job that starts a work item", "records": {"a": {"base": "planned", "set": {"work_item_id": null, "selected_action.command": "/milestone-start x", "pre_state.phase": "__NO_PHASE__", "pre_state.governing_workflow_version": null, "pre_state.pre_work_item_keys": [], "observed_phase_before": "__NO_PHASE__", "expected_transition": {"from": "__NO_PHASE__", "to_any_of": []}}}}},
   {"note": "a job of a Controller that named no runtime", "records": {"a": {"base": "launched", "set": {"controller_runtime": {"absent": true}}}}},
   {"note": "a script that is not the Workflow's was edited", "records": {"a": {"base": "launched"}}, "files": {"repo/scripts/other.py": "new\n"}},
-  {"note": "a script of the Workflow was edited", "records": {"a": {"base": "launched"}}, "sh": "echo '#' >> repo/scripts/workflow_protocol.py"},
+  {"note": "a script of the Workflow was edited", "records": {"a": {"base": "launched"}}, "sh": "echo '#' >> repo/scripts/workflow_protocol.py\npython3 -c 'import hashlib, json, pathlib\nroot, name = pathlib.Path(\"repo\"), \"scripts/workflow_protocol.py\"\npath = root / \".workflow-manager/installation.json\"\nrecord = json.loads(path.read_text())\nrecord[\"managed\"][name][\"sha256\"] = hashlib.sha256((root / name).read_bytes()).hexdigest()\npath.write_text(json.dumps(record))'"},
   {"note": "an ordinary end after one that was interrupted", "given": {"calls": [["resume"], ["sh", "sed -i s/launched-later/a/ rt/jobs/b.json; ls rt/jobs"], ["resume"]]}, "records": {"a": {"base": "launched"}}, "flow": {"reconcile": [{"result": {"class": "no_progress", "to": {"phase": "PLANNING", "state_identity": "sha256:aa"}}}]}}
  ]
 }

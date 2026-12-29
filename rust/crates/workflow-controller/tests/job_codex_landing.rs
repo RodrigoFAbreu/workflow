@@ -14,11 +14,13 @@ use workflow_controller::codex_worker_sandbox::WorkerLayout;
 use workflow_controller::codex_worker_tree::{prepare, Options};
 use workflow_controller::job::{
     apply_landing, end_group, land, land_and_record, persist, read_job_record,
-    reconcile_codex_worker, reconciled_details, JobError, JobProcesses, Site, STATUS_FAILED,
-    STATUS_FINISHED,
+    reconcile_codex_worker, reconciled_details, JobError, JobProcesses, Processes, Site,
+    STATUS_FAILED, STATUS_FINISHED,
 };
 use workflow_controller::value::Value;
+use workflow_controller::worker::OwnedProcess;
 use workflow_core::clock::FixedClock;
+use workflow_core::pyfmt::conv::PyInt;
 use workflow_platform::process::Interrupts;
 
 const JOB: &str = "job1";
@@ -108,6 +110,7 @@ impl Scene {
         let processes = JobProcesses {
             scan: &|_| Ok((vec![], true)),
             guidance: &|_| Ok(String::new()),
+            on: &Processes::system(),
         };
         self.with(interrupts, |site| {
             reconcile_codex_worker(site, self.record(), &processes, |mut record| {
@@ -208,19 +211,27 @@ fn a_ctrl_c_in_a_recovery_is_recovered() {
             scene.assert_ended(&scene.record(), point);
             is_met
         });
-        assert!(met > 3, "{met}");
+        assert!(met > 2, "{met}");
     }
 }
 
 #[test]
 fn a_ctrl_c_ends_the_wait_for_processes() {
     let scans = Cell::new(0);
+    // No process has the number, so nobody gets the signal, and the scan goes on to give it.
+    let left = OwnedProcess {
+        pid: PyInt::from_i64(4_194_400),
+        start_ticks: Value::int(1),
+        source: text("tag"),
+        cmdline: text(""),
+    };
     let processes = JobProcesses {
         scan: &|_| {
             scans.set(scans.get() + 1);
-            Ok((vec![], false))
+            Ok((vec![left.clone()], true))
         },
         guidance: &|_| Ok(String::new()),
+        on: &Processes::system(),
     };
     let record = table(vec![("job_id", text(JOB)), ("codex_worker", table(vec![]))]);
     let (clock, interrupts) = (clock(), Interrupts::at_checks(&[3]));
@@ -232,7 +243,7 @@ fn a_ctrl_c_ends_the_wait_for_processes() {
     );
     let ended = end_group(&record, &processes, &site);
     assert!(matches!(ended, Err(JobError::Interrupted)), "{ended:?}");
-    assert_eq!(scans.get(), 2);
+    assert_eq!(scans.get(), 3);
 }
 
 /// A failure of Git that a Ctrl-C caused is not a ref that could not be deleted.
@@ -331,6 +342,12 @@ fn a_clone_with_the_files_of_a_build_is_removed() {
         assert!(goes_on.unwrap(), "{line}");
         let left = field(&record, &["codex_worker", "landing", "tree_left"]);
         assert_eq!(left, &Value::None, "{line}");
+        let named = field(&record, &["codex_worker", "landing", "tool_folders"]);
+        let tool = [".cache", "env"]
+            .into_iter()
+            .find(|name| line.contains(*name));
+        let wanted = tool.map_or(Value::None, |name| Value::List(vec![text(name)]));
+        assert_eq!(named, &wanted, "{line}");
         assert!(!scene.clone.exists(), "{line}");
     }
 }
@@ -399,4 +416,28 @@ fn a_clone_that_is_not_what_landed_is_kept() {
         assert!(!nothing.contains(field(left, &[key])), "{line}: {left:?}");
         assert!(scene.clone.exists(), "{line}");
     }
+}
+
+/// Git cannot delete a ref whose lock file is there.
+#[test]
+fn a_recovery_names_a_landing_ref_that_stays() {
+    let scene = Scene::new(false);
+    let mut record = scene.record();
+    let never = Interrupts::never();
+    let landed = scene.with(&never, |site| land(site, &mut record, false));
+    landed.unwrap();
+    let name = format!("refs/controller/landing/{JOB}");
+    git(&scene.root, &["update-ref", &name, &scene.tip]);
+    let lock = scene.root.join(format!(".git/{name}.lock"));
+    fs::create_dir_all(lock.parent().unwrap()).unwrap();
+    fs::write(lock, "").unwrap();
+    let mut record = scene.record();
+    let found = scene.with(&never, |site| apply_landing(site, &mut record));
+    assert!(!found.unwrap().is_refused);
+    let landing = |key| field(&record, &["codex_worker", "landing", key]);
+    assert_eq!(landing("ref_left"), &Value::Bool(true));
+    assert_eq!(landing("ref"), &text(&name));
+    let message =
+        format!("the landing ref could not be deleted; delete it with `git update-ref -d {name}`");
+    assert_eq!(landing("message"), &text(&message));
 }

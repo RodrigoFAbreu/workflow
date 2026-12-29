@@ -1,0 +1,522 @@
+{
+ "env": {
+  "PATH": "$root/bin:/usr/bin:/bin"
+ },
+ "files": [
+  {
+   "fake": "unshare"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "git init -q -b main repo; cd repo; echo hello > a.txt; mkdir -p docs; printf '## Functional review checklist\\n\\n**A. one.** x\\n' > docs/ACTIVE_MILESTONE.md; git add -A; git commit -q -m one; mkdir ../rt"
+  ],
+  [
+   "capture_candidate",
+   "c",
+   "$root/repo",
+   "HEAD",
+   "main"
+  ],
+  [
+   "host_script",
+   [
+    "P=1",
+    "Q=2"
+   ],
+   "test $P = 1",
+   "n"
+  ],
+  [
+   "host_script",
+   [],
+   "",
+   ""
+  ],
+  [
+   "host_rerun",
+   "c",
+   {
+    "flows": [
+     [
+      "flow-1",
+      "1",
+      "Do.\n\n```host-rerun\ncat; echo end; test -z \"$(cat)\"\n```"
+     ]
+    ],
+    "entries": [
+     {
+      "flow_id": "flow-1",
+      "status": "failed",
+      "summary": "said",
+      "reason": "environment",
+      "log_path": "/l/1",
+      "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "setup": [],
+    "runtime_root": "$root/rt",
+    "job_id": "s0",
+    "timeout_seconds": 600,
+    "runs": [
+     {
+      "exit": 0
+     },
+     {
+      "shell": true
+     }
+    ],
+    "snapshots": [
+     {
+      "head": "h",
+      "status": "",
+      "refs": "r",
+      "config": "c",
+      "feedback": null,
+      "state_identity": null,
+      "files": {
+       "a.txt": [
+        1,
+        "d1"
+       ]
+      }
+     }
+    ],
+    "clock": [
+     0
+    ],
+    "nonces": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddd"
+    ]
+   }
+  ],
+  [
+   "host_rerun",
+   "c",
+   {
+    "flows": [
+     [
+      "flow-1",
+      "1",
+      "Do.\n\n```host-rerun\nset | grep -c '^__ft2n' ; env | grep -c __ft\n```"
+     ]
+    ],
+    "entries": [
+     {
+      "flow_id": "flow-1",
+      "status": "failed",
+      "summary": "said",
+      "reason": "environment",
+      "log_path": "/l/1",
+      "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "setup": [],
+    "runtime_root": "$root/rt",
+    "job_id": "s1",
+    "timeout_seconds": 600,
+    "runs": [
+     {
+      "exit": 0
+     },
+     {
+      "shell": true
+     }
+    ],
+    "snapshots": [
+     {
+      "head": "h",
+      "status": "",
+      "refs": "r",
+      "config": "c",
+      "feedback": null,
+      "state_identity": null,
+      "files": {
+       "a.txt": [
+        1,
+        "d1"
+       ]
+      }
+     }
+    ],
+    "clock": [
+     0
+    ],
+    "nonces": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddd"
+    ]
+   }
+  ],
+  [
+   "host_rerun",
+   "c",
+   {
+    "flows": [
+     [
+      "flow-1",
+      "1",
+      "Do.\n\n```host-rerun\necho \"[$__ft2n]\"; false\n```"
+     ]
+    ],
+    "entries": [
+     {
+      "flow_id": "flow-1",
+      "status": "failed",
+      "summary": "said",
+      "reason": "environment",
+      "log_path": "/l/1",
+      "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "setup": [],
+    "runtime_root": "$root/rt",
+    "job_id": "s2",
+    "timeout_seconds": 600,
+    "runs": [
+     {
+      "exit": 0
+     },
+     {
+      "shell": true
+     }
+    ],
+    "snapshots": [
+     {
+      "head": "h",
+      "status": "",
+      "refs": "r",
+      "config": "c",
+      "feedback": null,
+      "state_identity": null,
+      "files": {
+       "a.txt": [
+        1,
+        "d1"
+       ]
+      }
+     }
+    ],
+    "clock": [
+     0
+    ],
+    "nonces": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddd"
+    ]
+   }
+  ],
+  [
+   "host_rerun",
+   "c",
+   {
+    "flows": [
+     [
+      "flow-1",
+      "1",
+      "Do.\n\n```host-rerun\ntr '\\0' ' ' < /proc/$PPID/cmdline | grep -c aaaaaaaa; true\n```"
+     ]
+    ],
+    "entries": [
+     {
+      "flow_id": "flow-1",
+      "status": "failed",
+      "summary": "said",
+      "reason": "environment",
+      "log_path": "/l/1",
+      "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "setup": [],
+    "runtime_root": "$root/rt",
+    "job_id": "s3",
+    "timeout_seconds": 600,
+    "runs": [
+     {
+      "exit": 0
+     },
+     {
+      "shell": true
+     }
+    ],
+    "snapshots": [
+     {
+      "head": "h",
+      "status": "",
+      "refs": "r",
+      "config": "c",
+      "feedback": null,
+      "state_identity": null,
+      "files": {
+       "a.txt": [
+        1,
+        "d1"
+       ]
+      }
+     }
+    ],
+    "clock": [
+     0
+    ],
+    "nonces": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddd"
+    ]
+   }
+  ],
+  [
+   "host_rerun",
+   "c",
+   {
+    "flows": [
+     [
+      "flow-1",
+      "1",
+      "Do.\n\n```host-rerun\necho \"[$X]\"\n```"
+     ]
+    ],
+    "entries": [
+     {
+      "flow_id": "flow-1",
+      "status": "failed",
+      "summary": "said",
+      "reason": "environment",
+      "log_path": "/l/1",
+      "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "setup": [
+     "read X"
+    ],
+    "runtime_root": "$root/rt",
+    "job_id": "s4",
+    "timeout_seconds": 600,
+    "runs": [
+     {
+      "exit": 0
+     },
+     {
+      "shell": true
+     }
+    ],
+    "snapshots": [
+     {
+      "head": "h",
+      "status": "",
+      "refs": "r",
+      "config": "c",
+      "feedback": null,
+      "state_identity": null,
+      "files": {
+       "a.txt": [
+        1,
+        "d1"
+       ]
+      }
+     }
+    ],
+    "clock": [
+     0
+    ],
+    "nonces": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddd"
+    ]
+   }
+  ],
+  [
+   "host_rerun",
+   "c",
+   {
+    "flows": [
+     [
+      "flow-1",
+      "1",
+      "Do.\n\n```host-rerun\nexit 0\n```"
+     ]
+    ],
+    "entries": [
+     {
+      "flow_id": "flow-1",
+      "status": "failed",
+      "summary": "said",
+      "reason": "environment",
+      "log_path": "/l/1",
+      "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "setup": [],
+    "runtime_root": "$root/rt",
+    "job_id": "s5",
+    "timeout_seconds": 600,
+    "runs": [
+     {
+      "exit": 0
+     },
+     {
+      "shell": true
+     }
+    ],
+    "snapshots": [
+     {
+      "head": "h",
+      "status": "",
+      "refs": "r",
+      "config": "c",
+      "feedback": null,
+      "state_identity": null,
+      "files": {
+       "a.txt": [
+        1,
+        "d1"
+       ]
+      }
+     }
+    ],
+    "clock": [
+     0
+    ],
+    "nonces": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddd"
+    ]
+   }
+  ],
+  [
+   "host_rerun",
+   "c",
+   {
+    "flows": [
+     [
+      "flow-1",
+      "1",
+      "Do.\n\n```host-rerun\nif\n```"
+     ]
+    ],
+    "entries": [
+     {
+      "flow_id": "flow-1",
+      "status": "failed",
+      "summary": "said",
+      "reason": "environment",
+      "log_path": "/l/1",
+      "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "setup": [],
+    "runtime_root": "$root/rt",
+    "job_id": "s6",
+    "timeout_seconds": 600,
+    "runs": [
+     {
+      "exit": 0
+     },
+     {
+      "shell": true
+     }
+    ],
+    "snapshots": [
+     {
+      "head": "h",
+      "status": "",
+      "refs": "r",
+      "config": "c",
+      "feedback": null,
+      "state_identity": null,
+      "files": {
+       "a.txt": [
+        1,
+        "d1"
+       ]
+      }
+     }
+    ],
+    "clock": [
+     0
+    ],
+    "nonces": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddd"
+    ]
+   }
+  ],
+  [
+   "host_rerun",
+   "c",
+   {
+    "flows": [
+     [
+      "flow-1",
+      "1",
+      "Do.\n\n```host-rerun\ntest $P = 1\n```"
+     ]
+    ],
+    "entries": [
+     {
+      "flow_id": "flow-1",
+      "status": "failed",
+      "summary": "said",
+      "reason": "environment",
+      "log_path": "/l/1",
+      "log_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "setup": [
+     "P=1"
+    ],
+    "runtime_root": "$root/rt",
+    "job_id": "s7",
+    "timeout_seconds": 600,
+    "runs": [
+     {
+      "exit": 0
+     },
+     {
+      "shell": true
+     }
+    ],
+    "snapshots": [
+     {
+      "head": "h",
+      "status": "",
+      "refs": "r",
+      "config": "c",
+      "feedback": null,
+      "state_identity": null,
+      "files": {
+       "a.txt": [
+        1,
+        "d1"
+       ]
+      }
+     }
+    ],
+    "clock": [
+     0
+    ],
+    "nonces": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cccccccccccccccccccccccccccccccc",
+     "dddddddddddddddddddddddddddddddd"
+    ]
+   }
+  ]
+ ]
+}

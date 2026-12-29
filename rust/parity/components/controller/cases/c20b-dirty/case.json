@@ -3,6 +3,7 @@
   "kind": "cli",
   "note": "The uncommitted paths: the named ones are accepted, any other one is refused, also the source of a staged rename.",
   "cwd_tree": true,
+  "normalize": [{"name": "git-fsmonitor-off", "where": "stdout:re:core\\.fsmonitor="}],
   "argv": {
     "python": [
       "{PYTHON}",

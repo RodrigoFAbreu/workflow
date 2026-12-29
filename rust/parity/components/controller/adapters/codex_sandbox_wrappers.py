@@ -103,6 +103,11 @@ def options(given):
         inherited=given["inherited"], real_home=optional(given.get("real_home")), **given["launch"], **prompt)
 
 
+def bridge_options(given):
+    """Those of `build_bridge`, which tags the processes of a test with its job."""
+    return {name: value for name, value in options(given).items() if name != "ownership_tag"}
+
+
 def build(cs, given):
     with interpreter(cs, given):
         built = cs.build(**options(given))
@@ -222,7 +227,7 @@ def composed(given):
     """What Codex answers to `config/read`: the values, the origin of each one that is set, and the layers."""
     base, role = given["base"], given.get("role", "tester")
     commands = {"PATH": f"{base}/bin:/usr/local/bin:/usr/bin:/bin", "HOME": f"{base}/home", "TMPDIR": f"{base}/scratch/tmp",
-                "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+                "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "WORKFLOW_CONTROLLER_OWNERSHIP": os.path.basename(base)}
     files = {":minimal": "read", **dict.fromkeys(given.get("roots", []), "read"), f"{base}/tree": "read",
              f"{base}/scratch": "write", "glob_scan_max_depth": None}
     if role == "worker":

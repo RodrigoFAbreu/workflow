@@ -5,9 +5,11 @@ use std::{
     path::PathBuf,
     time::Duration,
 };
-use workflow_controller::observe::{FdSink, Tail, PIPE_RESERVE_BYTES};
+use workflow_controller::job::Processes;
+use workflow_controller::observe::{FdSink, Follow, SystemTiming, Tail, PIPE_RESERVE_BYTES};
 use workflow_core::sys_access::{pipe, pipe_fill};
 use workflow_core::temp::{SystemTempRoot, TempRoot};
+use workflow_platform::process::Interrupts;
 
 struct Scratch(PathBuf);
 
@@ -20,6 +22,37 @@ impl Scratch {
 impl Drop for Scratch {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+/// The logs of a run are those of its own folder.
+#[test]
+fn a_run_id_that_is_a_path_is_not_followed() {
+    let dir = Scratch::new();
+    let event = r#"{"schema_version":1,"seq":1,"event":"run_started","run_id":"r1"}"#;
+    for folder in ["runs/r1", "elsewhere"] {
+        fs::create_dir_all(dir.0.join(folder)).unwrap();
+        let file = dir.0.join(folder).join("events.jsonl");
+        fs::write(file, format!("{event}\n")).unwrap();
+    }
+    let follow = Follow {
+        runtime_root: &dir.0,
+        processes: &Processes::system(),
+        timing: &SystemTiming::new(),
+        interrupts: &Interrupts::never(),
+        stop: Some(&true.into()),
+        from_start: true,
+        json_output: true,
+        heartbeat_seconds: 60.0,
+        replay_events: 20,
+    };
+    for (id, is_shown) in [("r1", true), ("../elsewhere", false)] {
+        let (mut read, write, mut sink) = sink();
+        follow.run(id, &mut sink).unwrap();
+        drop((write, sink));
+        let mut shown = String::new();
+        read.read_to_string(&mut shown).unwrap();
+        assert_eq!(shown.contains("run_started"), is_shown, "{id}: {shown}");
     }
 }
 

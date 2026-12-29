@@ -3,6 +3,7 @@
   "kind": "cli",
   "note": "Each Git command, in order, and how it runs; and those before a refusal.",
   "cwd_tree": true,
+  "normalize": [{"name": "git-fsmonitor-off", "where": "stdout:re:core\\.fsmonitor="}],
   "argv": {
     "python": [
       "{PYTHON}",

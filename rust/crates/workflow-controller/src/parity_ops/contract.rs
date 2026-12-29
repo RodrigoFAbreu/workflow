@@ -133,6 +133,7 @@ fn contract(args: &Args) -> Result<Outcome, BadRequest> {
             InPlace {
                 ownership_tag: text_option(args, "ownership_tag")?,
                 executable_path: text_option(args, "executable_path")?.map(Path::new),
+                module_dir: text_option(args, "module_dir")?.map(Path::new),
             },
             &interrupts,
         ),

@@ -43,8 +43,10 @@ const TESTS: &[(&str, fn())] = tests![
     test_cwd_is_the_target_repository,
     test_stdin_carries_exactly_the_task_line_then_eof_only_at_ending,
     test_environment_carries_no_pythonpath,
+    a_worker_gets_the_git_variables_that_name_no_repository,
     the_worker_gets_the_whole_command_line,
     test_nonexistent_claude_bin_raises_worker_launch_error,
+    a_worker_that_is_named_is_not_one_of_the_repository,
     a_worker_that_never_reads_a_long_task_does_not_hold_the_launch,
     what_popen_says_about_a_worker_that_cannot_start,
     test_an_unopenable_stream_file_is_worker_launch_error_with_no_worker,
@@ -83,7 +85,60 @@ fn main() -> ExitCode {
     if args.get(1).is_some_and(|arg| arg == "controller") {
         return earlier_controller(Path::new(&args[2]));
     }
+    if args.get(1).is_some_and(|arg| arg == "by-name") {
+        return launched_by_name(Path::new(&args[2]));
+    }
     namespace::main(TESTS)
+}
+
+/// Launches `claude` for the folder `repo` of `dir`, and writes the message when that is refused.
+fn launched_by_name(dir: &Path) -> ExitCode {
+    let path = |name: &str| dir.join(name);
+    let (repo, stdout, stderr) = (path("repo"), path("stdout"), path("stderr"));
+    let launch = Launch::new("the task", &repo, "auto", &stdout, &stderr);
+    if let Err(Fail::Raised(error)) =
+        workflow_controller::worker::launch(&launch, &mut Seen::default())
+    {
+        fs::write(path("said"), error.to_string()).unwrap();
+    }
+    ExitCode::SUCCESS
+}
+
+/// The worker has the whole `PATH`, but the program itself is looked up outside the repository.
+fn a_worker_that_is_named_is_not_one_of_the_repository() {
+    let job = Job::new("");
+    fs::create_dir_all(job.path("repo/.git")).unwrap();
+    let inside = job.path("repo/bin");
+    let outside = job.path("out");
+    for (folder, name) in [(&inside, "inside"), (&outside, "outside")] {
+        fs::create_dir(folder).unwrap();
+        let text = format!("#!/bin/sh\necho {name} \"$PATH\" >> ../started\n");
+        fs::write(folder.join("claude"), text).unwrap();
+        let mode = std::os::unix::fs::PermissionsExt::from_mode(0o755);
+        fs::set_permissions(folder.join("claude"), mode).unwrap();
+    }
+    let own = "/usr/bin:/bin";
+    let start = |path: &str| {
+        for name in ["stdout", "stderr"] {
+            fs::write(job.path(name), "").unwrap();
+        }
+        let mut command = Command::new(exe());
+        command.arg("by-name").arg(&job.dir.0).env("PATH", path);
+        assert!(command.status().unwrap().success());
+    };
+    let (inside, outside) = (inside.display(), outside.display());
+    let path = format!("{inside}:{outside}:{own}");
+    start(&path);
+    assert_eq!(job.text("started"), format!("outside {path}"));
+    fs::remove_file(job.path("started")).unwrap();
+    start(&format!("{inside}:{own}"));
+    assert!(!job.has("started"));
+    let said = job.text("said");
+    let expected = format!(
+        "could not launch the Claude worker ('claude'): it was not found on PATH ({inside}/claude is not \
+         used: it lies in the repository, or its PATH entry is not absolute)"
+    );
+    assert!(said.contains(&expected), "{said}");
 }
 
 /// Neither the worker nor the anchor of `seen` is left, not even as a zombie.
@@ -242,6 +297,34 @@ fn test_environment_carries_no_pythonpath() {
     assert!(env.contains("SOMETHING_ELSE=is kept\n"));
 }
 
+fn a_worker_gets_the_git_variables_that_name_no_repository() {
+    let job = Job::new("env > env; turn; eof");
+    let kept = [
+        "GIT_AUTHOR_NAME",
+        "GIT_CONFIG_PARAMETERS",
+        "GIT_OPTIONAL_LOCKS",
+        "GIT_EDITOR",
+        "GIT_SEQUENCE_EDITOR",
+        "GIT_PAGER",
+    ];
+    let dropped = [
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_INDEX_FILE",
+        "GIT_EXEC_PATH",
+        "GIT_TRACE",
+        "GIT_ANYTHING_NEW",
+    ];
+    for name in kept.iter().chain(&dropped) {
+        std::env::set_var(name, "0");
+    }
+    run(&job.launch(), &mut Seen::default());
+    let env = job.text("env");
+    let has = |name: &&str| env.lines().any(|line| line == format!("{name}=0"));
+    assert_eq!(kept.iter().filter(|name| !has(name)).count(), 0, "{env}");
+    assert_eq!(dropped.iter().filter(|name| has(name)).count(), 0, "{env}");
+}
+
 fn the_worker_gets_the_whole_command_line() {
     let job = Job::new("printf '%s\\n' \"$@\" > args; turn; eof");
     let tools = ["A(x y)", "B"].map(str::to_owned);
@@ -299,7 +382,7 @@ fn what_popen_says_about_a_worker_that_cannot_start() {
         (
             "no-such-claude",
             &*job.dir.0,
-            "[Errno 2] No such file or directory: 'no-such-claude'".to_owned(),
+            "it was not found on PATH".to_owned(),
         ),
         (
             plain,

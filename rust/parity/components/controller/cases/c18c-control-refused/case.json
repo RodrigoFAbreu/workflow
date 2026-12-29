@@ -3,6 +3,7 @@
   "kind": "cli",
   "note": "A control that refuses, or an error after the sandbox was made, starts no turn and leaves no sandbox.",
   "cwd_tree": true,
+  "normalize": [{"name": "git-fsmonitor-off", "where": "stdout:re:core\\.fsmonitor="}],
   "argv": {
     "python": [
       "{PYTHON}",

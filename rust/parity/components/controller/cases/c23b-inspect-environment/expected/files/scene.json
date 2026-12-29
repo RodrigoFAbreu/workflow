@@ -1,0 +1,14 @@
+{
+ "common": {},
+ "runs": [
+  {"note": "no variable", "calls": [{"args": ["inspect", "plain"], "env": {}}], "files": {"plain/file": ""}},
+  {"note": "the folder of the repository", "calls": [{"args": ["inspect", "plain"], "env": {"GIT_DIR": "$root/repo/.git"}}, {"args": ["--json", "inspect", "plain"], "env": {"GIT_DIR": "$root/repo/.git"}}, {"args": ["step", "plain"], "env": {"GIT_DIR": "$root/repo/.git"}}], "files": {"plain/file": ""}},
+  {"note": "the work tree", "calls": [{"args": ["inspect", "plain"], "env": {"GIT_WORK_TREE": "$root/repo"}}], "files": {"plain/file": ""}},
+  {"note": "both", "calls": [{"args": ["inspect", "plain"], "env": {"GIT_DIR": "$root/repo/.git", "GIT_WORK_TREE": "$root/repo"}}], "files": {"plain/file": ""}},
+  {"note": "empty", "calls": [{"args": ["inspect", "plain"], "env": {"GIT_DIR": ""}}], "files": {"plain/file": ""}},
+  {"note": "other variables of Git", "calls": [{"args": ["inspect", "plain"], "env": {"GIT_INDEX_FILE": "$root/repo/.git/index", "GIT_COMMON_DIR": "$root/repo/.git"}}], "files": {"plain/file": ""}},
+  {"note": "no such folder", "calls": [{"args": ["inspect", "nowhere"], "env": {"GIT_DIR": "$root/repo/.git"}}], "files": {"plain/file": ""}},
+  {"note": "a refusal in a repository", "calls": [{"args": ["inspect", "repo"], "env": {"GIT_DIR": "$root/repo/.git"}}], "files": {"plain/file": ""}, "sh": "rm repo/.workflow-manager/installation.json"},
+  {"note": "a command that names no repository", "files": {"plain/broken.json": "{"}, "calls": [{"args": ["settings", "show"], "cwd": "plain", "env": {"GIT_DIR": "$root/repo/.git", "WORKFLOW_CONTROLLER_SETTINGS": "$root/plain/broken.json"}}]}
+ ]
+}

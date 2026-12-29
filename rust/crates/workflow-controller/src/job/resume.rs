@@ -12,7 +12,6 @@ use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::os::{path_text, py_is_dir, read_text, ReadTextFail};
 use workflow_core::pyfmt::py_repr_str;
 
-use super::abandon::names_job_file;
 use super::codex_clone::job_id;
 use super::files::file_job_id;
 use super::record::{now, set};
@@ -245,6 +244,28 @@ impl Resuming<'_> {
     fn bring_to_end(&self, path: &Path, record: Value) -> Result<Value> {
         let root = self.on.root;
         let stem = &file_job_id(path);
+        let named = record.get("job_id").unwrap_or(&Value::None);
+        let status = record.get("status").unwrap_or(&Value::None);
+        let is_final =
+            matches!(status, Value::Str(status) if TERMINAL_STATUSES.contains(&status.as_str()));
+        if *named != string(stem.as_str()) && !is_final {
+            // Everything that the job writes is found by its id: with another one it would go to the files
+            // of another job.
+            let (shown, clearing) = (path_text(path), abandon_command(stem, root, false));
+            let message = format!(
+                "job file {shown} holds a record of job {}, not of {}: it was copied, renamed or damaged, \
+                 and nothing was written -- `{clearing}` marks it FAILED",
+                repr(named)?,
+                py_repr_str(stem)
+            );
+            let evidence = vec![
+                ("path", string(shown)),
+                ("job_id", string(stem.as_str())),
+                ("recorded_job_id", named.clone()),
+                ("clearing_command", string(clearing)),
+            ];
+            return Err(stale(message, runtime::evidence(evidence)));
+        }
         if let Some(fault) = validate_record(&record, root, self.on.generation)? {
             if fault.terminal {
                 return Ok(marked_invalid(record, &fault));
@@ -279,21 +300,6 @@ impl Resuming<'_> {
                 return Err(stale(message, runtime::evidence(evidence)));
             }
         };
-        if !names_job_file(&record) {
-            let shown = path_text(path);
-            let (how, clearing) = if is_review_record(&record) || is_functional_record(&record) {
-                let removal = manual_removal(path);
-                (format!("once nothing of its job runs, {removal}"), removal)
-            } else {
-                (format!("`{abandon}` marks it FAILED"), abandon)
-            };
-            let message = format!("job record at {shown}: its `job_id` names no job file -- {how}");
-            let evidence = vec![
-                ("path", string(shown)),
-                ("clearing_command", string(clearing)),
-            ];
-            return Err(stale(message, runtime::evidence(evidence)));
-        }
         let mut ended = match self.end(record, status)? {
             Ended::Held(marked) => return Ok(marked),
             Ended::Reconciled(record) => record,
@@ -305,10 +311,10 @@ impl Resuming<'_> {
     /// The end of a believable open record. What ran decides who judges it, before its status does.
     fn end(&self, record: Value, status: &str) -> Result<Ended> {
         if is_review_record(&record) {
-            return self.end_review(record).map(Ended::Reconciled);
+            return self.end_review(record, false).map(Ended::Reconciled);
         }
         if is_functional_record(&record) {
-            return self.end_functional(record).map(Ended::Reconciled);
+            return self.end_functional(record, false).map(Ended::Reconciled);
         }
         let was_launched = status != STATUS_PLANNED;
         if self.drift.is_none() && was_launched && is_codex_owned_record(&record) {
@@ -346,6 +352,7 @@ impl Resuming<'_> {
     ) -> Result<T> {
         let id = job_id(record)?;
         then(&JobProcesses {
+            on: self.on.processes,
             scan: &|record| owned_work(record, self.on.processes),
             guidance: &|assessment| unverifiable_guidance(&id, assessment, self.on.root),
         })

@@ -3,6 +3,7 @@
   "kind": "cli",
   "note": "A repository that cannot be read and a clone that cannot be made: the refusal, and no part of the clone is left.",
   "cwd_tree": true,
+  "normalize": [{"name": "git-fsmonitor-off", "where": "stdout:re:core\\.fsmonitor="}],
   "argv": {
     "python": [
       "{PYTHON}",

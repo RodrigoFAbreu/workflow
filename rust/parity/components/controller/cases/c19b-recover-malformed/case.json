@@ -3,6 +3,7 @@
   "kind": "cli",
   "note": "A record with missing or malformed blocks, and a repository that cannot be read, are `landing_unreadable`.",
   "cwd_tree": true,
+  "normalize": [{"name": "git-fsmonitor-off", "where": "stdout:re:core\\.fsmonitor="}],
   "argv": {
     "python": [
       "{PYTHON}",

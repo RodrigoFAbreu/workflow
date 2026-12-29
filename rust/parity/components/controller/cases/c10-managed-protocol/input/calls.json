@@ -281,6 +281,10 @@
     {
      "write": "repo/scripts/workflow_protocol.py",
      "text": "import json, os, sys\ntop = os.path.dirname(os.getcwd())\nwith open(os.path.join(top, \"ops.log\"), \"a\", encoding=\"utf-8\") as handle:\n    handle.write(\"protocol \" + \" \".join(sys.argv[5:]) + chr(10))\nwith open(os.path.join(top, \"answers.json\"), encoding=\"utf-8\") as handle:\n    answer = json.load(handle)[sys.argv[5]]\nsys.stdout.write(answer[\"out\"])\nsys.exit(answer[\"exit\"])\n# changed\n"
+    },
+    {
+     "write": "repo/.workflow-manager/installation.json",
+     "text": "{\"schema_version\": 1, \"workflow_version\": \"2.12.0\", \"profile\": \"runtime\", \"managed\": {\"scripts/workflow_protocol.py\": {\"sha256\": \"cb397388292fc76cf795acb6934f0f7cd166f5fe55ae701f4449a3c7026061f8\"}}}"
     }
    ]
   },

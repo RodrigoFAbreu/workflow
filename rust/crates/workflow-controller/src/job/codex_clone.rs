@@ -12,17 +12,20 @@ use workflow_core::pyfmt::os::{
 use workflow_core::sys_access::Signal;
 
 use super::files::group_label;
+use super::holds::shown;
+use super::job_processes::{ending_command, job_processes, pids_of, refused, BY_HAND};
+use super::processes::Processes;
 use super::record::{optional, set};
 use super::resolution::dict_of;
-use super::{dict, python_error, string, Result, Site};
+use super::{dict, python_error, string, text_of, Result, Site};
 use crate::codex_worker_sandbox::WorkerLayout;
-use crate::errors::{ControllerError, ErrorKind};
+use crate::errors::ErrorKind;
 use crate::review::{copy_back_credentials, CODEX_CREDENTIALS};
-use crate::runtime::{remove_tree, signalable_group, Raised};
+use crate::runtime::{remove_tree, Raised};
 use crate::value::Value;
 use crate::worker::{
-    assess_worker_liveness, kill_drained_group, signal_listed, LivenessAssessment, OwnedProcess,
-    ACTIVE, PROC, UNVERIFIABLE,
+    identity_alive, int_of, int_text, kill_drained_group, recorded_group, signal_listed,
+    LivenessAssessment, OwnedProcess, SignalledProcesses,
 };
 
 /// How long the processes of a job may take to end once they are killed.
@@ -43,6 +46,7 @@ pub type Owned = (Vec<OwnedProcess>, bool);
 /// How [`end_group`] learns about the processes of a record.
 #[derive(Clone, Copy)]
 pub struct JobProcesses<'a> {
+    pub on: &'a Processes<'a>,
     pub scan: &'a dyn Fn(&Value) -> Result<Owned>,
     /// What the user can do about a worker that cannot be judged.
     pub guidance: &'a dyn Fn(&LivenessAssessment) -> Result<String>,
@@ -55,80 +59,130 @@ pub(super) fn job_id(record: &Value) -> Result<String> {
     Ok(id.py_str().map_err(Raised::Exception)?)
 }
 
-/// Kills the process group of a job of Codex and every process that has its tag, and returns when none
-/// is left. The tag finds the group also when the Controller ended before it recorded the process.
-/// Nothing is written. What cannot be judged is a refusal: no process is assumed gone.
+/// Ends what is the job's ([`job_processes`]) and returns when none of it is left. The tag finds the group
+/// also when the Controller ended before it recorded the process. What got a signal is the job's until it has
+/// gone ([`SignalledProcesses`]). Nothing is written. What cannot be decided gets no signal and is a refusal
+/// after that: it is never waited for and never assumed gone.
 pub fn end_group(record: &Value, processes: &JobProcesses, site: &Site) -> Result<()> {
     let id = job_id(record)?;
-    let refused = |kind, message: String, evidence: Vec<(&str, Value)>| {
-        let mut facts = vec![("job_id", string(id.as_str()))];
-        facts.extend(evidence);
-        let error = ControllerError::new(kind, message);
-        Err(error.with_evidence(crate::runtime::evidence(facts)).into())
-    };
-    if let Some(process @ Value::Dict(_)) = record.get("worker_process") {
-        let found = assess_worker_liveness(Path::new(PROC), process).map_err(Raised::Exception)?;
-        if found.verdict == UNVERIFIABLE {
-            let (label, guidance) = (group_label(record)?, (processes.guidance)(&found)?);
-            return refused(
-                ErrorKind::LifecycleWorkerUnverifiableError,
-                format!("job {id}'s {label} process cannot be judged from here: {guidance}"),
-                vec![("worker_liveness", found.to_dict())],
-            );
-        }
-        let group = process.get("pgid").unwrap_or(&Value::None);
-        if found.verdict == ACTIVE && signalable_group(group) {
-            kill_drained_group(group).map_err(Raised::Exception)?;
-        }
-    }
+    let root = site.managed_root;
+    let look = || job_processes(record, processes.scan, processes.on);
+    let proc_root = processes.on.root();
     let (started, mut all_sent) = (Instant::now(), true);
-    let left = loop {
+    let (mut signalled, mut exiting) = (SignalledProcesses::default(), Vec::new());
+    let mut found = look()?;
+    while found.run() || !exiting.is_empty() {
         site.interrupts.check()?;
-        let (left, verifiable) = (processes.scan)(record)?;
-        for process in &left {
-            all_sent &= kill(process).map_err(Raised::Exception)?;
+        if let Some(led) = found.led() {
+            match recorded_group(led) {
+                Some(group) => signalled.group = Some(group),
+                None => all_sent &= kill_leader(led, proc_root).map_err(Raised::Exception)?,
+            }
         }
-        if left.is_empty() && verifiable {
-            return Ok(());
+        if let Some(group) = signalled.group {
+            kill_group(group).map_err(Raised::Exception)?;
+        }
+        for process in &found.owned {
+            if kill(process, proc_root).map_err(Raised::Exception)? {
+                signalled.add(process);
+            } else {
+                all_sent = false;
+            }
         }
         if started.elapsed() >= KILL_SETTLE {
-            break left;
+            let leader = found.led().map(|led| text_of(&led.recorded, "pid"));
+            let mut pids: Vec<String> = leader.transpose()?.into_iter().collect();
+            for pid in pids_of(&found.owned)
+                .into_iter()
+                .chain(exiting.iter().map(int_text))
+            {
+                if !pids.contains(&pid) {
+                    pids.push(pid);
+                }
+            }
+            let message = format!(
+                "job {id}'s {} process group could not be ended (pids {}{}); nothing was reconciled. \
+                 {BY_HAND} `{}`",
+                group_label(record)?,
+                pids.join(", "),
+                if all_sent { "" } else { OTHER_NUMBERS },
+                ending_command(&id, root)
+            );
+            let evidence = ("owned_processes", shown(&found.owned));
+            return refused(
+                ErrorKind::LifecycleWorkerActiveError,
+                message,
+                &id,
+                evidence,
+            );
         }
         std::thread::sleep(KILL_POLL);
-    };
-    let label = group_label(record)?;
-    if left.is_empty() {
-        return refused(
-            ErrorKind::LifecycleWorkerUnverifiableError,
-            format!(
-                "job {id}'s {label} processes cannot be verified from here: /proc could not be \
-                 listed, or a same-uid process's stat could not be read, so none is assumed gone"
-            ),
-            vec![],
-        );
+        // Before the look at the record: what has gone is not in that.
+        exiting = signalled.running(proc_root).map_err(Raised::Exception)?;
+        found = look()?;
     }
-    let entries: Vec<Value> = left.iter().map(OwnedProcess::to_dict).collect();
-    let pids = entries.iter().filter_map(|entry| entry.get("pid"));
-    let pids: Result<Vec<String>, _> = pids.map(Value::py_str).collect();
-    let pids = pids.map_err(Raised::Exception)?;
+    if !found.is_undecided {
+        return Ok(());
+    }
+    let message = format!(
+        "job {id}'s {} processes cannot be judged from here: {}",
+        group_label(record)?,
+        found.undecided_guidance(record, processes.guidance, root)?
+    );
+    let evidence = ("worker_liveness", found.liveness());
     refused(
-        ErrorKind::LifecycleWorkerActiveError,
-        format!(
-            "job {id}'s {label} process group could not be ended (pids {}{}); nothing was reconciled",
-            pids.join(", "),
-            if all_sent { "" } else { OTHER_NUMBERS }
-        ),
-        vec![("owned_processes", Value::List(entries))],
+        ErrorKind::LifecycleWorkerUnverifiableError,
+        message,
+        &id,
+        evidence,
     )
+}
+
+/// SIGKILL the group of a worker whose recorded leader was matched. The next look tells what is left.
+fn kill_group(group: i32) -> Result<(), WorkflowError> {
+    match kill_drained_group(&Value::int(group.into())) {
+        Err(error) if error.class() == "PermissionError" => Ok(()),
+        done => done,
+    }
+}
+
+/// SIGKILL a matched leader that is not in its own group. `false` as for [`kill`].
+fn kill_leader(led: &LivenessAssessment, proc_root: &Path) -> Result<bool, WorkflowError> {
+    let field = |name| led.recorded.get(name).cloned().unwrap_or(Value::None);
+    let (pid, start_ticks) = (field("pid"), field("start_ticks"));
+    match int_of(&pid) {
+        Some(number) if identity_alive(proc_root, &pid, &start_ticks) == Some(true) => {
+            let leader = OwnedProcess {
+                pid: number,
+                start_ticks,
+                source: Value::None,
+                cmdline: Value::None,
+            };
+            kill(&leader, proc_root)
+        }
+        _ => Ok(true),
+    }
+}
+
+/// The operator says that what cannot be judged is not the job's. Nothing is signalled. Gives what was
+/// known of the recorded worker, for the record; refused while something runs that is surely the job's.
+pub(super) fn acknowledge_group(
+    record: &Value,
+    processes: &JobProcesses,
+    root: &Path,
+) -> Result<Option<Value>> {
+    let found = job_processes(record, processes.scan, processes.on)?;
+    found.refuse_running(record, root)?;
+    Ok(found.acknowledged())
 }
 
 /// SIGKILL a process that the last scan found. One that is gone, or that may not be signalled, is no
 /// error: the next scan tells. `false` when it cannot be signalled from here.
-fn kill(process: &OwnedProcess) -> Result<bool, WorkflowError> {
+fn kill(process: &OwnedProcess, proc_root: &Path) -> Result<bool, WorkflowError> {
     const EPERM: i32 = 1;
     const ESRCH: i32 = 3;
     let pid = process.pid.to_i64().and_then(|pid| pid.try_into().ok());
-    match pid.map(|pid| signal_listed(Path::new(PROC), pid, Signal::Kill)) {
+    match pid.map(|pid| signal_listed(proc_root, pid, Signal::Kill)) {
         Some(Err(error)) if !matches!(error.raw_os_error(), Some(EPERM | ESRCH)) => {
             Err(oserror(&error, None, None))
         }

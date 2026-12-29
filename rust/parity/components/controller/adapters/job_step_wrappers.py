@@ -35,6 +35,7 @@ r"""The cases of whole steps (`c21m-step-*`).
     carried    "plan", "impl" or "self": the repository is one before a job whose changes are carried back, with the files of
                `workflow` too, and a worker of Codex has the functions of its library, among them `worked x KIND`
     target     "plan" or "implementation": the repository has a bundle for a review, and a real Workflow, which decides itself
+    release    the Workflow of "target": "2.29.22" (default) or "2.29.24", whose scripts are in `fixtures/`
     seeded     files that the first commit of a `target` has too, by path in the repository
     hushed     true: a worker of Claude says nothing before the record of its job has its process: how far one comes that is
                ended at once is not the same in two runs
@@ -385,19 +386,20 @@ class Scene(plans.Scene):
     def target(self, stage):
         """Makes `repo` a repository with a bundle of the stage and with the scripts of a real Workflow, which decide."""
         seeded = self.run.get("seeded") or {}
-        key = json.dumps([stage, seeded])
+        release = self.run.get("release", "2.29.22")
+        key = json.dumps([stage, seeded, release])
         if key not in self.made:
-            self.made[key] = self.make(stage, seeded)
+            self.made[key] = self.make(stage, seeded, release)
         made, self.environment = self.made[key]
         external.shell(self.root, f"rm -r repo; cp -a {made} repo")
         self.write({f"repo/{path}": text for path, text in (self.run.get("workflow") or {}).items()})
-        self.settle("2.29.22")
+        self.settle(release)
 
-    def make(self, stage, seeded):
+    def make(self, stage, seeded, release):
         """The repository, once for all scenes, and the variables for its programs."""
-        made = self.root.parent / (f"made-{stage}" + f"-{len(self.made)}" * bool(seeded))
+        made = self.root.parent / (f"made-{stage}-{release}" + f"-{len(self.made)}" * bool(seeded))
         made.mkdir()
-        before, commit = dict(os.environ), reviews.fixture.commit
+        before, commit, install = dict(os.environ), reviews.fixture.commit, reviews.fixture.install
 
         def provable(root, message, *paths):
             # `verify` looks for the commit of a checkpoint that is complete.
@@ -407,8 +409,9 @@ class Scene(plans.Scene):
                 (root / path).write_text(text, "utf-8")
             return commit(root, message + of_checkpoint, *paths)
 
-        with mock.patch.dict(os.environ), mock.patch.object(reviews.fixture, "commit", provable):
-            reviews.build_target(made, functional.CASES.parent / "fixtures/workflow-2.29.22-scripts.tar.gz", stage)
+        with (mock.patch.dict(os.environ), mock.patch.object(reviews.fixture, "commit", provable),
+              mock.patch.object(reviews.fixture, "install", lambda root, scripts, _: install(root, scripts, release))):
+            reviews.build_target(made, functional.CASES.parent / f"fixtures/workflow-{release}-scripts.tar.gz", stage)
             changed = {key: value for key, value in os.environ.items() if before.get(key) != value and key != "TMPDIR"}
         return made / "kept", changed
 
@@ -489,10 +492,11 @@ class Scene(plans.Scene):
         """Ends what a job of this scene left. Its tag is the random id of the job."""
         if self.over is not None:
             self.over.set()
-        for number in filter(str.isdigit, os.listdir("/proc")):
+        job = self.names.get("$job")
+        for number in filter(str.isdigit, os.listdir("/proc") if job else []):
             try:
                 words = Path(f"/proc/{number}/environ").read_bytes() + Path(f"/proc/{number}/cmdline").read_bytes()
-                if self.names.get("$job", "no job").encode("ascii") in words:
+                if job.encode("ascii") in words:
                     os.kill(int(number), signal.SIGKILL)
             except OSError:
                 pass

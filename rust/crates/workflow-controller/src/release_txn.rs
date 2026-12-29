@@ -40,7 +40,7 @@ use crate::conventional_commit;
 use crate::errors::{ControllerError, ErrorKind};
 use crate::forge::{Forge, Release};
 use crate::gitrepo::subprocess::{run, Call, Input};
-use crate::gitrepo::{self, inherited_environ, GitRepoError, Runner};
+use crate::gitrepo::{self, policy_environ, GitRepoError, Runner};
 use crate::release_notes::{self, Refusal, Resolution};
 use crate::repo_policy::{
     self, Command, RepositoryPolicy, Table, VersionKey, POLICY_PATH, TRIGGER_CONVENTIONAL_COMMIT,
@@ -122,11 +122,11 @@ pub fn command_timeout_seconds() -> Timeout {
 /// Runs a `build` or `verify` command of the policy: argv, extra environment, working directory.
 pub type CommandRunner<'a> = dyn Fn(&[String], &Table, &Path) -> Result<GitOutput, GitError> + 'a;
 
-/// Runs a policy command without a shell, in `cwd`, with `env` over this process's environment and
-/// standard input closed.
+/// Runs a policy command without a shell, in `cwd`, with `env` over this process's environment,
+/// whose `GIT_*` variables do not all reach it, and standard input closed.
 pub fn run_command(argv: &[String], env: &Table, cwd: &Path) -> Result<GitOutput, GitError> {
     let argv: Vec<OsString> = argv.iter().map(OsString::from).collect();
-    let mut environment = inherited_environ();
+    let mut environment = policy_environ();
     for (name, value) in env {
         environment.insert(name.into(), value.into());
     }

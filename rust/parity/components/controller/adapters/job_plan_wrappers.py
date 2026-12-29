@@ -205,6 +205,8 @@ def _entry(job, given, route, binding):
                           disallowed_tools=job._worker_disallowed_tools(route, binding))
         except Stop:
             pass
+        except worker.WorkerLaunchError as error:  # the refusal of a start is an answer, not a fault of the scene
+            return {**shown, "not_started": str(error)}
     return {**shown, **started}
 
 
@@ -277,6 +279,11 @@ class Scene(resume.Scene):
         with mock.patch.object(resume, "FLOW", {**FLOW, "next-action": answer}):
             self.run["flow"] = flow
             super().build(command)
+        # A `claude` on `PATH` and outside the repository: Python looks the name up before it starts it. Nothing runs it.
+        stand_in = self.root / "standins/claude"
+        stand_in.parent.mkdir()
+        stand_in.write_text("#!/bin/sh\nexit 97\n", "utf-8")
+        stand_in.chmod(0o755)
 
     def given(self):
         """What the command line and `inspect` give."""
@@ -285,7 +292,7 @@ class Scene(resume.Scene):
             "digests": {resume.SCRIPT: "$digest"}, "work_item_id": None, "preflight": {"proceed": {}},
             "preflight_events": [], "mode": "auto", "mode_source": "default", "permission_mode": "auto",
             "claude_bin": None, "codex_bin": "$root/bin/codex", "job_id": "c21m-plan",
-            "environment": {"PATH": "/usr/bin", "HOME": "$root", "PYTHONPATH": "/code", "ANTHROPIC_API_KEY": "a secret",
+            "environment": {"PATH": "$root/standins:/usr/bin", "HOME": "$root", "PYTHONPATH": "/code", "ANTHROPIC_API_KEY": "a secret",
                             resume.TAG: "outer"}}
 
     def ask(self, command, request):
