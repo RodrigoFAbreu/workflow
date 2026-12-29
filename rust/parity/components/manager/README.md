@@ -1,8 +1,8 @@
 # Parity component: the Workflow Manager
 
-Compares the Rust Manager with the published Manager v1.23.3, commit
-`fea77c8999e609c20032ca51ac98b66f1f2a3dc3`. The general rules are in `rust/parity/README.md`;
-this file holds only what differs.
+Compares the Rust Manager with the published Manager v1.23.4. `oracle.json` holds its digests and
+`rust/coverage/manager/manager_ledger.py` its commit. The general rules are in
+`rust/parity/README.md`; this file holds only what differs.
 
 ## Adding a function
 

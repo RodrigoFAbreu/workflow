@@ -477,9 +477,9 @@ def audit_cases():
 
 def home_cases():
     """The refusal of a HOME that is no absolute path has its line in the audit file, which is below that HOME too."""
-    both("home-relative", [*world(2, OLD_ONES), "--env", "HOME=user"], defect="DIV-HOME-NOT-ABSOLUTE")
+    both("home-relative", [*world(2, OLD_ONES), "--env", "HOME=user"])
     command("home-relative-state-elsewhere", TEXT, [*world(2, OLD_ONES), "--env", "HOME=user", "--env",
-                                                    "XDG_STATE_HOME={CWD}/state"], defect="DIV-HOME-NOT-ABSOLUTE")
+                                                    "XDG_STATE_HOME={CWD}/state"])
 
 
 def no_room_cases():

@@ -559,3 +559,129 @@ fn a_read_that_did_not_expire_hangs_up_too() {
         drop(transport);
     }
 }
+
+/// The body of an answer that leads to another page belongs to no one, however long it is.
+#[test]
+fn the_body_of_a_redirect_is_not_read() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let address = listener.local_addr().unwrap();
+    let server = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        let _ = stream.read(&mut [0; 4096]);
+        let _ = stream.write_all(b"HTTP/1.1 302 Found\r\nLocation: /next\r\n\r\n");
+        let begun = Instant::now();
+        let mut sent = 0;
+        while begun.elapsed() < Duration::from_secs(30) {
+            match stream.write(&[b'x'; 65536]) {
+                Ok(count) => sent += count,
+                Err(_) => break,
+            }
+        }
+        drop(stream);
+        let (mut stream, _) = listener.accept().unwrap();
+        let _ = stream.read(&mut [0; 4096]);
+        stream.write_all(OK.as_bytes()).unwrap();
+        sent
+    });
+    let read = plain().read(&format!("http://{address}/x"), 5, None, None);
+    assert_eq!(read.unwrap(), b"hello");
+    // What the buffers of the system take, and no more.
+    let sent = server.join().unwrap();
+    assert!(sent < 64 << 20, "{sent}");
+}
+
+/// An answer that is not HTTP is a failure of the fetch, for a read and for a copy.
+#[test]
+fn a_broken_answer_is_unavailable() {
+    for (answer, text) in [
+        ("no answer\r\n\r\n", "is not valid HTTP/1.1"),
+        (
+            "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\nno size\r\n",
+            "",
+        ),
+        (
+            "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhel",
+            "IncompleteRead",
+        ),
+    ] {
+        let server = Server::new(move |_| answer.to_owned());
+        let transport = plain();
+        let url = format!("http://127.0.0.1:{}", server.port);
+        let source = ReleaseSource::new(&format!("{url}/{{version}}"), &transport).unwrap();
+        let dest = std::env::temp_dir().join(format!("wm-broken-{}", server.port));
+        let copied = source.fetch("1.0.0", "a", &dest);
+        let _ = fs::remove_file(&dest);
+        for (error, from) in [
+            (transport.read(&url, 100, None, None).unwrap_err(), &url),
+            (
+                source.read("1.0.0", "a", 100, None).unwrap_err(),
+                &format!("{url}/1.0.0/a"),
+            ),
+            (copied.unwrap_err(), &format!("{url}/1.0.0/a")),
+        ] {
+            let SourceError::Unavailable(error) = error else {
+                panic!("{answer:?}: {error:?}")
+            };
+            assert_eq!(error.kind, Some("fetch-url"), "{answer:?}");
+            let start = format!("cannot fetch {from}: ");
+            assert!(error.message.starts_with(&start), "{}", error.message);
+            assert!(error.message.contains(text), "{}", error.message);
+        }
+    }
+}
+
+#[test]
+fn an_escaped_character_in_the_host_is_refused() {
+    let transport = plain();
+    for url in [
+        "http://127.0.0.1%2eexample.com/{version}/",
+        "https://a%2fb.example/{version}/",
+        "https://me%40x@a%2fb.example/{version}/",
+        "https://[::1%25lo]/{version}/",
+        "ftp://a%2fb.example/{version}/",
+    ] {
+        let expected = format!(
+            "refusing release source {}: the host holds an escaped character",
+            py_repr_str(url)
+        );
+        let error = ReleaseSource::new(url, &transport).err().unwrap();
+        assert_eq!(error.to_string(), expected);
+    }
+    for url in [
+        "https://me%40x@example.com/{version}/%20/",
+        "file://a%2fb/{version}/",
+    ] {
+        assert!(ReleaseSource::new(url, &transport).is_ok(), "{url}");
+    }
+    let server = Server::new(|port| {
+        format!(
+            "HTTP/1.1 302 Found\r\nLocation: http://127.0.0.1%2e:{port}/y\r\n\
+             Content-Length: 0\r\n\r\n"
+        )
+    });
+    let url = format!("http://127.0.0.1:{}/x", server.port);
+    let error = transport.read(&url, 9, None, None).unwrap_err().to_string();
+    assert!(
+        error.contains("the host holds an escaped character"),
+        "{error}"
+    );
+    assert_eq!(server.connections(), 1);
+}
+
+#[test]
+fn a_file_address_does_not_go_to_a_proxy() {
+    let server = Server::new(|_| OK.to_owned());
+    let proxy = format!("http://127.0.0.1:{}", server.port);
+    let transport = UrlTransport::new([
+        ("file_proxy".into(), proxy.clone().into()),
+        ("all_proxy".into(), proxy.into()),
+        ("no_proxy".into(), "".into()),
+    ]);
+    let url = concat!("file://", env!("CARGO_MANIFEST_DIR"), "/Cargo.toml");
+    let read = transport.read(url, 1 << 20, None, None).unwrap();
+    assert_eq!(
+        read,
+        fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml")).unwrap()
+    );
+    assert_eq!(server.connections(), 0);
+}

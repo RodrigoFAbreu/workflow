@@ -1,5 +1,5 @@
 {
-  "commit": "fea77c8999e609c20032ca51ac98b66f1f2a3dc3",
+  "commit": "4e5e5e7549c51384d9db9ad27127a22fd9da2e38",
   "modules": {
     "test_bootstrap.py": {
       "TestBootstrapDoesNotClobberTheRepositorysOwnFiles": [10, 0],
@@ -29,9 +29,10 @@
       "TestUpdatePreservesLiveWorkItemState": [5, 0]
     },
     "test_child_env.py": {
-      "TestEveryChild": [4, 0],
+      "TestEveryChild": [6, 0],
+      "TestExitCodes": [1, 0],
       "TestNoChildIsForgotten": [1, 0],
-      "TestThePath": [4, 0]
+      "TestThePath": [6, 0]
     },
     "test_compatibility.py": {
       "TestClassifiersMatchTheWorkflow": [4, 0],
@@ -253,6 +254,12 @@
       "TestTreeIdentity": [9, 0],
       "TestWriteBarrier": [8, 0]
     },
+    "test_programs.py": {
+      "GitTest": [5, 0],
+      "SourceTest": [2, 0],
+      "StartTest": [6, 0],
+      "TableTest": [5, 0]
+    },
     "test_published_packages.py": {
       "TestPinnedPackagesVerify": [4, 0]
     },
@@ -278,7 +285,7 @@
     "test_release_source.py": {
       "TestCache": [9, 0],
       "TestDeterministicBuild": [10, 0],
-      "TestFetch": [10, 0],
+      "TestFetch": [14, 0],
       "TestLocalRelease": [10, 0],
       "TestLocking": [2, 0],
       "TestPackageCommand": [5, 0],
@@ -347,7 +354,7 @@
       "TestNoPrivateCrossUse": [1, 0],
       "TestOtherCommandsUnchanged": [2, 0],
       "TestPlanDigest": [3, 0],
-      "TestPreflight": [26, 0],
+      "TestPreflight": [27, 0],
       "TestPreview": [4, 0],
       "TestRealRules": [3, 0],
       "TestSelect": [15, 0]
@@ -367,7 +374,7 @@
     "test_retention_run.py": {
       "TestAgeOnlyConfirmedRun": [1, 0],
       "TestDocsSayExitCodes": [3, 0],
-      "TestEndToEnd": [2, 0],
+      "TestEndToEnd": [3, 0],
       "TestNeverPrune": [3, 0],
       "TestNoRemovalWithoutVerification": [2, 0],
       "TestOrder": [3, 0],

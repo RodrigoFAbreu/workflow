@@ -7,7 +7,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 ## Owner decisions (settled)
 
 - One Cargo workspace in this repository for the whole port; proposed crates `workflow-core` (library), `workflow` (CLI), `workflow-manager`, `workflow-controller`. Whether to split into the proper repositories is decided at cutover.
-- The Python Workflow, Manager and Controller are frozen except for a SEVERE defect (data loss, security, a wrong merge or release): that gets a Python hotfix that is also ported. Every other defect goes to the defect register and is fixed only in Rust after cutover. Rust matches the frozen Python bug for bug until then; Workflow 2.29.17 and Manager 1.23.2 are the reference; the hotfix 1.23.3 replaced the latter (D-030).
+- The Python Workflow, Manager and Controller are frozen except for a SEVERE defect (data loss, security, a wrong merge or release): that gets a Python hotfix that is also ported. Every other defect goes to the defect register and is fixed only in Rust after cutover. Rust matches the frozen Python bug for bug until then; Workflow 2.29.17 and Manager 1.23.2 are the reference; the hotfixes 1.23.3 and 1.23.4 replaced the latter (D-030).
   - Amendment (owner, 2026-12-27): such hotfixes are released for the Python programs during the port and ported too. Workflow 2.29.24 and 2.29.25, Manager 1.23.4, and Controller 1.35.2 and 1.35.3 are hotfixes of this kind; the reference moves to each of them with its Rust side (D-019).
 - Pull requests run the tests of the changed crates and their dependents (from the `cargo metadata` graph); main always runs the full suite. Independent versions and tags per component; a `workflow-core` change releases every binary that embeds it. x86_64 Linux only. Dependencies: serde_json, sha2, clap and regex, nothing else without a joint decision; pinned lockfile, cargo-deny and cargo-audit in CI.
 - Cutover per component (core and Workflow, then the Manager, then the Controller), each needing byte-identical corpus parity (except defect-register entries), passing goldens, every Python test module covered, at least 4 weeks and 10 items in shadow mode with zero unexplained differences, PR CI under 20 minutes, the previous Python release installable for one cycle, and `workflow-conformance` back in the required checks (D-014).
@@ -96,7 +96,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Implementation: the Controller lane (the harness's area owner), in a small follow-up pull request after the parity harness lands.
 - Decided by: both lanes (proposal: Manager lane).
 - Amendment (AGREED, joint, 2026-12-26): this decision defines the kind of an entry, not why a difference is right. The register's entries that cite this amendment have these reasons:
-  - `DIV-HOME-NOT-ABSOLUTE`: the Manager refuses a relative HOME before a clean-up starts.
+  - `DIV-HOME-NOT-ABSOLUTE`: the Manager refuses a relative HOME before a clean-up starts. The entry is gone: the Python Manager 1.23.4 refuses it too.
   - D-007 asks for a case. These entries have none:
     - `DIV-HELP-WIDTH`: the harness gives no terminal.
     - `DIV-C-LOCALE-RECORD` and `DIV-INT-DIGITS-SETTING`: they are about settings of the Python interpreter, which the port does not have.
@@ -351,6 +351,7 @@ in the daily run, instead of in the push. No required check changes its name.
 
 - Manager: v1.23.2, as in the owner decisions above; commit `4480f79a48ff7bc662dc15c9329add2f086102da`, wheel sha256 `d350bd1f4d34984914cca8c330d95f0169c8741ab5198aae95cf6b45e034af4a`.
   - Since 2026-12-24: v1.23.3, a hotfix that the owner approved and that is also ported; commit `fea77c8999e609c20032ca51ac98b66f1f2a3dc3`, wheel sha256 `b00806a9c28838c9732a4b57741c1c4ac4d372ce2435b1a932ecedf832dd529c`. Its wheel holds the commit's `src/workflow_manager` file by file.
+  - Then v1.23.4, the next hotfix, also ported. Its digests are in `rust/parity/components/manager/oracle.json` and its commit in `rust/coverage/manager/manager_ledger.py`.
 - Controller: v1.35.1, commit `aec88d3d37630575edfa839e96d5b883fdcaa4df`, wheel sha256 `405ab3624287d9da8e8521d20a24b42f5249b913281ca46f5a1f623b7bc4bde5`. Since v1.35.0 it can run the native `workflow` executable, which the cutover needs. v1.35.1 changes only `controller/notify.py` in the package. From here on only severe hotfixes move it, as in D-019.
 - The commit and the digest are the pin, because a tag or a release asset can be replaced.
 - Interpreter: CPython 3.14.10 for both.
@@ -368,6 +369,7 @@ in the daily run, instead of in the push. No required check changes its name.
   - Changed by D-034: the system calls are in `sys_access.rs` after all, so D-020's rule stands, and `workflow-platform` depends on `workflow-core`.
 - Interrupts: open. How the Rust Controller matches Python's clean-up on Ctrl-C, including a second one during the clean-up, is settled before that module is written. Settled in D-034.
 - Target scripts: they run with the `python3` found on `PATH`, with a clear refusal when it is missing or too old. This is a registered divergence, and it also holds for the Manager's retention script.
+  - Added on 2026-12-27: `python3` stays first. Only when it is missing or too old, `python3.14`, `python3.13` and `python3.12` are tried in that order, for the Manager also `python3.11`. Each is asked for its version. One that is there and gives no usable answer is refused, and no other is tried. A refusal names what was found. One function chooses for both programs: `python.rs` in `workflow-platform`. The Controller moves to it in a change of its own.
 - TOML: Python's `tomllib` is ported into the Controller crate. No dependency is added.
 - Floats: the Controller gets a separate JSON reader and value type with Python's exact float text. The Workflow's readers keep refusing floats, and D-008 does not change.
 - Self-restart: Python re-executes a snapshot of its own source. The Rust Controller copies and hashes its running executable instead. This is a registered divergence.

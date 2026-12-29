@@ -235,9 +235,9 @@ fn a_file_that_the_program_inherited_goes_to_no_program() {
     // The shell writes the stand-in: a program that another test starts could hold a file that
     // this process has open for writing, and `git` could not be started then.
     let script = r#"cd "$1"; mkdir bin; printf '#!/bin/sh\n%s\nexit 1\n' "$3" >bin/git; chmod 755 bin/git
-export GIT_CALLS="$1/calls" PATH="$1/bin:$PATH"
+export WM_TEST_CALLS="$1/calls" PATH="$1/bin:$PATH"
 exec 9>inherited; "$2" --pins pins.json --release-cache cache --release-dir release doctor target || :"#;
-    let git = r#"echo "called $(readlink /proc/$$/fd/9)" >>"$GIT_CALLS""#;
+    let git = r#"echo "called $(readlink /proc/$$/fd/9)" >>"$WM_TEST_CALLS""#;
     sh(script, &[&scratch.0, Path::new(program), Path::new(git)]);
     let calls = fs::read_to_string(scratch.0.join("calls")).unwrap();
     assert!(!calls.is_empty());

@@ -24,7 +24,7 @@ use workflow_core::sys_access::writable_and_searchable;
 use workflow_platform::process::{Command as Process, Error, Input, Interrupted, Interrupts};
 use workflow_pyvalue::value::Value;
 
-use crate::child_env::child_env;
+use crate::child_env::{child_env, program};
 use crate::installation::{self, Installation, InstallationError};
 use crate::pyops::{returncode, shell_quoted};
 use crate::release::{self, Natural, ReleaseError, STATE_TEMPLATES};
@@ -298,10 +298,11 @@ pub fn slash_command(name: &str, args: &[String]) -> Command {
 // ---------------------------------------------------------------------------
 
 pub const GIT_TIMEOUT_SECONDS: u64 = 10;
+/// The value of `core.fsmonitor` is empty: Git before 2.36 takes `false` for the name of a program.
 const GIT_CONFIG_FLAGS: [&str; 11] = [
     "--no-optional-locks",
     "-c",
-    "core.fsmonitor=false",
+    "core.fsmonitor=",
     "-c",
     "core.untrackedCache=false",
     "-c",
@@ -316,18 +317,6 @@ const GIT_ENVIRONMENT: [(&str, &str); 3] = [
     ("GIT_OPTIONAL_LOCKS", "0"),
     ("GIT_NO_LAZY_FETCH", "1"),
 ];
-/// Variables that point Git at another repository than `git -C <target>` names.
-const REPOSITORY_SELECTORS: [&str; 8] = [
-    "GIT_DIR",
-    "GIT_WORK_TREE",
-    "GIT_INDEX_FILE",
-    "GIT_COMMON_DIR",
-    "GIT_OBJECT_DIRECTORY",
-    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
-    "GIT_NAMESPACE",
-    "GIT_PREFIX",
-];
-
 /// `returncode` is `None` when git could not be run or timed out.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GitResult {
@@ -350,15 +339,12 @@ pub fn git_argv(repo: &Path, args: &[&str]) -> Vec<OsString> {
 
 pub type Environment = BTreeMap<OsString, OsString>;
 
-/// The hermetic environment made from `inherited`.
+/// `env` with the fixed settings and `extra_config`.
 fn hermetic(
     mut env: Environment,
     extra_config: &[(OsString, OsString)],
     drop_config_parameters: bool,
 ) -> Environment {
-    for name in REPOSITORY_SELECTORS {
-        env.remove(OsStr::new(name));
-    }
     if drop_config_parameters {
         env.remove(OsStr::new("GIT_CONFIG_PARAMETERS"));
     }
@@ -387,8 +373,7 @@ fn hermetic(
     env
 }
 
-/// The environment Git runs in on `target`: [`child_env`] without the variables that select
-/// another repository, plus the fixed settings and `extra_config`.
+/// The environment Git runs in on `target`: [`child_env`] with the fixed settings and `extra_config`.
 pub fn git_env(
     target: &Path,
     extra_config: &[(OsString, OsString)],
@@ -409,15 +394,16 @@ pub(crate) enum NotRun {
 }
 
 /// `subprocess.run(..., capture_output=True, timeout=...)`: `Popen.returncode`, standard output
-/// and standard error.
+/// and standard error. The program is looked up outside the repository of `target`.
 pub(crate) fn communicate(
+    target: &Path,
     argv: &[OsString],
     env: &Environment,
     input: Option<Vec<u8>>,
     timeout: Duration,
     interrupts: &Interrupts,
 ) -> Result<Communicated, NotRun> {
-    let done = Process::new(&argv[0])
+    let done = Process::new(program(&argv[0], env, target))
         .args(&argv[1..])
         .env(env)
         .input(input.map_or(Input::Inherit, Input::Bytes))
@@ -465,7 +451,7 @@ pub fn run_git(
     };
     let timeout = Duration::from_secs(GIT_TIMEOUT_SECONDS);
     let argv = git_argv(repo, args);
-    let (code, stdout, stderr) = match communicate(&argv, &env, input, timeout, interrupts) {
+    let (code, stdout, stderr) = match communicate(repo, &argv, &env, input, timeout, interrupts) {
         Ok(done) => done,
         Err(NotRun::Interrupted) => return Err(Interrupted),
         Err(NotRun::Exception(_)) => return Ok(failed),
@@ -1636,7 +1622,8 @@ mod tests {
         let env = environment(&[("PATH", "/nowhere:/bin")]);
         let started = Instant::now();
         let never = Interrupts::never();
-        let run = communicate(&argv, &env, None, Duration::from_millis(100), &never);
+        let limit = Duration::from_millis(100);
+        let run = communicate(Path::new("/none"), &argv, &env, None, limit, &never);
         assert_eq!(run, Err(NotRun::Exception("TimeoutExpired")));
         assert!(started.elapsed() < Duration::from_secs(4));
     }
@@ -1646,7 +1633,22 @@ mod tests {
         let argv: Vec<OsString> = ["sh", "-c", "kill -9 $$"].map(Into::into).into();
         let env = environment(&[("PATH", "/bin")]);
         let never = Interrupts::never();
-        let run = communicate(&argv, &env, None, Duration::from_secs(5), &never).unwrap();
+        let limit = Duration::from_secs(5);
+        let run = communicate(Path::new("/none"), &argv, &env, None, limit, &never).unwrap();
         assert_eq!(run.0, -9);
+    }
+
+    #[test]
+    fn git_gets_no_monitor_and_the_parameters_of_the_caller_only_when_they_are_asked_for() {
+        let argv = git_argv(Path::new("/r"), &["status"]);
+        let monitor: Vec<_> = argv
+            .iter()
+            .filter(|it| it.as_bytes().starts_with(b"core.fsmonitor"))
+            .collect();
+        assert_eq!(monitor, ["core.fsmonitor="]);
+        let name = OsStr::new("GIT_CONFIG_PARAMETERS");
+        let given = environment(&[("GIT_CONFIG_PARAMETERS", "'a.b=c'")]);
+        assert!(hermetic(given.clone(), &[], false).contains_key(name));
+        assert!(!hermetic(given, &[], true).contains_key(name));
     }
 }

@@ -181,9 +181,9 @@ def redirects():
     run("redirect-to-missing", at(redirect("/z")), *BOTH)
     run("redirect-with-body", at([answer("302 Found", "moved", Location="/y")], y=good), *BOTH)
     run("redirect-with-short-body", at([answer("302 Found", "mov", length=False, Location="/y", Content_Length=9)], y=good),
-        *BOTH, defect="DIV-HTTP-REDIRECT-BODY")
+        *BOTH)
     run("redirect-with-reset-body", at([answer("302 Found", "mov", length=False, Location="/y", Content_Length=9), {"reset": True}],
-                                       y=good), *BOTH, defect="DIV-HTTP-REDIRECT-BODY")
+                                       y=good), *BOTH)
     run("redirect-to-closed", {**at(redirect("http://127.0.0.1:@b@/y")), "b": {"closed": True}}, *BOTH)
     run("redirect-to-other-server", {**at(redirect("http://127.0.0.1:@b@/y")), "b": {"routes": {"/y": good}}}, *BOTH)
 
@@ -282,7 +282,7 @@ def proxies():
     run("proxy-socks", plain, *BOTH, env={"http_proxy": "socks5://127.0.0.1:1"}, defect="DIV-HTTP-FAILURE-TEXT")
     run("proxy-malformed", plain, *BOTH, env={"http_proxy": "http:/x"}, defect="DIV-HTTP-FAILURE-TEXT")
     run("proxy-for-files", plain, sh("mkdir -p f:/1.0.0; echo x > f:/1.0.0/x"), read("file:f://{version}"),
-        env={"file_proxy": "http://127.0.0.1:@a@"}, defect="DIV-FILE-PROXY")
+        env={"file_proxy": "http://127.0.0.1:@a@"})
 
 
 # --------------------------------------------------------------------- URLs

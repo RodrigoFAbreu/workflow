@@ -21,7 +21,7 @@ MANAGER = "{RUST_TARGET}/workflow-manager"
 PYTHON = ["{PYTHON}", "-s", "-S", "-B", "{COMPONENT}/adapters/manager_cli.py"]
 PINS = "{COMPONENT}/fixtures/pins.json"
 NO_PINS = "{COMPONENT}/fixtures/m9a_no_pins.json"
-VERSION = "1.23.3"
+VERSION = "1.23.4"
 FOUND = {}
 
 BOTH = ["--source", "90.1.0", "--source", "90.2.0"]

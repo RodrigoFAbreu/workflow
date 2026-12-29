@@ -164,8 +164,8 @@ impl Scratch {
         );
         fs::write(folder.join("retention-adoption.json"), record).unwrap();
         // `sh` writes it: a child could still have a descriptor of ours when it is started.
-        let python =
-            "#!/bin/sh\n[ \"$3\" = -c ] && { echo 3.11; exit; }\nshift 2\nexec /bin/sh \"$@\"\n";
+        let python = "#!/bin/sh\n[ \"$3\" = -c ] && { printf '3.11\\n%s' \"$0\"; exit; }\n\
+                      shift 2\nexec /bin/sh \"$@\"\n";
         let write = "mkdir \"$1\"; printf %s \"$2\" > \"$1/python3\"; chmod 755 \"$1/python3\"";
         let bin = scratch.0.join("bin");
         let done = Command::new("/bin/sh")

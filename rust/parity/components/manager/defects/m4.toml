@@ -20,7 +20,7 @@ cases = [
 [[defect]]
 id = "DIV-HTTP-MALFORMED"
 kind = "divergence"
-description = "An answer that is not valid HTTP/1.1 (D-007): a status line, a header, a Content-Length or a Transfer-Encoding out of shape, or headers or chunks cut short. Both refuse a broken status line and broken chunks with an exception that the Manager does not catch, with other words. Python also reads on after a malformed Content-Length or cut headers, where the port fails, and takes these as they are, where the port fails too: a folded header line, a space before the colon, a control character in a value, two different values of Content-Length, and headers above 64 KB. Only the port takes an answer after an empty line (D-009)."
+description = "An answer that is not valid HTTP/1.1 (D-007): a status line, a header, a Content-Length or a Transfer-Encoding out of shape, or headers or chunks cut short. Both report a broken status line and broken chunks as a fetch that failed, with other words. Python also reads on after a malformed Content-Length or cut headers, where the port fails, and takes these as they are, where the port fails too: a folded header line, a space before the colon, a control character in a value, two different values of Content-Length, and headers above 64 KB. Only the port takes an answer after an empty line (D-009)."
 link = ""
 cases = [
   "m4-answer-chunked-short-later",
@@ -40,23 +40,13 @@ cases = [
 [[defect]]
 id = "DIV-HTTP-UNUSUAL"
 kind = "divergence"
-description = "Answers that are read by the standard, and by Python in its own way (D-007, D-009): a status 103 before the answer is skipped, where Python takes it for the answer and fails; chunks in an HTTP/1.0 answer are taken as they came and those after a status 204 are not read, where Python decodes both; and more than 100 headers are accepted, where Python raises an exception. What is taken for a file still has to agree with its digest."
+description = "Answers that are read by the standard, and by Python in its own way (D-007, D-009): a status 103 before the answer is skipped, where Python takes it for the answer and fails; chunks in an HTTP/1.0 answer are taken as they came and those after a status 204 are not read, where Python decodes both; and more than 100 headers are accepted, where Python reports a fetch that failed. What is taken for a file still has to agree with its digest."
 link = ""
 cases = [
   "m4-answer-chunked-http-1.0",
   "m4-answer-chunked-no-content",
   "m4-answer-early-hints",
   "m4-answer-many-headers",
-]
-
-[[defect]]
-id = "DIV-HTTP-REDIRECT-BODY"
-kind = "divergence"
-description = "The port follows a redirect without its body. Python reads the body first, and fails when it is malformed, shorter than its Content-Length or cut by a reset (D-009)."
-link = ""
-cases = [
-  "m4-redirect-with-reset-body",
-  "m4-redirect-with-short-body",
 ]
 
 [[defect]]
@@ -104,10 +94,3 @@ cases = [
   "m4-redirect-to-ftp-root",
   "m4-url-quotes",
 ]
-
-[[defect]]
-id = "DIV-FILE-PROXY"
-kind = "divergence"
-description = "A file URL is always read from the disk. Python sends it to the proxy that the variable file_proxy names, and fails with a TypeError for a URL without a host (D-009)."
-link = ""
-cases = ["m4-proxy-for-files"]

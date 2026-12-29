@@ -2,8 +2,8 @@
 
 ["test_release_source.py::TestFetch"]
 verdict = "mirrored"
-reason = "http, file URLs and a directory, the order of the assets, redirects and their limit, refused targets, a missing asset and the size limit: the m4-answer-*, m4-redirect-*, m4-file-* and m4-mirror* cases, and m3-copy and m3-read"
-evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/parity/components/manager/tools/gen_m3_cases.py"]
+reason = "http, file URLs and a directory, the order of the assets, redirects and their limit, refused targets, a missing asset and the size limit: the m4-answer-*, m4-redirect-*, m4-file-* and m4-mirror* cases, and m3-copy and m3-read; the body of a redirect that is not read, a broken answer, an escaped character in the host and a file address with a proxy: the tests of these names in transport_tests.rs"
+evidence = ["rust/parity/components/manager/tools/gen_m4_cases.py", "rust/parity/components/manager/tools/gen_m3_cases.py", "rust/crates/workflow-manager/src/transport_tests.rs"]
 
 ["test_discovery.py::TestABodyReadKeepsToTheDeadline"]
 verdict = "mirrored"

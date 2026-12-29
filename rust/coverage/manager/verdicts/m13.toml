@@ -2,8 +2,8 @@
 
 ["test_retention_run.py::TestEndToEnd"]
 verdict = "mirrored"
-reason = "the frozen script cleans and prunes in a scratch home; every call of a run starts one copy of the release's script outside the repository, and that copy is gone afterwards"
-evidence = ["rust/crates/workflow-manager/tests/retention_engine.rs"]
+reason = "the frozen script cleans and prunes in a scratch home; every call of a run starts one copy of the release's script outside the repository, and that copy is gone afterwards; with a HOME that is no absolute path nothing is started: the m12-cleanup-home-relative* and m13-unattended-home-relative* cases"
+evidence = ["rust/crates/workflow-manager/tests/retention_engine.rs", "rust/parity/components/manager/cases/m12-cleanup-home-relative", "rust/parity/components/manager/cases/m12-cleanup-home-relative-confirmed", "rust/parity/components/manager/cases/m13-unattended-home-relative"]
 
 ["test_retention_unattended_run.py::TestPreflightAuthority"]
 verdict = "mirrored"
