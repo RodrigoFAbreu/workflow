@@ -29,12 +29,20 @@ STAGE = "cat flow.log >> flow.before 2>/dev/null; rm -f flow.log; cp flow.%d.jso
 FOUND = {}
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "killed", "limit-lock", "settings", "views", "waits", "worker-fails",
+))
+
+
 def case(label, note, runs, common=None, seconds=None, python=PYTHON):
     name = f"c24a1-{label}"
     assert name not in FOUND, name
     spec = {"id": name, "kind": "cli", "note": note, "cwd_tree": True, "argv": {"python": [*START, *python], "rust": [*START, *RUST]}}
     if seconds:
         spec["timeout"] = seconds
+    if label in LIMITED:
+        spec["timeout"] = 300
     text = json.dumps({"common": common or {}, "runs": [{"note": note, **run} for note, run in runs.items()]})
     FOUND[name] = spec, json.loads(text.replace("c23b-", "c24a1-").replace("c23d-", "c24a1-"))
 

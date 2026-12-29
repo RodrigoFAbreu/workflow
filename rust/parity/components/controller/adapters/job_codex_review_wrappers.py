@@ -39,6 +39,8 @@ r"""The cases of the job of a review by Codex in `job` (`c21i-*`).
 import copy
 import hashlib
 import json
+import os
+import signal
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -410,9 +412,24 @@ def lines_of(kind, value):
 BUILD, LINES_OF = roles.build_target, roles.lines_of
 
 
+def end_left(root):
+    """Ends the `sleep` of `SPAWN` that still runs in the folder of the scene, by its pid: a run whose record cannot take
+    the pid of its worker leaves that worker behind. The side has ended, so nothing looks at it any more."""
+    for entry in Path("/proc").glob("[0-9]*"):
+        try:
+            if os.readlink(entry / "cwd") == str(root) and (entry / "cmdline").read_bytes() == b"sleep\x00300\x00":
+                os.kill(int(entry.name), signal.SIGKILL)
+        except OSError:
+            pass
+
+
 def main(argv):
-    with mock.patch.multiple(roles, build_target=build_target, lines_of=lines_of):
-        return roles.main(argv, op=OP, merged=("run", "reconcile", "stops", "fields"))
+    try:
+        with mock.patch.multiple(roles, build_target=build_target, lines_of=lines_of):
+            return roles.main(argv, op=OP, merged=("run", "reconcile", "stops", "fields"))
+    finally:
+        if home := os.environ.get("HOME"):  # without one the failure of the case itself shows
+            end_left(Path(home).resolve() / "scene")
 
 
 if __name__ == "__main__":

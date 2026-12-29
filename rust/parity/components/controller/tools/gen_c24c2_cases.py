@@ -25,6 +25,13 @@ FOUND = {}
 LOCKS = " It needs the first PID namespace: in another one `/proc/locks` does not say who has a lock, and the program says so."
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "give-up", "give-up-files", "give-up-refused", "lost-bracket", "lost-detached", "lost-step", "lost-waiting",
+    "notices-branch", "other-boots",
+))
+
+
 def case(label, note, runs, common=None, defect=None):
     name = f"c24c2-{label}"
     assert name not in FOUND, name
@@ -32,6 +39,8 @@ def case(label, note, runs, common=None, defect=None):
             "argv": {"python": [*START, *PYTHON], "rust": [*START, *RUST]}}
     if defect:
         spec["defect"] = defect
+    if label in LIMITED:
+        spec["timeout"] = 300
     text = json.dumps({"common": common or {}, "runs": [{"note": note, **run} for note, run in runs.items()]})
     FOUND[name] = spec, json.loads(text.replace("c23b-", "c24c2-"))
 

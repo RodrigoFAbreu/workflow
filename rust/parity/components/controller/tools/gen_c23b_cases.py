@@ -22,6 +22,14 @@ STATE = "repo/docs/ai-workflow/WORKFLOW_STATE.json"
 FOUND = {}
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "abandon", "binding", "dropped-releases", "explain-branches", "explain-jobs", "explain-refused",
+    "explain-review-modes", "follow-ended", "follow-nothing", "inspect-jobs", "resume-ends", "resume-errors",
+    "resume-held", "resume-installation", "resume-refused", "status-open-jobs",
+))
+
+
 def case(label, note, runs, common=None, defect=None):
     name = f"c23b-{label}"
     assert name not in FOUND, name
@@ -29,6 +37,8 @@ def case(label, note, runs, common=None, defect=None):
             "argv": {"python": [*START, *PYTHON], "rust": [*START, *RUST]}}
     if defect:
         spec["defect"] = defect
+    if label in LIMITED:
+        spec["timeout"] = 300
     runs = [{"note": note, **run} for note, run in runs.items()]
     FOUND[name] = spec, {"common": common or {}, "runs": runs}
 

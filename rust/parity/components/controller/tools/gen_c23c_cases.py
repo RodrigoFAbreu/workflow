@@ -32,6 +32,12 @@ RESERVE = [*CHECK, "--reserve"]
 PAUSES = {"pauses": True}
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "check-caps",
+))
+
+
 def case(label, note, runs, common=None, defect=None):
     name = f"c23c-{label}"
     assert name not in FOUND, name
@@ -39,6 +45,8 @@ def case(label, note, runs, common=None, defect=None):
             "argv": {"python": [*START, *PYTHON], "rust": [*START, *RUST]}}
     if defect:
         spec["defect"] = defect
+    if label in LIMITED:
+        spec["timeout"] = 300
     runs = [{"note": note, **run} for note, run in runs.items()]
     FOUND[name] = spec, {"common": common or {}, "runs": runs}
 

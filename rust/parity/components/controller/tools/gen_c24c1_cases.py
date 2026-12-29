@@ -22,10 +22,19 @@ START = ["{PYTHON}", "{COMPONENT}/adapters/cli_job_wrappers.py", "scene.json"]
 FOUND = {}
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "limit-conflicts", "limit-moves", "notices-reviews", "step-again", "step-drain", "step-route-sources",
+    "step-routes",
+))
+
+
 def case(label, note, runs, common=None):
     name = f"c24c1-{label}"
     assert name not in FOUND, name
     spec = {"id": name, "kind": "cli", "note": note, "cwd_tree": True, "argv": {"python": [*START, *PYTHON], "rust": [*START, *RUST]}}
+    if label in LIMITED:
+        spec["timeout"] = 300
     text = json.dumps({"common": common or {}, "runs": [{"note": note, **run} for note, run in runs.items()]})
     FOUND[name] = spec, json.loads(text.replace("c23b-", "c24c1-").replace("c23d-", "c24c1-"))
 

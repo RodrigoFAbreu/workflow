@@ -56,6 +56,13 @@ def text_of(value):
     return json.dumps(value, indent=1, ensure_ascii=False) + "\n"
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "generation-torn-impl", "generator-guard", "generator-plants", "impl-ends", "plan-ends", "plan-refused",
+    "real-impl", "real-plan", "review-ends-implementation", "review-ends-plan", "review-gate",
+))
+
+
 def case(label, note, runs, common=None, adapter="job_step_wrappers"):
     name = f"c24b1-{label}"
     assert name not in FOUND, name
@@ -66,6 +73,8 @@ def case(label, note, runs, common=None, adapter="job_step_wrappers"):
               f"{adapter}.run"]
     spec = {"id": name, "kind": "cli", "note": note, "cwd_tree": True,
             "argv": {"python": [*wrapper, *python], "rust": [*wrapper, "{RUST_TARGET}/workflow-controller-parity-shim"]}}
+    if label in LIMITED:
+        spec["timeout"] = 300
     FOUND[name] = {"case.json": text_of(spec), "input/scene.json": text_of({"common": common or {}, "runs": runs})}
 
 

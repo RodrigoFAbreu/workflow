@@ -120,6 +120,12 @@ def workflow_spec(release, rule):
                      "rust": [*start, "{RUST_TARGET}/workflow-controller-parity-shim"]}}
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "command-lines-documented",
+))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
@@ -134,6 +140,8 @@ def main(argv=None):
                   spec("right", "The command lines that the tests of the documents hold for right.", RIGHT),
                   spec("wrong", "The command lines that the tests of the documents hold for wrong.", WRONG),
                   *(workflow_spec(release, rule) for release, rules in QUESTIONS.items() for rule in rules)):
+        if found["id"].removeprefix("c24d-") in LIMITED:
+            found["timeout"] = 300
         path = COMPONENT / "cases" / found["id"] / "case.json"
         text = json.dumps(found, indent=2, ensure_ascii=False) + "\n"
         if args.check:

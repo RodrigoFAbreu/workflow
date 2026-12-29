@@ -30,9 +30,17 @@ def text_of(value):
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
+#: Slow cases: each gets a limit of its own (`../test_limits.py`).
+LIMITED = frozenset((
+    "review-says-implementation", "review-says-plan",
+))
+
+
 def case(label, spec, files=()):
     name = f"sweep-{label}"
     assert name not in FOUND, name
+    if label in LIMITED:
+        spec = {**spec, "timeout": 300}
     FOUND[name] = {"case.json": text_of({"id": name, **spec}),
                    **{f"input/{path}": text for path, text in dict(files).items()}}
 
