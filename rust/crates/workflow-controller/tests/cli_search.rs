@@ -332,6 +332,66 @@ fn a_script_of_the_target_runs_with_no_python_of_its_worktrees() {
     assert_eq!(ran, ["plain/tools/python3"], "{said}");
 }
 
+/// A script of the Workflow starts Git and `gh` by name, so its `PATH` finds those of the host.
+#[test]
+fn a_script_of_the_workflow_gets_the_path_of_the_host() {
+    let scene = Scene::new();
+    for tool in ["git", "gh"] {
+        let own = format!("own-{tool}");
+        std::fs::create_dir(scene.at(&own)).unwrap();
+        std::fs::create_dir(scene.at(tool)).unwrap();
+        symlink(scene.at("wt/tools").join(tool), scene.at(tool).join(tool)).unwrap();
+    }
+    symlink("/usr/bin/git", scene.at("own-git/git")).unwrap();
+    let path = std::env::var_os("PATH").unwrap();
+    let mut pythons = std::env::split_paths(&path).map(|folder| folder.join("python3"));
+    let python = pythons.find(|file| file.exists()).unwrap();
+    symlink(python, scene.at("own-git/python3")).unwrap();
+    scene.stand_in("own-gh/gh", 0);
+    let script = "import os, shutil\n\
+                  print([os.environ['PATH'], shutil.which('git'), shutil.which('gh')])\n";
+    let own = ["own-git", "own-gh", "=/usr/bin"];
+    let around =
+        |before: &[&'static str], after: &[&'static str]| [before, &own[..], after].concat();
+    // What the script gets, when it is not all of `path`.
+    let some = |path: Vec<&'static str>| (path, own.to_vec());
+    let all = |path: Vec<&'static str>| (path.clone(), path);
+    let cases = [
+        some(around(&["git"], &[])),
+        some(around(&["gh"], &[])),
+        some(around(&["git", "gh"], &[])),
+        some(around(&[], &["git", "gh"])),
+        some(around(&["main/tools"], &["wt/tools"])),
+        some(around(&["=tools", "="], &["=."])),
+        all(around(&[], &[])),
+        all(around(
+            &["missing", "with a space"],
+            &["own-git", "own-git/", "=/usr/bin/../bin", "own-gh"],
+        )),
+    ];
+    for root in ["main", "wt"] {
+        for (path, kept) in &cases {
+            let request = json!({
+                "op": "contract.call",
+                "args": ["run_in_private_copy", scene.at(root), {"tools/a.py": script}, "tools/a.py", []],
+            });
+            let file = scene.0.write("request", request.to_string());
+            let mut command = Command::new("/bin/sh");
+            command.args(["-c", "exec \"$0\" < \"$1\""]);
+            command.args([SHIM.as_ref(), file.as_os_str()]);
+            let (_, said) = scene.run("plain", path, command);
+            let kept = kept.iter().map(|name| match name.strip_prefix('=') {
+                Some(absolute) => absolute.to_owned(),
+                None => scene.at(name).display().to_string(),
+            });
+            let kept = kept.collect::<Vec<_>>().join(":");
+            let [git, gh] = ["own-git/git", "own-gh/gh"].map(|name| scene.at(name));
+            let expected = format!("['{kept}', '{}', '{}']", git.display(), gh.display());
+            assert!(said.contains(&expected), "{root} {path:?}: {said}");
+        }
+    }
+}
+
 // ---- in a repository that a Manager and a Workflow manage ----
 
 /// Folders of a [`CommandScene`] that lie in the repository, in a linked worktree of it, that hold links
@@ -480,5 +540,40 @@ fn a_script_that_changes_or_goes_during_the_last_check_starts_no_worker() {
             "{job}"
         );
         assert!(job["worker_process"].is_null(), "{job}");
+    }
+}
+
+/// The same for a whole command, whatever the place of the folder on `PATH` is.
+#[test]
+fn a_step_gives_its_workflow_the_programs_of_the_host() {
+    for tool in ["git", "gh"] {
+        let folder = Folder::new();
+        let answer = match tool {
+            "git" => "exec /usr/bin/git \"$@\"",
+            _ => "exit 0",
+        };
+        let run = json!({"claude": "turn; eof\n"});
+        let scene = managed(&folder, &run, tool, answer);
+        let mut flow: Json = serde_json::from_str(&scene.text("flow.json")).unwrap();
+        let seen = scene.path("seen");
+        let ask = format!(
+            "{{ command -v {tool}; echo \"$PATH\"; }} >> '{}'",
+            seen.display()
+        );
+        for answer in flow["next-action"].as_array_mut().unwrap() {
+            answer["sh"] = json!(ask);
+        }
+        std::fs::write(scene.path("flow.json"), flow.to_string()).unwrap();
+        let path = [&IN_THE_CHECKOUTS[..], &["bin"], &IN_THE_CHECKOUTS].concat();
+        let done = scene.run_with(only(&scene, &path), &["step", "repo"]);
+        assert_eq!(done.code, Some(0), "{done:?}");
+        let own = scene.path("bin").join(tool);
+        let expected = [own.display().to_string(), only(&scene, &["bin"])];
+        let seen = scene.text("seen");
+        let lines: Vec<&str> = seen.lines().collect();
+        assert!(
+            !lines.is_empty() && lines.chunks(2).all(|two| two == expected),
+            "{tool}: {seen}"
+        );
     }
 }

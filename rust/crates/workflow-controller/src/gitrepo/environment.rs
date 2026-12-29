@@ -11,10 +11,13 @@
 //! they win over every other setting of the environment.
 
 use std::ffi::{OsStr, OsString};
+use std::path::Path;
 
 use workflow_core::git_environment::is_kept;
+use workflow_core::programs::{path_for, trusted_path};
 
 use super::subprocess::{environ, inherited_environ, Environment};
+use super::target::folders_around;
 
 /// What a command does.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -63,11 +66,21 @@ pub fn settle(env: &mut Environment, work: Work) {
     env.extend(added.map(|(name, value)| (name.into(), value)));
 }
 
-/// [`environ`] for a script of the target's Workflow, which starts Git itself. `workflow_contract` reads the
+/// The environment for a script of the Workflow at `root`, which starts Git and `gh` itself, by name: its
+/// `PATH` has the folders in which both are looked up for the Controller. `workflow_contract` reads the
 /// settings of the environment with their scope and refuses the run when it cannot switch one off; so it also
 /// has to see the variable that sets a program of its own.
-pub(crate) fn script_environ() -> Environment {
-    let mut env = environ();
+pub(crate) fn script_environ(root: &Path) -> Environment {
+    let mut env = inherited_environ();
+    let folders = folders_around(root);
+    let path = trusted_path(
+        env.get(OsStr::new("PATH")).map(OsString::as_os_str),
+        &folders,
+    );
+    let path = ["git", "gh"]
+        .iter()
+        .fold(path, |path, name| path_for(name.as_ref(), path, &folders));
+    env.extend(path.map(|path| ("PATH".into(), path)));
     env.retain(|name, _| is_kept(name.as_encoded_bytes()) || name == "GIT_TEST_FSMONITOR");
     env.insert(NO_REPLACE_OBJECTS.0.into(), NO_REPLACE_OBJECTS.1.into());
     env

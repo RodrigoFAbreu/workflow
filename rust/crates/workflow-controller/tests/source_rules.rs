@@ -472,6 +472,18 @@ const PROGRAM_NAMES: &[Allowed] = &[
         "the text of a refusal",
     ),
     (
+        "gitrepo/environment.rs",
+        "script_environ",
+        "git",
+        "a program that a script of the Workflow starts by name",
+    ),
+    (
+        "gitrepo/environment.rs",
+        "script_environ",
+        "gh",
+        "a program that a script of the Workflow starts by name",
+    ),
+    (
         "gitrepo/subprocess.rs",
         "run",
         "git",
