@@ -341,7 +341,9 @@ fn only_the_recorded_process_is_ended() {
         assert_eq!(has_ended, !is_unknown, "{recorded:?}");
         if is_unknown {
             let gone = identity(ticks + 1);
-            follow_without_reaching_the_anchor(&recorded, &gone, &mut sleeper);
+            let why = "was recorded without its start time: the process with that number may be \
+                       another program's and got no signal";
+            follow_without_reaching_the_anchor((&recorded, why), &gone, &mut sleeper);
         }
     }
     let settle = LIMIT / 2;
@@ -387,7 +389,10 @@ fn no_number_of_another_namespace_gets_a_signal() {
     assert!(is_untouched(&mut unrelated), "of a record");
     assert!(!has_ended);
 
-    follow_without_reaching_the_anchor(&recorded, &identity(i32::MAX.into()), &mut unrelated);
+    let why = "still runs and cannot be reached from here: /proc shows the process numbers of \
+               another PID namespace";
+    let gone = identity(i32::MAX.into());
+    follow_without_reaching_the_anchor((&recorded, why), &gone, &mut unrelated);
 
     let left = OwnedProcess {
         pid: PyInt::from_i64(number.into()),
@@ -422,8 +427,19 @@ impl Caller for Nobody {
     type Error = Raised;
 }
 
-/// The request to the recorded anchor, and its end.
-fn follow_without_reaching_the_anchor(anchor: &Value, gone: &Value, unrelated: &mut Child) {
+/// The request to the recorded anchor, and its end. Each is refused, and the text says `why`.
+fn follow_without_reaching_the_anchor(
+    (anchor, why): (&Value, &str),
+    gone: &Value,
+    unrelated: &mut Child,
+) {
+    let Some(Value::Int(pid)) = anchor.get("pid") else {
+        panic!("no number: {anchor:?}");
+    };
+    let text = format!(
+        "the stdin anchor (pid {pid}) {why}. It ends itself 60 s after the last process of the job; \
+         then run this again",
+    );
     let dir = Dir::new();
     let streams = ["out", "err"].map(|name| dir.0.join(name));
     streams.iter().for_each(|path| fs::write(path, "").unwrap());
@@ -444,6 +460,7 @@ fn follow_without_reaching_the_anchor(anchor: &Value, gone: &Value, unrelated: &
         let error = reattach(&record, &mut Nobody).unwrap_err();
         assert!(is_untouched(unrelated), "{what}");
         assert_eq!(error.class_name(), "LifecycleWorkerUnverifiableError");
+        assert_eq!(error.to_string(), text, "{what}");
     }
 }
 

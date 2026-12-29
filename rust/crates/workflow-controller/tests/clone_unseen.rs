@@ -151,6 +151,18 @@ fn a_change_that_the_index_describes_as_none() {
     scene.assert_left(None, left, &[], "not watched");
 }
 
+/// A status does not show such a change, whichever of the two marks the path has.
+#[test]
+fn a_tracked_path_that_the_index_does_not_watch() {
+    let left = r#""refs": [], "unwatched": 1, "changed": 0, "ignored": 0"#;
+    for flag in ["--skip-worktree", "--assume-unchanged"] {
+        let scene = Scene::of("");
+        git(scene.clone(), &["update-index", flag, "src.txt"]);
+        scene.shell("echo changed > src.txt");
+        scene.assert_left(None, left, &[], flag);
+    }
+}
+
 #[test]
 fn a_clean_clone_with_every_kind_of_file_holds_none() {
     let scene = Scene::of(
@@ -167,6 +179,8 @@ fn a_clean_clone_with_every_kind_of_file_holds_none() {
     );
     let ident = fs::read(scene.clone().join("ident.txt")).unwrap();
     assert!(ident.starts_with(b"$Id: "));
+    let ends = fs::read(scene.clone().join("crlf.txt")).unwrap();
+    assert_eq!(ends, b"one\r\ntwo\r\n");
     scene.assert_none(None);
 }
 
@@ -366,10 +380,11 @@ fn nothing_of_the_look_stays() {
 }
 
 /// Names that hold what separates the fields of an answer of Git.
-const NAMES: [&[u8]; 10] = [
+const NAMES: [&[u8]; 11] = [
     b"run.log",
     b"run-12:30:45.log",
     b"d:5:x/run.log",
+    b".gitignore:1:*.log",
     b"e/.gitignore:1:*.log",
     b"a\tb.log",
     b":1:\tb.log",

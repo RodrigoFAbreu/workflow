@@ -388,6 +388,10 @@ fn the_settings_of_the_environment_reach_git() {
         ask("gitrepo.call", serde_json::json!([name, repo]), &env);
     }
     assert!(!seen.exists());
+    // The same settings start the program for a Git of the person.
+    let mut own = Command::new("git");
+    let own = own.args(["-C", repo.to_str().unwrap(), "status"]).envs(env);
+    assert!(own.output().unwrap().status.success() && seen.exists());
     let log = "alias.shown=log -1 --format=%s";
     let parameters = format!("'{log}'");
     let env = [("GIT_CONFIG_PARAMETERS", Path::new(&parameters))];

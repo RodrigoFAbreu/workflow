@@ -130,7 +130,10 @@ pub(crate) fn program_for(name: &OsStr, path: Option<&OsString>) -> OsString {
 mod tests {
     use std::os::unix::fs::symlink;
 
+    use workflow_core::git::{GitError, SpawnError, Timeout};
+
     use super::*;
+    use crate::gitrepo::subprocess::{environ, run, Call, Input};
     use crate::release_txn::run_command;
 
     struct Scene(PathBuf);
@@ -242,7 +245,109 @@ mod tests {
         assert_eq!(folders_or_itself(&below), std::slice::from_ref(&below));
     }
 
-    /// No other test of this program sets a target.
+    /// A folder in the repository of the home folder itself is a target of its own.
+    fn assert_a_folder_below_the_home_folder(scene: &Scene) {
+        let (home, below) = (scene.at("me"), scene.at("me/below"));
+        std::fs::create_dir_all(home.join(".git")).unwrap();
+        std::fs::create_dir(&below).unwrap();
+        std::env::set_var("HOME", &home);
+        assert_eq!(folders_or_itself(&home), [""; 0].map(PathBuf::from));
+        assert_eq!(folders_or_itself(&below), [below]);
+    }
+
+    /// The cases that the programs of the Workflow share, as the Controller looks a program up, starts it and
+    /// says which one it does not use.
+    #[test]
+    fn the_shared_cases_hold_for_a_start() {
+        use std::os::unix::fs::PermissionsExt;
+
+        const NAME: &str = "gitrepo::target::tests::the_shared_cases_hold_for_a_start";
+        // It sets the variables, the folder and the target of its process, so it has one of its own.
+        if std::env::var_os("SHARED_CASES").is_none() {
+            let mut own = std::process::Command::new(std::env::current_exe().unwrap());
+            let done = own.args(["--exact", NAME]).env("SHARED_CASES", "1");
+            let done = done.output().unwrap();
+            let said = String::from_utf8_lossy(&[done.stdout, done.stderr].concat()).into_owned();
+            assert!(done.status.success() && said.contains("1 passed"), "{said}");
+            return;
+        }
+        let cases = include_str!("../../../workflow-core/tests/data/program_cases.json");
+        let cases: serde_json::Value = serde_json::from_str(cases).unwrap();
+        let text = |value: &serde_json::Value| value.as_str().unwrap().to_owned();
+        let list = |value: &serde_json::Value| value.as_array().unwrap().clone();
+        let scene = Scene::new();
+        let filled = |text: &str| text.replace("{top}", scene.0.to_str().unwrap());
+        let tool = |name: &str| {
+            scene.write(name, "#!/bin/sh\necho \"$0\"\n");
+            let mode = std::fs::Permissions::from_mode(0o755);
+            std::fs::set_permissions(scene.at(name), mode).unwrap();
+        };
+        let layout = &cases["layout"];
+        for name in list(&layout["folders"]) {
+            std::fs::create_dir_all(scene.at(&text(&name))).unwrap();
+        }
+        for (name, content) in layout["files"].as_object().unwrap() {
+            scene.write(name, &filled(&text(content)));
+        }
+        for name in list(&layout["programs"]) {
+            tool(&text(&name));
+        }
+        for link in list(&layout["links"]) {
+            symlink(text(&link[1]), scene.at(&text(&link[0]))).unwrap();
+        }
+        let started = |program: &str| {
+            let call = Call {
+                argv: &[program.into()],
+                env: &environ(),
+                cwd: None,
+                input: Input::Null,
+                timeout: Timeout::Int(20),
+                is_the_users: false,
+            };
+            match run(&call) {
+                Ok(done) => Some(String::from_utf8(done.stdout).unwrap()),
+                Err(GitError::Spawn(error)) if error.errno == SpawnError::ENOENT => None,
+                Err(error) => panic!("{error}"),
+            }
+        };
+        for case in list(&cases["program"]) {
+            std::env::set_var("HOME", scene.at(case["home"].as_str().unwrap_or("plain")));
+            std::env::set_var("PATH", filled(&text(&case["path"])));
+            set(repository_folders(
+                &py_realpath(&scene.at(&text(&case["place"]))).unwrap(),
+            ));
+            let found = case["is"].as_str().map(|name| scene.at(name));
+            assert_eq!(which("tool").unwrap().map(PathBuf::from), found, "{case}");
+            let line = found.map(|found| format!("{}\n", found.display()));
+            assert_eq!(started("tool"), line, "{case}");
+            let unused = case["left_out"].as_str().map(filled);
+            let unused = unused.map_or_else(String::new, |file| {
+                format!(" ({file} is not used: it lies in the repository, or its PATH entry is not absolute)")
+            });
+            assert_eq!(left_out("tool", &target()).unwrap(), unused, "{case}");
+        }
+
+        // No entry is left, also where the working folder has the program.
+        tool("own/tool");
+        let own = scene.at("own");
+        std::env::set_current_dir(&own).unwrap();
+        set(vec![own.clone()]);
+        for path in ["", ":", ".", "bin", own.to_str().unwrap()] {
+            std::env::set_var("PATH", path);
+            assert_eq!(started("tool"), None, "{path}");
+        }
+        // A path stays, and without a `PATH` the folders of the system count.
+        let named = own.join("tool");
+        let named = named.to_str().unwrap();
+        assert_eq!(started(named), Some(format!("{named}\n")));
+        assert_eq!(left_out(named, &target()).unwrap(), "");
+        std::env::remove_var("PATH");
+        assert!(which("sh").unwrap().is_some());
+        assert_eq!(environ().get(OsStr::new("PATH")), None);
+        assert_a_folder_below_the_home_folder(&scene);
+    }
+
+    /// No other test of this process sets a target.
     #[test]
     fn a_program_of_the_host_is_not_looked_up_in_the_target() {
         let scene = Scene::new();
