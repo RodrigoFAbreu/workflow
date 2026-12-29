@@ -53,6 +53,8 @@ pub struct HostCommand<'a> {
     pub cwd: &'a Path,
     pub env: &'a Environment,
     pub timeout: Duration,
+    /// Its standard input; nothing is there without one.
+    pub stdin: Option<&'a str>,
 }
 
 /// How a program on the host ended.
@@ -203,13 +205,19 @@ pub fn host_launcher() -> Result<Option<Vec<OsString>>, WorkflowError> {
     Ok(which("unshare")?.map(|unshare| std::iter::once(unshare).chain(flags).collect()))
 }
 
-/// The script for one command: the setup and the command, then the marker with the command's own
-/// status. A line that swallows what follows leaves no marker, which is a failure.
-pub fn host_script(setup: &[String], body: &str, nonce: &str) -> String {
+/// The start of a script: it reads the token of the run from standard input into a variable that is not
+/// exported, and the commands get no input. So neither the command line nor the environment of the shell
+/// shows the token.
+pub const HOST_SCRIPT_START: &str = "IFS= read -r __ft2n; exec </dev/null; ";
+
+/// The script for one command: [`HOST_SCRIPT_START`], the setup and the command, then the marker with the
+/// token and the command's own status. A line that swallows what follows leaves no marker, which is a
+/// failure.
+pub fn host_script(setup: &[String], body: &str) -> String {
     let lines = setup.iter().map(String::as_str).chain([body]);
     let lines: Vec<&str> = lines.collect();
     format!(
-        "{}; __ft2=$?; printf '\\n{nonce}:%s\\n' \"$__ft2\"; exit \"$__ft2\"",
+        "{HOST_SCRIPT_START}{}; __ft2=$?; printf '\\n%s:%s\\n' \"$__ft2n\" \"$__ft2\"; exit \"$__ft2\"",
         lines.join("; ")
     )
 }
@@ -316,7 +324,7 @@ impl Place<'_> {
         self.deadline.saturating_sub((self.sources.clock)())
     }
 
-    fn sh(&self, script: &str, timeout: Duration) -> Result<Ran> {
+    fn sh(&self, script: &str, stdin: Option<&str>, timeout: Duration) -> Result<Ran> {
         let shell = ["/bin/sh", "-c", script].map(OsString::from);
         let argv: Vec<OsString> = self.launcher.iter().cloned().chain(shell).collect();
         (self.plan.run)(&HostCommand {
@@ -324,13 +332,14 @@ impl Place<'_> {
             cwd: &self.clone,
             env: &self.env,
             timeout,
+            stdin,
         })
     }
 
     /// Why the host does not run the launcher.
     fn launcher_refusal(&self) -> Result<Option<String>> {
         let (least, most) = CHECK_SECONDS;
-        let ran = match self.sh("true", self.left().clamp(least, most)) {
+        let ran = match self.sh("true", None, self.left().clamp(least, most)) {
             Ok(ran) => ran,
             Err(error) => {
                 let problem = not_run(error)?;
@@ -353,7 +362,7 @@ impl Place<'_> {
 
     fn run<'b>(&self, setup: &[String], body: &'b str) -> Result<Command<'b>> {
         let nonce = (self.sources.nonce)()?;
-        let script = host_script(setup, body, &nonce);
+        let script = host_script(setup, body);
         let left = self.left();
         let mut command = Command {
             body,
@@ -367,7 +376,7 @@ impl Place<'_> {
         if left.is_zero() {
             command.timed_out = true;
         } else {
-            match self.sh(&script, left) {
+            match self.sh(&script, Some(&format!("{nonce}\n")), left) {
                 Err(error) => command.output = format!("could not be run: {}", not_run(error)?),
                 Ok(ran) => {
                     (command.status, command.timed_out) = (ran.exit_code, ran.timed_out);

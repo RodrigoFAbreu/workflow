@@ -44,7 +44,8 @@ fn call(args: &Args) -> Result<Outcome, BadRequest> {
             hostname: context.owned("hostname")?,
             machine_id: context.owned("machine_id")?,
         },
-    );
+    )
+    .by_its_self_link();
     let records = given.items("records")?;
     let generation = given.field("generation");
     let shown = match name {
@@ -72,10 +73,10 @@ fn call(args: &Args) -> Result<Outcome, BadRequest> {
                 let assessed = &assessed.map_err(JobError::Raised)?;
                 let (owned, _) = job::owned_work(record, processes)?;
                 Ok(vec![
-                    job::active_guidance("job-1", assessed, root, then)?,
+                    job::active_guidance("job-1", assessed, root, then, false)?,
                     job::unverifiable_guidance("job-1", assessed, root)?,
-                    job::owned_guidance("job-1", &owned, root, then, false)?,
-                    job::owned_guidance("job-1", &owned, root, then, true)?,
+                    job::owned_guidance("job-1", &owned, root, then, false, true)?,
+                    job::owned_guidance("job-1", &owned, root, then, true, true)?,
                 ])
             };
             let show = |texts: Vec<String>| Value::List(texts.into_iter().map(string).collect());
@@ -120,7 +121,7 @@ fn call(args: &Args) -> Result<Outcome, BadRequest> {
             };
             let ended = on.supervise_jobs_with(&|record, recorder| {
                 look("before");
-                let ended = scripted.follow(record, recorder);
+                let ended = scripted.follow(record, recorder, &processes.context());
                 look("after");
                 ended
             });

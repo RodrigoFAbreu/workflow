@@ -383,11 +383,11 @@ verdict = "mirrored"
 reason = "cases g2-copy-containment (listed paths and changed symlinks) and g2-copy-symlinked-directory (a tracked file below a symlinked directory, a link to a directory, a listed glob name)"
 
 ["workflow_integration_test.py::TestGoverningVersionSweepEarlyCommandConformance"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep"
 
 ["workflow_integration_test.py::TestDeclarationCoverageEarlyCommandConformance"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command and document text, which no case or Rust test covers (D-033 keeps these checks): what the plan commands call and in which order, and what they and PLAN_REVIEW_WORKFLOW.md say; the order of the generator's own checks is covered by g2-plan-declaration and g2-plan-sweep-before-declaration"
 
 # -- Sequences, locks and the retention archive, recorded or tested one by one.

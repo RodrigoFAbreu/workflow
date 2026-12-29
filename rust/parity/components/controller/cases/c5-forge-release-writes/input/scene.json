@@ -4,6 +4,7 @@
     {"call": "forge.create_release", "args": ["v1.0.0", ["dist/./pkg.whl", "/abs//SHA256SUMS"], "1.0.0", "the notes\n"], "gh": [{"out": "https://github.com/owner/name/releases/tag/v1.0.0\n"}]},
     {"call": "forge.create_release", "args": ["v1.0.0", [], "", ""], "gh": [{}]},
     {"call": "forge.create_release", "args": ["--draft", ["--clobber", ""], "--title", "é"], "gh": [{}]},
+    {"call": "forge.create_release", "args": ["v1.0.0", ["--clobber", ""], "--title", "é"], "gh": [{}]},
     {"call": "forge.create_release", "args": ["v1.0.0", ["a"], "1.0.0", "n"], "gh": [{"exit": 1, "err": "tag v1.0.0 doesn't exist in the repo owner/name, aborting due to --verify-tag flag\n"}]},
     {"call": "forge.create_release", "args": ["v1.0.0", ["a"], "1.0.0", "n"], "gh": [{"exit": 1, "err": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com\n"}]},
     {"call": "forge.create_release", "args": ["v1.0.0", ["a"], "1.0.0", "n"], "options": {"timeout": 3}, "gh": [{"hang": 60}]},

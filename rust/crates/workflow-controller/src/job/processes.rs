@@ -38,6 +38,13 @@ impl<'a> Processes<'a> {
         }
     }
 
+    /// [`Processes::new`] over a scripted folder that is this namespace's only where its `self`
+    /// says so, as a real `/proc` does.
+    pub(crate) fn by_its_self_link(mut self) -> Self {
+        self.reaper = Reaper::as_the_tree_says(self.root, Box::new(|_| Ok(false)));
+        self
+    }
+
     pub(crate) fn root(&self) -> &'a Path {
         self.root
     }
@@ -69,6 +76,14 @@ impl<'a> Processes<'a> {
     ) -> Result<LivenessAssessment, WorkflowError> {
         let context = self.context().into_owned();
         worker::assess_in_context(self.root, worker_process, context)
+    }
+
+    /// [`worker::recorded_anchor_state`]
+    pub(super) fn anchor_state(&self, record: &Value) -> super::Result<&'static str> {
+        let field = |key| record.get(key).unwrap_or(&Value::None);
+        let (anchor, process) = (field("worker_anchor"), field("worker_process"));
+        let state = worker::recorded_anchor_state(self.root, anchor, process, &self.context());
+        state.map_err(super::JobError::Raised)
     }
 
     /// Whether the process with the recorded `pid` and `start_ticks` runs; `None` when nobody can

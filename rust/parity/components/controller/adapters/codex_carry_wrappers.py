@@ -37,6 +37,7 @@ r"""The cases of the carry of an apply role's uncommitted files (`c20b-*`).
    "kept".
 """
 import errno
+import hashlib
 import json
 import os
 import re
@@ -392,7 +393,7 @@ list() {
 
 
 def scene_files():
-    managed = {f"scripts/{name}": {"sha256": "0" * 64} for name in SCRIPTS}
+    managed = {f"scripts/{name}": {"sha256": hashlib.sha256(text.encode()).hexdigest()} for name, text in SCRIPTS.items()}
     record = {"workflow_version": "2.29.22", "managed": managed}
     library = f"python='{sys.executable}'\nadapters='{Path(__file__).resolve().parent}'\n{LIBRARY}"
     return [{"write": "lib.sh", "text": library},

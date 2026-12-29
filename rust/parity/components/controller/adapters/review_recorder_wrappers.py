@@ -231,6 +231,9 @@ class Scene:
                 "    verdict_text: str | None = None,\n", "    verdict_body: str | None = None,\n")
             assert old in source[head:]
             path.write_text(source[:head] + source[head:].replace(old, new, 1))
+            managed = fixture.managed(root)
+            managed["scripts/workflow_state.py"]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+            fixture.install(root, managed, "2.29.22")
         elif test == "staged":
             (root / "stray.txt").write_text("x\n")
             fixture.git(root, "add", "stray.txt")
@@ -349,11 +352,10 @@ ws.state_transaction(root, lambda state: ws.route_work_item(
         scripts.mkdir()
         (scripts / "workflow_protocol.py").write_text("# Scripted protocol\n")
         (scripts / DRIVER).write_text("# Replaced by the recorder\n")
-        native = executable(scripts / "workflow", "#!/bin/sh\necho native\n")
+        executable(scripts / "workflow", "#!/bin/sh\necho native\n")
         fixture.install(self.root, {
-            "scripts/workflow_protocol.py": {},
-            f"scripts/{DRIVER}": {},
-            "scripts/workflow": {"sha256": hashlib.sha256(native.read_bytes()).hexdigest()},
+            f"scripts/{name}": {"sha256": hashlib.sha256((scripts / name).read_bytes()).hexdigest()}
+            for name in ("workflow_protocol.py", DRIVER, "workflow")
         }, "2.29.22")
         (self.root / "README.md").write_text("scripted target\n")
         fixture.commit(self.root, "fixture")

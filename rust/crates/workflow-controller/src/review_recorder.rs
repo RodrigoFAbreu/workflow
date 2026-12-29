@@ -275,7 +275,8 @@ fn scripts(root: &Path) -> Result<ScriptSet> {
         ]))
         .into());
     }
-    protocol::script_set(root, &managed, true)
+    // `run` holds them to the record.
+    protocol::script_set(root, &managed, false)
 }
 
 fn digest_refusal(
@@ -377,6 +378,7 @@ fn run(
         ("stdout_tail", string("")),
         ("stderr_tail", string("")),
     ]);
+    protocol::require_recorded(&protocol::read_managed(root)?, &scripts)?;
     let driver = driver_source().into_bytes();
     if let Some((_, source)) = scripts
         .sources

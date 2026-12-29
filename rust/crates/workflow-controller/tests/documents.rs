@@ -1,4 +1,4 @@
-//! What the documents of the Controller v1.35.1 state about the program: its harnesses, its exit
+//! What the documents of the Controller v1.35.3 state about the program: its harnesses, its exit
 //! codes, its first line of `--version`, and the notes that go from a pull request into a release.
 //!
 //! The command lines that they state are the parity cases `c24d-command-lines-*`.
@@ -121,7 +121,7 @@ fn the_version_is_told_before_a_wrong_option() {
         let text = String::from_utf8(done.stdout).unwrap();
         let lines: Vec<&str> = text.lines().collect();
         assert_eq!(lines.len(), 2, "{text}");
-        assert_eq!(lines[0], "workflow-controller 1.35.1");
+        assert_eq!(lines[0], "workflow-controller 1.35.3");
         assert!(lines[1].starts_with("runtime: "), "{text}");
         assert_eq!(done.stderr, b"");
     }

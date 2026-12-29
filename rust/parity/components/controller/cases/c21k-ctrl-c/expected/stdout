@@ -658,8 +658,6 @@ seen "PLANNED launched=false process=- outcome=- accounting=open reserved=reserv
 seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=1 given=0 sandboxes=0"
 seen "LAUNCHED launched=true process=- outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=1"
 seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=2 given=0 sandboxes=1"
-seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=0 sandboxes=1"
-seen "LAUNCHED launched=true process=there outcome=- accounting=open reserved=reservations events=3 given=1 sandboxes=1"
 file 644 jobs/c21k-ctrl-c.json
    controller_generation: "gen-1"
    controller_runtime: {"build_origin": null, "generation": "gen-1", "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
@@ -693,37 +691,6 @@ file 600 jobs/c21k-ctrl-c/events.jsonl
    {"at": "2026-01-02T03:04:11Z", "command": "functional.test", "event": "planned", "job_id": "c21k-ctrl-c", "seq": 1, "v": 1}
    {"at": "2026-01-02T03:04:14Z", "event": "launched", "job_id": "c21k-ctrl-c", "seq": 2, "v": 1}
    {"at": "2026-01-02T03:04:16Z", "event": "worker_spawned", "job_id": "c21k-ctrl-c", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
-file 644 jobs/c21k-ctrl-c/functional-evidence-flow-1.json
-   {
-     "flow_id": "flow-1",
-     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
-     "log_digest": "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa",
-     "ran_at": "2026-01-02T03:04:17Z",
-     "reporter": "workflow-controller 1.35.1",
-     "run_ref": "controller:c21k-ctrl-c",
-     "status": "passed",
-     "summary": {
-       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
-       "text": "passed of flow-1"
-     }
-   }
-   (no end of line)
-file 644 jobs/c21k-ctrl-c/functional-evidence-flow-2.json
-   {
-     "flow_id": "flow-2",
-     "head": "f71b16a1caf1edcac18777d3cffa532575c8b877",
-     "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
-     "ran_at": "2026-01-02T03:04:18Z",
-     "reporter": "workflow-controller 1.35.1",
-     "run_ref": "controller:c21k-ctrl-c",
-     "status": "failed",
-     "summary": {
-       "checklist_blob": "853582376f07c8160394b46062eca32433b35860",
-       "reason": "defect",
-       "text": "failed of flow-2"
-     }
-   }
-   (no end of line)
 file 600 reviews/claude-auth.lock
 file 644 runs/run-1.json
    command: "run"
@@ -754,8 +721,6 @@ file 644 usage.json
 file 600 usage.lock
 workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
 workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
-workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-ctrl-c/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-ctrl-c"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-ctrl-c\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
-workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-ctrl-c/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-ctrl-c"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"f71b16a1caf1edcac18777d3cffa532575c8b877\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-ctrl-c\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"reason\": \"defect\",\n    \"text\": \"failed of flow-2\"\n  }\n}"}
 workflow {"asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
 ACTIVE_MILESTONE.md
 ai-workflow

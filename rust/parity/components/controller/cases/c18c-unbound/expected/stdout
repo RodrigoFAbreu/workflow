@@ -31,7 +31,7 @@ ok "settled"
 == ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
 ok "job1"
 ok ""
-== ["sh", "sed -i 's,/functional/job1,/functional/job2,g' fake/composed.json"]
+== ["sh", "sed -i 's,/functional/job1,/functional/job2,g; s,\"job1\",\"job2\",g' fake/composed.json"]
 ok ""
 == ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\nEND"]
 ok ""
@@ -66,7 +66,7 @@ ok "settled"
 == ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
 ok "job1"
 ok ""
-== ["sh", "sed -i 's,/functional/job2,/functional/job1,g' fake/composed.json"]
+== ["sh", "sed -i 's,/functional/job2,/functional/job1,g; s,\"job2\",\"job1\",g' fake/composed.json"]
 ok ""
 == ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncd <ROOT>/rt/functional/job1/tree; echo x > new; git add new\nEND"]
 ok ""
@@ -157,7 +157,7 @@ ok "settled"
 == ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
 ok "job1"
 ok ""
-== ["sh", "sed -i 's,/functional/job1,/functional/job2,g' fake/composed.json"]
+== ["sh", "sed -i 's,/functional/job1,/functional/job2,g; s,\"job1\",\"job2\",g' fake/composed.json"]
 ok ""
 == ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\nEND"]
 ok ""
@@ -190,7 +190,7 @@ ok ""
 ok "settled"
 == ["sh", "LC_ALL=C ls rt/functional 2>/dev/null || true"]
 ok ""
-== ["sh", "sed -i 's,/functional/job2,/functional/job1,g' fake/composed.json"]
+== ["sh", "sed -i 's,/functional/job2,/functional/job1,g; s,\"job2\",\"job1\",g' fake/composed.json"]
 ok ""
 == ["sh", "cat > fake/run.sh <<'END'\necho ok > \"$say\"\n. \"$here/git.sh\"\ncd <ROOT>/rt/functional/job1/tree/../scratch; echo '{\"argv\": []}' > fake-logs/codex.jsonl; printf 'x\\n{\"argv\": [1]}\\n' > fake-logs/gh.jsonl; ln -s gh.jsonl fake-logs/ssh.jsonl\nEND"]
 ok ""

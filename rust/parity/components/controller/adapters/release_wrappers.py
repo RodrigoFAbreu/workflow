@@ -470,7 +470,10 @@ def processes(entries, root, command):
             out.append(f"   env of {entry['program']}: {env or 'unchanged'}")
             last[entry["program"]] = env
         where = "" if entry["cwd"] == str(root) else f" (in {entry['cwd']})"
-        out.append(f"   {entry['program']} {json.dumps(entry['argv'], ensure_ascii=False)} stdin={entry['stdin']}{where}")
+        argv, remark = entry["argv"], ""
+        if entry["program"] == "git":
+            argv, remark = git_settings.settled(entry, git_settings.is_port(command))
+        out.append(f"   {entry['program']} {json.dumps(argv, ensure_ascii=False)} stdin={entry['stdin']}{where}{remark}")
     return out
 
 
@@ -490,7 +493,7 @@ def perform(scene, spec, command, out):
     if spec.get("options"):
         out.append(f"   {json.dumps(spec['options'], ensure_ascii=False)}")
     tag, _, payload = done.stdout.partition(b"\n")
-    out.append(tag.decode() + " " + gitops.readable(payload))
+    out.append(tag.decode() + " " + git_settings.of_answer(gitops.readable(payload), git_settings.is_port(command)))
     if not spec.get("quiet"):
         out += processes(entries, scene.root, command)
     changes = list(difflib.unified_diff(before, scene.state(), n=0, lineterm=""))[2:]

@@ -87,7 +87,7 @@ def run_tester(given):
 
     found, flows = candidate(given)
     with stand_ins(given):
-        bridge = codex_bridge.build_bridge(found, work_item_id=given["item"], **sandboxes.options(given))
+        bridge = codex_bridge.build_bridge(found, work_item_id=given["item"], **sandboxes.bridge_options(given))
     change = dict(given.get("change", {}))
     names = {"recorded": "binary", "config": "config_text"}
     if "argument" in change:

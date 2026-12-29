@@ -14,7 +14,7 @@ use std::process::{Command, Stdio};
 
 use workflow_controller::errors::{ControllerError, ErrorKind};
 use workflow_controller::forge::{
-    adapter_for, vet_gh, Checks, Forge, ForgeFailure, GhForge, FORGES, PR_LIST_LIMIT,
+    adapter_for, vet_gh, vet_gh_among, Checks, Forge, ForgeFailure, GhForge, FORGES, PR_LIST_LIMIT,
 };
 use workflow_controller::gitrepo::Runner;
 use workflow_controller::value::Value;
@@ -514,6 +514,11 @@ impl Drop for Folder {
     }
 }
 
+/// The files of these tests lie in the checkout of the program, where [`vet_gh`] accepts no `gh`.
+fn itself(repo: &Path) -> Vec<PathBuf> {
+    vec![repo.to_owned()]
+}
+
 /// The cases run below a temporary directory, so they never get past that check of `vet_gh`.
 #[test]
 fn a_gh_that_everybody_can_write_is_refused() {
@@ -524,30 +529,28 @@ fn a_gh_that_everybody_can_write_is_refused() {
     }
     let repo = folder.0.join("repo");
     fs::create_dir(&repo).unwrap();
-    // Without its own repository, Git would list the worktrees of the one around `target`.
-    folder.git(&repo, &["init", "-q"]);
     let gh = folder.program("bin/gh");
-    vet_gh(&gh, &repo).unwrap();
+    vet_gh_among(&gh, &repo, itself).unwrap();
 
     let text = format!("the resolved gh '{gh}' is world-writable or in a world-writable directory");
     folder.mode("bin/gh", 0o757);
-    assert_eq!(undecidable(vet_gh(&gh, &repo)).message, text);
+    assert_eq!(undecidable(vet_gh_among(&gh, &repo, itself)).message, text);
     folder.mode("bin/gh", 0o755);
     folder.mode("bin", 0o777);
-    assert_eq!(undecidable(vet_gh(&gh, &repo)).message, text);
+    assert_eq!(undecidable(vet_gh_among(&gh, &repo, itself)).message, text);
     // The sticky bit does not make it safe.
     folder.mode("bin", 0o1777);
-    assert_eq!(undecidable(vet_gh(&gh, &repo)).message, text);
+    assert_eq!(undecidable(vet_gh_among(&gh, &repo, itself)).message, text);
     folder.mode("bin", 0o755);
 
     // A link counts as what it leads to, in both directions.
     let link = folder.0.join("link");
     symlink(&gh, &link).unwrap();
-    vet_gh(link.to_str().unwrap(), &repo).unwrap();
+    vet_gh_among(link.to_str().unwrap(), &repo, itself).unwrap();
     let inside = folder.program("repo/gh");
     let link = folder.0.join("bin/link");
     symlink(&inside, &link).unwrap();
-    let error = undecidable(vet_gh(link.to_str().unwrap(), &repo));
+    let error = undecidable(vet_gh_among(link.to_str().unwrap(), &repo, itself));
     assert_eq!(
         error.message,
         format!("the resolved gh '{inside}' is inside the repository or a worktree")
@@ -568,22 +571,73 @@ fn the_query_vets_gh_before_it_runs_it() {
     for (gh, runs) in [("repo/gh", 0), ("bin/gh", 1)] {
         let gh = folder.program(gh);
         let fake = Fake::new([ok("[]")]);
-        let forge = fake.forge().with_gh(&gh).with_vet_root(Some(repo.clone()));
+        let forge = fake
+            .forge()
+            .with_gh(&gh)
+            .with_vet_root(Some(repo.clone()))
+            .with_vet_folders(itself);
         assert_eq!(forge.query_pull_requests(OID).is_ok(), runs == 1);
         assert_eq!(fake.calls().len(), runs);
     }
 }
 
-/// Git prints the repository's own path, which is then no text: Python raises there too.
+/// The folders are compared as files, so a path that is no text is no way past the check.
 #[test]
-fn a_repository_whose_path_is_not_utf8_is_never_vetted_as_sound() {
+fn a_gh_of_a_repository_whose_path_is_not_utf8_is_refused() {
     let folder = Folder::new("bytes");
     let repo = folder.0.join(OsStr::from_bytes(b"re\xffpo"));
     fs::create_dir(&repo).unwrap();
     folder.git(&repo, &["init", "-q"]);
     let gh = folder.program("bin/gh");
-    match vet_gh(&gh, &repo).unwrap_err() {
-        ForgeFailure::Raised(error) => assert_eq!(error.class_name(), "UnicodeDecodeError"),
-        ForgeFailure::Refused(error) => panic!("{error}"),
+    fs::copy(&gh, repo.join("gh")).unwrap();
+    let link = folder.0.join("link");
+    symlink(repo.join("gh"), &link).unwrap();
+    let error = undecidable(vet_gh_among(link.to_str().unwrap(), &repo, itself));
+    let end = "is inside the repository or a worktree";
+    assert!(error.message.ends_with(end), "{}", error.message);
+}
+
+/// The folder above the repository is a checkout too. `git worktree list` does not name it.
+#[test]
+fn a_gh_of_a_checkout_around_the_repository_is_refused() {
+    let folder = Folder::new("around");
+    let repo = folder.0.join("outer/repo");
+    fs::create_dir_all(&repo).unwrap();
+    for place in [folder.0.join("outer"), repo.clone()] {
+        folder.git(&place, &["init", "-q"]);
     }
+    let gh = folder.program("outer/bin/gh");
+    let text = format!("the resolved gh '{gh}' is inside the repository or a worktree");
+    assert_eq!(undecidable(vet_gh(&gh, &repo)).message, text);
+    let fake = Fake::new([ok("[]")]);
+    let forge = fake.forge().with_gh(&gh).with_vet_root(Some(repo));
+    assert!(forge.query_pull_requests(OID).is_err());
+    assert_eq!(fake.calls().len(), 0);
+}
+
+/// `gh` takes no `--` before the tag of a release.
+#[test]
+fn a_tag_that_reads_as_an_option_never_reaches_gh() {
+    let fake = Fake::new([]);
+    let forge = fake.forge();
+    let folder = Path::new("d");
+    for tag in ["", "-v1", "--repo=x/y"] {
+        for ended in [
+            forge.view_release(tag).map(drop),
+            forge.create_release(tag, &[], "t", "n"),
+            forge.upload_assets(tag, &[]),
+            forge.publish_draft(tag),
+            forge.download_assets(tag, folder),
+        ] {
+            let error = refusal(ended);
+            assert_eq!(error.kind, ErrorKind::ForgeError);
+            assert_eq!(
+                error.message,
+                format!("'{tag}' is not a tag that gh can be given")
+            );
+            let evidence = vec![("tag".to_owned(), Value::Str(tag.to_owned()))];
+            assert_eq!(error.evidence, evidence);
+        }
+    }
+    assert!(fake.calls().is_empty());
 }

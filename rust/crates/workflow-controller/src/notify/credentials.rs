@@ -184,17 +184,24 @@ pub fn find_credentials(
     Ok(found)
 }
 
-/// `url` without its user info (`user:password@`).
+/// What [`redact_url`] gives for an address that it cannot cut safely.
+pub const URL_NOT_SHOWN: &str = "(not shown: it has an @ outside the user part)";
+
+/// `url` without its user info (`user:password@`), whatever the case of its scheme and up to the last `@`
+/// before the host. An address that still has an `@` can hold a password that was not written
+/// percent-encoded: [`URL_NOT_SHOWN`] stands for all of it.
 pub fn redact_url(url: &str) -> String {
-    let start = ["http://", "https://"]
-        .into_iter()
-        .find(|scheme| url.starts_with(scheme))
-        .map_or(0, str::len);
-    let rest = &url[start..];
-    match rest.find(['/', '@']) {
-        Some(at) if start > 0 && rest[at..].starts_with('@') => {
-            format!("{}{}", &url[..start], &rest[at + 1..])
-        }
-        _ => url.to_owned(),
+    let has = |scheme: &&str| {
+        let start = url.get(..scheme.len());
+        start.is_some_and(|start| start.eq_ignore_ascii_case(scheme))
+    };
+    let start = ["http://", "https://"].into_iter().find(has);
+    let (scheme, rest) = url.split_at(start.map_or(0, str::len));
+    let end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+    let user = rest[..end].rfind('@').filter(|_| start.is_some());
+    let shown = &rest[user.map_or(0, |at| at + 1)..];
+    if shown.contains('@') {
+        return URL_NOT_SHOWN.to_owned();
     }
+    format!("{scheme}{shown}")
 }

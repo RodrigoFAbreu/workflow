@@ -123,7 +123,7 @@
   ],
   [
    "sh",
-   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo '# x' >> scripts/workflow_state.py)"
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo '# x' >> scripts/workflow_state.py; record_digests)"
   ],
   [
    "judge",

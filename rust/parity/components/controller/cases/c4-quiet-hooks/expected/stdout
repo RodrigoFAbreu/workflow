@@ -3,8 +3,8 @@ base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
    {"no_optional_locks": true}
 #json []
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
-   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "-c", "core.fsmonitor=", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
 == status_counts ["repo"]
 #json [0,0]
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
-   git ["-C", "repo", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null
+   git ["-C", "repo", "-c", "core.fsmonitor=", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"] stdin=null

@@ -222,6 +222,7 @@ impl Scene<'_> {
             "reconcile" => {
                 let scan = |record: &Value| scan(given, record);
                 let processes = JobProcesses {
+                    on: &job::Processes::system(),
                     scan: &scan,
                     guidance: &guidance,
                 };

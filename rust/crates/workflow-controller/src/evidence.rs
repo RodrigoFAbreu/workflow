@@ -11,13 +11,14 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use workflow_core::errors::WorkflowError;
-use workflow_core::pyfmt::{py_repr_str, py_strip, splitlines};
+use workflow_core::programs;
+use workflow_core::pyfmt::{py_repr_str, py_strip};
 use workflow_core::pyjson::LoadsError;
 
 use crate::gitrepo::subprocess::HostGit;
 use crate::runtime::git_exception;
 use crate::value::{loads, Value};
-use crate::version::{run_git_with, GitText};
+use crate::version::{run_git_bytes, run_git_with, GitText};
 
 /// The Workflow's state file, relative to the repository.
 pub const STATE_REL_PATH: &str = "docs/ai-workflow/WORKFLOW_STATE.json";
@@ -36,6 +37,8 @@ type Result<T> = std::result::Result<T, WorkflowError>;
 /// `git -C <root> <args>` in text mode. An error is what Python
 /// raises instead of a result: Git cannot be started, or its output is not UTF-8.
 pub(crate) fn run_git(root: &Path, args: &[&str], input: Option<&str>) -> Result<GitText> {
+    // As in `gitrepo`'s own start: Python resolves the folder to look the program up, before anything starts.
+    programs::resolved(root)?;
     run_git_with(&HostGit::default(), root, args, input).map_err(|e| git_exception(&e))
 }
 
@@ -108,21 +111,26 @@ pub type Trailers = BTreeMap<String, String>;
 
 /// The trailers of a commit as the Workflow reads them: the whole message through `git
 /// interpret-trailers --parse`, where the last of a repeated key counts. `None` when the commit or
-/// the parse cannot be read.
+/// the parse cannot be read. Only a line feed ends a line, as in Git: any other separator is a part of the
+/// value.
 ///
 /// `gitrepo::commit_trailers` is another reader: it keeps repeated keys and refuses.
 pub fn commit_trailers(root: &Path, commit: &str) -> Result<Option<Trailers>> {
-    let body = run_git(root, &["log", "-1", "--format=%B", commit], None)?;
-    if body.returncode != 0 {
+    // As in `run_git`.
+    programs::resolved(root)?;
+    let git = |args: &[&str], input| {
+        run_git_bytes(&HostGit::default(), root, args, input).map_err(|e| git_exception(&e))
+    };
+    let (status, body) = git(&["log", "-1", "--format=%B", commit], None)?;
+    if status != 0 {
         return Ok(None);
     }
-    let parse = ["interpret-trailers", "--parse"];
-    let parsed = run_git(root, &parse, Some(&body.stdout))?;
-    if parsed.returncode != 0 {
+    let (status, parsed) = git(&["interpret-trailers", "--parse"], Some(body))?;
+    if status != 0 {
         return Ok(None);
     }
-    let lines = splitlines(&parsed.stdout, false);
-    let pairs = lines.iter().filter_map(|line| line.split_once(':'));
+    let parsed = String::from_utf8_lossy(&parsed);
+    let pairs = parsed.split('\n').filter_map(|line| line.split_once(':'));
     let pairs = pairs.map(|(key, value)| (py_strip(key).to_owned(), py_strip(value).to_owned()));
     Ok(Some(pairs.collect()))
 }

@@ -1,5 +1,5 @@
 == jobscan.supervise: a bound of five seconds
-#json {"log":[["waits",3,{"__float__":"1000.1099999999999"}],["release",10,4194500],["waits",32,{"__float__":"1005.4600000000007"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"OwnedWorkDetachedError","message":"worker pid 4194400 exited, but 2 owned process(es) are still running after 5 s: 4194401 (make all), 4194600 (server --port 1) -- job job-1 stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it","evidence":{"job_id":"job-1","drain_detached_at":"2027-01-15T08:00:05Z","remaining":[{"pid":4194401,"start_ticks":300,"source":"group","cmdline":"make all"},{"pid":4194600,"start_ticks":400,"source":"tag","cmdline":"server --port 1"}]}}}
+#json {"log":[["waits",3,{"__float__":"1000.1099999999999"}],["release",10,4194500],["waits",32,{"__float__":"1005.4600000000007"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"OwnedWorkDetachedError","message":"worker pid 4194400 exited, but 2 owned process(es) are still running after 5 s: 4194401 (make all), 4194600 (server --port 1) -- job job-1 stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it","evidence":{"job_id":"job-1","drain_detached_at":"2027-01-15T08:00:05Z","remaining":[{"pid":4194401,"start_ticks":300,"source":"tag","cmdline":"make all"},{"pid":4194600,"start_ticks":400,"source":"tag","cmdline":"server --port 1"}]}}}
    644 jobs/job-1/events.jsonl
       @@ -2,0 +3,3 @@
       +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ending", "job_id": "job-1", "owned_processes": 2, "seq": 3, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
@@ -24,7 +24,7 @@
       +      {
       +        "cmdline": "make all",
       +        "pid": 4194401,
-      +        "source": "group",
+      +        "source": "tag",
       +        "start_ticks": 300
       +      },
       +      {
@@ -45,7 +45,7 @@
       +      "wakeups": []
       +    }
 == jobscan.supervise: the next Controller goes on, and gives up too
-#json {"log":[["waits",13,{"__float__":"1002.6000000000006"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"OwnedWorkDetachedError","message":"worker pid 4194400 exited, but 2 owned process(es) are still running after 2.5 s: 4194401 (make all), 4194600 (server --port 1) -- job job-1 stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it","evidence":{"job_id":"job-1","drain_detached_at":"2027-01-15T08:00:02Z","remaining":[{"pid":4194401,"start_ticks":300,"source":"group","cmdline":"make all"},{"pid":4194600,"start_ticks":400,"source":"tag","cmdline":"server --port 1"}]}}}
+#json {"log":[["waits",13,{"__float__":"1002.6000000000006"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"OwnedWorkDetachedError","message":"worker pid 4194400 exited, but 2 owned process(es) are still running after 2.5 s: 4194401 (make all), 4194600 (server --port 1) -- job job-1 stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it","evidence":{"job_id":"job-1","drain_detached_at":"2027-01-15T08:00:02Z","remaining":[{"pid":4194401,"start_ticks":300,"source":"tag","cmdline":"make all"},{"pid":4194600,"start_ticks":400,"source":"tag","cmdline":"server --port 1"}]}}}
    644 jobs/job-1/events.jsonl
       @@ -5,0 +6,2 @@
       +{"at": "2026-01-02T03:04:06Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_draining", "job_id": "job-1", "owned_processes": 2, "seq": 6, "state_changed": false, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
@@ -156,7 +156,7 @@
       +        {
       +          "cmdline": "make all",
       +          "pid": 4194401,
-      +          "source": "group",
+      +          "source": "tag",
       +          "start_ticks": 300
       +        },
       +        {
@@ -227,7 +227,7 @@
       -      {
       -        "cmdline": "make all",
       -        "pid": 4194401,
-      -        "source": "group",
+      -        "source": "tag",
       -        "start_ticks": 300
       -      },
       -      {
@@ -244,7 +244,7 @@
       +    "since": "2026-01-02T03:04:11Z",
       +    "state": "ENDED",
 == jobscan.supervise: the bound of the settings is not given
-#json {"log":[["waits",3,{"__float__":"1000.1099999999999"}],["release",10,4194500],["waits",25,{"__float__":"11800.46"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"OwnedWorkDetachedError","message":"worker pid 4194400 exited, but 1 owned process(es) are still running after 10800 s: 4194401 (make all) -- job job-1 stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it","evidence":{"job_id":"job-1","drain_detached_at":"2027-01-15T11:00:00Z","remaining":[{"pid":4194401,"start_ticks":300,"source":"group","cmdline":"make all"}]}}}
+#json {"log":[["waits",3,{"__float__":"1000.1099999999999"}],["release",10,4194500],["waits",25,{"__float__":"11800.46"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"OwnedWorkDetachedError","message":"worker pid 4194400 exited, but 1 owned process(es) are still running after 10800 s: 4194401 (make all) -- job job-1 stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it","evidence":{"job_id":"job-1","drain_detached_at":"2027-01-15T11:00:00Z","remaining":[{"pid":4194401,"start_ticks":300,"source":"tag","cmdline":"make all"}]}}}
    644 jobs/job-1/events.jsonl
       @@ -2,0 +3,3 @@
       +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ending", "job_id": "job-1", "owned_processes": 1, "seq": 3, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
@@ -269,7 +269,7 @@
       +      {
       +        "cmdline": "make all",
       +        "pid": 4194401,
-      +        "source": "group",
+      +        "source": "tag",
       +        "start_ticks": 300
       +      }
       +    ],
@@ -378,7 +378,7 @@
       +      {
       +        "cmdline": "make all",
       +        "pid": 4194401,
-      +        "source": "group",
+      +        "source": "tag",
       +        "start_ticks": 300
       +      }
       +    ],

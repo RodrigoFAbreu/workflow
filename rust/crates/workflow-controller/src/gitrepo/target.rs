@@ -2,23 +2,18 @@
 //!
 //! A program of the host does not come from the target: from none of its worktrees, and also not
 //! through a link that leads into one. The `PATH` that a child gets has the folders of
-//! [`search_path`]. Where the Controller itself starts a program by its name, the file counts too
+//! [`trusted`]. Where the Controller itself starts a program by its name, the file counts too
 //! ([`path_for`]).
 
 use std::ffi::{OsStr, OsString};
-use std::fs::File;
-use std::io::Read;
-use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 use std::sync::{PoisonError, RwLock};
 
 use workflow_core::errors::WorkflowError;
+use workflow_core::programs::{self, is_home_folder, repository_folders};
 use workflow_core::pyfmt::os::py_realpath;
 use workflow_core::pyfmt::shutil;
-use workflow_platform::process::{leads_into, trusted_path};
-
-/// More than any file of Git that names one folder.
-const LONGEST: u64 = 64 * 1024;
+use workflow_platform::process::trusted_path;
 
 /// The folders of the target, once it is known.
 static TARGET: RwLock<Vec<PathBuf>> = RwLock::new(Vec::new());
@@ -56,59 +51,14 @@ pub(crate) fn folders_with_target(root: &Path) -> Vec<PathBuf> {
     folders
 }
 
+/// The home folder is never the target: a person's own programs lie below it.
 fn folders_or_itself(place: &Path) -> Vec<PathBuf> {
     let folders = repository_folders(place);
-    if folders.is_empty() {
+    if folders.is_empty() && !is_home_folder(place) {
         vec![place.to_owned()]
     } else {
         folders
     }
-}
-
-/// The checkouts of every repository that holds `place`: each folder at or above it with a `.git`, and
-/// the main checkout and the linked worktrees of that one. Git is not asked, because it is looked up by
-/// this rule. What cannot be read names no folder.
-fn repository_folders(place: &Path) -> Vec<PathBuf> {
-    let mut folders = Vec::new();
-    for top in place.ancestors() {
-        let dot_git = top.join(".git");
-        let Ok(info) = dot_git.symlink_metadata() else {
-            continue;
-        };
-        folders.push(top.to_owned());
-        let own = if info.is_file() {
-            named_in(&dot_git, "gitdir: ")
-        } else {
-            Some(dot_git)
-        };
-        let Some(own) = own.and_then(|own| own.canonicalize().ok()) else {
-            continue;
-        };
-        let common = named_in(&own.join("commondir"), "").unwrap_or(own);
-        let common = common.canonicalize().unwrap_or(common);
-        if common.file_name() == Some(OsStr::new(".git")) {
-            folders.extend(common.parent().map(Path::to_owned));
-        }
-        let linked = std::fs::read_dir(common.join("worktrees"));
-        for entry in linked.into_iter().flatten().flatten() {
-            let checkout = named_in(&entry.path().join("gitdir"), "");
-            folders.extend(checkout.and_then(|file| file.parent().map(Path::to_owned)));
-        }
-    }
-    folders
-}
-
-/// The path in a small file of Git, after `prefix`. A relative one starts at the file's folder.
-fn named_in(file: &Path, prefix: &str) -> Option<PathBuf> {
-    // A FIFO would hold up the command.
-    if !file.metadata().is_ok_and(|info| info.is_file()) {
-        return None;
-    }
-    let mut text = Vec::new();
-    let opened = File::open(file).ok()?;
-    opened.take(LONGEST).read_to_end(&mut text).ok()?;
-    let name = text.strip_prefix(prefix.as_bytes())?.trim_ascii_end();
-    (!name.is_empty() && !name.contains(&0)).then(|| file.with_file_name(OsStr::from_bytes(name)))
 }
 
 /// `PATH` for a program of the host: only absolute folders outside the target.
@@ -116,38 +66,51 @@ pub(crate) fn trusted(path: Option<&OsStr>) -> Option<OsString> {
     trusted_path(path, &target())
 }
 
-/// This process's own `PATH` as [`trusted`].
-pub(crate) fn search_path() -> Option<OsString> {
-    trusted(std::env::var_os("PATH").as_deref())
-}
-
 /// `path` without the folders whose file `name` leads into the target.
 pub(crate) fn path_for(name: &OsStr, path: Option<OsString>) -> Option<OsString> {
-    let (path, target) = (path?, target());
-    let is_outside = |folder: &&[u8]| {
-        let file = Path::new(OsStr::from_bytes(folder)).join(name);
-        file.symlink_metadata().is_err() || !leads_into(&file, &target)
-    };
-    let kept: Vec<&[u8]> = path
-        .as_bytes()
-        .split(|byte| *byte == b':')
-        .filter(is_outside)
-        .collect();
-    if kept.is_empty() {
-        // No folder at all: an empty `PATH` would mean the working directory.
-        return trusted_path(Some(OsStr::new("")), &[]);
-    }
-    Some(OsString::from_vec(kept.join(&b':')))
+    programs::path_for(name, path, &target())
 }
 
 /// `shutil.which(name)` for a program that the Controller itself starts.
 pub fn which(name: &str) -> Result<Option<OsString>, WorkflowError> {
-    shutil::which(path_for(name.as_ref(), search_path()), name)
+    which_outside(name, &target())
+}
+
+/// The folders of the repository that holds `place`, if there is one, and those of the target.
+pub(crate) fn folders_around(place: &Path) -> Vec<PathBuf> {
+    let place = py_realpath(place).unwrap_or_else(|_| place.to_owned());
+    let mut folders = repository_folders(&place);
+    folders.extend(target());
+    folders
+}
+
+/// `shutil.which(name)` outside the `folders`.
+pub(crate) fn which_outside(
+    name: &str,
+    folders: &[PathBuf],
+) -> Result<Option<OsString>, WorkflowError> {
+    let path = trusted_path(std::env::var_os("PATH").as_deref(), folders);
+    shutil::which(programs::path_for(name.as_ref(), path, folders), name)
+}
+
+/// The end of a message that `name` was not found outside the `folders`: which file of `PATH` is not
+/// taken, or nothing.
+pub(crate) fn left_out(name: &str, folders: &[PathBuf]) -> Result<String, WorkflowError> {
+    if name.contains('/') || which_outside(name, folders)?.is_some() {
+        return Ok(String::new());
+    }
+    let found = shutil::which(std::env::var_os("PATH"), name)?;
+    Ok(found.map_or_else(String::new, |found| {
+        format!(
+            " ({} is not used: it lies in the repository, or its PATH entry is not absolute)",
+            found.to_string_lossy()
+        )
+    }))
 }
 
 /// Whether the target is no repository, and every Git of `PATH` lies in it: `/` and `/usr` hold those
 /// of the host, and a deleted working directory cannot be compared with any. No Git may be asked about
-/// such a target, and none has to be: the answer is that there is no repository.
+/// such a target.
 pub(crate) fn holds_every_git() -> bool {
     let (target, name) = (target(), "git");
     let is_found = |found| matches!(found, Ok(Some(_)));
@@ -160,22 +123,17 @@ pub(crate) fn holds_every_git() -> bool {
 /// What to start for the program `name` with the `PATH` of the child: the name itself, or the file when
 /// the child's `PATH` would find one of the target first.
 pub(crate) fn program_for(name: &OsStr, path: Option<&OsString>) -> OsString {
-    let own = path_for(name, path.cloned());
-    let (Some(text), false) = (name.to_str(), own.as_ref() == path) else {
-        return name.to_owned();
-    };
-    if text.contains('/') {
-        return name.to_owned();
-    }
-    let found = shutil::which(own, text).ok().flatten();
-    found.unwrap_or_else(|| Path::new("/nonexistent").join(name).into())
+    programs::program_for(name, path, &target())
 }
 
 #[cfg(test)]
 mod tests {
     use std::os::unix::fs::symlink;
 
+    use workflow_core::git::{GitError, SpawnError, Timeout};
+
     use super::*;
+    use crate::gitrepo::subprocess::{environ, run, Call, Input};
     use crate::release_txn::run_command;
 
     struct Scene(PathBuf);
@@ -270,9 +228,126 @@ mod tests {
         assert_eq!(scene.found("main"), ["main", "two"]);
         scene.write("two/.git", "gitdir: /nonexistent/worktrees/two\n");
         assert_eq!(scene.found("two"), ["two"]);
+        // A pipe in the place of `.git` itself is not read, and its folder counts.
+        std::fs::create_dir_all(scene.at("piped")).unwrap();
+        let fifo = std::process::Command::new("mkfifo")
+            .arg(scene.at("piped/.git"))
+            .status();
+        assert!(fifo.unwrap().success());
+        assert_eq!(scene.found("piped"), ["piped"]);
     }
 
-    /// No other test of this program sets a target.
+    #[test]
+    fn the_home_folder_is_no_target_also_without_a_repository() {
+        let home = py_realpath(Path::new(&std::env::var_os("HOME").unwrap())).unwrap();
+        assert_eq!(folders_or_itself(&home), [""; 0].map(PathBuf::from));
+        let below = home.join("no-repository");
+        assert_eq!(folders_or_itself(&below), std::slice::from_ref(&below));
+    }
+
+    /// A folder in the repository of the home folder itself is a target of its own.
+    fn assert_a_folder_below_the_home_folder(scene: &Scene) {
+        let (home, below) = (scene.at("me"), scene.at("me/below"));
+        std::fs::create_dir_all(home.join(".git")).unwrap();
+        std::fs::create_dir(&below).unwrap();
+        std::env::set_var("HOME", &home);
+        assert_eq!(folders_or_itself(&home), [""; 0].map(PathBuf::from));
+        assert_eq!(folders_or_itself(&below), [below]);
+    }
+
+    /// The cases that the programs of the Workflow share, as the Controller looks a program up, starts it and
+    /// says which one it does not use.
+    #[test]
+    fn the_shared_cases_hold_for_a_start() {
+        use std::os::unix::fs::PermissionsExt;
+
+        const NAME: &str = "gitrepo::target::tests::the_shared_cases_hold_for_a_start";
+        // It sets the variables, the folder and the target of its process, so it has one of its own.
+        if std::env::var_os("SHARED_CASES").is_none() {
+            let mut own = std::process::Command::new(std::env::current_exe().unwrap());
+            let done = own.args(["--exact", NAME]).env("SHARED_CASES", "1");
+            let done = done.output().unwrap();
+            let said = String::from_utf8_lossy(&[done.stdout, done.stderr].concat()).into_owned();
+            assert!(done.status.success() && said.contains("1 passed"), "{said}");
+            return;
+        }
+        let cases = include_str!("../../../workflow-core/tests/data/program_cases.json");
+        let cases: serde_json::Value = serde_json::from_str(cases).unwrap();
+        let text = |value: &serde_json::Value| value.as_str().unwrap().to_owned();
+        let list = |value: &serde_json::Value| value.as_array().unwrap().clone();
+        let scene = Scene::new();
+        let filled = |text: &str| text.replace("{top}", scene.0.to_str().unwrap());
+        let tool = |name: &str| {
+            scene.write(name, "#!/bin/sh\necho \"$0\"\n");
+            let mode = std::fs::Permissions::from_mode(0o755);
+            std::fs::set_permissions(scene.at(name), mode).unwrap();
+        };
+        let layout = &cases["layout"];
+        for name in list(&layout["folders"]) {
+            std::fs::create_dir_all(scene.at(&text(&name))).unwrap();
+        }
+        for (name, content) in layout["files"].as_object().unwrap() {
+            scene.write(name, &filled(&text(content)));
+        }
+        for name in list(&layout["programs"]) {
+            tool(&text(&name));
+        }
+        for link in list(&layout["links"]) {
+            symlink(text(&link[1]), scene.at(&text(&link[0]))).unwrap();
+        }
+        let started = |program: &str| {
+            let call = Call {
+                argv: &[program.into()],
+                env: &environ(),
+                cwd: None,
+                input: Input::Null,
+                timeout: Timeout::Int(20),
+                is_the_users: false,
+            };
+            match run(&call) {
+                Ok(done) => Some(String::from_utf8(done.stdout).unwrap()),
+                Err(GitError::Spawn(error)) if error.errno == SpawnError::ENOENT => None,
+                Err(error) => panic!("{error}"),
+            }
+        };
+        for case in list(&cases["program"]) {
+            std::env::set_var("HOME", scene.at(case["home"].as_str().unwrap_or("plain")));
+            std::env::set_var("PATH", filled(&text(&case["path"])));
+            set(repository_folders(
+                &py_realpath(&scene.at(&text(&case["place"]))).unwrap(),
+            ));
+            let found = case["is"].as_str().map(|name| scene.at(name));
+            assert_eq!(which("tool").unwrap().map(PathBuf::from), found, "{case}");
+            let line = found.map(|found| format!("{}\n", found.display()));
+            assert_eq!(started("tool"), line, "{case}");
+            let unused = case["left_out"].as_str().map(filled);
+            let unused = unused.map_or_else(String::new, |file| {
+                format!(" ({file} is not used: it lies in the repository, or its PATH entry is not absolute)")
+            });
+            assert_eq!(left_out("tool", &target()).unwrap(), unused, "{case}");
+        }
+
+        // No entry is left, also where the working folder has the program.
+        tool("own/tool");
+        let own = scene.at("own");
+        std::env::set_current_dir(&own).unwrap();
+        set(vec![own.clone()]);
+        for path in ["", ":", ".", "bin", own.to_str().unwrap()] {
+            std::env::set_var("PATH", path);
+            assert_eq!(started("tool"), None, "{path}");
+        }
+        // A path stays, and without a `PATH` the folders of the system count.
+        let named = own.join("tool");
+        let named = named.to_str().unwrap();
+        assert_eq!(started(named), Some(format!("{named}\n")));
+        assert_eq!(left_out(named, &target()).unwrap(), "");
+        std::env::remove_var("PATH");
+        assert!(which("sh").unwrap().is_some());
+        assert_eq!(environ().get(OsStr::new("PATH")), None);
+        assert_a_folder_below_the_home_folder(&scene);
+    }
+
+    /// No other test of this process sets a target.
     #[test]
     fn a_program_of_the_host_is_not_looked_up_in_the_target() {
         let scene = Scene::new();

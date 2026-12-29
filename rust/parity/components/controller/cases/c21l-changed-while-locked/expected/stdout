@@ -8,6 +8,7 @@ refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag 
    job_id: "a"
    owned_processes: [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "recorded", "cmdline": "sleep 300"}]
 file 644 jobs/a.json
+   worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": 4194400, "pid": 4194400, "pid_namespace": "<pid_namespace>", "start_ticks": 1}
    worker_state.owned_processes: [{"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": <start_ticks of w>}]
 process w runs
 process h has ended
@@ -33,14 +34,23 @@ process w runs
 process h has ended
 == the worker is recorded as ended: resume
 1 records
-   'a' 'COMPLETED' None {"resume_marked": {"outcome": "owned_work_active", "reason": "Job a's worker has ended, but 1 process(es) it owns are still running: pid <w> (sleep 300). Wait for them, or end them (`kill <w>`); then run `workflow-controller resume <ROOT>/repo`.", "owned_processes": [{"pid": <w>, "start_ticks": <start_ticks of w>, "source": "group", "cmdline": "sleep 300"}]}}
+   'a' 'FINISHED' None {"reconciled_this_call": true}
 file 644 jobs/a.json
-   event_seq: 5
-   status: "COMPLETED"
+   event_seq: 6
+   observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
+   protocol.reconcile: {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}
+   reconciled_at: "2026-01-02T03:04:05Z"
+   status: "FINISHED"
+   transition_verified: true
+   updated_at: "2026-01-02T03:04:05Z"
    worker_outcome: "SUCCESS"
    worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <w>, "pid": <w>, "pid_namespace": "<pid_namespace>", "start_ticks": 1}
    worker_state.since: "2026-01-02T03:00:09Z"
    worker_state.state: "ENDED"
    worker_streams: {"stderr_path": "<ROOT>/err", "stdout_path": "<ROOT>/out"}
+file 600 jobs/a/events.jsonl
+   {"at": "2026-01-02T03:04:06Z", "code": null, "event": "reconciled", "job_id": "a", "seq": 6, "status": "FINISHED", "v": 1}
 process w runs
 process h has ended
+workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
+workflow {"held": ["repo/.git"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/a/decision.json", "--work-item", "wi-1"]}

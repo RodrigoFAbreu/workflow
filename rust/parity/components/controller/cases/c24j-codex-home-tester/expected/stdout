@@ -10,7 +10,7 @@ file 644 jobs/<JOB>.json
    controller_source_tree_digest: null
    created_at: "<TIME>"
    event_seq: 4
-   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "codex exec exited 0 but wrote no final message", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "codex", "head": "<HEAD>", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "<TIME>", "operator_home": "<ROOT>/op/codex", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [], "row": "38e", "sandbox": "<ROOT>/rt/functional/<JOB>", "state_identity": "sha256:aa", "tester_message": "", "timeout_seconds": 60, "writable": [".workflow-manager", ".ai-review"]}
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "", "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "codex", "head": "<HEAD>", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "<TIME>", "operator_home": "<ROOT>/op/codex", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [], "row": "38e", "sandbox": "<ROOT>/rt/functional/<JOB>", "state_identity": "sha256:aa", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", ".ai-review"]}
    handoff_pending: false
    human_gate_pending: null
    job_id: "<JOB>"
@@ -37,7 +37,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "command": "functional.test", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
    {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": 3, "v": 1}
-   {"at": "<TIME>", "event": "finished", "functional": {"detail": "codex exec exited 0 but wrote no final message", "gate": null, "outcome": "recorded"}, "job_id": "<JOB>", "seq": 4, "v": 1}
+   {"at": "<TIME>", "event": "finished", "functional": {"detail": "", "gate": null, "outcome": "recorded"}, "job_id": "<JOB>", "seq": 4, "v": 1}
 file 644 jobs/<JOB>/functional-evidence-flow-1.json
    {
      "flow_id": "flow-1",

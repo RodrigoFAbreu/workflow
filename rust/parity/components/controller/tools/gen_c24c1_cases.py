@@ -8,6 +8,7 @@ It never touches expected/: record a new case with `parity.py record`. `adapters
 answers of the Workflow and the records are those of `gen_c23b_cases.py` and `gen_c23d_cases.py`.
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -239,16 +240,25 @@ def checkpoint_cases():
         "files": items(**{"wi-1": item("wi-1", "IMPLEMENTING", checkpoints={"CP1": {"status": "PENDING"}})})})
 
 
+#: Writes the digest of a changed script into the installation record, as an update of the Workflow does.
+RECORDED = """import hashlib, json, pathlib
+root, name = pathlib.Path("."), "scripts/workflow_protocol.py"
+path = root / ".workflow-manager/installation.json"
+record = json.loads(path.read_text())
+record["managed"][name]["sha256"] = hashlib.sha256((root / name).read_bytes()).hexdigest()
+path.write_text(json.dumps(record))"""
+
+
 def release_cases():
     other = "scripts/workflow_state.py"
-    two = {**installation(managed={views.SCRIPT: {"sha256": "$digest"}, other: {"sha256": "2" * 64}})}
+    two = {**installation(managed={views.SCRIPT: {"sha256": "$digest"}, other: {"sha256": hashlib.sha256(b"# state\n").hexdigest()}})}
     case("release-moves", "The worker changes the scripts of the Workflow while it runs.", {
         "the script of the protocol": {"claude": "echo '#' >> scripts/workflow_protocol.py; turn; eof\n"},
         "and the worker fails": {"claude": "echo '#' >> scripts/workflow_protocol.py; turn; eof; exit 3\n"},
         "a script that is not the Workflow's": {"claude": "echo x > scripts/extra.py; turn; eof\n"},
         "another script of the Workflow": {"files": {"repo/" + other: "# state\n", **two},
                                            "claude": f"echo '#' >> {other}; turn; eof\n"},
-        "the next step takes the scripts as they are then": {"claude": "[ $n = 1 ] && echo '#' >> scripts/workflow_protocol.py; turn; eof\n",
+        "the next step takes the scripts as they are then": {"claude": f"if [ $n = 1 ]; then echo '#' >> scripts/workflow_protocol.py; python3 -c '{RECORDED}'; fi; turn; eof\n",
                                                              "calls": [STEP, STEP]},
     }, {"calls": [STEP]})
 

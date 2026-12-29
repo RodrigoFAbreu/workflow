@@ -1,0 +1,100 @@
+{
+ "setup": [
+  {
+   "message": "repo",
+   "as": "one",
+   "text": "subject\n\nA: b\nC: d\n"
+  },
+  {
+   "message": "repo",
+   "as": "two",
+   "text": "subject\n\nWorkflow-Work-Item= wi-1\nA: b\n"
+  }
+ ],
+ "calls": [
+  {
+   "call": "commit_trailers",
+   "args": [
+    "$root/repo",
+    "$one"
+   ],
+   "env": {}
+  },
+  {
+   "call": "commit_trailers",
+   "args": [
+    "$root/repo",
+    "$one"
+   ],
+   "env": {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "trailer.separators",
+    "GIT_CONFIG_VALUE_0": "=:"
+   }
+  },
+  {
+   "call": "commit_trailers",
+   "args": [
+    "$root/repo",
+    "$one"
+   ],
+   "env": {
+    "GIT_CONFIG_PARAMETERS": "'trailer.separators'=':='"
+   }
+  },
+  {
+   "call": "commit_trailers",
+   "args": [
+    "$root/repo",
+    "$one"
+   ],
+   "env": {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "core.fsmonitor",
+    "GIT_CONFIG_VALUE_0": "$root/started"
+   }
+  },
+  {
+   "call": "commit_trailers",
+   "args": [
+    "$root/repo",
+    "$two"
+   ],
+   "env": {}
+  },
+  {
+   "call": "commit_trailers",
+   "args": [
+    "$root/repo",
+    "$two"
+   ],
+   "env": {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "trailer.separators",
+    "GIT_CONFIG_VALUE_0": "=:"
+   }
+  },
+  {
+   "call": "commit_trailers",
+   "args": [
+    "$root/repo",
+    "$two"
+   ],
+   "env": {
+    "GIT_CONFIG_PARAMETERS": "'trailer.separators'=':='"
+   }
+  },
+  {
+   "call": "commit_trailers",
+   "args": [
+    "$root/repo",
+    "$two"
+   ],
+   "env": {
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "core.fsmonitor",
+    "GIT_CONFIG_VALUE_0": "$root/started"
+   }
+  }
+ ]
+}

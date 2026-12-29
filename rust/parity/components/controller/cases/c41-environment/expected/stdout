@@ -1,0 +1,32 @@
+== commit_trailers ["$root/repo", "$one"]
+#json {"A":"b","C":"d"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<one>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: b\nC: d\n\n'
+== commit_trailers ["$root/repo", "$one"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<one>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: b\nC: d\n\n'
+== commit_trailers ["$root/repo", "$one"]
+#json {"A":"b","C":"d"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<one>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: b\nC: d\n\n'
+== commit_trailers ["$root/repo", "$one"]
+#json {"A":"b","C":"d"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<one>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: b\nC: d\n\n'
+== commit_trailers ["$root/repo", "$two"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<two>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Work-Item= wi-1\nA: b\n\n'
+== commit_trailers ["$root/repo", "$two"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<two>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Work-Item= wi-1\nA: b\n\n'
+== commit_trailers ["$root/repo", "$two"]
+#json {"A":"b","Workflow-Work-Item":"wi-1"}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<two>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Work-Item= wi-1\nA: b\n\n'
+== commit_trailers ["$root/repo", "$two"]
+#json {}
+   git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "<two>"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Work-Item= wi-1\nA: b\n\n'

@@ -59,7 +59,7 @@ ok {"found": {"path": "<ROOT>/u14/rt/worker/job1/tree", "tracked": null, "untrac
 == ["sh", "mkdir -p u15/rt/worker/job1 && cp -r t/m u15/rt/worker/job1/tree && cd u15/rt/worker/job1/tree && rm -rf .git"]
 ok ""
 == ["unfinished_work", "<ROOT>/u15/rt/worker/job1/tree", "<ROOT>/u15/rt", "job1", {}]
-ok {"found": {"path": "<ROOT>/u15/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "git -c failed (exit <N>): <STDERR>"}}
+ok {"found": {"path": "<ROOT>/u15/rt/worker/job1/tree", "tracked": null, "untracked": null, "unreadable": "git failed in the clone (exit <N>): <STDERR>"}}
 == ["sh", "mkdir -p u16/rt/worker/job1 && cp -r t/m u16/rt/worker/job1/tree && cd u16/rt/worker/job1/tree && echo [garbage > .git/config"]
 ok ""
 == ["unfinished_work", "<ROOT>/u16/rt/worker/job1/tree", "<ROOT>/u16/rt", "job1", {}]

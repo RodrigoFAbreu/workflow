@@ -140,14 +140,14 @@
     ],
     [
      "sh",
-     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; sleep 0.5; grep -lsa \"$id\" /proc/[0-9]*/environ | sort > work/later; cmp work/tagged work/later >&2 || exit 1; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the resume: each of them still runs, $copy\" >> work/seen"
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; sleep 0.5; grep -lsa \"$id\" /proc/[0-9]*/environ | sort > work/later; [ ! -s work/later ] || exit 1; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the resume: none of them runs, $copy\" >> work/seen"
     ],
     [
      "step"
     ],
     [
      "sh",
-     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; sleep 0.5; grep -lsa \"$id\" /proc/[0-9]*/environ | sort > work/later; cmp work/tagged work/later >&2 || exit 1; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the step: each of them still runs, $copy\" >> work/seen"
+     "id=$(basename rt/jobs/c21m-*.json .json); case $id in c21m-*[0-9a-f]) ;; *) exit 1 ;; esac; sleep 0.5; grep -lsa \"$id\" /proc/[0-9]*/environ | sort > work/later; [ ! -s work/later ] || exit 1; [ -e rt/worker/$id/codex-home/auth.json ] && copy=\"a copy of the credentials\" || copy=\"no copy of the credentials\"; echo \"after the step: none of them runs, $copy\" >> work/seen"
     ]
    ],
    "look": "[ ! -e work/gave-up ] || { cat work/gave-up >&2; exit 1; }\n[ -e work/at ] || exit 1\ncd repo; git log --format=%s:%H; git status --short; git for-each-ref; ls -A ../rt/worker/* 2>/dev/null; true; cat ../work/seen ../op/codex/auth.json"

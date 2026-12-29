@@ -540,13 +540,30 @@ fn a_ctrl_c_ends_the_program_as_the_signal_does() {
     assert_eq!((status.signal(), text.as_str()), (Some(2), ""));
 }
 
+/// Not a test of its own: the next one starts it to write the launchers.
+#[test]
+fn write_launchers_when_asked() {
+    let Some(root) = std::env::var_os("LAUNCHERS_IN").map(PathBuf::from) else {
+        return;
+    };
+    let own = Interpreter::own_program(RELEASE.as_ref());
+    write_launchers(&root, "sbx".as_ref(), &root.join("logs"), own).unwrap();
+}
+
+/// Another process writes them, as [`write_program`] does it, so that no child of another test has one
+/// of them open when it is started.
 #[test]
 fn the_launchers_of_a_sandbox_start_the_program_itself() {
     let scene = Scene::new();
-    let own = Interpreter::own_program(RELEASE.as_ref());
     let logs = scene.at("logs");
     fs::create_dir(&logs).unwrap();
-    write_launchers(scene.0.path(), "sbx".as_ref(), &logs, own).unwrap();
+    let mut writer = Command::new(std::env::current_exe().unwrap());
+    let written = writer
+        .args(["--exact", "write_launchers_when_asked"])
+        .env("LAUNCHERS_IN", scene.0.path())
+        .output()
+        .unwrap();
+    assert!(written.status.success(), "{written:?}");
     for name in FAKE_PROGRAMS {
         let launcher = scene.at("sbx/bin").join(name);
         assert_eq!(fs::metadata(&launcher).unwrap().mode() & 0o777, 0o755);

@@ -1,4 +1,11 @@
-# The Controller's defect register, slice C2: runtime.py and lock.py. No entry.
+# The Controller's defect register, slice C2: runtime.py and lock.py. 
 #
 # Not pinned by a case, because it depends on the machine: the home of another user (`~name`) is looked up in
 # /etc/passwd only. Python asks the C library, which also knows the users of a directory service.
+
+[[defect]]
+id = "DIV-CONTROLLER-NUL-PATH-WORDS"
+kind = "divergence"
+description = "D-030: a path with a NUL character. Both refuse it with a ValueError, in different words. Remove this entry at the next pin of the reference."
+link = "docs/rust-port/DECISIONS.md"
+cases = ["c2-git-dir-nul"]

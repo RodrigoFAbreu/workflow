@@ -16,6 +16,9 @@ evidence = [
     "rust/parity/components/controller/cases/c4-ls-remote",
     "rust/parity/components/controller/cases/c4-directories",
     "rust/crates/workflow-controller/tests/gitrepo.rs",
+    "rust/crates/workflow-controller/tests/evidence.rs",
+    "rust/parity/components/controller/cases/c4-constants",
+    "rust/parity/components/controller/cases/c17a-snapshot-errors",
 ]
 
 ["test_gitrepo.py::TrackedChangeDigestsTest"]
@@ -102,13 +105,3 @@ evidence = [
 verdict = "mirrored"
 reason = "the raw records of a range with modes, links and spaces, and the ids that are refused"
 evidence = ["rust/parity/components/controller/cases/c4-range-diffs"]
-
-["test_gitrepo.py::FilterAndStatusTest"]
-verdict = "mirrored"
-reason = "the named filters of every scope, that a disabled one does not run, and the counts; a conditional include needs Git 2.36 and is a Rust test"
-evidence = [
-    "rust/parity/components/controller/cases/c4-filter-config",
-    "rust/parity/components/controller/cases/c4-filter-worktrees",
-    "rust/parity/components/controller/cases/c4-status-counts",
-    "rust/crates/workflow-controller/tests/gitrepo.rs",
-]

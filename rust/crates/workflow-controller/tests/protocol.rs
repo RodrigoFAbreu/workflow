@@ -202,7 +202,7 @@ mod script_set {
         let document = envelope("describe", describe());
         let target = answering(&document, 0);
         let mut managed = json!({"scripts/pkg/mod.py": {}, "scripts/../escape.py": {}});
-        managed[PROTOCOL] = json!({});
+        managed[PROTOCOL] = json!({"sha256": target.digest(PROTOCOL)});
         target.record(&json!({ "managed": managed }));
         let digests = target
             .protocol("run", &[json!("describe")], json!({}))
@@ -278,14 +278,17 @@ mod script_set {
             .protocol("run", &[json!("describe")], bound.clone())
             .json();
         arguments(&target);
-        target.write(STATE, "# replaced after the identity check\n");
+        let script = fs::read_to_string(target.root.join(PROTOCOL)).unwrap();
+        let replaced = "# replaced after the identity check\n";
+        target.write(STATE, replaced);
         let (class, _, evidence) = target
             .protocol("run", &[json!("describe")], bound)
             .refusal();
         assert_eq!(class, "WorkflowReleaseChangedError");
         assert_eq!(evidence["changed_scripts"], json!([STATE]));
         nothing_ran(&target);
-        // Without expected digests the identity is derived again.
+        // Without expected digests the identity is derived again, of a release that is recorded so.
+        target.install(&[(PROTOCOL, &script), (STATE, replaced)]);
         let now = target
             .protocol("run", &[json!("describe")], json!({}))
             .json()["digests"]
@@ -318,7 +321,7 @@ mod native_executable_script_set {
         let target = target_with(&script);
         target.write(NATIVE, body);
         let mut managed = json!({ NATIVE: recorded });
-        managed[PROTOCOL] = json!({});
+        managed[PROTOCOL] = json!({"sha256": target.digest(PROTOCOL)});
         target.record(&json!({ "managed": managed }));
         target
     }
@@ -347,7 +350,11 @@ mod native_executable_script_set {
     fn a_record_digest_that_differs_is_refused_naming_key_and_both_digests() {
         let target = native("edited", json!({"sha256": sha256_hex(BODY.as_bytes())}));
         for operation in ["describe", "identity"] {
-            let (_, _, evidence) = target.protocol(operation, &[], json!({})).refusal();
+            let (_, message, evidence) = target.protocol(operation, &[], json!({})).refusal();
+            let ending = "nothing was run. If the file is the release's own, the record is wrong: \
+                          `workflow-manager --release-version VERSION update TARGET` with the installed \
+                          release writes it again, and refuses when a file was edited";
+            assert!(message.ends_with(ending), "{message}");
             assert_eq!(
                 evidence,
                 json!({"reason": "protocol_script_modified", "path": NATIVE,
@@ -358,6 +365,32 @@ mod native_executable_script_set {
         // The readers that run nothing give the digest of the file.
         let digests = target.protocol("managed_digests", &[], json!({})).json();
         assert_eq!(digests[NATIVE], sha256_hex(b"edited"));
+    }
+
+    #[test]
+    fn a_python_file_that_differs_from_the_record_does_not_run() {
+        let target = answering(&envelope("describe", describe()), 0);
+        let recorded = target.digest(STATE);
+        target.write(STATE, "STATE = 2\n");
+        let observed = sha256_hex(b"STATE = 2\n");
+        let recorder = json!(["check", target.text(), "plan", "demo"]);
+        for answer in [
+            target.protocol("describe", &[], json!({})),
+            target.protocol("identity", &[], json!({})),
+            target.call("review_recorder.call", recorder, json!({})),
+        ] {
+            let (class, _, evidence) = answer.refusal();
+            assert_eq!(class, "WorkflowProtocolFailedError");
+            assert_eq!(
+                evidence,
+                json!({"reason": "protocol_script_modified", "path": STATE,
+                "recorded_sha256": recorded, "observed_sha256": observed})
+            );
+        }
+        nothing_ran(&target);
+        // The readers that run nothing give the digest of the file.
+        let digests = target.protocol("managed_digests", &[], json!({})).json();
+        assert_eq!(digests[STATE], observed);
     }
 
     #[test]

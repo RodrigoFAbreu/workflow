@@ -264,7 +264,7 @@ def perform(scene, call, command, out):
         raise SystemExit(f"{call['call']}: the side exited {done.returncode}")
     tag, _, payload = done.stdout.partition(b"\n")
     out.append(f"== {json.dumps({key: call[key] for key in call if key != 'before'}, ensure_ascii=False)}")
-    answer = git_settings.of_scripts(gitops.readable(payload))
+    answer = git_settings.of_scripts(git_settings.of_answer(gitops.readable(payload), git_settings.is_port(command)))
     out.append(f"{tag.decode()} {answer}")
     last = None
     for line in log.read_text("utf-8").splitlines() if log.exists() else []:
@@ -276,8 +276,10 @@ def perform(scene, call, command, out):
         if changed != last:
             out.append(f"   env {changed or 'unchanged'}")
             last = changed
-        out.append(f"   git {json.dumps(entry['argv'], ensure_ascii=False)} stdin={entry['stdin']} "
-                   f"(in {entry['cwd']})")
+        # A script of the Workflow starts Git itself; what it gets is above, in its variables.
+        argv, remark = (entry["argv"], "") if is_script else git_settings.settled(entry, git_settings.is_port(command))
+        out.append(f"   git {json.dumps(argv, ensure_ascii=False)} stdin={entry['stdin']} "
+                   f"(in {entry['cwd']}){remark}")
     out += [f"   left behind: {name}" for name in sorted(os.listdir(root / "tmp"))]
 
 

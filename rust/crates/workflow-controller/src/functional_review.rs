@@ -60,7 +60,8 @@ pub use host_commands::{
 };
 pub use host_rerun::{
     host_launcher, host_rerun, host_rerun_env, host_script, FileState, HostCommand, HostRerun, Ran,
-    RerunReport, RunOnHost, Snapshot, TakeSnapshot, HOST_RERUN, HOST_SUMMARY_PREFIX, UNSHARE_FLAGS,
+    RerunReport, RunOnHost, Snapshot, TakeSnapshot, HOST_RERUN, HOST_SCRIPT_START,
+    HOST_SUMMARY_PREFIX, UNSHARE_FLAGS,
 };
 pub use launchers::{
     launcher_script, read_fake_calls, write_launchers, Interpreter, FAKE_PROGRAMS,

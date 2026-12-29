@@ -7,7 +7,7 @@ use std::path::Path;
 use workflow_core::clock::parse_utc_stamp;
 use workflow_core::pyfmt::os::py_is_file;
 
-use super::codex_clone::job_id;
+use super::codex_clone::{acknowledge_group, job_id};
 use super::codex_review::of_review;
 use super::files::unhashable_key;
 use super::record::set;
@@ -25,10 +25,18 @@ use crate::review::{
 use crate::runtime;
 use crate::value::Value;
 
+/// What a record says of the processes when the operator closed it with
+/// `--acknowledge-unverifiable-worker`.
+const ACKNOWLEDGED_END: &str =
+    "its operator stated that its processes are gone or that what still runs is not the job's, no signal was \
+     sent";
+
 impl Resuming<'_> {
     /// Nothing is handed to the Workflow. A verdict that the reviewer left is kept in a file first.
-    pub(super) fn end_review(&self, record: Value) -> Result<Value> {
-        let id = self.end_processes(&record)?;
+    /// With `acknowledge` the operator says that what cannot be judged is not the job's.
+    pub(super) fn end_review(&self, record: Value, acknowledge: bool) -> Result<Value> {
+        let liveness = self.end_processes(&record, acknowledge)?;
+        let id = job_id(&record)?;
         let block = block_of(&record, "review");
         let runtime_root = self.on.runtime_root;
         let layout = JobLayout::new(runtime_root, id.as_str());
@@ -54,10 +62,13 @@ impl Resuming<'_> {
         } else {
             REVIEW_INTERRUPTED_CODE
         };
+        let processes = match is_statement(acknowledge, liveness.as_ref()) {
+            true => ACKNOWLEDGED_END.to_owned(),
+            false => format!("its {} group was ended", review_display(&record)?),
+        };
         let message = format!(
-            "the Controller that ran this review ended before it finished; its {} group was ended \
-             and the next step re-runs the review",
-            review_display(&record)?
+            "the Controller that ran this review ended before it finished; {processes} and the next step \
+             re-runs the review"
         );
         let verdicts = held.get("verdicts").cloned().unwrap_or(Value::None);
         let told = vec![
@@ -65,12 +76,14 @@ impl Resuming<'_> {
             ("credentials", credentials),
             ("verdicts", verdicts),
         ];
-        self.write_interrupted(record, ("review", block), told, is_late, (code, message))
+        let why = (code, message);
+        self.write_interrupted(record, ("review", block), told, is_late, why, liveness)
     }
 
-    /// Nothing that the tester wrote is kept.
-    pub(super) fn end_functional(&self, record: Value) -> Result<Value> {
-        let id = self.end_processes(&record)?;
+    /// Nothing that the tester wrote is kept. `acknowledge` is as for a review.
+    pub(super) fn end_functional(&self, record: Value, acknowledge: bool) -> Result<Value> {
+        let liveness = self.end_processes(&record, acknowledge)?;
+        let id = job_id(&record)?;
         let block = block_of(&record, "functional");
         let runtime_root = self.on.runtime_root;
         let layout = JobLayout {
@@ -85,22 +98,33 @@ impl Resuming<'_> {
         // The next functional test of the work item removes what is left.
         let _ = remove_sandbox(runtime_root, OsStr::new(&id));
         let is_late = self.is_late(&block);
-        let message = "the Controller that ran this tester ended before it finished; its process \
-                       group was ended, its sandbox removed and the next step runs a fresh tester";
+        let processes = match is_statement(acknowledge, liveness.as_ref()) {
+            true => ACKNOWLEDGED_END,
+            false => "its process group was ended",
+        };
+        let message = format!(
+            "the Controller that ran this tester ended before it finished; {processes}, its sandbox \
+             removed and the next step runs a fresh tester"
+        );
         let told = vec![
             ("outcome", string(OUTCOME_INTERRUPTED)),
             ("credentials", credentials),
         ];
-        let why = (FUNCTIONAL_INTERRUPTED_CODE, message.to_owned());
-        self.write_interrupted(record, ("functional", block), told, is_late, why)
+        let why = (FUNCTIONAL_INTERRUPTED_CODE, message);
+        let block = ("functional", block);
+        self.write_interrupted(record, block, told, is_late, why, liveness)
     }
 
-    /// Ends the processes of the job, and gives its id. Nothing else is done before they are gone.
-    fn end_processes(&self, record: &Value) -> Result<String> {
+    /// Ends the processes of the job. Nothing else is done before they are gone. With `acknowledge`
+    /// nothing is signalled, and what is known of the worker is given for the record.
+    fn end_processes(&self, record: &Value, acknowledge: bool) -> Result<Option<Value>> {
         self.with_processes(record, |processes| {
-            self.with_site(|site| end_group(record, processes, site))
-        })?;
-        job_id(record)
+            if acknowledge {
+                return acknowledge_group(record, processes, self.on.root);
+            }
+            self.with_site(|site| end_group(record, processes, site))?;
+            Ok(None)
+        })
     }
 
     fn write_interrupted(
@@ -110,6 +134,7 @@ impl Resuming<'_> {
         told: Vec<(&str, Value)>,
         is_late: bool,
         (code, message): (&str, String),
+        liveness: Option<Value>,
     ) -> Result<Value> {
         let status = if is_late {
             STATUS_INCOMPLETE
@@ -127,12 +152,14 @@ impl Resuming<'_> {
             ("abandoned_status", was),
             ("message", string(message)),
         ]);
-        let fields = runtime::evidence(vec![
+        let mut fields = vec![
             ("status", string(status)),
             ("transition_verified", Value::Bool(false)),
             (name, block),
             ("reconciliation_evidence", evidence),
-        ]);
+        ];
+        fields.extend(liveness.map(|liveness| ("worker_liveness", liveness)));
+        let fields = runtime::evidence(fields);
         self.write_end(record, fields, now)
     }
 
@@ -150,6 +177,13 @@ impl Resuming<'_> {
         let taken = Num::from((self.on.now)() - begun as f64);
         taken.compare(&limit) == Some(std::cmp::Ordering::Greater)
     }
+}
+
+/// Whether the record says that the operator stated it: something could not be decided, or no worker is recorded.
+fn is_statement(acknowledge: bool, liveness: Option<&Value>) -> bool {
+    let is_acknowledged =
+        |liveness: &Value| liveness.get("acknowledged") == Some(&Value::Bool(true));
+    acknowledge && liveness.is_none_or(is_acknowledged)
 }
 
 fn block_of(record: &Value, name: &str) -> Value {

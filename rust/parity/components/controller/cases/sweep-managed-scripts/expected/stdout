@@ -9,7 +9,7 @@
    ran manager status <ROOT>/repo
    ran protocol describe
 == {"call": "managed.inspect", "args": ["$root/repo", "$root/manager/wm"], "env": {}, "record": false}
-#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/workflow differs from the installation record (record 0000000000000000000000000000000000000000000000000000000000000000, file 529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd); nothing was run","evidence":{"reason":"protocol_script_modified","path":"scripts/workflow","recorded_sha256":"0000000000000000000000000000000000000000000000000000000000000000","observed_sha256":"529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"}}
+#refusal {"class":"WorkflowProtocolFailedError","code":"WORKFLOW_PROTOCOL_FAILED","message":"the Workflow script scripts/workflow differs from the installation record (record 0000000000000000000000000000000000000000000000000000000000000000, file 529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd); nothing was run. If the file is the release's own, the record is wrong: `workflow-manager --release-version VERSION update TARGET` with the installed release writes it again, and refuses when a file was edited","evidence":{"reason":"protocol_script_modified","path":"scripts/workflow","recorded_sha256":"0000000000000000000000000000000000000000000000000000000000000000","observed_sha256":"529679f4d871228a13bea53df5b255db7e1145e31ddc6708a0656d93adab9dfd"}}
    ran manager verify <ROOT>/repo
    ran manager status <ROOT>/repo
 == {"call": "managed.inspect", "args": ["$root/repo", "$root/manager/wm"], "env": {}, "record": false}

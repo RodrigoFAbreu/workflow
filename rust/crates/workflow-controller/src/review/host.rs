@@ -28,7 +28,7 @@ pub fn run_on_host(command: &fr::HostCommand, interrupts: &Interrupts) -> fr::Re
         cwd: command.cwd,
         env: command.env,
         timeout: command.timeout,
-        stdin_text: None,
+        stdin_text: command.stdin,
     };
     let done = run_bounded(command.argv, &bounds, None, interrupts)?;
     Ok(fr::Ran {

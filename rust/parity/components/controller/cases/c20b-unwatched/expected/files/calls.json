@@ -1,0 +1,14 @@
+{"calls": [
+  ["sh", "managed m"],
+  ["compute", "plan", "$root/m", "wi-1", "apply-plan-review", {}],
+  ["start_block", "b", "plan", "27b2a19796915c14e94870be18301d0ad3a997fa", "27b2a19796915c14e94870be18301d0ad3a997fa"],
+  ["carry_in", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
+  ["sh", "cd r/worker/job1/tree && git update-index --skip-worktree src.txt"],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
+  ["sh", "cd r/worker/job1/tree && git update-index --no-skip-worktree src.txt && git update-index --assume-unchanged src.txt"],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
+  ["sh", "cd r/worker/job1/tree && git update-index --no-assume-unchanged src.txt"],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
+  ["sh", "cd r/worker/job1/tree && for n in $(seq 10 34); do echo > n$n; done; git add n*; git update-index --assume-unchanged n*"],
+  ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}]
+]}

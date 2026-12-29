@@ -279,7 +279,8 @@ def one_by_one(spec, command, root, out):
                 out.append(f"   env {changed or 'unchanged'}")
                 last = changed
             where = "" if entry["cwd"] == str(root) else f" (in {entry['cwd']})"
-            out.append(f"   git {json.dumps(entry['argv'], ensure_ascii=False)} stdin={entry['stdin']}{where}")
+            argv, remark = git_settings.settled(entry, git_settings.is_port(command))
+            out.append(f"   git {json.dumps(argv, ensure_ascii=False)} stdin={entry['stdin']}{where}{remark}")
 
 
 def main(argv):

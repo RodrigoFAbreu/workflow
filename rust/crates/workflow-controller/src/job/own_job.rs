@@ -26,6 +26,7 @@ use super::{
     TERMINAL_STATUSES, WORKER_NOT_STARTED_CODE,
 };
 use crate::decision::Decision;
+use crate::errors::ErrorKind;
 use crate::protocol_decision::{self, Repo, DECISION_STALE_AT_LAUNCH, DECISION_UNSTABLE};
 use crate::review::{LaunchResult, ReviewError, ReviewHarness};
 use crate::route_select::Admission;
@@ -296,12 +297,17 @@ impl OwnJob<'_> {
         let repo = &Repo::from(self.writer.repo);
         let currency = match protocol_decision::check_currency(repo, decision, None, interrupts) {
             Ok(currency) => currency,
-            Err(error @ JobError::Refused(_)) => {
+            Err(JobError::Refused(error)) => {
+                // A release that changed is an answer of the check.
+                let message = match error.kind.is_a(ErrorKind::WorkflowReleaseChangedError) {
+                    true => error.message.as_str(),
+                    false => "the currency check could not run",
+                };
                 let ending = Ending::not_started(vec![
                     ("code", string(WORKER_NOT_STARTED_CODE)),
-                    ("message", string("the currency check could not run")),
+                    ("message", string(message)),
                 ]);
-                return Ok(Gate::Unknown(ending, error));
+                return Ok(Gate::Unknown(ending, JobError::Refused(error)));
             }
             Err(error) => return Err(error),
         };

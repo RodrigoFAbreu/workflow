@@ -130,7 +130,7 @@ pub(super) fn environment(
     real_index: bool,
     interrupts: &Interrupts,
 ) -> Res<Environment> {
-    let mut base = script_environ();
+    let mut base = script_environ(root);
     base.insert("GIT_ALLOW_PROTOCOL".into(), "".into());
     base.insert(FILTER_PROBE_ENV.into(), private_dir.into());
     base.remove(OsStr::new(PRIVATE_EXECUTABLE_VAR));

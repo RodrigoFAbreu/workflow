@@ -151,7 +151,7 @@
     ["prepare", "s30", "$root/s30/m", "$root/s30/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true],
     ["sh", "cd s30/rt/worker/job1/tree && mkdir -p $(dirname ok.txt) && echo 'w' > ok.txt && git add -f ok.txt && git commit -q -m work"],
     ["sh", "cd s30/m && cp .git/index .git/config .."],
-    ["land", "$root/s30/m", "s30", "$root/s30/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "/m -c core.fsmonitor=false -c core.commitGraph=false diff-tree", "nth": 2, "exit": 0, "stdout": ":100644 100644 a b M\u0000scripts/a.py\u0000"}]}],
+    ["land", "$root/s30/m", "s30", "$root/s30/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "/m -c core.fsmonitor= -c core.commitGraph=false diff-tree", "nth": 2, "exit": 0, "stdout": ":100644 100644 a b M\u0000scripts/a.py\u0000"}]}],
     ["sh", "cp -r t s31"],
     ["prepare", "s31", "$root/s31/m", "$root/s31/rt", "job1", "2289d93584f762279bd07a9d096728e316b64689", true],
     ["sh", "cd s31/rt/worker/job1/tree && mkdir -p $(dirname ok.txt) && echo 'w' > ok.txt && git add -f ok.txt && git commit -q -m work"],

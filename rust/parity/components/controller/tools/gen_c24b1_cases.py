@@ -395,7 +395,7 @@ PENDING = ("cd repo; state $state_file \"i['pending_entry'] = 'REVISE'\"; cat > 
            "GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\n%s\nEOF\n")
 COMMITS = "git commit -q -am 'pending entry'; git rev-parse HEAD"
 #: The entry is committed once, and the stand-in of Codex then answers for the job after the lost one.
-ONCE = "rm .git/pending.sh; sed -i 's#worker/$job/#worker/$job-2/#g' ../fake/composed.json; " + COMMITS
+ONCE = "rm .git/pending.sh; sed -i 's#worker/$job/#worker/$job-2/#g; s#\"$job\"#\"$job-2\"#g' ../fake/composed.json; " + COMMITS
 
 
 #: From the moment that the record says `preparing`, the first Git command of the Controller finds a new commit.
@@ -908,6 +908,10 @@ def real_cases():
                 step["files"]["outside.txt"] = "CANARY\n"
                 runs.append(step)
         case(f"real-{kind}", f"The real Workflow and its generator, from a worker of the kind {kind} to the next review.", runs)
+    for kind, stage in (("plan", "plan"), ("impl", "implementation")):
+        case(f"real-{kind}-2.29.24", f"The generator of Workflow 2.29.24, one of whose scripts imports the one beside it, after a worker of "
+             f"the kind {kind}.", [real(f"{kind}: the bundle is generated, and the next review can start", kind,
+                                        ["sh", f"cd repo; python3 -B ../wf.py ../next.py {stage}"], release="2.29.24")])
     check = ["sh", "cd repo; python3 -B ../wf.py ../next.py implementation"]
     case("real-self", "The real Workflow and its generator, from a self-review by Codex to the next review.", [
         real("the bundle is generated, and the next review can start", "self", check),

@@ -6,6 +6,7 @@ use std::{
 
 use workflow_core::errors::WorkflowError;
 
+use super::worker::OwnNamespace;
 use super::{text, Args, BadRequest, Op, Outcome};
 use crate::{
     observe::{self, Clock, Tail, Tools},
@@ -155,6 +156,9 @@ fn script(args: &Args) -> Result<Outcome, BadRequest> {
     std::env::set_var("TZ", text(args.required(1, "zone")?)?);
     let mut tools = Tools::new();
     let mut out = Vec::new();
+    let proc_root = Path::new("proc-fixture");
+    let own = proc_root.is_dir().then(|| OwnNamespace::new(proc_root));
+    let _own = own.transpose()?;
     for step in list(args.required(2, "steps")?)? {
         let value = field(step, "value");
         out.push(match text(field(step, "op"))? {

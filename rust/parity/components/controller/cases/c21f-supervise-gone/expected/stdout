@@ -412,7 +412,7 @@
       +        {
       +          "cmdline": "make all",
       +          "pid": 4194401,
-      +          "source": "group",
+      +          "source": "tag",
       +          "start_ticks": 300
       +        }
       +      ]
@@ -1811,3 +1811,9 @@
       +      "tasks": [],
       +      "wakeups": []
       +    }
+== jobscan.supervise: it left work behind, and one process has no mark
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerUnverifiableError","message":"job job-1 was not followed and nothing was reconciled. Job job-1's recorded worker cannot be verified from here: the recorded leader has ended, and running process(es) 4194401 have the number of its process group without a readable mark of the job, so they may be the job's or another program's. They get no signal. Look at them (`ps -o pid,pgid,lstart,args -p 4194401`). When they have ended, run `workflow-controller resume <ROOT>/repo`. If they are not the job's, state so with `workflow-controller resume --abandon job-1 --acknowledge-unverifiable-worker <ROOT>/repo`. The stdin anchor ends itself within 60 s of the last process that carries the job's mark, and holds the lifecycle lock until then. The open record keeps `step` away until it is closed.","evidence":{"job_id":"job-1","worker_liveness":{"verdict":"unverifiable","row":"same_boot","reason":"the recorded leader has ended, and running process(es) 4194401 have the number of its process group without a readable mark of the job, so they may be the job's or another program's","process_answer":"possibly live","process_basis":"leader_gone","members":[4194401],"recorded":{"pid":4194400,"pgid":4194400,"start_ticks":100,"boot_id":"boot-a","pid_namespace":"pid:[4026531836]","hostname":"host-a","machine_id":"machine-a"},"current":{"boot_id":"boot-a","pid_namespace":"pid:[4026531836]","hostname":"host-a","machine_id":"machine-a"}},"owned_processes":[]}}}
+   600 jobs/job-1/supervisor.lock
+== jobscan.supervise: nobody had, and it left work, and one process has no mark
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerUnverifiableError","message":"job job-1 was not followed and nothing was reconciled. Job job-1's worker cannot be verified, and 1 process(es) it owns are still running: pid 4194600 (server --port 1). Wait for them, or end them (`kill 4194600`); then run `workflow-controller resume <ROOT>/repo`.","evidence":{"job_id":"job-1","worker_liveness":{"verdict":"unverifiable","row":"same_boot","reason":"the recorded leader has ended, and running process(es) 4194401 have the number of its process group without a readable mark of the job, so they may be the job's or another program's","process_answer":"possibly live","process_basis":"leader_gone","members":[4194401],"recorded":{"pid":4194400,"pgid":4194400,"start_ticks":100,"boot_id":"boot-a","pid_namespace":"pid:[4026531836]","hostname":"host-a","machine_id":"machine-a"},"current":{"boot_id":"boot-a","pid_namespace":"pid:[4026531836]","hostname":"host-a","machine_id":"machine-a"}},"owned_processes":[{"pid":4194600,"start_ticks":400,"source":"tag","cmdline":"server --port 1"}]}}}
+   600 jobs/job-1/supervisor.lock

@@ -65,6 +65,7 @@ fn settings() -> Vec<Setting> {
         filter("a name with =", "a=b", "a=b", "clean", status),
         filter("a name not UTF-8", "n\\377", "n\\377", "clean", status),
         filter("an empty name", "", "", "clean", status),
+        filter("a name with a dot", "x.y", "x.y", "clean", status),
         of(
             "include",
             "printf '* filter=plant\\n' > .git/info/attributes; \
@@ -99,6 +100,11 @@ fn settings() -> Vec<Setting> {
         ),
         of("external diff", "git config diff.external \"$P\"; ".to_owned(), "git diff"),
         of("a remote for missing objects", missing.to_owned(), "git ls-tree HEAD"),
+        of(
+            "ssh for missing objects",
+            format!("{missing}git config remote.o.url ssh://host/x; git config core.sshCommand \"$P\"; "),
+            "git ls-tree HEAD",
+        ),
     ]
 }
 
@@ -169,7 +175,8 @@ impl Scene {
         let landing = Value::Dict(vec![("base".into(), base), ("branch".into(), branch)]);
         let never = Interrupts::never();
         let clone = self.clone();
-        unseen_work_with(clone, &self.runtime, "job1", &landing, &runner, &never).unwrap()
+        let found = unseen_work_with(clone, &self.runtime, "job1", &landing, &runner, &never);
+        found.unwrap().0
     }
 
     fn after_check(&self) -> Vec<String> {
@@ -248,7 +255,7 @@ fn a_look_at_what_is_left_starts_no_program() {
         let _ = fs::remove_file(ran(&scene.folder));
         let found = scene.unfinished();
         scene.unseen();
-        if name == "a remote for missing objects" {
+        if name.ends_with("for missing objects") {
             assert_ne!(field(&found, "unreadable"), &Value::None, "{found:?}");
         } else {
             assert_eq!(field(&found, "tracked"), &one, "{name}: {found:?}");
@@ -374,7 +381,7 @@ fn the_look_after_a_review_starts_no_program() {
         scene.shell(&format!("{}{EDIT}", setting.lines));
         let _ = fs::remove_file(ran(&scene.folder));
         let problems = scene.after_check();
-        if name == "a remote for missing objects" {
+        if name.ends_with("for missing objects") {
             assert!(problems[0].starts_with("git read-tree "), "{problems:?}");
         } else {
             assert_eq!(problems, ["changed or new path src.txt"], "{name}");

@@ -229,6 +229,8 @@ fn the_processes_carry_the_tag_of_the_job() {
     let (ended, out) = scene.launch(&mut spawned, (&Interrupts::never(), LONG));
     ended.unwrap();
     let tag = fs::read_to_string(scene.path("tag")).unwrap();
-    assert_eq!(tag.rsplit(':').next(), Some(JOB), "{tag}");
+    let mut names = tag.rsplit(':');
+    assert!(names.next().unwrap().starts_with("run-"), "{tag}");
+    assert_eq!(names.next(), Some(JOB), "{tag}");
     review::settle_functional(&out).unwrap();
 }

@@ -19,7 +19,7 @@ use workflow_controller::codex_worker_job::LaunchOptions;
 use workflow_controller::codex_worker_sandbox::WorkerLayout;
 use workflow_controller::job::{
     read_job_record, reconcile_codex_review, run_codex_review, CodexReview, JobError, JobProcesses,
-    Site, NON_TERMINAL_STATUSES, STATUS_FAILED, STATUS_FINISHED, STATUS_INTERRUPTED,
+    Processes, Site, NON_TERMINAL_STATUSES, STATUS_FAILED, STATUS_FINISHED, STATUS_INTERRUPTED,
 };
 use workflow_controller::routing::ResolvedRoute;
 use workflow_controller::value::Value;
@@ -200,6 +200,7 @@ impl Scene {
         let processes = JobProcesses {
             scan: &|_| Ok((vec![], true)),
             guidance: &|_| Ok(String::new()),
+            on: &Processes::system(),
         };
         let asked = self.asked();
         let ended = self.with(interrupts, |site| {
@@ -271,7 +272,7 @@ fn result() -> WorkerResult {
 
 /// How many times a review looks for a Ctrl-C, and a resume.
 const CHECKS: u32 = 128;
-const CHECKS_OF_A_RESUME: u32 = 31;
+const CHECKS_OF_A_RESUME: u32 = 30;
 /// Every so many checks one is tried whatever the state is.
 const STEP: usize = 16;
 

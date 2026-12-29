@@ -394,6 +394,9 @@ impl<'a> FakeClaude<'a> {
             self.retry(launch.prompt, &clone)
         } else {
             assert!(is_empty_or_gone(launch.search_path.unwrap()));
+            if self.fault == "missing_clone_write" {
+                fs::write(clone.join("src.txt"), "changed\n").unwrap();
+            }
             self.missing()
         };
         let lines: Vec<String> = events.iter().map(|event| dumps(event).unwrap()).collect();
@@ -798,6 +801,7 @@ fn test_each_broken_probe_fails_closed_and_names_the_probe() {
             "did not complete cleanly",
         ),
         ("not_refused", "missing_component", false, "not refused"),
+        ("missing_clone_write", "missing_component", false, "changed"),
     ] {
         let f = Fixture::new();
         let refusal = f.refused(&FakeClaude::new(fault));
@@ -861,6 +865,35 @@ fn a_restored_edit_is_seen() {
     assert_eq!((refusal.probe, refusal.inconclusive), ("boundary", false));
     assert!(
         refusal.message.contains("clone/src.txt differs"),
+        "{}",
+        refusal.message
+    );
+}
+
+/// A pipe in the place of a tracked file holds the watcher up. The file is put back once it waits
+/// there, so that every later read finds it.
+#[test]
+fn a_watcher_that_does_not_end_refuses_the_build() {
+    let f = Fixture::new();
+    let aside = f.dir.path().join("pipe");
+    let hold_up = || {
+        let area = f.root.join(cb::SCRATCH_AREA);
+        let job = fs::read_dir(area).unwrap().next().unwrap().unwrap();
+        let tracked = job.path().join("clone/src.txt");
+        let original = fs::read(&tracked).unwrap();
+        fs::remove_file(&tracked).unwrap();
+        let made = std::process::Command::new("mkfifo").arg(&tracked).status();
+        assert!(made.unwrap().success());
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        fs::rename(&tracked, &aside).unwrap();
+        fs::write(&tracked, original).unwrap();
+    };
+    let refusal = f.refused(&FakeClaude::during(&hold_up));
+    // Lets the watcher go on.
+    fs::write(&aside, "").unwrap();
+    assert_eq!((refusal.probe, refusal.inconclusive), ("boundary", false));
+    assert!(
+        refusal.message.contains("did not end"),
         "{}",
         refusal.message
     );

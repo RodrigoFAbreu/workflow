@@ -7,7 +7,9 @@ use workflow_core::pyfmt::py_repr_str;
 use workflow_platform::process::Interrupts;
 
 use super::pre_state::observe_post_phase;
-use super::release::{answered, changed_scripts, changed_text, identity_now, installed_release};
+use super::release::{
+    answered, changed_scripts, changed_since, changed_text, identity_now, installed_release,
+};
 use super::{current_head, dict, error_dict, get, git_read, python_error, string, strings};
 use super::{JobError, Result, STATUS_FAILED, STATUS_FINISHED, STATUS_INTERRUPTED};
 use crate::decision::{in_set, phase_to_wire};
@@ -186,14 +188,27 @@ fn release_change(
     let now = match identity_now(root, interrupts)? {
         Ok(now) => now,
         Err(error) => {
-            let message = format!(
-                "{shown_root}'s Workflow protocol script no longer answers ({}); the job was \
-                 decided under Workflow {shown}",
-                error.message
-            );
+            let changed_scripts = changed_since(root, &digests)?;
+            let message = match changed_scripts.is_empty() {
+                true => format!(
+                    "{shown_root}'s Workflow protocol script no longer answers ({}); the job was \
+                     decided under Workflow {shown}",
+                    error.message
+                ),
+                false => format!(
+                    "{shown_root}'s Workflow identity changed since the job was decided under \
+                     Workflow {shown}{} ({})",
+                    changed_text(&changed_scripts),
+                    error.message
+                ),
+            };
             let evidence = vec![
                 ("recorded", recorded.clone()),
                 ("protocol_error", error_dict(&error)),
+                (
+                    "changed_scripts",
+                    strings(changed_scripts.iter().map(String::as_str)),
+                ),
             ];
             return changed(message, evidence);
         }

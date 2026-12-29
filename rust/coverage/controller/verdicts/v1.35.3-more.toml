@@ -1,0 +1,182 @@
+# Classes that v1.35.3 has, about the programs outside the repository, clones and the starts of processes.
+# None of them needs a live run.
+
+# test_no_program_that_the_clone_names_is_started, test_the_programs_would_run_with_the_settings_of_the_clone |
+#   a_look_at_what_is_left_starts_no_program: one test asks both for each setting
+# test_a_clone_with_another_repository_is_kept | a_clone_with_another_repository_in_it_cannot_be_told
+["test_clone_state.py::ProgramsOfTheCloneTest"]
+verdict = "mirrored"
+reason = "every setting of Python, the nested repository in a test of its own, and six more: no look starts the program that a setting names, and a Git with the settings of the clone does"
+evidence = ["rust/crates/workflow-controller/tests/clone_programs.rs"]
+
+# test_a_clone_with_only_what_landed_holds_none, test_a_commit_that_did_not_land | a_commit_that_did_not_land
+# test_a_clean_checkout_with_every_kind_of_file_holds_none | a_clean_clone_with_every_kind_of_file_holds_none
+# test_a_clean_clone_of_a_repository_with_pointer_files_holds_none | settings_that_name_a_filter_are_not_run_for_a_clone
+# test_an_incomplete_answer_is_refused | an_answer_for_another_path_is_refused
+# test_a_clone_that_cannot_be_read_is_kept_with_the_reason | a_clone_that_cannot_be_read_is_left_with_the_reason
+# the others | the same names
+["test_clone_state.py::UnseenWorkTest"]
+verdict = "mirrored"
+reason = "all nineteen tests, with real clones: what is told, what is not, each odd name, and that nothing of the look stays"
+evidence = ["rust/crates/workflow-controller/tests/clone_unseen.rs"]
+
+# test_without_the_programs_each_line_that_needs_one_says_so_and_fails | the NOTOOL test of codex_worker_sandbox.rs, and
+#   without_timeout_nothing_is_shown
+# test_with_the_programs_no_line_says_so | the same test, and a_sandbox_that_refuses_holds: each line is there once
+["test_codex_worker_sandbox.py::ToolTest"]
+verdict = "mirrored"
+reason = "the commands of the three probes run in a real shell with and without the programs; more lines than in Python say that a program did not work"
+evidence = [
+    "rust/crates/workflow-controller/tests/codex_worker_sandbox.rs",
+    "rust/crates/workflow-controller/tests/sandbox_probe.rs",
+]
+
+["test_gitrepo.py::StatusCountsTest"]
+verdict = "mirrored"
+reason = "the counts with a staged rename, a change, files of a new folder and an ignored one, and the refusal without a repository"
+evidence = [
+    "rust/parity/components/controller/cases/c4-status-counts",
+    "rust/parity/components/controller/cases/c4-cannot-run",
+    "rust/crates/workflow-controller/tests/clone_programs.rs",
+]
+
+# test_the_folder_decides_which_repository_is_read | a_command_reads_the_repository_of_its_folder; that each other file that
+#   starts Git takes the same settings is a rule of source_rules.rs
+# test_the_variables_are_read_when_a_command_runs | the_variables_are_read_at_the_call_and_only_an_absolute_home_counts
+# test_an_object_is_read_as_itself | the same name, and a_landing_has_an_environment_of_its_own
+# test_a_reading_command_starts_no_program_of_the_settings, test_which_commands_get_the_options_of_a_reading_one |
+#   a_program_of_the_settings_runs_only_for_a_change: each call says itself whether it only reads
+# test_a_command_of_a_policy | a_program_that_starts_git_gets_what_names_no_repository, and the tests of gitrepo/target.rs
+# test_the_line_about_a_repository_of_the_environment | c23b-inspect-environment
+# test_the_line_about_a_repository_of_the_environment_needs_no_git_of_the_target |
+#   the_note_about_a_variable_is_told_with_the_git_of_the_host
+# test_there_is_no_line_when_the_target_is_not_known | a_deleted_working_folder_is_no_repository
+["test_host_programs.py::CallersVariablesTest"]
+verdict = "mirrored"
+reason = "the folder of a command decides which repository it reads, whatever variables the caller has; which of them reach Git and a command of a policy, and the note about one that is not used"
+evidence = [
+    "rust/crates/workflow-controller/tests/git_environment.rs",
+    "rust/crates/workflow-controller/tests/cli_search.rs",
+    "rust/crates/workflow-controller/tests/source_rules.rs",
+    "rust/crates/workflow-controller/src/gitrepo/target.rs",
+    "rust/parity/components/controller/cases/c23b-inspect-environment",
+]
+
+# test_each_start_follows_the_rule_or_is_a_named_exception | test_every_place_that_starts_a_program_is_known,
+#   test_every_place_that_names_git_or_gh_is_known, test_every_file_that_starts_git_takes_the_settings_of_a_git_call
+# test_a_start_without_the_rule_is_seen | the planted sources in the same tests
+["test_host_programs.py::EveryStartTest"]
+verdict = "mirrored"
+reason = "the rule for the source of this program: each place that starts a program, or names Git or gh, is in a list with its reason, and a new one fails"
+evidence = ["rust/crates/workflow-controller/tests/source_rules.rs"]
+
+# test_the_commands_read_the_exit_code_of_a_program | the_exit_code_of_a_program_is_seen_whatever_started_the_controller; the
+#   tool of a release of the Python program has no counterpart
+# test_another_action_stays | none: it is the first act of the program, before any other action can be set
+["test_host_programs.py::ExitCodeTest"]
+verdict = "mirrored"
+reason = "a parent that ignores SIGCHLD: the exit code of Git is read, and Git does not inherit the ignored signal. That another action stays is not asked: nothing can set one before the first act of the program"
+evidence = ["rust/crates/workflow-controller/tests/cli_restart.rs"]
+
+# test_only_programs_outside_the_repository_are_started, test_the_answers_are_those_of_the_program_outside,
+#   test_a_linked_worktree_belongs_to_the_repository | a_command_on_a_repository_starts_none_of_its_programs,
+#   a_command_without_a_repository_leaves_out_the_one_it_runs_in, a_command_starts_the_manager_of_the_host,
+#   a_command_starts_the_gh_of_the_host, a_worker_that_is_named_is_not_one_of_the_repository. The archive of a source has no
+#   counterpart (D-032)
+# test_a_folder_that_was_made_for_the_target_keeps_the_target_out | the_shared_cases_hold_for_a_start,
+#   a_landing_has_an_environment_of_its_own, a_script_of_the_workflow_gets_the_path_of_the_host,
+#   a_step_gives_its_workflow_the_programs_of_the_host
+# test_the_path_that_the_reviewer_and_the_launcher_use, test_the_message_names_the_file_that_is_not_used |
+#   a_command_without_a_repository_leaves_out_the_one_it_runs_in, a_message_names_the_program_that_is_not_used,
+#   a_gh_of_the_repository_is_not_the_one_that_answers, a_worker_that_is_named_is_not_one_of_the_repository
+# test_a_path_that_the_person_names_is_used | the_shared_cases_hold_for_a_start (a start by its path)
+# test_the_worker_keeps_the_whole_path_and_the_persons_programs | the_worker_gets_the_whole_path,
+#   a_worker_gets_the_git_variables_that_name_no_repository
+["test_host_programs.py::ProgramsOutsideTest"]
+verdict = "mirrored"
+reason = "whole commands with a program of each name in the repository, in a linked worktree and behind links: the one of the host is started, also by the scripts of the Workflow, and the message names the one that is not used"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_search.rs",
+    "rust/crates/workflow-controller/tests/git_environment.rs",
+    "rust/crates/workflow-controller/tests/worker_launch.rs",
+    "rust/crates/workflow-controller/src/gitrepo/target.rs",
+]
+
+# test_the_target_is_the_named_repository_or_that_of_the_working_folder | a_command_on_a_repository_starts_none_of_its_programs,
+#   a_command_without_a_repository_leaves_out_the_one_it_runs_in, a_script_of_the_workflow_gets_the_path_of_the_host
+# test_a_named_target_without_a_repository_counts_unless_it_is_the_home_folder | a_git_of_the_folder_itself_is_not_asked,
+#   the_home_folder_is_no_target_also_without_a_repository, the_shared_cases_hold_for_a_start
+# test_a_working_folder_that_is_gone | a_deleted_working_folder_is_no_repository
+["test_host_programs.py::TargetTest"]
+verdict = "mirrored"
+reason = "the target is the named repository, or that of the working folder, or a named folder without one, but never the home folder; without a working folder nothing is started"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_search.rs",
+    "rust/crates/workflow-controller/src/gitrepo/target.rs",
+]
+
+# test_a_run_that_ends_on_the_jobs_branch_is_finished, test_a_run_that_ends_on_another_branch_has_failed |
+#   the_branch_is_looked_at_again_after_the_generator
+# the others | a_generator_that_was_refused_verifies_no_transition
+["test_job_codex_apply.py::GuardedRegenerationEndingTest"]
+verdict = "mirrored"
+reason = "a real generator run that ends on the branch of the job, on another one, on none, or refused, with and without a gate"
+evidence = [
+    "rust/crates/workflow-controller/tests/job_codex_carry.rs",
+    "rust/parity/components/controller/cases/c21h-generator-plan",
+]
+
+# test_the_worktrees_that_git_makes | a_command_on_a_repository_starts_none_of_its_programs
+# test_the_folder_decides_which_repository_is_read | a_command_reads_the_repository_of_its_folder
+# test_a_setting_of_the_environment_reaches_git, test_the_options_of_a_reading_command_win |
+#   the_settings_of_the_environment_reach_git
+# test_the_line_about_a_repository_of_the_environment | c23b-inspect-environment
+["test_programs.py::GitTest"]
+verdict = "mirrored"
+reason = "the same with the Git of the computer: worktrees that it made, the variables of a caller and its settings"
+evidence = [
+    "rust/crates/workflow-controller/tests/cli_search.rs",
+    "rust/crates/workflow-controller/tests/git_environment.rs",
+    "rust/parity/components/controller/cases/c23b-inspect-environment",
+]
+
+# test_the_environment_of_this_process_is_read_at_the_call_and_stays, test_the_home_folder_of_the_environment |
+#   the_variables_are_read_at_the_call_and_only_an_absolute_home_counts
+# test_a_pipe_in_place_of_a_file_of_git | what_cannot_be_read_names_no_folder
+# the others | the_shared_cases_hold_for_a_start
+["test_programs.py::StartTest"]
+verdict = "mirrored"
+reason = "a start without an entry of PATH that is left, by a path, and without PATH; the variables at the call, the home folder, and a pipe in the place of .git"
+evidence = [
+    "rust/crates/workflow-controller/src/gitrepo/target.rs",
+    "rust/crates/workflow-controller/tests/git_environment.rs",
+]
+
+# test_a_link_that_ends_nowhere | a_link_loop_stays_and_a_name_with_a_nul_counts_as_inside
+# the others | the_shared_cases_hold and the_shared_cases_hold_for_a_start, with the table of Python as it is
+["test_programs.py::TableTest"]
+verdict = "mirrored"
+reason = "the table that the programs share: the folders of a repository, the PATH, the program that is found and started, the one that is not used, and the variables"
+evidence = [
+    "rust/crates/workflow-core/tests/program_cases.rs",
+    "rust/crates/workflow-controller/src/gitrepo/target.rs",
+    "rust/crates/workflow-controller/tests/cli_search.rs",
+]
+
+# test_in_its_own_namespace_each_is_ended | only_the_recorded_process_outside_the_group_is_killed,
+#   everything_owned_is_ended_and_reaped, only_the_recorded_process_is_ended
+# test_a_number_without_its_start_time_gets_no_signal | only_the_recorded_process_is_ended
+# test_a_reattach_refuses_an_anchor_without_its_start_time | the same (its last part), a_worker_whose_anchor_has_no_start_time_is_not_followed
+# test_a_look_from_a_record_cannot_tell_in_another | a_job_beside_the_proc_of_another_namespace_stays_held_until_its_anchor_has_ended
+# test_a_recorded_number_of_another_gets_no_signal | no_number_of_another_namespace_gets_a_signal,
+#   a_proc_of_another_namespace_judges_no_recorded_process
+# test_an_empty_tag_is_carried_by_no_process | no_process_carries_an_empty_tag
+["test_worker.py::OtherNamespaceTest"]
+verdict = "mirrored"
+reason = "with real processes below the /proc of another namespace: no recorded number gets a signal there, what cannot be told is said, and an anchor without its start time is refused"
+evidence = [
+    "rust/crates/workflow-controller/tests/worker_children.rs",
+    "rust/crates/workflow-controller/tests/worker.rs",
+    "rust/crates/workflow-controller/tests/job_supervise.rs",
+    "rust/crates/workflow-controller/src/worker/ownership/tests.rs",
+]

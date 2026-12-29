@@ -234,7 +234,8 @@ def processes(log, program, root, command):
             out.append(f"   env {env or 'unchanged'}")
             last = env
         where = "" if entry["cwd"] == str(root) else f" (in {entry['cwd']})"
-        out.append(f"   {program} {json.dumps(entry['argv'], ensure_ascii=False)} stdin={entry['stdin']}{where}")
+        argv, remark = (entry["argv"], "") if program == "gh" else git_settings.settled(entry, git_settings.is_port(command))
+        out.append(f"   {program} {json.dumps(argv, ensure_ascii=False)} stdin={entry['stdin']}{where}{remark}")
     return out
 
 
@@ -272,7 +273,7 @@ def perform(scene, spec, command, out):
         sys.stderr.write(done.stderr.decode("utf-8", "replace"))
         raise SystemExit(f"{spec['call']}: the side exited {done.returncode}")
     tag, _, payload = done.stdout.partition(b"\n")
-    out.append(tag.decode() + " " + gitops.readable(payload))
+    out.append(tag.decode() + " " + git_settings.of_answer(gitops.readable(payload), git_settings.is_port(command)))
     out += processes(logs["git"], "git", scene.root, command) + processes(logs["gh"], "gh", scene.root, command)
     used = len(logs["gh"].read_text("utf-8").splitlines()) if logs["gh"].exists() else 0
     left = len(spec.get("gh", [])) - used

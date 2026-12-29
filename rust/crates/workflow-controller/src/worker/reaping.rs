@@ -172,6 +172,12 @@ impl Reaper {
         Reaper::with(proc_root, |_| true, reap)
     }
 
+    /// Over a scripted tree that says itself, by its `self`, whether it numbers the processes of
+    /// this process's namespace.
+    pub(crate) fn as_the_tree_says(proc_root: &Path, reap: Box<Reap>) -> Arc<Reaper> {
+        Reaper::with(proc_root, proc_numbers_own_namespace, reap)
+    }
+
     pub(super) fn with(
         proc_root: &Path,
         numbers_own: fn(&Path) -> bool,

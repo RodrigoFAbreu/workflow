@@ -1,5 +1,6 @@
 """Run observer presentation scripts without a follower or a worker process."""
 
+import contextlib
 import datetime
 import itertools
 import json
@@ -8,6 +9,7 @@ import time
 from pathlib import Path
 from unittest.mock import patch
 
+import worker_script
 from controller import observe, worker, worker_stream
 
 
@@ -99,7 +101,8 @@ def _script(now, steps):
 
     tools = {}
     out = []
-    with patch.object(observe.datetime, "datetime", FixedClock), patch.object(worker, "_proc_root", lambda: Path("proc-fixture")):
+    with patch.object(observe.datetime, "datetime", FixedClock), patch.object(worker, "_proc_root", lambda: Path("proc-fixture")), \
+            worker_script.own_namespace("proc-fixture") if Path("proc-fixture").is_dir() else contextlib.nullcontext():
         for step in steps:
             op = step["op"]
             value = step.get("value")

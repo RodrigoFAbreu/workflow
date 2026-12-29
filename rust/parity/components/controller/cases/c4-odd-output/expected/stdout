@@ -20,15 +20,15 @@ base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
 == tree_of ["repo", "x"]
-#str abc
+#str b'abc\r'
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
 == tree_of ["repo", "x"]
-#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse ^{tree} returned unexpected output: 'a\\rb\\n'","evidence":{"argv":"git rev-parse ^{tree}","stdout":"a\rb\n"}}
+#str b'a\rb'
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
 == tree_of ["repo", "x"]
-#str a
+#str b'a\xc2\x85'
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
 == tree_of ["repo", "x"]

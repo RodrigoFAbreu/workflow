@@ -20,13 +20,15 @@ use std::sync::mpsc::{channel, Receiver, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use workflow_core::git::{
-    GitCommand, GitError, GitOutput, GitRunner, RunFailure, SpawnError, SystemGit, Timeout,
+    CwdRepr, GitCommand, GitError, GitOutput, GitRunner, RunFailure, SpawnError, SystemGit, Timeout,
 };
+use workflow_core::git_environment::is_kept;
+use workflow_core::programs::resolved;
 use workflow_core::pyfmt::py_repr_str;
 use workflow_core::sys_access::interrupt_flag;
 use workflow_platform::process::coerced_ctype;
 
-use super::environment::{added, is_kept, Work};
+use super::environment::{added, Work, PARAMETERS};
 use super::target::{path_for, program_for, trusted};
 
 /// How long a child may take to end by the Ctrl-C that it got too, before it is killed.
@@ -49,7 +51,7 @@ fn as_in_python((name, value): (OsString, OsString)) -> (OsString, OsString) {
 }
 
 /// `dict(os.environ)`: of a name set twice, the first value, and the `LC_CTYPE` that Python sets for
-/// itself in the C locale. For what works for the user: the worker, and the commands of a policy.
+/// itself in the C locale. For the worker, which works for the user.
 pub fn inherited_environ() -> Environment {
     let mut found = Environment::new();
     for (name, value) in std::env::vars_os().map(as_in_python) {
@@ -61,8 +63,9 @@ pub fn inherited_environ() -> Environment {
     found
 }
 
-/// [`inherited_environ`] with the `PATH` of [`search_path`]: for `gh` and the other programs of the
-/// host that the Controller itself needs. Git gets [`super::git_environ`].
+/// [`inherited_environ`] with the `PATH` of [`trusted`](super::target::trusted): for the programs of the host that the
+/// Controller itself needs. Git gets [`super::git_environ`], and `gh` and the Manager
+/// `super::environment::program_environ`.
 pub fn environ() -> Environment {
     let mut found = inherited_environ();
     if let Some(path) = trusted(found.get(OsStr::new(PATH)).map(OsString::as_os_str)) {
@@ -86,7 +89,11 @@ impl GitRunner for HostGit {
         let names = own.keys().filter(|name| !is_kept(name.as_bytes()));
         let names = names.filter_map(|name| name.to_str().map(str::to_owned));
         cmd.env_remove.extend(names);
-        cmd.env_set.splice(0..0, added(Work::Read));
+        let parameters = own.get(OsStr::new(PARAMETERS)).map(OsString::as_os_str);
+        let added = added(Work::Read, parameters).into_iter();
+        let added =
+            added.map(|(name, value)| (name.to_owned(), value.to_string_lossy().into_owned()));
+        cmd.env_set.splice(0..0, added);
         // What the caller sets comes last and wins.
         for name in [CTYPE, PATH] {
             let value = own.get(OsStr::new(name));
@@ -107,6 +114,37 @@ impl GitRunner for HostGit {
             failure => failure,
         })
     }
+}
+
+/// The line that follows a refusal when no repository is at `place` and the caller has a variable
+/// that names one. It is asked with the Git of the Controller, which lies outside the target; where there is
+/// none, there is no line.
+pub(crate) fn unused_repository(place: &Path) -> Option<String> {
+    let names = ["GIT_DIR", "GIT_WORK_TREE"];
+    let names = names
+        .into_iter()
+        .filter(|name| std::env::var_os(name).is_some());
+    let names = names.collect::<Vec<_>>().join(" and ");
+    if names.is_empty() || !place.is_dir() {
+        return None;
+    }
+    let asked = GitCommand {
+        args: vec!["rev-parse".to_owned(), "--absolute-git-dir".to_owned()],
+        cwd: Some(place.to_owned()),
+        cwd_repr: CwdRepr::Str,
+        env_remove: Vec::new(),
+        env_set: Vec::new(),
+        stdin: Some(Vec::new()),
+        timeout: None,
+    };
+    let is_found = HostGit::default().run(&asked).ok()?.status == 0;
+    let place = place.canonicalize().ok()?;
+    (!is_found).then(|| {
+        format!(
+            "note: no Git repository at or above {}; {names} of the environment is not used\n",
+            place.display()
+        )
+    })
 }
 
 /// The standard input of a call.
@@ -189,8 +227,14 @@ fn run_with(call: &Call, start: &dyn Fn(Job) -> io::Result<()>) -> Result<GitOut
     }
 }
 
-/// What `_execute_child` refuses: `=` in a variable's name, then a NUL anywhere.
+/// What is refused before a start: a folder of `git -C` that cannot be resolved, which Python does to look
+/// the program up; then, as `_execute_child`, `=` in a variable's name and a NUL anywhere.
 fn check(call: &Call) -> Result<(), GitError> {
+    if let [_, option, folder, ..] = call.argv {
+        if option == "-C" {
+            resolved(Path::new(folder))?;
+        }
+    }
     if call.env.keys().any(|name| name.as_bytes().contains(&b'=')) {
         return Err(GitError::Value("illegal environment variable name"));
     }

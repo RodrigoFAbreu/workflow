@@ -16,8 +16,8 @@ use crate::job::{self, JobError, Recorder};
 use crate::pynum::Num;
 use crate::worker::{
     catches_sigusr1, replay_stream, Caller, Check, DrainDetached, Host, Job, OwnedProcess,
-    Ownership, Reaper, Reattach, Role, Stop, Supervised, Supervision, Timing, WorkerProcess,
-    WorkerResult, World,
+    Ownership, ProcessContext, Reaper, Reattach, Role, Stop, Supervised, Supervision, Timing,
+    WorkerProcess, WorkerResult, World,
 };
 
 pub(super) const CALLS: &[(&str, Call)] = &[
@@ -29,10 +29,12 @@ pub(super) const CALLS: &[(&str, Call)] = &[
         let (reaper, _) = noting(&tree);
         let of = (tag(arg(a, 1)?)?, arg(a, 2)?, arg(a, 3)?, list(arg(a, 4)?)?);
         Ok(
-            worker::scan_recorded_in(of, &reaper).map(|(entries, verifiable)| {
-                let entries = entries.iter().map(OwnedProcess::to_dict).collect();
-                Value::List(vec![Value::List(entries), Value::Bool(verifiable)])
-            }),
+            worker::scan_recorded_in(of, &reaper, &boot_of_the_scenes()).map(
+                |(entries, verifiable)| {
+                    let entries = entries.iter().map(OwnedProcess::to_dict).collect();
+                    Value::List(vec![Value::List(entries), Value::Bool(verifiable)])
+                },
+            ),
         )
     }),
     ("replay", |a| {
@@ -40,6 +42,16 @@ pub(super) const CALLS: &[(&str, Call)] = &[
     }),
     ("supervision_constants", |_| Ok(Ok(constants()))),
 ];
+
+/// What the recorded processes of the scenes name.
+fn boot_of_the_scenes() -> ProcessContext {
+    ProcessContext {
+        boot_id: Some("b".to_owned()),
+        pid_namespace: Some("n".to_owned()),
+        hostname: Some("h".to_owned()),
+        machine_id: None,
+    }
+}
 
 const START: f64 = 1000.0;
 const WALL: f64 = 1_800_000_000.25;
@@ -219,7 +231,14 @@ impl Script {
         let end = end.unwrap_or_else(|failure| match failure {
             Failure::Interrupt => dict([("exception", string("KeyboardInterrupt"))]),
             Failure::Raised(Raised::Exception(e)) => raised(shown(e, &root)),
-            Failure::Raised(e) => raised(e),
+            Failure::Raised(e) => match raised(e) {
+                // As Python's side does: the class and the words.
+                Value::Dict(mut told) => {
+                    told.retain(|(name, _)| name != "evidence");
+                    Value::Dict(told)
+                }
+                told => told,
+            },
         });
         if self.state.borrow().waits > 0 {
             self.note(vec![string("end")]);
@@ -508,7 +527,13 @@ fn reattach(a: &Args) -> Result<Answer, BadRequest> {
         ..Reattach::new(&stdout, &stderr, get("worker_process"), get("anchor"))
     };
     let mut caller = script.clone();
-    let end = worker::reattach_in(&record, &mut caller, &reaper, script.clone());
+    let end = worker::reattach_in(
+        &record,
+        &boot_of_the_scenes(),
+        &mut caller,
+        &reaper,
+        script.clone(),
+    );
     let end = end.map_err(Stop::into_error).map(ended);
     Ok(Ok(script.end(end)))
 }
@@ -535,6 +560,7 @@ impl Scripted {
         &self,
         record: &Reattach<'_>,
         recorder: &mut Recorder<'_>,
+        context: &ProcessContext,
     ) -> job::Result<Option<Supervised>> {
         let settings = self.script.state.borrow().settings.clone();
         let limit = Value::from(record.timing.drain_detach_seconds.clone());
@@ -547,7 +573,13 @@ impl Scripted {
             script: self.script.clone(),
             recorder,
         };
-        let end = worker::reattach_in(&record, &mut caller, &self.reaper, self.script.clone());
+        let end = worker::reattach_in(
+            &record,
+            context,
+            &mut caller,
+            &self.reaper,
+            self.script.clone(),
+        );
         end.map_err(Stop::into_error)
     }
 

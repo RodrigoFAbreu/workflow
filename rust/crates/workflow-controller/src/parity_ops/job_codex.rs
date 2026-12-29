@@ -194,6 +194,7 @@ impl Scene {
                 let record = self.record(record)?;
                 let scan = |record: &Value| scan(options, record);
                 let processes = JobProcesses {
+                    on: &job::Processes::system(),
                     scan: &scan,
                     guidance: &guidance,
                 };
@@ -484,6 +485,7 @@ fn reconcile(site: &Site, record: Value, options: &Value) -> job::Result<Value> 
     };
     let scan = |record: &Value| scan(of, record);
     let processes = JobProcesses {
+        on: &job::Processes::system(),
         scan: &scan,
         guidance: &guidance,
     };

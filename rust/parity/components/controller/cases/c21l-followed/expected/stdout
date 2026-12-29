@@ -36,6 +36,7 @@ file 644 jobs/b.json
    updated_at: "2026-01-02T03:04:12Z"
 file 600 jobs/b/events.jsonl
    {"at": "2026-01-02T03:04:13Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+process k has ended
 process w has ended
 workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
 workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
@@ -78,6 +79,7 @@ file 644 jobs/b.json
    updated_at: "2026-01-02T03:04:12Z"
 file 600 jobs/b/events.jsonl
    {"at": "2026-01-02T03:04:13Z", "code": null, "event": "reconciled", "job_id": "b", "seq": 4, "status": "FINISHED", "v": 1}
+process k has ended
 process w has ended
 workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
 workflow {"held": ["repo/.git"], "asked": "describe", "args": []}
@@ -103,9 +105,11 @@ file 644 jobs/a.json
 file 600 jobs/a/events.jsonl
    {"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "event": "worker_draining", "job_id": "a", "owned_processes": 1, "seq": 4, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
    {"at": "2026-01-02T03:04:09Z", "drain_detached_at": "<TIME>", "event": "worker_drain_detached", "job_id": "a", "remaining": [{"cmdline": "sleep 300", "pid": <PID>}], "seq": 5, "v": 1}
+process k runs
 process w has ended
 == it cannot be given up
 refused LifecycleWorkerActiveError: `resume --abandon 'a'` refused, and no flag overrides it: Job a's recorded worker is running: pid <w>, process group <w>. Wait for it, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
    job_id: "a"
    worker_liveness: {"verdict": "active", "row": "same_boot", "reason": "a running member of the recorded process group is observed in this boot and pid namespace", "process_answer": "live", "process_basis": "leader_running", "members": [], "recorded": {"pid": <w>, "pgid": <w>, "start_ticks": <start_ticks of w>, "boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
+process k runs
 process w runs

@@ -31,7 +31,7 @@ active:
 runtime root: <ROOT>/rt (ladder row 1)
 exit 0
 $ step repo
-stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c24c2-a (LAUNCHED: not yet reconciled, and held: Job c24c2-a's recorded worker leader (pid <w>) is not running, but running process(es) <N> are in its recorded process group <w>. That group number may have been reused since the job started: verify those processes (`ps -o pid,pgid,lstart,args -g <w>`) before ending the group (`kill -TERM -- -<w>`), or wait for them; then run `workflow-controller resume <ROOT>/repo`.) -- clear it with `workflow-controller resume <ROOT>/repo`
+stderr error: refusing to decide or launch for <ROOT>/repo: 1 earlier job file(s) are pending reconciliation, and `step`/`run` refuse until each is cleared -- job c24c2-a (LAUNCHED: not yet reconciled, and held: Job c24c2-a's recorded worker leader (pid <w>) has ended, but running process(es) <N> are in its process group <w>. Wait for them, or end that group (`kill -TERM -- -<w>`); then run `workflow-controller resume <ROOT>/repo`. `workflow-controller resume <ROOT>/repo` itself waits for them, for at most the drain bound (the `worker.drain_detach_seconds` setting, 10800 s by default).) -- clear it with `workflow-controller resume <ROOT>/repo`
 exit 20
 made rt/notifications.jsonl 600
    at: "<NOW>"
@@ -84,6 +84,7 @@ changed rt/jobs/c24c2-a/events.jsonl 600
    {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
    {"at": "<NOW>", "drain_detached_at": "<NOW>", "event": "worker_drain_detached", "job_id": "c24c2-a", "remaining": [{"cmdline": "sleep 300", "pid": <N>}], "seq": <N>, "v": 1}
    {"at": "<NOW>", "code": null, "event": "reconciled", "job_id": "c24c2-a", "seq": <N>, "status": "FINISHED", "v": 1}
+process h has ended
 process w has ended
 flow {"held": [], "asked": "describe", "args": []}
 flow {"held": [], "asked": "describe", "args": []}

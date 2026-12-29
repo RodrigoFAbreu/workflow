@@ -55,7 +55,7 @@
 #json null
    git ["-C", "<ROOT>/tmp", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''
 == _committed_state ["$root/re\u0000po", "HEAD"]
-#exception ValueError: embedded null byte
+#exception ValueError: lstat: embedded null character in path
 == _committed_state ["", "HEAD"]
 #json null
    git ["-C", ".", "show", "HEAD:docs/ai-workflow/WORKFLOW_STATE.json"] stdin=b''

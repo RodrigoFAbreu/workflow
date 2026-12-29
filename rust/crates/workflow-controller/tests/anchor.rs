@@ -217,6 +217,22 @@ fn an_anchor_stays_while_its_worker_runs_and_not_for_a_zombie() {
     anchor.ends_with(0);
 }
 
+/// A process of somebody else can have a list with an empty entry.
+#[test]
+fn no_process_carries_an_empty_tag() {
+    let sleeper = tagged(&["sleep", "60"], "sleep", "");
+    let environ = Path::new(PROC).join(sleeper.id().to_string());
+    wait_until("the environment", || {
+        let environ = std::fs::read(environ.join("environ")).unwrap();
+        let empty = format!("{OWNERSHIP_VAR}=other:\0");
+        environ
+            .windows(empty.len())
+            .any(|part| part == empty.as_bytes())
+    });
+    let alive = anchor::tagged_process_alive(Path::new(PROC), true, OsStr::new(""));
+    assert!(!alive.unwrap());
+}
+
 #[test]
 fn test_a_tagged_recognised_daemon_never_keeps_an_orphaned_anchor_alive() {
     let tag = tag("daemon");
@@ -238,6 +254,33 @@ fn test_a_tagged_recognised_daemon_never_keeps_an_orphaned_anchor_alive() {
     let _sleeper = tagged(&["sleep", "60"], "sleep", tag);
     wait_until("the tagged process", alive);
     assert!(!orphaned());
+}
+
+#[test]
+fn a_process_whose_name_is_not_utf8_is_seen_like_any_other() {
+    let scratch = Scratch::new();
+    let (proc, tag) = (scratch.path(), tag("name"));
+    let gone = dead();
+    let directory = proc.join(gone.to_string());
+    std::fs::create_dir_all(&directory).unwrap();
+    let numbers = ["1"; 40].join(" ");
+    let stat = [b"1 (ab) \xff\xe9) S ", numbers.as_bytes()].concat();
+    std::fs::write(directory.join("stat"), stat).unwrap();
+    std::fs::write(
+        directory.join("environ"),
+        format!("{OWNERSHIP_VAR}={tag}\0"),
+    )
+    .unwrap();
+    std::fs::write(directory.join("cmdline"), "x").unwrap();
+    let missing = proc.join("no-supervisor.lock");
+    let orphaned = |tag: &str| {
+        let pid = PyInt::from_i64(gone.into());
+        anchor::orphaned(proc, true, &pid, None, OsStr::new(tag), &missing).unwrap()
+    };
+    assert!(!orphaned("of nobody"), "the worker itself");
+    std::fs::rename(&directory, proc.join("2")).unwrap();
+    assert!(orphaned("of nobody"));
+    assert!(!orphaned(&tag), "a process of the worker");
 }
 
 /// The numbers of the worker and of the anchor are in use in the namespace that `/proc` shows.
@@ -307,7 +350,8 @@ fn an_anchor_beside_the_proc_of_another_namespace_ends_after_the_last_tagged_pro
 
 #[test]
 fn wrong_arguments_end_it_with_an_error() {
-    let good = ["1", "2", "-", "tag", "/nowhere/lock", "0.1", "0.0"];
+    // The group is one that no process can have.
+    let good = ["1", "1073741824", "-", "tag", "/nowhere/lock", "0.1", "0.0"];
     for (at, wrong) in [
         (0, "x"),
         (1, "x"),

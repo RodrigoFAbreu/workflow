@@ -56,6 +56,8 @@ fn add_origins(name: &str, value: &Value, origins: &mut Vec<(String, Value)>, la
 
 /// The answer to `config/read` of a Codex that took over everything that it was given.
 fn composed(dir: &Path, base: &Path, role: &str, program: &Path, system: &[&str]) -> String {
+    // The folder of a job has its name.
+    let job = base.file_name().unwrap().display();
     let (dir, base) = (dir.display(), base.display());
     // What only the worker has: it writes in its clone, and its Git asks for nothing.
     let (tree, git) = match role {
@@ -87,7 +89,8 @@ fn composed(dir: &Path, base: &Path, role: &str, program: &Path, system: &[&str]
         "projects": {{"{base}/tree": {{"trust_level": "untrusted"}}}}, "default_permissions": "{role}",
         "shell_environment_policy": {{"inherit": "none", "set": {{
             "PATH": "{base}/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "{base}/home",
-            "TMPDIR": "{base}/scratch/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"{git}}}}},
+            "TMPDIR": "{base}/scratch/tmp", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"{git},
+            "WORKFLOW_CONTROLLER_OWNERSHIP": "{job}"}}}},
         "permissions": {{"{role}": {{
             "filesystem": {{":minimal": "read", {roots}{tree}, "{base}/scratch": "write"}},
             "network": {{"enabled": false}}}}}},

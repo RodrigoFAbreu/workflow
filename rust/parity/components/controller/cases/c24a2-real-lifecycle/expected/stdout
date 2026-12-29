@@ -8,7 +8,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "833db114cc7f7c09"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -29,7 +29,7 @@ made rt/jobs/<ID 2>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "review-plan", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -101,7 +101,7 @@ exit 10
 made rt/jobs/<ID 4>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -165,7 +165,7 @@ made rt/jobs/<ID 6>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -186,7 +186,7 @@ made rt/jobs/<ID 6>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "record-manual-plan-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "record-manual-plan-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "record-manual-plan-review", "run_id": "<ID 5>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -255,7 +255,7 @@ exit 10
 made rt/jobs/<ID 8>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -327,7 +327,7 @@ made rt/jobs/<ID 10>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -348,7 +348,7 @@ made rt/jobs/<ID 10>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-implement", "run_id": "<ID 9>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -447,7 +447,7 @@ made rt/jobs/<ID 12>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -468,7 +468,7 @@ made rt/jobs/<ID 12>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement-self-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement-self-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-implement-self-review", "run_id": "<ID 11>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -540,7 +540,7 @@ made rt/jobs/<ID 14>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -561,7 +561,7 @@ made rt/jobs/<ID 14>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-implementation", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-implementation", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "review-implementation", "run_id": "<ID 13>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -630,7 +630,7 @@ exit 10
 made rt/jobs/<ID 16>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -691,7 +691,7 @@ made rt/jobs/<ID 18>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -712,7 +712,7 @@ made rt/jobs/<ID 18>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "record-manual-implementation-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "record-manual-implementation-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "record-manual-implementation-review", "run_id": "<ID 17>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -781,7 +781,7 @@ exit 10
 made rt/jobs/<ID 20>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -849,7 +849,7 @@ made rt/jobs/<ID 22>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -870,7 +870,7 @@ made rt/jobs/<ID 22>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "prepare-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "prepare-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "prepare-functional-review", "run_id": "<ID 21>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -939,7 +939,7 @@ exit 10
 made rt/jobs/<ID 24>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -997,7 +997,7 @@ made rt/jobs/<ID 26>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -1018,7 +1018,7 @@ made rt/jobs/<ID 26>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-plan", "run_id": "<ID 25>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -1254,7 +1254,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "833db114cc7f7c09"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -1275,7 +1275,7 @@ made rt/jobs/<ID 2>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "review-plan", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -1352,7 +1352,7 @@ exit 10
 made rt/jobs/<ID 4>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -1421,7 +1421,7 @@ made rt/jobs/<ID 6>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -1442,7 +1442,7 @@ made rt/jobs/<ID 6>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "record-manual-plan-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "record-manual-plan-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "record-manual-plan-review", "run_id": "<ID 5>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -1534,7 +1534,7 @@ made rt/jobs/<ID 8>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -1555,7 +1555,7 @@ made rt/jobs/<ID 8>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "high", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-haiku-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "high", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-haiku-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-haiku-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "satisfy-gate", "run_id": "<ID 7>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -1649,7 +1649,7 @@ made rt/jobs/<ID 10>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -1670,7 +1670,7 @@ made rt/jobs/<ID 10>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-implement", "run_id": "<ID 9>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -1772,7 +1772,7 @@ made rt/jobs/<ID 12>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -1793,7 +1793,7 @@ made rt/jobs/<ID 12>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement-self-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement-self-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-implement-self-review", "run_id": "<ID 11>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -1870,7 +1870,7 @@ made rt/jobs/<ID 14>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -1891,7 +1891,7 @@ made rt/jobs/<ID 14>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-implementation", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-implementation", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "review-implementation", "run_id": "<ID 13>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -1965,7 +1965,7 @@ exit 10
 made rt/jobs/<ID 16>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -2031,7 +2031,7 @@ made rt/jobs/<ID 18>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -2052,7 +2052,7 @@ made rt/jobs/<ID 18>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "record-manual-implementation-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "record-manual-implementation-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "record-manual-implementation-review", "run_id": "<ID 17>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -2138,7 +2138,7 @@ made rt/jobs/<ID 20>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -2159,7 +2159,7 @@ made rt/jobs/<ID 20>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "high", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-haiku-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "high", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-haiku-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-haiku-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "satisfy-gate", "run_id": "<ID 19>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -2249,7 +2249,7 @@ made rt/jobs/<ID 22>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -2270,7 +2270,7 @@ made rt/jobs/<ID 22>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "prepare-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "prepare-functional-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "prepare-functional-review", "run_id": "<ID 21>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -2365,7 +2365,7 @@ made rt/jobs/<ID 24>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -2386,7 +2386,7 @@ made rt/jobs/<ID 24>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "medium", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-sonnet-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate-acceptance", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "medium", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-sonnet-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "satisfy-gate-acceptance", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-sonnet-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "satisfy-gate-acceptance", "run_id": "<ID 23>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -2469,7 +2469,7 @@ made rt/jobs/<ID 26>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -2490,7 +2490,7 @@ made rt/jobs/<ID 26>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": null, "harness": "claude-code", "job_seconds": <TIME>, "model": null, "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": null, "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-plan", "run_id": "<ID 25>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -2788,7 +2788,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "833db114cc7f7c09"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -2809,7 +2809,7 @@ made rt/jobs/<ID 2>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "review-plan", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -2846,7 +2846,7 @@ made rt/jobs/<ID 2>/worker.stdout 600
 made rt/jobs/<ID 3>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -2929,7 +2929,7 @@ made rt/jobs/<ID 5>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {"run.max_steps": 1}, "digest": "f9118ec420c2c2ea"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -2950,7 +2950,7 @@ made rt/jobs/<ID 5>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-implement", "run_id": "<ID 4>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -3050,7 +3050,7 @@ made rt/jobs/<ID 7>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "833db114cc7f7c09"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -3071,7 +3071,7 @@ made rt/jobs/<ID 7>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement-self-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement-self-review", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-implement-self-review", "run_id": "<ID 6>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -3109,7 +3109,7 @@ made rt/jobs/<ID 8>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -3130,7 +3130,7 @@ made rt/jobs/<ID 8>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-implementation", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-implementation", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "review-implementation", "run_id": "<ID 6>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -3167,7 +3167,7 @@ made rt/jobs/<ID 8>/worker.stdout 600
 made rt/jobs/<ID 9>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -3363,7 +3363,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "833db114cc7f7c09"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -3384,7 +3384,7 @@ made rt/jobs/<ID 2>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "review-plan", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -3421,7 +3421,7 @@ made rt/jobs/<ID 2>/worker.stdout 600
 made rt/jobs/<ID 3>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -3518,7 +3518,7 @@ made rt/jobs/<ID 5>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {"run.max_steps": 1}, "digest": "f9118ec420c2c2ea"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -3539,7 +3539,7 @@ made rt/jobs/<ID 5>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "milestone-implement", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "milestone-implement", "run_id": "<ID 4>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -3652,7 +3652,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "833db114cc7f7c09"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    ending_offset: 558
@@ -3673,7 +3673,7 @@ made rt/jobs/<ID 2>.json 644
    status: "FINISHED"
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
-   telemetry: {"controller_version": "1.35.1", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
+   telemetry: {"controller_version": "1.35.3", "cost_usd": 0.5, "duration_api_ms": null, "duration_ms": <TIME>, "effort": "xhigh", "harness": "claude-code", "job_seconds": <TIME>, "model": "claude-opus-5-5", "models": null, "problems": [{"field": "duration_api_ms", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_creation_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "usage.cache_read_input_tokens", "kind": "missing_field", "result_index": 0}, {"field": "modelUsage", "kind": "missing_field", "result_index": 0}], "results": 1, "role": "review-plan", "tokens": {"cache_creation": null, "cache_read": null, "input": 3, "output": 4}, "turns": 1, "version": 1, "worker_seconds": <TIME>, "workflow_version": "2.29.22"}
    transition_verified: true
    updated_at: "<NOW>"
    usage: {"accounting": "done", "charged": 8.0, "delta": "unknown", "end_observed_at": null, "end_window_resets_at": null, "five_hour": null, "five_hour_after_reset": null, "five_hour_end": null, "five_hour_first": null, "five_hour_first_resets_at": null, "five_hour_start": null, "model": "claude-opus-5-5", "provider": "claude", "repository": "<ROOT>/repo", "reserved_five_hour": 8.0, "reserved_weekly": 1.0, "role": "review-plan", "run_id": "<ID 1>", "started_at": <NOW>, "token": "<TOKEN>", "weekly": null, "weekly_after_reset": null, "weekly_end": null, "weekly_end_resets_at": null, "weekly_first": null, "weekly_first_resets_at": null, "weekly_start": null, "window_resets_at": null}
@@ -3745,7 +3745,7 @@ exit 10
 made rt/jobs/<ID 4>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>

@@ -589,7 +589,7 @@ workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--
 workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-environment/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-environment"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"c947b67d5e20819c3d2f75dcfa50fc2206969760\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-environment\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"reason\": \"environment\",\n    \"text\": \"failed of flow-2\"\n  }\n}"}
 == run: the rerun has a setup, and carries the tag of the job
 record
-   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "60441d132164aebf15781aaf2b04accc910d4cdc", "credentials": "unchanged", "detail": null, "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "62d575b5d5bb134685c6442e3728e41aa90d346c", "host_rerun": {"breach": [], "enabled": true, "flows": [{"commands": [{"command": "test \"$P\" = README.md", "ok": true, "status": 0, "status_text": "exit 0", "timed_out": false}, {"command": "test \"$WORKFLOW_CONTROLLER_OWNERSHIP\" = c21k-environment", "ok": true, "status": 0, "status_text": "exit 0", "timed_out": false}], "flow_id": "flow-1", "log": "<ROOT>/rt/host-rerun/c21k-environment/logs/flow-1.host.log", "passed": true, "rerun": true}], "removed": true, "unavailable": null}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-environment", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
+   functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "33da06f2db76ddfb99493812a6124c020fce88b8", "credentials": "unchanged", "detail": null, "fake_calls": {}, "flows": ["flow-1", "flow-2"], "harness": "claude", "head": "9814d114a7c732ff9f059741e3dc224cafa582c1", "host_rerun": {"breach": [], "enabled": true, "flows": [{"commands": [{"command": "test \"$P\" = README.md", "ok": true, "status": 0, "status_text": "exit 0", "timed_out": false}, {"command": "expr \"$WORKFLOW_CONTROLLER_OWNERSHIP\" : \"c21k-environment:run-[0-9a-f]*$\" > /dev/null", "ok": true, "status": 0, "status_text": "exit 0", "timed_out": false}], "flow_id": "flow-1", "log": "<ROOT>/rt/host-rerun/c21k-environment/logs/flow-1.host.log", "passed": true, "rerun": true}], "removed": true, "unavailable": null}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "recorded", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-environment", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
    human_gate_pending: null
    observed_phase_after: "AWAITING_FUNCTIONAL_ACCEPTANCE"
    status: "FINISHED"
@@ -603,7 +603,7 @@ file 644 host-rerun/c21k-environment/logs/flow-1.host.log
    $ test "$P" = README.md
 
    [exit 0]
-   $ test "$WORKFLOW_CONTROLLER_OWNERSHIP" = c21k-environment
+   $ expr "$WORKFLOW_CONTROLLER_OWNERSHIP" : "c21k-environment:run-[0-9a-f]*$" > /dev/null
 
    [exit 0]
 file 644 jobs/c21k-environment.json
@@ -617,30 +617,30 @@ file 600 jobs/c21k-environment/events.jsonl
 file 644 jobs/c21k-environment/functional-evidence-flow-1.json
    {
      "flow_id": "flow-1",
-     "head": "62d575b5d5bb134685c6442e3728e41aa90d346c",
-     "log_digest": "c0cdfe11cfb4bed1e1048c5203a1efa82ec6abdac655d8fc2acc0a54ae81f74e",
+     "head": "9814d114a7c732ff9f059741e3dc224cafa582c1",
+     "log_digest": "fdc8a523be765d527de69bebdec43d467ef16ea62309681fec2b24ff16f24677",
      "ran_at": "2026-01-02T03:04:17Z",
      "reporter": "workflow-controller 1.35.1",
      "run_ref": "controller:c21k-environment",
      "status": "passed",
      "summary": {
-       "checklist_blob": "60441d132164aebf15781aaf2b04accc910d4cdc",
+       "checklist_blob": "33da06f2db76ddfb99493812a6124c020fce88b8",
        "rerun": "host",
-       "text": "host rerun: `test \"$P\" = README.md` exit 0; `test \"$WORKFLOW_CONTROLLER_OWNERSHIP\" = c21k-environment` exit 0"
+       "text": "host rerun: `test \"$P\" = README.md` exit 0; `expr \"$WORKFLOW_CONTROLLER_OWNERSHIP\" : \"c21k-environment:run-[0-9a-f]*$\" > /dev/null` exit 0"
      }
    }
    (no end of line)
 file 644 jobs/c21k-environment/functional-evidence-flow-2.json
    {
      "flow_id": "flow-2",
-     "head": "62d575b5d5bb134685c6442e3728e41aa90d346c",
+     "head": "9814d114a7c732ff9f059741e3dc224cafa582c1",
      "log_digest": "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2",
      "ran_at": "2026-01-02T03:04:18Z",
      "reporter": "workflow-controller 1.35.1",
      "run_ref": "controller:c21k-environment",
      "status": "passed",
      "summary": {
-       "checklist_blob": "60441d132164aebf15781aaf2b04accc910d4cdc",
+       "checklist_blob": "33da06f2db76ddfb99493812a6124c020fce88b8",
        "text": "passed of flow-2"
      }
    }
@@ -676,8 +676,8 @@ file 644 usage.json
 file 600 usage.lock
 workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
 workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
-workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-environment/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-environment"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"62d575b5d5bb134685c6442e3728e41aa90d346c\",\n  \"log_digest\": \"c0cdfe11cfb4bed1e1048c5203a1efa82ec6abdac655d8fc2acc0a54ae81f74e\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-environment\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"60441d132164aebf15781aaf2b04accc910d4cdc\",\n    \"rerun\": \"host\",\n    \"text\": \"host rerun: `test \\\"$P\\\" = README.md` exit 0; `test \\\"$WORKFLOW_CONTROLLER_OWNERSHIP\\\" = c21k-environment` exit 0\"\n  }\n}"}
-workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-environment/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-environment"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"62d575b5d5bb134685c6442e3728e41aa90d346c\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-environment\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"60441d132164aebf15781aaf2b04accc910d4cdc\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-environment/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-environment"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"9814d114a7c732ff9f059741e3dc224cafa582c1\",\n  \"log_digest\": \"fdc8a523be765d527de69bebdec43d467ef16ea62309681fec2b24ff16f24677\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-environment\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"33da06f2db76ddfb99493812a6124c020fce88b8\",\n    \"rerun\": \"host\",\n    \"text\": \"host rerun: `test \\\"$P\\\" = README.md` exit 0; `expr \\\"$WORKFLOW_CONTROLLER_OWNERSHIP\\\" : \\\"c21k-environment:run-[0-9a-f]*$\\\" > /dev/null` exit 0\"\n  }\n}"}
+workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-environment/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-environment"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"9814d114a7c732ff9f059741e3dc224cafa582c1\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-environment\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"33da06f2db76ddfb99493812a6124c020fce88b8\",\n    \"text\": \"passed of flow-2\"\n  }\n}"}
 == run: the setup is not well formed
 record
    functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "41ee90ab2d1e6e9d2b04f6d83a0501800d9b616a", "credentials": "unchanged", "detail": "flow-1: failed of flow-1", "environment_flows": ["flow-1"], "fake_calls": {}, "flows": ["flow-1", "flow-2"], "gate": "flows_not_runnable", "harness": "claude", "head": "749207e761b10482753f8a9680e055140eafe924", "host_rerun": {"breach": [], "enabled": true, "flows": [{"flow_id": "flow-1", "passed": false, "reason": "the `host-setup` block is not well formed", "rerun": false}], "removed": null, "unavailable": null}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "environment_limited", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-environment", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}
@@ -1054,9 +1054,9 @@ file 644 usage.json
 file 600 usage.lock
 workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
 workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "2222222222222222222222222222222222222222222222222222222222222222"]}
+workflow {"asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
 workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-environment/functional-evidence-flow-1.json", "--run-ref", "controller:c21k-environment"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"c947b67d5e20819c3d2f75dcfa50fc2206969760\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"2026-01-02T03:04:17Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-environment\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
 workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/c21k-environment/functional-evidence-flow-2.json", "--run-ref", "controller:c21k-environment"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"c947b67d5e20819c3d2f75dcfa50fc2206969760\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"2026-01-02T03:04:18Z\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:c21k-environment\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"reason\": \"defect\",\n    \"text\": \"failed of flow-2\"\n  }\n}"}
-workflow {"asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
 == run: long summaries
 record
    functional: {"action_id": "functional.evidence.external", "all_recorded": true, "captured_digest": "073e889e7c184d00ca53f829098b41d67a00419719dbcb18c34e280fb97a4259", "checklist_blob": "853582376f07c8160394b46062eca32433b35860", "credentials": "unchanged", "detail": "flow-1: <499 times 0>1; flow-2: \u00e9000000000000000000000000000000000000000000000000000000000000000000000000000000000", "environment_flows": ["flow-1", "flow-2"], "fake_calls": {}, "flows": ["flow-1", "flow-2"], "gate": "flows_not_runnable", "harness": "claude", "head": "c947b67d5e20819c3d2f75dcfa50fc2206969760", "host_rerun": {"enabled": false}, "kept": false, "launched": true, "launched_at": "2026-01-02T03:04:13Z", "operator_home": "<ROOT>/operator", "outcome": "environment_limited", "recorded": ["flow-1", "flow-2"], "refused": [{"pattern": "*.pyc", "reason": "a glob"}, {"pattern": "!keep", "reason": "a negation"}], "row": "38e", "sandbox": "<ROOT>/rt/functional/c21k-environment", "state_identity": "2222222222222222222222222222222222222222222222222222222222222222", "tester_message": "All flows ran.", "timeout_seconds": 60, "writable": [".workflow-manager", "build"]}

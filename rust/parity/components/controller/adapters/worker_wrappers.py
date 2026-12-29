@@ -331,7 +331,8 @@ def ownership(settings, steps):
         owned = worker._recorded_ownership(tag=settings["tag"], worker_process=process, anchor_pid=settings["anchor"],
                                            owned_processes=settings["recorded"], seen_count=settings["seen_count"])
     changed, results = [], []
-    with _tree([], changed) as root, mock.patch.object(worker, "_proc_root", return_value=root), _noted_waits():
+    # The tree numbers this process's namespace, as the port takes a scripted one: Python reads it from `self`.
+    with _tree([["self", "link", "{own}"]], changed) as root, mock.patch.object(worker, "_proc_root", return_value=root), _noted_waits():
         for name, entries in steps:
             _add(root, changed, entries)
             if name == "kill":

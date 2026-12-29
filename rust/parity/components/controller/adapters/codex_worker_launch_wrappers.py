@@ -29,6 +29,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -199,7 +200,9 @@ def main(argv):
             args = [{key: item for key, item in args[0].items() if key not in given or given[key] != item}]
         [(kind, value)] = answer.items()
         request = shared.shortened(json.dumps([name, *args])).replace(str(root), "<ROOT>")[:300].rstrip()
-        print(tester.masked(f"== {request}\n" + shared.shortened("\n".join(lines_of(kind, value))), root))
+        text = tester.masked(f"== {request}\n" + shared.shortened("\n".join(lines_of(kind, value))), root)
+        # The mark of one launch of a job.
+        print(re.sub(r":run-[0-9a-f]{16}\b", ":run-<RANDOM>", text))
     return 0
 
 

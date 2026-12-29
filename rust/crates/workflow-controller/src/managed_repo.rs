@@ -23,8 +23,8 @@ use workflow_core::pyjson::LoadsError;
 use workflow_platform::process::Interrupts;
 
 use crate::errors::{ControllerError, ErrorKind};
-use crate::gitrepo::subprocess::{environ, run, Call, Environment, Input};
-use crate::gitrepo::{git_environ, target, Work};
+use crate::gitrepo::subprocess::{run, Call, Environment, Input};
+use crate::gitrepo::{git_environ, program_environ, target, Work};
 use crate::protocol::{self, Digests, Options, PROTOCOL_MAJOR, SCRIPT_KEY};
 use crate::runtime::{evidence, Raised};
 use crate::value::{loads, Value};
@@ -137,7 +137,7 @@ fn run_text(argv: &[OsString], env: &Environment) -> Result<ManagerRun, GitError
 pub fn resolve_repository_root(path: &Path) -> Result<PathBuf, Raised> {
     let path = py_normalize(path);
     if target::holds_every_git() {
-        return Err(not_a_repository(&path, &words_of_git(&path)));
+        return Err(no_git_for(&path));
     }
     let argv: [OsString; 5] = [
         "git".into(),
@@ -146,31 +146,59 @@ pub fn resolve_repository_root(path: &Path) -> Result<PathBuf, Raised> {
         "rev-parse".into(),
         "--show-toplevel".into(),
     ];
-    let done = run_text(&argv, &git_environ(Work::Read))
-        .map_err(|e| Raised::Exception(WorkflowError::builtin(e.class_name(), e.to_string())))?;
+    let done = match run_text(&argv, &git_environ(Work::Read)) {
+        Ok(done) => done,
+        Err(e) if e.class_name() == "FileNotFoundError" => return Err(no_git_for(&path)),
+        Err(e) => {
+            let error = WorkflowError::builtin(e.class_name(), e.to_string());
+            return Err(Raised::Exception(error));
+        }
+    };
     if done.returncode != 0 {
-        return Err(not_a_repository(&path, py_strip(&done.stderr)));
+        let (shown, stderr) = (path_text(&path), py_strip(&done.stderr));
+        let message =
+            format!("{shown} is not a Git repository (or none of its parents is): {stderr}");
+        return Err(not_a_repository(&path, message, stderr));
     }
     py_realpath(&py_normalize(Path::new(py_strip(&done.stdout)))).map_err(Raised::Exception)
 }
 
-fn not_a_repository(path: &Path, stderr: &str) -> Raised {
-    let shown = path_text(path);
-    let message = format!("{shown} is not a Git repository (or none of its parents is): {stderr}");
-    let items = vec![("path", text(shown)), ("git_stderr", text(stderr))];
+fn not_a_repository(path: &Path, message: String, stderr: &str) -> Raised {
+    let items = vec![
+        ("path", text(path_text(path))),
+        ("git_stderr", text(stderr)),
+    ];
     Raised::Refusal(refusal(ErrorKind::NotARepositoryError, message, items))
 }
 
-/// What Git says of a `path` in no repository, also where the working directory is deleted.
-fn words_of_git(path: &Path) -> String {
-    let missing = "No such file or directory";
-    if path.is_absolute() || std::env::current_dir().is_ok() {
-        "fatal: not a git repository (or any of the parent directories): .git".to_owned()
-    } else if path == Path::new(".") {
-        format!("fatal: Unable to read current working directory: {missing}")
-    } else {
-        format!("fatal: cannot change to '{}': {missing}", path_text(path))
+/// The refusal where no Git may be asked: none is found outside `path`, or the working folder is gone.
+fn no_git_for(path: &Path) -> Raised {
+    if let Err(refusal) = refuse_a_gone_folder(path) {
+        return Raised::Refusal(refusal);
     }
+    let left_out = match left_out("git") {
+        Ok(left_out) => left_out,
+        Err(error) => return Raised::Exception(error),
+    };
+    let message = format!(
+        "cannot tell whether {} is in a Git repository: git was not found on PATH outside that \
+         folder{left_out}",
+        path_text(path)
+    );
+    not_a_repository(path, message, "")
+}
+
+/// Refuses a relative `path` when the working folder is gone: nobody can say then which folders a program
+/// must not come from.
+pub(crate) fn refuse_a_gone_folder(path: &Path) -> Result<(), ControllerError> {
+    if path.is_absolute() || std::env::current_dir().is_ok() {
+        return Ok(());
+    }
+    let shown = path_text(path);
+    let message =
+        format!("{shown} is not a Git repository: the working folder does not exist any more");
+    let items = vec![("path", text(shown)), ("git_stderr", text(""))];
+    Err(refusal(ErrorKind::NotARepositoryError, message, items))
 }
 
 /// The installation record, with its `workflow_version` and `profile`.
@@ -260,6 +288,10 @@ fn which(program: &OsStr) -> Result<Option<OsString>, WorkflowError> {
     }
 }
 
+fn left_out(name: &str) -> Result<String, WorkflowError> {
+    target::left_out(name, &target::target())
+}
+
 /// `--workflow-manager`, then [`MANAGER_ENV`], then `PATH`. The first source that names one is
 /// final.
 fn resolve_manager_bin(manager_bin: Option<&OsStr>) -> Result<OsString, Raised> {
@@ -284,16 +316,22 @@ fn resolve_manager_bin(manager_bin: Option<&OsStr>) -> Result<OsString, Raised> 
         let requested = requested.to_string_lossy().into_owned();
         let shown = py_repr_str(&requested);
         let joined = if source == MANAGER_ENV { "=" } else { " " };
-        let message = format!("{source}{joined}{shown} does not resolve to an executable");
+        let left_out = left_out(&requested).map_err(Raised::Exception)?;
+        let message =
+            format!("{source}{joined}{shown} does not resolve to an executable{left_out}");
         let items = vec![("source", text(source)), ("requested", text(requested))];
         return Err(unavailable(message, items));
     }
-    let found = which(OsStr::new("workflow-manager")).map_err(Raised::Exception)?;
-    found.ok_or_else(|| {
+    let name = "workflow-manager";
+    if let Some(found) = which(OsStr::new(name)).map_err(Raised::Exception)? {
+        return Ok(found);
+    }
+    let left_out = left_out(name).map_err(Raised::Exception)?;
+    Err({
         let message = format!(
             "no workflow-manager executable found: not passed via --workflow-manager, not set via \
              {MANAGER_ENV}, and shutil.which('workflow-manager') found nothing -- absence is never \
-             treated as a clean installation"
+             treated as a clean installation{left_out}"
         );
         let items = vec![("source", text("PATH")), ("env_var", text(MANAGER_ENV))];
         unavailable(message, items)
@@ -302,7 +340,7 @@ fn resolve_manager_bin(manager_bin: Option<&OsStr>) -> Result<OsString, Raised> 
 
 fn run_manager(manager: &OsStr, subcommand: &str, root: &Path) -> Result<ManagerRun, Raised> {
     let argv = [manager.to_owned(), subcommand.into(), root.into()];
-    run_text(&argv, &environ()).map_err(|e| match e {
+    run_text(&argv, &program_environ()).map_err(|e| match e {
         GitError::Spawn(_) => {
             let manager = manager.to_string_lossy().into_owned();
             let root = path_text(root);

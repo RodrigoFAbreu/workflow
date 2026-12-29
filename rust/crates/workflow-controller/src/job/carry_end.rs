@@ -15,7 +15,7 @@ use workflow_core::errors::WorkflowError;
 use workflow_platform::process::Interrupts;
 
 use super::carry_gate::{
-    carry_stop, gate_fields, generator_stage, generator_stop, lands_commits, refused_block,
+    carry_stop, field, gate_fields, generator_stage, generator_stop, lands_commits, refused_block,
     text_of, unpacked, NotMade,
 };
 use super::carry_judgement::{judge_carry, Judged, Judgement};
@@ -23,9 +23,9 @@ use super::codex_clone::{
     clone_path, end_group, job_id, landing_refusal_evidence, name_kept_clone, settle_credentials,
     settle_worker_dir, JobProcesses,
 };
-use super::codex_landing::{delete_landing_ref, land, set_landing, worker_block, Recovered, Site};
+use super::codex_landing::{end_landing_ref, land, set_landing, worker_block, Recovered, Site};
 use super::record::{now, persist, reconciled_details, set};
-use super::resolution::{dict_of, required};
+use super::resolution::{dict_of, failure_evidence, required};
 use super::{current_head, dict, get, string, strings, Fields, JobError, Result, RuntimeRoots};
 use super::{STATUS_COMPLETED, STATUS_FAILED};
 use crate::checkpoint_claims::{self, ClaimsError, ManagedStateRefused};
@@ -216,13 +216,11 @@ fn land_carried(site: &Site, record: &mut Value, id: &str) -> Result<(), CarryFa
     } else {
         let found = recover_with(site.managed_root, record, site.runners, site.interrupts);
         let found = found.map_err(JobError::from)?;
-        if found.delete_ref {
-            delete_landing_ref(site, id)?;
-        }
+        let block = end_landing_ref(site, &found, id)?;
         if found.cause.is_some() {
-            return Err(CarryFailure::Refused(CarryRefusal::Landing(found.landing)));
+            return Err(CarryFailure::Refused(CarryRefusal::Landing(block)));
         }
-        (found.landing, "codex_landed")
+        (block, "codex_landed")
     };
     let count = match block.get("commits") {
         Some(Value::List(commits)) => commits.len(),
@@ -329,8 +327,8 @@ fn base_commit(root: &Path, work_item_id: &str) -> Result<std::result::Result<Va
 }
 
 /// Runs the generator behind its checks. A run that they pass before and after, and that succeeds, is
-/// judged by the Workflow once more, and that is the end of the job; anything else ends it at the gate that
-/// names the cause.
+/// judged by the Workflow once more, and that is the end of the job. Anything else ends it at the gate that
+/// names the cause, or as failed with that cause when no gate can be made; no transition is verified then.
 ///
 /// The record has the block `regeneration` before the run and after it, so a resume knows of a run that
 /// was cut off. The processes of the run have a tag of its own, which is written before they start.
@@ -357,7 +355,21 @@ fn regenerate(
         let ended = gate_fields(&fields, held, root, &why, site.interrupts)?;
         Ok(match ended {
             Some(ended) => with_run(ended, refused_block(stage, &why, more), held),
-            None => fields.clone(),
+            // The bundle is still not that of the landed state, so the job has failed.
+            None => {
+                let observed = match field(&fields, "observed_phase_after") {
+                    Value::Str(phase) => phase.as_str(),
+                    _ => "",
+                };
+                let detail = vec![("detail", string(why.detail.as_str()))];
+                let cause = why.cause.name();
+                let evidence = failure_evidence(cause, observed, worker_outcome, detail);
+                let mut ended = fields.clone();
+                set_field(&mut ended, "status", string(STATUS_FAILED));
+                set_field(&mut ended, "transition_verified", Value::Bool(false));
+                set_field(&mut ended, "reconciliation_evidence", evidence);
+                with_run(ended, refused_block(stage, &why, more), held)
+            }
         })
     };
 
@@ -540,10 +552,8 @@ pub fn end_without_carry_out(site: &Site, record: &mut Value) -> Result<Option<R
     let mut recovered = None;
     if is_landing && has_landing {
         let found = recover_with(site.managed_root, record, site.runners, site.interrupts)?;
-        if found.delete_ref {
-            delete_landing_ref(site, &id)?;
-        }
-        set_landing(record, found.landing);
+        let block = end_landing_ref(site, &found, &id)?;
+        set_landing(record, block);
         recovered = Some(Recovered {
             is_refused: found.cause.is_some(),
             clone: found.clone,

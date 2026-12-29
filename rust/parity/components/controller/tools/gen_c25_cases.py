@@ -72,8 +72,7 @@ def main():
     }, {"claude": '{ (ulimit -f 1; exec dd if=/dev/zero of="$here/big" bs=4096 count=1 2> /dev/null); echo "dd: $?" > "$here/../seen"; } 2> "$here/said"\n'
         # Whether the kernel writes a core file is a setting of the machine.
         "sed 's/ (core dumped)//' \"$here/said\" >&2\nturn; eof\n", "whole": False})
-    case("no-repository", "A folder that is no repository and holds the programs of the system. Git's words are "
-         "those of an English Git with /usr on the root file system: a translation, or /usr as a mount of its own, reads differently.", {
+    case("no-repository", "A folder that is no repository and holds the programs of the system, so that no Git is left to ask.", {
         "the root": {"calls": [["inspect", "/"], ["explain", "/"], ["step", "/"]]},
         "a folder with programs": {"calls": [["inspect", "/usr"], ["inspect", "/usr/bin"]]},
     })

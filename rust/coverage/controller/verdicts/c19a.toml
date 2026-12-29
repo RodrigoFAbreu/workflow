@@ -378,13 +378,14 @@ evidence = [
 
 ["test_codex_worker_tree.py::RefusalTest"]
 verdict = "mirrored"
-reason = "all 17 tests, with the managed repository and the job's folder after each"
+reason = "all 18 tests, with the managed repository and the job's folder after each"
 evidence = [
     "rust/parity/components/controller/cases/c19a-tree-dirty",
     "rust/parity/components/controller/cases/c19a-tree-refusals",
     "rust/parity/components/controller/cases/c19a-tree-failures",
     "rust/parity/components/controller/cases/c19a-tree-steps",
     "rust/parity/components/controller/cases/c19a-tree-clone",
+    "rust/crates/workflow-controller/tests/codex_worker_landing.rs",
     "rust/crates/workflow-controller/tests/codex_worker_tree.rs",
 ]
 

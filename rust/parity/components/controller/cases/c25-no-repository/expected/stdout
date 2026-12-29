@@ -1,12 +1,12 @@
 == the root
 $ inspect /
-stderr error: / is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr error: cannot tell whether / is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
 exit 20
 $ explain /
-stderr error: / is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr error: cannot tell whether / is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
 exit 20
 $ step /
-stderr error: / is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr error: cannot tell whether / is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
 exit 20
 made home/.config/workflow-controller/settings.json 644
 made rt/notifications.jsonl 600
@@ -15,8 +15,8 @@ made rt/notifications.jsonl 600
    status: "not_configured"
 == a folder with programs
 $ inspect /usr
-stderr error: /usr is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr error: cannot tell whether /usr is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
 exit 20
 $ inspect /usr/bin
-stderr error: /usr/bin is not a Git repository (or none of its parents is): fatal: not a git repository (or any of the parent directories): .git
+stderr error: cannot tell whether /usr/bin is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
 exit 20

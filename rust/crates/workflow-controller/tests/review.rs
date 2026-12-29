@@ -13,7 +13,7 @@ use std::time::Duration;
 use scratch_repo::{git, Folder};
 use workflow_controller::functional_review::Snapshot;
 use workflow_controller::review::{
-    build_copy, build_home, compare_snapshots, copy_back_credentials, settle_job_dir,
+    build_copy, build_home, compare_snapshots, copy_back_credentials, git_env, settle_job_dir,
     snapshot_repository, CopyBack, JobLayout, ReviewError, CODEX_CREDENTIALS, STRIPPED_COPY_PATHS,
 };
 use workflow_controller::runtime::builds_lock;
@@ -21,6 +21,13 @@ use workflow_platform::process::Interrupts;
 
 const ORIGINAL: &str = r#"{"tokens": {"refresh_token": "orig"}}"#;
 const ROTATED: &str = r#"{"tokens": {"refresh_token": "rotated"}}"#;
+
+#[test]
+fn git_in_a_copy_reads_every_object_as_itself() {
+    let env = git_env(Path::new("/x"));
+    let value = env.get(OsStr::new("GIT_NO_REPLACE_OBJECTS"));
+    assert_eq!(value.map(|value| value.as_os_str()), Some(OsStr::new("1")));
+}
 
 fn snapshot(root: &Path) -> Snapshot {
     snapshot_repository(root, None, None, &[], &Interrupts::never()).unwrap()

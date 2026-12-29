@@ -13,7 +13,7 @@ one = cd205a1995603dda1edd1c3c83a2689236795ccd
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "nope"] stdin=null
 == commit_trailers ["repo", "x"]
-#refusal b'{"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"unexpected trailer line \'no colon\' in x","evidence":{"commit":"x","stdout":"A:b:c\\n\\n \xc3\xa9 : x \xe2\x80\xa8no colon\\n"}}'
+#json b'[["A","b:c"],["\xc3\xa9","x \xe2\x80\xa8no colon"]]'
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    git ["-C", "repo", "show", "-s", "--format=%(trailers:only=true,unfold=true)", "--end-of-options", "x"] stdin=null
 == commit_trailers ["repo", "x"]

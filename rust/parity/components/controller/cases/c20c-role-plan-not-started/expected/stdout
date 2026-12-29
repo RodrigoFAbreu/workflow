@@ -466,7 +466,7 @@ ended ok cause null
 ended ok worker {"outcome": "SUCCESS", "returncode": 0, "session_id": null, "is_error": false, "subtype": "success", "terminal_reason": null, "stop_reason": null, "result": "", "num_turns": null, "permission_denials": null, "total_cost_usd": null, "duration_ms": "<TIME>", "stdout": "", "stderr": "", "raw_json": null, "stream_diagnosis": null, "owned_processes_seen": null}
 ended ok evidence verdict "# Review Decision\n\nStatus: APPROVE\nReviewed bundle ID: 1d788361a50a7a56dea189cf9c400022f7bd6f16c72c904f4e085dcba9eeef47\nReviewed base commit: 14dcbe94fc20259d56638874ca7622f9fd3f0778\nWork item: wi-1\nReviewed review_content_id: 83bf9e1aa4a80f35aac433d585a206d96eeeabb31504bee35c6d4e77e167a094\nPlan revision reviewed: 1\nReviewer role: LOCAL_MODEL_PLAN_REVIEW\nReviewer model: openai/gpt-x\nReview round: 1\nCompleted at: 2026-11-07T12:00:00Z\n\n## Blocking findings\n\nNone.\n\n## Important findings\n\nNone.\n\n## Optional findings\n\n- O1: A note for later.\n\n## Missing tests\n\nNone.\n\n## Architecture and maintainability concerns\n\nNone.\n\n## Migration and data-integrity concerns\n\nNone.\n\n## Usability concerns\n\nNone.\n\n## Required acceptance criteria\n\nNone.\n"
 ended ok evidence verdict_sha256 "af2b2b298d73a3c856d8fc43959c48046825c5a091670d8907f66c9e409e7572"
-ended ok evidence managed_dirty {"tracked_changes": [" M docs/ai-workflow/WORKFLOW_STATE.json", " A docs/ai-workflow/registry/wi-1-artifacts.json", " A docs/ai-workflow/registry/wi-1-registry.json", " A docs/ai-workflow/requirements/wi-1-mapping.json", " A docs/ai-workflow/wi-1-PLAN.md", " M scripts/workflow_state.py"], "untracked": []}
+ended ok evidence managed_dirty {"tracked_changes": [" M .workflow-manager/installation.json", " M docs/ai-workflow/WORKFLOW_STATE.json", " A docs/ai-workflow/registry/wi-1-artifacts.json", " A docs/ai-workflow/registry/wi-1-registry.json", " A docs/ai-workflow/requirements/wi-1-mapping.json", " A docs/ai-workflow/wi-1-PLAN.md", " M scripts/workflow_state.py"], "untracked": []}
 ended ok evidence recorded {"committed": null, "feedback_path": ".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md", "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "round": 1, "state_revision": 4, "status": "APPROVE"}
 event {"read_only": true, "stage": "preparing"}
 event "spawned true"
@@ -494,6 +494,7 @@ ok "Review round: 1"
 ok "Completed at: 2026-11-07T12:00:00Z"
 ok ""
 ok "## Blocking findings"
+ok " M .workflow-manager/installation.json"
 ok " M docs/ai-workflow/WORKFLOW_STATE.json"
 ok " A docs/ai-workflow/registry/wi-1-artifacts.json"
 ok " A docs/ai-workflow/registry/wi-1-registry.json"

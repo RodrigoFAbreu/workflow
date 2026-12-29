@@ -93,7 +93,11 @@ here=@ROOT@/work
 stop() { while [ ! -s "$here/side" ]; do sleep 0.01; done; kill -9 "$(cat "$here/side")"; }
 if [ -e "$here/kill" ]; then
     . "$here/kill"
-    case "@NAME@ $*" in $pattern)
+    # A pattern names the words of a command without the options of a read, which only Python writes there.
+    words="@NAME@ $*"
+    read_options="git --no-optional-locks -c core.fsmonitor= -c core.hooksPath=/dev/null -c log.showSignature=false "
+    case $words in "$read_options"*) words="git ${words#"$read_options"}" ;; esac
+    case $words in $pattern)
         n=$(($(cat "$here/kills" 2>/dev/null || echo 0) + 1)); echo $n > "$here/kills"
         if [ $n = $nth ]; then
             rm "$here/kill"
@@ -325,6 +329,8 @@ class Scene(steps.Scene):
             text = re.sub(r'("owned_processes_seen": )\{"count": \d+, "sample": \[[^\]]*\]\}', r"\1<SEEN>", text)
             text = re.sub(r'("owned_processes_seen_count": )\d+', r"\1<N>", text)
         text = re.sub(r"\bwcf-(?:[0-9a-f]{32}|[a-z0-9_]{8})\b", "wcf-<RANDOM>", text)
+        # The mark of one launch of a job.
+        text = re.sub(r":run-[0-9a-f]{16}\b", ":run-<RANDOM>", text)
         if self.trunk is not None:
             names = {value: name for name, value in self.trunk.names.items() if re.fullmatch(r"[0-9a-f]{40}", value)}
             text = re.sub(r"\b[0-9a-f]{40}\b", lambda found: f"${names[found[0]]}" if found[0] in names else found[0], text)

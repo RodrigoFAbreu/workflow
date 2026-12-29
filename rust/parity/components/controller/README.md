@@ -1,7 +1,7 @@
 # Parity component: the Workflow Controller
 
-Compares the Rust Controller with the published Controller v1.35.1, commit
-`aec88d3d37630575edfa839e96d5b883fdcaa4df` (D-030). The general rules are in
+Compares the Rust Controller with the published Controller v1.35.3, commit
+`ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c` (D-030). The general rules are in
 `rust/parity/README.md`; this file holds only what differs.
 
 ## Adding a function
@@ -58,7 +58,7 @@ captured output only; a slice whose worker must change files adds that to the fa
 ## Whole commands
 
 `tools/gen_c23a_cases.py` writes the cases of the command line; `--check` compares them with the generator.
-Their Rust side is `workflow-controller-parity-cli`: the program, built to say that it is v1.35.1. Both sides run
+Their Rust side is `workflow-controller-parity-cli`: the program, built to say that it is v1.35.3. Both sides run
 under `fixtures/run_command.py`, which gives the command a home of its own, prepares files, serves a fake
 SignalHub on the loopback, and closes or fills an output when the case asks for it.
 

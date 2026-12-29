@@ -29,7 +29,7 @@ mod usage_view;
 mod verify;
 
 use std::ffi::OsString;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -43,9 +43,11 @@ use workflow_platform::process::{end_unhandled, start_launcher_if_asked, Interru
 
 use crate::console::stderr_lost;
 use crate::errors::ErrorKind;
+use crate::gitrepo::subprocess;
 use crate::gitrepo::target::{set_target, set_target_of_working_directory};
 use crate::identity::{describe_runtime, RUNTIME_KIND_BINARY, UNKNOWN_VERSION};
 use crate::job::{self, RunRecord};
+use crate::managed_repo;
 use crate::notify;
 use crate::self_copy::{self, keep_files_for_the_copy, OwnProgram};
 use crate::settings::EffectiveSettings;
@@ -257,6 +259,7 @@ impl Invocation<'_> {
     fn dispatch(&mut self) -> Result<u8> {
         if let Some(repo) = self.args.path("repo") {
             set_target(&repo);
+            managed_repo::refuse_a_gone_folder(&repo)?;
         } else {
             set_target_of_working_directory();
         }
@@ -295,6 +298,19 @@ impl Invocation<'_> {
         };
         if let Some(line) = failure.line() {
             io::error_line(&line);
+        }
+        let is_refusal = match &failure {
+            Failure::Refused(error) => !error.kind.is_a(ErrorKind::LifecycleWorkerActiveError),
+            Failure::OtherRefused(_) => true,
+            _ => false,
+        };
+        if is_refusal {
+            let repo = self.args.path("repo").unwrap_or_default();
+            let named = !repo.as_os_str().is_empty();
+            let place = if named { &repo } else { Path::new(".") };
+            if let Some(note) = subprocess::unused_repository(place) {
+                io::error_text(&note);
+            }
         }
         let status = match &failure {
             Failure::Refused(error) if error.kind.is_a(ErrorKind::LifecycleWorkerActiveError) => {

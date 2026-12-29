@@ -21,8 +21,8 @@ use workflow_controller::codex_worker_sandbox::WorkerLayout;
 use workflow_controller::codex_worker_tree::{scrubbed_runner, TreeError};
 use workflow_controller::job::{
     check_self_review_tree, end_without_carry_out, land, persist, read_job_record,
-    reconcile_codex_carry, JobError, JobProcesses, SelfReviewRefused, Site, STATUS_COMPLETED,
-    STATUS_FAILED, STATUS_FINISHED,
+    reconcile_codex_carry, JobError, JobProcesses, Processes, SelfReviewRefused, Site,
+    STATUS_COMPLETED, STATUS_FAILED, STATUS_FINISHED, STATUS_GATE_BLOCKED,
 };
 use workflow_controller::protocol::Digests;
 use workflow_controller::value::{loads, Value};
@@ -68,6 +68,10 @@ const TESTS: &[(&str, fn())] = &[
     part!(19),
     part!(20),
     (
+        "an_end_without_the_changes_names_a_landing_ref_that_stays",
+        an_end_without_the_changes_names_a_landing_ref_that_stays,
+    ),
+    (
         "a_ctrl_c_in_an_end_without_the_changes_hides_no_landing",
         a_ctrl_c_in_an_end_without_the_changes_hides_no_landing,
     ),
@@ -78,6 +82,10 @@ const TESTS: &[(&str, fn())] = &[
     (
         "the_branch_is_looked_at_again_after_the_generator",
         the_branch_is_looked_at_again_after_the_generator,
+    ),
+    (
+        "a_generator_that_was_refused_verifies_no_transition",
+        a_generator_that_was_refused_verifies_no_transition,
     ),
 ];
 
@@ -340,6 +348,7 @@ impl Scene {
         let processes = JobProcesses {
             scan: &|_| Ok((vec![], true)),
             guidance: &|_| Ok(String::new()),
+            on: &Processes::system(),
         };
         self.with(interrupts, |site| {
             reconcile_codex_carry(site, self.record(), &processes, &random).map(|_| ())
@@ -469,6 +478,33 @@ fn reconciled(part: u32) {
     }
 }
 
+/// Git cannot delete a ref whose lock file is there.
+fn an_end_without_the_changes_names_a_landing_ref_that_stays() {
+    let scene = Scene::new();
+    let mut record = scene.record();
+    let never = Interrupts::never();
+    let landed = scene.with(&never, |site| land(site, &mut record, false));
+    landed.unwrap();
+    let name = format!("refs/controller/landing/{JOB}");
+    git(&scene.root, &["update-ref", &name, "HEAD"]);
+    let lock = scene.root.join(format!(".git/{name}.lock"));
+    fs::create_dir_all(lock.parent().unwrap()).unwrap();
+    fs::write(lock, "").unwrap();
+    let mut record = scene.record();
+    let ended = scene.with(&never, |site| end_without_carry_out(site, &mut record));
+    assert!(!ended.unwrap().unwrap().is_refused);
+    let landing = |key| field(&record, &["codex_worker", "landing", key]);
+    assert_eq!(landing("ref_left"), &Value::Bool(true));
+    assert_eq!(landing("ref"), &text(&name));
+    let Value::Str(message) = landing("message") else {
+        panic!("no message")
+    };
+    assert!(
+        message.ends_with(&format!("`git update-ref -d {name}`")),
+        "{message}"
+    );
+}
+
 /// A job that is abandoned while its landing was cut off after the branch moved.
 fn a_ctrl_c_in_an_end_without_the_changes_hides_no_landing() {
     let scene = Scene::new();
@@ -516,6 +552,40 @@ fn a_ctrl_c_ends_the_look_before_the_last_review() {
     assert!(met >= 1, "{met}");
 }
 
+/// The job ends at the gate, or as failed with the cause when no gate can be made.
+fn a_generator_that_was_refused_verifies_no_transition() {
+    let scene = Scene::new();
+    for (after, status) in [
+        ("exit 3", STATUS_GATE_BLOCKED),
+        (
+            "echo '{' > docs/ai-workflow/WORKFLOW_STATE.json; exit 3",
+            STATUS_FAILED,
+        ),
+    ] {
+        scene.renew();
+        fs::write(scene.folder.0.join("scene/after"), after).unwrap();
+        scene.reconcile(&Interrupts::never()).unwrap();
+        assert_eq!(scene.runs(), 1);
+        let record = scene.record();
+        assert_eq!(field(&record, &["status"]), &text(status), "{after}");
+        let verified = field(&record, &["transition_verified"]);
+        assert_eq!(verified, &Value::Bool(false), "{after}");
+        let run = field(&record, &["regeneration"]);
+        assert_eq!(field(run, &["stage"]), &text("refused"), "{after}");
+        assert_eq!(field(run, &["cause"]), &text("generator_failed"));
+        let evidence = field(&record, &["reconciliation_evidence"]);
+        if status == STATUS_FAILED {
+            assert_eq!(field(evidence, &["reason"]), &text("generator_failed"));
+            assert_eq!(field(evidence, &["detail"]), field(run, &["detail"]));
+        } else {
+            assert_eq!(
+                field(evidence, &["code"]),
+                &text("carry_bundle_regeneration_pending")
+            );
+        }
+    }
+}
+
 /// The generator leaves the repository on the branch that the job is bound to, on another one, on none, or on
 /// a bound branch without the commits of the job.
 fn the_branch_is_looked_at_again_after_the_generator() {
@@ -560,4 +630,11 @@ fn the_branch_is_looked_at_again_after_the_generator() {
         let stage = field(&other, &["regeneration", "stage"]);
         assert_eq!(stage, &text("finished"));
     }
+
+    // A run that has already failed keeps its own cause: the branch adds no evidence to it.
+    let both = "echo '{' > docs/ai-workflow/WORKFLOW_STATE.json; git switch -q -c another";
+    let failed = ended(both);
+    assert_eq!(field(&failed, &["status"]), &text(STATUS_FAILED));
+    let code = field(&failed, &["reconciliation_evidence", "code"]);
+    assert_ne!(code, &text("BranchInvariantViolated"));
 }

@@ -32,7 +32,7 @@ use crate::errors::ErrorKind;
 use crate::protocol_decision::DECISION_STALE_AT_LAUNCH;
 use crate::pynum::Num;
 use crate::route_select;
-use crate::runtime::{self, Raised};
+use crate::runtime::{self, plain_name, Raised};
 use crate::usage::{self, ticker, Completion, Settled, FIVE_HOUR, WEEKLY};
 use crate::value::Value;
 
@@ -341,7 +341,7 @@ pub(crate) fn renewal_interval(seconds: &Value) -> Result<Duration> {
 /// The file of a job's record; `None` for an id that names no file of the folder.
 fn job_record_path(runtime_root: &Path, job_id: &Value) -> Option<PathBuf> {
     match job_id {
-        Value::Str(id) if !(id.is_empty() || id.contains('/') || id == "." || id == "..") => {
+        Value::Str(id) if plain_name(id) => {
             let name = format!("jobs/{id}.json");
             Some(py_join(runtime_root, Path::new(&name)))
         }

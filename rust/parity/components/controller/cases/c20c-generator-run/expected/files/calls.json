@@ -16,7 +16,7 @@
  "calls": [
   [
    "sh",
-   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\ncat .ai-review/args\nenv | LC_ALL=C sort | grep -E '^(PYTHON|WORKFLOW|BASH|ENV=|SHELLOPTS|PS4)' || true\nprintf '%s\\n' \"${PATH%%:*}\"\nls \"${PATH%%:*}\" \"$PYTHONPATH\" \"$PYTHONPYCACHEPREFIX\"; readlink \"${PATH%%:*}/python3\"\nPYTHONPATH=\"$PWD/scripts:${PYTHONPATH:-}\" python3 -c 'import os, sys, workflow_x; print([\"\" in sys.path, os.getcwd() in sys.path, sys.path[0], sys.flags.safe_path, workflow_x.VALUE])'\ngit config --get core.hooksPath; pwd; ls scripts; ps -o sid= -p $$ | grep -qx \" *$$\" && echo own session; cat; echo end\n\nEND"
+   "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\ncat .ai-review/args\nenv | LC_ALL=C sort | grep -E '^(PYTHON|WORKFLOW|BASH|ENV=|SHELLOPTS|PS4)' || true\nprintf '%s\\n' \"${PATH%%:*}\"\nls \"${PATH%%:*}\" \"$PYTHONPATH\" \"$PYTHONPYCACHEPREFIX\"; readlink \"${PATH%%:*}/python3\"\nPYTHONPATH=\"$PWD/scripts:${PYTHONPATH:-}\" python3 -c 'import os, sys, workflow_x; print([\"\" in sys.path, os.getcwd() in sys.path, sys.path[0], sys.flags.safe_path, workflow_x.VALUE])'\npython3 -c 'import workflow_x; print(workflow_x.VALUE)'\ngit config --get core.hooksPath; pwd; ls scripts; ps -o sid= -p $$ | grep -qx \" *$$\" && echo own session; cat; echo end\n\nEND"
   ],
   [
    "run",
@@ -39,7 +39,7 @@
     "tag": "job1",
     "landed": [
      "base",
-     null
+     "HEAD"
     ],
     "timeout": 300
    }

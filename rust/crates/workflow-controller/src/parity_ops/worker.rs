@@ -118,7 +118,7 @@ const CALLS: &[(&str, Call)] = &[
                 &number(arg(a, 1)?)?,
                 ticks(arg(a, 2)?)?.as_ref(),
             );
-            Ok(gone.map(Value::Bool).map_err(Raised::from))
+            Ok(Ok(Value::Bool(gone)))
         })
     }),
     ("tagged_process_alive", |a| {
@@ -506,4 +506,21 @@ fn bytes(hex: &str) -> Result<Vec<u8>, BadRequest> {
         .step_by(2)
         .map(|at| pair(at).ok_or_else(|| BadRequest("odd hexadecimal text".to_owned())))
         .collect()
+}
+
+/// A `/proc` folder of a scene that numbers the processes of this namespace: its `self` names this one.
+pub(super) struct OwnNamespace(PathBuf);
+
+impl OwnNamespace {
+    pub(super) fn new(proc_root: &Path) -> Result<OwnNamespace, BadRequest> {
+        let link = proc_root.join("self");
+        std::os::unix::fs::symlink(std::process::id().to_string(), &link).map_err(failed)?;
+        Ok(OwnNamespace(link))
+    }
+}
+
+impl Drop for OwnNamespace {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.0);
+    }
 }

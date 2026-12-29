@@ -34,14 +34,14 @@ def raised(given):
     return classes[name](*([text] if text else []))
 
 
-def answer(given, shell, command, cwd, env):
+def answer(given, shell, command, cwd, env, stdin):
     """What a scripted program did: its status, whether its time was over, and its output."""
     if "do" in given:
         shell(given["do"])
     if "raise" in given:
         raise raised(given["raise"])
     if given.get("shell"):
-        done = subprocess.run(["/bin/sh", "-c", command[-1]], cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True)
+        done = subprocess.run(["/bin/sh", "-c", command[-1]], cwd=cwd, env=env, input=(stdin or "").encode(), capture_output=True)
         return SimpleNamespace(exit_code=done.returncode, timed_out=False, stdout=done.stdout, stderr=done.stderr)
     return SimpleNamespace(exit_code=given.get("exit", 0), timed_out=given.get("timed_out", False),
                            stdout=shared.raw(given.get("out", "")), stderr=shared.raw(given.get("err", "")))
@@ -51,10 +51,10 @@ def host_rerun(fr, candidate, given, shell, path):
     runs, snapshots, clock = iter(given["runs"]), list(given["snapshots"]), list(given.get("clock") or [])
     nonces = given.get("nonces") and iter(given["nonces"])
 
-    def run(command, *, cwd, env, timeout):
+    def run(command, *, cwd, env, timeout, stdin_text=None):
         CALLS.append({"run": command, "cwd": cwd, "env": sorted(env.items()),
                       "timeout": timeout if clock else None})
-        return answer(next(runs), shell, command, cwd, env)
+        return answer(next(runs), shell, command, cwd, env, stdin_text)
 
     def snapshot(root, *, exclude):
         CALLS.append({"snapshot": root, "without": exclude})
@@ -90,7 +90,7 @@ def call(fr, name, args, kept, shell, path):
     if name == "host_launcher":
         return fr.host_launcher()
     if name == "host_script":
-        return fr.host_script(*args)
+        return fr.host_script(*args[:2])  # a third argument of a scene is the token, which goes on stdin
     if name == "host_rerun_env":
         home, search, variable, tag = args
         return sorted(fr.host_rerun_env(Path(path(home)), path=path(search), ownership_var=variable,

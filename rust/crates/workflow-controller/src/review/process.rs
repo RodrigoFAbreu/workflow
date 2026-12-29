@@ -1,6 +1,6 @@
 //! The bounded run of a reviewer: in a session of its own, with nothing of it left at the end.
 
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::io::Write;
 use std::path::Path;
 use std::time::{Duration, Instant};
@@ -12,6 +12,7 @@ use workflow_platform::process::{Accepts, Command, Input, Interrupts, Place, Sto
 use super::{Result, ReviewError, RunResult};
 use crate::console::Stderr;
 use crate::gitrepo::Environment;
+use crate::runtime::random_hex;
 use crate::usage::{read_text_line, Line};
 use crate::value::Value;
 use crate::worker::{signal_listed, OWNERSHIP_VAR, PROC};
@@ -30,9 +31,11 @@ pub struct Bounds<'a> {
     pub stdin_text: Option<&'a str>,
 }
 
-/// Runs `command` in a session of its own, for at most the timeout. Before this returns, in any way
+/// Runs `command` in a session of its own, for at most the timeout. An ownership tag of `env` gets a mark
+/// of this run behind it: a job of the same id in another state folder has the same tag, and only what
+/// this run started is ended here. Before this returns, in any way
 /// and also when `on_spawn` fails or panics, the group is killed, then every process that carries
-/// the ownership tag of `env`, and the leader is reaped. Output that is held open after the kill is
+/// the whole ownership tag, and the leader is reaped. Output that is held open after the kill is
 /// read for two seconds.
 pub fn run_bounded(
     command: &[OsString],
@@ -71,20 +74,27 @@ fn run(
         Unfinished::Interrupted | Unfinished::TimedOut(_) => ReviewError::Interrupted,
     };
     let input = bounds.stdin_text.map(|text| text.as_bytes().to_vec());
+    let mut env = bounds.env.clone();
+    let tag = env.get_mut(OsStr::new(OWNERSHIP_VAR));
+    let tag = tag.filter(|tag| !tag.is_empty());
+    let wanted = tag.map(|tag| {
+        tag.push(format!(":run-{}", random_hex(8)?));
+        let mut wanted = OsString::from(OWNERSHIP_VAR);
+        wanted.push("=");
+        wanted.push(&*tag);
+        Ok::<_, workflow_core::errors::WorkflowError>(wanted)
+    });
+    let wanted = wanted.transpose()?;
     let mut child = Command::new(program)
         .args(args)
         .directory(bounds.cwd)
-        .env(bounds.env)
+        .env(&env)
         .input(input.map_or(Input::Null, Input::Bytes))
         .place(Place::OwnSession(Stop::Kill))
         .end_group()
         .spawn(interrupts)
         .map_err(failed)?;
-    let tag = bounds.env.get(&OsString::from(OWNERSHIP_VAR));
-    if let Some(tag) = tag.filter(|tag| !tag.is_empty()) {
-        let mut wanted = OsString::from(OWNERSHIP_VAR);
-        wanted.push("=");
-        wanted.push(tag);
+    if let Some(wanted) = wanted {
         child.also_kill(move || kill_tagged(wanted.as_encoded_bytes()));
     }
     let pid = child.pid();

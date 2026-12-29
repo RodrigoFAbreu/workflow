@@ -7,7 +7,7 @@ use std::path::Path;
 
 use workflow_core::pyfmt::os::{py_join, py_normalize};
 
-use crate::sandbox_probe::{self as shared, failure, FUNCTIONS};
+use crate::sandbox_probe::{self as shared, FUNCTIONS};
 
 /// What each line of the probe must say. The line of `gh_name` is about the stand-in, that of `gh_path`
 /// about the real program.
@@ -205,7 +205,7 @@ pub(crate) fn judge_against(
     for (name, want) in expected {
         match seen.remove(*name) {
             None => failures.push(format!("{name}: no result line")),
-            Some(got) if got != *want => failures.push(failure(name, got, want)),
+            Some(got) if got != *want => failures.push(format!("{name}: {got}, expected {want}")),
             Some(_) => {}
         }
     }

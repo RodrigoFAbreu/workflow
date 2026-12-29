@@ -9,6 +9,7 @@ use workflow_core::pyfmt::os::path_text;
 use super::contract::{dict, interrupts};
 use super::job_record::{each, number, string, Given};
 use super::managed::outcome;
+use super::worker::OwnNamespace;
 use super::{text, Args, BadRequest, Op, Outcome};
 use crate::job;
 use crate::value::Value;
@@ -32,6 +33,7 @@ fn call(args: &Args) -> Result<Outcome, BadRequest> {
             let (answer, proc_root) = (given.text("answer")?, given.path("proc")?);
             let holders: Result<Vec<i64>, _> = given.items("holders")?.iter().map(number).collect();
             let holders = holders?;
+            let _own = OwnNamespace::new(proc_root)?;
             let judge =
                 |record: &Value| Ok(job::controllers(answer, holders.clone(), record, proc_root));
             Ok(each(given.items("records")?, judge, shown))

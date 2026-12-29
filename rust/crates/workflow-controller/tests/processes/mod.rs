@@ -10,6 +10,8 @@ use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
+use workflow_controller::anchor::OWNERSHIP_VAR;
+
 /// How long a condition may take on a loaded machine.
 pub const LIMIT: Duration = Duration::from_secs(20);
 
@@ -70,6 +72,21 @@ pub fn stat(pid: i32) -> Option<(String, i32, i64)> {
         fields[2].parse().unwrap(),
         fields[19].parse().unwrap(),
     ))
+}
+
+/// Whether `pid` runs `program` by now, with `mark` as its mark of a job, or with none.
+pub fn has_started(pid: i32, program: &str, mark: Option<&str>) -> bool {
+    let read = |name| std::fs::read(format!("/proc/{pid}/{name}")).unwrap_or_default();
+    if !read("comm").starts_with(program.as_bytes()) {
+        return false;
+    }
+    let environ = read("environ");
+    let found = environ.split(|byte| *byte == 0).find_map(|variable| {
+        variable
+            .strip_prefix(OWNERSHIP_VAR.as_bytes())?
+            .strip_prefix(b"=")
+    });
+    !environ.is_empty() && found == mark.map(str::as_bytes)
 }
 
 pub fn is_zombie(pid: i32) -> bool {

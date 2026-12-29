@@ -16,15 +16,15 @@ use super::codex_clone::{
 };
 use super::record::{final_event, now, optional, persist, reconciled_details, set};
 use super::resolution::required;
-use super::{dict, string, JobError, Result};
+use super::{dict, string, strings, JobError, Result};
 use super::{STATUS_COMPLETED, STATUS_FAILED, STATUS_INTERRUPTED};
 use crate::codex_worker_landing::{
-    land_with, recover_with, runner, unfinished_work_with, unseen_work_with, Cause, Landing,
-    Outcome, Request, Runners, StateProfile, Surface, CHECKPOINT, SELF_REVIEW,
+    land_with, recover_with, ref_left, runner, unfinished_work_with, unseen_work_with, Cause,
+    Landing, Outcome, Recovery, Request, Runners, StateProfile, Surface, CHECKPOINT, SELF_REVIEW,
 };
 use crate::codex_worker_sandbox::WorkerLayout;
 use crate::codex_worker_tree::Prepared;
-use crate::gitrepo::{landing_delete_ref, LANDING_REF_PREFIX};
+use crate::gitrepo::landing_delete_ref;
 use crate::review::ReviewError;
 use crate::routing::MILESTONE_IMPLEMENT_SELF_REVIEW;
 use crate::runtime::Raised;
@@ -261,7 +261,8 @@ pub fn land_and_record(site: &Site, record: &mut Value, breach: bool) -> Result<
 
 /// Removes the clone of a landing that left nothing in it, and gives the `landing` block. The
 /// implementer's clone is kept when it has work that no commit has, or something that does not show: the
-/// block says how much. A removal that failed is in the block too.
+/// block says how much. A folder that a tool marked as its own does not keep the clone; `tool_folders` names
+/// each that only a rule of the worker ignores. A removal that failed is in the block too.
 fn remove_landed_clone(
     site: &Site,
     record: &Value,
@@ -270,9 +271,9 @@ fn remove_landed_clone(
 ) -> Result<Value> {
     let id = job_id(record)?;
     let landing = block.clone();
-    let mut keep = |left: Value| {
-        set(&mut block, "clone_kept", Value::Bool(true));
-        set(&mut block, "tree_left", left);
+    let keep = |block: &mut Value, left: Value| {
+        set(block, "clone_kept", Value::Bool(true));
+        set(block, "tree_left", left);
     };
     if is_implementer(record) && !clone.is_empty() {
         let found = unfinished_work_with(
@@ -286,10 +287,10 @@ fn remove_landed_clone(
             settle_worker_dir(site.runtime_root, &id, true);
             let mut left = vec![("reason".to_owned(), string("unfinished_work"))];
             left.extend(found);
-            keep(Value::Dict(left));
+            keep(&mut block, Value::Dict(left));
             return Ok(block);
         }
-        let unseen = unseen_work_with(
+        let (unseen, tools) = unseen_work_with(
             Path::new(clone),
             site.runtime_root,
             &id,
@@ -297,17 +298,21 @@ fn remove_landed_clone(
             site.runners,
             site.interrupts,
         )?;
+        if !tools.is_empty() {
+            let tools = tools.iter().map(String::as_str);
+            set(&mut block, "tool_folders", strings(tools));
+        }
         if let Some(Value::Dict(unseen)) = unseen {
             settle_worker_dir(site.runtime_root, &id, true);
             let mut left = vec![("reason".to_owned(), string("unseen_work"))];
             left.extend(unseen);
-            keep(Value::Dict(left));
+            keep(&mut block, Value::Dict(left));
             return Ok(block);
         }
     }
     if let Some(reason) = settle_worker_dir(site.runtime_root, &id, false) {
         let left = vec![("reason", Value::Str(reason)), ("path", string(clone))];
-        keep(dict(left));
+        keep(&mut block, dict(left));
     }
     Ok(block)
 }
@@ -323,6 +328,23 @@ pub fn delete_landing_ref(site: &Site, job_id: &str) -> Result<bool> {
         site.interrupts.check()?;
     }
     Ok(is_gone)
+}
+
+/// Deletes the landing ref when `found` says so, and gives the `landing` block, which names a ref that
+/// could not be deleted and the command that deletes it.
+pub(super) fn end_landing_ref(site: &Site, found: &Recovery, job_id: &str) -> Result<Value> {
+    let mut block = found.landing.clone();
+    if found.delete_ref && !delete_landing_ref(site, job_id)? {
+        let message = match block.get("message") {
+            Some(Value::Str(message)) => message.as_str(),
+            _ => "",
+        };
+        let (name, message) = ref_left(message, job_id);
+        set(&mut block, "ref_left", Value::Bool(true));
+        set(&mut block, "ref", Value::Str(name));
+        set(&mut block, "message", Value::Str(message));
+    }
+    Ok(block)
 }
 
 /// What [`apply_landing`] found.
@@ -344,18 +366,11 @@ pub fn apply_landing(site: &Site, record: &mut Value) -> Result<Recovered> {
     let found = recover_with(site.managed_root, record, site.runners, site.interrupts)?;
     let id = job_id(record)?;
     let is_refused = found.cause.is_some();
-    let (mut block, mut clone) = (found.landing, found.clone);
+    let mut block = end_landing_ref(site, &found, &id)?;
+    let mut clone = found.clone;
     if is_refused && clone.is_none() {
         clone = clone_path(record, site.runtime_root)?;
         set(&mut block, "clone", optional(clone.as_deref()));
-    }
-    if found.delete_ref && !delete_landing_ref(site, &id)? {
-        set(&mut block, "ref_left", Value::Bool(true));
-        set(
-            &mut block,
-            "ref",
-            Value::Str(format!("{LANDING_REF_PREFIX}{id}")),
-        );
     }
     if found.remove_tree {
         let path = clone.as_deref().unwrap_or_default();

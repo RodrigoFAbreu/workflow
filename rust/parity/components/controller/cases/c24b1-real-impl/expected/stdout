@@ -162,7 +162,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.29.22"
    telemetry: as before
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -186,7 +186,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "commits": 2, "event": "codex_landed", "job_id": "<JOB>", "seq": 11, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 12, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "seq": 14, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "seq": 14, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 644 runs/run-1.json

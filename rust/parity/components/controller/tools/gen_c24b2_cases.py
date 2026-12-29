@@ -254,12 +254,12 @@ COPY = ('[ -e rt/worker/$id/codex-home/auth.json ] && copy="a copy of the creden
         'echo "{}, $copy" >> work/seen')
 #: Waits until no process has the tag of the job.
 NONE = JOB + until("the end of every process of the job", f'[ -z "$({TAGS})" ]', ".") + COPY.format("{}: no process has the tag")
-#: The worker and its child have the tag, and are kept for `STILL`.
+#: The worker and its child have the tag.
 SOME = (JOB + f'{TAGS} | sort > work/tagged; [ "$(wc -l < work/tagged)" -ge 2 ] || exit 1; '
         + COPY.format("{}: the worker and its child have the tag"))
-#: Each of them still runs, after a time in which a signal would have ended them.
-STILL = (JOB + f'sleep 0.5; {TAGS} | sort > work/later; cmp work/tagged work/later >&2 || exit 1; '
-         + COPY.format("{}: each of them still runs"))
+#: None of them runs, a short time after the command.
+ENDED = (JOB + f'sleep 0.5; {TAGS} | sort > work/later; [ ! -s work/later ] || exit 1; '
+         + COPY.format("{}: none of them runs"))
 
 
 #: Changes the record of the job as a person with an editor would.
@@ -283,8 +283,8 @@ def ended_cases():
                                   ["sh", NONE.format("after the resume")]]},
         "lost, and the record says another namespace": {
             **lost, "then": [["sh", CHANGED.format("r['worker_process']['pid_namespace'] = 'pid:[4026539999]'")],
-                             ["sh", SOME.format("before the resume")], ["resume"], ["sh", STILL.format("after the resume")],
-                             ["step"], ["sh", STILL.format("after the step")]]},
+                             ["sh", SOME.format("before the resume")], ["resume"], ["sh", ENDED.format("after the resume")],
+                             ["step"], ["sh", ENDED.format("after the step")]]},
         "lost, and the record does not say its process": {
             **lost, "then": [["sh", CHANGED.format("del r['worker_process']")], ["resume"],
                              ["sh", NONE.format("after the resume")]]},
@@ -307,7 +307,7 @@ def read_cases():
 
 
 #: The stand-in for Codex says that its folders are those of one job. This makes it say those of the second.
-BOUND = 'cd $root; sed -i "s|/worker/$job|/worker/$job-2|g" fake/composed.json; grep -c "/worker/$job-2" fake/composed.json'
+BOUND = 'cd $root; sed -i "s|/worker/$job|/worker/$job-2|g; s|\\"$job\\"|\\"$job-2\\"|g" fake/composed.json; grep -c "/worker/$job-2" fake/composed.json'
 
 
 def chain_cases():

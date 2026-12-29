@@ -217,8 +217,8 @@ runpy.run_path({script!r}, run_name="__main__")
 def subcommand(argv):
     """The Git command among the arguments: the first that is no `-C DIR` or `-c SETTING`."""
     rest = list(argv)
-    while len(rest) > 1 and rest[0] in ("-C", "-c"):
-        rest = rest[2:]
+    while rest[:1] == ["--no-optional-locks"] or len(rest) > 1 and rest[0] in ("-C", "-c"):
+        rest = rest[1 if rest[0] == "--no-optional-locks" else 2:]
     return rest[0] if rest else ""
 
 
@@ -233,6 +233,10 @@ def shim(control, argv):
         stdin = sys.stdin.buffer.read()
     base = plan["env"]
     env = {name: value for name, value in os.environ.items() if base.get(name) != value}
+    # The port adds its settings behind those that the caller gave; the log judges only what was added.
+    theirs = base.get("GIT_CONFIG_PARAMETERS")
+    if theirs and env.get("GIT_CONFIG_PARAMETERS", "").startswith(theirs + " "):
+        env["GIT_CONFIG_PARAMETERS"] = env["GIT_CONFIG_PARAMETERS"][len(theirs) + 1:]
     gone = sorted(base.keys() - os.environ.keys())
     entry = {"argv": argv, "env": env, "gone": gone, "stdin": kind if stdin is None else repr(stdin),
              "cwd": os.getcwd()}
@@ -326,8 +330,8 @@ def perform(scene, spec, command, out):
     out.append(f"== {spec['call']} {json.dumps(spec.get('args', []), ensure_ascii=False)}")
     if spec.get("options"):
         out.append(f"   {json.dumps(spec['options'], ensure_ascii=False)}")
-    out.append(tag.decode() + " " + readable(payload))
     import git_settings  # the recording `git`, which runs this file alone, has this folder on its path (`SHIM`)
+    out.append(tag.decode() + " " + git_settings.of_answer(readable(payload), git_settings.is_port(command)))
     last = None
     for line in log.read_text("utf-8").splitlines() if log.exists() else []:
         entry = json.loads(line)
@@ -336,7 +340,8 @@ def perform(scene, spec, command, out):
             out.append(f"   env {env_line}")
             last = env_line
         where = "" if entry["cwd"] == str(scene.root) else f" (in {entry['cwd']})"
-        out.append(f"   git {json.dumps(entry['argv'], ensure_ascii=False)} stdin={entry['stdin']}{where}")
+        argv, remark = git_settings.settled(entry, git_settings.is_port(command))
+        out.append(f"   git {json.dumps(argv, ensure_ascii=False)} stdin={entry['stdin']}{where}{remark}")
     scene.seen = scene.state()
     changes = [line for line in difflib.unified_diff(before, scene.seen, n=0, lineterm="")][2:]
     out += ["   " + line for line in changes if not line.startswith("@@")]

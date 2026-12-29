@@ -334,6 +334,31 @@ def refusals(command, without_items="a state without items"):
     }
 
 
+def environment_runs():
+    real = "$root/repo/.git"
+    named = {"GIT_DIR": real}
+
+    def run(env, *calls, **more):
+        folder = {"files": {"plain/file": ""}}
+        return {"calls": [{"args": list(words), "env": env} for words in calls], **folder, **more}
+
+    nowhere = ["inspect", "plain"]
+    return {
+        "no variable": run({}, nowhere),
+        "the folder of the repository": run(named, nowhere, ["--json", *nowhere], ["step", "plain"]),
+        "the work tree": run({"GIT_WORK_TREE": "$root/repo"}, nowhere),
+        "both": run({"GIT_DIR": real, "GIT_WORK_TREE": "$root/repo"}, nowhere),
+        "empty": run({"GIT_DIR": ""}, nowhere),
+        "other variables of Git": run({"GIT_INDEX_FILE": f"{real}/index", "GIT_COMMON_DIR": real}, nowhere),
+        "no such folder": run(named, ["inspect", "nowhere"]),
+        "a refusal in a repository": run(named, ["inspect", "repo"], sh="rm repo/.workflow-manager/installation.json"),
+        "a command that names no repository": {
+            "files": {"plain/broken.json": "{"},
+            "calls": [{"args": ["settings", "show"], "cwd": "plain",
+                       "env": {**named, "WORKFLOW_CONTROLLER_SETTINGS": "$root/plain/broken.json"}}]},
+    }
+
+
 def inspect_cases():
     see = both("inspect", "repo")
     case("inspect-timeout", "A script of the Workflow that does not answer ends after the time of the settings.", {
@@ -341,6 +366,7 @@ def inspect_cases():
                         "calls": see[:1]},
     })
     case("inspect-refused", "What stops every command on a target, by name.", refusals("inspect"))
+    case("inspect-environment", "The line about a variable that names a repository where none is.", environment_runs())
     case("inspect-items", "The work item, chosen by its name, by the state, or because it is the only one.", {
         "every field": {"files": items("wi-1", **{"wi-1": FULL})},
         "no item": {"files": items()},
@@ -619,6 +645,17 @@ def attached(script, **more):
         "said/stderr": "", **more}}
 
 
+def anchored(script, **more):
+    """`attached`, with the process at the other end of the worker's input, which the record names: only such a worker is
+    watched. It ignores the signal that asks an anchor to let go, and the scene ends it."""
+    run = attached(script, **more)
+    run["processes"] = {"h": {"tag": "$tag-a", "sh": "exec python3 -c 'import signal, time; signal.signal(signal.SIGUSR1, lambda *_: "
+                              "None); print(\"ready\", flush=True); [time.sleep(1) for _ in range(300)]'"}, **run["processes"]}
+    [job] = run["records"].values()
+    job["set"] = {"worker_process": job["set"]["worker_process"], "worker_anchor": {"process": "h"}, **job["set"]}
+    return run
+
+
 def resume_cases():
     see = both("resume", "repo")
     refused = refusals("resume")
@@ -676,17 +713,17 @@ def resume_cases():
     # A wait for a process that was found is no such case.
     unsure = {"again": '"event": "worker_draining", "job_id": "c23b-a", "owned_processes": 0'}
     case("resume-attached", "A worker that still runs is watched to its end.", {
-        "it leaves by itself after its result": {**unsure, **attached(f"echo ready; WAIT; echo '{SUCCESS}' >> said/stdout"),
+        "it leaves by itself after its result": {**unsure, **anchored(f"echo ready; WAIT; echo '{SUCCESS}' >> said/stdout"),
                                                  "calls": [["resume", "repo"]]},
-        "it ends well": {**unsure, **attached(f"echo ready; WAIT; echo '{SUCCESS}' >> said/stdout; exec python3 -c 'import time; "
+        "it ends well": {**unsure, **anchored(f"echo ready; WAIT; echo '{SUCCESS}' >> said/stdout; exec python3 -c 'import time; "
                                     "[time.sleep(0.05) for _ in range(600) if \"\\\"ENDING\\\"\" not in open(\"rt/jobs/c23b-a.json\").read()]'"),
                          "calls": [["resume", "repo"]]},
-        "it ends without a result": {**unsure, **attached("echo ready; WAIT; true"), "calls": [["--json", "resume", "repo"]]},
-        "a tool stays": {**attached(f"sleep 300 > /dev/null & echo ready $!; WAIT; echo '{SUCCESS}' >> said/stdout"),
+        "it ends without a result": {**unsure, **anchored("echo ready; WAIT; true"), "calls": [["--json", "resume", "repo"]]},
+        "a tool stays": {**anchored(f"sleep 300 > /dev/null & echo ready $!; WAIT; echo '{SUCCESS}' >> said/stdout"),
                          "calls": [["resume", "--drain-timeout", "1", "repo"], ["status"]]},
-        "a setting that bounds the wait too shortly is refused": {**attached(f"sleep 300 > /dev/null & echo ready $!; WAIT; echo '{SUCCESS}' >> said/stdout",
+        "a setting that bounds the wait too shortly is refused": {**anchored(f"sleep 300 > /dev/null & echo ready $!; WAIT; echo '{SUCCESS}' >> said/stdout",
                                                  **settings(worker={"drain_detach_seconds": 1})), "calls": [["resume", "repo"]]},
-        "a Ctrl-C": {**attached("echo ready; exec sleep 300"), "calls": [
+        "a Ctrl-C": {**anchored("echo ready; exec sleep 300"), "calls": [
             {"args": ["resume", "repo"], "when": "[ -e rt/jobs/c23b-a/supervisor.lock ] && sleep 1", "then": "INT"}, ["status"]]},
     })
     case("resume-errors", "A record that cannot be judged ends the command with an error. What was done before stays.", {

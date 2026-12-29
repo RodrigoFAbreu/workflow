@@ -1,14 +1,11 @@
 //! What a parity case cannot show of the supervision that a later Controller goes on with: real
 //! workers and real holders of the locks, and a Ctrl-C at every point where it counts.
 
-#[allow(dead_code)] // `answers` and `report` are for other test files
-#[path = "../../workflow-pyvalue/tests/python/mod.rs"]
-mod python;
-
 mod processes;
 
 use std::fs;
 use std::io::{BufRead, BufReader};
+use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::thread;
@@ -18,14 +15,13 @@ use workflow_controller::errors::{ControllerError, ErrorKind};
 use workflow_controller::job::{
     self, lock_lifecycle, supervisor_lock, JobError, Processes, Supervising,
 };
-use workflow_controller::lock::{read_pid_namespace, INIT_PID_NAMESPACE};
 use workflow_controller::pynum::Num;
 use workflow_controller::value::{dumps, Value};
-use workflow_controller::worker::capture_worker_process;
+use workflow_controller::worker::{capture_worker_process, OWNERSHIP_VAR};
 use workflow_core::clock::SystemClock;
 use workflow_platform::process::Interrupts;
 
-use processes::{is_zombie, start, stat, wait_until, Proc, Scratch};
+use processes::{has_started, is_zombie, start, stat, wait_until, Proc, Scratch};
 
 const START: &str = concat!(
     r#"{"type":"system","subtype":"init","cwd":"/r","model":"fake","tools":[],"session_id":"s"}"#,
@@ -45,6 +41,8 @@ struct Job {
     /// and without one for those whose tag is empty.
     id: String,
     worker: Proc,
+    /// It goes on after the request to end the session, and ends with the folder.
+    _anchor: Proc,
 }
 
 impl Job {
@@ -84,18 +82,28 @@ impl Job {
             &["/bin/sh", "-c", &script, "sh", root, file.to_str().unwrap()],
             0,
         );
-        let process = capture_worker_process(Path::new("/proc"), worker.pid()).to_dict();
-        let process: Json = serde_json::from_str(&dumps(&process).unwrap()).unwrap();
+        let script = "cd \"$1\"; trap : USR1; while [ -e run ]; do sleep 0.02; done";
+        let anchor = start(&["/bin/sh", "-c", script, "sh", root], 0);
+        let block = |process: &Proc| {
+            let process = capture_worker_process(Path::new("/proc"), process.pid()).to_dict();
+            serde_json::from_str::<Json>(&dumps(&process).unwrap()).unwrap()
+        };
         let record = json!({
             "schema_version": 1, "job_id": id, "ownership_tag": id, "status": "LAUNCHED",
             "target_repo": root,
             "work_item_id": "wi-1", "selected_action": {"declined": false},
-            "created_at": "2026-01-02T03:00:00Z", "worker_process": process,
+            "created_at": "2026-01-02T03:00:00Z", "worker_process": block(&worker),
+            "worker_anchor": block(&anchor),
             "worker_state": {"state": "STARTING", "since": "2026-01-02T03:00:00Z"},
             "worker_streams": {"stdout_path": path("stdout"), "stderr_path": path("stderr")},
         });
         fs::write(file, record.to_string()).unwrap();
-        Job { dir, id, worker }
+        Job {
+            dir,
+            id,
+            worker,
+            _anchor: anchor,
+        }
     }
 
     fn root(&self) -> &Path {
@@ -189,6 +197,39 @@ fn a_worker_is_followed_to_its_end_and_a_second_controller_is_refused() {
     assert_eq!(job.record(), done);
 }
 
+/// Without the start time of the anchor its number can be another program's by now. It would get no
+/// signal, and so the job would never end: nothing of it is followed, while the worker runs too.
+#[test]
+fn a_worker_whose_anchor_has_no_start_time_is_not_followed() {
+    let job = Job::new("");
+    let _go = Go(&job);
+    let anchor = processes::sleeper();
+    // It goes on to the end of its turn, and then waits for the end of its standard input.
+    job.end_worker();
+    let mut record = job.record();
+    record["worker_anchor"] = json!({"pid": anchor.pid(), "start_ticks": null});
+    fs::write(job.file(), record.to_string()).unwrap();
+    let error = refused(job.supervise(Some(1), &Interrupts::never()));
+    assert_eq!(error.kind, ErrorKind::LifecycleWorkerUnverifiableError);
+    let (id, root, group) = (&job.id, job.root().display(), job.worker.pid());
+    let head = format!(
+        "job {id}'s stdin anchor (pid {}) was recorded without its start time: the process with that \
+         number may be another program's and gets no signal, so the job was not followed and nothing was \
+         reconciled. Its worker may still be doing good work: watch its log with `",
+        anchor.pid()
+    );
+    assert!(error.message.starts_with(&head), "{error}");
+    let tail = format!(
+        "` and let its turn finish. It does not end by itself then, because its input stays open: when its \
+         turn has finished, or to stop it now, end it (`kill -TERM -- -{group}`); then wait up to 60 s, in \
+         which the anchor ends itself, and run `workflow-controller resume {root}`"
+    );
+    assert!(error.message.ends_with(&tail), "{error}");
+    assert_eq!(job.record(), record);
+    assert!(job.worker_runs() && job.is_free());
+    assert!(stat(anchor.pid()).is_some() && !is_zombie(anchor.pid()));
+}
+
 /// The worker goes on, and the record stays as it is.
 #[test]
 fn a_record_whose_ownership_tag_is_no_text_is_refused() {
@@ -271,7 +312,7 @@ fn holder(target: &Path) -> Proc {
         .stdout(Stdio::piped())
         .spawn()
         .map(Proc)
-        .unwrap();
+        .expect("python3, which holds the lock, starts");
     let mut line = String::new();
     let mut said = BufReader::new(child.stdout.take().unwrap());
     said.read_line(&mut line).unwrap();
@@ -286,16 +327,25 @@ fn repository(dir: &Scratch) -> PathBuf {
     repo
 }
 
+/// Whether `/proc` has the process numbers of this namespace, be it the first one or not. `/proc/locks`
+/// shows only the processes of the namespace of its `/proc`.
+fn proc_shows_own_numbers() -> bool {
+    let own = fs::read_link("/proc/self").unwrap();
+    let status = fs::read_to_string("/proc/self/status").unwrap();
+    let mut lines = status.lines();
+    let numbers = lines.find_map(|line| line.strip_prefix("NSpid:"));
+    own.as_os_str() == std::process::id().to_string().as_str()
+        && numbers.is_none_or(|line| line.split_whitespace().count() == 1)
+}
+
 #[test]
 fn the_refusal_of_the_lifecycle_lock_names_the_run_that_waits() {
-    if !python::available() {
-        return;
-    }
     let dir = Scratch::new();
     let repo = repository(&dir);
     let runtime = dir.path().join("runtime");
     let other = holder(&repo);
-    let ticks = stat(other.pid()).unwrap().2;
+    // Beside the `/proc` of another namespace there is nothing by this number.
+    let ticks = stat(other.pid()).map(|stat| stat.2);
     let run = json!({
         "run_id": "run-1", "state": "running", "target_repo": repo,
         "controller_process": {"pid": other.pid(), "start_ticks": ticks},
@@ -309,10 +359,65 @@ fn the_refusal_of_the_lifecycle_lock_names_the_run_that_waits() {
     let take = || lock_lifecycle(&runtime, &repo, &Processes::system()).map(drop);
     let error = refused(take());
     assert_eq!(error.kind, ErrorKind::LifecycleWorkerActiveError);
-    // `/proc/locks` shows only the processes of its own namespace.
-    let shown = read_pid_namespace().as_deref() == Some(INIT_PID_NAMESPACE);
+    let shown = proc_shows_own_numbers();
     let named = error.message.contains("Run run-1 holds it");
     assert_eq!(named, shown, "{error}");
     drop(other);
     take().unwrap();
+}
+
+/// The worker of a job has ended, and a child of it runs in its group: with the mark of the job it is named
+/// with the command that ends it, without one it is only named.
+#[test]
+fn the_refusal_of_the_lifecycle_lock_names_what_an_ended_worker_left() {
+    assert!(
+        proc_shows_own_numbers(),
+        "/proc is that of another PID namespace; this test needs its own, as `unshare --pid --fork --mount-proc` gives"
+    );
+    let dir = Scratch::new();
+    let repo = repository(&dir);
+    let runtime = dir.path().join("runtime");
+    let id = dir.path().file_name().unwrap().to_str().unwrap();
+    let _other = holder(&repo);
+    for is_marked in [true, false] {
+        let mut leader = Command::new("/bin/sh");
+        leader
+            .args(["-c", "sleep 60 > /dev/null & echo $!"])
+            .process_group(0);
+        leader.env_remove(OWNERSHIP_VAR).stdout(Stdio::piped());
+        if is_marked {
+            leader.env(OWNERSHIP_VAR, id);
+        }
+        let leader = leader.spawn().unwrap();
+        let process =
+            capture_worker_process(Path::new("/proc"), std::process::id() as i32).to_dict();
+        let mut process: Json = serde_json::from_str(&dumps(&process).unwrap()).unwrap();
+        process["pid"] = json!(leader.id());
+        let said = leader.wait_with_output().unwrap().stdout;
+        let child = String::from_utf8(said).unwrap().trim().to_owned();
+        let mark = is_marked.then_some(id);
+        wait_until("the child runs", || {
+            has_started(child.parse().unwrap(), "sleep", mark)
+        });
+        let record = json!({
+            "schema_version": 1, "job_id": id, "ownership_tag": id, "status": "LAUNCHED",
+            "target_repo": repo, "worker_process": process,
+        });
+        fs::create_dir_all(runtime.join("jobs")).unwrap();
+        fs::write(runtime.join(format!("jobs/{id}.json")), record.to_string()).unwrap();
+        let ended = lock_lifecycle(&runtime, &repo, &Processes::system()).map(drop);
+        assert!(Command::new("kill").arg(&child).status().unwrap().success());
+        let text = refused(ended).message;
+        let told = match is_marked {
+            true => format!("1 process(es) it owns are still running: pid {child} (sleep 60)"),
+            false => format!("running process(es) {child} have the number of its process group"),
+        };
+        assert!(text.contains(&told), "{text}");
+        assert_eq!(
+            text.contains(&format!("(`kill {child}`)")),
+            is_marked,
+            "{text}"
+        );
+        assert!(!text.contains("kill -TERM"), "{text}");
+    }
 }

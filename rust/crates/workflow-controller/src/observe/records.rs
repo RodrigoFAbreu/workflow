@@ -42,14 +42,16 @@ pub fn job_record_path(runtime_root: &Path, job_id: &str) -> PathBuf {
     )
 }
 
-/// Reads the run with the given ID.
+/// Reads the run with the given ID; none for an ID that is a path.
 pub fn read_run(runtime_root: &Path, run_id: &str) -> Option<Value> {
-    read_record(&run_record_path(runtime_root, run_id))
+    let path = runtime::plain_name(run_id).then(|| run_record_path(runtime_root, run_id));
+    read_record(&path?)
 }
 
-/// Reads the job with the given ID.
+/// Reads the job with the given ID; none for an ID that is a path.
 pub fn read_job(runtime_root: &Path, job_id: &str) -> Option<Value> {
-    read_record(&job_record_path(runtime_root, job_id))
+    let path = runtime::plain_name(job_id).then(|| job_record_path(runtime_root, job_id));
+    read_record(&path?)
 }
 
 /// Reads the immediate JSON records in file name order.
@@ -348,7 +350,8 @@ pub fn stream_age(record: &Value, runtime_root: &Path, clock: &Clock) -> Result<
         Some("") => return Ok(None),
         Some(path) => Path::new(path),
         None => {
-            let Some(id) = as_str(get(record, "job_id")) else {
+            let id = as_str(get(record, "job_id")).filter(|id| runtime::plain_name(id));
+            let Some(id) = id else {
                 return Ok(None);
             };
             fallback = py_join(
@@ -382,4 +385,29 @@ pub fn activity_fields(activity: &Value) -> Result<Value> {
         .map(|key| Ok((key.to_owned(), required(activity, key)?.clone())))
         .collect::<Result<Vec<_>>>()?;
     Ok(Value::Dict(fields))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_id_that_is_a_path_reads_nothing() {
+        let root = std::env::temp_dir().join(format!("wc-c45-names-{}", std::process::id()));
+        let found = r#"{"found": true}"#;
+        for folder in ["runs/sub", "jobs/sub"] {
+            fs::create_dir_all(root.join(folder)).unwrap();
+            fs::write(root.join(folder).with_file_name("plain.json"), found).unwrap();
+            fs::write(root.join(folder).join("x.json"), found).unwrap();
+        }
+        fs::write(root.join("identity.json"), found).unwrap();
+        let absolute = root.join("identity").display().to_string();
+        let names = ["../identity", "sub/x", &absolute, "", ".", "..", "a\0b"];
+        let is_read = [read_run, read_job].map(|read| {
+            let others = names.map(|name| read(&root, name).is_some());
+            (read(&root, "plain").is_some(), others)
+        });
+        fs::remove_dir_all(&root).unwrap();
+        assert_eq!(is_read, [(true, [false; 7]); 2]);
+    }
 }

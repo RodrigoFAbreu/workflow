@@ -160,7 +160,7 @@ def call(name, args, kept):
     if name == "build_bridge":
         key, candidate, item, given = args
         with sandboxes.interpreter(cs, given):
-            bridge = kept[key] = codex_bridge.build_bridge(kept[candidate], work_item_id=item, **sandboxes.options(given))
+            bridge = kept[key] = codex_bridge.build_bridge(kept[candidate], work_item_id=item, **sandboxes.bridge_options(given))
         return bridge_parts(bridge)
     if name == "bridge_bound":
         return codex_bridge.check_bound(kept[args[0]])

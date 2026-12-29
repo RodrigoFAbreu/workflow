@@ -138,7 +138,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: as before
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -164,7 +164,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
    {"at": "<TIME>", "event": "regeneration_checked", "job_id": "<JOB>", "seq": 14, "v": 1}
    {"at": "<TIME>", "event": "regeneration_started", "job_id": "<JOB>", "seq": 15, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json

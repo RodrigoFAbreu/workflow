@@ -635,7 +635,11 @@ fn inner_controller(mode: &str) -> ExitCode {
     let mut seen = Seen {
         on_state: Some(Box::new(|spawn, state, _| {
             if state == "DRAINING" {
-                let environ = fs::read(format!("/proc/{}/environ", job.id("left"))).unwrap();
+                let mut environ = Vec::new();
+                until(|| {
+                    environ = fs::read(format!("/proc/{}/environ", job.id("left"))).unwrap();
+                    !environ.is_empty()
+                });
                 fs::write("environ", environ).unwrap();
                 fs::write("inner", format!("{}\n{}\n", spawn.tag, spawn.anchor.pid)).unwrap();
                 if mode == "die" {

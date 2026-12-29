@@ -1,10 +1,11 @@
 //! A clone that a worker could write, read without the settings that it holds.
 //!
 //! A [`View`] is a Git directory of the Controller's own beside the clone. It has settings of its own and
-//! links to the objects, the index and the `info` folder of the clone, which are data. So a filter, a hook
+//! links to the objects, the index and the `info` folder of the clone, which are data; or only to the objects,
+//! with an index of its own ([`View::with_own_index`]). So a filter, a hook
 //! or a remote that the clone's settings define is none here, whatever its name is.
 
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::io;
 use std::os::unix::fs::{symlink, DirBuilderExt};
@@ -15,7 +16,7 @@ use workflow_core::git::{GitError, GitOutput};
 use workflow_core::pyfmt::os::oserror;
 
 use super::{
-    config_probe, is_full_id, nul_fields, probe, refused, single_line, string, Mode, Res, Runner,
+    config_probe, is_object_id, nul_fields, refused, single_line, string, text, unseen, Res, Runner,
 };
 
 /// The settings that `git clone` makes from what the file system can do. They have a say in what counts as
@@ -40,6 +41,11 @@ impl Basis {
         }
     }
 
+    /// The commit of `HEAD`; `None` when there is none.
+    pub fn head(&self) -> Option<&str> {
+        self.head.as_deref()
+    }
+
     /// Reads it from the clone. Neither command starts a program or opens an object. `config` are `-c`
     /// options ahead of the second one.
     pub fn read(clone: &Path, config: &[&str], runner: Option<&Runner>) -> Res<Self> {
@@ -58,10 +64,11 @@ impl Basis {
         });
         let core = core.collect();
         let args = [config, &["rev-parse", "-q", "--verify", "HEAD"]].concat();
-        let head = probe(clone, &args, runner, Mode::Quiet)?;
-        let head = head.map(|head| single_line(&head, "git rev-parse HEAD"));
+        let args: Vec<&OsStr> = args.iter().map(OsStr::new).collect();
+        let (status, head) = unseen::read(clone, &args, runner, 1)?;
+        let head = (status == 0).then(|| single_line(&text(&head), "git rev-parse HEAD"));
         let head = head.transpose()?;
-        if let Some(head) = head.as_deref().filter(|head| !is_full_id(head)) {
+        if let Some(head) = head.as_deref().filter(|head| !is_object_id(head)) {
             let message = format!("HEAD of the clone is {head}, not a full commit id");
             return Err(refused(message, &[("commit", string(head))]));
         }
@@ -76,7 +83,7 @@ impl Basis {
         };
         let core = self.core.iter().map(|line| format!("\t{line}\n"));
         let core: String = core.collect();
-        format!("[core]\n\trepositoryFormatVersion = {version}\n\tbare = false\n{core}{format}")
+        format!("[core]\n\trepositoryFormatVersion = {version}\n\tbare = false\n\tuntrackedCache = false\n{core}{format}")
     }
 }
 
@@ -87,18 +94,37 @@ impl View {
     /// Makes it at `folder`, which lies where no worker writes. One that an earlier Controller left there is
     /// removed.
     pub fn new(folder: &Path, clone: &Path, basis: &Basis) -> Result<Self, WorkflowError> {
-        let made = View::make(folder, clone, basis);
+        View::with(folder, clone, basis, &["objects", "index", "info"])
+    }
+
+    /// The same without the index and the `info` folder of the clone. The first `git read-tree` makes an
+    /// index.
+    pub fn with_own_index(
+        folder: &Path,
+        clone: &Path,
+        basis: &Basis,
+    ) -> Result<Self, WorkflowError> {
+        View::with(folder, clone, basis, &["objects"])
+    }
+
+    fn with(
+        folder: &Path,
+        clone: &Path,
+        basis: &Basis,
+        linked: &[&str],
+    ) -> Result<Self, WorkflowError> {
+        let made = View::make(folder, clone, basis, linked);
         made.map_err(|error| oserror(&error, Some(folder), None))
     }
 
-    fn make(folder: &Path, clone: &Path, basis: &Basis) -> io::Result<Self> {
+    fn make(folder: &Path, clone: &Path, basis: &Basis, linked: &[&str]) -> io::Result<Self> {
         let folder = std::path::absolute(folder)?;
         remove(&folder)?;
         fs::DirBuilder::new().mode(0o700).create(&folder)?;
         let view = View(folder);
         let (folder, git) = (&view.0, std::path::absolute(clone)?.join(".git"));
         fs::create_dir(folder.join("refs"))?;
-        for data in ["objects", "index", "info"] {
+        for data in linked {
             symlink(git.join(data), folder.join(data))?;
         }
         let head = match &basis.head {
@@ -133,7 +159,7 @@ impl Drop for View {
     }
 }
 
-fn remove(folder: &Path) -> io::Result<()> {
+pub(super) fn remove(folder: &Path) -> io::Result<()> {
     match fs::remove_dir_all(folder) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
         _ => Ok(()),

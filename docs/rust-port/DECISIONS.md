@@ -353,6 +353,7 @@ in the daily run, instead of in the push. No required check changes its name.
   - Since 2026-12-24: v1.23.3, a hotfix that the owner approved and that is also ported; commit `fea77c8999e609c20032ca51ac98b66f1f2a3dc3`, wheel sha256 `b00806a9c28838c9732a4b57741c1c4ac4d372ce2435b1a932ecedf832dd529c`. Its wheel holds the commit's `src/workflow_manager` file by file.
   - Then v1.23.4, the next hotfix, also ported. Its digests are in `rust/parity/components/manager/oracle.json` and its commit in `rust/coverage/manager/manager_ledger.py`.
 - Controller: v1.35.1, commit `aec88d3d37630575edfa839e96d5b883fdcaa4df`, wheel sha256 `405ab3624287d9da8e8521d20a24b42f5249b913281ca46f5a1f623b7bc4bde5`. Since v1.35.0 it can run the native `workflow` executable, which the cutover needs. v1.35.1 changes only `controller/notify.py` in the package. From here on only severe hotfixes move it, as in D-019.
+  - Since 2026-12-28: v1.35.3, a release of repairs that is also ported; commit `ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c`, wheel sha256 `c39f10664b65418bb047d2ad27f73bbcd46ac50f0a7798afcf970c216a0678b2`.
 - The commit and the digest are the pin, because a tag or a release asset can be replaced.
 - Interpreter: CPython 3.14.10 for both.
 
@@ -393,6 +394,9 @@ in the daily run, instead of in the push. No required check changes its name.
   - Manager, the Python tests' own tools, and the names and runs of tests, 16 tests: `TestTestsStayHermetic` and `TestTheDescriptorProbe` (`test_discovery.py`), `TestClosedDefectCensus` (`test_workflow_2_6_0_hardening_disposable_repo.py`).
   - Manager, `package build`, which is not ported (D-035), 19 tests: `TestDeterministicBuild`, `TestPackageCommand` and `TestSha256Sums` (`test_release_source.py`).
   - Controller, 2 tests: `CodexHomeIsolationTest` (`test_usage.py`). It guards the environment of the Python test suite.
+- On 2026-12-28 the owner exempted four more classes (19 tests), under the same two conditions:
+  - Workflow, 15 tests: `TestGoverningVersionSweepEarlyCommandConformance` and `TestDeclarationCoverageEarlyCommandConformance` (`workflow_integration_test.py`). They check the text of the commands and of `PLAN_REVIEW_WORKFLOW.md`; the cutover requirement below keeps these checks.
+  - Manager, 2 tests, and Controller, 2 tests: `SourceTest` (`test_programs.py` of each). It checks the imports and the syntax of a Python file, which the port does not have.
 - An exemption can be reversed.
 - Cutover requirement: the exemption covers the Rust port, not the wording these classes check. The Python tests may be deleted only when something else makes these checks on the command and document texts:
   - All of the 24 text classes of the first part and the 14 of the second part, listed below.

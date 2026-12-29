@@ -5,7 +5,7 @@ changed home/.config/workflow-controller/settings.json 644
 made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -62,7 +62,7 @@ exit 10
 made rt/jobs/<ID 4>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -138,7 +138,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "0546d6ebd65b8a62"}
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -179,7 +179,7 @@ made rt/jobs/<ID 2>/functional-evidence-flow-1.json 644
    head: "<HEAD>"
    log_digest: "d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa"
    ran_at: "<NOW>"
-   reporter: "workflow-controller 1.35.1"
+   reporter: "workflow-controller 1.35.3"
    run_ref: "controller:<ID 2>"
    status: "failed"
    summary: {"checklist_blob": "73d2c1291b64324fe5ccef3abb1fda4c9ea5486f", "reason": "environment", "text": "failed of flow-1"}
@@ -188,7 +188,7 @@ made rt/jobs/<ID 2>/functional-evidence-flow-2.json 644
    head: "<HEAD>"
    log_digest: "3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2"
    ran_at: "<NOW>"
-   reporter: "workflow-controller 1.35.1"
+   reporter: "workflow-controller 1.35.3"
    run_ref: "controller:<ID 2>"
    status: "failed"
    summary: {"checklist_blob": "73d2c1291b64324fe5ccef3abb1fda4c9ea5486f", "reason": "environment", "text": "failed of flow-2"}
@@ -197,7 +197,7 @@ made rt/jobs/<ID 2>/functional-evidence-flow-3.json 644
    head: "<HEAD>"
    log_digest: "18f184f27c608304b28e7afdfe8fad9756cbf2dd52c8999074b4e0353ee05515"
    ran_at: "<NOW>"
-   reporter: "workflow-controller 1.35.1"
+   reporter: "workflow-controller 1.35.3"
    run_ref: "controller:<ID 2>"
    status: "failed"
    summary: {"checklist_blob": "73d2c1291b64324fe5ccef3abb1fda4c9ea5486f", "reason": "environment", "text": "failed of flow-3"}
@@ -246,9 +246,9 @@ flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
-flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-1.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"73d2c1291b64324fe5ccef3abb1fda4c9ea5486f\",\n    \"reason\": \"environment\",\n    \"text\": \"failed of flow-1\"\n  }\n}"}
-flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-2.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"73d2c1291b64324fe5ccef3abb1fda4c9ea5486f\",\n    \"reason\": \"environment\",\n    \"text\": \"failed of flow-2\"\n  }\n}"}
-flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-3.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-3\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"18f184f27c608304b28e7afdfe8fad9756cbf2dd52c8999074b4e0353ee05515\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"73d2c1291b64324fe5ccef3abb1fda4c9ea5486f\",\n    \"reason\": \"environment\",\n    \"text\": \"failed of flow-3\"\n  }\n}"}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-1.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.3\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"73d2c1291b64324fe5ccef3abb1fda4c9ea5486f\",\n    \"reason\": \"environment\",\n    \"text\": \"failed of flow-1\"\n  }\n}"}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-2.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.3\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"73d2c1291b64324fe5ccef3abb1fda4c9ea5486f\",\n    \"reason\": \"environment\",\n    \"text\": \"failed of flow-2\"\n  }\n}"}
+flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<ID 2>/functional-evidence-flow-3.json", "--run-ref", "controller:<ID 2>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-3\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"18f184f27c608304b28e7afdfe8fad9756cbf2dd52c8999074b4e0353ee05515\",\n  \"ran_at\": \"<NOW>\",\n  \"reporter\": \"workflow-controller 1.35.3\",\n  \"run_ref\": \"controller:<ID 2>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"73d2c1291b64324fe5ccef3abb1fda4c9ea5486f\",\n    \"reason\": \"environment\",\n    \"text\": \"failed of flow-3\"\n  }\n}"}
 hub POST /api/v1/events HTTP/1.1 with the key: lane_blocked
 hub POST /api/v1/events HTTP/1.1 with the key: run_finished
 hub 2 requests, 2 different keys of them
@@ -260,7 +260,7 @@ changed home/.config/workflow-controller/settings.json 644
 made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -335,7 +335,7 @@ changed home/.config/workflow-controller/settings.json 644
 made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -410,7 +410,7 @@ changed home/.config/workflow-controller/settings.json 644
 made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
-   controller_source_commit: "aec88d3d37630575edfa839e96d5b883fdcaa4df"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>

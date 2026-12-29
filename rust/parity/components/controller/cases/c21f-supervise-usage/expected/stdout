@@ -5674,7 +5674,7 @@
       +    }
    600 usage.lock
 == jobscan.supervise: a drain that took too long
-#json {"log":[["waits",3,{"__float__":"1000.1099999999999"}],["release",10,4194500],["waits",22,{"__float__":"1003.4600000000003"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"OwnedWorkDetachedError","message":"worker pid 4194400 exited, but 1 owned process(es) are still running after 3 s: 4194401 (make all) -- job job-1 stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it","evidence":{"job_id":"job-1","drain_detached_at":"2027-01-15T08:00:03Z","remaining":[{"pid":4194401,"start_ticks":300,"source":"group","cmdline":"make all"}]}}}
+#json {"log":[["waits",3,{"__float__":"1000.1099999999999"}],["release",10,4194500],["waits",22,{"__float__":"1003.4600000000003"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"OwnedWorkDetachedError","message":"worker pid 4194400 exited, but 1 owned process(es) are still running after 3 s: 4194401 (make all) -- job job-1 stays held (LAUNCHED, DRAINING); either run `workflow-controller resume <ROOT>/repo` to re-attach and keep draining, or end them, then run it","evidence":{"job_id":"job-1","drain_detached_at":"2027-01-15T08:00:03Z","remaining":[{"pid":4194401,"start_ticks":300,"source":"tag","cmdline":"make all"}]}}}
    644 jobs/job-1/events.jsonl
       @@ -2,0 +3,3 @@
       +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 1206, "event": "worker_ending", "job_id": "job-1", "owned_processes": 1, "seq": 3, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
@@ -5699,7 +5699,7 @@
       +      {
       +        "cmdline": "make all",
       +        "pid": 4194401,
-      +        "source": "group",
+      +        "source": "tag",
       +        "start_ticks": 300
       +      }
       +    ],

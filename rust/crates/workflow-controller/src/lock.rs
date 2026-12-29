@@ -14,7 +14,7 @@
 use std::fs::{File, OpenOptions, TryLockError};
 use std::io::{self, Read};
 use std::os::fd::{AsRawFd, RawFd};
-use std::os::unix::fs::OpenOptionsExt;
+use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 
 use workflow_core::errors::WorkflowError;
@@ -131,30 +131,62 @@ impl LifecycleLock {
 ///
 /// Only contention is `LifecycleWorkerActiveError` (exit 45). Any other failure of the open or the
 /// `flock` is `LifecycleLockError`, with the operation and the errno's name.
+///
+/// The lock counts only when the directory that was locked is still the one at the path. One that is
+/// replaced between the open and the lock is opened and locked again, at most [`ACQUIRE_ATTEMPTS`] times.
 pub fn acquire_lifecycle_lock(target_root: &Path) -> Result<LifecycleLock, Raised> {
-    lock_git_dir(resolve_git_dir(target_root)?, File::try_lock)
+    acquire_with(target_root, File::try_lock)
+}
+
+const ACQUIRE_ATTEMPTS: u32 = 5;
+
+fn acquire_with(
+    target_root: &Path,
+    flock: impl Fn(&File) -> Result<(), TryLockError>,
+) -> Result<LifecycleLock, Raised> {
+    let mut path = PathBuf::new();
+    for _ in 0..ACQUIRE_ATTEMPTS {
+        let held = lock_git_dir(resolve_git_dir(target_root)?, &flock)?;
+        let there =
+            std::fs::metadata(&held.path).map_err(|e| lock_failed(&held.path, "stat", &e))?;
+        let locked = held.file.as_ref().map(File::metadata).transpose();
+        let locked = locked.map_err(|e| lock_failed(&held.path, "stat", &e))?;
+        if locked.is_some_and(|locked| (locked.dev(), locked.ino()) == (there.dev(), there.ino())) {
+            return Ok(held);
+        }
+        path.clone_from(&held.path);
+    }
+    let shown = path_text(&path);
+    let message = format!(
+        "the lifecycle lock on {shown} could not be taken: the directory was replaced \
+         {ACQUIRE_ATTEMPTS} times while it was being locked"
+    );
+    Err(lock_error(message, shown, "stat", "None".to_owned()).into())
+}
+
+/// `operation` failed on the git directory at `path`.
+fn lock_failed(path: &Path, operation: &str, e: &io::Error) -> ControllerError {
+    let (shown, name) = (path_text(path), errno_of(e));
+    let reason = e.raw_os_error().map_or("None".to_owned(), strerror);
+    let message = format!(
+        "the lifecycle lock on {shown} could not be taken: {operation} failed with {name} ({reason})"
+    );
+    lock_error(message, shown, operation, name)
+}
+
+fn lock_error(message: String, path: String, operation: &str, errno: String) -> ControllerError {
+    ControllerError::new(ErrorKind::LifecycleLockError, message).with_evidence(evidence(vec![
+        ("lock_path", text(path)),
+        ("operation", text(operation)),
+        ("errno", text(errno)),
+    ]))
 }
 
 fn lock_git_dir(
     path: PathBuf,
     flock: impl Fn(&File) -> Result<(), TryLockError>,
 ) -> Result<LifecycleLock, Raised> {
-    let failed = |operation: &str, e: &io::Error| {
-        let (shown, name) = (path_text(&path), errno_of(e));
-        let reason = e.raw_os_error().map_or("None".to_owned(), strerror);
-        ControllerError::new(
-            ErrorKind::LifecycleLockError,
-            format!(
-                "the lifecycle lock on {shown} could not be taken: {operation} failed with {name} \
-                 ({reason})"
-            ),
-        )
-        .with_evidence(evidence(vec![
-            ("lock_path", text(shown)),
-            ("operation", text(operation)),
-            ("errno", text(name)),
-        ]))
-    };
+    let failed = |operation, e: &io::Error| lock_failed(&path, operation, e);
     let file = open_read_only(&path, true).map_err(|e| failed("open", &e))?;
     loop {
         match flock(&file) {
@@ -574,6 +606,62 @@ mod tests {
         }
         // Nothing was held.
         drop(lock_git_dir(dir.0.clone(), File::try_lock).unwrap());
+    }
+
+    /// Another directory takes the place of the one that was opened, as often as `flock` does it.
+    #[test]
+    fn a_lock_on_a_directory_that_was_replaced_does_not_count() {
+        let dir = Scratch::new("c45-replaced");
+        let git_dir = dir.0.join(".git");
+        let made = std::process::Command::new("git")
+            .args(["init", "-q"])
+            .arg(&dir.0)
+            .status();
+        assert!(made.unwrap().success());
+        let calls = std::cell::Cell::new(0);
+        let replace = |times: u32| {
+            calls.set(0);
+            let (calls, dir, git_dir) = (&calls, &dir, &git_dir);
+            move |file: &File| {
+                calls.set(calls.get() + 1);
+                if calls.get() <= times {
+                    let copy = dir.0.join("copy");
+                    let mut command = std::process::Command::new("cp");
+                    assert!(command
+                        .arg("-r")
+                        .args([git_dir, &copy])
+                        .status()
+                        .unwrap()
+                        .success());
+                    std::fs::remove_dir_all(git_dir).unwrap();
+                    std::fs::rename(&copy, git_dir).unwrap();
+                }
+                file.try_lock()
+            }
+        };
+        let held = acquire_with(&dir.0, replace(2)).unwrap();
+        assert_eq!(calls.get(), 3);
+        let there = std::fs::metadata(&git_dir).unwrap().ino();
+        assert_eq!(held.file().unwrap().metadata().unwrap().ino(), there);
+        drop(held);
+        let Err(Raised::Refusal(error)) = acquire_with(&dir.0, replace(u32::MAX)) else {
+            panic!("no refusal");
+        };
+        assert_eq!(calls.get(), ACQUIRE_ATTEMPTS);
+        assert_eq!(error.kind, ErrorKind::LifecycleLockError);
+        let expected =
+            "could not be taken: the directory was replaced 5 times while it was being locked";
+        assert!(error.message.ends_with(expected), "{}", error.message);
+        assert_eq!(error.evidence[1], ("operation".to_owned(), text("stat")));
+        // It is gone when the lock is held.
+        let remove = |file: &File| {
+            std::fs::rename(&git_dir, dir.0.join("gone")).unwrap();
+            file.try_lock()
+        };
+        let Err(Raised::Refusal(error)) = acquire_with(&dir.0, remove) else {
+            panic!("no refusal");
+        };
+        assert_eq!(error.kind, ErrorKind::LifecycleLockError);
     }
 
     #[test]

@@ -1,6 +1,11 @@
+use workflow_core::errors::WorkflowError;
 use workflow_core::pyfmt::conv::PyInt;
 
-use crate::{job::Processes, value::Value, worker};
+use crate::{
+    job::{self, JobError, Processes},
+    value::Value,
+    worker,
+};
 
 use super::{as_str, get, Result};
 
@@ -57,8 +62,10 @@ pub fn controller_liveness(process: &Value, processes: &Processes) -> &'static s
 
 /// Judges the worker group when the record carries a worker.
 pub fn worker_liveness(record: &Value, processes: &Processes) -> Result<Option<&'static str>> {
-    match get(record, "worker_process") {
-        Value::None => Ok(None),
-        process => Ok(Some(processes.assess(process)?.verdict)),
-    }
+    let found = job::recorded_worker(record, processes).map_err(|error| match error {
+        JobError::Raised(error) => error,
+        // The look at a worker refuses nothing.
+        error => WorkflowError::builtin("RuntimeError", error.to_string()),
+    })?;
+    Ok(found.map(|found| found.verdict))
 }

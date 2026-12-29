@@ -30,7 +30,7 @@ ok ""
 == ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"carried_in\"; r[\"worker_process\"] = {\"pid\": 1}'"]
 ok ""
 == ["reconcile", "<ROOT>/s", {}]
-refused {"class": "LifecycleWorkerUnverifiableError", "code": "LIFECYCLE_WORKER_UNVERIFIABLE", "message": "job job1's Codex worker process cannot be judged from here: <GUIDANCE for malformed>", "evidence": {"job_id": "job1", "worker_liveness": {"verdict": "unverifiable", "row": "malformed", "reason": "the recorded worker_process carries no usable pid/pgid/start_ticks (pid=1, pgid=None, start_ticks=None)", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 1, "pgid": null, "start_ticks": null, "boot_id": null, "pid_namespace": null, "hostname": null, "machine_id": null}, "current": {"boot_id": "<MACHINE>", "pid_namespace": "<MACHINE>", "hostname": "<MACHINE>", "machine_id": "<MACHINE>"}}}}
+refused {"class": "LifecycleWorkerUnverifiableError", "code": "LIFECYCLE_WORKER_UNVERIFIABLE", "message": "job job1's Codex worker processes cannot be judged from here: <GUIDANCE for malformed>", "evidence": {"job_id": "job1", "worker_liveness": {"verdict": "unverifiable", "row": "malformed", "reason": "the recorded worker_process carries no usable pid/pgid/start_ticks (pid=1, pgid=None, start_ticks=None)", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 1, "pgid": null, "start_ticks": null, "boot_id": null, "pid_namespace": null, "hostname": null, "machine_id": null}, "current": {"boot_id": "<MACHINE>", "pid_namespace": "<MACHINE>", "hostname": "<MACHINE>", "machine_id": "<MACHINE>"}}}}
 == ["sh", ". ./lib.sh; brief s"]
 ok "HEAD start, 1 changed, files 40a1dc5a, refs heads/trunk , job carry tree , "
 ok ""

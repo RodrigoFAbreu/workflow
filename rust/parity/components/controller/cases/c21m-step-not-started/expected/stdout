@@ -323,126 +323,15 @@ work/log [CronCreate,CronDelete,RemoteTrigger]
 work/log tag <ROOT>:<JOB>
 work/log task {"type": "user", "message": {"role": "user", "content": "/milestone-implement wi-1"}}
 == another release with another script is installed before the last look
-refused WorkflowReleaseChangedError: <ROOT>/repo's managed Workflow scripts are not the ones this operation is bound to (scripts/workflow_protocol.py); protocol next-action was not run
+refused WorkflowReleaseChangedError: <ROOT>/repo's managed Workflow scripts are not the ones this operation is bound to (scripts/workflow_protocol.py); the step does not go on
    reason: "protocol_script_changed"
    operation: "next-action"
    changed_scripts: ["scripts/workflow_protocol.py"]
-gone jobs
-file 644 jobs/<JOB>.json
-   controller_generation: 5
-   controller_runtime: as before
-   controller_source_commit: null
-   controller_source_tree_digest: null
-   created_at: "<TIME>"
-   event_seq: 3
-   expected_transition: {"from": "PLANNING", "to_any_of": []}
-   handoff_pending: false
-   human_gate_pending: null
-   job_id: "<JOB>"
-   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
-   observed_phase_before: "PLANNING"
-   ownership_tag: "<JOB>"
-   pre_state: as before
-   protocol: as before
-   reconciliation_evidence: {"code": "WorkerNotStarted", "error": "WorkflowReleaseChangedError", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"], "operation": "next-action", "reason": "protocol_script_changed"}, "message": "<ROOT>/repo's managed Workflow scripts are not the ones this operation is bound to (scripts/workflow_protocol.py); protocol next-action was not run"}
-   schema_version: 1
-   selected_action: as before
-   status: "FAILED"
-   target_repo: "<ROOT>/repo"
-   target_workflow_version: "2.12.0"
-   transition_verified: false
-   updated_at: "<TIME>"
-   work_item_id: "wi-1"
-   worker_route: as before
-   worker_state: {"since": "<TIME>", "state": "STARTING"}
-   worker_streams: as before
-file 600 jobs/<JOB>/events.jsonl
-   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
-   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
-   {"at": "<TIME>", "error": "WorkflowReleaseChangedError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
-file 600 jobs/<JOB>/worker.stderr
-file 600 jobs/<JOB>/worker.stdout
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
-== a script changes after the last look: the worker runs, and the job fails
-the record
-   '<JOB>' 'FAILED' TransitionNotObservedError {}
-gone jobs
-file 644 jobs/<JOB>.json
-   controller_generation: 5
-   controller_runtime: as before
-   controller_source_commit: null
-   controller_source_tree_digest: null
-   created_at: "<TIME>"
-   ending_offset: 558
-   event_seq: <N>
-   expected_transition: {"from": "PLANNING", "to_any_of": []}
-   handoff_pending: false
-   human_gate_pending: null
-   job_id: "<JOB>"
-   lifecycle_lock: {"path": "<ROOT>/repo/.git"}
-   observed_phase_after: "PLANNING"
-   observed_phase_before: "PLANNING"
-   ownership_tag: "<JOB>"
-   pre_state: as before
-   protocol: as before
-   reconciliation_evidence: {"code": "TransitionNotObservedError", "expected_to_any_of": [], "observed_phase": "PLANNING", "reason": "workflow_release_changed", "worker_outcome": "SUCCESS", "workflow_error": {"code": "WORKFLOW_RELEASE_CHANGED", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"], "installed": "2.12.0", "recorded": "2.12.0", "reported": "2.12.0"}, "message": "<ROOT>/repo now reports Workflow 2.12.0 (installed 2.12.0), not Workflow 2.12.0, which the job was decided under; managed scripts changed: scripts/workflow_protocol.py; it is not reconciled under any other"}}
-   schema_version: 1
-   selected_action: as before
-   status: "FAILED"
-   target_repo: "<ROOT>/repo"
-   target_workflow_version: "2.12.0"
-   telemetry: as before
-   transition_verified: false
-   updated_at: "<TIME>"
-   usage_record: as before
-   work_item_id: "wi-1"
-   worker: as before
-   worker_anchor: as before
-   worker_outcome: "SUCCESS"
-   worker_process: as before
-   worker_route: as before
-   worker_state: {"excluded_processes": [], "owned_processes": [], "owned_processes_seen_count": 0, "scan": "verified", "since": "<TIME>", "state": "ENDED", "turns": 1, "waiting_on": {"command_lifecycles": [], "tasks": [], "wakeups": []}}
-   worker_streams: as before
-file 600 jobs/<JOB>/events.jsonl
-   {"at": "<TIME>", "command": "/milestone-implement wi-1", "event": "planned", "job_id": "<JOB>", "seq": <N>, "v": 1}
-   {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": <N>, "v": 1}
-   {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>", "pgid": <PID>, "pid": <PID>, "seq": <N>, "v": 1}
-   {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>", "outcome": "SUCCESS", "seq": <N>, "telemetry": {"cost_usd": 0.5, "duration_api_ms": null, "job_seconds": <TIME>, "results": 1, "tokens": null, "turns": 1, "worker_seconds": <TIME>}, "v": 1}
-   {"at": "<TIME>", "event": "failed", "job_id": "<JOB>", "observed_phase_after": "PLANNING", "seq": <N>, "transition_verified": false, "v": 1}
-file 600 jobs/<JOB>/worker.stderr
-file 600 jobs/<JOB>/worker.stdout
-   {"type":"system","subtype":"init","session_id":"s","cwd":"/","model":"claude-opus-5-5","tools":[]}
-   {"type":"assistant","session_id":"s","parent_tool_use_id":null,"timestamp":"2026-01-02T03:04:06.000Z","message":{"role":"assistant","content":[{"type":"text","text":"ok"}]}}
-   {"type":"result","subtype":"success","is_error":false,"session_id":"s","terminal_reason":"completed","stop_reason":"end_turn","result":"done","num_turns":1,"permission_denials":[],"total_cost_usd":0.5,"duration_ms":1,"usage":{"input_tokens":3,"output_tokens":4},"queued_turn_count":0}
-flow {"held": ["repo/.git"], "asked": "describe", "args": []}
-flow {"held": ["repo/.git"], "asked": "verify", "args": []}
-flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
-flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
-flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
-flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "describe", "args": []}
-work/log - claude in <ROOT>/repo
-work/log [-p]
-work/log [--input-format]
-work/log [stream-json]
-work/log [--output-format]
-work/log [stream-json]
-work/log [--verbose]
-work/log [--permission-mode]
-work/log [auto]
-work/log [--model]
-work/log [claude-opus-5-5]
-work/log [--effort]
-work/log [xhigh]
-work/log [--append-system-prompt]
-work/log [Workflow Controller worker lifecycle: as before
-work/log [--disallowedTools]
-work/log [CronCreate,CronDelete,RemoteTrigger]
-work/log tag <ROOT>:<JOB>
-work/log task {"type": "user", "message": {"role": "user", "content": "/milestone-implement wi-1"}}
-== a script changed before the last look
+== a script changes after the last look: no worker starts, and the job fails
 refused WorkflowReleaseChangedError: as before
    reason: "protocol_script_changed"
    operation: "next-action"
@@ -464,7 +353,7 @@ file 644 jobs/<JOB>.json
    ownership_tag: "<JOB>"
    pre_state: as before
    protocol: as before
-   reconciliation_evidence: {"code": "WorkerNotStarted", "error": "WorkflowReleaseChangedError", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"], "operation": "next-action", "reason": "protocol_script_changed"}, "message": "<ROOT>/repo's managed Workflow scripts are not the ones this operation is bound to (scripts/workflow_protocol.py); protocol next-action was not run"}
+   reconciliation_evidence: {"code": "WorkerNotStarted", "error": "WorkflowReleaseChangedError", "evidence": {"changed_scripts": ["scripts/workflow_protocol.py"], "operation": "next-action", "reason": "protocol_script_changed"}, "message": "<ROOT>/repo's managed Workflow scripts are not the ones this operation is bound to (scripts/workflow_protocol.py); the step does not go on"}
    schema_version: 1
    selected_action: as before
    status: "FAILED"
@@ -482,6 +371,16 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "error": "WorkflowReleaseChangedError", "event": "worker_not_started", "job_id": "<JOB>", "seq": 3, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
+flow {"held": ["repo/.git"], "asked": "describe", "args": []}
+flow {"held": ["repo/.git"], "asked": "verify", "args": []}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
+flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git", "rt/jobs/<JOB>/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+== a script changed before the last look
+refused WorkflowReleaseChangedError: as before
+   reason: "protocol_script_changed"
+   operation: "next-action"
+   changed_scripts: ["scripts/workflow_protocol.py"]
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}

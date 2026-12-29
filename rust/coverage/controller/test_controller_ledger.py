@@ -21,9 +21,9 @@ class Freshness(unittest.TestCase):
 
     def test_the_inventory_is_of_the_component_pin(self):
         pin = json.loads((ledger.ROOT / "rust/parity/components/controller/oracle.json").read_text("utf-8"))
-        self.assertEqual(pin["tag"], "v1.35.1", "a new reference needs a new COMMIT and --refresh")
+        self.assertEqual(pin["tag"], "v1.35.3", "a new reference needs a new COMMIT and --refresh")
         inventory = ledger.load_inventory()
-        self.assertEqual(len(inventory), 151)
+        self.assertEqual(len(inventory), 155)
         self.assertEqual(ledger.INVENTORY.read_text("utf-8"), ledger.inventory_text(inventory))
 
 

@@ -1,0 +1,8 @@
+# The probes of the sandboxes. Pinned by crates/workflow-controller/tests/sandbox_probe.rs and
+# codex_worker_sandbox.rs.
+[[defect]]
+id = "DIV-CONTROLLER-PROBE-COMMANDS"
+kind = "divergence"
+description = "D-009: the text of the commands of the sandbox probes is the port's own. The names of their lines, their order, what each line must say and the words of the judge are those of Python."
+link = "docs/rust-port/DECISIONS.md"
+cases = []

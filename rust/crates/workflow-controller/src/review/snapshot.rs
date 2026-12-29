@@ -92,7 +92,7 @@ pub fn snapshot_repository(
     let check = || interrupts.check().map_err(|_| ReviewError::Interrupted);
     let git = |args: &[&str]| -> Result<String> {
         check()?;
-        let quiet = ["--no-optional-locks", "-c", "core.fsmonitor=false"];
+        let quiet = ["--no-optional-locks", "-c", "core.fsmonitor="];
         let done = gitrepo::git(root, &[&quiet, args].concat(), None, gitrepo::Mode::Read);
         done.map_err(|error| match (check(), error) {
             // The Ctrl-C reached Git too.

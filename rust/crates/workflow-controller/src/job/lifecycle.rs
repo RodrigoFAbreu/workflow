@@ -7,19 +7,23 @@ use workflow_core::pyfmt::os::{path_text, py_join, read_text};
 use workflow_core::pyfmt::splitlines;
 
 use super::files::json_paths;
-use super::holds::{active_guidance, owned_work};
+use super::holds::{
+    active_guidance, is_followed, owned_guidance, owned_work, unverifiable_guidance,
+};
+use super::job_processes::{anchor_end, recorded_worker};
 use super::processes::Processes;
 use super::supervisor::supervisor_probe_in;
 use super::{
-    dict, follow_command, job_file_paths, read_job_record, resume_command, string, text_of,
-    JobError, Result, RUN_STATE_RUNNING, STATUS_LAUNCHED, SUPERVISOR_ATTACHED,
+    dict, follow_command, is_codex_owned_record, job_file_paths, read_job_record, repr,
+    resume_command, string, text_of, Result, RUN_STATE_RUNNING, STATUS_LAUNCHED,
+    SUPERVISOR_ATTACHED,
 };
 use crate::anchor::ANCHOR_ORPHAN_SECONDS;
 use crate::errors::{ControllerError, ErrorKind};
 use crate::lock::{self, LifecycleLock};
-use crate::runtime::{self, Raised};
+use crate::runtime::{self, plain_name, Raised};
 use crate::value::{loads, Value};
-use crate::worker::{self, LivenessAssessment, ACTIVE, INACTIVE};
+use crate::worker::{LivenessAssessment, ACTIVE, INACTIVE, NOT_LIVE, POSSIBLY_LIVE, UNVERIFIABLE};
 
 const OTHER_HOLDER_SENTENCE: &str = "Any holder those commands name that is not a recorded worker \
     is that job's recorded stdin anchor (worker_anchor), which holds the lock for the job's whole \
@@ -50,13 +54,15 @@ fn recorded_workers(
             continue;
         };
         let is_launched = record.get("status") == Some(&string(STATUS_LAUNCHED));
-        let Some(worker_process @ Value::Dict(_)) = record.get("worker_process") else {
+        let Some(Value::Dict(_)) = record.get("worker_process") else {
             continue;
         };
         if !is_launched || !is_of_target(&record, root) {
             continue;
         }
-        let assessment = processes.assess(worker_process).map_err(JobError::Raised)?;
+        let Some(assessment) = recorded_worker(&record, processes)? else {
+            continue;
+        };
         let job_id = &text_of(&record, "job_id")?;
         verdicts.push(dict(vec![
             (
@@ -65,14 +71,21 @@ fn recorded_workers(
             ),
             ("verdict", string(assessment.verdict)),
         ]));
-        parts.push(match assessment.verdict == ACTIVE {
-            true => active_guidance(job_id, &assessment, root, None)?,
-            false => format!(
-                "Job {job_id}'s recorded worker process group is not named: its liveness verdict \
-                 is {} ({}), so its number may name an unrelated process group here (for example \
-                 after a reboot).",
-                assessment.verdict, assessment.reason
-            ),
+        parts.push(match assessment.verdict {
+            ACTIVE => active_guidance(job_id, &assessment, root, None, is_followed(&record))?,
+            UNVERIFIABLE => unverifiable_guidance(job_id, &assessment, root)?,
+            _ => match owned_work(&record, processes)?.0 {
+                owned if owned.is_empty() => format!(
+                    "Job {job_id}'s recorded worker process group is not named: its liveness \
+                     verdict is {} ({}), so its number may name an unrelated process group here (for \
+                     example after a reboot).",
+                    assessment.verdict, assessment.reason
+                ),
+                owned => {
+                    let is_ended_by_resume = is_codex_owned_record(&record);
+                    owned_guidance(job_id, &owned, root, None, is_ended_by_resume, true)?
+                }
+            },
         });
         parts.extend(anchor_sentence(
             &record,
@@ -91,7 +104,7 @@ fn recorded_workers(
     Ok((parts.join(" "), Value::List(verdicts)))
 }
 
-/// What a recorded anchor does with the lock, unless it is seen to be gone.
+/// What a recorded anchor does with the lock, unless it has surely ended.
 fn anchor_sentence(
     record: &Value,
     assessment: &LivenessAssessment,
@@ -99,14 +112,19 @@ fn anchor_sentence(
     root: &Path,
     processes: &Processes,
 ) -> Result<Option<String>> {
-    let Some(anchor @ Value::Dict(_)) = record.get("worker_anchor") else {
+    let state = processes.anchor_state(record)?;
+    if state == NOT_LIVE {
         return Ok(None);
-    };
-    // Where `/proc` has the numbers of another namespace, nothing can be said of this one.
-    if processes.alive(anchor) == Some(false)
-        || !worker::proc_numbers_own_namespace(processes.root())
-    {
-        return Ok(None);
+    }
+    let anchor = record.get("worker_anchor").unwrap_or(&Value::None);
+    if state == POSSIBLY_LIVE {
+        return Ok(Some(format!(
+            "Job {}'s recorded stdin anchor (pid {}) cannot be verified from here and may hold the lock. {} \
+             Then run this again.",
+            text_of(record, "job_id")?,
+            repr(anchor.get("pid").unwrap_or(&Value::None))?,
+            anchor_end()
+        )));
     }
     let head = format!(
         "Job {}'s stdin anchor (pid {}) holds the lock",
@@ -125,6 +143,12 @@ fn anchor_sentence(
         None => false,
         Some(_) => !owned_work(record, processes)?.0.is_empty(),
     };
+    if assessment.verdict == UNVERIFIABLE {
+        return Ok(Some(format!(
+            "{head}, and no Controller is attached. {}",
+            anchor_end()
+        )));
+    }
     let resume = resume_command(root, None);
     Ok(Some(match assessment.verdict != INACTIVE || owns_work {
         true => format!(
@@ -151,11 +175,12 @@ fn waiting_run(
     let (_, holders) = lock::probe_git_dir(root, processes.locks())?;
     let own = Value::int(std::process::id().into());
     let read = |path: &Path| read_text(path).ok();
+    let is_plain = |id: &&Value| matches!(id, Value::Str(id) if plain_name(id));
     for path in paths {
         let Some(record @ Value::Dict(_)) = read(&path).and_then(|text| loads(&text).ok()) else {
             continue;
         };
-        let Some(Value::Str(run_id)) = record.get("run_id") else {
+        let Some(Value::Str(run_id)) = record.get("run_id").filter(is_plain) else {
             continue;
         };
         let is_running = record.get("state") == Some(&string(RUN_STATE_RUNNING));

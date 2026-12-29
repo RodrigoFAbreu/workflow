@@ -12,7 +12,8 @@ use workflow_core::pyfmt::os::{path_text, py_is_dir, py_join, read_bytes};
 use workflow_core::pyfmt::py_repr_str;
 
 use super::files::file_job_id;
-use super::holds::{active_guidance, owned_guidance, shown};
+use super::holds::{active_guidance, is_followed, owned_guidance, shown};
+use super::job_processes::{job_processes, let_it_finish, refused, JobFound, BY_HAND};
 use super::pending::{checked, Checked};
 use super::record::set;
 use super::resolution::required;
@@ -27,17 +28,15 @@ use super::{
     lock_lifecycle, manual_removal, name_kept_clone, new_job_id, newer_generation,
     newer_generation_clearing, owned_work, pending_jobs, persist, resume_command,
     settle_credentials, settle_worker_dir, string, strings, text, text_of, unreadable_clearing,
-    unverifiable_guidance, with_landing_evidence, JobEntry, JobError, Result, SCHEMA_VERSION,
-    STATUS_COMPLETED, STATUS_FAILED, TERMINAL_STATUSES,
+    with_landing_evidence, JobEntry, JobError, Result, SCHEMA_VERSION, STATUS_COMPLETED,
+    STATUS_FAILED, TERMINAL_STATUSES,
 };
 use crate::codex_review_role::{recover, RecoveryPath};
 use crate::codex_worker_sandbox::WorkerLayout;
 use crate::errors::{ControllerError, ErrorKind};
 use crate::runtime;
 use crate::value::{loads_bytes, LoadsBytesError, LoadsError, Value};
-use crate::worker::{
-    self, end_recorded_process, LivenessAssessment, ACTIVE, KILL_SETTLE, UNVERIFIABLE,
-};
+use crate::worker::{end_recorded_process, KILL_SETTLE, UNVERIFIABLE};
 
 /// The evidence of a job that its operator gave up.
 pub const OPERATOR_ABANDONED_CODE: &str = "OperatorAbandoned";
@@ -46,16 +45,6 @@ const JOB_ID_CONSTRAINT: &str =
     "JOB_ID must name a pending job file directly: the non-empty, bare stem (no '/', no NUL, not \
      '.' or '..') of a regular file <runtime>/jobs/<JOB_ID>.json -- not a symlink, and not under \
      jobs/abandoned/";
-
-/// Whether a file directly in a folder can have the name `<id>.json` and be the job `id`.
-fn is_bare_stem(id: &str) -> bool {
-    !id.is_empty() && !id.contains(['/', '\0']) && ![".", ".."].contains(&id)
-}
-
-/// Whether the record's own `job_id` is such a name.
-pub(super) fn names_job_file(record: &Value) -> bool {
-    matches!(record.get("job_id"), Some(Value::Str(id)) if is_bare_stem(id))
-}
 
 /// The job that is given up.
 struct Given<'a> {
@@ -142,7 +131,7 @@ impl Resuming<'_> {
             };
             Err(given.refusal(&because, vec![("pending_job_ids", open)]))
         };
-        if !is_bare_stem(id) {
+        if !runtime::plain_name(id) {
             return refused("it is not a bare job-file stem".to_owned());
         }
         let path = jobs.join(format!("{id}.json"));
@@ -188,103 +177,111 @@ impl Resuming<'_> {
         let Some(record) = read()? else {
             return Ok(());
         };
-        let root = self.on.root;
-        let is_codex = is_codex_owned_record(&record);
-        self.refuse_live_worker(given, &record, |assessment| {
-            let guidance = active_guidance(given.id, assessment, root, None)?;
-            Ok(if is_codex {
-                let resume = resume_command(root, None);
-                format!("{guidance} `{resume}` ends a Codex worker it finds.")
-            } else {
-                self.with_follow(&guidance)
-            })
-        })?;
-        let (owned, is_verifiable) = owned_work(&record, self.on.processes)?;
-        if !owned.is_empty() {
-            let then = abandon_command(given.id, root, false);
-            let guidance = owned_guidance(given.id, &owned, root, Some(&then), is_codex)?;
-            return Err(given.error(
-                ErrorKind::LifecycleWorkerActiveError,
-                &format!(", and no flag overrides it: {guidance}"),
-                vec![("owned_processes", shown(&owned))],
-            ));
-        }
-        if !is_verifiable && !given.acknowledge {
-            let because = format!(
-                " without --acknowledge-unverifiable-worker: job {}'s owned processes cannot be \
-                 verified from here (/proc could not be listed, or a same-uid process's stat could \
-                 not be read). If they are gone, state so with `{}`.",
-                given.id,
-                abandon_command(given.id, root, true)
-            );
-            let kind = ErrorKind::LifecycleWorkerUnverifiableError;
-            return Err(given.error(kind, &because, Vec::new()));
-        }
-        let Some(anchor @ Value::Dict(_)) = record.get("worker_anchor") else {
+        let found = self.look(&record)?;
+        self.refuse_abandon(given, &record, &found)?;
+        let anchor = record.get("worker_anchor").filter(|_| found.has_anchor());
+        let Some(anchor) = anchor else {
             return Ok(());
         };
         self.on.interrupts.check()?;
-        if !worker::proc_numbers_own_namespace(self.on.processes.root()) {
-            // It cannot be ended from here. The lifecycle lock, which it holds, tells whether it runs.
-            return Ok(());
-        }
         let has_ended = end_recorded_process(self.on.processes.root(), anchor, KILL_SETTLE);
         if has_ended.map_err(JobError::Raised)? {
             return Ok(());
         }
         let message = format!(
             "`resume --abandon {}` could not end job {}'s stdin anchor (pid {}), which holds the \
-             lifecycle lock -- nothing was abandoned",
+             lifecycle lock -- nothing was abandoned. {BY_HAND} this again",
             py_repr_str(given.id),
             given.id,
             text_of(anchor, "pid")?
         );
-        let evidence = vec![
-            ("job_id", string(given.id)),
-            ("worker_anchor", anchor.clone()),
-        ];
-        let error = ControllerError::new(ErrorKind::LifecycleWorkerActiveError, message);
-        Err(error.with_evidence(runtime::evidence(evidence)).into())
+        let evidence = ("worker_anchor", anchor.clone());
+        refused(
+            ErrorKind::LifecycleWorkerActiveError,
+            message,
+            given.id,
+            evidence,
+        )
     }
 
-    fn with_follow(&self, guidance: &str) -> String {
-        let follow = follow_command(self.on.runtime_root, self.on.root);
-        format!("{guidance} Follow it: `{follow}`")
+    fn look(&self, record: &Value) -> Result<JobFound> {
+        let processes = self.on.processes;
+        job_processes(record, &|record| owned_work(record, processes), processes)
     }
 
-    /// What is known of the recorded worker, when there is one. It is refused while it runs, and also
-    /// when nobody can tell, unless the operator takes the responsibility.
-    fn refuse_live_worker(
-        &self,
-        given: &Given,
-        record: &Value,
-        guidance: impl FnOnce(&LivenessAssessment) -> Result<String>,
-    ) -> Result<Option<LivenessAssessment>> {
-        let nothing = dict(Vec::new());
-        let process = match record.get("worker_process") {
-            None | Some(Value::None) => return Ok(None),
-            Some(process @ Value::Dict(_)) => process,
-            Some(_) => &nothing,
-        };
-        let assessment = self.on.processes.assess(process);
-        let assessment = assessment.map_err(JobError::Raised)?;
-        let (kind, because) = if assessment.verdict == ACTIVE {
-            let guidance = guidance(&assessment)?;
-            (
+    /// Refuses while something of the job runs, which no flag overrides, and, unless the operator takes the
+    /// responsibility, while something cannot be decided.
+    fn refuse_abandon(&self, given: &Given, record: &Value, found: &JobFound) -> Result<()> {
+        let (root, is_codex) = (self.on.root, is_codex_owned_record(record));
+        let has_root = py_is_dir(root);
+        let active = |because: String, evidence| {
+            let because = format!(", and no flag overrides it: {because}");
+            Err(given.error(
                 ErrorKind::LifecycleWorkerActiveError,
-                format!(", and no flag overrides it: {guidance}"),
-            )
-        } else if assessment.verdict == UNVERIFIABLE && !given.acknowledge {
-            let guidance = unverifiable_guidance(given.id, &assessment, self.on.root)?;
-            (
-                ErrorKind::LifecycleWorkerUnverifiableError,
-                format!(" without --acknowledge-unverifiable-worker: {guidance}"),
-            )
-        } else {
-            return Ok(Some(assessment));
+                &because,
+                vec![evidence],
+            ))
         };
-        let evidence = vec![("worker_liveness", assessment.to_dict())];
-        Err(given.error(kind, &because, evidence))
+        if let Some(led) = found.led() {
+            let evidence = ("worker_liveness", led.to_dict());
+            let is_followed = has_root && is_followed(record);
+            if is_followed && led.leader_runs() && !found.has_anchor() {
+                let (runtime_root, processes) = (self.on.runtime_root, self.on.processes);
+                let because = format!(
+                    "job {}'s worker (pid {}) runs, and its stdin anchor cannot be used. {}",
+                    given.id,
+                    text_of(&led.recorded, "pid")?,
+                    let_it_finish(record, root, runtime_root, processes, found.anchor)?
+                );
+                return active(because, evidence);
+            }
+            let because = if !has_root {
+                // `resume` refuses a record whose root is gone and ends nothing, so it is not named.
+                let then = abandon_command(given.id, root, false);
+                active_guidance(given.id, led, root, Some(&then), false)?
+            } else if is_codex {
+                let (guidance, resume) = (
+                    active_guidance(given.id, led, root, None, false)?,
+                    resume_command(root, None),
+                );
+                format!("{guidance} `{resume}` ends a Codex worker it finds.")
+            } else {
+                let guidance = active_guidance(given.id, led, root, None, is_followed)?;
+                let follow = follow_command(self.on.runtime_root, root);
+                format!("{guidance} Follow it: `{follow}`")
+            };
+            return active(because, evidence);
+        }
+        if !found.owned.is_empty() {
+            let has_ended = found
+                .worker
+                .as_ref()
+                .is_none_or(|it| it.verdict != UNVERIFIABLE);
+            let then = abandon_command(given.id, root, false);
+            let resume_ends = is_codex && has_root;
+            let guidance = owned_guidance(
+                given.id,
+                &found.owned,
+                root,
+                Some(&then),
+                resume_ends,
+                has_ended,
+            )?;
+            return active(guidance, ("owned_processes", shown(&found.owned)));
+        }
+        if !found.is_undecided || given.acknowledge {
+            return Ok(());
+        }
+        let because = format!(
+            " without --acknowledge-unverifiable-worker: {}",
+            found.guidance(record, root)?
+        );
+        let evidence = vec![("worker_liveness", found.liveness())];
+        Err(given.error(
+            ErrorKind::LifecycleWorkerUnverifiableError,
+            &because,
+            evidence,
+        ))
     }
 
     /// The file is read again here, under the lifecycle lock.
@@ -349,18 +346,13 @@ impl Resuming<'_> {
             return self.replace(given, &raw, event_seq(&record).map(Value::from));
         }
         self.refuse_foreign_or_final(given, &record)?;
-        if (is_review || is_functional) && !names_job_file(&record) {
-            let clearing = manual_removal(path);
-            let because = format!(
-                ": the `job_id` in {shown} names no job file -- once nothing of the job runs, {clearing}"
-            );
-            let evidence = vec![("clearing_command", string(clearing))];
-            return Err(given.refusal(&because, evidence));
-        }
+        // The file names the job, also where the record says something else.
+        let mut record = record;
+        set(&mut record, "job_id", string(given.id));
         if is_review {
-            self.end_review(record)
+            self.end_review(record, given.acknowledge)
         } else if is_functional {
-            self.end_functional(record)
+            self.end_functional(record, given.acknowledge)
         } else {
             self.mark_failed(given, record)
         }
@@ -394,15 +386,8 @@ impl Resuming<'_> {
         let (runtime_root, root) = (self.on.runtime_root, self.on.root);
         let status = record.get("status").cloned().unwrap_or(Value::None);
         let is_codex = is_codex_owned_record(&record);
-        let assessment = self.refuse_live_worker(given, &record, |assessment| {
-            if is_codex {
-                let then = abandon_command(given.id, root, false);
-                active_guidance(given.id, assessment, root, Some(&then))
-            } else {
-                let guidance = active_guidance(given.id, assessment, root, None)?;
-                Ok(self.with_follow(&guidance))
-            }
-        })?;
+        let found = self.look(&record)?;
+        self.refuse_abandon(given, &record, &found)?;
         if is_codex {
             settle_credentials(&record, runtime_root)?;
         }
@@ -453,10 +438,7 @@ impl Resuming<'_> {
         if is_carry || is_codex_worker_record(&record) {
             name_kept_clone(&mut record, runtime_root, None)?;
         }
-        if let Some(assessment) = assessment {
-            let mut liveness = assessment.to_dict();
-            let is_unverifiable = assessment.verdict == UNVERIFIABLE;
-            set(&mut liveness, "acknowledged", Value::Bool(is_unverifiable));
+        if let Some(liveness) = found.acknowledged() {
             set(&mut record, "worker_liveness", liveness);
         }
         let details = dict(vec![("abandoned_status", status)]);

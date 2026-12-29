@@ -51,13 +51,13 @@
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
    git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: b: c\nB:: d\n\n'
 == commit_trailers ["$root/repo", "HEAD"]
-#json {"A":"x","B":"y","C":"z","Workflow-Work-Item":"wi-1"}
+#json b'{"A":"x\xe2\x80\xa8Workflow-Work-Item: wi-1\xc2\x85B: y\\u000bC: z\\u001cD"}'
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
    git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nA: x\xe2\x80\xa8Workflow-Work-Item: wi-1\xc2\x85B: y\x0bC: z\x1cD\n\n'
 == commit_trailers ["$root/repo", "HEAD"]
 #json {"Workflow-Bundle-Generation-Record":"wi-1/2","Workflow-Work-Item":"wi-1"}
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
-   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\r\n\r\nWorkflow-Bundle-Generation-Record: wi-1/2\r\nWorkflow-Work-Item: wi-1\r\n\n'
 == commit_trailers ["$root/repo", "HEAD"]
 #json {}
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
@@ -83,8 +83,9 @@
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
    git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\n'
 == commit_trailers ["$root/repo", "HEAD"]
-#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 15: invalid continuation byte
+#json {"Name":"�"}
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nName: \xe9\n\n'
 == commit_trailers ["$root/repo", "HEAD"]
 #json {"Name":"é"}
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''

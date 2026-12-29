@@ -144,6 +144,5 @@ base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
 == forge.view_release [""]
-#json null
-   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
-   gh ["release", "view", "", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"'' is not a tag that gh can be given","evidence":{"tag":""}}
+   1 answers of gh not used

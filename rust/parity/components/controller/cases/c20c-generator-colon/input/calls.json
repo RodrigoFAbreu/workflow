@@ -1,0 +1,50 @@
+{
+ "files": [
+  {
+   "write": "stub.sh",
+   "text": "#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(git rev-parse --show-toplevel)\"\nprintf '%s\\n' \"$@\" > .ai-review/args\nif [ -f .ai-review/do.sh ]; then . .ai-review/do.sh; fi\n"
+  },
+  {
+   "write": "record.py",
+   "text": "import hashlib, json, pathlib, sys\nnames = sorted(p.name for p in pathlib.Path('scripts').iterdir() if p.is_file())\nmanaged = {f'scripts/{n}': {'sha256': hashlib.sha256(pathlib.Path('scripts', n).read_bytes()).hexdigest()} for n in names}\nmanaged['docs/x.md'] = {'sha256': 1}\nexec(sys.argv[1] if len(sys.argv) > 1 else '')\npathlib.Path('.workflow-manager/installation.json').write_text(json.dumps({'managed': managed}))\n"
+  },
+  {
+   "write": "new.sh",
+   "text": "set -e\ncd \"$(dirname \"$0\")\"\nchmod -R u+rwX repo 2>/dev/null || true; rm -rf repo real outside; mkdir repo outside; echo CANARY > outside/canary.txt; cd repo\ngit init -q -b main --template= .\nmkdir -p scripts src .workflow-manager .ai-review/wi-1/current .ai-review/wi-1/plan-inputs\ncp ../stub.sh scripts/prepare-ai-review.sh\nchmod 755 scripts/prepare-ai-review.sh\necho 'VALUE = 1' > scripts/workflow_x.py\necho .ai-review/ > .gitignore; echo a > src/a.txt; echo x > .ai-review/keep\npython3 ../record.py\ngit add -A; git commit -q -m base; git tag base\n"
+  }
+ ],
+ "calls": [
+  [
+   "sh",
+   "sh new.sh; mkdir -p a:b; rm -rf a:b/repo; mv repo a:b/repo"
+  ],
+  [
+   "run",
+   {
+    "root": "$root/a:b/repo",
+    "stage": "plan"
+   }
+  ],
+  [
+   "sh",
+   "cd a:b/repo; ls -A .ai-review; git status --porcelain"
+  ],
+  [
+   "run",
+   {
+    "root": "$root/a:b/repo",
+    "stage": "implementation"
+   }
+  ],
+  [
+   "sh",
+   "cd a:b/repo; ls -A .ai-review; git status --porcelain"
+  ]
+ ],
+ "given": {
+  "root": "$root/repo",
+  "stage": "post-fix",
+  "base": "base",
+  "work_item": "wi-1"
+ }
+}

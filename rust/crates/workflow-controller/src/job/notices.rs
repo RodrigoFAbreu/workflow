@@ -18,7 +18,6 @@ use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use workflow_core::pyfmt::conv::refuse_nul_path;
 use workflow_core::pyfmt::datetime::{fromisoformat, Parsed};
 use workflow_core::pyfmt::os::{
     py_is_dir, py_is_symlink, py_join, py_realpath, scandir_names, str_units,
@@ -35,9 +34,11 @@ use super::{dict, get, python_error, string, JobError, Result};
 use super::{STATUS_FINISHED, TERMINAL_STATUSES};
 use crate::decision::in_set;
 use crate::errors::ControllerError;
+use crate::evidence;
 use crate::gitrepo::common_dir;
 use crate::milestone_branch::{self, Gate, CLOSE_OUT_STATES};
 use crate::notify::{self, Notifier, Occurrence, NOTIFICATIONS_LOG};
+use crate::runtime::plain_name;
 use crate::target_state;
 use crate::value::{dumps_with, DumpOptions, Value};
 
@@ -116,11 +117,14 @@ struct Logs {
     contained: BTreeMap<OsString, Lines>,
 }
 
-/// The dicts of `runs/<run_id>/notifications.jsonl`; `None` without a log that can be read.
+/// The dicts of `runs/<run_id>/notifications.jsonl`; `None` without a log that can be read,
+/// and for an id that is a path.
 fn outcome_lines(runtime_root: &Path, run_id: &OsStr) -> Result<Lines> {
+    if !plain_name(run_id) {
+        return Ok(None);
+    }
     let folder = py_join(&py_join(runtime_root, Path::new("runs")), Path::new(run_id));
     let path = folder.join(NOTIFICATIONS_LOG);
-    refuse_nul_path(&path, Some("stat")).map_err(JobError::Raised)?;
     match fs::metadata(&path) {
         Ok(found) if found.len() <= LOG_LIMIT => {}
         _ => return Ok(None),
@@ -238,8 +242,18 @@ fn bootstrap_work_item(record: &Value) -> Result<Option<String>> {
     Ok(new.next().filter(|_| new.next().is_none()))
 }
 
-/// [`derive_job_event`], with the work item that a first plan created.
-fn job_events(record: &Value) -> Result<Vec<DerivedEvent>> {
+/// Whether `HEAD` records the milestone as complete; a state that cannot be read does not.
+fn is_completion_committed(root: &Path, work_item_id: &str) -> bool {
+    let entry = evidence::committed_work_item(root, work_item_id, "HEAD");
+    let entry = entry.ok().flatten();
+    let phase = entry.as_ref().and_then(|entry| entry.get("phase"));
+    matches!(phase, Some(Value::Str(phase)) if phase == "MILESTONE_COMPLETE")
+}
+
+/// [`derive_job_event`] with what the repository at `root` adds: the work item that a first plan created,
+/// and whether the completion of a milestone is committed. `milestone_accepted` waits for the commit, and
+/// `resume` sends it afterwards.
+fn job_events(record: &Value, root: &Path) -> Result<Vec<DerivedEvent>> {
     let finished =
         matches!(get(record, "status")?, Value::Str(status) if status == STATUS_FINISHED);
     let unnamed = finished && !get(record, "work_item_id")?.truthy();
@@ -248,13 +262,26 @@ fn job_events(record: &Value) -> Result<Vec<DerivedEvent>> {
     } else {
         None
     };
-    derive_job_event(record, created.as_deref())
+    let mut events = derive_job_event(record, created.as_deref())?;
+    events.retain(|event| {
+        event.event_type != "milestone_accepted" || is_completion_committed(root, &event.ident)
+    });
+    Ok(events)
 }
 
 /// The `run_id` of a record as a text; `None` when it has none.
 fn run_of(record: &Value) -> Result<Option<String>> {
     let run_id = get(record, "run_id")?;
     run_id.truthy().then(|| shown(run_id)).transpose()
+}
+
+/// The run whose log gets the outcomes of the notices of a record. Only a text names the folder of a
+/// run: any other id is `""`, which is the log of no run.
+fn log_of(record: &Value) -> Result<Option<String>> {
+    Ok(match get(record, "run_id")? {
+        Value::Str(run_id) => Some(run_id.clone()).filter(|id| !id.is_empty()),
+        other => other.truthy().then(String::new),
+    })
 }
 
 /// Tells the end of a job. `record` is the job's last record, as it was written: that of
@@ -265,10 +292,10 @@ pub fn notify_job_record(record: &Value, run_id: Option<&str>) {
         return;
     };
     let _ = (|| {
-        let events = job_events(record)?;
         let root = shown(get(record, "target_repo")?)?;
+        let events = job_events(record, Path::new(&root))?;
         let repository = notify::repository_name(Path::new(&root));
-        let named = run_of(record)?;
+        let named = log_of(record)?;
         let run_id = named.as_deref().or(run_id);
         send(&notifier, &events, &repository, run_id, false)
     })();
@@ -584,7 +611,7 @@ fn recover(
             continue;
         }
         let mut lost = Vec::new();
-        for event in job_events(record)? {
+        for event in job_events(record, root)? {
             if recoverable(
                 record,
                 notifier,
@@ -596,7 +623,7 @@ fn recover(
                 lost.push(event);
             }
         }
-        let run_id = run_of(record)?;
+        let run_id = log_of(record)?;
         send(notifier, &lost, &repository, run_id.as_deref(), true)?;
     }
     Ok(())

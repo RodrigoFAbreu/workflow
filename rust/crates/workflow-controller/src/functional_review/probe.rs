@@ -18,7 +18,7 @@ use super::shapes::cut;
 use super::{string, Refusal, RefusalKind, Result};
 use crate::decision::quote_str;
 use crate::runtime::{evidence, raw_text};
-use crate::sandbox_probe::{connections, delete, failure, rename, replace_link, FUNCTIONS};
+use crate::sandbox_probe::{connections, delete, rename, replace_link, FUNCTIONS};
 use crate::value::Value;
 use crate::workflow_contract::Completed;
 
@@ -342,7 +342,7 @@ pub fn judge_probe(output: &str) -> Vec<String> {
     for (name, want) in PROBE_EXPECTED {
         match seen.get(name) {
             None => failures.push(format!("{name}: no result line")),
-            Some(got) if *got != want => failures.push(failure(name, got, want)),
+            Some(got) if *got != want => failures.push(format!("{name}: {got}, expected {want}")),
             Some(_) => {}
         }
     }

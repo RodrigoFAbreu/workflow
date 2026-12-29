@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use workflow_core::pyfmt::os::{path_text, py_join};
+use workflow_core::pyfmt::os::{is_not_found, path_text, py_join, read_bytes};
 
 use super::functional_job::{
     ended_with, End, Job, FUNCTIONAL_FAILED_CODE, FUNCTIONAL_LIMIT_CODE,
@@ -16,10 +16,10 @@ use crate::anchor::OWNERSHIP_VAR;
 use crate::errors::ControllerError;
 use crate::functional_review::{
     self as fr, cut, environment_entries, Entry, HostRerun, RefusalKind, RefusedPattern,
-    RerunReport, Result, ReviewError, StopFacts, ENVIRONMENT_LIMITED, FINDINGS,
-    GATE_FLOWS_NOT_RUNNABLE, GATE_ISOLATION_BREACH, GATE_RECORDING_REFUSED, GATE_RESULTS_INVALID,
-    GATE_TESTED_BYTES_UNBOUND, OUTCOME_BREACH, OUTCOME_ERROR, OUTCOME_INVALID, OUTCOME_LIMIT,
-    OUTCOME_REFUSED, OUTCOME_STALE, OUTCOME_UNBOUND,
+    RerunReport, Result, ReviewError, StopFacts, ENVIRONMENT_LIMITED, GATE_FLOWS_NOT_RUNNABLE,
+    GATE_ISOLATION_BREACH, GATE_RECORDING_REFUSED, GATE_RESULTS_INVALID, GATE_TESTED_BYTES_UNBOUND,
+    OUTCOME_BREACH, OUTCOME_ERROR, OUTCOME_INVALID, OUTCOME_LIMIT, OUTCOME_REFUSED, OUTCOME_STALE,
+    OUTCOME_UNBOUND,
 };
 use crate::protocol::{self, FUNCTIONAL_EVIDENCE_KIND};
 use crate::protocol_decision::is_stale;
@@ -185,18 +185,19 @@ impl Job<'_> {
             let ending = Ending::new(STATUS_INCOMPLETE, fields, evidence);
             return Err(End::from(ending).into());
         }
+        // A tester that ended with an error has given no results, whatever it wrote before.
+        if outcome == "failed" {
+            let message = told(out, "detail").unwrap_or("the tester ended with an error");
+            let evidence = vec![
+                ("code", string(FUNCTIONAL_FAILED_CODE)),
+                ("message", string(message)),
+            ];
+            return Err(failed(common, evidence).into());
+        }
         let output_dir = out.output_dir.as_deref().unwrap_or(Path::new(""));
         let entries = match fr::validate_results(output_dir, self.flows) {
             Ok(entries) => entries,
             Err(ReviewError::Refused(refusal)) if refusal.kind == RefusalKind::ResultsInvalid => {
-                if outcome == "failed" {
-                    let message = told(out, "detail").unwrap_or(&refusal.message);
-                    let evidence = vec![
-                        ("code", string(FUNCTIONAL_FAILED_CODE)),
-                        ("message", string(message)),
-                    ];
-                    return Err(failed(common, evidence).into());
-                }
                 let mut detail = refusal.message;
                 if let Some(said) = told(out, "tester_message") {
                     detail += &format!("; the tester's final message: {said}");
@@ -293,8 +294,10 @@ impl Job<'_> {
         }
     }
 
-    /// Hands the results to the Workflow, when its state is still the one that the test began with, and
-    /// writes the findings where the Workflow wants them.
+    /// Hands the results to the Workflow, when its state is still the one that the test began with.
+    ///
+    /// The findings are written before: a failed flow that is recorded without them is a gate that nothing
+    /// opens, and a stop between the two would leave that. Findings alone are applied, then retested.
     fn record(
         &self,
         results: Results,
@@ -324,12 +327,26 @@ impl Job<'_> {
                 Err(error) => return Err(error.into()),
             }
         }
+        let mut fields = fields;
+        let findings = self.write_findings(&entries, run, digests)?;
+        if let Some(findings) = &findings {
+            set(&mut fields, "findings_path", string(&findings.path));
+        }
         let mut recorded: Vec<&str> = Vec::new();
         let mut phase_after = None;
         for entry in &entries {
             match self.hand_over(entry, run, digests)? {
                 Ok(phase) => phase_after = phase,
                 Err(detail) => {
+                    // The findings stay only when a defect was recorded.
+                    if let Some(findings) = &findings {
+                        if !findings.has_defect_of(&recorded) {
+                            findings.take_back(root)?;
+                            if let Value::Dict(items) = &mut fields {
+                                items.retain(|(key, _)| key != "findings_path");
+                            }
+                        }
+                    }
                     let fields = with(fields, vec![("recorded", strings(recorded.clone()))]);
                     let facts = StopFacts {
                         detail: &detail,
@@ -342,7 +359,7 @@ impl Job<'_> {
             }
             recorded.push(&entry.flow_id);
         }
-        let mut fields = with(
+        let fields = with(
             fields,
             vec![
                 ("recorded", strings(recorded)),
@@ -350,15 +367,6 @@ impl Job<'_> {
             ],
         );
         let verdict = fr::outcome_of(&entries);
-        if verdict == FINDINGS {
-            let text = fr::findings_text(&entries, self.flows, run)?.unwrap_or_default();
-            let options = self.options(digests);
-            let place = protocol::resolve_artifact(root, item, "functional_review", options)?;
-            if let Some(path) = place.path.filter(|path| !path.is_empty()) {
-                runtime::write_bytes(root, &path, text.as_bytes()).map_err(JobError::from)?;
-                set(&mut fields, "findings_path", string(path));
-            }
-        }
         if verdict == ENVIRONMENT_LIMITED {
             let limited = environment_entries(&entries);
             let names: Vec<&str> = limited.iter().map(|entry| entry.flow_id.as_str()).collect();
@@ -381,6 +389,40 @@ impl Job<'_> {
         ending.evidence = None;
         ending.recorded = Some(optional(phase_after.as_deref()));
         Ok(ending.into())
+    }
+
+    /// Writes what the failed flows with a defect say where the Workflow wants it. `None` when there is no
+    /// such flow, or no such place.
+    fn write_findings(
+        &self,
+        entries: &[Entry],
+        run: fr::Run<'_>,
+        digests: Option<&protocol::Digests>,
+    ) -> Result<Option<Findings>> {
+        let defects = fr::defect_entries(entries);
+        if defects.is_empty() {
+            return Ok(None);
+        }
+        let root = self.step.writer.repo.root.as_path();
+        let item = self.step.work_item.work_item_id.as_str();
+        let text = fr::findings_text(entries, self.flows, run)?.unwrap_or_default();
+        let options = self.options(digests);
+        let place = protocol::resolve_artifact(root, item, "functional_review", options)?;
+        let Some(path) = place.path.filter(|path| !path.is_empty()) else {
+            return Ok(None);
+        };
+        let file = py_join(root, Path::new(&path));
+        let earlier = match read_bytes(&file) {
+            Ok(earlier) => Some(earlier),
+            Err(failed) if is_not_found(&failed.err) => None,
+            Err(failed) => return Err(JobError::Raised(failed.exception(&file)).into()),
+        };
+        runtime::write_bytes(root, &path, text.as_bytes()).map_err(JobError::from)?;
+        Ok(Some(Findings {
+            path,
+            earlier,
+            defects: defects.iter().map(|entry| entry.flow_id.clone()).collect(),
+        }))
     }
 
     /// Hands the result of one flow to the Workflow. Gives the phase after it, or why it was refused.
@@ -420,6 +462,33 @@ impl Job<'_> {
             }
             Err(error) => return Err(error.into()),
         })
+    }
+}
+
+/// The findings file of a run.
+struct Findings {
+    /// Below the target.
+    path: String,
+    /// What the file had before.
+    earlier: Option<Vec<u8>>,
+    /// The flows that it is about.
+    defects: Vec<String>,
+}
+
+impl Findings {
+    fn has_defect_of(&self, recorded: &[&str]) -> bool {
+        self.defects
+            .iter()
+            .any(|flow| recorded.contains(&flow.as_str()))
+    }
+
+    /// Puts back what was there before.
+    fn take_back(&self, root: &Path) -> Result<()> {
+        let done = match &self.earlier {
+            None => runtime::remove_file(root, &self.path),
+            Some(earlier) => runtime::write_bytes(root, &self.path, earlier).map(drop),
+        };
+        Ok(done.map_err(JobError::from)?)
     }
 }
 

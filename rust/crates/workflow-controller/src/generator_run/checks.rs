@@ -55,9 +55,14 @@ fn is_on_surface(path: &str) -> bool {
 /// file, so the record alone would trust what a worker landed with it.
 pub fn check_landing(root: &Path, landed: Landed, interrupts: &Interrupts) -> Result<()> {
     let base = landed.base;
-    let Some(tip) = landed.head.filter(|tip| *tip != base) else {
-        return Ok(());
+    let Some(tip) = landed.head else {
+        let detail = "the head after the landing cannot be read".to_owned();
+        let range = vec![("base", text(base)), ("head", Value::None)];
+        return Err(GeneratorRefused::new(Cause::LandingTouched, detail, range).into());
     };
+    if tip == base {
+        return Ok(());
+    }
     let range = || vec![("base", text(base)), ("head", text(tip))];
     let refused = |detail: String| GeneratorRefused::new(Cause::LandingTouched, detail, range());
     let unreadable = |error: ControllerError| {
@@ -366,6 +371,22 @@ pub fn check_copy_sources(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_landing_whose_head_cannot_be_read_is_refused() {
+        let root = Path::new("/nowhere");
+        let base = "a".repeat(40);
+        let check = |head| {
+            let landed = Landed { base: &base, head };
+            check_landing(root, landed, &Interrupts::never())
+        };
+        assert!(check(Some(&base)).is_ok());
+        let Err(super::super::GeneratorError::Refused(refused)) = check(None) else {
+            panic!("no refusal");
+        };
+        assert_eq!(refused.cause, Cause::LandingTouched);
+        assert_eq!(refused.detail, "the head after the landing cannot be read");
+    }
 
     /// The parts of a path are looked at before, so only a change in between can move the file.
     #[test]

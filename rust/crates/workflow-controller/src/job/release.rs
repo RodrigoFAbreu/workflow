@@ -92,11 +92,20 @@ pub(super) fn changed_scripts<'a>(kept: &'a [(String, Value)], now: &'a Digests)
     keys.into_iter().filter(|key| !same(key)).collect()
 }
 
+/// The managed scripts of `root` that are not those of the `kept` map now, read without running any;
+/// none when they cannot be read.
+pub(super) fn changed_since(root: &Path, kept: &[(String, Value)]) -> Result<Vec<String>> {
+    let now = protocol::managed_digests(root)?;
+    let changed = now.iter().flat_map(|now| changed_scripts(kept, now));
+    Ok(changed.map(str::to_owned).collect())
+}
+
 /// `; managed scripts changed: a, b`, or nothing.
-pub(super) fn changed_text(changed: &[&str]) -> String {
+pub(super) fn changed_text<S: AsRef<str>>(changed: &[S]) -> String {
     if changed.is_empty() {
         return String::new();
     }
+    let changed: Vec<&str> = changed.iter().map(AsRef::as_ref).collect();
     let word = protocol::managed_word(changed.iter().copied());
     format!("; {word} changed: {}", changed.join(", "))
 }
@@ -116,25 +125,40 @@ fn identity_change(repo: &ManagedRepository, interrupts: &Interrupts) -> Result<
     };
     let root = path_text(&repo.root);
     let release = &admitted.release;
-    let now = match identity_now(&repo.root, interrupts)? {
-        Ok(now) => now,
-        Err(error) => {
-            return Ok(Some(Change {
-                what: format!(
-                    "{root}'s Workflow protocol script no longer answers ({}); this step was \
-                     admitted under Workflow {release}",
-                    error.message
-                ),
-                then: "restore the Workflow's scripts (the Workflow Manager's update or repair), \
-                       then re-run",
-                more: vec![("protocol_error", error_dict(&error))],
-            }))
-        }
-    };
     let kept = repo.script_digests.iter().flatten();
     let kept: Vec<_> = kept
         .map(|(key, digest)| (key.clone(), string(digest)))
         .collect();
+    let now = match identity_now(&repo.root, interrupts)? {
+        Ok(now) => now,
+        Err(error) => {
+            let changed = changed_since(&repo.root, &kept)?;
+            return Ok(Some(Change {
+                what: match changed.is_empty() {
+                    true => format!(
+                        "{root}'s Workflow protocol script no longer answers ({}); this step was \
+                         admitted under Workflow {release}",
+                        error.message
+                    ),
+                    false => format!(
+                        "{root}'s Workflow identity changed since this step was admitted under \
+                         Workflow {release}{} ({})",
+                        changed_text(&changed),
+                        error.message
+                    ),
+                },
+                then: "restore the Workflow's scripts (the Workflow Manager's update or repair), \
+                       then re-run",
+                more: vec![
+                    ("protocol_error", error_dict(&error)),
+                    (
+                        "changed_scripts",
+                        strings(changed.iter().map(String::as_str)),
+                    ),
+                ],
+            }));
+        }
+    };
     let changed = changed_scripts(&kept, &now.digests);
     if now.release == *release && changed.is_empty() {
         return Ok(None);

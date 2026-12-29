@@ -30,9 +30,9 @@ const TESTS: &[(&str, fn())] = tests![
     a_file_that_the_controller_inherited_goes_to_no_program,
 ];
 
-/// Built as the release v1.35.1 of this commit.
+/// Built as the release v1.35.3 of this commit.
 const RELEASE: &str = env!("CARGO_BIN_EXE_workflow-controller-parity-cli");
-const COMMIT: &str = "aec88d3d37630575edfa839e96d5b883fdcaa4df";
+const COMMIT: &str = "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c";
 
 /// Makes the files of a run of the parity cases in the folder `scene`.
 const BUILD: &str = r#"
@@ -48,7 +48,7 @@ commands.Scene(Path.cwd() / "scene", {}, json.loads(sys.argv[2]), None)
 const CHECKOUT: &str = r#"
 set -e
 mkdir -p clone/controller
-printf '[project]\nname = "workflow-controller"\nversion = "1.35.1"\n' > clone/pyproject.toml
+printf '[project]\nname = "workflow-controller"\nversion = "1.35.3"\n' > clone/pyproject.toml
 echo '{"schema_version": 1, "generation": 1}' > clone/controller/GENERATION.json
 echo '# one' > clone/controller/cli.py
 git init -q --template= clone
@@ -146,15 +146,15 @@ impl Scene {
 
     /// Every command says what the program was built from, and has its state below `state`.
     fn works(&self, program: &Path) {
-        let shown = format!("binary (release v1.35.1; built from {})", &COMMIT[..12]);
+        let shown = format!("binary (release v1.35.3; built from {})", &COMMIT[..12]);
         assert_eq!(
             self.told(program, &["--version"]),
-            format!("workflow-controller 1.35.1\nruntime: {shown}\n")
+            format!("workflow-controller 1.35.3\nruntime: {shown}\n")
         );
 
         let root = self.path("state/workflow-controller");
         let status = self.told(program, &["status"]);
-        let first = format!("controller: workflow-controller 1.35.1 -- {shown}");
+        let first = format!("controller: workflow-controller 1.35.3 -- {shown}");
         assert_eq!(status.lines().next(), Some(first.as_str()));
         let nothing = format!(
             "no Controller runtime state at {} (ladder row 4)",
@@ -200,7 +200,7 @@ impl Scene {
 
     fn is_the_build(&self, block: &Json, generation: &Json) {
         assert_eq!(block["runtime_kind"], "binary", "{block}");
-        assert_eq!(block["version"], "1.35.1");
+        assert_eq!(block["version"], "1.35.3");
         assert_eq!(block["source_commit"], COMMIT);
         assert_eq!(block["generation"], *generation);
     }

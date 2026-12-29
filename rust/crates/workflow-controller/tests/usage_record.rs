@@ -450,11 +450,12 @@ fn test_the_table_loads_from_a_copied_package_layout() {
     let request = br#"{"op":"usage_record.load","args":[]}"#;
     let dir = SystemTempRoot.make_dir("usage-record-").unwrap();
     let executable = dir.join("workflow-controller-parity-shim");
-    fs::copy(
-        env!("CARGO_BIN_EXE_workflow-controller-parity-shim"),
-        &executable,
-    )
-    .unwrap();
+    // Another process writes it, else a child of another test could still have it open.
+    let copied = Command::new("cp")
+        .arg(env!("CARGO_BIN_EXE_workflow-controller-parity-shim"))
+        .arg(&executable)
+        .status();
+    assert!(copied.unwrap().success());
     let mut child = Command::new(&executable)
         .current_dir(&dir)
         .stdin(Stdio::piped())

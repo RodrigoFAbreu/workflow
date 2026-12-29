@@ -69,9 +69,9 @@ ok ""
 == ["sh", "git -C m config hook.a.command \"$(printf 'one\\ntwo\\014three\\n\\nfour')\""]
 ok ""
 == ["managed_hooks", "<ROOT>/m"]
-ok ["hook.a.command one", "two", "three", "four"]
+ok ["hook.a.command one", "two\fthree", "four"]
 == ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
-refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository defines a config hook, which a landing would have to switch off event by event", "evidence": {"hooks": ["hook.a.command one", "two", "three", "four"], "cause": "managed_hooks_configured"}}
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository defines a config hook, which a landing would have to switch off event by event", "evidence": {"hooks": ["hook.a.command one", "two\fthree", "four"], "cause": "managed_hooks_configured"}}
 == ["sh", "ln -sfn m link; git -C m config --remove-section hook.a 2>/dev/null; true"]
 ok ""
 == ["check_managed", "<ROOT>/m", ["<ROOT>/m/.controller", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]

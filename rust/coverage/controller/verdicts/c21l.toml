@@ -326,6 +326,7 @@ verdict = "mirrored"
 reason = "launched and completed jobs that moved or did not move, and an edited script"
 evidence = [
     "rust/parity/components/controller/cases/c21l-judged",
+    "rust/crates/workflow-controller/tests/job_resume.rs",
 ]
 
 ["test_protocol_outcome.py::DriftedResumeTest"]
@@ -366,6 +367,8 @@ reason = "each answer about the worker, with and without the target"
 evidence = [
     "rust/parity/components/controller/cases/c21l-codex-processes",
     "rust/parity/components/controller/cases/c21l-codex-workers-abandon",
+    "rust/crates/workflow-controller/tests/job_resume.rs",
+    "rust/crates/workflow-controller/tests/job_processes.rs",
 ]
 
 ["test_job_codex_worker_resume.py::WindowsTest"]
@@ -460,6 +463,8 @@ evidence = [
     "rust/parity/components/controller/cases/c21h-stages-impl",
     "rust/parity/components/controller/cases/c21h-end-without-impl",
     "rust/parity/components/controller/cases/c33-carry-landed",
+    "rust/crates/workflow-controller/tests/job_codex_landing.rs",
+    "rust/crates/workflow-controller/tests/job_codex_carry.rs",
 ]
 
 ["test_review_same_provider.py::ClaudeRecoveryTest"]
@@ -481,6 +486,7 @@ evidence = [
     "rust/parity/components/controller/cases/c21d-recover-order",
     "rust/parity/components/controller/cases/c21d-recover-limit",
     "rust/parity/components/controller/cases/c21d-recover-crash",
+    "rust/crates/workflow-controller/tests/job_notices.rs",
 ]
 
 ["test_resume.py::ReconcileLaunchedTest"]

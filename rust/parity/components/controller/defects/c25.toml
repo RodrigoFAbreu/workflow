@@ -6,13 +6,6 @@ link = "docs/rust-port/DECISIONS.md"
 cases = ["c25-locale-unknown"]
 
 [[defect]]
-id = "DIV-CONTROLLER-CHILD-SIGNAL"
-kind = "divergence"
-description = "D-020: a Controller that is started with SIGCHLD ignored, as some services do. The port gives SIGCHLD its default action first, also for the programs that it starts."
-link = "docs/rust-port/DECISIONS.md"
-cases = []
-
-[[defect]]
 id = "DIV-CONTROLLER-COPY-PLACE"
 kind = "divergence"
 description = "D-032: a command that writes copies the program, about 20 MB, into the runtime root and goes on from there (DIV-CONTROLLER-SELF-COPY). So the runtime root needs a file system that runs programs, and room for one copy of each version. Where it is mounted `noexec`, where the user's limit on the size of files is lower or where the disk is full, the command is refused before a worker starts, with the reason. Python copies a few MB of source files and starts its interpreter from its own place, so it goes on in such a root. `--runtime-dir` names another place. No case records it, because a mount needs a namespace: the test `a_runtime_root_that_runs_no_programs_is_refused_by_name` in tests/cli_restart.rs shows the port's side for `noexec`. No test has a full disk or a limit between the two sizes."
@@ -36,7 +29,7 @@ cases = []
 [[defect]]
 id = "DIV-CONTROLLER-OTHER-PROCESS-NUMBERS"
 kind = "divergence"
-description = "D-009: a Controller in a PID namespace of its own that still has the `/proc` of another one. The process numbers of another namespace name nothing here, and the port signals the groups and children that it started itself. A process that the worker left outside its group is shown and not ended: when the time of a step is over, the job stays held with exit code 45. For one that a reviewer left, a warning is written. The job's anchor is not ended either: `resume` and `resume --abandon` are refused while it runs, and it ends itself 60 s after the last process of the job; where nobody reaps the ended anchor, it counts as running for `resume`, and `resume --abandon` gives the job up once the lock is free. Where the Controller was lost and nobody reaps the ended worker, its group still exists for the kernel and the anchor keeps the lock; `resume` and `resume --abandon` are refused. Once the worker is reaped, the anchor ends itself as above; where the anchor is ended by hand instead, `resume` stays refused and `resume --abandon` with `--acknowledge-unverifiable-worker` gives the job up. With the `/proc` of its own namespace, as in an ordinary container, nothing differs. No case records it, because it needs a namespace: tests/worker_children.rs and tests/review_run.rs show the port's side. No test waits the 60 s of the anchor: tests/anchor.rs shows with a shorter time that it ends itself."
+description = "D-009: a Controller in a PID namespace of its own that still has the `/proc` of another one. The process numbers of another namespace name nothing here, and the port signals the groups and children that it started itself. A process that the worker left outside its group is shown and not ended: when the time of a step is over, the job stays held with exit code 45. For one that a reviewer left, a warning is written. The job's anchor is not ended either: `resume` and `resume --abandon` are refused while it runs, and it ends itself 60 s after the last process of the job; where nobody reaps the ended anchor, it counts as running for `resume`, and `resume --abandon` with `--acknowledge-unverifiable-worker` gives the job up once the lock is free: without that option it is refused, because a command that judges a recorded job cannot tell there which processes are left. Where the Controller was lost and nobody reaps the ended worker, its group still exists for the kernel and the anchor keeps the lock; `resume` and `resume --abandon` are refused. Once the worker is reaped, the anchor ends itself as above; where the anchor is ended by hand instead, `resume` stays refused and `resume --abandon` with `--acknowledge-unverifiable-worker` gives the job up. With the `/proc` of its own namespace, as in an ordinary container, nothing differs. No case records it, because it needs a namespace: tests/worker_children.rs and tests/review_run.rs show the port's side. No test waits the 60 s of the anchor: tests/anchor.rs shows with a shorter time that it ends itself."
 link = "docs/rust-port/DECISIONS.md"
 cases = []
 

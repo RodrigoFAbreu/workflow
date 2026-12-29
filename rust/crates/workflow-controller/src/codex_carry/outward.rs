@@ -215,9 +215,16 @@ fn check(
     }
     let unwatched = steps.run(|| gitrepo::unwatched_paths(clone, quiet))?;
     if !unwatched.is_empty() {
+        let unwatched: Vec<String> = unwatched
+            .iter()
+            .map(|path| path.to_string_lossy().into_owned())
+            .collect();
         let first = head(&unwatched);
         let message = "the clone's index does not watch every tracked path";
-        let evidence = vec![("paths", strings(&first))];
+        let evidence = vec![
+            ("paths", strings(&first)),
+            ("count", Value::int(unwatched.len() as i64)),
+        ];
         return Err(refused(Cause::IndexChanged, message, evidence));
     }
     let digests = index(block, "in_digests")?;

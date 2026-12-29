@@ -1244,7 +1244,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "codex", "job_seconds": <TIME>, "model": "gpt-6.1-sol", "models": null, "problems": [{"kind": "no_stream", "path": null}], "results": 0, "role": "apply-implementation-review", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "workflow_version": "2.12.0"}
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -1268,7 +1268,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "commits": 2, "event": "codex_landed", "job_id": "<JOB>", "seq": 11, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 12, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 14, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 14, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json
@@ -1355,7 +1355,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: as before
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -1379,7 +1379,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "commits": 2, "event": "codex_landed", "job_id": "<JOB>", "seq": 11, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 12, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 14, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 14, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json
@@ -1466,7 +1466,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: as before
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -1490,7 +1490,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "commits": 2, "event": "codex_landed", "job_id": "<JOB>", "seq": 11, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 12, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 14, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 14, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json
@@ -1688,7 +1688,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: as before
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -1714,7 +1714,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
    {"at": "<TIME>", "event": "regeneration_checked", "job_id": "<JOB>", "seq": 14, "v": 1}
    {"at": "<TIME>", "event": "regeneration_started", "job_id": "<JOB>", "seq": 15, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json
@@ -1802,7 +1802,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: as before
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -1828,7 +1828,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
    {"at": "<TIME>", "event": "regeneration_checked", "job_id": "<JOB>", "seq": 14, "v": 1}
    {"at": "<TIME>", "event": "regeneration_started", "job_id": "<JOB>", "seq": 15, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json
@@ -1918,7 +1918,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: as before
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -1944,7 +1944,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
    {"at": "<TIME>", "event": "regeneration_checked", "job_id": "<JOB>", "seq": 14, "v": 1}
    {"at": "<TIME>", "event": "regeneration_started", "job_id": "<JOB>", "seq": 15, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json
@@ -2033,7 +2033,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: as before
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -2057,7 +2057,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "commits": 2, "event": "codex_landed", "job_id": "<JOB>", "seq": 11, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>", "seq": 12, "v": 1}
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 14, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 14, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json
@@ -2358,7 +2358,7 @@ file 644 jobs/<JOB>.json
    target_repo: "<ROOT>/repo"
    target_workflow_version: "2.12.0"
    telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "codex", "job_seconds": <TIME>, "model": "gpt-6.1-sol", "models": null, "problems": [{"kind": "no_stream", "path": null}], "results": 0, "role": "apply-implementation-review", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "workflow_version": "2.12.0"}
-   transition_verified: true
+   transition_verified: false
    updated_at: "<TIME>"
    usage_record: as before
    work_item_id: "wi-1"
@@ -2384,7 +2384,7 @@ file 600 jobs/<JOB>/events.jsonl
    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>", "seq": 13, "v": 1}
    {"at": "<TIME>", "event": "regeneration_checked", "job_id": "<JOB>", "seq": 14, "v": 1}
    {"at": "<TIME>", "event": "regeneration_started", "job_id": "<JOB>", "seq": 15, "v": 1}
-   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": true, "v": 1}
+   {"at": "<TIME>", "event": "gate_blocked", "job_id": "<JOB>", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 16, "transition_verified": false, "v": 1}
 file 600 jobs/<JOB>/worker.stderr
 file 600 jobs/<JOB>/worker.stdout
 file 600 verified-codex-builds.json
@@ -2555,7 +2555,7 @@ home: sessions
 the generator saw:
 PYTHONDONTWRITEBYTECODE=1
 PYTHONNOUSERSITE=1
-PYTHONPATH=<ROOT>/tmp/<PRIVATE NAME>/pypath
+PYTHONPATH=<ROOT>/repo/scripts
 PYTHONPYCACHEPREFIX=<ROOT>/tmp/<PRIVATE NAME>/pycache
 PYTHONSAFEPATH=1
 == impl: what the generator gets of an environment that names programs to load
@@ -2677,6 +2677,6 @@ home: sessions
 the generator saw:
 PYTHONDONTWRITEBYTECODE=1
 PYTHONNOUSERSITE=1
-PYTHONPATH=<ROOT>/tmp/<PRIVATE NAME>/pypath
+PYTHONPATH=<ROOT>/repo/scripts
 PYTHONPYCACHEPREFIX=<ROOT>/tmp/<PRIVATE NAME>/pycache
 PYTHONSAFEPATH=1

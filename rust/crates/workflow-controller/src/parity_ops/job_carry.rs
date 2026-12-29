@@ -274,6 +274,7 @@ fn act(
             };
             let scan = |record: &Value| scan(stated, record);
             let processes = JobProcesses {
+                on: &job::Processes::system(),
                 scan: &scan,
                 guidance: &guidance,
             };

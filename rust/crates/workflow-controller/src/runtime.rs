@@ -168,6 +168,13 @@ fn token_hex_8() -> Result<String, WorkflowError> {
         .map_or_else(|| random_hex(8), Ok)
 }
 
+/// Whether an id from a record or a command line may name a file or a folder: one component of a path, and
+/// no way out of the folder that it is looked for in.
+pub fn plain_name(name: impl AsRef<OsStr>) -> bool {
+    let name = name.as_ref().as_bytes();
+    !["".as_bytes(), b".", b".."].contains(&name) && !name.iter().any(|b| matches!(b, b'/' | 0))
+}
+
 /// `secrets.token_hex(bytes)`.
 pub fn random_hex(bytes: usize) -> Result<String, WorkflowError> {
     let mut raw = vec![0u8; bytes];

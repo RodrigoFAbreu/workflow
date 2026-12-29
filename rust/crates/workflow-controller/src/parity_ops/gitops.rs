@@ -278,7 +278,6 @@ fn call(args: &Args) -> Result<Outcome, BadRequest> {
             runner,
         )),
         "diff_raw" => value(gitrepo::diff_raw(root, arg(1)?, arg(2)?, runner)),
-        "filter_disabling_config" => value(gitrepo::filter_disabling_config(root, runner)),
         "status_counts" => {
             let config = option(args, "config").map_or(Ok(Vec::new()), list)?;
             value(gitrepo::status_counts(root, &config, runner))

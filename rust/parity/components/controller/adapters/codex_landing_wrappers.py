@@ -49,7 +49,7 @@ def watched(landing, options, asked):
     def runner(ceiling, *, fetch=False):
         own = real(ceiling, fetch=fetch)
 
-        def run(argv):
+        def run(argv, **given):
             asked.append([str(ceiling), fetch, *argv])
             fault, command = {}, " ".join(argv)
             for entry in faults:
@@ -62,9 +62,9 @@ def watched(landing, options, asked):
             if fault.get("missing"):
                 raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), "git")
             if "exit" not in fault:
-                return own(argv)
+                return own(argv, **given)
             if fault.get("after"):
-                own(argv)
+                own(argv, **given)
                 scenes.shell(fault["after"])
             return subprocess.CompletedProcess(argv, fault["exit"], fault.get("stdout", "").encode(),
                                                fault.get("stderr", "").encode())

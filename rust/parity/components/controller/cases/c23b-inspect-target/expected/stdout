@@ -41,17 +41,11 @@ $ --json inspect repo
 exit 0
 == a script that changed
 $ inspect repo
-repository: <ROOT>/repo (Workflow 2.12.0, profile runtime)
-workflow mode: protocol (protocol 1.0, 1 managed scripts)
-lifecycle lock: free
-work item: wi-1 (type=None kind=None governing_workflow_version=2.2)
-phase: PLANNING
-plan_revision=None implementation_revision=None functional_review_round=None
-current_checkpoint_id=None last_completed_checkpoint_id=None registry_complete=None
-exit 0
+stderr error: the Workflow script scripts/workflow_protocol.py differs from the installation record (record <SCRIPT>, file 9b2ff9c030974d458d51621a4247ce8856c29d15027e4e72906541e76615cc47); nothing was run. If the file is the release's own, the record is wrong: `workflow-manager --release-version VERSION update TARGET` with the installed release writes it again, and refuses when a file was edited
+exit 20
 $ --json inspect repo
-{"repository": {"root": "<ROOT>/repo", "workflow_version": "2.12.0", "profile": "runtime", "workflow_mode": "protocol", "target_protocol": {"major": 1, "version": "1.0", "release": "2.12.0"}, "script_digests": {"scripts/workflow_protocol.py": "9b2ff9c030974d458d51621a4247ce8856c29d15027e4e72906541e76615cc47"}, "unknown_action_ids": []}, "work_item": {"work_item_id": "wi-1", "work_item_type": null, "work_item_kind": null, "governing_workflow_version": "2.2", "phase": "PLANNING", "plan_revision": null, "implementation_revision": null, "functional_review_round": null, "current_checkpoint_id": null, "last_completed_checkpoint_id": null, "registry_complete": null, "incomplete_children": []}, "lifecycle_lock": "free", "controller": "<RUNTIME>"}
-exit 0
+stderr error: the Workflow script scripts/workflow_protocol.py differs from the installation record (record <SCRIPT>, file 9b2ff9c030974d458d51621a4247ce8856c29d15027e4e72906541e76615cc47); nothing was run. If the file is the release's own, the record is wrong: `workflow-manager --release-version VERSION update TARGET` with the installed release writes it again, and refuses when a file was edited
+exit 20
 == the outputs
 $ inspect repo (stdout closed)
 stderr Exception ignored while flushing sys.stdout:

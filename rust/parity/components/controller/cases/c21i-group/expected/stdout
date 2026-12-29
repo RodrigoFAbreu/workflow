@@ -36,7 +36,7 @@ ok ""
 == ["reconcile", {"ctrl_c": true}]
 refused class "LifecycleWorkerUnverifiableError"
 refused code "LIFECYCLE_WORKER_UNVERIFIABLE"
-refused message "job job1's Codex review process cannot be judged from here: <GUIDANCE for malformed>"
+refused message "job job1's Codex review processes cannot be judged from here: <GUIDANCE for malformed>"
 refused evidence job_id "job1"
 refused evidence worker_liveness {"verdict": "unverifiable", "row": "malformed", "reason": "the recorded worker_process carries no usable pid/pgid/start_ticks (pid=1, pgid=1, start_ticks=1)", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 1, "pgid": 1, "start_ticks": 1, "boot_id": "other", "pid_namespace": "x", "hostname": "h", "machine_id": "m"}, "current": {"boot_id": "<MACHINE>", "pid_namespace": "<MACHINE>", "hostname": "<MACHINE>", "machine_id": "<MACHINE>"}}
 == ["sh", "python3 show.py brief"]
@@ -46,8 +46,9 @@ ok ""
 == ["reconcile", {"ctrl_c": true, "scan": [[], false]}]
 refused class "LifecycleWorkerUnverifiableError"
 refused code "LIFECYCLE_WORKER_UNVERIFIABLE"
-refused message "job job1's Codex review processes cannot be verified from here: /proc could not be listed, or a same-uid process's stat could not be read, so none is assumed gone"
+refused message "job job1's Codex review processes cannot be judged from here: Job job1's processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, a same-uid process's stat could not be read, or a process has the number of a recorded one that has no start time, so none is assumed gone. If they are gone, state so with `workflow-controller resume --abandon job1 --acknowledge-unverifiable-worker <ROOT>/target`."
 refused evidence job_id "job1"
+refused evidence worker_liveness null
 == ["sh", "python3 show.py brief"]
 ok "[\"LAUNCHED\", null, null, null, null, []] asked 0 state AWAITING_LOCAL_PLAN_REVIEW [0, 0] feedback False verdict False left"
 == ["sh", "set -e; sh fresh.sh\npython3 launched.py '{\"codex_review\": {\"stage\": \"preparing\"}, \"worker_process\": {\"pid\": 4194400, \"pgid\": 4194400, \"start_ticks\": 1, \"boot_id\": \"other\", \"pid_namespace\": \"x\", \"hostname\": \"h\", \"machine_id\": \"m\"}}'"]
@@ -55,7 +56,7 @@ ok ""
 == ["reconcile", {"ctrl_c": true}]
 refused class "LifecycleWorkerUnverifiableError"
 refused code "LIFECYCLE_WORKER_UNVERIFIABLE"
-refused message "job job1's Codex review process cannot be judged from here: <GUIDANCE for other_host>"
+refused message "job job1's Codex review processes cannot be judged from here: <GUIDANCE for other_host>"
 refused evidence job_id "job1"
 refused evidence worker_liveness {"verdict": "unverifiable", "row": "other_host", "reason": "the record comes from another host, or from a host whose identity (hostname and machine id together) cannot be established here", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": 4194400, "pgid": 4194400, "start_ticks": 1, "boot_id": "other", "pid_namespace": "x", "hostname": "h", "machine_id": "m"}, "current": {"boot_id": "<MACHINE>", "pid_namespace": "<MACHINE>", "hostname": "<MACHINE>", "machine_id": "<MACHINE>"}}
 == ["sh", "python3 show.py brief"]

@@ -3,13 +3,15 @@
 
 use std::path::Path;
 
+use super::job_processes::{end_by_hand, ending_command, recorded_worker};
 use super::processes::Processes;
 use super::record::set;
 use super::{
-    abandon_command, dict, repr, resume_command, string, text_of, Result, STATUS_LAUNCHED,
+    abandon_command, dict, is_codex_owned_record, repr, resume_command, string, text_of, Result,
+    STATUS_LAUNCHED,
 };
 use crate::value::Value;
-use crate::worker::{self, LivenessAssessment, OwnedProcess, ACTIVE, INACTIVE, POSSIBLY_LIVE};
+use crate::worker::{self, LivenessAssessment, OwnedProcess, ACTIVE, INACTIVE, UNVERIFIABLE};
 
 /// The recorded worker runs.
 pub const RESUME_WORKER_ACTIVE: &str = "worker_active";
@@ -53,34 +55,46 @@ impl Hold {
 }
 
 /// What to do about a worker that runs. `then` is the command to run afterwards, `resume` unless
-/// it is given. When only members of the group were found, its number may be in use again, so they
-/// are to be looked at first.
+/// it is given. When the leader is a zombie the members of its group are named, and, when `resume` follows
+/// the job, how long it waits for them.
 pub(crate) fn active_guidance(
     job_id: &str,
     assessment: &LivenessAssessment,
     root: &Path,
     then: Option<&str>,
+    is_followed: bool,
 ) -> Result<String> {
     let resume = resume_command(root, None);
     let then = then.unwrap_or(&resume);
     let pid = text_of(&assessment.recorded, "pid")?;
-    let pgid = text_of(&assessment.recorded, "pgid")?;
+    let pgid = &pid; // It leads its own group.
+    let end = end_by_hand(assessment)?;
     let scanned = assessment.process.as_ref();
     let Some(scanned) = scanned.filter(|process| process.basis == "member_scan") else {
         return Ok(format!(
             "Job {job_id}'s recorded worker is running: pid {pid}, process group {pgid}. Wait for \
-             it, or end that group (`kill -TERM -- -{pgid}`); then run `{then}`."
+             it, or end that group (`{end}`); then run `{then}`."
         ));
     };
     let members: Vec<String> = scanned.members.iter().map(worker::int_text).collect();
-    let members = members.join(", ");
+    let mut waits = String::new();
+    if is_followed {
+        waits = format!(
+            " `{resume}` itself waits for them, for at most the drain bound (the \
+             `worker.drain_detach_seconds` setting, {} s by default).",
+            worker::DRAIN_DETACH_SECONDS
+        );
+    }
     Ok(format!(
-        "Job {job_id}'s recorded worker leader (pid {pid}) is not running, but running process(es) \
-         {members} are in its recorded process group {pgid}. That group number may have been \
-         reused since the job started: verify those processes (`ps -o pid,pgid,lstart,args -g \
-         {pgid}`) before ending the group (`kill -TERM -- -{pgid}`), or wait for them; then run \
-         `{then}`."
+        "Job {job_id}'s recorded worker leader (pid {pid}) has ended, but running process(es) {} are in \
+         its process group {pgid}. Wait for them, or end that group (`{end}`); then run `{then}`.{waits}",
+        members.join(", ")
     ))
+}
+
+/// `resume` follows the worker of this record: a Claude worker with `worker_state`.
+pub(super) fn is_followed(record: &Value) -> bool {
+    record.get("worker_state").is_some() && !is_codex_owned_record(record)
 }
 
 fn context_text(context: &Value) -> Result<String> {
@@ -95,26 +109,37 @@ fn context_text(context: &Value) -> Result<String> {
     Ok(shown?.join(", "))
 }
 
-/// What to do about a worker that cannot be checked. It names no process group, because nothing
+/// What to do about a worker that cannot be checked. It names no process group to end, because nothing
 /// here ties the recorded number to a process.
 pub(crate) fn unverifiable_guidance(
     job_id: &str,
     assessment: &LivenessAssessment,
     root: &Path,
 ) -> Result<String> {
+    let command = abandon_command(job_id, root, true);
+    if let Some(members) = assessment.left_members() {
+        let members: Vec<String> = members.iter().map(worker::int_text).collect();
+        let then = ending_command(job_id, root);
+        return Ok(format!(
+            "Job {job_id}'s recorded worker cannot be verified from here: {}. They get no signal. Look at \
+             them (`ps -o pid,pgid,lstart,args -p {}`). When they have ended, run `{then}`. If they are not the \
+             job's, state so with `{command}`.",
+            assessment.reason,
+            members.join(",")
+        ));
+    }
     let process = assessment.process.as_ref();
-    let zombie = match process.is_some_and(|process| process.answer == POSSIBLY_LIVE) {
+    let zombie = match process.is_some_and(|process| process.basis == "killpg_possibly_live") {
         true => "killpg cannot tell a running member of the recorded process group from a zombie. ",
         false => "",
     };
     Ok(format!(
         "Job {job_id}'s recorded worker cannot be verified from here: {}. Recorded context: {}; \
          current context: {}. {zombie}No process group is named, because the recorded one cannot \
-         be tied to anything running here. If that worker is gone, state so with `{}`.",
+         be tied to anything running here. If that worker is gone, state so with `{command}`.",
         assessment.reason,
         context_text(&assessment.recorded)?,
-        context_text(&assessment.current.to_dict())?,
-        abandon_command(job_id, root, true)
+        context_text(&assessment.current.to_dict())?
     ))
 }
 
@@ -138,25 +163,21 @@ pub(super) fn listed(processes: &[OwnedProcess]) -> Result<(String, String)> {
     Ok((lines.join(", "), pids.join(" ")))
 }
 
-/// The command that ends the processes `pids`, for a sentence. A number that `/proc` has from another
-/// namespace is no argument for it.
+/// The command that ends the processes `pids`, for a sentence.
 pub(super) fn by_hand(pids: &str) -> String {
-    match worker::proc_numbers_own_namespace(Path::new(worker::PROC)) {
-        true => format!("(`kill {pids}`)"),
-        false => {
-            "(their numbers are those of another PID namespace and mean nothing here)".to_owned()
-        }
-    }
+    format!("(`kill {pids}`)")
 }
 
 /// What to do about the processes that a job still owns. `then` is as for a running worker.
-/// `resume_ends` is for a record of Codex, whose processes `resume` ends itself.
+/// `resume_ends` is for a record of Codex, whose processes `resume` ends itself. `has_ended` is for a
+/// worker that is gone, not for one that cannot be checked.
 pub(crate) fn owned_guidance(
     job_id: &str,
     owned: &[OwnedProcess],
     root: &Path,
     then: Option<&str>,
     resume_ends: bool,
+    has_ended: bool,
 ) -> Result<String> {
     let (lines, pids) = listed(owned)?;
     let resume = resume_command(root, None);
@@ -168,8 +189,12 @@ pub(crate) fn owned_guidance(
              then run `{then}`."
         ));
     }
+    let head = match has_ended {
+        true => format!("Job {job_id}'s worker has ended, but"),
+        false => format!("Job {job_id}'s worker cannot be verified, and"),
+    };
     Ok(format!(
-        "Job {job_id}'s worker has ended, but {count} process(es) it owns are still running: \
+        "{head} {count} process(es) it owns are still running: \
          {lines}. Wait for them, or end them {by_hand}; then run `{then}`."
     ))
 }
@@ -177,8 +202,8 @@ pub(crate) fn owned_guidance(
 /// The processes that the job of `record` still owns, and whether every process of this user could
 /// be judged. Without that, an empty list does not mean that none is left.
 ///
-/// A process is the job's when it is in the worker's group, carries the job's tag, or is one that
-/// the record names. The run of a generator has a tag of its own.
+/// A process is the job's when it is in the group of a worker whose recorded leader is matched, carries the
+/// job's tag, or is one that the record names. The run of a generator has a tag of its own.
 pub fn owned_work(record: &Value, processes: &Processes) -> Result<(Vec<OwnedProcess>, bool)> {
     let tag_of = |block: &'_ Value| match block.get("ownership_tag") {
         Some(Value::Str(tag)) if !tag.is_empty() => Some(tag.clone()),
@@ -196,7 +221,8 @@ pub fn owned_work(record: &Value, processes: &Processes) -> Result<(Vec<OwnedPro
         field("worker_anchor"),
         recorded,
     );
-    let (mut owned, mut verifiable) = worker::scan_recorded_in(of, processes.reaper())?;
+    let (mut owned, mut verifiable) =
+        worker::scan_recorded_in(of, processes.reaper(), &processes.context())?;
     if let Some(tag) = tag_of(field("regeneration")) {
         let (more, all_seen) = tagged(&tag, processes)?;
         let is_new = |process: &OwnedProcess| owned.iter().all(|known| known.pid != process.pid);
@@ -210,7 +236,11 @@ pub fn owned_work(record: &Value, processes: &Processes) -> Result<(Vec<OwnedPro
 /// The processes that carry `tag`, and whether every process could be judged.
 pub(super) fn tagged(tag: &str, processes: &Processes) -> Result<(Vec<OwnedProcess>, bool)> {
     let of = (Some(tag), &Value::None, &Value::None, &[][..]);
-    Ok(worker::scan_recorded_in(of, processes.reaper())?)
+    Ok(worker::scan_recorded_in(
+        of,
+        processes.reaper(),
+        &processes.context(),
+    )?)
 }
 
 pub(super) fn shown(owned: &[OwnedProcess]) -> Value {
@@ -220,21 +250,22 @@ pub(super) fn shown(owned: &[OwnedProcess]) -> Value {
 /// The hold of a recorded worker that runs or cannot be checked. A record that names no worker is
 /// not held by this.
 fn worker_hold(record: &Value, root: &Path, processes: &Processes) -> Result<Option<Hold>> {
-    let worker_process = match record.get("worker_process") {
-        None | Some(Value::None) => return Ok(None),
-        Some(worker_process) => worker_process,
-    };
-    let assessment = processes
-        .assess(worker_process)
-        .map_err(super::JobError::Raised)?;
-    if assessment.verdict == INACTIVE {
+    let found = recorded_worker(record, processes)?;
+    let Some(assessment) = found.filter(|found| found.verdict != INACTIVE) else {
         return Ok(None);
-    }
+    };
     let job_id = &text_of(record, "job_id")?;
+    if assessment.verdict == UNVERIFIABLE && record.get("worker_state").is_some() {
+        // What carries the mark of the job is its own, whatever the block of its worker says.
+        let (owned, _) = owned_work(record, processes)?;
+        if !owned.is_empty() {
+            return Ok(Some(owned_hold(job_id, &owned, root, false)?));
+        }
+    }
     let (outcome, reason) = match assessment.verdict == ACTIVE {
         true => (
             RESUME_WORKER_ACTIVE,
-            active_guidance(job_id, &assessment, root, None)?,
+            active_guidance(job_id, &assessment, root, None, is_followed(record))?,
         ),
         false => (
             RESUME_WORKER_UNVERIFIABLE,
@@ -246,6 +277,14 @@ fn worker_hold(record: &Value, root: &Path, processes: &Processes) -> Result<Opt
         reason,
         observed: Some(("liveness", assessment.to_dict())),
     }))
+}
+
+fn owned_hold(job_id: &str, owned: &[OwnedProcess], root: &Path, has_ended: bool) -> Result<Hold> {
+    Ok(Hold {
+        outcome: RESUME_OWNED_WORK_ACTIVE,
+        reason: owned_guidance(job_id, owned, root, None, false, has_ended)?,
+        observed: Some(("owned_processes", shown(owned))),
+    })
 }
 
 /// Why the record must not be reconciled yet, or `None` when nothing of its job runs any more.
@@ -264,20 +303,17 @@ pub fn owned_work_hold(record: &Value, root: &Path, processes: &Processes) -> Re
     let job_id = &text_of(record, "job_id")?;
     let (owned, verifiable) = owned_work(record, processes)?;
     if !owned.is_empty() {
-        return Ok(Some(Hold {
-            outcome: RESUME_OWNED_WORK_ACTIVE,
-            reason: owned_guidance(job_id, &owned, root, None, false)?,
-            observed: Some(("owned_processes", shown(&owned))),
-        }));
+        return Ok(Some(owned_hold(job_id, &owned, root, true)?));
     }
     if verifiable {
         return Ok(None);
     }
     let reason = format!(
-        "Job {job_id}'s owned processes cannot be verified from here: /proc could not be listed, or \
-         a same-uid process's stat could not be read, so none is assumed gone. Run `{}` again once \
-         /proc is readable.",
-        resume_command(root, None)
+        "Job {job_id}'s owned processes cannot be verified from here: /proc could not be listed or \
+         belongs to another pid namespace, or a same-uid process's stat could not be read, so none is \
+         assumed gone. Run `{}` again once /proc is readable. If they are gone, state so with `{}`.",
+        resume_command(root, None),
+        abandon_command(job_id, root, true)
     );
     Ok(Some(Hold {
         outcome: RESUME_WORKER_UNVERIFIABLE,

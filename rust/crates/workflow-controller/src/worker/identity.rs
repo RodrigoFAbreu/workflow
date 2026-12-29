@@ -11,7 +11,7 @@ use std::path::Path;
 use workflow_core::errors::WorkflowError;
 use workflow_core::pyargparse::os_args;
 use workflow_core::pyfmt::conv::{py_int_from_str, PyInt};
-use workflow_core::pyfmt::os::{read_text, ReadTextFail};
+use workflow_core::pyfmt::os::read_text;
 
 use workflow_core::pyfmt::{is_digit, py_split_ws, py_strip};
 use workflow_core::sys_access;
@@ -125,17 +125,26 @@ pub fn capture_worker_process(proc_root: &Path, pid: i32) -> WorkerProcess {
 }
 
 /// Whether the recorded process still runs: `false` when it is gone, a zombie, or its id names
-/// another process now; `None` when `/proc` cannot answer, which never means gone. The answer is
-/// about the number in that `/proc`: who has a number of another namespace must not ask.
+/// another process now; `None` when `/proc` cannot answer or does not number our own namespace, which never
+/// means gone.
 pub fn identity_alive(proc_root: &Path, pid: &Value, start_ticks: &Value) -> Option<bool> {
     let Some(pid) = int_of(pid).filter(|pid| *pid > PyInt::from_u64(0)) else {
         return Some(false);
     };
+    if !proc_numbers_own_namespace(proc_root) {
+        return None;
+    }
     let stat = read_stat(&proc_root.join(int_text(&pid)).join("stat")).ok()?;
     Some(stat.is_some_and(|stat| {
         !stat.has_ended()
             && (matches!(start_ticks, Value::None) || int_value(&stat.start_ticks) == *start_ticks)
     }))
+}
+
+/// Whether the record names a process: by its number and its start time. A number alone can be anybody's
+/// by now, so nothing is ended by it.
+pub(crate) fn start_recorded(identity: &Value) -> bool {
+    matches!(identity.get("start_ticks"), Some(Value::Int(_)))
 }
 
 /// `/proc` cannot answer: a listing or a read failed although the entry is there, or a line does
@@ -182,11 +191,12 @@ pub(crate) fn parse_stat(text: &str) -> Result<ProcStat, NoAnswer> {
     })
 }
 
-/// `None` when the process is gone; any other failure is [`NoAnswer`].
+/// `None` when the process is gone; any other failure is [`NoAnswer`]. The name in the line may be any
+/// bytes.
 pub(crate) fn read_stat(path: &Path) -> Result<Option<ProcStat>, NoAnswer> {
-    match read_text(path) {
-        Ok(text) => parse_stat(&text).map(Some),
-        Err(ReadTextFail::Os(fail)) if is_vanished(&fail.err) => Ok(None),
+    match std::fs::read(path) {
+        Ok(line) => parse_stat(&String::from_utf8_lossy(&line)).map(Some),
+        Err(error) if is_vanished(&error) => Ok(None),
         Err(_) => Err(NoAnswer),
     }
 }
@@ -278,6 +288,22 @@ mod tests {
         std::fs::remove_dir_all(&root).unwrap();
         assert_eq!(answers, [true, true, false]);
         assert!(proc_numbers_own_namespace(Path::new(PROC)));
+    }
+
+    #[test]
+    fn the_name_of_a_process_may_be_any_bytes() {
+        let path = std::env::temp_dir().join(format!("wc-c45-stat-{}", std::process::id()));
+        let zeros = "0 ".repeat(15);
+        let line = [b"7 (ab) \xff\xe9) S 1 2 3 ", zeros.as_bytes(), b"44 0\n"].concat();
+        std::fs::write(&path, line).unwrap();
+        let stat = read_stat(&path);
+        std::fs::remove_file(&path).unwrap();
+        let stat = stat.ok().flatten().unwrap();
+        assert_eq!(
+            (stat.state.as_str(), int_text(&stat.ppid)),
+            ("S", "1".to_owned())
+        );
+        assert_eq!(int_text(&stat.start_ticks), "44");
     }
 
     #[test]

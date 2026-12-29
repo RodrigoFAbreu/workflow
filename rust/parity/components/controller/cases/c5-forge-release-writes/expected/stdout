@@ -8,9 +8,12 @@ base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
    gh ["release", "create", "v1.0.0", "--verify-tag", "--title", "", "--notes", "", "--repo", "owner/name"] stdin=null
 == forge.create_release ["--draft", ["--clobber", ""], "--title", "é"]
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"'--draft' is not a tag that gh can be given","evidence":{"tag":"--draft"}}
+   1 answers of gh not used
+== forge.create_release ["v1.0.0", ["--clobber", ""], "--title", "é"]
 #json null
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
-   gh ["release", "create", "--draft", "--clobber", ".", "--verify-tag", "--title", "--title", "--notes", "é", "--repo", "owner/name"] stdin=null
+   gh ["release", "create", "v1.0.0", "--clobber", ".", "--verify-tag", "--title", "--title", "--notes", "é", "--repo", "owner/name"] stdin=null
 == forge.create_release ["v1.0.0", ["a"], "1.0.0", "n"]
 #refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release create failed (exit 1)","evidence":{"argv":["gh","release","create","v1.0.0","a","--verify-tag","--title","1.0.0","--notes","n","--repo","owner/name"],"exit_code":1,"stderr":"tag v1.0.0 doesn't exist in the repo owner/name, aborting due to --verify-tag flag","stdout":""}}
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C

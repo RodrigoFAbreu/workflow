@@ -234,6 +234,11 @@ impl Target {
         self.record(&json!({ "managed": managed }));
     }
 
+    /// The digest of a file of the repository.
+    pub fn digest(&self, path: &str) -> String {
+        sha256_hex(&fs::read(self.root.join(path)).unwrap())
+    }
+
     pub fn record(&self, record: &Json) {
         self.write(".workflow-manager/installation.json", record.to_string());
     }

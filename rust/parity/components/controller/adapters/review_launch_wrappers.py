@@ -237,6 +237,8 @@ def main(argv):
         # The time of the reading.
         text = re.sub(r'("observed_at": )\{"__float__": "[^"]*"\}', r'\1"<TIME>"', text)
         text = re.sub(r"\bwcf-(?:[0-9a-f]{32}|[a-z0-9_]{8})\b", "wcf-<RANDOM>", text)
+        # The mark of one launch of a job.
+        text = re.sub(r":run-[0-9a-f]{16}\b", ":run-<RANDOM>", text)
         text = re.sub(r"\.[0-9a-f]{16}\.tmp\b", ".<RANDOM>.tmp", text)
         print(f"== {request[:300].rstrip()}\n{text}".replace("/home/", "/<HOME>/"))
     return 0

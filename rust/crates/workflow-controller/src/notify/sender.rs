@@ -19,7 +19,7 @@ use super::{
     redact_url, resolve, Credentials, Event, CONFLICT, DISABLED, DROPPED, DUPLICATE, FAILED,
     NOT_CONFIGURED, REJECTED, SENT, SKIPPED,
 };
-use crate::runtime::append_jsonl_best_effort;
+use crate::runtime::{append_jsonl_best_effort, plain_name};
 use crate::value::{dumps, Value};
 
 /// How many events may wait; the one that is being sent is not among them.
@@ -349,7 +349,7 @@ impl Shared {
     fn append(&self, run_id: Option<&str>, fields: Fields) -> bool {
         let mut line = vec![("at".to_owned(), text((self.seams.clock)()))];
         line.extend(fields.into_iter().map(|(name, v)| (name.to_owned(), v)));
-        let path = match run_id.filter(|id| !id.is_empty()) {
+        let path = match run_id.filter(|id| plain_name(id)) {
             Some(id) => format!("runs/{id}/{NOTIFICATIONS_LOG}"),
             None => NOTIFICATIONS_LOG.to_owned(),
         };

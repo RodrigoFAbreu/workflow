@@ -11,21 +11,24 @@ use workflow_core::pyfmt::os::path_text;
 use workflow_platform::process::Interrupts;
 
 use super::files::file_job_id;
-use super::holds::{by_hand, listed, shown, tagged};
+use super::holds::{by_hand, listed, owned_guidance, owned_work, shown, tagged};
+use super::job_processes::{after_the_anchor, anchor_end, job_processes, let_it_finish, JobFound};
 use super::lifecycle::anchor_orphan_seconds;
 use super::pending::{checked, Checked};
 use super::processes::Processes;
 use super::reattach::{follow_to_the_end, Recorder};
 use super::{
-    dict, is_codex_owned_record, job_file_paths, newer_generation, read_job_record, resume_command,
-    string, supervisor_lock_in, text_of, JobError, Result, SCHEMA_VERSION, STATUS_COMPLETED,
+    dict, is_codex_owned_record, job_file_paths, newer_generation, read_job_record, repr,
+    resume_command, string, supervisor_lock_in, text_of, Result, SCHEMA_VERSION, STATUS_COMPLETED,
     STATUS_LAUNCHED, TERMINAL_STATUSES,
 };
 use crate::errors::{ControllerError, ErrorKind};
 use crate::pynum::Num;
 use crate::runtime;
 use crate::value::Value;
-use crate::worker::{self, Reattach, Supervised, ACTIVE, UNVERIFIABLE};
+use crate::worker::{
+    self, LivenessAssessment, Reattach, Supervised, NOT_LIVE, POSSIBLY_LIVE, UNVERIFIABLE,
+};
 
 /// Follows a recorded worker: [`worker::reattach`], but for the parity cases, whose worker is a script.
 pub(crate) type Follow<'a> =
@@ -141,23 +144,115 @@ impl Supervising<'_> {
         if record.get("status") != Some(&string(STATUS_LAUNCHED)) {
             return Ok(());
         }
-        let Some(worker_process @ Value::Dict(_)) = record.get("worker_process") else {
-            return self.refuse_unrecorded_worker(&record);
+        let Some(Value::Dict(_)) = record.get("worker_process") else {
+            self.refuse_unrecorded_worker(&record)?;
+            let scan = |record: &Value| owned_work(record, self.processes);
+            let found = job_processes(&record, &scan, self.processes)?;
+            return match found.worker.is_none() && found.anchor == POSSIBLY_LIVE {
+                true => self.refuse_unusable_anchor(&record, &found, false),
+                false => Ok(()),
+            };
         };
         let streams = record.get("worker_streams").unwrap_or(&Value::None);
         let is_text = |key| matches!(streams.get(key), Some(Value::Str(_)));
         if !is_text("stdout_path") || !is_text("stderr_path") {
             return Ok(());
         }
-        let assessment = self.processes.assess(worker_process);
-        let verdict = assessment.map_err(JobError::Raised)?.verdict;
-        if verdict == UNVERIFIABLE {
+        let found = job_processes(
+            &record,
+            &|record| owned_work(record, self.processes),
+            self.processes,
+        )?;
+        self.refuse_unjudged_group(&record, &found)?;
+        if found
+            .worker
+            .as_ref()
+            .is_some_and(|it| it.verdict == UNVERIFIABLE)
+        {
             return Ok(());
         }
-        let Some(leader) = self.processes.alive(worker_process) else {
+        let is_running = found
+            .worker
+            .as_ref()
+            .is_some_and(LivenessAssessment::leader_runs);
+        self.refuse_unusable_anchor(&record, &found, is_running)?;
+        if found.is_undecided && !found.run() {
             return Ok(());
+        }
+        follow_to_the_end(self, record, is_running, follow)
+    }
+
+    /// The worker has ended, and processes that may be the job's run in its group. Nothing is waited for or
+    /// signalled. The anchor, which holds the lifecycle lock, goes on.
+    fn refuse_unjudged_group(&self, record: &Value, found: &JobFound) -> Result<()> {
+        let is_open =
+            |it: &&LivenessAssessment| it.verdict == UNVERIFIABLE && it.left_members().is_some();
+        if found.worker.as_ref().filter(is_open).is_none() {
+            return Ok(());
+        }
+        let id = text_of(record, "job_id")?;
+        let guidance = match found.owned.is_empty() {
+            true => found.guidance(record, self.root)?,
+            false => owned_guidance(&id, &found.owned, self.root, None, false, false)?,
         };
-        follow_to_the_end(self, record, verdict == ACTIVE && leader, follow)
+        let message = format!("job {id} was not followed and nothing was reconciled. {guidance}");
+        let evidence = runtime::evidence(vec![
+            ("job_id", string(id)),
+            ("worker_liveness", found.liveness()),
+            ("owned_processes", shown(&found.owned)),
+        ]);
+        let error = ControllerError::new(ErrorKind::LifecycleWorkerUnverifiableError, message);
+        Err(error.with_evidence(evidence).into())
+    }
+
+    /// The job's stdin anchor cannot be decided, or the worker runs and its anchor is missing or gone. Without
+    /// an anchor to signal, the standard input of the worker stays open and its session does not end. So
+    /// nothing is followed, and nothing is signalled.
+    fn refuse_unusable_anchor(
+        &self,
+        record: &Value,
+        found: &JobFound,
+        is_running: bool,
+    ) -> Result<()> {
+        if found.has_anchor() || (found.anchor == NOT_LIVE && !is_running) {
+            return Ok(());
+        }
+        let id = text_of(record, "job_id")?;
+        let anchor = record.get("worker_anchor").unwrap_or(&Value::None);
+        let mut shown = "stdin anchor".to_owned();
+        if let Value::Dict(_) = anchor {
+            let pid = repr(anchor.get("pid").unwrap_or(&Value::None))?;
+            shown = format!("stdin anchor (pid {pid})");
+        }
+        let why = if found.anchor == NOT_LIVE {
+            "is not running or not recorded"
+        } else if matches!(anchor, Value::Dict(_)) && !worker::start_recorded(anchor) {
+            "was recorded without its start time: the process with that number may be another program's and \
+             gets no signal"
+        } else {
+            "cannot be judged from its record and gets no signal"
+        };
+        let what = if is_running {
+            let_it_finish(
+                record,
+                self.root,
+                self.runtime_root,
+                self.processes,
+                found.anchor,
+            )?
+        } else {
+            format!("{} {}", anchor_end(), after_the_anchor(&id, self.root))
+        };
+        let message = format!(
+            "job {id}'s {shown} {why}, so the job was not followed and nothing was reconciled. {what}"
+        );
+        let evidence = runtime::evidence(vec![
+            ("job_id", string(id)),
+            ("worker_anchor", anchor.clone()),
+            ("worker_liveness", found.liveness()),
+        ]);
+        let error = ControllerError::new(ErrorKind::LifecycleWorkerUnverifiableError, message);
+        Err(error.with_evidence(evidence).into())
     }
 
     /// The Controller was lost after it had started the worker and before it had recorded it, so
