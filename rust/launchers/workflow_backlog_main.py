@@ -6,6 +6,11 @@ import io
 
 if __name__ == "__main__":
     argv = sys.argv[1:]
+    spec = importlib.util.spec_from_file_location(
+        "workflow_launch", Path(__file__).resolve().with_name("workflow_launch.py")
+    )
+    launcher = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(launcher)
     root_hint = None
     if "WORKFLOW_PRIVATE_EXECUTABLE" not in os.environ:
         try:
@@ -35,11 +40,5 @@ if __name__ == "__main__":
             except SystemExit:
                 root_hint = None
         if not root_hint:
-            root_hint = _default_root()
-
-    spec = importlib.util.spec_from_file_location(
-        "workflow_launch", Path(__file__).resolve().with_name("workflow_launch.py")
-    )
-    launcher = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(launcher)
+            root_hint = launcher.checkout_root()
     sys.exit(launcher.launch("backlog", argv, root_hint, None))

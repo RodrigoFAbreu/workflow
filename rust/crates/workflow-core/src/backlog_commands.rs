@@ -13,6 +13,8 @@ use crate::backlog_io::{
     read_backlog, restore, run_declared_generator, snapshot, write_atomic, Result,
 };
 use crate::errors::{Attr, WorkflowError};
+use crate::git::{GitCommand, GitOutput, GitRunner, RunFailure, SystemGit};
+use crate::programs::HostPrograms;
 use crate::pure_state::backlog_decl::{check_declaration_conflict, load_declaration, Declaration};
 use crate::pyfmt::os::py_is_file;
 use crate::temp::TempRoot;
@@ -69,6 +71,16 @@ pub(crate) fn generate_page(
     Ok("built-in")
 }
 
+/// The [`BacklogSeams::run_generator`] of the commands: a program of the host for the repository that
+/// the generator runs in.
+pub fn run_host_generator(
+    program: &str,
+    cmd: &GitCommand,
+) -> std::result::Result<GitOutput, RunFailure> {
+    let root = cmd.cwd.as_deref().unwrap_or(Path::new("."));
+    SystemGit::host_program(program, root).run(cmd)
+}
+
 pub(crate) fn item<'a>(data: &'a Value, item_id: &str) -> Result<&'a Value> {
     data["items"].as_array().into_iter().flatten().find(|item| item["id"] == item_id)
         .ok_or_else(|| BacklogError::new(
@@ -96,7 +108,10 @@ pub(crate) fn generator_resolvable(root: &Path, declaration: &Declaration) -> Re
         let candidate = abs(root, argv0);
         py_is_file(&candidate) && crate::sys_access::executable(&candidate)?
     } else {
-        crate::pyfmt::shutil::which(std::env::var_os("PATH"), argv0)?.is_some()
+        HostPrograms::of(root)
+            .map_err(WorkflowError::from)?
+            .which(argv0, std::env::var_os("PATH").as_deref())?
+            .is_some()
     };
     if !ok {
         return Err(generator_failed(format!(

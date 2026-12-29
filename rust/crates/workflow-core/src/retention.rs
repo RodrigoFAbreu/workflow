@@ -5,6 +5,7 @@ mod apply_text;
 mod cli;
 pub use apply_text::{render_archive_text, render_prune_text, render_remove_text};
 
+use apply::archive::{index_of, owner, repository_of, Owner};
 pub(crate) use apply::with_probe;
 pub use apply::{archive_item, prune_archives, remove_item, ApplyOptions};
 pub(crate) mod walk;
@@ -429,6 +430,22 @@ fn expanduser(path: &Path, context: &ReportContext<'_>) -> Result<PathBuf, Error
     .ok_or_else(|| Error::builtin("RuntimeError", "Could not determine home directory."))
 }
 
+/// OWNER/NAME of the `origin` remote.
+fn origin(context: &ReportContext<'_>, repo_root: &Path) -> Result<String, ReportError> {
+    forge::origin_repository(&context.forge, repo_root).map_err(|error| {
+        if forge::is_forge_error(&error) {
+            RetentionError::new(
+                "repository_unknown",
+                error.message(),
+                "add a github.com `origin` remote, or pass --repo-root",
+            )
+            .into()
+        } else {
+            ReportError::Python(error)
+        }
+    })
+}
+
 pub fn build_report(
     context: &ReportContext<'_>,
     repo_root: &Path,
@@ -444,18 +461,7 @@ pub fn build_report(
     }
     let repo_root = py_normalize(repo_root);
     let state = load_state(&repo_root)?;
-    let repository = forge::origin_repository(&context.forge, &repo_root).map_err(|error| {
-        if forge::is_forge_error(&error) {
-            RetentionError::new(
-                "repository_unknown",
-                error.message(),
-                "add a github.com `origin` remote, or pass --repo-root",
-            )
-            .into()
-        } else {
-            ReportError::Python(error)
-        }
-    })?;
+    let repository = origin(context, &repo_root)?;
     let (_, repo_name) = repository.split_once('/').expect("validated repository");
     if matches!(repo_name, "." | "..") {
         return Err(RetentionError::new(
@@ -645,6 +651,17 @@ impl Assembly<'_> {
         if linked {
             walk::note(&mut self.errors, self.archive_dir, "symlink: not followed");
         }
+        let index = if linked {
+            Ok(Default::default())
+        } else {
+            index_of(self.archive_dir)
+        };
+        // The class of an archive that the index does not show to be this repository's.
+        let elsewhere = |id: &str, us: Option<&str>| match owner(&index, id, us) {
+            Owner::Ours => None,
+            Owner::Foreign(_) => Some("foreign"),
+            Owner::Unproven(_) => Some("unproven"),
+        };
         let mut kept_recent = Vec::new();
         let mut finished = Vec::new();
         for (index, item) in merged.iter().enumerate() {
@@ -664,6 +681,10 @@ impl Assembly<'_> {
                         &mut self.errors,
                     )?
                 };
+                let us = repository_of(&record["pull_request"]["url"]);
+                if record["archive"]["present"] == true && elsewhere(&item.id, us).is_some() {
+                    record["archive"] = absent_archive(false);
+                }
                 finished.push(record);
             }
         }
@@ -679,6 +700,13 @@ impl Assembly<'_> {
                 .filter_map(move |record| record["work_item_id"].as_str().map(|id| (id, class)))
         })
         .collect();
+        let pulls: HashMap<&str, Option<&str>> = finished
+            .iter()
+            .filter_map(|record| {
+                let us = repository_of(&record["pull_request"]["url"]);
+                record["work_item_id"].as_str().map(|id| (id, us))
+            })
+            .collect();
         let mut archives = Vec::new();
         let mut keyed = Vec::new();
         let mut removing = Vec::new();
@@ -706,7 +734,16 @@ impl Assembly<'_> {
                     fields.shift_remove("readable");
                     fields.insert("name".into(), json!(name));
                     fields.insert("work_item_id".into(), json!(stem));
-                    fields.insert("item".into(), json!(classes.get(stem).unwrap_or(&"other")));
+                    let mut class = classes.get(stem).copied().unwrap_or("other");
+                    // No command takes a name that is no work item id, so nobody asks whose it is.
+                    if matches!(class, "finished" | "other") && valid_id(stem) {
+                        let us = pulls.get(stem).copied().unwrap_or(Some(repository));
+                        if let Some(elsewhere) = elsewhere(stem, us) {
+                            class = elsewhere;
+                            fields.insert("prunable".into(), json!(false));
+                        }
+                    }
+                    fields.insert("item".into(), json!(class));
                     keyed.push((key, fact));
                 }
             }
@@ -731,14 +768,19 @@ impl Assembly<'_> {
             .into_iter()
             .map(|(_, (path, error))| json!({"path": path, "error": error}))
             .collect();
-        Ok(json!({
+        let mut report = json!({
             "schema_version": 1, "kind": "retention-report", "generated_at": iso(self.options.now),
             "repository": repository, "archive_dir": path_text(self.archive_dir), "ttl_days": self.options.ttl_days,
             "keep_recent": KEEP_RECENT, "finished": finished, "kept_recent": kept_recent,
             "not_finished": not_finished, "archives": archives, "removing": removing, "complete": complete,
             "read_errors": read_errors, "totals": {"finished": finished.len(), "finished_folder_bytes": bytes,
                 "archives": archives.len(), "prunable": prunable}
-        }))
+        });
+        // Not a read error: those stop every cleanup and prune of the Manager.
+        if let Err(problem) = index {
+            report["index_problem"] = json!(problem);
+        }
+        Ok(report)
     }
 }
 

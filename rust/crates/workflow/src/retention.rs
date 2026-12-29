@@ -1,7 +1,6 @@
 //! Retention pass-through and its production seams.
 use crate::Outcome;
 use std::ffi::OsString;
-use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 use workflow_core::forge::{DefaultRun, Forge, SystemEnviron};
@@ -16,14 +15,8 @@ use workflow_core::temp::SystemTempRoot;
 /// such place, so it takes the one that holds the current folder, and the folder itself where Git
 /// finds none.
 fn default_root(cwd: Option<&Path>) -> Result<String, RetentionError> {
-    let mut git = std::process::Command::new("git");
-    for (name, _) in std::env::vars_os() {
-        if name.as_bytes().starts_with(b"GIT_") {
-            git.env_remove(name);
-        }
-    }
     let folder = cwd.unwrap_or(Path::new("."));
-    let found = git
+    let found = workflow_core::programs::host_command("git", cwd)
         .args(["rev-parse", "--show-toplevel"])
         .current_dir(folder)
         .output()

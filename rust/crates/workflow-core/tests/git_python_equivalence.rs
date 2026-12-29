@@ -1,6 +1,6 @@
 //! Compares what the frozen Python would run (and raise) with what the Rust
 //! seam builds (and raises). Python is the real `scripts/*.py`, with
-//! `subprocess.run` recorded or run for real. Skipped, loudly, when `python3`
+//! `run_program` recorded or run for real. Skipped, loudly, when `python3`
 //! or the scripts are not available. The scripts are the frozen ones (the parity oracle,
 //! `tests/frozen/mod.rs`), never the repository's installed `scripts/`.
 
@@ -140,7 +140,8 @@ def rec(args, **kw):
         "-" if inp is None else H(inp), str(int(bool(kw.get("text")))), str(int(bool(kw.get("check")))),
         "-" if kw.get("timeout") is None else str(kw["timeout"])]))
     return subprocess.CompletedProcess(args, 0, "" if kw.get("text") else b"", "" if kw.get("text") else b"")
-subprocess.run = rec
+# Where every program of the Workflow is started; what it takes from the environment is `SystemGit`'s part.
+fg.run_program = bl.run_program = rec
 R = Path("/r")
 def call(name, f):
     cur[0] = name

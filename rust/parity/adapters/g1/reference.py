@@ -13,19 +13,21 @@ from contextlib import contextmanager
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from oracle import SCRIPTS_ENV as ORACLE_HANDOFF, frozen_scripts
 
+ENTROPY = Path(__file__).resolve().with_name("entropy") / "sitecustomize.py"
+
 # The line is checked against the exact shell command shape when extracting it.
 # root_arg is zero-based among the Python script's arguments.
 SITES = {
-    "plan-preflight": (82, 2),
-    "token": (206, None),
-    "plan-check-pin": (253, 0),
-    "implementation-guard": (359, 0),
-    "plan-seed-inputs": (473, 0),
-    "realpath": (546, None),
-    "plan-refresh-pin": (635, 0),
-    "plan-amendment-diff": (811, 0),
-    "plan-changes": (882, 0),
-    "implementation-changes": (898, 0),
+    "plan-preflight": (206, 2),
+    "token": (331, None),
+    "plan-check-pin": (378, 0),
+    "implementation-guard": (485, 0),
+    "plan-seed-inputs": (600, 0),
+    "realpath": (674, None),
+    "plan-refresh-pin": (763, 0),
+    "plan-amendment-diff": (940, 0),
+    "plan-changes": (1012, 0),
+    "implementation-changes": (1029, 0),
 }
 
 
@@ -35,7 +37,7 @@ def extract(path, helper):
     index = number - 1
     call = lines[index]
     if helper == "token":
-        match = re.fullmatch(r"\s*STAGING_TOKEN=\$\(python3 (-c '.+')\)\n", call)
+        match = re.fullmatch(r"\s*STAGING_TOKEN=\$\(python3 (-I -c '.+')\)\n", call)
         assert match is not None, call
         return shlex.split(match[1]), None
     if helper == "realpath":
@@ -57,15 +59,13 @@ def extract(path, helper):
 def installed_modules(env, frozen, helper, args, imports_via_env):
     _, root_arg = SITES[helper]
     if root_arg is None:
-        if helper == "token" and "PARITY_G1_TOKEN_BYTES" in env:
-            env["PYTHONPATH"] = str(Path(__file__).resolve().with_name("entropy"))
         yield
         return
     root = Path(args[root_arg]) if len(args) > root_arg else Path(".")
     # Model the installation in the fixture during the exact subprocess call.
     installed = root / frozen.name
     if imports_via_env:
-        env["PYTHONPATH"] = str(installed) + ":" + env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = ":".join(filter(None, (str(installed), env.get("PYTHONPATH"))))
     exists = os.path.lexists(installed)
     if exists and installed.resolve() != frozen:
         raise ValueError(f"{installed} is not the frozen fixture installation")
@@ -128,6 +128,9 @@ def run(frozen_call, helper, args, execute=execute_reference):
     frozen = frozen_scripts()
     assert path == frozen / path.name
     flags, stdin = extract(path, helper)
+    if helper == "token" and "PARITY_G1_TOKEN_BYTES" in env:
+        # `-I` reads no PYTHONPATH, so the fixed bytes are set in the launcher's own text.
+        flags[-1] = f"exec({ENTROPY.read_text()!r}, {{}})\n" + flags[-1]
     if diff_opts := env.get("PARITY_G1_GIT_DIFF_OPTS"):
         env["GIT_DIFF_OPTS"] = diff_opts
     if subdir := env.get("PARITY_G1_SUBDIR"):

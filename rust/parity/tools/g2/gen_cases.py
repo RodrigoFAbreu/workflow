@@ -93,9 +93,9 @@ def pin_mkdir(case):
     # It runs the real mkdir and rewrites only the text and status of its failure.
     stub = "#!/bin/sh\nif [ \"$1\" = -p ] && [ \"$2\" = .ai-review/current/files ]; then\n  \"$REAL_MKDIR\" \"$@\" 2>/dev/null && exit 0\n  echo 'mkdir: pinned fixture failure' >&2\n  exit 42\nfi\nexec \"$REAL_MKDIR\" \"$@\"\n"
     setup = ('REAL_MKDIR="$(command -v mkdir)"; export REAL_MKDIR; '
-             'mkdir -p .git/parity-bin; printf %s ' + shlex.quote(stub) +
-             ' > .git/parity-bin/mkdir; chmod +x .git/parity-bin/mkdir; '
-             'export PATH="$PWD/.git/parity-bin:$PATH"; exec "$@"')
+             'mkdir -p $HOME/parity-bin; printf %s ' + shlex.quote(stub) +
+             ' > $HOME/parity-bin/mkdir; chmod +x $HOME/parity-bin/mkdir; '
+             'export PATH="$HOME/parity-bin:$PATH"; exec "$@"')
     for side in ("python", "rust"):
         case["argv"][side] = ["sh", "-c", setup, "sh", *case["argv"][side]]
     return case

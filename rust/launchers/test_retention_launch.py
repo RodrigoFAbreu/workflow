@@ -190,7 +190,7 @@ class RetentionLauncherTests(unittest.TestCase):
             gh.write_text("#!/usr/bin/python3\nimport json,sys\n"
                           "print(json.dumps({'isInOrganization': False} if sys.argv[1:3] == ['repo', 'view'] else "
                           "[{'state': 'MERGED', 'headRefOid': sys.argv[sys.argv.index('--search')+1], "
-                          "'number': 4, 'url': 'https://example.invalid/pr/4'}]))\n")
+                          "'number': 4, 'url': 'https://github.com/owner/project/pull/4'}]))\n")
             gh.chmod(0o755)
             env = os.environ.copy()
             env.update(PATH=gh_dir + os.pathsep + env.get('PATH', ''), TMPDIR=str(self.root))

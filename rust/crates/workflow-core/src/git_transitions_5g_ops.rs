@@ -86,7 +86,7 @@ pub fn dispatch(
         return crate::git_transitions_5g2_ops::dispatch(op, args, kwargs);
     };
     let git = SystemGit::default();
-    let python = SystemGit::with_program(t::system_python_program());
+    let python = t::system_python(Path::new("."));
     let warn = StderrWarnings::for_process();
     let a = Args { op, args, kwargs };
     let in_tmp = |r: &str,

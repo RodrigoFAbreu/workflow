@@ -215,6 +215,29 @@ The 847 existing protocol and state CLI cases keep running `workflow-core-protoc
 re-pointed to `workflow protocol` and `workflow state` after refactor B2 re-encodes the case directories. `parity.py binaries` already
 lists `workflow`, because the new cases run it.
 
+## Where programs are looked up
+
+`git`, `python3`, `tar`, `mkdir`, `zstd` and a backlog generator that is declared by a bare name are looked up in the absolute folders of `PATH` outside the repository that the command works on. Its main checkout, its linked worktrees and a repository around it count too. The home folder itself does not count, also when it is a checkout; a repository below it does. The next one on `PATH` is taken; when none is left, the program is missing. A child (a hook, a filter of `tar`, a script) gets that `PATH`. A generator declared by a path is started as it is. The Python commands follow the same rule since Workflow 2.29.24. The launchers start no program to find the checkout (`DIV-LAUNCHER-CHECKOUT-ROOT`, `defects/programs.toml`).
+
+## Which `GIT_*` variables reach Git
+
+The folder that a command works on decides which repository, index, objects and settings Git uses. Git, `gh`, the review-bundle script and a declared backlog generator get these `GIT_*` variables of the caller and no others, as in the Python commands since Workflow 2.29.24 (the list is `workflow_core::git_environment`):
+
+- who commits: `GIT_AUTHOR_*`, `GIT_COMMITTER_*`;
+- the network and a login: `GIT_SSH*`, `GIT_ASKPASS`, `GIT_HTTP_*`, `GIT_SSL_*`, `GIT_PROXY_*`, `GIT_TERMINAL_PROMPT`, `GIT_ALLOW_PROTOCOL`, `GIT_PROTOCOL_FROM_USER`, and `GIT_LFS_*`;
+- the configuration: `GIT_CONFIG_GLOBAL`, `GIT_CONFIG_SYSTEM`, `GIT_CONFIG_NOSYSTEM`, `GIT_ATTR_NOSYSTEM`, and the settings in the environment (`GIT_CONFIG_COUNT` with its keys and values, `GIT_CONFIG_PARAMETERS`);
+- where the search for a repository ends: `GIT_CEILING_DIRECTORIES`, `GIT_DISCOVERY_ACROSS_FILESYSTEM`;
+- `GIT_NO_REPLACE_OBJECTS` and `GIT_OPTIONAL_LOCKS`;
+- `GIT_INDEX_FILE`, when the innermost Git folder at or above the file is that of this checkout, or when there is none. So a command in a hook uses the index of the commit, and one that a hook starts in another worktree uses the index of that worktree. A name that leads through a file, such as `.git/index` in a linked worktree, is not used.
+
+In a `pre-receive` hook Git names the folder of the pushed objects with variables that are not in the list, so a command does not see the pushed commits there.
+
+A repository that only `GIT_DIR` or `GIT_WORK_TREE` names is not found. A line on standard error names the variable then:
+
+```
+note: no Git repository at or above /home/me/files; GIT_DIR of the environment is not used
+```
+
 ## Slice A2a: the step subcommands
 
 ```

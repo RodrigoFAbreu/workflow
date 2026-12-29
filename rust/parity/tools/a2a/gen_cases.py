@@ -64,9 +64,9 @@ HOOK_PROBE = ('mkdir -p .git/hooks && printf \'#!/bin/sh\\nflock -n .ai-review/r
 #: A `git` wrapper first on the PATH: it runs the real git and then exits 128 for `commit`, so the
 #: commit has landed when git reports its failure.
 GIT_LANDS_THEN_FAILS = (
-    'mkdir -p .git/wbin && REAL=$(command -v git) && printf \'#!/bin/sh\\n%s "$@"; s=$?; '
-    '[ "$1" = commit ] && exit 128; exit $s\\n\' "$REAL" > .git/wbin/git && chmod +x .git/wbin/git '
-    '&& PATH="$PWD/.git/wbin:$PATH" && ')
+    'mkdir -p $HOME/wbin && REAL=$(command -v git) && printf \'#!/bin/sh\\n%s "$@"; s=$?; '
+    '[ "$1" = commit ] && exit 128; exit $s\\n\' "$REAL" > $HOME/wbin/git && chmod +x $HOME/wbin/git '
+    '&& PATH="$HOME/wbin:$PATH" && ')
 TMP = [{"name": "tmp-paths", "where": "stdout:re:.*"}, {"name": "tmp-paths", "where": "stderr:re:.*"}]
 
 #: The lifecycle states the cases start from: name -> the committed case whose `repo` it is.

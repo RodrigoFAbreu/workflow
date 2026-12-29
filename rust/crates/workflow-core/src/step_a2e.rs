@@ -3,7 +3,7 @@ use std::path::Path;
 
 use serde_json::{json, Value};
 
-use crate::backlog_commands::{cmd_accept, cmd_preflight_accept, BacklogSeams};
+use crate::backlog_commands::{cmd_accept, cmd_preflight_accept, run_host_generator, BacklogSeams};
 use crate::constants::{DEFAULT_CONFIG_PATH, DEFAULT_STATE_PATH};
 use crate::fingerprint::artifacts_path_for_work_item;
 use crate::fingerprint_git::{
@@ -15,11 +15,11 @@ use crate::fingerprint_io::{
 };
 use crate::forge::{DefaultRun, Forge, SystemEnviron};
 use crate::gate_policy_history::Gp;
-use crate::git::{run_text, run_with_input, GitEnv, GitRunner, SystemGit};
+use crate::git::{run_text, run_with_input, GitEnv, SystemGit};
 use crate::git_state::{
     blob_mode_and_sha_at_commit, read_json_at_commit_or_empty, scoped_state_from, Scope,
 };
-use crate::git_transitions::{head_sha, stage_state_for_commit, system_python_program};
+use crate::git_transitions::{head_sha, stage_state_for_commit, system_python};
 use crate::git_transitions_5c_claims::load_config;
 use crate::git_transitions_5d::discover_current_functional_checklist_evidence;
 use crate::git_transitions_5f::promote_legacy_work_item;
@@ -539,7 +539,7 @@ fn accept_preflight(ctx: &mut Ctx<'_>) -> S<Done> {
 
 fn accept_complete(ctx: &mut Ctx<'_>) -> S<Done> {
     confirmation(ctx)?;
-    let python = SystemGit::with_program(system_python_program());
+    let python = system_python(&ctx.repo_root);
     let warn = StderrWarnings::for_process();
     let seams = obligations(ctx, &python, &warn);
     let mut reset = false;
@@ -575,7 +575,7 @@ fn gate_satisfy(ctx: &mut Ctx<'_>) -> S<Done> {
     }
     backlog_preflight(ctx)?;
     let forge = forge(ctx);
-    let python = SystemGit::with_program(system_python_program());
+    let python = system_python(&ctx.repo_root);
     let warn = StderrWarnings::for_process();
     let settled = satisfy_acceptance_gate(
         AcceptanceSeams {
@@ -693,7 +693,7 @@ fn accept_finish(ctx: &mut Ctx<'_>) -> S<Done> {
     } else {
         let seams = BacklogSeams {
             temp: ctx.seams.temp,
-            run_generator: &|program, cmd| SystemGit::with_program(program).run(cmd),
+            run_generator: &run_host_generator,
         };
         cmd_accept(&seams, root, id, ctx.opts.get("--release")).map_err(backlog_error)?
     };

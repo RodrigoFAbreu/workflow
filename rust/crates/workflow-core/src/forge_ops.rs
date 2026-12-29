@@ -349,9 +349,7 @@ pub fn call(
                 |x| {
                     let argv = x(argv);
                     let argv = argv.as_array().ok_or("argv must be a list")?;
-                    Ok(fg::DefaultRun
-                        .run_with(&SystemEnviron, argv, timeout)
-                        .map(Value::String))
+                    Ok(fg::DefaultRun.run(argv, timeout).map(Value::String))
                 },
                 None,
             )

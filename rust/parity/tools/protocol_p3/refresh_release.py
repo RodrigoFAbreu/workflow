@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh only the release-bearing verify input records; --check reports stale files."""
+"""Refresh only the case inputs that name the current release; --check reports stale files."""
 import argparse
 import importlib.util
 import json
@@ -20,6 +20,18 @@ CASESPEC = (
     ('unreadable-with-record', 'input/.workflow-manager/installation.json', '{"workflow_version": "{release}"}'),
 )
 
+# Case suffix, the part of `repo` whose state file names the release in PENDING_RELEASE.
+PENDING_CASES = (
+    ('staged', 'staged'),
+    ('unstaged', 'unstaged'),
+    ('not-own', 'unstaged'),
+    ('other-fields', 'unstaged'),
+    ('revision-zero', 'unstaged'),
+    ('revision-below-head', 'unstaged'),
+)
+STATE = 'docs/ai-workflow/WORKFLOW_STATE.json'
+PENDING_RELEASE = ('work_items', 'wi', 'technical_approval', 'policy_evidence', 'workflow_release')
+
 
 def current_release():
     path = ROOT / 'rust/codegen/gen_workflow_protocol_tables.py'
@@ -33,9 +45,38 @@ def current_release():
     return release
 
 
+def pending(path, part, release):
+    """The case at `path` with `release` in PENDING_RELEASE; every other release in it is of an older record."""
+    data = path.read_bytes().decode()
+    state = json.loads(data)['repo'][part][STATE]
+    wanted = json.loads(state)
+    holder = wanted
+    for key in PENDING_RELEASE[:-1]:
+        holder = holder[key]
+    if holder[PENDING_RELEASE[-1]] == release:
+        return data, data
+    holder[PENDING_RELEASE[-1]] = release
+    found = []
+    for match in re.finditer(r'"workflow_release": "([^"]*)"', state):
+        new = state[:match.start(1)] + release + state[match.end(1):]
+        if json.loads(new) == wanted:
+            found.append(new)
+    old = json.dumps(state, ensure_ascii=False)
+    if len(found) != 1 or data.count(old) != 1:
+        raise ValueError(f'{path}: expected exactly one pending release')
+    return data, data.replace(old, json.dumps(found[0], ensure_ascii=False))
+
+
 def refresh(cases=CASES, check=False):
     release = current_release()
     stale = []
+
+    def write(path, data, new):
+        if new != data:
+            stale.append(path)
+            if not check:
+                path.write_bytes(new.encode())
+
     for suffix, name, template in CASESPEC:
         path = cases / ('protocol-p3-op-verify-' + suffix) / name
         data = path.read_bytes().decode()
@@ -53,11 +94,10 @@ def refresh(cases=CASES, check=False):
         if len(matches) != 1:
             raise ValueError(f'{path}: expected exactly one matching record, found {len(matches)}')
         match = matches[0]
-        new = data[:match.start(1)] + desired + data[match.end(1):]
-        if new != data:
-            stale.append(path)
-            if not check:
-                path.write_bytes(new.encode())
+        write(path, data, data[:match.start(1)] + desired + data[match.end(1):])
+    for suffix, part in PENDING_CASES:
+        path = cases / ('a2a-gs-pending-' + suffix) / 'case.json'
+        write(path, *pending(path, part, release))
     return stale
 
 

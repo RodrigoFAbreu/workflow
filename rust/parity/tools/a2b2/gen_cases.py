@@ -90,12 +90,12 @@ def gitw(pattern, action):
     """The wrapper prefix putting a `git` first on the PATH that runs `action` (shell, with `$REAL`
     the real git) when its arguments match the `case` pattern `pattern`, and the real git otherwise."""
     lines = ['case "$*" in %s) %s;; esac' % (pattern, action), 'exec "$REAL" "$@"']
-    return ('mkdir -p .git/wbin && REAL=$(command -v git) && { echo "#!/bin/sh"; echo "REAL=$REAL"; '
+    return ('mkdir -p $HOME/wbin && REAL=$(command -v git) && { echo "#!/bin/sh"; echo "REAL=$REAL"; '
             'printf "%s\\n" ' + " ".join(shlex.quote(line) for line in lines)
-            + '; } > .git/wbin/git && chmod +x .git/wbin/git && PATH="$PWD/.git/wbin:$PATH" && ')
+            + '; } > $HOME/wbin/git && chmod +x $HOME/wbin/git && PATH="$HOME/wbin:$PATH" && ')
 
 
-UNWRAP = "rm -rf .git/wbin && "
+UNWRAP = "rm -rf $HOME/wbin && "
 REFUSE = 'echo "git: refused" >&2; exit 1'
 
 
@@ -499,12 +499,12 @@ GENERATOR_SCRIPTS = ("prepare-ai-review.sh", "workflow_fingerprint.py", "workflo
 #: The generator's two clock reads, fixed as slice P9's recorder fixes them (`protocol_p9/record.py`,
 #: DATE_WRAPPER and TAR_WRAPPER): the `generated:` line of CHANGED_FILES.txt and the archive.
 CLOCK_SHIMS = (
-    'mkdir -p .git/am-bin && for t in date tar; do r=$(command -v $t) || ' + FAIL + '; '
+    'mkdir -p $HOME/am-bin && for t in date tar; do r=$(command -v $t) || ' + FAIL + '; '
     '{ echo "#!/bin/sh"; case $t in '
     'date) echo "[ \\"\\$*\\" = \\"-u +%Y-%m-%dT%H:%M:%SZ\\" ] && { echo 2000-01-01T00:00:00Z; exit 0; }";; '
     'tar) echo "[ \\"\\$1\\" = -czf ] && { shift; exec $r --sort=name --mtime=@946684800 --owner=0 --group=0 '
-    '--numeric-owner -I \\"gzip -n\\" -cf \\"\\$@\\"; }";; esac; echo "exec $r \\"\\$@\\""; } > .git/am-bin/$t '
-    '&& chmod +x .git/am-bin/$t || ' + FAIL + '; done; PATH="$PWD/.git/am-bin:$PATH"; hash -r; ')
+    '--numeric-owner -I \\"gzip -n\\" -cf \\"\\$@\\"; }";; esac; echo "exec $r \\"\\$@\\""; } > $HOME/am-bin/$t '
+    '&& chmod +x $HOME/am-bin/$t || ' + FAIL + '; done; PATH="$HOME/am-bin:$PATH"; hash -r; ')
 #: The manifest without its `worktree_root:` line, the bundle id and the archive rewritten to
 #: match: slice P9b's `strip_worktree_root`, the mechanism every P9 fixture's bundle went through
 #: (the two sides run in temporary directories of their own; the frozen check admits the legacy
@@ -568,7 +568,7 @@ AM_SETUP = (
     + _write_verdict("MANUAL_EXTERNAL_PLAN_REVIEW", "openai/gpt-6", ".ai-review/wi/feedback/REVIEW_FEEDBACK.md")
     + setup(["review", "ingest-manual", "--work-item", "wi", "--stage", "plan", "--two-stage-only", "true"],
             work_item="w['phase'] == 'AWAITING_PLAN_APPROVAL' and w['plan_revision'] == 2")
-    + "rm -rf scripts .git/am-bin .git/am-ctx.json .git/am-err && sed -i '/^scripts\\/$/d' .git/info/exclude; "
+    + "rm -rf scripts $HOME/am-bin .git/am-ctx.json .git/am-err && sed -i '/^scripts\\/$/d' .git/info/exclude; "
     "hash -r; ")
 #: The evidence of an amendment case: EVIDENCE, with the amendment witness (its path and tokens
 #: written as placeholders) after the runtime records.

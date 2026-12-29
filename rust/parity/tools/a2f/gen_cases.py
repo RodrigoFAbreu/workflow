@@ -34,6 +34,14 @@ EVIDENCE = a2e.EVIDENCE.replace(
           f'if test -d "{ARCHIVES}"; then cp -a "{ARCHIVES}" .a2f-archives; fi; exit $s')
 
 
+def indexed(id, number, size):
+    """The command that appends the index line that `archive` writes for `id`."""
+    line = json.dumps({"archived_at": "2026-11-01T00:00:00Z", "bytes": size, "files": 1,
+                       "pull_request": {"number": number, "url": f"https://github.com/o/n/pull/{number}"},
+                       "work_item_id": id}, sort_keys=True)
+    return f"printf '%s\\n' '{line}' >> \"{ARCHIVES}/index.jsonl\" && "
+
+
 def fixture(cases, name):
     return json.loads((cases / name / "case.json").read_text())
 
@@ -252,16 +260,16 @@ def retention_cases(g, scratch):
              "--confirmation", "Archive and remove the review folder of WI."]
     remove = [*apply[:5], "remove_only", *apply[6:]]
     prune = ["archive", "prune", "--work-item", "old"]
-    pin_zstd = ('mkdir -p .git/parity-bin && '
-                'ln -sf "$(command -v zstd)" .git/parity-bin/zstd && '
-                'export PATH="$PWD/.git/parity-bin:$PATH" && ')
+    pin_zstd = ('mkdir -p $HOME/parity-bin && '
+                'ln -sf "$(command -v zstd)" $HOME/parity-bin/zstd && '
+                'export PATH="$HOME/parity-bin:$PATH" && ')
     pack = (f'mkdir -p "{ARCHIVES}" && '
             'tar --format=ustar --sort=name --mtime=@0 --owner=0 --group=0 -cf .git/a2f.tar '
             '-C .ai-review wi && '
             f'zstd -q -c .git/a2f.tar > "{ARCHIVES}/wi.tar.zst" && '
-            f"printf '%s\\n' '{{\"work_item_id\":\"wi\"}}' > \"{ARCHIVES}/index.jsonl\" && ")
+            + indexed("wi", 7, 200))
     aged = (f'mkdir -p "{ARCHIVES}" && printf "archive" > "{ARCHIVES}/old.tar.zst" && '
-            f'touch -t 200001010000 "{ARCHIVES}/old.tar.zst" && ')
+            f'touch -t 200001010000 "{ARCHIVES}/old.tar.zst" && ' + indexed("old", 5, 7))
     g.case("archive-preview-ready", preview, finished, forge=canned, pre=pin_zstd)
     g.case("archive-preview-open", preview, repo, pre=ORIGIN)
     g.case("archive-preview-unknown", [*preview[:3], "unknown"], repo, pre=ORIGIN)
@@ -301,7 +309,7 @@ def retention_cases(g, scratch):
     g.case("archive-prune-period-required", [*prune, "--confirmation", "Prune the archives old"], repo)
     g.case("archive-prune-multiple-sentences", [*prune, "--confirmation",
            "Prune the archives old. Prune the archives later."], repo)
-    two = aged + f'printf "archive" > "{ARCHIVES}/later.tar.zst" && touch -t 200001010000 "{ARCHIVES}/later.tar.zst" && '
+    two = aged + f'printf "archive" > "{ARCHIVES}/later.tar.zst" && touch -t 200001010000 "{ARCHIVES}/later.tar.zst" && ' + indexed("later", 6, 7)
     g.case("archive-prune-order-independent", [*prune, "--work-item", "later", "--confirmation",
            "Prune the archives later, old."], repo, pre=ORIGIN + two)
 

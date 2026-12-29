@@ -782,7 +782,7 @@ Registered divergences: `DIV-LONE-SURROGATE`, `DIV-FLOAT`, `DIV-NESTING`,
 
 ## Which Python tree
 
-Live parity uses the published Workflow 2.29.22 package. `rust/parity/oracle.json`
+Live parity uses the published Workflow 2.29.24 package. `rust/parity/oracle.json`
 pins the release tag, asset names, SHA-256 digests of `SHA256SUMS`, the archive
 and the external manifest, and the digest of the installed-form scripts tree.
 The helper extracts the archive's `payload/scripts/` into `scripts/` in its

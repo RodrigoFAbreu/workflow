@@ -4,9 +4,8 @@
 //! The seam builds exactly:
 //!
 //! * argv = `git` + the pattern's prefix + the caller's arguments;
-//! * environment = the inherited environment, minus `env_remove`, plus
-//!   `env_set` (Python builds `dict(os.environ)` and edits it; the same
-//!   result);
+//! * environment = the inherited environment without the variables that
+//!   [`git_environment::dropped`] names, minus `env_remove`, plus `env_set`;
 //! * stdin inherited when the caller gives no input, a pipe otherwise.
 //!
 //! Text-mode calls assume the UTF-8 locale Python runs in here (PEP 538/540
@@ -29,6 +28,8 @@ use std::sync::Mutex;
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
+use crate::git_environment;
+use crate::programs::{HostPrograms, Unresolved};
 use crate::pyfmt::{
     decode_text_mode, decode_utf8_strict, py_repr_bytes, py_repr_list, py_repr_str, py_strip,
     Utf8DecodeError,
@@ -215,32 +216,132 @@ impl std::fmt::Display for SpawnError {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RunFailure {
     Spawn(SpawnError),
+    /// `ValueError` before anything starts ([`GitError::Value`]).
+    Value(&'static str),
     /// The timeout elapsed and the child was killed.
     TimedOut,
 }
 
-/// Runs one git command. The only thing tests replace.
-pub trait GitRunner {
-    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure>;
-}
-
-/// Runs the real `git` found on `PATH` (or `program`, for tests that put a
-/// fake `git` elsewhere). A bare name is looked up the way CPython's
-/// `subprocess` does it (`spawn_with_path_walk`), not by `Command`.
-#[derive(Debug, Default, Clone)]
-pub struct SystemGit {
-    program: Option<PathBuf>,
-}
-
-impl SystemGit {
-    pub fn with_program(program: impl Into<PathBuf>) -> Self {
-        SystemGit {
-            program: Some(program.into()),
+impl From<Unresolved> for RunFailure {
+    fn from(error: Unresolved) -> Self {
+        match error {
+            Unresolved::NoWorkingDirectory(error) => RunFailure::Spawn(error),
+            Unresolved::Nul(text) => RunFailure::Value(text),
         }
     }
 }
 
+/// Runs one git command. The only thing tests replace.
+pub trait GitRunner {
+    /// Refuses first what `subprocess.run` refuses before it starts anything.
+    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure>;
+
+    /// [`GitRunner::run`] for the repository at `root`, when `cmd` runs in a folder elsewhere.
+    fn run_for(&self, root: &Path, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        let _ = root;
+        self.run(cmd)
+    }
+}
+
+/// `git` for calls that belong to the repository at `root` and run in a folder elsewhere.
+pub struct GitFor<'a> {
+    pub git: &'a dyn GitRunner,
+    pub root: &'a Path,
+}
+
+impl GitRunner for GitFor<'_> {
+    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        self.git.run_for(self.root, cmd)
+    }
+}
+
+/// Runs the real `git` found on `PATH` outside the repository that the command works on
+/// ([`crate::programs`]), or another program, without the variables of the caller that
+/// [`git_environment::dropped`] names. A bare name is looked up the way CPython's
+/// `subprocess` does it (`spawn_with_path_walk`), not by `Command`.
+#[derive(Debug, Default, Clone)]
+pub struct SystemGit {
+    program: Option<PathBuf>,
+    path: SearchPath,
+    /// The folder is one of a shell script ([`SystemGit::as_a_shell`]).
+    is_shell: bool,
+}
+
+/// The `PATH` of a [`SystemGit`]. With [`SearchPath::AsGiven`] every variable of the caller stays.
+#[derive(Debug, Default, Clone)]
+enum SearchPath {
+    /// The folders outside the repository that holds the working directory of the call.
+    #[default]
+    OutsideWorkingDirectory,
+    /// The folders outside the repository that holds this path.
+    Outside(PathBuf),
+    /// The same, for a call in a temporary folder that was made for the repository. It has an index of its
+    /// own, so it does not get the caller's.
+    OutsideFrom(PathBuf),
+    /// As the call gives it.
+    AsGiven,
+}
+
+impl SystemGit {
+    /// `program` with the environment that the call gives it.
+    pub fn with_program(program: impl Into<PathBuf>) -> Self {
+        SystemGit {
+            program: Some(program.into()),
+            path: SearchPath::AsGiven,
+            is_shell: false,
+        }
+    }
+
+    /// `git` as a shell script starts it: also in a folder that cannot be resolved, where Git itself
+    /// says what is wrong.
+    pub fn as_a_shell() -> Self {
+        SystemGit {
+            is_shell: true,
+            ..SystemGit::default()
+        }
+    }
+
+    /// `program` as a program of the host, for the repository that holds `place`.
+    pub fn host_program(program: impl Into<PathBuf>, place: &Path) -> Self {
+        SystemGit {
+            program: Some(program.into()),
+            path: SearchPath::Outside(place.to_owned()),
+            is_shell: false,
+        }
+    }
+
+    /// The `PATH` to set for the child, and the one to look `program` up on.
+    fn paths(
+        &self,
+        program: &Path,
+        cmd: &GitCommand,
+    ) -> Result<(Option<OsString>, Option<OsString>), Unresolved> {
+        let own = own_path(cmd);
+        let place = match &self.path {
+            SearchPath::AsGiven => return Ok((None, own)),
+            SearchPath::Outside(place) | SearchPath::OutsideFrom(place) => place,
+            SearchPath::OutsideWorkingDirectory => cmd.cwd.as_deref().unwrap_or(Path::new(".")),
+        };
+        let programs = if self.is_shell {
+            HostPrograms::of_shell(place)
+        } else {
+            HostPrograms::of(place)?
+        };
+        let search = programs.path_for(program.as_os_str(), own.as_deref());
+        let child = programs.path(own.as_deref());
+        Ok((child.filter(|child| Some(child) != own.as_ref()), search))
+    }
+}
+
 impl GitRunner for SystemGit {
+    fn run_for(&self, root: &Path, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        let mut git = self.clone();
+        if let SearchPath::OutsideWorkingDirectory = git.path {
+            git.path = SearchPath::OutsideFrom(root.to_owned());
+        }
+        git.run(cmd)
+    }
+
     fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
         self.run_with(cmd, &start_thread)
     }
@@ -254,6 +355,14 @@ impl SystemGit {
         start: &dyn Fn(Job) -> std::io::Result<JoinHandle<()>>,
     ) -> Result<GitOutput, RunFailure> {
         let program = self.program.as_deref().unwrap_or(Path::new("git"));
+        let (child_path, search_path) = self.paths(program, cmd)?;
+        precheck(cmd)?;
+        let place = cmd.cwd.as_deref().unwrap_or(Path::new("."));
+        let dropped = match self.path {
+            SearchPath::AsGiven => Vec::new(),
+            SearchPath::OutsideFrom(_) => git_environment::dropped_everywhere(),
+            _ => git_environment::dropped(place),
+        };
         let build = |candidate: &Path| {
             let mut c = Command::new(candidate);
             // argv[0] stays the name the caller gave, as `subprocess` keeps it.
@@ -262,11 +371,17 @@ impl SystemGit {
             if let Some(cwd) = &cmd.cwd {
                 c.current_dir(cwd);
             }
+            for k in &dropped {
+                c.env_remove(k);
+            }
             for k in &cmd.env_remove {
                 c.env_remove(k);
             }
             for (k, v) in &cmd.env_set {
                 c.env(k, v);
+            }
+            if let Some(path) = &child_path {
+                c.env("PATH", path);
             }
             c.stdout(Stdio::piped()).stderr(Stdio::piped());
             c.stdin(if cmd.stdin.is_some() {
@@ -286,7 +401,7 @@ impl SystemGit {
         let writer = writer.transpose().map_err(refused)?;
         let out_t = PipeThread::new(start, read_all::<ChildStdout>).map_err(refused)?;
         let err_t = PipeThread::new(start, read_all::<ChildStderr>).map_err(refused)?;
-        let mut child = spawn_with_path_walk(program, cmd, build)?;
+        let mut child = spawn_with_path_walk(program, search_path, cmd, build)?;
         if let Some(w) = &writer {
             w.send(child.stdin.take().expect("piped stdin"));
         }
@@ -328,6 +443,9 @@ impl SystemGit {
             (None, Some(sig)) => -sig,
             (None, None) => -1,
         };
+        if code == 128 && matches!(self.path, SearchPath::OutsideWorkingDirectory) {
+            git_environment::failed_in(place, &dropped);
+        }
         Ok(GitOutput {
             status: code,
             stdout: out_t.join().unwrap_or_default(),
@@ -392,19 +510,21 @@ pub(crate) fn read_all<P: Read>(mut pipe: P) -> Vec<u8> {
     buf
 }
 
-/// The directories CPython's `os.get_exec_path(env)` returns for the child's
-/// environment: the `PATH` the caller sets, else the inherited one, else
-/// `os.defpath`; an empty entry stays empty (the current directory).
-fn exec_path(cmd: &GitCommand) -> Vec<Vec<u8>> {
-    let value: Option<OsString> =
-        if let Some((_, v)) = cmd.env_set.iter().rev().find(|(k, _)| k == "PATH") {
-            Some(OsString::from(v.clone()))
-        } else if cmd.env_remove.iter().any(|k| k == "PATH") {
-            None
-        } else {
-            std::env::var_os("PATH")
-        };
-    let raw = value.map_or_else(|| b"/bin:/usr/bin".to_vec(), OsStringExt::into_vec);
+/// The `PATH` in the child's environment: the one the caller sets, else the inherited one.
+fn own_path(cmd: &GitCommand) -> Option<OsString> {
+    if let Some((_, v)) = cmd.env_set.iter().rev().find(|(k, _)| k == "PATH") {
+        Some(OsString::from(v.clone()))
+    } else if cmd.env_remove.iter().any(|k| k == "PATH") {
+        None
+    } else {
+        std::env::var_os("PATH")
+    }
+}
+
+/// The directories CPython's `os.get_exec_path(env)` returns for a `PATH`, or `os.defpath`
+/// without one; an empty entry stays empty (the current directory).
+fn exec_path(path: Option<OsString>) -> Vec<Vec<u8>> {
+    let raw = path.map_or_else(|| b"/bin:/usr/bin".to_vec(), OsStringExt::into_vec);
     raw.split(|b| *b == b':').map(<[u8]>::to_vec).collect()
 }
 
@@ -416,6 +536,7 @@ fn exec_path(cmd: &GitCommand) -> Vec<Vec<u8>> {
 /// last entry's ENOENT or ENOTDIR). The error text names `program`.
 fn spawn_with_path_walk(
     program: &Path,
+    path: Option<OsString>,
     cmd: &GitCommand,
     build: impl Fn(&Path) -> Command,
 ) -> Result<std::process::Child, RunFailure> {
@@ -427,7 +548,7 @@ fn spawn_with_path_walk(
     }
     let mut first_other: Option<i32> = None;
     let mut last = SpawnError::ENOENT;
-    for dir in exec_path(cmd) {
+    for dir in exec_path(path) {
         let mut joined = dir;
         if joined.is_empty() {
             joined.extend_from_slice(b".");
@@ -517,6 +638,7 @@ impl FakeGit {
 
 impl GitRunner for FakeGit {
     fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        precheck(cmd)?;
         self.calls.lock().unwrap().push(cmd.clone());
         self.script
             .lock()
@@ -577,9 +699,10 @@ pub enum GitError {
     Decode(Utf8DecodeError, Vec<u8>),
     /// `RuntimeError` with the message text `_pinned_git_diff` builds.
     Runtime(String),
-    /// `ValueError` that `subprocess` raises before it starts anything: `embedded null byte`
-    /// (a NUL in an argument, the working directory or an environment name or value) and
-    /// `illegal environment variable name` (a name with `=`).
+    /// `ValueError` before anything starts: `lstat: embedded null character in path` where the
+    /// working directory is resolved first ([`crate::programs::resolved`]), `embedded null byte`
+    /// (a NUL in an argument, an environment name or value, or a working directory that is not
+    /// resolved) and `illegal environment variable name` (a name with `=`).
     Value(&'static str),
     /// `KeyboardInterrupt`: a Ctrl-C ended the wait for the child, which was then killed.
     Interrupted,
@@ -660,6 +783,15 @@ impl std::fmt::Display for GitError {
 
 impl std::error::Error for GitError {}
 
+impl From<Unresolved> for GitError {
+    fn from(error: Unresolved) -> Self {
+        match error {
+            Unresolved::NoWorkingDirectory(error) => GitError::Spawn(error),
+            Unresolved::Nul(text) => GitError::Value(text),
+        }
+    }
+}
+
 /// A `subprocess.run(["git", ...], ...)` call, for the call sites outside
 /// the two core modules (`workflow_gate_policy`, `workflow_protocol`,
 /// `workflow_retention`, `workflow_forge`, `workflow_backlog`; see
@@ -717,10 +849,10 @@ fn execute(
     check: bool,
     error_cmd: Vec<String>,
 ) -> Result<Completed, GitError> {
-    precheck(cmd)?;
     let out = match git.run(cmd) {
         Ok(o) => o,
         Err(RunFailure::Spawn(e)) => return Err(GitError::Spawn(e)),
+        Err(RunFailure::Value(text)) => return Err(GitError::Value(text)),
         Err(RunFailure::TimedOut) => {
             return Err(GitError::Timeout {
                 cmd: error_cmd,
@@ -758,9 +890,9 @@ fn execute(
 /// environment name with `=` (`illegal environment variable name`, checked first), then a NUL in
 /// the environment, in any argument or in the working directory (`embedded null byte`). The
 /// environment the seam builds is the inherited one (no NUL possible) plus `env_set`.
-fn precheck(cmd: &GitCommand) -> Result<(), GitError> {
+fn precheck(cmd: &GitCommand) -> Result<(), RunFailure> {
     if cmd.env_set.iter().any(|(k, _)| k.contains('=')) {
-        return Err(GitError::Value("illegal environment variable name"));
+        return Err(RunFailure::Value("illegal environment variable name"));
     }
     let nul = |s: &str| s.contains('\0');
     let bad = cmd.env_set.iter().any(|(k, v)| nul(k) || nul(v))
@@ -770,7 +902,7 @@ fn precheck(cmd: &GitCommand) -> Result<(), GitError> {
             .as_ref()
             .is_some_and(|c| c.as_os_str().as_encoded_bytes().contains(&0));
     if bad {
-        return Err(GitError::Value("embedded null byte"));
+        return Err(RunFailure::Value("embedded null byte"));
     }
     Ok(())
 }

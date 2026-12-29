@@ -9,7 +9,7 @@
     "python": [
       "sh",
       "-c",
-      "export PATH=\"$PWD/a:$PWD/b:$PATH\"\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "cp -RP a b \"$HOME\"; export PATH=\"$HOME/a:$HOME/b:$PATH\"\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
       "sh",
       "{PYTHON}",
       "-P",
@@ -20,7 +20,7 @@
     "rust": [
       "sh",
       "-c",
-      "export PATH=\"$PWD/a:$PWD/b:$PATH\"\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "cp -RP a b \"$HOME\"; export PATH=\"$HOME/a:$HOME/b:$PATH\"\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
       "sh",
       "{RUST_TARGET}/workflow",
       "backlog",

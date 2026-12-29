@@ -1,7 +1,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::os::unix::fs::MetadataExt;
 
-use super::super::{iso, modified_micros, walk::removing_ids};
+use super::super::{anchor, iso, load_state, modified_micros, origin, query, walk::removing_ids};
+use super::archive::{check_owner, owner, read_index, readable, repository_of, Index, Owner};
 use super::*;
 
 const AGAIN: &str = "run `prune` again for a fresh preview";
@@ -10,8 +11,22 @@ struct Preview<'a> {
     ids: &'a [&'a str],
     entries: Vec<Value>,
     seen: BTreeMap<&'a str, (u64, i64, i64)>,
+    /// OWNER/NAME that each archive has to belong to, as the preview knew it.
+    us: Vec<Option<String>>,
     dest: Destination,
+    root: PathBuf,
     repository: Value,
+}
+
+/// The repository of `id`: that of its pull request when the report has just asked for it, else
+/// that of `origin`.
+fn us_of<'a>(report: &'a Value, id: &str) -> Option<&'a str> {
+    cli_array(&report["finished"])
+        .iter()
+        .find(|row| row["work_item_id"] == id)
+        .map_or(report["repository"].as_str(), |row| {
+            repository_of(&row["pull_request"]["url"])
+        })
 }
 
 fn fingerprint(info: &Metadata) -> (u64, i64, i64) {
@@ -90,6 +105,14 @@ fn select<'a>(
             return Err(interrupted(&dest, id, true));
         }
     }
+    let repository = cli_text(&report["repository"]);
+    let index = readable(dest.dir().map_or_else(|| Ok(Index::default()), read_index));
+    let us: Vec<_> = ids.iter().map(|id| us_of(&report, id)).collect();
+    for ((id, entry), us) in ids.iter().zip(&picked).zip(&us) {
+        if !matches!(cli_text(&entry["item"]), "open" | "recent") {
+            check_owner(owner(&index, id, *us), id, *us, repository)?;
+        }
+    }
     for entry in &picked {
         if entry["prunable"] != true {
             return Err(refuse(
@@ -105,7 +128,7 @@ fn select<'a>(
     }
     for (id, entry) in ids.iter().zip(&picked) {
         let item = cli_text(&entry["item"]);
-        if matches!(item, "open" | "recent") {
+        if !matches!(item, "finished" | "other") {
             return Err(refuse(
                 "item_not_finished",
                 format!("{id} is {item}: its archive may be the only copy of its review folder"),
@@ -138,7 +161,9 @@ fn select<'a>(
         ids,
         entries,
         seen,
+        us: us.into_iter().map(|us| us.map(str::to_owned)).collect(),
         dest,
+        root,
         repository: report["repository"].clone(),
     })
 }
@@ -212,6 +237,34 @@ impl<'a> Preview<'a> {
         Ok(())
     }
 
+    /// Every archive still belongs to the repository of the preview, and to the one that `origin`
+    /// and the pull requests name now.
+    fn check_owners(&self, context: &ReportContext<'_>, dir: &File) -> R<()> {
+        let index = readable(read_index(dir));
+        let origin = origin(context, &self.root)?;
+        let state = load_state(&self.root)?;
+        for ((id, entry), before) in self.ids.iter().zip(&self.entries).zip(&self.us) {
+            let before = before.as_deref();
+            check_owner(owner(&index, id, before), id, before, &origin)?;
+            let facts;
+            let now = if entry["item"] == "finished" {
+                facts = match anchor(&state["work_items"][*id]) {
+                    Some(commit) => query(context, &self.root, commit)?,
+                    None => json!("no_anchor"),
+                };
+                if let Some(reason) = facts.as_str() {
+                    let why = format!("its pull request could not be read again ({reason})");
+                    check_owner(Owner::Unproven(why), id, before, &origin)?;
+                }
+                repository_of(&facts["pr"]["url"])
+            } else {
+                Some(&*origin)
+            };
+            check_owner(owner(&index, id, now), id, now, &origin)?;
+        }
+        Ok(())
+    }
+
     fn delete(&self, dir: &File) -> R<Vec<&'a str>> {
         let mut removed = Vec::new();
         for (position, entry) in self.entries.iter().enumerate() {
@@ -248,7 +301,7 @@ impl<'a> Preview<'a> {
         Ok(removed)
     }
 
-    fn apply(&self) -> R<Vec<&'a str>> {
+    fn apply(&self, context: &ReportContext<'_>) -> R<Vec<&'a str>> {
         let dir = self.dest.dir().expect("archives were examined");
         lock(dir, "`archive`, `remove` or `prune`")?;
         let result = (|| {
@@ -267,6 +320,7 @@ impl<'a> Preview<'a> {
                     "repair it; the engine does not prune from a partial view",
                 ));
             }
+            self.check_owners(context, dir)?;
             for entry in &self.entries {
                 self.check_unchanged(dir, entry, &[], self.ids)?;
             }
@@ -309,7 +363,7 @@ fn prune(
     }
     let preview = select(context, repo, &ids, ttl_days, options)?;
     let removed = if options.apply {
-        preview.apply()?
+        preview.apply(context)?
     } else {
         Vec::new()
     };

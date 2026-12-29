@@ -12,7 +12,7 @@ use crate::pyconst::Lit;
 /// `workflow_protocol.WORKFLOW_RELEASE` (str).
 pub const WORKFLOW_RELEASE: &str = match option_env!("WORKFLOW_RELEASE_VERSION") {
     Some(version) => version,
-    None => "2.29.22",
+    None => "2.29.24",
 };
 const _: () = assert!(
     !WORKFLOW_RELEASE.is_empty(),

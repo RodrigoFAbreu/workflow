@@ -314,6 +314,7 @@ pub(crate) fn run_declared_generator(
                 "the declared generator timed out after {GENERATOR_TIMEOUT} s"
             )))
         }
+        Err(RunFailure::Value(text)) => return Err(WorkflowError::builtin("ValueError", text)),
         Err(RunFailure::Spawn(error)) => {
             return Err(generator_failed(format!(
                 "the declared generator could not run: {error}"

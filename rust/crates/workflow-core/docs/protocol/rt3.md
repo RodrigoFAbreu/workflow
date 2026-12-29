@@ -32,7 +32,8 @@ Durability calls use `File::sync_all`, and the directory lock uses
 `File::try_lock` and `File::unlock`. The shared argument parser now supports
 a required positional and a required positional list. The index reader uses
 the existing Python JSON bytes decoder with floating-point values projected
-to null, since index membership uses string IDs.
+to null, since index membership uses string IDs, and with a key given twice in
+one object as an error.
 
 The fixtures use real filesystem trees and a pinned clock. The parity shim
 and Python wrapper substitute only the fixture working-directory path in the

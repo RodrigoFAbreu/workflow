@@ -88,14 +88,14 @@ a computed verdict is not an owner decision.
 
 ## Optimism
 
-Read `function-covered`'s total (403 / 2932 classes / tests) as an upper bound. Each
+Read `function-covered`'s total (404 / 2937 classes / tests) as an upper bound. Each
 row names the tier it rests on; the counts (classes / tests, a class can be in more than
 one):
 
 | tier | classes / tests |
 |---|---|
-| rests partly on a function ported with no case of its own ("ported, no own case") | 89 / 812 |
-| references one function only | 93 / 479 |
+| rests partly on a function ported with no case of its own ("ported, no own case") | 90 / 817 |
+| references one function only | 94 / 484 |
 | credited only through the command-line rule (`main`, `run`) | 1 / 6 |
 
 - Command-line rule only: `workflow_protocol_test.py::TestSchema`.
@@ -113,14 +113,14 @@ one):
 | fingerprint_demo | 2 / 15 | - | 2 / 15 | - | - | - | - |
 | fingerprint_generalization | 19 / 154 | 1 / 3 | 18 / 151 | - | - | - | - |
 | fingerprint | 44 / 283 | 5 / 10 | 38 / 272 | - | 1 / 1 | - | - |
-| gate_policy | 55 / 443 | 1 / 31 | 52 / 405 | - | 2 / 7 | - | - |
+| gate_policy | 57 / 467 | 2 / 50 | 53 / 410 | - | 2 / 7 | - | - |
 | integration | 65 / 399 | - | 21 / 168 | - | 42 / 216 | 2 / 15 | - |
 | protocol | 55 / 344 | 39 / 231 | 14 / 108 | - | 2 / 5 | - | - |
-| state_completion_obligations | 31 / 322 | 4 / 59 | 26 / 260 | - | 1 / 3 | - | - |
+| state_completion_obligations | 32 / 330 | 5 / 67 | 26 / 260 | - | 1 / 3 | - | - |
 | state_demo | 7 / 47 | - | 7 / 47 | - | - | - | - |
 | state | 187 / 1252 | 4 / 24 | 178 / 1202 | - | 5 / 26 | - | - |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - | - |
-| **total** | 525 / 3631 | 59 / 397 | 403 / 2932 | - | 61 / 287 | 2 / 15 | - |
+| **total** | 528 / 3663 | 61 / 424 | 404 / 2937 | - | 61 / 287 | 2 / 15 | - |
 
 ## Summary by category
 
@@ -128,11 +128,11 @@ one):
 |---|---|---|---|---|---|---|---|
 | behaviour | 336 / 2235 | 28 / 143 | 284 / 1992 | - | 24 / 100 | - | - |
 | doc-text | 45 / 296 | 1 / 31 | 14 / 114 | - | 30 / 151 | - | - |
-| generator | 109 / 775 | 25 / 163 | 75 / 561 | - | 7 / 36 | 2 / 15 | - |
-| backlog | 16 / 121 | 2 / 4 | 14 / 117 | - | - | - | - |
-| retention | 10 / 142 | 3 / 56 | 7 / 86 | - | - | - | - |
+| generator | 110 / 780 | 25 / 163 | 76 / 566 | - | 7 / 36 | 2 / 15 | - |
+| backlog | 17 / 140 | 3 / 23 | 14 / 117 | - | - | - | - |
+| retention | 11 / 150 | 4 / 64 | 7 / 86 | - | - | - | - |
 | live-repo | 9 / 62 | - | 9 / 62 | - | - | - | - |
-| **total** | 525 / 3631 | 59 / 397 | 403 / 2932 | - | 61 / 287 | 2 / 15 | - |
+| **total** | 528 / 3663 | 61 / 424 | 404 / 2937 | - | 61 / 287 | 2 / 15 | - |
 
 ## Needs a verdict
 
@@ -337,6 +337,8 @@ None.
 | `TestWriteFindingsRecordCommand` | 14 | doc-text | function-covered | case: `_acceptance_reachability_blocker`, `_finding_dispositions_cli`, `acceptance_gate_report`, `finding_dispositions_path`, `plan_review_publication_status`, `write_finding_dispositions_record`; ported, no own case: `_plan_review_publication_status_cli`, `_write_findings_record_cli` [tier: ported, no own case] |
 | `TestCommitFloorCommand` | 31 | doc-text | mirrored | manual: the git5f-floor-cli-* cases (what is committed, what is refused with which code, with and without a foreign path in the index), git5f-floor-pending-* (the floor against the computed one) and git5g3-cli-floor-* (its flag beside each other flag of the group); a_waiting_floor_looser_than_heads_is_refused_before_anything_is_staged (git_transitions_5f_policy::tests) for the one refusal no input reaches, where virtual_floor is replaced as in the Python test; not covered: its tests of the command text (D-033 keeps them) (computed: mirrored, named in `rust/crates/workflow-core/src/git_transitions_5f_policy.rs`) |
 | `TestPlainCommandMalformedState` | 10 | doc-text | function-covered | case: `_acceptance_reachability_blocker` [tier: one function] |
+| `TestProgramTable` | 5 | generator | function-covered | ported, no own case: `path_for` [tier: ported, no own case, one function] |
+| `TestProgramStarts` | 19 | backlog | mirrored | manual: which program a command starts, with which PATH, variables and index: `workflow/tests/search_path.rs`, `workflow/tests/git_environment.rs`, `workflow-core/tests/host_programs.rs` and `workflow-core/tests/git_environment.rs`, and the exit code when the caller ignores SIGCHLD: `workflow/tests/cli.rs`; not covered: that two Python copies are equal, that the text of the Python and of the script starts no program in another way, a start from a thread and the syntax of Python 3.10, which are about the Python's own source (computed: needs-verdict, no parity case: `_default_run`, `belongs_to`, `program_options`) |
 
 ### `workflow_integration_test.py`
 
@@ -500,6 +502,7 @@ None.
 | `RetentionArchive` | 35 | retention | mirrored | manual: the rt3-archive-* cases and the unit tests of retention::apply::archive::tests (faults, swaps, order of syncs, two runs); test_a18 tests the Python test's own write guard and the bytecode half of test_a9 is about the Python interpreter, neither has a Rust counterpart (computed: mirrored, named in `rust/crates/workflow-core/src/retention/apply/archive/tests.rs`, `rust/parity/tools/w4c/gen_cases.py`) |
 | `RetentionRemove` | 25 | retention | function-covered | case: `main`; ported, no own case: `_differences`, `archive_item`, `build_report`, `remove_item`, `render_text` [tier: ported, no own case] |
 | `RetentionPrune` | 12 | retention | function-covered | ported, no own case: `_check_id`, `_has_leftover`, `_ttl_of` [tier: ported, no own case] |
+| `RetentionArchiveOwner` | 8 | retention | mirrored | manual: whose an archive is, for the report, prune and remove, before the lock and under it: `workflow-core/src/retention/apply/owners.rs` (computed: needs-verdict, no parity case: `_leftover_note`) |
 | `RetentionErrorPathsTwo` | 23 | retention | function-covered | case: `main` [tier: one function] |
 | `RetentionTestPins` | 6 | retention | function-covered | ported, no own case: `_archive_table`, `build_report` [tier: ported, no own case] |
 | `RetentionCrossDeviceWording` | 2 | retention | mirrored | manual: cases rt3-remove-cross-device-selection, rt3-remove-cross-device-selection-apply and rt3-remove-cross-device-rename record the exact next-step text for the preview, the apply at the selection and the rename (computed: needs-verdict, references no function of a ported module) |

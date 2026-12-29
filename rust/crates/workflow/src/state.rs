@@ -16,7 +16,7 @@ use workflow_core::clock::SystemClock;
 use workflow_core::forge::{DefaultRun, Forge, SystemEnviron};
 use workflow_core::gate_policy_history::{Gp, GpCache};
 use workflow_core::git::SystemGit;
-use workflow_core::git_transitions::system_python_program;
+use workflow_core::git_transitions::system_python;
 use workflow_core::git_transitions_5f_policy::PrForge;
 use workflow_core::git_transitions_5g::ObligationSeams;
 use workflow_core::git_transitions_5g3::{
@@ -52,7 +52,7 @@ pub(crate) fn run(prog: &str, args: Vec<OsString>, cwd: Option<&Path>) -> Outcom
     let env = FormatEnv::from_process();
     let colorize = can_colorize_stdout();
     let git = SystemGit::default();
-    let python = SystemGit::with_program(system_python_program());
+    let python = system_python(cwd.unwrap_or(Path::new(".")));
     let warn = StderrWarnings::for_process();
     let temp = SystemTempRoot;
     let cache = GpCache::new();

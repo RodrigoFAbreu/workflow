@@ -91,6 +91,13 @@ pub fn is_a(class: &str, ancestor: &str) -> bool {
     ancestry(class).contains(&ancestor)
 }
 
+impl From<crate::programs::Unresolved> for WorkflowError {
+    fn from(error: crate::programs::Unresolved) -> Self {
+        let error = crate::git::GitError::from(error);
+        WorkflowError::builtin(error.class_name(), error.to_string())
+    }
+}
+
 impl WorkflowError {
     /// A bare class: `class(message)`. Panics when `class` is not a workflow
     /// exception class (a programming error caught by tests).

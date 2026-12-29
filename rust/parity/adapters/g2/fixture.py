@@ -237,10 +237,10 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
             out = Stdout(env.get("PARITY_G2_STDOUT", ""), gone)
             if env.get("PARITY_G2_MANY_UNTRACKED"):
                 # Bash names the file that it cannot start, so git needs a place that is always the same.
-                programs = current / ".git/parity-bin"
+                programs = current.parent / "programs"
                 programs.mkdir()
                 (programs / "git").symlink_to(shutil.which("git"))
-                env["PATH"] = "/proc/self/cwd/.git/parity-bin:" + env["PATH"]
+                env["PATH"] = "/proc/self/cwd/../programs:" + env["PATH"]
                 many.mkdir()
                 for number in range(6000):
                     (many / f"{number:0200}").touch()

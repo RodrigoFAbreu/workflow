@@ -6,7 +6,7 @@
     "python": [
       "sh",
       "-c",
-      "mkdir -p .git/wbin && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'diff --cached --name-only'\"'\"') exit 128;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/wbin/git && chmod +x .git/wbin/git && PATH=\"$PWD/.git/wbin:$PATH\" && \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
+      "mkdir -p $HOME/wbin && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'diff --cached --name-only'\"'\"') exit 128;; esac' 'exec \"$REAL\" \"$@\"'; } > $HOME/wbin/git && chmod +x $HOME/wbin/git && PATH=\"$HOME/wbin:$PATH\" && \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
       "sh",
       "{PYTHON}",
       "{PARITY}/tools/steps/step.py",
@@ -24,7 +24,7 @@
     "rust": [
       "sh",
       "-c",
-      "mkdir -p .git/wbin && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'diff --cached --name-only'\"'\"') exit 128;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/wbin/git && chmod +x .git/wbin/git && PATH=\"$PWD/.git/wbin:$PATH\" && \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
+      "mkdir -p $HOME/wbin && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; printf \"%s\\n\" 'case \"$*\" in '\"'\"'diff --cached --name-only'\"'\"') exit 128;; esac' 'exec \"$REAL\" \"$@\"'; } > $HOME/wbin/git && chmod +x $HOME/wbin/git && PATH=\"$HOME/wbin:$PATH\" && \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
       "sh",
       "{RUST_TARGET}/workflow",
       "--now",

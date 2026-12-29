@@ -206,13 +206,13 @@ def parser_cases():
     cli("root-nonrepo", "next", files=files_for(), repo=False)
     cli("root-git-spawn-error", "next", files=files_for(), prelude="export PATH=/missing")
     cli("root-git-empty", "next", files=files_for() | {"bin/git": "#!/bin/sh\nexit 0\n"},
-        prelude='chmod +x bin/git; export PATH="$PWD/bin:$PATH"')
+        prelude='chmod +x bin/git; cp -R bin "$HOME"; export PATH="$HOME/bin:$PATH"')
     cli("root-git-invalid-utf8", "status", files={"bin/git": "#!/bin/sh\nprintf '\\377'\n"},
-        prelude='chmod +x bin/git; export PATH="$PWD/bin:$PATH"')
+        prelude='chmod +x bin/git; cp -R bin "$HOME"; export PATH="$HOME/bin:$PATH"')
     cli("root-deleted", "status", prelude="mkdir gone && cd gone && rmdir ../gone || exit 97")
     cli("root-deleted-during-git", "status",
         files={"bin/git": '#!/bin/sh\nrmdir "$PWD"\nexit 1\n'},
-        prelude='chmod +x bin/git; export PATH="$PWD/bin:$PATH"; mkdir gone && cd gone || exit 97')
+        prelude='chmod +x bin/git; cp -R bin "$HOME"; export PATH="$HOME/bin:$PATH"; mkdir gone && cd gone || exit 97')
 
 
 def declaration_cases():
@@ -354,7 +354,7 @@ def generator_cases():
         cli("generate-gen-" + label, "generate", files=fixture, prelude=pre)
     # PATH walk: CPython skips an entry whose exec fails with anything and tries the next one.
     walk = files_for({"file": FILE, "generator": ["gen", "ok"]})
-    path = 'export PATH="$PWD/a:$PWD/b:$PATH"'
+    path = 'cp -RP a b "$HOME"; export PATH="$HOME/a:$HOME/b:$PATH"'
     for label, first, setup in [
         ("skip-eacces", GENERATOR, "chmod +x b/gen"),
         ("skip-enoexec", "exit 97\n", "chmod +x a/gen b/gen"),
@@ -364,7 +364,7 @@ def generator_cases():
             files=walk | {"a/gen": first, "b/gen": GENERATOR}, prelude=setup + "; " + path)
     cli("generate-gen-path-first-error", "generate",
         files=files_for({"file": FILE, "generator": ["gen", "ok"]}) | {"a/gen": "exit 97\n", "b/keep": ""},
-        prelude='chmod +x a/gen; export PATH="$PWD/a:$PWD/b"')
+        prelude='chmod +x a/gen; cp -RP a b "$HOME"; export PATH="$HOME/a:$HOME/b"')
     cli("generate-gen-path-all-missing", "generate",
         files=walk | {"a/keep": "", "b/keep": ""}, prelude=path)
     cli("generate-gen-inherited-fd", "generate",

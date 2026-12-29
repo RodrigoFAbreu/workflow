@@ -286,10 +286,11 @@ fn open_removing(dir: &File, create: bool) -> R<Option<File>> {
     }
 }
 
-fn judge_removal_archive(dest: &Destination, id: &str) -> R<u64> {
+fn judge_removal_archive(finished: &Finished, id: &str) -> R<u64> {
+    let dest = &finished.dest;
     let name = format!("{id}{ARCHIVE_SUFFIX}");
-    let (info, indexed) = if let Some(dir) = dest.dir() {
-        let ids = archive::read_index(dir)?;
+    let (info, index) = if let Some(dir) = dest.dir() {
+        let index = archive::read_index(dir)?;
         (
             lstat_at(
                 dir,
@@ -299,13 +300,17 @@ fn judge_removal_archive(dest: &Destination, id: &str) -> R<u64> {
                 NOTHING,
             )?
             .filter(Metadata::is_file),
-            ids.contains(id),
+            index,
         )
     } else {
-        (None, false)
+        (None, archive::Index::default())
     };
-    let missing = match (info, indexed) {
-        (Some(info), true) => return Ok(info.size()),
+    let missing = match (info, index.contains(id)) {
+        (Some(info), true) => {
+            let us = finished.us();
+            archive::check_owner(index.owner(id, us), id, us, cli_text(&finished.repository))?;
+            return Ok(info.size());
+        }
         (Some(_), false) => "its line in index.jsonl",
         (None, true) => "the archive file",
         (None, false) => "the archive file and its line in index.jsonl",
@@ -368,7 +373,7 @@ fn select(
     let finished = select_finished(context, repo, id, options, "remove")
         .map_err(|error| note(error, None, id))?;
     let facts = || {
-        let archive_bytes = judge_removal_archive(&finished.dest, id)?;
+        let archive_bytes = judge_removal_archive(&finished, id)?;
         let dir = finished.dest.dir().expect("verified archive");
         git_tracked(context, &finished.root, id, "remove")?;
         let removing = open_removing(dir, false)?;
@@ -424,7 +429,7 @@ fn select(
             }
             device_check?;
         }
-        let program = program(context, options)?;
+        let program = program(context, &finished.root, options)?;
         Ok((
             removing,
             leftover,
@@ -543,6 +548,12 @@ fn flow(
         lock(dir, "`archive` or `remove`")?;
         probe("remove.reselect")?;
         let mut again = select(context, repo, id, options)?;
+        // Judged as ours in both, so a name that changed is one that is not the preview's.
+        let (us, now) = (sel.finished.us(), again.finished.us());
+        if let Some(now) = now.filter(|now| !us.is_some_and(|us| us.eq_ignore_ascii_case(now))) {
+            let owner = archive::Owner::Foreign(now.into());
+            archive::check_owner(owner, id, us, cli_text(&sel.finished.repository))?;
+        }
         let now_dir = again.finished.dest.dir().expect("verified archive");
         let changed = if identity(&dir.metadata()?) != identity(&now_dir.metadata()?) {
             Some("the archive directory was replaced while the lock was taken".into())

@@ -517,6 +517,15 @@ fn retention_view(result: Result<Value, ReportError>) -> S<(Value, Option<String
     }
 }
 
+/// The code of a pair of previews that admits no mode: the archive's, unless `remove` says whose
+/// archive it is.
+fn code_shown(archive: Option<String>, remove: Option<String>) -> Option<String> {
+    match remove.as_deref() {
+        Some("archive_foreign" | "archive_unproven") => remove,
+        _ => archive.or(remove),
+    }
+}
+
 fn preview_archive(ctx: &mut Ctx<'_>) -> S<Done> {
     archive_id(ctx)?;
     let id = &ctx.work_item_id;
@@ -533,7 +542,7 @@ fn preview_archive(ctx: &mut Ctx<'_>) -> S<Done> {
             return Err(refusal_with(
                 "RetentionError",
                 "archive and remove previews do not admit an apply mode",
-                archive_code.or(remove_code),
+                code_shown(archive_code, remove_code),
                 Some(
                     evidence
                         .into_iter()
@@ -541,7 +550,7 @@ fn preview_archive(ctx: &mut Ctx<'_>) -> S<Done> {
                         .collect::<serde_json::Map<_, _>>()
                         .into(),
                 ),
-            ))
+            ));
         }
     };
     let mut result = evidence;
@@ -711,4 +720,22 @@ pub fn run_forge_fixture(
             resolve: Some(&resolve),
         }),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::code_shown;
+
+    #[test]
+    fn a_refused_archive_preview_names_whose_the_archive_is() {
+        let shown = |archive: Option<&str>, remove: Option<&str>| {
+            code_shown(archive.map(str::to_owned), remove.map(str::to_owned))
+        };
+        for owner in ["archive_foreign", "archive_unproven"] {
+            assert_eq!(shown(Some("already_archived"), Some(owner)).unwrap(), owner);
+        }
+        let both = shown(Some("already_archived"), Some("archive_mismatch"));
+        assert_eq!(both.unwrap(), "already_archived");
+        assert_eq!(shown(None, Some("zstd_missing")).unwrap(), "zstd_missing");
+    }
 }

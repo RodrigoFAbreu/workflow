@@ -17,6 +17,7 @@ ARCHIVE = "archives/project/"
 REVIEW = ".ai-review/"
 COMPLETE = "MILESTONE_COMPLETE"
 A = "a" * 40
+URL = "https://github.com/owner/project/pull/{}"
 CASES = {}
 
 
@@ -40,8 +41,15 @@ def item(commit=A, last="2025-01-01", **entry):
     return {"phase": COMPLETE, "reviewed_implementation_head": commit, "last_transition": last, **entry}
 
 
-def pr(commit, state="MERGED", number=1, url="https://example.invalid/pr/1"):
-    return [{"state": state, "headRefOid": commit, "number": number, "url": url}]
+def pr(commit, state="MERGED", number=1):
+    return [{"state": state, "headRefOid": commit, "number": number, "url": URL.format(number)}]
+
+
+def line(id, number, size):
+    """The index line that `archive` writes for `id`."""
+    return json.dumps({"archived_at": "2025-11-01T00:00:00Z", "bytes": size, "files": 1,
+                       "pull_request": {"number": number, "url": URL.format(number)},
+                       "work_item_id": id}, sort_keys=True) + "\n"
 
 
 def state(items=(), **files):
@@ -165,6 +173,8 @@ TREE = state(ITEMS + [("open", {})], **{
     ARCHIVE + "open.tar.zst": "d",
     ARCHIVE + "unrelated.tar.zst": "other",
     ARCHIVE + "future.tar.zst": "",
+    ARCHIVE + "index.jsonl": line("old", 4, 1) + line("new-a", 1, 3) + line("open", 9, 1)
+    + line("unrelated", 10, 5) + line("future", 11, 0),
     ARCHIVE + ".tar.zst": "ignored",
     ARCHIVE + "notes.txt": "ignored",
     ARCHIVE + "folder.tar.zst/x": "dir",
@@ -239,6 +249,7 @@ main_case("raw-archive-name", CLI + ["--json"], files={
 main_case("raw-name-order", CLI + ["--json"], files={
     **state(), "archives/project/source": "x",
     b"archives/project/.removing/a\xff/x": "y", "archives/project/.removing/a/x": "y",
+    ARCHIVE + "index.jsonl": line("ab", 1, 1),
 }, setup=[{"mtime": ARCHIVE + "source", "us": NOW},
           {"link_bytes": ARCHIVE + "ab.tar.zst", "from": ARCHIVE + "source"},
           {"link_bytes": ARCHIVE + "a\u00ff.tar.zst", "from": ARCHIVE + "source"}],

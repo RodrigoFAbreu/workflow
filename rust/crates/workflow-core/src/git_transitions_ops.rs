@@ -90,7 +90,7 @@ pub fn dispatch(
         return crate::state_io_ops::dispatch(op, args, kwargs);
     };
     let git = SystemGit::default();
-    let python = SystemGit::with_program(t::system_python_program());
+    let python = t::system_python(Path::new("."));
     let temp = SystemTempRoot;
     let a = Args { op, args, kwargs };
     let root = |i| a.string(i, "repo_root").map(Path::new);

@@ -162,9 +162,10 @@ def rt3_main(spec):
                 fd = _os.open(spec["lock"], _os.O_DIRECTORY)
                 stack.callback(_os.close, fd)
                 _fcntl.flock(fd, _fcntl.LOCK_EX)
-            stack.enter_context(_patch.object(_rt, "subprocess", _Namespace(
-                run=lambda argv, **kwargs: _git(settings, argv, **kwargs),
-                Popen=_subprocess.Popen, PIPE=_subprocess.PIPE)))
+            programs = _Namespace(run=lambda argv, **kwargs: _git(settings, argv, **kwargs),
+                                  Popen=_subprocess.Popen, PIPE=_subprocess.PIPE)
+            for module in (_rt, _rt.workflow_forge):
+                stack.enter_context(_patch.object(module, "subprocess", programs))
             if "path" in spec:
                 stack.enter_context(_patch.dict(_os.environ, {"PATH": spec["path"]}))
             if "home" in spec:

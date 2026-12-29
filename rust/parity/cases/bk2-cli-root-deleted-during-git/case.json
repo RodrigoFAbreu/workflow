@@ -9,7 +9,7 @@
     "python": [
       "sh",
       "-c",
-      "chmod +x bin/git; export PATH=\"$PWD/bin:$PATH\"; mkdir gone && cd gone || exit 97\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "chmod +x bin/git; cp -R bin \"$HOME\"; export PATH=\"$HOME/bin:$PATH\"; mkdir gone && cd gone || exit 97\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
       "sh",
       "{PYTHON}",
       "-P",
@@ -20,7 +20,7 @@
     "rust": [
       "sh",
       "-c",
-      "chmod +x bin/git; export PATH=\"$PWD/bin:$PATH\"; mkdir gone && cd gone || exit 97\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "chmod +x bin/git; cp -R bin \"$HOME\"; export PATH=\"$HOME/bin:$PATH\"; mkdir gone && cd gone || exit 97\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
       "sh",
       "{RUST_TARGET}/workflow",
       "backlog",
