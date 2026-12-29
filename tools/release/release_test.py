@@ -3376,9 +3376,10 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn("        run: cargo clippy --workspace --all-targets --locked -- "
                       "-D warnings\n", job)
         test = _step_script(job, "cargo test")
-        self.assertIn("cargo test --workspace --locked", test)
+        self.assertIn("cargo test --workspace --locked --no-fail-fast\n", test)
         self.assertIn('read -r -a packages <<< "$PACKAGES"', test)
-        self.assertIn('cargo test --locked "${packages[@]}"', test)
+        self.assertIn('cargo test --locked --no-fail-fast "${packages[@]}"', test)
+        self.assertIn('          RUST_TEST_NOCAPTURE: "1"\n', job)
         self.assertNotIn("$PACKAGES\n", test.replace('<<< "$PACKAGES"', ""))
         self.assertNotIn("unittest", job)
 
