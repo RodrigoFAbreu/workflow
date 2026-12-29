@@ -1845,183 +1845,23 @@
       +      "wakeups": []
       +    }
 == jobscan.supervise: no anchor
-#json {"log":[["waits",70,{"__float__":"1003.0099999999993"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":null}
-   644 jobs/job-1/events.jsonl
-      @@ -2,0 +3,3 @@
-      +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ending", "job_id": "job-1", "owned_processes": 0, "seq": 3, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-      +{"at": "2026-01-02T03:04:10Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ended", "job_id": "job-1", "owned_processes": 0, "seq": 4, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-      +{"at": "2026-01-02T03:04:12Z", "event": "completed", "exit_code": null, "job_id": "job-1", "outcome": "SUCCESS", "reattached": true, "seq": 5, "telemetry": {"cost_usd": 0.25, "duration_api_ms": null, "job_seconds": 251, "results": 1, "tokens": 37, "turns": 1, "worker_seconds": 235}, "v": 1}
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerUnverifiableError","message":"job job-1's stdin anchor is not running or not recorded, so the job was not followed and nothing was reconciled. Its worker may still be doing good work: watch its log with `workflow-controller --runtime-dir <ROOT>/runtime follow <ROOT>/repo` and let its turn finish. It does not end by itself then, because its input stays open: when its turn has finished, or to stop it now, end it (`kill 4194400`); then run `workflow-controller resume <ROOT>/repo`","evidence":{"job_id":"job-1","worker_anchor":null,"worker_liveness":{"verdict":"active","row":"same_boot","reason":"a running member of the recorded process group is observed in this boot and pid namespace","process_answer":"live","process_basis":"leader_running","members":[],"recorded":{"pid":4194400,"pgid":4194400,"start_ticks":100,"boot_id":"boot-a","pid_namespace":"pid:[4026531836]","hostname":"host-a","machine_id":"machine-a"},"current":{"boot_id":"boot-a","pid_namespace":"pid:[4026531836]","hostname":"host-a","machine_id":"machine-a"}}}}}
    600 jobs/job-1/supervisor.lock
-   644 jobs/job-1.json
-      @@ -4 +4,2 @@
-      -  "event_seq": 2,
-      +  "ending_offset": 655,
-      +  "event_seq": 5,
-      @@ -14 +15 @@
-      -  "status": "LAUNCHED",
-      +  "status": "COMPLETED",
-      @@ -16 +17,64 @@
-      -  "updated_at": "2026-01-02T03:00:05Z",
-      +  "telemetry": {
-      +    "controller_version": null,
-      +    "cost_usd": 0.25,
-      +    "duration_api_ms": null,
-      +    "duration_ms": 1000,
-      +    "effort": "high",
-      +    "harness": "claude",
-      +    "job_seconds": 251,
-      +    "model": "m",
-      +    "models": {
-      +      "claude-opus-4-6": {
-      +        "cache_creation": 3,
-      +        "cache_read": 4,
-      +        "cost_usd": 0.25,
-      +        "input": 10,
-      +        "output": 20
-      +      }
-      +    },
-      +    "problems": [
-      +      {
-      +        "field": "duration_api_ms",
-      +        "kind": "missing_field",
-      +        "result_index": 0
-      +      }
-      +    ],
-      +    "results": 1,
-      +    "role": "implementer",
-      +    "tokens": {
-      +      "cache_creation": 3,
-      +      "cache_read": 4,
-      +      "input": 10,
-      +      "output": 20
-      +    },
-      +    "turns": 1,
-      +    "version": 1,
-      +    "worker_seconds": 235,
-      +    "workflow_version": null
-      +  },
-      +  "updated_at": "2026-01-02T03:04:11Z",
-      +  "usage_record": {
-      +    "cache_read": 4,
-      +    "cache_write": 3,
-      +    "cost": 0.25,
-      +    "cost_source": "reported",
-      +    "currency": "USD",
-      +    "harness": "claude-code",
-      +    "input": 10,
-      +    "model": "claude-opus-4-6",
-      +    "output": 20,
-      +    "price_table_version": 2,
-      +    "provider": "anthropic",
-      +    "quality": {
-      +      "cache_read": "reported",
-      +      "cache_write": "reported",
-      +      "input": "reported",
-      +      "output": "reported",
-      +      "reasoning": "unknown"
-      +    },
-      +    "reasoning": null,
-      +    "subagent_total_tokens": null,
-      +    "turns": 1,
-      +    "version": 1,
-      +    "wall_ms": 1000
-      +  },
-      @@ -17,0 +82,62 @@
-      +  "worker": {
-      +    "duration_ms": 1000,
-      +    "exit_code": null,
-      +    "is_error": false,
-      +    "num_turns": 1,
-      +    "owned_processes_seen": {
-      +      "count": 0,
-      +      "sample": []
-      +    },
-      +    "permission_denials": [],
-      +    "result_excerpt": "done",
-      +    "session_id": "11111111-2222-4333-8444-555555555555",
-      +    "stderr_path": "<ROOT>/tree/stderr",
-      +    "stdout_path": "<ROOT>/tree/stdout",
-      +    "stop_reason": "end_turn",
-      +    "stream_diagnosis": {
-      +      "command_lifecycle_anomalies": [],
-      +      "command_lifecycles": [],
-      +      "ending_point": 655,
-      +      "exit_status": null,
-      +      "exit_status_known": false,
-      +      "ignored_settlements": [],
-      +      "malformed_lines": [],
-      +      "mode": "streaming",
-      +      "owned_work_at_exit": {
-      +        "fire_matched_wakeups": [],
-      +        "open_brackets": [],
-      +        "pending_wakeups": [],
-      +        "tasks": []
-      +      },
-      +      "reason": "quiescent_terminal_turn",
-      +      "result_count": 1,
-      +      "results": [
-      +        {
-      +          "offset": 130,
-      +          "origin": null,
-      +          "queued_turn_count": 0,
-      +          "terminal_reason": "completed"
-      +        }
-      +      ],
-      +      "secondary_reasons": [],
-      +      "supervisor_facts": {
-      +        "command_lifecycle_overdue_command_uuid": null,
-      +        "command_lifecycle_overdue_declared_at": null,
-      +        "ending_offset": 655,
-      +        "settled_wakeups": [],
-      +        "timed_out": false,
-      +        "wakeup_overdue_declared_at": null
-      +      },
-      +      "tasks_killed_after_end": [],
-      +      "tasks_seen": [],
-      +      "turn_open_at_exit": false,
-      +      "turns": 1,
-      +      "unknown_events": [],
-      +      "usage_limit": null,
-      +      "wakeup_stops": [],
-      +      "wakeups_seen": []
-      +    },
-      +    "subtype": "success",
-      +    "terminal_reason": "completed",
-      +    "total_cost_usd": 0.25
-      +  },
-      @@ -20,0 +147 @@
-      +  "worker_outcome": "SUCCESS",
-      @@ -37,2 +164,12 @@
-      -    "since": "2026-01-02T03:00:05Z",
-      -    "state": "STARTING"
-      +    "excluded_processes": [],
-      +    "owned_processes": [],
-      +    "owned_processes_seen_count": 0,
-      +    "scan": "verified",
-      +    "since": "2026-01-02T03:04:08Z",
-      +    "state": "ENDED",
-      +    "turns": 1,
-      +    "waiting_on": {
-      +      "command_lifecycles": [],
-      +      "tasks": [],
-      +      "wakeups": []
-      +    }
 == jobscan.supervise: it leaves work
 #json {"log":[["waits",3,{"__float__":"1000.1099999999999"}],["release",10,4194500],["waits",36,{"__float__":"1006.2600000000009"}],["end_anchor",9,4194500]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":null}
    644 jobs/job-1/events.jsonl
-      @@ -2,0 +3,6 @@
-      +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ending", "job_id": "job-1", "owned_processes": 2, "seq": 3, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-      +{"at": "2026-01-02T03:04:10Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_draining", "job_id": "job-1", "owned_processes": 2, "seq": 4, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-      +{"at": "2026-01-02T03:04:12Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_draining", "job_id": "job-1", "owned_processes": 1, "seq": 5, "state_changed": false, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-      +{"at": "2026-01-02T03:04:14Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_draining", "job_id": "job-1", "owned_processes": 0, "seq": 6, "state_changed": false, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-      +{"at": "2026-01-02T03:04:17Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ended", "job_id": "job-1", "owned_processes": 0, "seq": 7, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-      +{"at": "2026-01-02T03:04:19Z", "event": "completed", "exit_code": null, "job_id": "job-1", "outcome": "SUCCESS", "reattached": true, "seq": 8, "telemetry": {"cost_usd": 0.25, "duration_api_ms": null, "job_seconds": 258, "results": 1, "tokens": 37, "turns": 1, "worker_seconds": 235}, "v": 1}
+      @@ -2,0 +3,5 @@
+      +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ending", "job_id": "job-1", "owned_processes": 1, "seq": 3, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
+      +{"at": "2026-01-02T03:04:10Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_draining", "job_id": "job-1", "owned_processes": 1, "seq": 4, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
+      +{"at": "2026-01-02T03:04:12Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_draining", "job_id": "job-1", "owned_processes": 0, "seq": 5, "state_changed": false, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
+      +{"at": "2026-01-02T03:04:15Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ended", "job_id": "job-1", "owned_processes": 0, "seq": 6, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
+      +{"at": "2026-01-02T03:04:17Z", "event": "completed", "exit_code": null, "job_id": "job-1", "outcome": "SUCCESS", "reattached": true, "seq": 7, "telemetry": {"cost_usd": 0.25, "duration_api_ms": null, "job_seconds": 256, "results": 1, "tokens": 37, "turns": 1, "worker_seconds": 235}, "v": 1}
    600 jobs/job-1/supervisor.lock
    644 jobs/job-1.json
       @@ -4 +4,2 @@
       -  "event_seq": 2,
       +  "ending_offset": 655,
-      +  "event_seq": 8,
+      +  "event_seq": 7,
       @@ -14 +15 @@
       -  "status": "LAUNCHED",
       +  "status": "COMPLETED",
@@ -2034,7 +1874,7 @@
       +    "duration_ms": 1000,
       +    "effort": "high",
       +    "harness": "claude",
-      +    "job_seconds": 258,
+      +    "job_seconds": 256,
       +    "model": "m",
       +    "models": {
       +      "claude-opus-4-6": {
@@ -2065,7 +1905,7 @@
       +    "worker_seconds": 235,
       +    "workflow_version": null
       +  },
-      +  "updated_at": "2026-01-02T03:04:18Z",
+      +  "updated_at": "2026-01-02T03:04:16Z",
       +  "usage_record": {
       +    "cache_read": 4,
       +    "cache_write": 3,
@@ -2091,26 +1931,20 @@
       +    "version": 1,
       +    "wall_ms": 1000
       +  },
-      @@ -17,0 +82,75 @@
+      @@ -17,0 +82,69 @@
       +  "worker": {
       +    "duration_ms": 1000,
       +    "exit_code": null,
       +    "is_error": false,
       +    "num_turns": 1,
       +    "owned_processes_seen": {
-      +      "count": 2,
+      +      "count": 1,
       +      "sample": [
       +        {
       +          "cmdline": "server --port 1",
       +          "pid": 4194600,
       +          "source": "tag",
       +          "start_ticks": 400
-      +        },
-      +        {
-      +          "cmdline": "make all",
-      +          "pid": 4194401,
-      +          "source": "group",
-      +          "start_ticks": 300
       +        }
       +      ]
       +    },
@@ -2167,16 +2001,16 @@
       +    "terminal_reason": "completed",
       +    "total_cost_usd": 0.25
       +  },
-      @@ -29,0 +169 @@
+      @@ -29,0 +163 @@
       +  "worker_outcome": "SUCCESS",
-      @@ -46,2 +186,12 @@
+      @@ -46,2 +180,12 @@
       -    "since": "2026-01-02T03:00:05Z",
       -    "state": "STARTING"
       +    "excluded_processes": [],
       +    "owned_processes": [],
-      +    "owned_processes_seen_count": 2,
+      +    "owned_processes_seen_count": 1,
       +    "scan": "verified",
-      +    "since": "2026-01-02T03:04:15Z",
+      +    "since": "2026-01-02T03:04:13Z",
       +    "state": "ENDED",
       +    "turns": 1,
       +    "waiting_on": {

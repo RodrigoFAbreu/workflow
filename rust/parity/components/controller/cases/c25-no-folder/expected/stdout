@@ -1,10 +1,10 @@
 == a step
 $ inspect .
-stderr FileNotFoundError: [Errno 2] No such file or directory
-exit 1
+stderr error: . is not a Git repository: the working folder does not exist any more
+exit 20
 $ inspect repo
-stderr FileNotFoundError: [Errno 2] No such file or directory
-exit 1
+stderr error: repo is not a Git repository: the working folder does not exist any more
+exit 20
 $ step .
-stderr FileNotFoundError: [Errno 2] No such file or directory
-exit 1
+stderr error: . is not a Git repository: the working folder does not exist any more
+exit 20

@@ -173,7 +173,7 @@ exit 45
 process w runs
 == a tool still runs
 $ resume --abandon c23b-a --acknowledge-unverifiable-worker repo
-stderr error: `resume --abandon 'c23b-a'` refused, and no flag overrides it: Job c23b-a's worker has ended, but 2 process(es) it owns are still running: pid <w> (sleep 300), pid <t> (sleep 300). Wait for them, or end them (`kill <w> <t>`); then run `workflow-controller resume --abandon c23b-a <ROOT>/repo`.
+stderr error: `resume --abandon 'c23b-a'` refused, and no flag overrides it: Job c23b-a's worker has ended, but 1 process(es) it owns are still running: pid <t> (sleep 300). Wait for them, or end them (`kill <t>`); then run `workflow-controller resume --abandon c23b-a <ROOT>/repo`.
 exit 45
 made home/.config/workflow-controller/settings.json 644
 process w runs

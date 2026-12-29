@@ -308,7 +308,7 @@ ok null
 ok ""
 == ["sh", "cd s17/m && cp .git/index .git/config .."]
 ok ""
-== ["land", "<ROOT>/s17/m", "s17", "<ROOT>/s17/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "m -c core.fsmonitor=false rev-parse -q --verify --end-of-options refs/heads/trunk", "nth": 2, "exit": 128, "stderr": "kept: b"}]}]
+== ["land", "<ROOT>/s17/m", "s17", "<ROOT>/s17/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "m -c core.fsmonitor= rev-parse -q --verify --end-of-options refs/heads/trunk", "nth": 2, "exit": 128, "stderr": "kept: b"}]}]
 ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the merge did not report success (git merge failed (exit 128): kept: a) and the branch could not be read afterwards: git rev-parse failed (exit 128): kept: b"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s17/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
 ok "same index"
@@ -326,7 +326,7 @@ ok null
 ok ""
 == ["sh", "cd s18/m && cp .git/index .git/config .."]
 ok ""
-== ["land", "<ROOT>/s18/m", "s18", "<ROOT>/s18/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "m -c core.fsmonitor=false rev-parse -q --verify --end-of-options refs/heads/trunk", "nth": 2, "missing": true}]}]
+== ["land", "<ROOT>/s18/m", "s18", "<ROOT>/s18/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "m -c core.fsmonitor= rev-parse -q --verify --end-of-options refs/heads/trunk", "nth": 2, "missing": true}]}]
 ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the merge did not report success (git merge failed (exit 128): kept: a) and the branch could not be read afterwards: git rev-parse could not run: [Errno 2] No such file or directory: 'git'"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s18/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
 ok "same index"
@@ -344,7 +344,7 @@ ok null
 ok ""
 == ["sh", "cd s19/m && cp .git/index .git/config .."]
 ok ""
-== ["land", "<ROOT>/s19/m", "s19", "<ROOT>/s19/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "/m -c core.fsmonitor=false status", "nth": 2, "exit": 128, "stderr": "kept: c"}]}]
+== ["land", "<ROOT>/s19/m", "s19", "<ROOT>/s19/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "/m -c core.fsmonitor= status", "nth": 2, "exit": 128, "stderr": "kept: c"}]}]
 ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the merge failed (git merge failed (exit 128): kept: a) and the managed tree could not be read afterwards: git status failed (exit 128): kept: c"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s19/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
 ok "same index"
@@ -362,7 +362,7 @@ ok null
 ok ""
 == ["sh", "cd s20/m && cp .git/index .git/config .."]
 ok ""
-== ["land", "<ROOT>/s20/m", "s20", "<ROOT>/s20/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "/m -c core.fsmonitor=false ls-files", "nth": 2, "missing": true}]}]
+== ["land", "<ROOT>/s20/m", "s20", "<ROOT>/s20/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: a"}, {"when": "/m -c core.fsmonitor= ls-files", "nth": 2, "missing": true}]}]
 ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the merge failed (git merge failed (exit 128): kept: a) and the managed tree could not be read afterwards: git ls-files could not run: [Errno 2] No such file or directory: 'git'"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s20/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
 ok "same index"
@@ -380,7 +380,7 @@ ok null
 ok ""
 == ["sh", "cd s21/m && cp .git/index .git/config .."]
 ok ""
-== ["land", "<ROOT>/s21/m", "s21", "<ROOT>/s21/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: late", "after": "true"}, {"when": "/m -c core.fsmonitor=false status", "nth": 2, "exit": 128, "stderr": "kept: c"}]}]
+== ["land", "<ROOT>/s21/m", "s21", "<ROOT>/s21/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 128, "stderr": "kept: late", "after": "true"}, {"when": "/m -c core.fsmonitor= status", "nth": 2, "exit": 128, "stderr": "kept: c"}]}]
 ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the managed repository could not be read: git status failed (exit 128): kept: c"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s21/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
 ok "other index"

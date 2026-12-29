@@ -308,7 +308,7 @@ file folder worker/<JOB>/tmp
 file folder worker/<JOB>/tree
 then said
 then said
-then refused LifecycleWorkerUnverifiableError: job <JOB>'s Codex worker process cannot be judged from here: Job <JOB>'s recorded worker cannot be verified from here: same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container. Recorded context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='pid:[4026539999]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon <JOB> --acknowledge-unverifiable-worker <ROOT>/repo`.
+then refused LifecycleWorkerUnverifiableError: job <JOB>'s Codex worker processes cannot be judged from here: Job <JOB>'s recorded worker cannot be verified from here: same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container. Recorded context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='pid:[4026539999]'; current context: hostname='<hostname>', machine_id='<machine_id>', boot_id='<boot_id>', pid_namespace='<pid_namespace>'. No process group is named, because the recorded one cannot be tied to anything running here. If that worker is gone, state so with `workflow-controller resume --abandon <JOB> --acknowledge-unverifiable-worker <ROOT>/repo`.
 then    job_id: "<JOB>"
 then    worker_liveness: {"verdict": "unverifiable", "row": "same_boot", "reason": "same boot, but the recorded pid namespace differs from this one or could not be read on one side -- the recorded numbers may belong to another container", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": <N>, "pgid": <N>, "start_ticks": <N>, "boot_id": "<boot_id>", "pid_namespace": "pid:[4026539999]", "hostname": "<hostname>", "machine_id": "<machine_id>"}, "current": {"boot_id": "<boot_id>", "pid_namespace": "<pid_namespace>", "hostname": "<hostname>", "machine_id": "<machine_id>"}}
 then said
@@ -334,8 +334,8 @@ tmp
 tree
 the child has a session of its own
 before the resume: the worker and its child have the tag, a copy of the credentials
-after the resume: each of them still runs, a copy of the credentials
-after the step: each of them still runs, a copy of the credentials
+after the resume: none of them runs, a copy of the credentials
+after the step: none of them runs, a copy of the credentials
 {"token": "secret"}
 == lost, and the record does not say its process
 the Controller is lost

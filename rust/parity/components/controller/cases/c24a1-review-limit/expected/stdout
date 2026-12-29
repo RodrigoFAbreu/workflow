@@ -6,7 +6,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "1ee570456ce3cac9"}
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -135,7 +135,7 @@ made rt/jobs/<ID 5>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -222,7 +222,7 @@ exit 10
 made rt/jobs/<ID 7>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -405,7 +405,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - features
 codex [features]
 codex [list]
@@ -505,7 +505,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - app-server
 codex [app-server]
 codex [--strict-config]
@@ -629,7 +629,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - exec
 codex [exec]
 codex [--strict-config]
@@ -761,7 +761,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - mcp
 codex [mcp]
 codex [list]
@@ -861,7 +861,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>:run-<RANDOM>
 codex - features
 codex [features]
 codex [list]
@@ -961,7 +961,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>:run-<RANDOM>
 codex - app-server
 codex [app-server]
 codex [--strict-config]
@@ -1085,7 +1085,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>:run-<RANDOM>
 codex - exec
 codex [exec]
 codex [--strict-config]
@@ -1217,7 +1217,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>:run-<RANDOM>
 hub POST /api/v1/events HTTP/1.1 with the key: lane_blocked
 hub POST /api/v1/events HTTP/1.1 with the key: run_finished
 hub POST /api/v1/events HTTP/1.1 with the key: usage_paused
@@ -1237,7 +1237,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "1ee570456ce3cac9"}
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -1368,7 +1368,7 @@ made rt/jobs/<ID 5>.json 644
    controller_generation: 1
    controller_runtime: as before
    controller_settings: as before
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -1404,7 +1404,7 @@ made rt/jobs/<ID 5>/events.jsonl 600
 made rt/jobs/<ID 6>.json 644
    controller_generation: 1
    controller_runtime: as before
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -1613,7 +1613,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - features
 codex [features]
 codex [list]
@@ -1713,7 +1713,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - app-server
 codex [app-server]
 codex [--strict-config]
@@ -1837,7 +1837,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - exec
 codex [exec]
 codex [--strict-config]
@@ -1969,7 +1969,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - mcp
 codex [mcp]
 codex [list]
@@ -2069,7 +2069,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>:run-<RANDOM>
 codex - features
 codex [features]
 codex [list]
@@ -2169,7 +2169,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>:run-<RANDOM>
 codex - app-server
 codex [app-server]
 codex [--strict-config]
@@ -2293,7 +2293,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>:run-<RANDOM>
 codex - exec
 codex [exec]
 codex [--strict-config]
@@ -2425,7 +2425,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 5>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 5>:run-<RANDOM>
 hub POST /api/v1/events HTTP/1.1 with the key: lane_blocked
 hub POST /api/v1/events HTTP/1.1 with the key: run_finished
 hub POST /api/v1/events HTTP/1.1 with the key: usage_paused

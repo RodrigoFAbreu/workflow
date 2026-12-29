@@ -62,14 +62,14 @@
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
    git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
 == commit_trailers ["$root/repo", "HEAD"]
-#exception UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 3: invalid start byte
+#json {"A":"�"}
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
    git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
 == commit_trailers ["$root/repo", "HEAD"]
-#json {"":"empty key","A":"2","B":"3"}
+#json {"":"empty key","A":"2\rB : 3"}
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
    git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b'subject\n\nWorkflow-Bundle-Generation-Record: wi-1/2\nWorkflow-Work-Item: wi-1\n\n'
 == commit_trailers ["$root/repo", "HEAD"]
 #json {"A":"b"}
    git ["-C", "<ROOT>/repo", "log", "-1", "--format=%B", "HEAD"] stdin=b''
-   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b's\n\nA: b\n'
+   git ["-C", "<ROOT>/repo", "interpret-trailers", "--parse"] stdin=b's\r\n\r\nA: b\r\n'

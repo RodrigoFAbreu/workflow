@@ -154,35 +154,39 @@ ok ""
 == ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"recording\"}, \"worker_process\": [1]}'"]
 ok ""
 == ["reconcile", {}]
-ok "INTERRUPTED"
+refused class "LifecycleWorkerUnverifiableError"
+refused code "LIFECYCLE_WORKER_UNVERIFIABLE"
+refused message "job job1's Codex review processes cannot be judged from here: <GUIDANCE for malformed>"
+refused evidence job_id "job1"
+refused evidence worker_liveness {"verdict": "unverifiable", "row": "malformed", "reason": "the recorded worker_process carries no usable pid/pgid/start_ticks (pid=None, pgid=None, start_ticks=None)", "process_answer": null, "process_basis": null, "members": [], "recorded": {"pid": null, "pgid": null, "start_ticks": null, "boot_id": null, "pid_namespace": null, "hostname": null, "machine_id": null}, "current": {"boot_id": "<MACHINE>", "pid_namespace": "<MACHINE>", "hostname": "<MACHINE>", "machine_id": "<MACHINE>"}}
 == ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
-ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:29Z\"]"
+ok "job1.json [\"LAUNCHED\", null, null, null, null]"
 ok ""
 == ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"recording\"}, \"ownership_tag\": 5}'"]
 ok ""
 == ["reconcile", {}]
 ok "INTERRUPTED"
 == ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
-ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:31Z\"]"
+ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:29Z\"]"
 ok ""
 == ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"recording\"}, \"worker_state\": []}'"]
 ok ""
 == ["reconcile", {}]
 ok "INTERRUPTED"
 == ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
-ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:33Z\"]"
+ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:31Z\"]"
 ok ""
 == ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"recording\"}, \"worker_outcome\": [1]}'"]
 ok ""
 == ["reconcile", {}]
 ok "INTERRUPTED"
 == ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
-ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:35Z\"]"
+ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:33Z\"]"
 ok ""
 == ["sh", "rm -f rt/jobs/*.json; cp first rt/jobs/job1.json; python3 launched.py again '{\"codex_review\": {\"stage\": \"recording\"}, \"branch_binding\": 7}'"]
 ok ""
 == ["reconcile", {}]
 ok "INTERRUPTED"
 == ["sh", "cd rt/jobs; for f in *.json; do python3 -c \"import json, sys; r = json.load(open(sys.argv[1])); print(sys.argv[1], json.dumps([r.get(k) for k in ('status', 'transition_verified', 'observed_phase_after', 'reconciliation_evidence', 'reconciled_at')]))\" $f; done"]
-ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:37Z\"]"
+ok "job1.json [\"INTERRUPTED\", null, \"AWAITING_LOCAL_PLAN_REVIEW\", null, \"2026-01-02T03:04:35Z\"]"
 ok ""

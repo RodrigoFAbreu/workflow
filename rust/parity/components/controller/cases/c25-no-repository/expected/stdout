@@ -1,18 +1,22 @@
 == the root
 $ inspect /
-stderr FileNotFoundError: [Errno 2] No such file or directory: 'git'
-exit 1
+stderr error: cannot tell whether / is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
+exit 20
 $ explain /
-stderr FileNotFoundError: [Errno 2] No such file or directory: 'git'
-exit 1
+stderr error: cannot tell whether / is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
+exit 20
 $ step /
-stderr FileNotFoundError: [Errno 2] No such file or directory: 'git'
-exit 1
+stderr error: cannot tell whether / is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
+exit 20
 made home/.config/workflow-controller/settings.json 644
+made rt/notifications.jsonl 600
+   at: "<NOW>"
+   detail: "no SignalHub URL or API key; looked in: $SIGNALHUB_URL, notifications.url, <HOME>/.config/signalhub/url, $SIGNALHUB_API_KEY, <HOME>/.config/signalhub/api-key"
+   status: "not_configured"
 == a folder with programs
 $ inspect /usr
-stderr FileNotFoundError: [Errno 2] No such file or directory: 'git'
-exit 1
+stderr error: cannot tell whether /usr is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
+exit 20
 $ inspect /usr/bin
-stderr FileNotFoundError: [Errno 2] No such file or directory: 'git'
-exit 1
+stderr error: cannot tell whether /usr/bin is in a Git repository: git was not found on PATH outside that folder (/usr/bin/git is not used: it lies in the repository, or its PATH entry is not absolute)
+exit 20

@@ -3,20 +3,20 @@ one = f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
 == config_probe ["repo", ["--get-regexp", "^hook\\."]]
 #json null
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
-   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--get-regexp", "^hook\\."] stdin=null
+   git ["-C", "repo", "-c", "core.fsmonitor=", "config", "--get-regexp", "^hook\\."] stdin=null
 == config_probe ["repo", ["--get-regexp", "^hook\\."]]
 #str hook.x.event post-merge
 
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
-   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--get-regexp", "^hook\\."] stdin=null
+   git ["-C", "repo", "-c", "core.fsmonitor=", "config", "--get-regexp", "^hook\\."] stdin=null
 == config_probe ["repo", ["--get-regexp", "["]]
-#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 6): <stderr of git config>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","config","--get-regexp","["],"exit_code":6,"stderr":"<stderr of git config>"}}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 6): <stderr of git config>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=","config","--get-regexp","["],"exit_code":6,"stderr":"<stderr of git config>"}}
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
-   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--get-regexp", "["] stdin=null
+   git ["-C", "repo", "-c", "core.fsmonitor=", "config", "--get-regexp", "["] stdin=null
 == config_probe ["repo", ["--bad-option"]]
-#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 129): <stderr of git config>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","config","--bad-option"],"exit_code":129,"stderr":"<stderr of git config>"}}
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 129): <stderr of git config>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=","config","--bad-option"],"exit_code":129,"stderr":"<stderr of git config>"}}
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
-   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--bad-option"] stdin=null
+   git ["-C", "repo", "-c", "core.fsmonitor=", "config", "--bad-option"] stdin=null
 == checkout_branch_at ["repo", "work", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
 #json null
    env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C

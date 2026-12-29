@@ -1,60 +1,60 @@
 == ["sh", ". ./lib.sh; managed m; clean m; mv m m0; cp -a m0 m"]
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
-ok "2510947ba90f6214c1d4231d478f198c7439b990"
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
+ok "27b2a19796915c14e94870be18301d0ad3a997fa"
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\necho pending > src.txt; git commit -q -am 'pendi
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
-ok "2d2bdc198f01f63a6469fbd7f161c4d9a3735df0"
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
+ok "d30b12b7b0e88c7dc4da67c49e3514b80d16e20c"
 == ["sh", ". ./lib.sh; git -C m log --format='%H %P %s'"]
-ok "2d2bdc198f01f63a6469fbd7f161c4d9a3735df0 2510947ba90f6214c1d4231d478f198c7439b990 pending entry"
-ok "2510947ba90f6214c1d4231d478f198c7439b990  init"
+ok "d30b12b7b0e88c7dc4da67c49e3514b80d16e20c 27b2a19796915c14e94870be18301d0ad3a997fa pending entry"
+ok "27b2a19796915c14e94870be18301d0ad3a997fa  init"
 ok ""
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\ntrue\nEOF"]
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
-ok "2510947ba90f6214c1d4231d478f198c7439b990"
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
+ok "27b2a19796915c14e94870be18301d0ad3a997fa"
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\necho 'no such entry' >&2; exit 1\nEOF"]
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
 refused {"class": "CarryError", "code": "CarryError", "message": "the Workflow refused to commit the pending entry (recorder_commit_pending): no such entry", "evidence": {"reason": "recorder_commit_pending", "workflow_class": "RuntimeError", "cause": "carry_commit_pending_failed"}}
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\ngit commit -q --allow-empty -m other; echo pendi
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
-refused {"class": "CarryError", "code": "CarryError", "message": "the commit c0d59ba2bb5ecf61751bee13d68d21ef35e56b21 is not the only step from 2510947ba90f6214c1d4231d478f198c7439b990 on the managed branch", "evidence": {"detail": "branch_moved", "commit": "c0d59ba2bb5ecf61751bee13d68d21ef35e56b21", "parents": ["e4da6583c304ddd2b5276e956905958c5f7226c9"], "branch_commit": "c0d59ba2bb5ecf61751bee13d68d21ef35e56b21", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "cause": "carry_commit_pending_failed"}}
-== ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\ngit commit -q --allow-empty -m a; echo 2510947ba
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the commit 221cd17c3698aa0b11d4bbce41b37e5e39008b7a is not the only step from 27b2a19796915c14e94870be18301d0ad3a997fa on the managed branch", "evidence": {"detail": "branch_moved", "commit": "221cd17c3698aa0b11d4bbce41b37e5e39008b7a", "parents": ["52c94cc7327686ad257e8d5bdfda501478474a3e"], "branch_commit": "221cd17c3698aa0b11d4bbce41b37e5e39008b7a", "pre_step_head": "27b2a19796915c14e94870be18301d0ad3a997fa", "cause": "carry_commit_pending_failed"}}
+== ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\ngit commit -q --allow-empty -m a; echo 27b2a1979
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
-refused {"class": "CarryError", "code": "CarryError", "message": "the commit 2510947ba90f6214c1d4231d478f198c7439b990 is not the only step from 2510947ba90f6214c1d4231d478f198c7439b990 on the managed branch", "evidence": {"detail": "branch_moved", "commit": "2510947ba90f6214c1d4231d478f198c7439b990", "parents": [], "branch_commit": "11f7eda57f0e080af5c4db7cc8007953bda3e815", "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "cause": "carry_commit_pending_failed"}}
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the commit 27b2a19796915c14e94870be18301d0ad3a997fa is not the only step from 27b2a19796915c14e94870be18301d0ad3a997fa on the managed branch", "evidence": {"detail": "branch_moved", "commit": "27b2a19796915c14e94870be18301d0ad3a997fa", "parents": [], "branch_commit": "8fbadfd0ebc7efb7ddf9d9d05ba728c7760e2925", "pre_step_head": "27b2a19796915c14e94870be18301d0ad3a997fa", "cause": "carry_commit_pending_failed"}}
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\ngit commit -q --allow-empty -m a; git checkout -
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
-refused {"class": "CarryError", "code": "CarryError", "message": "the commit 11f7eda57f0e080af5c4db7cc8007953bda3e815 is not the only step from 2510947ba90f6214c1d4231d478f198c7439b990 on the managed branch", "evidence": {"detail": "branch_moved", "commit": "11f7eda57f0e080af5c4db7cc8007953bda3e815", "parents": ["2510947ba90f6214c1d4231d478f198c7439b990"], "branch_commit": null, "pre_step_head": "2510947ba90f6214c1d4231d478f198c7439b990", "cause": "carry_commit_pending_failed"}}
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the commit 8fbadfd0ebc7efb7ddf9d9d05ba728c7760e2925 is not the only step from 27b2a19796915c14e94870be18301d0ad3a997fa on the managed branch", "evidence": {"detail": "branch_moved", "commit": "8fbadfd0ebc7efb7ddf9d9d05ba728c7760e2925", "parents": ["27b2a19796915c14e94870be18301d0ad3a997fa"], "branch_commit": null, "pre_step_head": "27b2a19796915c14e94870be18301d0ad3a997fa", "cause": "carry_commit_pending_failed"}}
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\ngit commit -q --allow-empty -m a; git rev-parse
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
-ok "11f7eda57f0e080af5c4db7cc8007953bda3e815"
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
+ok "8fbadfd0ebc7efb7ddf9d9d05ba728c7760e2925"
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\necho 0123456789012345678901234567890123456789\nE
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
 refused {"class": "CarryError", "code": "CarryError", "message": "the commit could not be read: git rev-list failed (exit 128): <STDERR>", "evidence": {"detail": "unreadable", "commit": "0123456789012345678901234567890123456789", "cause": "carry_commit_pending_failed"}}
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\necho pending > src.txt; git commit -q -am 'pendi
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {"faults": [{"when": "rev-list", "exit": 128, "stderr": "kept: list"}]}]
-refused {"class": "CarryError", "code": "CarryError", "message": "the commit could not be read: git rev-list failed (exit 128): kept: list", "evidence": {"detail": "unreadable", "commit": "2d2bdc198f01f63a6469fbd7f161c4d9a3735df0", "cause": "carry_commit_pending_failed"}}
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {"faults": [{"when": "rev-list", "exit": 128, "stderr": "kept: list"}]}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the commit could not be read: git rev-list failed (exit 128): kept: list", "evidence": {"detail": "unreadable", "commit": "d30b12b7b0e88c7dc4da67c49e3514b80d16e20c", "cause": "carry_commit_pending_failed"}}
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\necho pending > src.txt; git commit -q -am 'pendi
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {"faults": [{"when": "rev-parse", "missing": true}, {"when": "symbolic-ref", "missing": true}]}]
-refused {"class": "CarryError", "code": "CarryError", "message": "the commit could not be read: git symbolic-ref could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"detail": "unreadable", "commit": "2d2bdc198f01f63a6469fbd7f161c4d9a3735df0", "cause": "carry_commit_pending_failed"}}
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {"faults": [{"when": "rev-parse", "missing": true}, {"when": "symbolic-ref", "missing": true}]}]
+refused {"class": "CarryError", "code": "CarryError", "message": "the commit could not be read: git symbolic-ref could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"detail": "unreadable", "commit": "d30b12b7b0e88c7dc4da67c49e3514b80d16e20c", "cause": "carry_commit_pending_failed"}}
 == ["sh", ". ./lib.sh; rm -rf m; cp -a m0 m; cat > m/.git/pending.sh <<'EOF'\nexport GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@invalid GIT_AUTHOR_DATE='1700000001 +0000' GIT_COMMITTER_DATE='1700000001 +0000'\necho pending > src.txt; git commit -q -am 'pendi
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {"digests": {"scripts/workflow_state.py": "0"}}]
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {"digests": {"scripts/workflow_state.py": "0"}}]
 refused {"class": "CarryError", "code": "CarryError", "message": "the Workflow refused to commit the pending entry (workflow_release_changed): the Workflow scripts changed since the decision (scripts/workflow_fingerprint.py, scripts/workflow_protocol.py, scripts/workflow_state.py); nothing was written", "evidence": {"reason": "workflow_release_changed", "workflow_class": "WorkflowReleaseChangedError", "cause": "carry_commit_pending_failed"}}
 == ["sh", ". ./lib.sh; rm m/scripts/workflow_state.py"]
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
 refused {"class": "CarryError", "code": "CarryError", "message": "the pending feedback entry could not be committed: the Workflow script scripts/workflow_state.py cannot be opened (No such file or directory); nothing was run", "evidence": {"reason": "WorkflowProtocolFailedError", "cause": "carry_commit_pending_failed"}}
 == ["sh", ". ./lib.sh; rm m/.workflow-manager/installation.json"]
 ok ""
-== ["commit_pending", "<ROOT>/m", "wi-1", "2510947ba90f6214c1d4231d478f198c7439b990", {}]
+== ["commit_pending", "<ROOT>/m", "wi-1", "27b2a19796915c14e94870be18301d0ad3a997fa", {}]
 refused {"class": "CarryError", "code": "CarryError", "message": "the pending feedback entry could not be committed: <ROOT>/m's installation record does not list scripts/workflow_protocol.py: the Workflow does not ship the orchestration protocol", "evidence": {"reason": "WorkflowProtocolFailedError", "cause": "carry_commit_pending_failed"}}

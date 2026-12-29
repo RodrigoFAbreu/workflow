@@ -173,7 +173,7 @@ workflow {"asked": "record-external-result", "args": ["--work-item", "wi-1", "--
 refused
    class: "GitOperationError"
    message: "git --no-optional-locks failed (exit 128): fatal: not a git repository (or any of the parent directories): .git"
-   evidence: {"argv": ["git", "-C", "<ROOT>/repo", "--no-optional-locks", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: not a git repository (or any of the parent directories): .git"}
+   evidence: {"argv": ["git", "-C", "<ROOT>/repo", "--no-optional-locks", "-c", "core.fsmonitor=", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: not a git repository (or any of the parent directories): .git"}
 asked [{"role": "functional-tester", "model": "claude-sonnet-5-5", "effort": "medium", "harness": "claude-code", "single_agent": true, "fresh_session": true, "sources": {"model": "default", "effort": "default", "harness": "default"}}, "claude"]
 file 644 jobs/c21k-after-start.json
    controller_generation: "gen-1"
@@ -249,7 +249,7 @@ workflow {"asked": "next-action", "args": ["--work-item", "wi-1", "--expect-stat
 refused
    class: "GitOperationError"
    message: "git --no-optional-locks failed (exit 128): fatal: not a git repository (or any of the parent directories): .git"
-   evidence: {"argv": ["git", "-C", "<ROOT>/repo", "--no-optional-locks", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: not a git repository (or any of the parent directories): .git"}
+   evidence: {"argv": ["git", "-C", "<ROOT>/repo", "--no-optional-locks", "-c", "core.fsmonitor=", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: not a git repository (or any of the parent directories): .git"}
 asked [{"role": "functional-tester", "model": "gpt-6.1-sol", "effort": "high", "harness": "codex", "single_agent": true, "fresh_session": true, "sources": {"model": "config-role", "effort": "config-role", "harness": "config-role"}}, "codex"]
 file 644 jobs/c21k-after-start.json
    controller_generation: "gen-1"

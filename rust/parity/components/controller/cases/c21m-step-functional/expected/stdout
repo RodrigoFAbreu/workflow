@@ -326,9 +326,9 @@ flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
+flow {"held": ["repo/.git"], "asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
 flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<JOB>/functional-evidence-flow-1.json", "--run-ref", "controller:<JOB>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-1\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"d579dc2c3607e205a67946dcb967c2a18895b6d41e512add53d62f1a7942dafa\",\n  \"ran_at\": \"<TIME>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<JOB>\",\n  \"status\": \"passed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"text\": \"passed of flow-1\"\n  }\n}"}
 flow {"held": ["repo/.git"], "asked": "record-external-result", "args": ["--work-item", "wi-1", "--kind", "functional_evidence", "--input", "<ROOT>/rt/jobs/<JOB>/functional-evidence-flow-2.json", "--run-ref", "controller:<JOB>"], "mode": "0o644", "input": "{\n  \"flow_id\": \"flow-2\",\n  \"head\": \"<HEAD>\",\n  \"log_digest\": \"3475b078eb43ebe6bab080556ac6e263d073686a9c61f99577663436b533d6a2\",\n  \"ran_at\": \"<TIME>\",\n  \"reporter\": \"workflow-controller 1.35.1\",\n  \"run_ref\": \"controller:<JOB>\",\n  \"status\": \"failed\",\n  \"summary\": {\n    \"checklist_blob\": \"853582376f07c8160394b46062eca32433b35860\",\n    \"reason\": \"defect\",\n    \"text\": \"failed of flow-2\"\n  }\n}"}
-flow {"held": ["repo/.git"], "asked": "resolve-artifact functional_review", "args": ["--work-item", "wi-1", "--kind", "functional_review"]}
 == the tester fails
 the record
    '<JOB>' 'FAILED' FunctionalFailed {}

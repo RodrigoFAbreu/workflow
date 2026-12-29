@@ -58,8 +58,12 @@
       "record": false,
       "before": [
         {
-          "write": "repo/scripts/workflow_state.py",
-          "text": "A = 1\n\n# edited\n"
+          "install": "repo",
+          "scripts": {
+            "scripts/workflow_protocol.py": "$fake",
+            "scripts/workflow_state.py": "A = 1\n\n# edited\n",
+            "scripts/workflow": "#!/bin/sh\necho native\n"
+          }
         }
       ]
     },

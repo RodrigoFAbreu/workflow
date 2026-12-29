@@ -3,7 +3,13 @@ ok ""
 == ["landing", "<ROOT>/repo", "base", "HEAD"]
 ok null
 == ["landing", "<ROOT>/repo", "base", null]
-ok null
+refused class "GeneratorRefused"
+refused code "GeneratorRefused"
+refused message "surface_landing_touched: the head after the landing cannot be read"
+refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+refused evidence head null
+refused evidence cause "surface_landing_touched"
+refused evidence detail "the head after the landing cannot be read"
 == ["landing", "<ROOT>/repo", "base", "base"]
 ok null
 == ["landing", "<ROOT>/repo", "HEAD", "base"]

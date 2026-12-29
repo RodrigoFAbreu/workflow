@@ -251,7 +251,7 @@ ok ""
 == ["sh", "mv away repo"]
 ok ""
 == ["launch", {"on_spawn": {"sh": "mv <ROOT>/repo <ROOT>/away"}}]
-ok ended {"refused": {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git --no-optional-locks failed (exit 128): fatal: cannot change to '<ROOT>/repo': No such file or directory", "evidence": {"argv": ["git", "-C", "<ROOT>/repo", "--no-optional-locks", "-c", "core.fsmonitor=false", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: cannot change to '<ROOT>/repo': No such file or directory"}}}, called back 1
+ok ended {"refused": {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git --no-optional-locks failed (exit 128): fatal: cannot change to '<ROOT>/repo': No such file or directory", "evidence": {"argv": ["git", "-C", "<ROOT>/repo", "--no-optional-locks", "-c", "core.fsmonitor=", "rev-parse", "HEAD"], "exit_code": 128, "stderr": "fatal: cannot change to '<ROOT>/repo': No such file or directory"}}}, called back 1
   outcome: "ran"
   breach: []
   unbound: []

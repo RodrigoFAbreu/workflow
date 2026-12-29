@@ -140,7 +140,7 @@ ok null
 ok ""
 == ["sh", "cd s8/m && cp .git/index .git/config .."]
 ok ""
-== ["land", "<ROOT>/s8/m", "s8", "<ROOT>/s8/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 0, "stderr": "", "after": "true"}, {"when": "m -c core.fsmonitor=false rev-parse -q --verify --end-of-options refs/heads/trunk", "nth": 2, "missing": true}]}]
+== ["land", "<ROOT>/s8/m", "s8", "<ROOT>/s8/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 0, "stderr": "", "after": "true"}, {"when": "m -c core.fsmonitor= rev-parse -q --verify --end-of-options refs/heads/trunk", "nth": 2, "missing": true}]}]
 ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the managed repository could not be read: git rev-parse could not run: [Errno 2] No such file or directory: 'git'"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s8/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
 ok "other index"
@@ -158,7 +158,7 @@ ok null
 ok ""
 == ["sh", "cd s9/m && cp .git/index .git/config .."]
 ok ""
-== ["land", "<ROOT>/s9/m", "s9", "<ROOT>/s9/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 0, "stderr": "", "after": "true"}, {"when": "/m -c core.fsmonitor=false status", "nth": 2, "exit": 128, "stderr": "kept: c"}]}]
+== ["land", "<ROOT>/s9/m", "s9", "<ROOT>/s9/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 0, "stderr": "", "after": "true"}, {"when": "/m -c core.fsmonitor= status", "nth": 2, "exit": 128, "stderr": "kept: c"}]}]
 ok {"landing": {"outcome": "refused", "cause": "landing_unverified", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": false, "dirty": [], "message": "the managed repository could not be read: git status failed (exit 128): kept: c"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s9/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/work
 ok "other index"
@@ -177,7 +177,7 @@ ok ""
 == ["sh", "cd s10/m && cp .git/index .git/config .."]
 ok ""
 == ["land", "<ROOT>/s10/m", "s10", "<ROOT>/s10/rt", "job1", {"faults": [{"when": "merge --ff-only", "exit": 0, "stderr": "", "after": "true"}, {"when": "update-ref -d", "exit": 1, "stderr": "kept"}]}]
-ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": true, "dirty": [], "ref": "refs/controller/landing/job1"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": true, "dirty": [], "message": "the landing ref could not be deleted; delete it with `git update-ref -d refs/controller/landing/job1`", "ref": "refs/controller/landing/job1"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s10/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
 ok "other index"
 ok "same config"

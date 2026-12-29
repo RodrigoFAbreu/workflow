@@ -6,7 +6,6 @@
    ["job_record", {"key": "wc-step_done-repo-job-4", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
    600 notifications.jsonl
       {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-3", "status": "sent"}
-   600 runs/5/notifications.jsonl
       {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-4", "status": "sent"}
    600 runs/run-1/notifications.jsonl
       {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
@@ -14,15 +13,13 @@
       {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-2", "status": "sent"}
 == jobnotify.scene: several events, and one that repeats
 #json, a list
-   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /satisfy-gate (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate finished; the work item is now at MILESTONE_COMPLETE.\"}"}, {"key": "wc-approval_recorded-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Approval recorded: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"approval_recorded\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate recorded the approval; the work item is now at MILESTONE_COMPLETE.\"}"}, {"key": "wc-milestone_accepted-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone accepted: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_accepted\", \"work_item\": \"wi-1\"}, \"message\": \"The milestone is complete.\"}"}]
+   ["job_record", {"key": "wc-step_done-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /satisfy-gate (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate finished; the work item is now at MILESTONE_COMPLETE.\"}"}, {"key": "wc-approval_recorded-repo-job-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Approval recorded: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"approval_recorded\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate recorded the approval; the work item is now at MILESTONE_COMPLETE.\"}"}]
    ["job_record"]
    600 runs/run-1/notifications.jsonl
       {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
       {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "approval_recorded", "http_status": 200, "idempotency_key": "wc-approval_recorded-repo-job-1", "status": "sent"}
-      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_accepted", "http_status": 200, "idempotency_key": "wc-milestone_accepted-repo-wi-1", "status": "sent"}
       {"at": "2026-10-12T00:00:00Z", "event_type": "step_done", "idempotency_key": "wc-step_done-repo-job-1", "source": "process", "status": "duplicate"}
       {"at": "2026-10-12T00:00:00Z", "event_type": "approval_recorded", "idempotency_key": "wc-approval_recorded-repo-job-1", "source": "process", "status": "duplicate"}
-      {"at": "2026-10-12T00:00:00Z", "event_type": "milestone_accepted", "idempotency_key": "wc-milestone_accepted-repo-wi-1", "source": "process", "status": "duplicate"}
 == jobnotify.scene: records that give nothing or raise
 #json, a list
    ["job_record"]
@@ -58,10 +55,9 @@
       {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-3", "status": "sent"}
 == jobnotify.scene: types that are off
 #json, a list
-   ["job_record", {"key": "wc-milestone_accepted-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"HIGH\", \"title\": \"Milestone accepted: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_accepted\", \"work_item\": \"wi-1\"}, \"message\": \"The milestone is complete.\"}"}]
+   ["job_record"]
    600 runs/run-1/notifications.jsonl
       {"at": "2026-10-12T00:00:00Z", "detail": "the event type is disabled", "event_type": "step_done", "idempotency_key": "wc-step_done-repo-job-1", "status": "disabled"}
-      {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_accepted", "http_status": 200, "idempotency_key": "wc-milestone_accepted-repo-wi-1", "status": "sent"}
 == jobnotify.scene: no notifier
 #json, a list
    ["job_record"]

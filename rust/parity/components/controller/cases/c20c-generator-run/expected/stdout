@@ -2,7 +2,7 @@
 ok ""
 == ["run", {"stage": "plan"}]
 ended ok returncode 0
-ended ok stdout_tail "9b7819e2112871d49006753e4ccca6a5167e0eb7\nplan\nwi-1\nPYTHONDONTWRITEBYTECODE=1\nPYTHONNOUSERSITE=1\nPYTHONPATH=<ROOT>/tmp/<PRIVATE>/pypath\nPYTHONPYCACHEPREFIX=<ROOT>/tmp/<PRIVATE>/pycache\nPYTHONSAFEPATH=1\nWORKFLOW_CONTROLLER_OWNERSHIP=outer\nWORKFLOW_CONTROLLER_QUERY_DIR=<ROOT>/tmp/<PRIVATE>\n<ROOT>/tmp/<PRIVATE>/bin\n<ROOT>/tmp/<PRIVATE>/bin:\npython3\n\n<ROOT>/tmp/<PRIVATE>/pycache:\n\n<ROOT>/tmp/<PRIVATE>/pypath:\n<PYTHON>\n[False, False, '<ROOT>/repo/scripts', True, 1]\n/dev/null\n<ROOT>/repo\nprepare-ai-review.sh\nworkflow_x.py\nown session\nend\n"
+ended ok stdout_tail "9b7819e2112871d49006753e4ccca6a5167e0eb7\nplan\nwi-1\nPYTHONDONTWRITEBYTECODE=1\nPYTHONNOUSERSITE=1\nPYTHONPATH=<ROOT>/repo/scripts\nPYTHONPYCACHEPREFIX=<ROOT>/tmp/<PRIVATE>/pycache\nPYTHONSAFEPATH=1\nWORKFLOW_CONTROLLER_OWNERSHIP=outer\nWORKFLOW_CONTROLLER_QUERY_DIR=<ROOT>/tmp/<PRIVATE>\n<ROOT>/tmp/<PRIVATE>/bin\n<ROOT>/repo/scripts:\nprepare-ai-review.sh\nworkflow_x.py\n\n<ROOT>/tmp/<PRIVATE>/bin:\npython3\n\n<ROOT>/tmp/<PRIVATE>/pycache:\n<PYTHON>\n[False, False, '<ROOT>/repo/scripts', True, 1]\n1\n/dev/null\n<ROOT>/repo\nprepare-ai-review.sh\nworkflow_x.py\nown session\nend\n"
 ended ok stderr_tail ""
 event "checked"
 event "started"
@@ -15,11 +15,13 @@ ok ""
 == ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\ncat .ai-review/args\nenv | LC_ALL=C sort | grep -E '^(PYTHON|WORKFLOW|BASH|ENV=|SHELLOPTS|PS4)' || true\nprintf '%s\\n' \"${PATH%%:*}\"\nls \"${PATH%%:*}\" \"$PYTHONPATH\" \"$PYTHONPYCACHEPREFIX\"; readlink \"${PATH%%:*}/python3\"\nPYTHONPATH=\"$PWD/scripts:${PYTHONPATH:-}\" python3 -c 'import os, sys, workflow_x; print([\"\" in sys.path,
 ok ""
 == ["run", {"stage": "implementation", "tag": "job1", "landed": ["base", null], "timeout": 300}]
-ended ok returncode 0
-ended ok stdout_tail "9b7819e2112871d49006753e4ccca6a5167e0eb7\nimplementation\nwi-1\nPYTHONDONTWRITEBYTECODE=1\nPYTHONNOUSERSITE=1\nPYTHONPATH=<ROOT>/tmp/<PRIVATE>/pypath\nPYTHONPYCACHEPREFIX=<ROOT>/tmp/<PRIVATE>/pycache\nPYTHONSAFEPATH=1\nWORKFLOW_CONTROLLER_OWNERSHIP=outer:job1\nWORKFLOW_CONTROLLER_QUERY_DIR=<ROOT>/tmp/<PRIVATE>\n<ROOT>/tmp/<PRIVATE>/bin\n<ROOT>/tmp/<PRIVATE>/bin:\npython3\n\n<ROOT>/tmp/<PRIVATE>/pycache:\n\n<ROOT>/tmp/<PRIVATE>/pypath:\n<PYTHON>\n[False, False, '<ROOT>/repo/scripts', True, 1]\n/dev/null\n<ROOT>/repo\nprepare-ai-review.sh\nworkflow_x.py\nown session\nend\n"
-ended ok stderr_tail ""
-event "checked"
-event "started"
+ended refused class "GeneratorRefused"
+ended refused code "GeneratorRefused"
+ended refused message "surface_landing_touched: the head after the landing cannot be read"
+ended refused evidence base "9b7819e2112871d49006753e4ccca6a5167e0eb7"
+ended refused evidence head null
+ended refused evidence cause "surface_landing_touched"
+ended refused evidence detail "the head after the landing cannot be read"
 == ["sh", "sh new.sh; cd repo\ncat > .ai-review/do.sh <<'END'\ntrue\nEND"]
 ok ""
 == ["run", {"stage": "post-fix", "tag": ""}]

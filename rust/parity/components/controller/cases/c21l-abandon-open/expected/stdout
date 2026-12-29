@@ -150,12 +150,13 @@ file 600 jobs/a/events.jsonl
    {"abandoned_status": "LAUNCHED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 4, "v": 1}
 == the job_id is another's
 the record
-   'b' 'FAILED' OperatorAbandoned {}
+   'a' 'FAILED' OperatorAbandoned {}
 refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FAILED) -- it is history, not a pending job
    job_id: "a"
    status: "FAILED"
 file 644 jobs/a.json
    event_seq: 2
+   job_id: "a"
    reconciled_at: "2026-01-02T03:04:05Z"
    reconciliation_evidence: {"abandoned_status": "PLANNED", "code": "OperatorAbandoned", "validity": null}
    status: "FAILED"
@@ -165,12 +166,13 @@ file 600 jobs/a/events.jsonl
    {"abandoned_status": "PLANNED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 2, "v": 1}
 == the job_id is a number
 the record
-   7 'FAILED' OperatorAbandoned {}
+   'a' 'FAILED' OperatorAbandoned {}
 refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FAILED) -- it is history, not a pending job
    job_id: "a"
    status: "FAILED"
 file 644 jobs/a.json
    event_seq: 2
+   job_id: "a"
    reconciled_at: "2026-01-02T03:04:05Z"
    reconciliation_evidence: {"abandoned_status": "PLANNED", "code": "OperatorAbandoned", "validity": null}
    status: "FAILED"
@@ -180,12 +182,13 @@ file 600 jobs/a/events.jsonl
    {"abandoned_status": "PLANNED", "at": "2026-01-02T03:04:06Z", "event": "abandoned", "job_id": "a", "seq": 2, "v": 1}
 == no job_id
 the record
-   None 'FAILED' OperatorAbandoned {}
+   'a' 'FAILED' OperatorAbandoned {}
 refused JobAbandonRefusedError: `resume --abandon 'a'` refused: job a is already terminal (FAILED) -- it is history, not a pending job
    job_id: "a"
    status: "FAILED"
 file 644 jobs/a.json
    event_seq: 2
+   job_id: "a"
    reconciled_at: "2026-01-02T03:04:05Z"
    reconciliation_evidence: {"abandoned_status": "PLANNED", "code": "OperatorAbandoned", "validity": null}
    status: "FAILED"

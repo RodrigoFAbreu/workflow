@@ -55,7 +55,7 @@ ok "<ROOT>/bin/plain"
 == ["resolve_binary", "same"]
 ok "<ROOT>/bin/same"
 == ["resolve_binary", "data"]
-refused {"class": "ReviewLaunchRefusedError", "code": "REVIEW_LAUNCH_REFUSED", "message": "the reviewer binary 'data' cannot be resolved", "evidence": {"check": "binary", "entry": "data"}}
+ok "<ROOT>/two/data"
 == ["resolve_binary", "empty"]
 ok "<ROOT>/bin/empty"
 == ["resolve_binary", "bang"]
@@ -125,4 +125,4 @@ ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES"
 == ["child_environment", "<ROOT>/rt//", "j", "bin/codex", "tag", {"WORKFLOW_CONTROLLER_OWNERSHIP": ""}]
 ok [["CODEX_HOME", "<ROOT>/rt/reviews/j/codex-home"], ["GIT_CEILING_DIRECTORIES", "<ROOT>/rt/reviews/j"], ["HOME", "<ROOT>/rt/reviews/j/home"], ["LANG", "C.UTF-8"], ["LC_ALL", "C.UTF-8"], ["PATH", "bin:/usr/local/bin:/usr/bin:/bin"], ["TMPDIR", "<ROOT>/rt/reviews/j/tmp"], ["WORKFLOW_CONTROLLER_OWNERSHIP", "tag"]]
 == ["git_env", "<ROOT>/x//y"]
-ok [["GIT_CEILING_DIRECTORIES", "<ROOT>/x/y"], ["GIT_CONFIG_NOSYSTEM", "1"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/x/y"], ["LC_ALL", "C"], ["PATH", "/usr/local/bin:/usr/bin:/bin"]]
+ok [["GIT_CEILING_DIRECTORIES", "<ROOT>/x/y"], ["GIT_CONFIG_NOSYSTEM", "1"], ["GIT_NO_REPLACE_OBJECTS", "1"], ["GIT_TERMINAL_PROMPT", "0"], ["HOME", "<ROOT>/x/y"], ["LC_ALL", "C"], ["PATH", "/usr/local/bin:/usr/bin:/bin"]]

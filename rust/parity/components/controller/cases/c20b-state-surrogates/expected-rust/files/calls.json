@@ -2,7 +2,7 @@
   ["sh", "managed m"],
   ["compute", "plan", "$root/m", "wi-1", "apply-plan-review", {}],
   ["compute", "impl", "$root/m", "wi-1", "apply-implementation-review", {}],
-  ["start_block", "b", "plan", "2510947ba90f6214c1d4231d478f198c7439b990", "2510947ba90f6214c1d4231d478f198c7439b990"],
+  ["start_block", "b", "plan", "27b2a19796915c14e94870be18301d0ad3a997fa", "27b2a19796915c14e94870be18301d0ad3a997fa"],
   ["carry_in", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],
   ["sh", "entry r/worker/job1/tree/docs/ai-workflow/WORKFLOW_STATE.json 'i[\"wi-1\"][\"note\"] = \"\\ud800\"'"],
   ["check_out", "b", {"root": "$root/m", "runtime": "$root/r", "set": "plan"}],

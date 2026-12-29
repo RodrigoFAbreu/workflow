@@ -308,7 +308,7 @@ ok null
 ok ""
 == ["sh", "cd s30/m && cp .git/index .git/config .."]
 ok ""
-== ["land", "<ROOT>/s30/m", "s30", "<ROOT>/s30/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "/m -c core.fsmonitor=false -c core.commitGraph=false diff-tree", "nth": 2, "exit": 0, "stdout": ":100644 100644 a b M\u0000scripts/a.py\u0000"}]}]
+== ["land", "<ROOT>/s30/m", "s30", "<ROOT>/s30/rt", "job1", {"work_item": "wi-1", "faults": [{"when": "/m -c core.fsmonitor= -c core.commitGraph=false diff-tree", "nth": 2, "exit": 0, "stdout": ":100644 100644 a b M\u0000scripts/a.py\u0000"}]}]
 ok {"landing": {"outcome": "refused", "cause": "surface_touched", "base": "2289d93584f762279bd07a9d096728e316b64689", "tip": "1f2270defb27e76aad2d9dada0f1e3532fb589dd", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": false, "dirty": [], "message": "the range changes 1 path(s) outside what a checkpoint may land: ['M scripts/a.py']"}, "intents": ["1f2270defb27e76aad2d9dada0f1e3532fb589dd"]}
 == ["sh", "cp -r t s31"]
 ok ""

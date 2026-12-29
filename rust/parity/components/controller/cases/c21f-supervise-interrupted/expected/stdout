@@ -42,41 +42,19 @@
       -    "state": "RUNNING",
       +    "state": "ENDING",
 == jobscan.supervise: while its work drains
-#json {"log":[["waits",10,{"__float__":"1002.0"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"KeyboardInterrupt: interrupted"}}
-   644 jobs/job-1/events.jsonl
-      @@ -4,0 +5 @@
-      +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_draining", "job_id": "job-1", "owned_processes": 1, "seq": 5, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-   644 jobs/job-1.json
-      @@ -5 +5 @@
-      -  "event_seq": 4,
-      +  "event_seq": 5,
-      @@ -48,2 +48,9 @@
-      -    "owned_processes": [],
-      -    "owned_processes_seen_count": 0,
-      +    "owned_processes": [
-      +      {
-      +        "cmdline": "make all",
-      +        "pid": 4194401,
-      +        "source": "group",
-      +        "start_ticks": 300
-      +      }
-      +    ],
-      +    "owned_processes_seen_count": 1,
-      @@ -52 +59 @@
-      -    "state": "ENDING",
-      +    "state": "DRAINING",
+#json {"log":[],"locks":["end job-1=free"],"end":{"raised":"LifecycleWorkerUnverifiableError","message":"job job-1 was not followed and nothing was reconciled. Job job-1's recorded worker cannot be verified from here: the recorded leader has ended, and running process(es) 4194401 have the number of its process group without a readable mark of the job, so they may be the job's or another program's. They get no signal. Look at them (`ps -o pid,pgid,lstart,args -p 4194401`). When they have ended, run `workflow-controller resume <ROOT>/repo`. If they are not the job's, state so with `workflow-controller resume --abandon job-1 --acknowledge-unverifiable-worker <ROOT>/repo`. The stdin anchor ends itself within 60 s of the last process that carries the job's mark, and holds the lifecycle lock until then. The open record keeps `step` away until it is closed.","evidence":{"job_id":"job-1","worker_liveness":{"verdict":"unverifiable","row":"same_boot","reason":"the recorded leader has ended, and running process(es) 4194401 have the number of its process group without a readable mark of the job, so they may be the job's or another program's","process_answer":"possibly live","process_basis":"leader_gone","members":[4194401],"recorded":{"pid":4194400,"pgid":4194400,"start_ticks":100,"boot_id":"boot-a","pid_namespace":"pid:[4026531836]","hostname":"host-a","machine_id":"machine-a"},"current":{"boot_id":"boot-a","pid_namespace":"pid:[4026531836]","hostname":"host-a","machine_id":"machine-a"}},"owned_processes":[]}}}
 == jobscan.supervise: while the anchor ends
 #json {"log":[["end_anchor",9,4194500],["waits",1,{"__float__":"1000.01"}],["end"]],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":{"raised":"KeyboardInterrupt: interrupted"}}
 == jobscan.supervise: no more
 #json {"log":[],"locks":["before job-1=held","after job-1=held","end job-1=free"],"end":null}
    644 jobs/job-1/events.jsonl
-      @@ -5,0 +6,2 @@
-      +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ended", "job_id": "job-1", "owned_processes": 0, "seq": 6, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
-      +{"at": "2026-01-02T03:04:09Z", "event": "completed", "exit_code": null, "job_id": "job-1", "outcome": "SUCCESS", "reattached": true, "seq": 7, "telemetry": {"cost_usd": 0.25, "duration_api_ms": null, "job_seconds": 248, "results": 1, "tokens": 37, "turns": 1, "worker_seconds": 235}, "v": 1}
+      @@ -4,0 +5,2 @@
+      +{"at": "2026-01-02T03:04:07Z", "command_lifecycles": [], "ending_offset": 655, "event": "worker_ended", "job_id": "job-1", "owned_processes": 0, "seq": 5, "state_changed": true, "tasks": [], "turns": 1, "v": 1, "wakeups": []}
+      +{"at": "2026-01-02T03:04:09Z", "event": "completed", "exit_code": null, "job_id": "job-1", "outcome": "SUCCESS", "reattached": true, "seq": 6, "telemetry": {"cost_usd": 0.25, "duration_api_ms": null, "job_seconds": 248, "results": 1, "tokens": 37, "turns": 1, "worker_seconds": 235}, "v": 1}
    644 jobs/job-1.json
       @@ -5 +5 @@
-      -  "event_seq": 5,
-      +  "event_seq": 7,
+      -  "event_seq": 4,
+      +  "event_seq": 6,
       @@ -15 +15 @@
       -  "status": "LAUNCHED",
       +  "status": "COMPLETED",
@@ -146,22 +124,15 @@
       +    "version": 1,
       +    "wall_ms": 1000
       +  },
-      @@ -18,0 +82,69 @@
+      @@ -18,0 +82,62 @@
       +  "worker": {
       +    "duration_ms": 1000,
       +    "exit_code": null,
       +    "is_error": false,
       +    "num_turns": 1,
       +    "owned_processes_seen": {
-      +      "count": 1,
-      +      "sample": [
-      +        {
-      +          "cmdline": "make all",
-      +          "pid": 4194401,
-      +          "source": "group",
-      +          "start_ticks": 300
-      +        }
-      +      ]
+      +      "count": 0,
+      +      "sample": []
       +    },
       +    "permission_denials": [],
       +    "result_excerpt": "done",
@@ -216,18 +187,8 @@
       +    "terminal_reason": "completed",
       +    "total_cost_usd": 0.25
       +  },
-      @@ -30,0 +163 @@
+      @@ -30,0 +156 @@
       +  "worker_outcome": "SUCCESS",
-      @@ -48,8 +181 @@
-      -    "owned_processes": [
-      -      {
-      -        "cmdline": "make all",
-      -        "pid": 4194401,
-      -        "source": "group",
-      -        "start_ticks": 300
-      -      }
-      -    ],
-      +    "owned_processes": [],
-      @@ -59 +185 @@
-      -    "state": "DRAINING",
+      @@ -52 +178 @@
+      -    "state": "ENDING",
       +    "state": "ENDED",

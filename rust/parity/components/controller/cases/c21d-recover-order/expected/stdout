@@ -48,10 +48,11 @@
    ["recover_jobs"]
 == jobnotify.scene: one damaged record ends the recovery: a run with a NUL
 #json, a list
-   ["recover_jobs", {"key": "wc-step_done-repo-before", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
+   ["recover_jobs", {"key": "wc-step_done-repo-before", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}, {"key": "wc-step_done-repo-after", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]
    644 runs/run-1/notifications.jsonl
-      @@ -1,0 +2 @@
+      @@ -1,0 +2,2 @@
       +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-before", "status": "sent"}
+      +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-after", "status": "sent"}
 == jobnotify.scene: one damaged record ends the recovery: a review block that raises
 #json, a list
    ["recover_jobs", {"key": "wc-step_done-repo-before", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /milestone-implement (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/milestone-implement finished; the work item is now at IMPLEMENTING.\"}"}]

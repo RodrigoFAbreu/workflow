@@ -9,7 +9,7 @@ ok ""
 == ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
 ok ""
 == ["reconcile", "<ROOT>/s", {"scan": [[], false]}]
-refused {"class": "LifecycleWorkerUnverifiableError", "code": "LIFECYCLE_WORKER_UNVERIFIABLE", "message": "job job1's Codex worker processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, or a same-uid process's stat could not be read, so none is assumed gone", "evidence": {"job_id": "job1"}}
+refused {"class": "LifecycleWorkerUnverifiableError", "code": "LIFECYCLE_WORKER_UNVERIFIABLE", "message": "job job1's Codex worker processes cannot be judged from here: Job job1's processes cannot be verified from here: /proc could not be listed or belongs to another pid namespace, a same-uid process's stat could not be read, or a process has the number of a recorded one that has no start time, so none is assumed gone. If they are gone, state so with `workflow-controller resume --abandon job1 --acknowledge-unverifiable-worker <ROOT>/s/m`.", "evidence": {"job_id": "job1", "worker_liveness": null}}
 == ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1"]
 ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
 ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"
@@ -31,7 +31,7 @@ ok ""
 == ["sh", ". ./lib.sh; rm -rf s; cp -a keep s; true"]
 ok ""
 == ["reconcile", "<ROOT>/s", {"scan": [[{"pid": 4194300, "start_ticks": 5, "source": "ownership_tag", "cmdline": ["x"]}], false]}]
-refused {"class": "LifecycleWorkerActiveError", "code": "LIFECYCLE_WORKER_ACTIVE", "message": "job job1's Codex worker process group could not be ended (pids 4194300); nothing was reconciled", "evidence": {"job_id": "job1", "owned_processes": [{"pid": 4194300, "start_ticks": 5, "source": "ownership_tag", "cmdline": ["x"]}]}}
+refused {"class": "LifecycleWorkerActiveError", "code": "LIFECYCLE_WORKER_ACTIVE", "message": "job job1's Codex worker process group could not be ended (pids 4194300); nothing was reconciled. End them by hand with the account that may, wait until they have ended, or restart the computer; then run `workflow-controller resume <ROOT>/s/m`", "evidence": {"job_id": "job1", "owned_processes": [{"pid": 4194300, "start_ticks": 5, "source": "ownership_tag", "cmdline": ["x"]}]}}
 == ["sh", ". ./lib.sh; look s; cat s/ops.log; ls s/rt/worker/job1"]
 ok "HEAD start on refs/heads/trunk, index 92e86027, refs heads/trunk "
 ok "644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d71"

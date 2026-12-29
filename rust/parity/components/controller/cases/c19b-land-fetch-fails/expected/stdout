@@ -279,7 +279,7 @@ ok ""
 == ["sh", "cd s16/m && cp .git/index .git/config .."]
 ok ""
 == ["land", "<ROOT>/s16/m", "s16", "<ROOT>/s16/rt", "job1", {"faults": [{"when": "update-ref -d", "exit": 1, "stderr": "kept: locked"}]}]
-ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": true, "dirty": [], "ref": "refs/controller/landing/job1"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+ok {"landing": {"outcome": "landed", "cause": null, "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"], "branch": "trunk", "clone_kept": false, "moved": true, "ref_left": true, "dirty": [], "message": "the landing ref could not be deleted; delete it with `git update-ref -d refs/controller/landing/job1`", "ref": "refs/controller/landing/job1"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s16/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
 ok "other index"
 ok "same config"
@@ -298,7 +298,7 @@ ok ""
 == ["sh", "cd s17/m && cp .git/index .git/config .."]
 ok ""
 == ["land", "<ROOT>/s17/m", "s17", "<ROOT>/s17/rt", "job1", {"faults": [{"when": " fetch ", "exit": 128, "after": "true", "stderr": "kept: late"}, {"when": "update-ref -d", "missing": true}]}]
-ok {"landing": {"outcome": "refused", "cause": "fetch_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": true, "dirty": [], "message": "the fetch from the clone failed: git fetch failed (exit 128): kept: late", "ref": "refs/controller/landing/job1"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
+ok {"landing": {"outcome": "refused", "cause": "fetch_failed", "base": "cffcbf3aea75a450a4c020d98743c10e7696ba48", "tip": "c8fb211d13cceb47f53688152a3e3d5954a24a25", "commits": [], "branch": "trunk", "clone_kept": false, "moved": false, "ref_left": true, "dirty": [], "message": "the fetch from the clone failed: git fetch failed (exit 128): kept: late; the landing ref could not be deleted; delete it with `git update-ref -d refs/controller/landing/job1`", "ref": "refs/controller/landing/job1"}, "intents": ["c8fb211d13cceb47f53688152a3e3d5954a24a25"]}
 == ["sh", "cd s17/m && for one in index config; do cmp -s .git/$one ../$one && echo same $one || echo other $one; done; git rev-parse HEAD; git rev-parse --symbolic-full-name HEAD; git for-each-ref --format='%(refname) %(objectname)'; git status --porcelain --untracked-files=all --ignored; ls ../rt/wor
 ok "same index"
 ok "same config"

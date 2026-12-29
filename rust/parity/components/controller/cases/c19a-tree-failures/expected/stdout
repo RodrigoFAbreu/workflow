@@ -16,19 +16,19 @@ ok ""
 == ["sh", "mkdir plain"]
 ok ""
 == ["check_managed", "<ROOT>/plain", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
-refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/plain", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/plain", "-c", "core.fsmonitor=", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
 == ["managed_dirty", "<ROOT>/plain", ["<ROOT>/rt", "job1"]]
-refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git status failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/plain", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git status failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/plain", "-c", "core.fsmonitor=", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
 == ["prepare", "<ROOT>/plain", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
-refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/plain", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/plain", "-c", "core.fsmonitor=", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
 == ["check_managed", "<ROOT>/none", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
-refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/none", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/none", "-c", "core.fsmonitor=", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
 == ["prepare", "<ROOT>/none", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61", {"read_only": true}]
-refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/none", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/none", "-c", "core.fsmonitor=", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
 == ["sh", ": > file"]
 ok ""
 == ["check_managed", "<ROOT>/file", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
-refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/file", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/file", "-c", "core.fsmonitor=", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
 == ["sh", "rm -rf rt; : > rt"]
 ok ""
 == ["prepare", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
@@ -49,7 +49,7 @@ ok ""
 == ["sh", "rm rt; printf \"[broken\" > m/.git/config"]
 ok ""
 == ["check_managed", "<ROOT>/m", ["<ROOT>/rt", "job1"], "7d5d80a7a5dfbc8dd07ad8d70df0090a29225f61"]
-refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=false", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
+refused {"class": "CodexTreeError", "code": "CodexTreeError", "message": "the managed repository could not be read: git symbolic-ref failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/m", "-c", "core.fsmonitor=", "symbolic-ref", "-q", "HEAD"], "exit_code": 128, "stderr": "<STDERR>", "cause": "clone_failed"}}
 == ["sh", "rm -rf m rt; git init -q --initial-branch=trunk m; cd m; echo one > src.txt; git add src.txt; git commit -q -m init"]
 ok ""
 == ["sh", "cd m; f=$(git rev-parse HEAD:src.txt); rm -f .git/objects/$(echo $f | cut -c1-2)/$(echo $f | cut -c3-)"]

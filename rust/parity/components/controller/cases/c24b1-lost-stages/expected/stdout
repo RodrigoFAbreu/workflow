@@ -886,42 +886,34 @@ file 600 verified-codex-builds.json
 then 1 records
 then    '<JOB>' 'INTERRUPTED' None {"reconciled_this_call": true}
 then the record
-then    '<JOB>-2' 'FINISHED' None {}
+then    '<JOB>-2' 'FAILED' WorkerNotStarted {}
 then file 644 jobs/<JOB>-2.json
-then    codex_carry: {"base_commit": "1a04621e434f2150ad72c9d1f9435520734b2598", "clone": {"base": "1a04621e434f2150ad72c9d1f9435520734b2598", "branch": "trunk", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": []}, "head": "1a04621e434f2150ad72c9d1f9435520734b2598", "path": "<ROOT>/rt/worker/<JOB>-2/tree", "refs": ["refs/heads/trunk"]}, "dirty_at_start": [], "in_digests": {".ai-review/wi-1/current/CONTEXT_FILES.txt": "3da7d2223603d8c0d6d94e43aa75ff9130e0b4379c54e9d014b30f9c2f9b7a38", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": "264f1497580860d4381e24d976a63c1dd8965bc48eb729864cd484e9aa0eecc0", ".ai-review/wi-1/current/MANIFEST.md": "a6c9d6e6e34d1122000dddced13775db2e5cf7e3449a73cf1667c0c17385ed36", ".ai-review/wi-1/current/REVIEW_REQUEST.md": "2432fdd701494917e59cdc4e391267dc2ba8127a4556c05eace9668dd19d4c49", ".ai-review/wi-1/current/TEST_RESULTS.md": "5f10e60dd5f8a5e21a05e6054b0c90183b95739c21a6710c29384113c2e57bb6", ".ai-review/wi-1/feedback/REVIEW_FEEDBACK.md": "bcedf03b59339df1850324da560f73765e307baa975608bda8987c3678ba8c8a"}, "intent_to_add": [], "managed": {".ai-review/wi-1/current/CONTEXT_FILES.txt": "3da7d2223603d8c0d6d94e43aa75ff9130e0b4379c54e9d014b30f9c2f9b7a38", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": "264f1497580860d4381e24d976a63c1dd8965bc48eb729864cd484e9aa0eecc0", ".ai-review/wi-1/current/PLAN.md": null, ".ai-review/wi-1/current/REVIEW_REQUEST.md": "2432fdd701494917e59cdc4e391267dc2ba8127a4556c05eace9668dd19d4c49", ".ai-review/wi-1/current/TEST_RESULTS.md": "5f10e60dd5f8a5e21a05e6054b0c90183b95739c21a6710c29384113c2e57bb6"}, "members": {}, "pre_step_head": "1a04621e434f2150ad72c9d1f9435520734b2598", "role": "apply-implementation-review", "set": {"item_root": ".ai-review/wi-1", "named": [], "out_members": [".ai-review/wi-1/current/REVIEW_REQUEST.md", ".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md", ".ai-review/wi-1/current/TEST_RESULTS.md", ".ai-review/wi-1/current/CONTEXT_FILES.txt", ".ai-review/wi-1/current/PLAN.md"], "role": "apply-implementation-review", "work_item_id": "wi-1"}, "stage": "done", "state": false, "state_after_sha256": null, "state_entry_in_sha256": null, "state_in_sha256": null, "work_item_id": "wi-1", "writes": {".ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md": {"mode": 420, "sha256": "368ceac49c48cc11c2bf47e71f8dd0cf8a23fe657eb0bdc1eaca78c482947e97"}}}
-then    codex_worker: {"captured_digest": "748a030fb505cb0fb8e8ea590e1a70ace5e37c0d7536d110bcb4560401973704", "clone": {"base": "1a04621e434f2150ad72c9d1f9435520734b2598", "branch": "trunk", "guard": {"alternates": false, "entries": {}, "git": "dir", "roots": {"logs": "dir", "objects": "dir", "refs": "dir"}, "special": []}, "path": "<ROOT>/rt/worker/<JOB>-2/tree"}, "landing": {"base": "1a04621e434f2150ad72c9d1f9435520734b2598", "branch": "trunk", "cause": null, "clone_kept": false, "commits": ["4e24cb676ba3cb1438573daff4b23cf4b8b3655d", "1de014162f0d1d33826d214cac8565d1ca8c25f7"], "dirty": [], "moved": true, "outcome": "landed", "ref_left": false, "tip": "1de014162f0d1d33826d214cac8565d1ca8c25f7"}, "lock_inherited": false, "operator_home": "<ROOT>/op/codex"}
 then    controller_generation: 5
 then    controller_runtime: {"build_origin": null, "generation": 5, "package_digest": null, "release_tag": null, "runtime_kind": "release", "source_commit": null, "source_kind": "snapshot", "tree_digest": null, "version": "1.35.1"}
 then    controller_source_commit: null
 then    controller_source_tree_digest: null
 then    created_at: "<TIME>"
-then    event_seq: 17
+then    event_seq: 3
 then    expected_transition: {"from": "PLANNING", "to_any_of": []}
 then    handoff_pending: false
 then    human_gate_pending: null
 then    job_id: "<JOB>-2"
 then    lifecycle_lock: {"path": "<ROOT>/repo/.git"}
-then    observed_phase_after: "AWAITING_LOCAL_PLAN_REVIEW"
 then    observed_phase_before: "PLANNING"
 then    ownership_tag: "<JOB>-2"
 then    pre_state: {"bundle_generated_digest": null, "bundle_id": null, "bundle_manifest_bundle_id": null, "bundle_manifest_generation_head": null, "bundle_manifest_readable": false, "checkpoints": {"CP1": {"status": "PENDING"}}, "child_work_item_ids": [], "functional_checklist_evidence": null, "functional_review_consumed_blob": null, "governing_workflow_version": "2.2", "implementation_revision": 1, "last_completed_checkpoint_id": null, "phase": "APPLYING_REVIEW_FEEDBACK", "plan_revision": 1, "pre_work_item_keys": ["other", "wi-1"], "rejected_marker_present": false, "state_revision": null, "target_head": "1a04621e434f2150ad72c9d1f9435520734b2598", "tracked_changes": {}}
-then    protocol: {"action_id": "implementation.apply_review", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.apply_review", "invocation": "/apply-implementation-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "5c6ac5e8a9f4f43096b9b8cd81cba71eb2f3d5ff4ddbd72a9c66da7b76fff034", "protocol_version": "1.0", "reconcile": {"class": "progress", "evidence": {"completed_checkpoints": [], "recorded_stage": null, "started_checkpoints": []}, "from": {"phase": "PLANNING", "state_identity": "sha256:aa"}, "invalid_reasons": [], "next": {"open": 1}, "to": {"phase": "AWAITING_LOCAL_PLAN_REVIEW", "state_identity": "sha256:bb"}}, "script_sha256": {"scripts/workflow_fingerprint.py": "81ba5f55c632b48ea291dc03eb7a83a408836253d0d7489bc596dc9f186b3baa", "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c", "scripts/workflow_state.py": "4bbf4a6b21c1acc59392d320278605b099a4ebc179a0e5731dc491b9d6cdc439"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
-then    regeneration: {"argument": "post-fix", "ownership_tag": "<JOB>-2-regeneration-<RANDOM>", "returncode": 0, "stage": "finished", "stderr_tail": "", "stdout_tail": "made\n"}
+then    protocol: {"action_id": "implementation.apply_review", "decided_ns": 1767323045123456789, "decision": {"action": {"allowed_results": ["progress"], "arguments": {"work_item_id": "wi-1"}, "id": "implementation.apply_review", "invocation": "/apply-implementation-review wi-1", "worker": {"fresh_session": false, "independent_of": [], "role": "applier", "user_only": false}}, "alternatives": [], "basis": {"checkpoints": {"CP1": "PENDING"}, "head": null, "phase": "PLANNING", "state_identity": "sha256:aa", "state_revision": 4, "work_item_id": "wi-1"}, "disposition": "automatic", "reason": {"code": "ready", "remedy": null, "text": "ready"}, "row": "17", "satisfied_by": null, "snapshot": {"governing_workflow_version": "2.2"}}, "envelope_digest": "5c6ac5e8a9f4f43096b9b8cd81cba71eb2f3d5ff4ddbd72a9c66da7b76fff034", "protocol_version": "1.0", "reconcile": null, "script_sha256": {"scripts/workflow_fingerprint.py": "81ba5f55c632b48ea291dc03eb7a83a408836253d0d7489bc596dc9f186b3baa", "scripts/workflow_protocol.py": "e945fbd38725816825fa1d423169f74b4351f0122af474b2aa39429b7a063e1c", "scripts/workflow_state.py": "4bbf4a6b21c1acc59392d320278605b099a4ebc179a0e5731dc491b9d6cdc439"}, "state_identity": "sha256:aa", "workflow_release": "2.12.0"}
+then    reconciliation_evidence: {"code": "WorkerNotStarted", "error": "ReviewLaunchRefusedError", "evidence": {"check": "effective", "key": "shell_environment_policy.set.WORKFLOW_CONTROLLER_OWNERSHIP", "source": {"name": {"type": "sessionFlags"}, "version": "sha256:0"}, "value": "<JOB>"}, "message": "the composed configuration sets shell_environment_policy.set.WORKFLOW_CONTROLLER_OWNERSHIP to '<JOB>', expected '<JOB>-2'"}
 then    schema_version: 1
 then    selected_action: {"automatic": true, "command": "/apply-implementation-review wi-1", "declined": false, "evidence": ["protocol row 17: ready (automatic)", "protocol action: implementation.apply_review"], "kind": "slash_command", "reason": "ready", "task_addendum": null}
-then    status: "FINISHED"
+then    status: "FAILED"
 then    target_repo: "<ROOT>/repo"
 then    target_workflow_version: "2.12.0"
-then    telemetry: {"controller_version": "1.35.1", "cost_usd": null, "duration_api_ms": null, "duration_ms": null, "effort": "high", "harness": "codex", "job_seconds": <TIME>, "model": "gpt-6.1-sol", "models": null, "problems": [{"kind": "no_stream", "path": null}], "results": 0, "role": "apply-implementation-review", "tokens": {"cache_creation": null, "cache_read": null, "input": null, "output": null}, "turns": null, "version": 1, "workflow_version": "2.12.0"}
-then    transition_verified: true
-then    usage_record: {"cache_read": null, "cache_write": null, "cost": null, "cost_source": "unknown", "currency": "USD", "harness": "codex", "input": null, "model": "gpt-6.1-sol", "output": null, "price_table_version": 2, "provider": "openai", "quality": {"cache_read": "unknown", "cache_write": "unknown", "input": "unknown", "output": "unknown", "reasoning": "unknown"}, "reasoning": null, "subagent_total_tokens": 777, "turns": null, "version": 1, "wall_ms": <TIME>}
+then    transition_verified: false
 then    work_item_id: "wi-1"
-then    worker: {"duration_ms": <TIME>, "exit_code": 0, "is_error": false, "num_turns": null, "owned_processes_seen": null, "permission_denials": null, "result_excerpt": "done", "session_id": null, "stderr_path": "<ROOT>/rt/jobs/<JOB>-2/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-2/worker.stdout", "stop_reason": null, "stream_diagnosis": {"breach": [], "credentials": "unchanged", "detail": "", "harness": "codex", "readings": [{"observed_at": <TIME>, "percent": 10.0, "provider": "codex", "resets_at": 1792300000, "source": "<ROOT>/rt/worker/<JOB>-2/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "five_hour"}, {"observed_at": <TIME>, "percent": 20.0, "provider": "codex", "resets_at": 1792800000, "source": "<ROOT>/rt/worker/<JOB>-2/codex-home/sessions/2026/10/17/rollout-2.jsonl", "window": "weekly"}], "subagents": [{"rollout": "2026/10/17/rollout-2.jsonl", "total_tokens": 777}], "subtype": "success", "usage_rollouts": [{"subagent": false, "usage": {"input_tokens": 5, "total_tokens": 40}}, {"subagent": true, "usage": {"input_tokens": 5, "total_tokens": 777}}]}, "subtype": "success", "terminal_reason": null, "total_cost_usd": null}
-then    worker_outcome: "SUCCESS"
-then    worker_process: {"boot_id": "<boot_id>", "hostname": "<hostname>", "machine_id": "<machine_id>", "pgid": <N>, "pid": <N>, "pid_namespace": "<pid_namespace>", "start_ticks": <N>}
 then    worker_route: {"config_source": "routing-config", "effort": "high", "fresh_session": true, "harness": "codex", "model": "gpt-6.1-sol", "role": "apply-implementation-review", "single_agent": false, "sources": {"effort": "config-role", "harness": "config-role", "model": "config-role"}}
-then    worker_state: {"since": "<TIME>", "state": "ENDED"}
-then    worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-2/events.jsonl", "format": "text", "stderr_path": "<ROOT>/rt/jobs/<JOB>-2/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-2/worker.stdout"}
+then    worker_state: {"since": "<TIME>", "state": "STARTING"}
+then    worker_streams: {"events_path": "<ROOT>/rt/jobs/<JOB>-2/events.jsonl", "format": "stream-json", "stderr_path": "<ROOT>/rt/jobs/<JOB>-2/worker.stderr", "stdout_path": "<ROOT>/rt/jobs/<JOB>-2/worker.stdout"}
 then file 600 jobs/<JOB>-2/events.jsonl
 then    {"at": "<TIME>", "command": "/apply-implementation-review wi-1", "event": "planned", "job_id": "<JOB>-2", "seq": 1, "v": 1}
 then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>-2", "seq": 2, "v": 1}
@@ -930,16 +922,7 @@ then    {"at": "<TIME>", "event": "codex_worker_prepared", "job_id": "<JOB>-2", 
 then    {"at": "<TIME>", "event": "codex_carry_preparing", "job_id": "<JOB>-2", "seq": 5, "v": 1}
 then    {"at": "<TIME>", "event": "codex_carry_carried_in", "job_id": "<JOB>-2", "seq": 6, "v": 1}
 then    {"at": "<TIME>", "event": "codex_worker_clone", "job_id": "<JOB>-2", "seq": 7, "v": 1}
-then    {"at": "<TIME>", "event": "worker_spawned", "job_id": "<JOB>-2", "pgid": <PID>, "pid": <PID>, "seq": 8, "v": 1}
-then    {"at": "<TIME>", "event": "completed", "exit_code": 0, "job_id": "<JOB>-2", "outcome": "SUCCESS", "seq": 9, "telemetry": {"cost_usd": null, "duration_api_ms": null, "job_seconds": <TIME>, "results": 0, "tokens": null, "turns": null, "worker_seconds": null}, "v": 1}
-then    {"at": "<TIME>", "event": "codex_landing_started", "job_id": "<JOB>-2", "seq": 10, "tip": "1de014162f0d1d33826d214cac8565d1ca8c25f7", "v": 1}
-then    {"at": "<TIME>", "commits": 2, "event": "codex_landed", "job_id": "<JOB>-2", "seq": 11, "v": 1}
-then    {"at": "<TIME>", "event": "codex_carry_out", "job_id": "<JOB>-2", "seq": 12, "v": 1}
-then    {"at": "<TIME>", "event": "codex_carry_done", "job_id": "<JOB>-2", "seq": 13, "v": 1}
-then    {"at": "<TIME>", "event": "regeneration_checked", "job_id": "<JOB>-2", "seq": 14, "v": 1}
-then    {"at": "<TIME>", "event": "regeneration_started", "job_id": "<JOB>-2", "seq": 15, "v": 1}
-then    {"at": "<TIME>", "event": "regeneration_finished", "job_id": "<JOB>-2", "seq": 16, "v": 1}
-then    {"at": "<TIME>", "event": "finished", "job_id": "<JOB>-2", "observed_phase_after": "AWAITING_LOCAL_PLAN_REVIEW", "seq": 17, "transition_verified": true, "v": 1}
+then    {"at": "<TIME>", "error": "ReviewLaunchRefusedError", "event": "worker_not_started", "job_id": "<JOB>-2", "seq": 3, "v": 1}
 then file 600 jobs/<JOB>-2/worker.stderr
 then file 600 jobs/<JOB>-2/worker.stdout
 then file 644 jobs/<JOB>.json
@@ -952,12 +935,7 @@ then file 600 jobs/<JOB>/events.jsonl
 then    {"at": "<TIME>", "command": "/apply-implementation-review wi-1", "event": "planned", "job_id": "<JOB>", "seq": 1, "v": 1}
 then    {"at": "<TIME>", "event": "launched", "job_id": "<JOB>", "seq": 2, "v": 1}
 then    {"at": "<TIME>", "code": null, "event": "reconciled", "job_id": "<JOB>", "seq": 4, "status": "INTERRUPTED", "v": 1}
-then file 644 worker/<JOB>-2/codex-home/sessions/2026/10/17/rollout-1.jsonl
-then    {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "a", "source": "cli"}}
-then    {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 40}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
-then file 644 worker/<JOB>-2/codex-home/sessions/2026/10/17/rollout-2.jsonl
-then    {"timestamp": "2026-10-17T10:00:00Z", "type": "session_meta", "payload": {"id": "b", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "a", "depth": 1}}}}}
-then    {"timestamp": "2026-10-17T10:00:00Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 5, "total_tokens": 777}}, "rate_limits": {"primary": {"used_percent": 10, "window_minutes": 300, "resets_at": 1792300000}, "secondary": {"used_percent": 20, "window_minutes": 10080, "resets_at": 1792800000}}}}
+then file folder worker/<JOB>-2/codex-home/sessions
 flow {"held": ["repo/.git"], "asked": "describe", "args": []}
 flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
@@ -970,24 +948,25 @@ flow {"held": ["repo/.git"], "asked": "verify", "args": []}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1"]}
 flow {"held": ["repo/.git"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
 flow {"held": ["repo/.git", "rt/jobs/<JOB>-2/supervisor.lock"], "asked": "next-action", "args": ["--work-item", "wi-1", "--expect-state-identity", "sha256:aa"]}
-flow {"held": ["repo/.git", "rt/jobs/<JOB>-2/supervisor.lock"], "asked": "describe", "args": []}
-flow {"held": ["repo/.git", "rt/jobs/<JOB>-2/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>-2/decision.json", "--work-item", "wi-1"]}
-flow {"held": ["repo/.git", "rt/jobs/<JOB>-2/supervisor.lock"], "asked": "describe", "args": []}
-flow {"held": ["repo/.git", "rt/jobs/<JOB>-2/supervisor.lock"], "asked": "reconcile", "args": ["--decision", "<ROOT>/rt/jobs/<JOB>-2/decision.json", "--work-item", "wi-1"]}
-ops generator 914bf375ac01dcbabcce826f39bd4e31feca5c93 post-fix wi-1
-on refs/heads/trunk: handed|work|pending entry|start|root|
-ref refs/heads/trunk 1de014162f0d1d33826d214cac8565d1ca8c25f7
-index b44d8bdea16be19cfb4c863c13f89e44786cf843
-!! .ai-review/wi-1/archive/MANIFEST.md
+on refs/heads/trunk: pending entry|start|root|
+ref refs/heads/trunk 1a04621e434f2150ad72c9d1f9435520734b2598
+index 6cc1a4f8a836fd7d8b2a25dd57f031b15809d637
+!! .ai-review/wi-1/current/CONTEXT_FILES.txt
+!! .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md
 !! .ai-review/wi-1/current/MANIFEST.md
+!! .ai-review/wi-1/current/REVIEW_REQUEST.md
+!! .ai-review/wi-1/current/TEST_RESULTS.md
 !! .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md
-644 .ai-review/wi-1/archive/MANIFEST.md 650d2d9feed8
+644 .ai-review/wi-1/current/CONTEXT_FILES.txt 3e993d712e0d
+644 .ai-review/wi-1/current/IMPLEMENTATION_SUMMARY.md ac3fd698f4b1
 644 .ai-review/wi-1/current/MANIFEST.md 650d2d9feed8
+644 .ai-review/wi-1/current/REVIEW_REQUEST.md 3afc717fa602
+644 .ai-review/wi-1/current/TEST_RESULTS.md 1a06816d838d
 644 .ai-review/wi-1/feedback/REVIEW_FEEDBACK.md 485105ccc2f6
 644 .gitignore 1a74d401dc5e
 644 .workflow-manager/installation.json 25400161abf9
 644 docs/ai-workflow/PLAN.md 471e1738abbe
-644 docs/ai-workflow/WORKFLOW_STATE.json ab3ef19ae2a4
+644 docs/ai-workflow/WORKFLOW_STATE.json f66eaeaf0c0b
 644 docs/ai-workflow/registry/.keep e69de29bb2d1
 644 docs/ai-workflow/registry/wi-1-registry.json 775731402d5c
 644 docs/ai-workflow/requirements/.keep e69de29bb2d1
@@ -996,7 +975,7 @@ index b44d8bdea16be19cfb4c863c13f89e44786cf843
 644 scripts/workflow_fingerprint.py 7e8a7a9523d4
 644 scripts/workflow_protocol.py e48560e71f17
 644 scripts/workflow_state.py c66554341cd6
-644 src.txt f719efd430d5
+644 src.txt 5626abf0f72e
 hooks:
 worker: codex-home
 home: sessions

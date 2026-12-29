@@ -41,6 +41,6 @@ ok []
 == ["check_dirty", "<ROOT>/m", "impl"]
 ok []
 == ["check_dirty", "<ROOT>/none", "impl"]
-refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository could not be read: git status failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/none", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 128, "stderr": "<STDERR>", "cause": "carry_foreign_dirt"}}
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository could not be read: git status failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/none", "-c", "core.fsmonitor=", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 128, "stderr": "<STDERR>", "cause": "carry_foreign_dirt"}}
 == ["check_dirty", "<ROOT>/workflow", "impl"]
-refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository could not be read: git status failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/workflow", "-c", "core.fsmonitor=false", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 128, "stderr": "<STDERR>", "cause": "carry_foreign_dirt"}}
+refused {"class": "CarryError", "code": "CarryError", "message": "the managed repository could not be read: git status failed (exit 128): <STDERR>", "evidence": {"argv": ["git", "-C", "<ROOT>/workflow", "-c", "core.fsmonitor=", "status", "--porcelain", "--untracked-files=no", "-z"], "exit_code": 128, "stderr": "<STDERR>", "cause": "carry_foreign_dirt"}}

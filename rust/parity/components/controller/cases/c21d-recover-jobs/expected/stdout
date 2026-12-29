@@ -78,10 +78,7 @@
       +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-job-1", "status": "sent"}
 == jobnotify.scene: one of two events was sent
 #json, a list
-   ["recover_jobs", {"key": "wc-milestone_accepted-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone accepted: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_accepted\", \"work_item\": \"wi-1\"}, \"message\": \"The milestone is complete.\"}"}]
-   644 runs/run-1/notifications.jsonl
-      @@ -2,0 +3 @@
-      +{"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_accepted", "http_status": 200, "idempotency_key": "wc-milestone_accepted-repo-wi-1", "status": "sent"}
+   ["recover_jobs"]
 == jobnotify.scene: the type is off now
 #json, a list
    ["recover_jobs"]

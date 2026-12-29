@@ -7,7 +7,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -178,7 +178,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 == a feature that nobody knows is on
 $ echo "echo 'shell_tool stable true'; echo 'brand_new stable true'" > bin/features
 $ step repo
@@ -188,7 +188,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -359,7 +359,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - features
 codex [features]
 codex [list]
@@ -459,7 +459,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 == a setting in effect is another one
 $ sed -i 's/"web_search": "disabled"/"web_search": "live"/' bin/composed
 $ step repo
@@ -469,7 +469,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -640,7 +640,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - features
 codex [features]
 codex [list]
@@ -740,7 +740,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - app-server
 codex [app-server]
 codex [--strict-config]
@@ -864,7 +864,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 == a layer of settings from outside
 $ sed -i 's|"layers": \[|"layers": [{"name": {"type": "system", "file": "/etc/codex/config.toml"}, "config": {"model": "x"}, "disabledReason": null}, |' bin/composed
 $ step repo
@@ -874,7 +874,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -1045,7 +1045,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - features
 codex [features]
 codex [list]
@@ -1145,7 +1145,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - app-server
 codex [app-server]
 codex [--strict-config]
@@ -1269,7 +1269,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 == the home of the review has a new folder before the second try
 $ step repo
 exit 30
@@ -1278,7 +1278,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "70e4896555c5f3ae"}
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -1468,7 +1468,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - features
 codex [features]
 codex [list]
@@ -1568,7 +1568,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - app-server
 codex [app-server]
 codex [--strict-config]
@@ -1692,7 +1692,7 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>
 codex - exec
 codex [exec]
 codex [--strict-config]
@@ -1824,4 +1824,4 @@ codex LANG=C.UTF-8
 codex LC_ALL=C.UTF-8
 codex PATH=<ROOT>/bin:/bin:/usr/local/bin:/usr/bin:/bin
 codex TMPDIR=<ROOT>/rt/reviews/<ID 2>/tmp
-codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>
+codex WORKFLOW_CONTROLLER_OWNERSHIP=<ID 2>:run-<RANDOM>

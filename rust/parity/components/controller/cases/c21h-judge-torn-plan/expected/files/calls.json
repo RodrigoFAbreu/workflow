@@ -240,7 +240,7 @@
   ],
   [
    "sh",
-   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'; edit s 'r[\"worker_outcome\"] = \"x\"'; (cd s/m && echo '# later' >> scripts/workflow_state.py)"
+   "rm -rf s; cp -a keep s; edit s 'c[\"stage\"] = \"done\"'; (cd s/m && echo 'the plan of the worker' > $docs/PLAN.md; state $state_file \"$bound\"; rm $item/current/MANIFEST.md); edit s 'r[\"regeneration\"] = {\"stage\": \"started\"}'; edit s 'r[\"worker_outcome\"] = \"x\"'; (cd s/m && echo '# later' >> scripts/workflow_state.py; record_digests)"
   ],
   [
    "judge",

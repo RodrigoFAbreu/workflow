@@ -39,10 +39,3 @@ kind = "divergence"
 description = "D-009: `explain` with a job record whose `status` is a list or an object, which no Controller writes. The port shows the job as unreadable, names the way out (`resume --abandon`), gives its answer and ends with exit code 0, where Python ends with exit code 1. The answer is what the user needs to repair the record."
 link = "docs/rust-port/DECISIONS.md"
 cases = ["c25-explain-status"]
-
-[[defect]]
-id = "DIV-CONTROLLER-NO-FOLDER-NAMED"
-kind = "divergence"
-description = "D-030: a command in a working directory that is deleted, or on a folder so high that it holds the programs of the system. Python stops with an error of its own where Rust names the folder, and ends with exit code 1 where Rust ends with 20. Remove this entry at the next pin of the reference."
-link = "docs/rust-port/DECISIONS.md"
-cases = ["c25-no-folder", "c25-no-repository"]

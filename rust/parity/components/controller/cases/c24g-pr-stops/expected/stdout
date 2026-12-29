@@ -262,7 +262,6 @@ the record
    '<JOB>-07' 'FINISHED' None {}
 notified {"key": "wc-step_done-repo-<JOB>-07", "body": "{\"category\": \"INFO\", \"severity\": \"LOW\", \"title\": \"Step done: /satisfy-gate (wi-1)\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"state\", \"event_type\": \"step_done\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate finished; the work item is now at MILESTONE_COMPLETE.\"}"}
 notified {"key": "wc-approval_recorded-repo-<JOB>-07", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Approval recorded: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"approval_recorded\", \"work_item\": \"wi-1\"}, \"message\": \"/satisfy-gate recorded the approval; the work item is now at MILESTONE_COMPLETE.\"}"}
-notified {"key": "wc-milestone_accepted-repo-wi-1", "body": "{\"category\": \"INFO\", \"severity\": \"NORMAL\", \"title\": \"Milestone accepted: wi-1\", \"context\": \"repo/wi-1\", \"metadata\": {\"lane\": \"workflow-controller\", \"repository\": \"repo\", \"kind\": \"info\", \"event_type\": \"milestone_accepted\", \"work_item\": \"wi-1\"}, \"message\": \"The milestone is complete.\"}"}
 said MILESTONE_COMPLETE, row 40: complete None None
 
 gone jobs
@@ -572,7 +571,6 @@ file 600 notifications.jsonl
    {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-06", "status": "sent"}
    {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "step_done", "http_status": 200, "idempotency_key": "wc-step_done-repo-<JOB>-07", "status": "sent"}
    {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "approval_recorded", "http_status": 200, "idempotency_key": "wc-approval_recorded-repo-<JOB>-07", "status": "sent"}
-   {"at": "2026-10-12T00:00:00Z", "attempts": 1, "detail": "HTTP 200", "event_type": "milestone_accepted", "http_status": 200, "idempotency_key": "wc-milestone_accepted-repo-wi-1", "status": "sent"}
 work/log - claude in <ROOT>/repo
 work/log [-p]
 work/log [--input-format]

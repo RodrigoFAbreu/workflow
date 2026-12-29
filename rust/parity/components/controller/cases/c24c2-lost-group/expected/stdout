@@ -6,7 +6,7 @@ made rt/jobs/<ID 2>.json 644
    controller_generation: 1
    controller_runtime: <RUNTIME>
    controller_settings: {"path": "<HOME>/.config/workflow-controller/settings.json", "not from the file": {}, "digest": "833db114cc7f7c09"}
-   controller_source_commit: "f28d9ea1c1c0e2df2688f142d92858a490cf019b"
+   controller_source_commit: "ffbdf8d8d2c59068ffa7e754994132f98ae5ad9c"
    controller_source_tree_digest: <RUNTIME>
    created_at: "<NOW>"
    event_seq: <N>
@@ -74,7 +74,7 @@ made rt/usage.json 644
 $ python3 lost.py worker
 the worker is ended; something of its group runs
 $ resume --abandon $id2 repo
-stderr error: `resume --abandon '<ID 2>'` refused, and no flag overrides it: Job <ID 2>'s recorded worker leader (pid <N>) is not running, but running process(es) <N> are in its recorded process group <N>. That group number may have been reused since the job started: verify those processes (`ps -o pid,pgid,lstart,args -g <N>`) before ending the group (`kill -TERM -- -<N>`), or wait for them; then run `workflow-controller resume <ROOT>/repo`. Follow it: `workflow-controller --runtime-dir <ROOT>/rt follow <ROOT>/repo`
+stderr error: `resume --abandon '<ID 2>'` refused, and no flag overrides it: Job <ID 2>'s worker has ended, but 1 process(es) it owns are still running: pid <N> (sleep 300). Wait for them, or end them (`kill <N>`); then run `workflow-controller resume --abandon <ID 2> <ROOT>/repo`.
 exit 45
 $ python3 lost.py seen; python3 lost.py anchor; python3 lost.py group
 status LAUNCHED | state WAITING | tasks 1 | wakeups [] | brackets 0 | owned ['group'] | not owned []
