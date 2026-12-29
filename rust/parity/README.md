@@ -898,8 +898,12 @@ A stray file in `components/`, an unknown key or a missing file is an error.
   together from pieces shorter than four characters. `tools/trace_uses.py` finds
   those. `record` runs both sides of the cases under `strace` and writes down which files of
   the repository each case opens; `compare` fails for a case that opened a file which
-  does not select it. Repeat the whole proof when `component_uses.py` or
-  `helper_selection` gets narrower:
+  does not select it. The proof does not see a file whose existence or mode a case only
+  looks at (`stat`). Nor does it test the rule for appended names, because it has no older
+  version to compare with: `test_component_uses.py` holds that one.
+- The proof counts for landing as long as everything under `rust/parity/` is the same
+  tree as in the proven commit; `compare` refuses the records of any other. After that,
+  repeat the whole proof when `component_uses.py` or `helper_selection` gets narrower:
 
   ```
   python3 rust/parity/tools/trace_uses.py record <cases> --shard 1/4 --jobs 4 --out uses-1.json

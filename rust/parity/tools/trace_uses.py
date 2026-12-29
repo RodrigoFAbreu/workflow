@@ -9,8 +9,8 @@ selection knows it (README.md, "Components").
 case still passed. `compare` reads the files of all shards. For each file that a case opened it asks
 what the selection says about a change of that file; when the case is not selected, that is a fault
 and the exit status is 1. So is a case that did not pass under strace, one that was not recorded
-(without --partial), and a revision other than the one recorded. The rule and the cases are
-those of HEAD, which the working tree has to match.
+(without --partial). The rule and the cases are those of HEAD, which the working tree has to match.
+`compare` refuses a record made with another tree of rust/parity; the commit itself may differ.
 
 This needs strace 5.3 or newer. The programs are those of `parity.py both` (PARITY_RUST_TARGET).
 """
@@ -85,10 +85,11 @@ def traced(case, repo):
 
 
 def head(repo):
+    """The commit at HEAD, and the tree of the harness in it."""
     changed = parity._git_out(repo, "status", "--porcelain", "--", "rust/parity")
     if changed:
         raise parity.HarnessError("the working tree differs from HEAD:\n" + changed.decode("utf-8", "replace"))
-    return parity._git_out(repo, "rev-parse", "HEAD").decode("ascii").strip()
+    return parity._git_out(repo, "rev-parse", "HEAD", "HEAD:" + components.HARNESS).decode("ascii").split()
 
 
 def record(args):
@@ -99,13 +100,13 @@ def record(args):
         cases = parity.select_listed(cases, parity.read_cases_from(args.cases_from), args.cases_from, args.cases)
     if args.shard:
         cases = parity.select_shard(cases, parity.parse_shard(args.shard))
-    revision, component = head(parity.REPO), cases[0].component
+    (revision, tree), component = head(parity.REPO), cases[0].component
     parity.python_tree(component)
     parity.run_root()
     with ThreadPoolExecutor(args.jobs) as pool:
         records = dict(zip([case.id for case in cases], pool.map(lambda case: traced(case, parity.REPO), cases)))
     Path(args.out).write_text(json.dumps(
-        {"component": component.name, "revision": revision, "cases": records}, indent=1) + "\n", "utf-8")
+        {"component": component.name, "revision": revision, "tree": tree, "cases": records}, indent=1) + "\n", "utf-8")
     print("%s: recorded %d case(s): %s" % (args.out, len(records), dict(Counter(r["status"] for r in records.values()))))
     return 0
 
@@ -152,12 +153,12 @@ def compare(args):
     component = parity.owner(Path(args.cases).resolve())
     if component.is_workflow:
         raise parity.HarnessError("the Workflow's selection does not go by component_uses")
-    revision, records = head(parity.REPO), {}
+    (revision, tree), records = head(parity.REPO), {}
     for name in args.files:
         part = json.loads(Path(name).read_text("utf-8"))
-        if (part["component"], part["revision"]) != (component.name, revision):
-            raise parity.HarnessError("%s records %s at %s, not %s at %s" % (
-                name, part["component"], part["revision"], component.name, revision))
+        if (part["component"], part.get("tree")) != (component.name, tree):
+            raise parity.HarnessError("%s records %s with the tree %s of %s, not %s with %s" % (
+                name, part["component"], part.get("tree"), components.HARNESS, component.name, tree))
         records.update(part["cases"])
     folder = component.rel + "/"
     uses = component_uses.read(parity.REPO, revision, folder)

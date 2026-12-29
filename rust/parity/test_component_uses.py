@@ -303,6 +303,29 @@ class TraceTest(unittest.TestCase):
                 'open("t", O_RDONLY) = 4<%s/rust/target/debug/x>' % repo, 'open("u", O_RDONLY) = 4</etc/passwd>', "+++")))
             self.assertEqual(trace_uses.opened(Path(top, "traces"), repo), ["a b\u00e9.py", "mod.py"])
 
+    def test_a_record_counts_for_the_same_tree_of_the_harness(self):
+        with patch.dict(os.environ, {"PARITY_PYTHON_TREE": "oracle"}), tempfile.TemporaryDirectory() as top:
+            repo = Repository(top)
+            repo.ensure("alpha")
+            shutil.copy(HERE / "tools/trace_uses.py", repo.harness / "tools/trace_uses.py")
+            commit = repo.commit("tool")
+            out, cases = Path(top) / "record.json", repo.harness / "components/alpha/cases"
+            entry = {"status": "PASS", "files": {"python": [ALPHA + "fixtures/side.py"], "rust": []}}
+            record = {"component": "alpha", "revision": commit, "cases": {"alpha-1": entry, "alpha-2": entry},
+                      "tree": subprocess.check_output(["git", "-C", str(repo.root), "rev-parse", "HEAD:rust/parity"],
+                                                      text=True).strip()}
+            def compare(code, **changed):
+                out.write_text(json.dumps({**record, **changed}))
+                return repo.run("tools/trace_uses.py", "compare", cases, out, code=code)
+            compare(0)
+            repo.change("rust/crates/workflow/src/lib.rs", "// another commit, the same harness\n")
+            self.assertIn("\n0 fault(s)", compare(0).stdout)
+            self.assertIn("with the tree", compare(2, tree="0" * 40).stderr)
+            self.assertIn("with the tree None", compare(2, tree=None).stderr)
+            self.assertIn("records beta", compare(2, component="beta").stderr)
+            repo.change("rust/parity/README.md", "even a note\n")
+            self.assertIn("with the tree", compare(2).stderr)
+
     @unittest.skipUnless(shutil.which("strace"), "strace is not installed")
     def test_a_recorded_run_finds_a_listed_file(self):
         """A helper that is found by listing a folder is what the rule cannot see and the trace can."""

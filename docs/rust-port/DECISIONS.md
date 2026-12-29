@@ -327,7 +327,9 @@ The proof comes first. One complete run of both corpora records which files each
 really opens, on the Python and on the Rust side. The rule counts from the merge of the
 commit for which that run found no fault, and a fault is a case that opened a file which
 does not select it, or that has no complete record. Until then every changed helper file runs
-everything. A later change that makes the rule select less needs the same proof again.
+everything. The proof counts for landing as long as everything under `rust/parity/` is the
+same tree as in the proven commit; anything else there means a new proof. After the merge,
+a change that makes the rule select less needs the same proof again.
 
 What stays complete: every pull request and every push checks Rust against every
 recording; the full live run on `main` is daily; and a commit that will publish a release
@@ -336,7 +338,11 @@ pushes run everything (a red, old or unavailable audit, no green base, no readab
 stay as they are.
 
 Accepted risk: a helper that a case finds only by listing a folder, in code written after
-the proof, may show in the daily run instead of in the pull request.
+the proof, may show in the daily run instead of in the pull request. So may a file whose
+existence or mode a case only looks at (`stat`), because the proof does not see it either.
+The rule for appended names (when an adapter only gets new names, cases that call another
+one are left out) is held by its tests and not by the proof run, which has no older version
+to compare with.
 
 ## Notes
 
