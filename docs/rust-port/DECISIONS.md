@@ -307,6 +307,37 @@ ahead with the faster checks. After the port we can go back to 8 jobs instead of
 Accepted risk: a changed host tool or runner image may show up to a day after a merge,
 in the daily run, instead of in the push. No required check changes its name.
 
+Amendment, DECIDED by the owner, 28 December 2026: the Controller and the Manager get
+the fine selection that the Workflow has. Until now any changed helper file of a
+component ran its whole corpus live.
+
+What changes:
+
+1. A changed adapter, fixture or tool runs live the cases that use it, directly or
+   through other files; a changed defect entry the cases that it lists; a changed case
+   itself and the cases that name it. This holds for pull requests, for pushes and for
+   the question whether `parity.py changed` prints `all`.
+2. A new number of shards in `component.json` runs nothing live.
+3. When the rule cannot be sure, everything still runs live: an unknown, deleted or renamed
+   file, a file in the root of `cases/`, any other change of `component.json`, a file that
+   no case names, a name that is made up where it is run, and anything that cannot be read.
+   So does a change to the shared harness, the Python reference or the CI files.
+
+The proof comes first. One complete run of both corpora records which files each case
+really opens, on the Python and on the Rust side. The rule counts from the merge of the
+commit for which that run found no fault, and a fault is a case that opened a file which
+does not select it, or that has no complete record. Until then every changed helper file runs
+everything. A later change that makes the rule select less needs the same proof again.
+
+What stays complete: every pull request and every push checks Rust against every
+recording; the full live run on `main` is daily; and a commit that will publish a release
+runs everything live before it is published. The conditions under which pull requests and
+pushes run everything (a red, old or unavailable audit, no green base, no readable diff)
+stay as they are.
+
+Accepted risk: a helper that a case finds only by listing a folder, in code written after
+the proof, may show in the daily run instead of in the pull request.
+
 ## Notes
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.

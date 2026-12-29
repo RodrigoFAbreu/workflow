@@ -871,11 +871,40 @@ A stray file in `components/`, an unknown key or a missing file is an error.
   function from text to `(text, replacements)`. It cannot replace a shared one.
 - The fingerprint covers the shared harness code, `rust.yml`, the toolchain and
   the component's own folder, never another component's.
-- Selection: a changed case selects itself, changed stamps select their cases,
-  and any other file of the folder selects the component's whole corpus, except
-  `README.md` and `test_*.py`. A change to shared harness code or a `CI_INPUTS` file
-  selects every case of every component. A crate change selects none; `check`
-  still covers the whole corpus.
+- Selection (`select_component_changed`): a changed case selects itself and the
+  cases that name it, because they may read its files. Changed stamps and changed
+  defect entries select their cases, as in the Workflow. A changed file under
+  `adapters/`, `fixtures/` or `tools/` selects the cases that use it, below.
+  `README.md`, `test_*.py` and a new number of shards in `component.json` select
+  nothing. Everything else in the folder selects the component's whole corpus:
+  the rest of `component.json`, `oracle.json`, `normalizers.py`,
+  `shard-costs.json`, a file in the root of `cases/` and any unknown file. A change
+  to shared harness code or a `CI_INPUTS` file selects every case of every
+  component. A crate change selects none; `check` still covers the whole corpus.
+- A case uses the helper files that its `case.json` and `input/` name, the ones
+  that those name, and so on (`component_uses.py`). A name is a file's name, with or
+  without its ending, or a folder that holds it, in any import or string:
+  `import x as y`, a path, a shell script and a program in a string all count, and
+  comments and docstrings do not. `f"{kind}_wrappers"` names every file that fits. An
+  adapter that builds a name in the same place where it imports or runs it may use any
+  file, so its cases use every one.
+- When an adapter only appends (above), the function cases that call another name
+  of it, and reach it in no other way, are left out but for one canary.
+- Every case runs when a helper file is deleted or renamed, when an adapter or
+  fixture is named by no case, when a module has the name of a standard library module or of one
+  in the oracle, and when any helper or case cannot be read. A tool that no case names
+  selects nothing.
+- The rule cannot see a file that is found by listing a folder, or a name put
+  together from pieces shorter than four characters. `tools/trace_uses.py` finds
+  those. `record` runs both sides of the cases under `strace` and writes down which files of
+  the repository each case opens; `compare` fails for a case that opened a file which
+  does not select it. Repeat the whole proof when `component_uses.py` or
+  `helper_selection` gets narrower:
+
+  ```
+  python3 rust/parity/tools/trace_uses.py record <cases> --shard 1/4 --jobs 4 --out uses-1.json
+  python3 rust/parity/tools/trace_uses.py compare <cases> uses-*.json
+  ```
 - CI jobs are `parity (<name> <i>)` and reports
   `parity-report-<name>-<i>/both-<name>-<i>.json`. The Workflow keeps
   `parity (<i>)` and `both-<i>.json`. The verdict requires every
