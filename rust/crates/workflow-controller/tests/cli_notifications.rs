@@ -140,9 +140,11 @@ fn a_program_that_cannot_say_what_it_is_still_answers_version() {
     let scene = Scene::new(&hub);
     fs::create_dir(scene.at("copy")).unwrap();
     let program = scene.at("copy/workflow-controller");
-    fs::hard_link(UNKNOWN, &program)
-        .or_else(|_| fs::copy(UNKNOWN, &program).map(|_| ()))
-        .unwrap();
+    if fs::hard_link(UNKNOWN, &program).is_err() {
+        // Another process writes it, else a child of another test could still have it open.
+        let copied = Command::new("cp").arg(UNKNOWN).arg(&program).status();
+        assert!(copied.unwrap().success());
+    }
     fs::write(scene.at("copy").join(SOURCE_PIN_NAME), "{}\n").unwrap();
     let done = scene.run_program(
         program.to_str().unwrap(),

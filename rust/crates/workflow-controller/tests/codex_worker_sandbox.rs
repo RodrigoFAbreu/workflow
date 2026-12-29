@@ -1,16 +1,17 @@
 //! The sandbox of a Codex worker where the parity cases cannot reach: next to the tester's, in a
 //! repository that Git made, and the probe's command as the shell runs it.
 
+mod program;
 mod scratch_repo;
 
 use std::collections::{BTreeMap, HashMap};
 use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use program::write_program;
 use scratch_repo::{git, Folder};
 use workflow_controller::anchor::OWNERSHIP_VAR;
 use workflow_controller::codex_sandbox::{self, command_environment, TesterLayout};
@@ -374,9 +375,7 @@ fn a_probe_without_its_programs_says_so_and_fails() {
     // The port first tries a push without its writes, so there has to be where to push to.
     git(folder.path(), &["init", "-q", "--bare", "origin.git"]);
     // Before the `gh` of the computer, which is never started.
-    folder.write("bin/gh", "#!/bin/sh\nexit 0\n");
-    let gh = folder.path().join("bin/gh");
-    fs::set_permissions(gh, fs::Permissions::from_mode(0o755)).unwrap();
+    write_program(&folder.path().join("bin/gh"), "#!/bin/sh\nexit 0\n");
     let with = format!(
         "{}:/usr/local/bin:/usr/bin:/bin",
         folder.path().join("bin").display()
